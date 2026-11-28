@@ -1,0 +1,26 @@
+{"step": 20000, "life": 9, "home_steps": 0, "drift": 0.09274505709326532, "seconds": 69.3}
+trained FREE 1 20000 B250
+{"step": 20000, "life": 9, "updates": 315, "paid": 0, "owed": 0, "payments": 0, "drift": 0.09274505709326532, "seconds": 66.7}
+trained SLEEP 1 20000
+1 dose 0 equals V2-3's FREE bit for bit (seed 1, 20,000 steps, the notebook recorded first): PASS 
+2 at RMS: consolidation gradient norms below 1e-9 over all 20,000 states: PASS policy 1.01e-12 critic 5.20e-14
+3 mid-learning (after 20,000 B steps), notebook from the current weights: norms below 1e-9: PASS policy 4.41e-13 critic 3.36e-14 (vs the RMS notebook 7.79e+03)
+4 notebook: 20,000 states, the first 5,000 hard, realised hard share >= 25%: PASS hard 0.250 lives 100 r2-like 0.000 ess 0.670
+4 sampling: SLEEP uniform; TAG ~ (tag + 0.01)^0.6; SHAM's tags a permutation of TAG's: PASS 
+5 notebook and retention lands on no test land; < 1000 lives per seed block; 2,000 retention states: PASS notebook lives 100
+6 at most 64 per payment, the rest carried: PASS (64, 86) then (128, 22)
+{"step": 3000, "life": 2, "updates": 47, "paid": 47, "owed": 0, "payments": 7, "drift": 0.030808610989009312, "seconds": 13.4}
+trained SLEEP-TAG 1 3000
+{"step": 3000, "life": 2, "updates": 47, "paid": 47, "owed": 0, "payments": 7, "drift": 0.030808610989009312, "seconds": 13.6}
+trained SLEEP-TAG 1 3000
+{"step": 3000, "life": 2, "home_steps": 0, "drift": 0.06529800427114203, "seconds": 10.1}
+trained FREE 1 3000 B250
+7 the same SLEEP-TAG training twice is identical; it pays consolidation and differs from FREE: PASS {'step': 3000, 'life': 2, 'updates': 47, 'paid': 47, 'owed': 0, 'payments': 7, 'drift': 0.030808610989009312, 'seconds': 13.4}
+tested H SLEEP-TAG 1 _d1
+tested H SLEEP-TAG 1 _d1
+8 resume gives the same lives: PASS 
+9 NOISE nets at distance 0.20 and 0.76 from RMS: PASS 
+{"step": 102533, "life": 41, "home_steps": 0, "drift": 0.19812526887559345, "seconds": 346.0}
+trained FREE 1 102533 B250
+10 FREE seed 1 reproduced: drift at step 102,042 equals V2-3's: PASS 0.19812526887559345 vs 0.19812526887559345
+All: PASS (11/11)
