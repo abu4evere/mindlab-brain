@@ -1,4 +1,4 @@
-# V2-3 blind recompute (28 Nov 2026, ~9:40 am EST)
+# V2-3 blind recompute (28 Nov 2026, ~9:15 am EST)
 
 A fresh subagent, given only `questions.md`, `amendment.md` and the raw files (B_/H_ jsonl at 1M, bp_output), and told
 not to open `analyse_v23.py` or its outputs, wrote its own script (`recompute/blind_v23.py`): per seed the mean over 50
