@@ -14,3 +14,10 @@
 - Training speed: about 1 h per 1M-step run on one core of the second computer.
 - Early note (audit, chooses nothing): seed 1's notebook needed 100 home lives to collect 5,000 hard states (hard share
   0.250) and holds no R2-like hungry-detour states; the hunger reflex keeps Bob fed at home.
+
+## 28 Nov 2026, the laptop session took over (the second computer is being wiped)
+The second computer's share (`jobs_pc.txt`, 47 runs) is queued on the VMs, split by where the walkers live:
+`jobs_extra_google.txt` (the three arms for seeds 12-16 and NOISE20/76 for seeds 12-16: 25 runs; Google holds RM_CS
+12-16) and `jobs_extra_oracle.txt` (NOISE20/76 for seeds 1-11: 22 runs; Oracle holds RM_CS 1-11). `after_main.sh`
+waits for each machine's own "all finished" in `output/main_jobs.log`, then runs its extra list (log:
+`output/extra_jobs.log`, ending "all finished"). Every output is gathered to the laptop before the analysis.
