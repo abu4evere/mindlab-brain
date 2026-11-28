@@ -1,0 +1,11 @@
+{"step": 101659, "life": 48, "home_steps": 0, "drift": 0.16368025035856837, "seconds": 1335.2}
+{"step": 202900, "life": 94, "home_steps": 0, "drift": 0.2785251958389195, "seconds": 2781.8}
+{"step": 302973, "life": 140, "home_steps": 0, "drift": 0.34422815412580515, "seconds": 4213.5}
+{"step": 402994, "life": 185, "home_steps": 0, "drift": 0.3912079896736667, "seconds": 5778.1}
+{"step": 500040, "life": 230, "home_steps": 0, "drift": 0.482543477882967, "seconds": 7088.7}
+{"step": 600259, "life": 276, "home_steps": 0, "drift": 0.540419689976069, "seconds": 8499.8}
+{"step": 700244, "life": 318, "home_steps": 0, "drift": 0.5715343483946026, "seconds": 9889.2}
+{"step": 802649, "life": 364, "home_steps": 0, "drift": 0.6442572110050844, "seconds": 11149.5}
+{"step": 902302, "life": 402, "home_steps": 0, "drift": 0.7016841189364258, "seconds": 12166.8}
+{"step": 1000000, "life": 443, "home_steps": 0, "drift": 0.6773165242208129, "seconds": 13214.8}
+trained ANCHOR 2 1000000 B250

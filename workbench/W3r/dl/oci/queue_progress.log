@@ -1,0 +1,111 @@
+2026-11-24 09:19 checks passed; queue started (16 slots, jobs_oci.txt)
+2026-11-24 09:19 start RM 1
+2026-11-24 09:19 start RV 1
+2026-11-24 09:19 start RMX 1
+2026-11-24 09:36 start RE5 1
+2026-11-24 09:37 start HR 1
+2026-11-24 09:48 start RM 2
+2026-11-24 09:51 start RV 2
+2026-11-24 09:51 start RMX 2
+2026-11-24 09:52 start RE5 2
+2026-11-24 09:59 start HR 2
+2026-11-24 10:04 start RM 3
+2026-11-24 10:09 start RV 3
+2026-11-24 10:14 start RMX 3
+2026-11-24 10:19 start RE5 3
+2026-11-24 10:21 start HR 3
+2026-11-24 10:27 start RM 4
+2026-11-24 22:25 done RV 1 (exit 0)
+2026-11-24 22:25 start RV 4
+2026-11-24 22:28 done RMX 1 (exit 0)
+2026-11-24 22:28 start RMX 4
+2026-11-24 22:38 done RMX 2 (exit 0)
+2026-11-24 22:38 start RE5 4
+2026-11-24 23:00 done RV 2 (exit 0)
+2026-11-24 23:00 start HR 4
+2026-11-24 23:06 done RV 3 (exit 0)
+2026-11-24 23:06 start RM 5
+2026-11-24 23:13 done RMX 3 (exit 0)
+2026-11-24 23:13 start RV 5
+2026-11-25 00:03 done RM 2 (exit 0)
+2026-11-25 00:03 start RMX 5
+2026-11-25 00:05 done RE5 1 (exit 0)
+2026-11-25 00:05 start RE5 5
+2026-11-25 00:28 done RM 1 (exit 0)
+2026-11-25 00:28 start HR 5
+2026-11-25 00:42 done RE5 3 (exit 0)
+2026-11-25 00:42 start RM 6
+2026-11-25 00:52 done RE5 2 (exit 0)
+2026-11-25 00:52 start RV 6
+2026-11-25 01:05 done RM 4 (exit 0)
+2026-11-25 01:05 start RMX 6
+2026-11-25 01:07 done HR 1 (exit 0)
+2026-11-25 01:07 start RE5 6
+2026-11-25 01:42 done RM 3 (exit 0)
+2026-11-25 01:42 start HR 6
+2026-11-25 01:48 done HR 2 (exit 0)
+2026-11-25 01:48 start RM 7
+2026-11-25 01:52 done HR 3 (exit 0)
+2026-11-25 01:52 start RV 7
+2026-11-25 11:11 done RV 4 (exit 0)
+2026-11-25 11:11 start RMX 7
+2026-11-25 11:48 done RMX 4 (exit 0)
+2026-11-25 11:48 start RE5 7
+2026-11-25 12:07 done RV 5 (exit 0)
+2026-11-25 12:07 start HR 7
+2026-11-25 12:59 done RE5 4 (exit 0)
+2026-11-25 12:59 start RM 8
+2026-11-25 13:28 done RMX 5 (exit 0)
+2026-11-25 13:28 start RV 8
+2026-11-25 13:54 done RV 6 (exit 0)
+2026-11-25 13:54 start RMX 8
+2026-11-25 14:11 done HR 4 (exit 0)
+2026-11-25 14:11 start RE5 8
+2026-11-25 14:28 done RM 5 (exit 0)
+2026-11-25 14:28 start HR 8
+2026-11-25 14:29 done RV 7 (exit 0)
+2026-11-25 14:29 start RM 9
+2026-11-25 14:39 done RMX 6 (exit 0)
+2026-11-25 14:39 start RV 9
+2026-11-25 15:04 done RE5 5 (exit 0)
+2026-11-25 15:04 start RMX 9
+2026-11-25 15:43 done RM 6 (exit 0)
+2026-11-25 15:43 start RE5 9
+2026-11-25 16:04 done HR 5 (exit 0)
+2026-11-25 16:04 start HR 9
+2026-11-25 16:23 done RE5 6 (exit 0)
+2026-11-25 16:23 start RM 10
+2026-11-25 16:33 done RM 7 (exit 0)
+2026-11-25 16:33 start RV 10
+2026-11-25 17:02 done HR 6 (exit 0)
+2026-11-25 17:02 start RMX 10
+2026-11-26 00:27 done RMX 7 (exit 0)
+2026-11-26 00:27 start RE5 10
+2026-11-26 02:16 done RE5 7 (exit 0)
+2026-11-26 02:16 start HR 10
+2026-11-26 02:18 done HR 7 (exit 0)
+2026-11-26 02:18 start RM 11
+2026-11-26 02:34 done RV 8 (exit 0)
+2026-11-26 02:34 start RV 11
+2026-11-26 03:10 done RV 9 (exit 0)
+2026-11-26 03:10 start RMX 11
+2026-11-26 03:15 done RMX 8 (exit 0)
+2026-11-26 03:15 start RE5 11
+2026-11-26 03:34 done RM 8 (exit 0)
+2026-11-26 03:34 start HR 11
+2026-11-26 04:19 done RE5 8 (exit 0)
+2026-11-26 04:46 done RMX 9 (exit 0)
+2026-11-26 05:07 done RV 10 (exit 0)
+2026-11-26 05:14 done RM 9 (exit 0)
+2026-11-26 05:18 done HR 8 (exit 0)
+2026-11-26 05:40 done RMX 10 (exit 0)
+2026-11-26 06:11 done RE5 9 (exit 0)
+2026-11-26 06:22 done RM 10 (exit 0)
+2026-11-26 06:25 done HR 9 (exit 0)
+2026-11-26 12:12 done RE5 10 (exit 0)
+2026-11-26 12:33 done RV 11 (exit 0)
+2026-11-26 13:14 done RMX 11 (exit 0)
+2026-11-26 13:17 done HR 10 (exit 0)
+2026-11-26 13:59 done RM 11 (exit 0)
+2026-11-26 14:09 done RE5 11 (exit 0)
+2026-11-26 15:05 queue finished

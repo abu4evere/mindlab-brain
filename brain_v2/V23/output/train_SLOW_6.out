@@ -1,0 +1,11 @@
+{"step": 100475, "life": 43, "home_steps": 0, "drift": 0.11170260216594302, "seconds": 698.5}
+{"step": 200376, "life": 82, "home_steps": 0, "drift": 0.14272189145119066, "seconds": 1514.0}
+{"step": 302180, "life": 127, "home_steps": 0, "drift": 0.15335670768084367, "seconds": 2331.5}
+{"step": 402816, "life": 167, "home_steps": 0, "drift": 0.17873241978117027, "seconds": 3289.2}
+{"step": 502722, "life": 213, "home_steps": 0, "drift": 0.19524244466743368, "seconds": 4239.8}
+{"step": 600271, "life": 259, "home_steps": 0, "drift": 0.21367511104603576, "seconds": 5970.1}
+{"step": 702445, "life": 299, "home_steps": 0, "drift": 0.23382554724057464, "seconds": 7592.5}
+{"step": 801122, "life": 341, "home_steps": 0, "drift": 0.22743531974472436, "seconds": 9043.4}
+{"step": 901274, "life": 379, "home_steps": 0, "drift": 0.2500195899939605, "seconds": 9956.0}
+{"step": 1000000, "life": 420, "home_steps": 0, "drift": 0.2645177387044607, "seconds": 11572.9}
+trained SLOW 6 1000000 B250

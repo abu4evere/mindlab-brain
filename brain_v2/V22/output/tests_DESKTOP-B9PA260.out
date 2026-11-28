@@ -1,0 +1,134 @@
+tested SHAM-GOAL 13 test
+done T SHAM-GOAL 13
+tedone R GUIDE-REFLEX 13
+
+done U SHAM-GOAL 13
+ B M2e RMS 13done B G2 RMS 13
+
+done P GOAL 13
+3
+done B L2 GOAL 13
+ddone B M2e GOAL 13done B G2 GOAL 13
+
+done P GOAL-NOFLOOR 13
+3
+ddone B M2e GOAL-NOFLOOR 13done B G2 GOAL-NOFLOOR 13
+
+done B L2 FT-NOGOAL 13
+13
+done B R2 FT-NOGOAL 13
+done B R5d FT-NOGOAL 13
+done B M2 FT-NOGOAL 13
+done B M2e FT-NOGOAL 13
+done B G2 FT-NOGOAL 13
+done P SHAM-GOAL 13
+3
+
+done B R2 SHAM-GOAL 13
+done B R5d SHAM-GOAL 13
+done B M2 SHAM-GOAL 13
+done B M2e SHAM-GOAL 13
+done B G2 SHAM-GOAL 13
+tested GOAL 14 test
+donetested GOAL-tested FT-NOGOAL 14 unseen
+done U tested SHAM-GOAL 14 unseen
+done U SHAM-GOAL 14
+ M2 RMS 14
+done B M2e RMS 14
+done B G2 RMS 14
+done P GOAL 14
+4
+done B L2 GOAL 14
+done B R5d GOAL 14
+done B M2e GOAL 14done B G2 GOAL 14
+
+done P GOAL-NOFLOOR 14
+4
+done B R5d GOAL-NOFLOOR 14
+done B M2 GOAL-NOFLOOR 14
+done B M2e GOAL-NOFLOOR 14
+done B G2 GOAL-NOFLOOR 14
+done B A5s GOAL-NOFLOOR 14
+done B L2 FT-NOGOAL 14
+done B R5d FT-NOGOAL 14
+done B M2e FT-NOGOAL 14done B G2 FT-NOGOAL 14
+
+done B L2 SHAM-GOAL 14
+
+done B R2 SHAM-GOAL 14
+done B R5d SHAM-GOAL 14
+done B M2 SHAM-GOAL 14
+done B M2e SHAM-GOAL 14
+done B G2 SHAM-GOAL 14
+tested SHAM-GOAL 15 testtested GOAL-NOFLOOR 15done R GUIDE-REFLEX 15
+en
+done U SHAM-GOAL 15
+ 15
+done B M2 RMS 15
+done B M2e RMS 15
+done B G2 RMS 15
+done B L2 GOAL 15
+
+done B G2 GOAL 15
+
+done B A5s GOAL 15done B L2 GOAL-NOFLOOR 15
+done B R5d GOAL-NOFLOOR 15
+done B M2 GOAL-NOFLOOR 15
+done B M2e GOAL-NOFLOOR 15
+done B G2 GOAL-NOFLOOR 15
+done B A5s GOAL-NOFLOdone B L2 FT-NOGOAL 15
+done B R5d FT-NOGOAL 15
+done B M2 FT-NOGOAL 15
+done B G2 FT-NOGOAL 15
+
+done B A5s FT-NOGOAL done B L2 SHAM-GOAL 15
+done B R5d SHAM-GOAL 15
+done B M2e SHAM-GOAL 15done B G2 SHAM-GOAL 15
+
+done B A5s SHAM-GOAL 15
+ T GOAL 16
+tested GOAL-NOFLOOR 16 test
+done T GOAL-NOFLOOR 16
+tested FT-NOGOAL 16 test
+done T FT-NOGOAL 16
+tested SHAM-GOAL 16 test
+done T SHAM-GOAL 16
+tested GOAL-ABLATE 16 test
+done T GOAL-ABLATE 16
+tested GOAL 16 unseen
+done U GOAL 16
+tested GOAL-NOFLOOR 16 unseen
+done U GOAL-NOFLOOR 16
+tested FT-NOGOAL 16 unseen
+done U FT-NOGOAL 16
+tested SHAM-GOAL 16 unseen
+done U SHAM-GOAL 16
+done R GUIDE-REFLEX 16
+done R NO-GUIDE 16
+done P RMS 16
+done B L2 RMS 16
+done B R5d RMS 16
+done B M2e RMS 16done B G2 RMS 16
+
+done B A5s RMS 1done B L2 GOAL 16
+done B R5d GOAL 16
+done B M2 GOAL 16
+done B M2e GOAL 16
+done B G2 GOAL 16
+done B A5s GOAL 16
+16
+done B L2 GOAL-NOFLOOR 16
+done B R5d GOAL-NOFLOOR 16
+done B M2 GOAL-NOFLOOR 16
+done B M2e GOAL-NOFLOOR 16
+done B G2 GOAL-NOFLOOR 16
+done B A5s GOAL-NOFLOdone B L2 FT-NOGOAL 16
+AL 16
+
+done B M2e FT-NOGOAL 16done B G2 FT-NOGOAL 16
+
+done B A5s FT-NOGOAL done B L2 SHAM-GOAL 16
+done B R5d SHAM-GOAL 16
+done B M2e SHAM-GOAL 16done B G2 SHAM-GOAL 16
+
+done B A5s SHAM-GOAL 16

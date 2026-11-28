@@ -1,0 +1,25 @@
+[
+ {
+  "cpu": "AMD EPYC 7742 64-Core Processor",
+  "machine": "x86_64",
+  "python": "3.14.10",
+  "numpy": "2.5.3",
+  "env": {
+   "OPENBLAS_CORETYPE": "Zen",
+   "NPY_DISABLE_CPU_FEATURES": "AVX512_SPR AVX512_ICL X86_V4",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "cpu_dispatch": [
+   "X86_V3",
+   "X86_V4",
+   "AVX512_ICL",
+   "AVX512_SPR"
+  ],
+  "targets_in_use": [
+   "X86_V3",
+   "baseline(X86_V2)"
+  ],
+  "avx512": false,
+  "time": "2026-11-24 10:14:34"
+ }
+]

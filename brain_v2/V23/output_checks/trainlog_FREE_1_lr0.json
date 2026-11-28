@@ -1,0 +1,1 @@
+{"log": [{"step": 1500, "life": 4, "home_steps": 0, "drift": 0.0, "seconds": 7.7}], "machine": {"platform": "Windows-10-10.0.19045-SP0", "python": "3.12.10", "numpy": "2.5.3", "node": "DESKTOP-B9PA260"}, "world": "B1"}

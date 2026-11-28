@@ -1,0 +1,51 @@
+2026-11-24 06:21 checks passed; queue started (8 slots, jobs_gcp.txt)
+2026-11-24 06:21 start RM 12
+2026-11-24 07:18 start RV 12
+2026-11-24 07:18 start RMX 12
+2026-11-24 07:22 start RE5 12
+2026-11-24 07:44 start HR 12
+2026-11-24 08:03 start RM 13
+2026-11-24 08:07 start RV 13
+2026-11-24 15:14 start RMX 13
+2026-11-25 00:12 done RV 12 (exit 0)
+2026-11-25 00:12 start RE5 13
+2026-11-25 00:51 done RMX 12 (exit 0)
+2026-11-25 00:51 start HR 13
+2026-11-25 01:00 done RV 13 (exit 0)
+2026-11-25 01:00 start RM 14
+2026-11-25 02:24 done RM 12 (exit 0)
+2026-11-25 02:24 done RE5 12 (exit 0)
+2026-11-25 02:24 start RV 14
+2026-11-25 02:24 start RMX 14
+2026-11-25 03:37 done HR 12 (exit 0)
+2026-11-25 03:37 start RE5 14
+2026-11-25 04:20 done RM 13 (exit 0)
+2026-11-25 04:20 start HR 14
+2026-11-25 08:35 done RMX 13 (exit 0)
+2026-11-25 08:35 start RM 15
+2026-11-25 18:30 done RE5 13 (exit 0)
+2026-11-25 18:30 start RV 15
+2026-11-25 18:34 done RV 14 (exit 0)
+2026-11-25 18:34 start RMX 15
+2026-11-25 19:55 done RMX 14 (exit 0)
+2026-11-25 19:55 start RE5 15
+2026-11-25 20:06 done RM 14 (exit 0)
+2026-11-25 20:06 start HR 15
+2026-11-25 21:01 done HR 13 (exit 0)
+2026-11-25 21:01 start RM 16
+2026-11-25 22:35 done HR 14 (exit 0)
+2026-11-25 22:35 start RV 16
+2026-11-25 22:43 done RE5 14 (exit 0)
+2026-11-25 22:43 start RMX 16
+2026-11-26 04:33 done RM 15 (exit 0)
+2026-11-26 04:33 start RE5 16
+2026-11-26 10:27 done RMX 15 (exit 0)
+2026-11-26 10:27 start HR 16
+2026-11-26 11:01 done RV 15 (exit 0)
+2026-11-26 14:37 done RE5 15 (exit 0)
+2026-11-26 15:18 done HR 15 (exit 0)
+2026-11-26 15:23 done RV 16 (exit 0)
+2026-11-26 15:32 done RM 16 (exit 0)
+2026-11-26 15:58 done RMX 16 (exit 0)
+2026-11-26 20:05 done RE5 16 (exit 0)
+2026-11-27 00:15 queue finished

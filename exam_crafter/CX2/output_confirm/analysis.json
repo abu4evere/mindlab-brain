@@ -1,0 +1,277 @@
+{
+ "learn": {
+  "lives": 16109,
+  "steps": 3000056,
+  "score": 1.498,
+  "score_ci95": [
+   1.489,
+   1.507
+  ],
+  "rates": {
+   "collect_coal": 0.0,
+   "collect_diamond": 0.0,
+   "collect_drink": 91.73,
+   "collect_iron": 0.0,
+   "collect_sapling": 0.0,
+   "collect_stone": 0.0,
+   "collect_wood": 87.6,
+   "defeat_skeleton": 5.67,
+   "defeat_zombie": 18.91,
+   "eat_cow": 15.47,
+   "eat_plant": 0.0,
+   "make_iron_pickaxe": 0.0,
+   "make_iron_sword": 0.0,
+   "make_stone_pickaxe": 0.0,
+   "make_stone_sword": 0.0,
+   "make_wood_pickaxe": 0.0,
+   "make_wood_sword": 0.0,
+   "place_furnace": 0.0,
+   "place_plant": 0.0,
+   "place_stone": 0.0,
+   "place_table": 0.0,
+   "wake_up": 30.16
+  },
+  "length_mean": 186.2,
+  "length_median": 184.0,
+  "ended_by_time": 0,
+  "action_share": {
+   "move": 0.4471,
+   "do": 0.5135,
+   "sleep": 0.0394,
+   "other": 0.0
+  },
+  "drinks_per_life": 84.17,
+  "cows_per_life": 0.256,
+  "cells_mean": 65.5,
+  "reachable_rates": {
+   "collect_drink": 91.73,
+   "eat_cow": 15.47,
+   "eat_plant": 0.0,
+   "wake_up": 30.16
+  },
+  "water_ranked_first_share": 0.5666,
+  "water_ranked_first_step": 52.7,
+  "cow_ranked_first_share": 0.1014,
+  "cow_ranked_first_step": 73.9,
+  "bouts_per_life": 22.42,
+  "bout_hurt_per_life": 3.376
+ },
+ "named": {
+  "lives": 15809,
+  "steps": 3000151,
+  "score": 0.598,
+  "score_ci95": [
+   0.589,
+   0.606
+  ],
+  "rates": {
+   "collect_coal": 0.0,
+   "collect_diamond": 0.0,
+   "collect_drink": 93.21,
+   "collect_iron": 0.0,
+   "collect_sapling": 0.0,
+   "collect_stone": 0.0,
+   "collect_wood": 0.41,
+   "defeat_skeleton": 0.04,
+   "defeat_zombie": 0.16,
+   "eat_cow": 22.92,
+   "eat_plant": 0.0,
+   "make_iron_pickaxe": 0.0,
+   "make_iron_sword": 0.0,
+   "make_stone_pickaxe": 0.0,
+   "make_stone_sword": 0.0,
+   "make_wood_pickaxe": 0.0,
+   "make_wood_sword": 0.0,
+   "place_furnace": 0.0,
+   "place_plant": 0.0,
+   "place_stone": 0.0,
+   "place_table": 0.0,
+   "wake_up": 6.76
+  },
+  "length_mean": 189.8,
+  "length_median": 184.0,
+  "ended_by_time": 0,
+  "action_share": {
+   "move": 0.2207,
+   "do": 0.7735,
+   "sleep": 0.0058,
+   "other": 0.0
+  },
+  "drinks_per_life": 144.08,
+  "cows_per_life": 0.34,
+  "cells_mean": 36.1,
+  "reachable_rates": {
+   "collect_drink": 93.21,
+   "eat_cow": 22.92,
+   "eat_plant": 0.0,
+   "wake_up": 6.76
+  },
+  "water_ranked_first_share": 0.5947,
+  "water_ranked_first_step": 49.0,
+  "cow_ranked_first_share": 0.1598,
+  "cow_ranked_first_step": 85.8,
+  "bouts_per_life": 32.09,
+  "bout_hurt_per_life": 4.636
+ },
+ "blind": {
+  "lives": 17629,
+  "steps": 3000086,
+  "score": 1.052,
+  "score_ci95": [
+   1.042,
+   1.063
+  ],
+  "rates": {
+   "collect_coal": 0.0,
+   "collect_diamond": 0.0,
+   "collect_drink": 55.79,
+   "collect_iron": 0.0,
+   "collect_sapling": 0.0,
+   "collect_stone": 0.0,
+   "collect_wood": 46.38,
+   "defeat_skeleton": 1.82,
+   "defeat_zombie": 5.42,
+   "eat_cow": 6.19,
+   "eat_plant": 0.0,
+   "make_iron_pickaxe": 0.0,
+   "make_iron_sword": 0.0,
+   "make_stone_pickaxe": 0.0,
+   "make_stone_sword": 0.0,
+   "make_wood_pickaxe": 0.0,
+   "make_wood_sword": 0.0,
+   "place_furnace": 0.0,
+   "place_plant": 0.0,
+   "place_stone": 0.0,
+   "place_table": 0.0,
+   "wake_up": 20.12
+  },
+  "length_mean": 170.2,
+  "length_median": 166.0,
+  "ended_by_time": 0,
+  "action_share": {
+   "move": 0.3168,
+   "do": 0.6444,
+   "sleep": 0.0388,
+   "other": 0.0
+  },
+  "drinks_per_life": 61.29,
+  "cows_per_life": 0.065,
+  "cells_mean": 17.0,
+  "reachable_rates": {
+   "collect_drink": 55.79,
+   "eat_cow": 6.19,
+   "eat_plant": 0.0,
+   "wake_up": 20.12
+  },
+  "water_ranked_first_share": 0.3001,
+  "water_ranked_first_step": 86.3,
+  "cow_ranked_first_share": 0.018,
+  "cow_ranked_first_step": 74.4,
+  "bouts_per_life": 23.85,
+  "bout_hurt_per_life": 2.581
+ },
+ "random5p": {
+  "lives": 16465,
+  "steps": 3000052,
+  "score": 1.473,
+  "score_ci95": [
+   1.463,
+   1.483
+  ],
+  "rates": {
+   "collect_coal": 0.0,
+   "collect_diamond": 0.0,
+   "collect_drink": 37.83,
+   "collect_iron": 0.0,
+   "collect_sapling": 0.0,
+   "collect_stone": 0.0,
+   "collect_wood": 73.51,
+   "defeat_skeleton": 0.68,
+   "defeat_zombie": 45.45,
+   "eat_cow": 19.14,
+   "eat_plant": 0.0,
+   "make_iron_pickaxe": 0.0,
+   "make_iron_sword": 0.0,
+   "make_stone_pickaxe": 0.0,
+   "make_stone_sword": 0.0,
+   "make_wood_pickaxe": 0.0,
+   "make_wood_sword": 0.0,
+   "place_furnace": 0.0,
+   "place_plant": 0.0,
+   "place_stone": 0.0,
+   "place_table": 0.0,
+   "wake_up": 97.42
+  },
+  "length_mean": 182.2,
+  "length_median": 178.0,
+  "ended_by_time": 0,
+  "action_share": {
+   "move": 0.7228,
+   "do": 0.0944,
+   "sleep": 0.1828,
+   "other": 0.0
+  },
+  "drinks_per_life": 2.32,
+  "cows_per_life": 0.207,
+  "cells_mean": 42.4,
+  "reachable_rates": {
+   "collect_drink": 37.83,
+   "eat_cow": 19.14,
+   "eat_plant": 0.0,
+   "wake_up": 97.42
+  },
+  "water_ranked_first_share": 0.3681,
+  "water_ranked_first_step": 92.8,
+  "cow_ranked_first_share": 0.1687,
+  "cow_ranked_first_step": 102.0,
+  "bouts_per_life": 7.51,
+  "bout_hurt_per_life": 1.196
+ },
+ "comparisons": [
+  {
+   "a": "learn",
+   "b": "random5p",
+   "what": "PRIMARY: learned meanings vs random choices (same hand, same tables)",
+   "difference": 0.025,
+   "ci95": [
+    0.012,
+    0.038
+   ],
+   "reading": "a above b"
+  },
+  {
+   "a": "learn",
+   "b": "blind",
+   "what": "do the learned meanings matter for the same brain and hand?",
+   "difference": 0.446,
+   "ci95": [
+    0.433,
+    0.46
+   ],
+   "reading": "a above b"
+  },
+  {
+   "a": "learn",
+   "b": "named",
+   "what": "learned vs told meanings ('close' only if named - random5p > 0 and lower bound > -0.10)",
+   "difference": 0.9,
+   "ci95": [
+    0.888,
+    0.913
+   ],
+   "reading": "a above b",
+   "close": false
+  },
+  {
+   "a": "named",
+   "b": "random5p",
+   "what": "told meanings vs random (the condition for reading 'close')",
+   "difference": -0.875,
+   "ci95": [
+    -0.889,
+    -0.862
+   ],
+   "reading": "a below b"
+  }
+ ]
+}

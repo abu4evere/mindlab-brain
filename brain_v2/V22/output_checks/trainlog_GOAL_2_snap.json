@@ -1,0 +1,1 @@
+{"log": [{"step": 3000, "life": 2, "Wg_norm": 0.0, "G_norm": 0.0, "critic_loss": 0.18458644959615284, "chains_last_life": 0, "lifespan_last_life": 81, "seconds": 12.0}], "machine": {"platform": "Windows-10-10.0.19045-SP0", "python": "3.12.10", "numpy": "2.5.3", "node": "DESKTOP-B9PA260"}}

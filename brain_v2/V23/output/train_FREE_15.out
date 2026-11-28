@@ -1,0 +1,11 @@
+{"step": 100648, "life": 36, "home_steps": 0, "drift": 0.18840040080909212, "seconds": 701.2}
+{"step": 200942, "life": 71, "home_steps": 0, "drift": 0.285419387994036, "seconds": 1584.2}
+{"step": 301416, "life": 107, "home_steps": 0, "drift": 0.3655948952035163, "seconds": 2455.5}
+{"step": 401251, "life": 143, "home_steps": 0, "drift": 0.4021726105821868, "seconds": 3435.8}
+{"step": 502783, "life": 180, "home_steps": 0, "drift": 0.4364674265187757, "seconds": 4387.5}
+{"step": 602013, "life": 217, "home_steps": 0, "drift": 0.514689569379452, "seconds": 6140.8}
+{"step": 702829, "life": 252, "home_steps": 0, "drift": 0.5639061129152618, "seconds": 7792.4}
+{"step": 800678, "life": 287, "home_steps": 0, "drift": 0.6142401057478132, "seconds": 9235.6}
+{"step": 901668, "life": 322, "home_steps": 0, "drift": 0.654934386867395, "seconds": 10166.5}
+{"step": 1000000, "life": 360, "home_steps": 0, "drift": 0.6975020339441168, "seconds": 11898.0}
+trained FREE 15 1000000 B250
