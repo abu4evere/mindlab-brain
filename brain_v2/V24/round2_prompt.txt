@@ -1,0 +1,16 @@
+Round-table, round 2 (Mind Lab V2-4, "forget the right things"). Round 1 (GPT 94%, Gemini 91%, DeepSeek 72%) agreed: distillation to pi_old/v_old (not CLEAR, not critic-only); keep B250; keep NOISE as a diagnostic with the gate unchanged; one dose (1 consolidation update per B update), no second level. Split or new points, and how I propose to settle them:
+
+A. Tag: GPT and DeepSeek surprise (|TD error|), Gemini danger (|TD| overweights routine meals). Proposal: surprise, by majority; report what share of the top-10% tagged states are meals, reflex-overridden steps and low-energy states, so Gemini's worry is checked, not assumed.
+
+B. Primary (GPT, Gemini: a frozen brain could pass "not worse than FREE"). Proposal: two separate, pre-named conclusions per new arm.
+  B1 "keeps learning without losing" (the study's YES): B survival arm - FROZEN lower end > 0 AND no home loss (Bob Profile no test lower end below -0.05; home survival arm - FROZEN lower end > -0.03). This is V2-3's primary unchanged.
+  B2 "protects without blocking" (reported, never called lifelong learning): no home loss AND B survival arm - FREE lower end > -0.03 AND B survival arm - FROZEN mean > 0.
+  Multiplicity (GPT): two arms (SLEEP, SLEEP-TAG) are tested, so their primary intervals are 97.5% (Bonferroni); the tag comparison stays 95% as a secondary.
+
+C. Store coverage (GPT, Gemini): the store is stratified so at least 25% of its 20,000 states are steps where a reflex overrode the move or energy was below the hunger line (the R2/A5s situations); same store for every sleep arm; its make-up reported.
+
+D. Added measures: policy retention on 2,000 independent home states not in the store (mean KL(pi_old || pi_now)) for every arm incl. FREE and SLOW; consolidation gradient norms, policy divergence, and the backlog of owed updates per sleep, logged; SHAM permutation seed fixed (20261203); a check that a store recorded from the current weights mid-learning gives a near-zero consolidation gradient (DeepSeek).
+
+E. Claim wording (GPT): "selective consolidation"; the notebook never deletes; the sleep timing is not tested (no timing-matched control), so no claim that sleep itself helps.
+
+Please reply briefly (under 250 words): do you accept A-E as written? Any objection that should block freezing, and what exactly to change? End with your confidence (%) that the plan as revised is sound.
