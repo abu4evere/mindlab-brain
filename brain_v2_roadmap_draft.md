@@ -137,3 +137,6 @@ Later (Brain v3): a growing brain; temporal abstraction (reusable action sequenc
 
 ## Correction (27 Nov 2026, appended; nothing above rewritten)
 The walker in BV1, CW1 and CW2 (RMS) is W3n's **DriveVIN**, not MoveVIN as written above (MoveVIN is W3p's MBb). V2-2's plan uses DriveVIN's reward map (r = W0 x + s Ws x + f Wf x + c Wc x + b).
+
+## Review with the creator (28 Nov 2026, 13:35 EST)
+Status: V2-1 win; V2-2 and V2-3 negative; V2-4 "forget the right things" (sleep consolidation, the creator's question) running instead of Fear. The assistant's reading: both negatives share one shape (a new part or new learning bolted onto a frozen adult brain), and proposed (B) a new childhood with the new parts built in, versus (A) keep adding parts to the adult brain. **The creator's decision:** "I think yes we gotta wait till v2-4 to finish then based on its result we will decide". So: no new Brain v2 study until V2-4's findings are final; then A or B is chosen with the creator.
