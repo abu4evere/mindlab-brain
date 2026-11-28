@@ -1,7 +1,8 @@
 # V2-4 Forget the right things: selective consolidation in sleep, with importance tags (Brain v2, step 4)
 
-**Status: revised after the council (28 Nov 2026, EST; `roundtable_v24_2026-11-28.md`: GPT 96%, Gemini 94%, DeepSeek
-78%, no blocking objection); awaiting the creator's sign-off before it is frozen and built.** The draft sent to the
+**Status: FROZEN 28 Nov 2026, 10:45 am EST, signed off by the creator in chat ("Yes, sign off V2-4"), after the council
+(`roundtable_v24_2026-11-28.md`: GPT 96%, Gemini 94%, DeepSeek 78%, no blocking objection). Any change from here is a
+written amendment made before the data it touches.** The draft sent to the
 council is `questions_draft.md`. What this tests is selective consolidation: the notebook never deletes anything, and
 the sleep timing is not tested (no timing-matched control), so no claim is made that sleep itself helps.
 
