@@ -1,0 +1,41 @@
+FAILED train FREE 2
+FAILED train FREE 3
+FAILED train FREE 9
+FAILED train FREE 5
+FAILED train FREE 4
+FAILED train FREE 10
+FAILED train FREE 6
+FAILED train FREE 1
+FAILED train FREE 7
+FAILED train FREE 8
+FAILED train FREE 11
+done SLOW 2
+done FREE 16
+done SLOW 4
+skipped SLOW 9 (runs elsewhere)
+skipped SLOW 10 (runs elsewhere)
+skipped SLOW 11 (runs elsewhere)
+skipped SLOW 12 (runs elsewhere)
+skipped SLOW 13 (runs elsewhere)
+skipped SLOW 14 (runs elsewhere)
+skipped SLOW 15 (runs elsewhere)
+skipped SLOW 16 (runs elsewhere)
+done FREE 12
+done SLOW 6
+done SLOW 1
+done SLOW 5
+skipped ANCHOR 5 (runs elsewhere)
+skipped ANCHOR 6 (runs elsewhere)
+skipped ANCHOR 7 (runs elsewhere)
+skipped ANCHOR 8 (runs elsewhere)
+done FREE 14
+done SLOW 3
+done FREE 13
+done FREE 15
+done SLOW 7
+done SLOW 8
+done ANCHOR 2
+done ANCHOR 1
+done ANCHOR 4
+done ANCHOR 3
+all finished
