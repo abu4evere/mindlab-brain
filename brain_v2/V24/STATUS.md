@@ -21,3 +21,6 @@ The second computer's share (`jobs_pc.txt`, 47 runs) is queued on the VMs, split
 12-16) and `jobs_extra_oracle.txt` (NOISE20/76 for seeds 1-11: 22 runs; Oracle holds RM_CS 1-11). `after_main.sh`
 waits for each machine's own "all finished" in `output/main_jobs.log`, then runs its extra list (log:
 `output/extra_jobs.log`, ending "all finished"). Every output is gathered to the laptop before the analysis.
+
+## 28 Nov 2026, 19:35 EST: rebalanced
+Oracle finished its main share (21 nets); 19 of Google's 25 extra runs moved to Oracle (`jobs_moved_oracle.txt`: the three arms for seeds 14-16 and NOISE20/76 for 12-16; log `output/moved_jobs.log`; Oracle has every RM_CS walker). Google keeps the three arms for seeds 12-13; the moved runs carry `output/skip_*` files there so they never run twice. Expected finish: about 2-3 am EST, 29 Nov.
