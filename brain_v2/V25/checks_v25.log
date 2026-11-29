@@ -1,0 +1,16 @@
+V2-5 checks before data (2026-11-29 10:53 EST, the laptop: Windows-10-10.0.19045-SP0 3.14.7 numpy 2.5.3)
+
+1. Zero check: PASS. With the things off and no goal (CHILD-NOGOAL code path, V25World, GoalVIN), the new code's
+   childhood of seed 1 equals the original code path (cw2.configure + w3m.train_staged, plain DriveVIN, things off) on
+   this machine bit for bit: the first two log lines identical (steps 9694 and 26367, lives, survivors, last lifespan,
+   the three weight norms to every digit) (output_zero/ZERO_1.log vs ORIG_1.log). Against W3r's own RM_1.log (trained
+   on a cloud VM) the counts are identical and the norms agree to about 1e-16 (the machine, as recorded before).
+   The recipe's settings were confirmed: run RM, fade 2.4M, steps 4M, cy_step 2802850 (= RM_1's meta).
+2. Control: PASS. CHILD-NOGOAL with things on (16,448 steps): every goal weight (G0, Gs, Gf, Gc, Wg) still exactly 0;
+   CHILD-GOAL's goal weights moved (sum of |w| 0.538 after ~60k steps): the goal part receives learning.
+3. Goal and sham rules: V2-2's Goal class and best_target, unchanged (checks_v22: All PASS 22/22).
+4. Determinism and resume: PASS. CHILD-GOAL seed 1 run straight (output_chk/STRAIGHT_1.log) and run in two pieces
+   with a resume (output_smoke/SMOKE_1.log): the first three log lines (to step 44,960) identical.
+Smoke run (seed 1, CHILD-GOAL, ~38k steps; not study data): 49 lives, hand acts in 39, joins in 2, goal active in 2;
+about 130 walker steps per second on the laptop (4M steps ~ 8.5 h here).
+Analysis script analyse_v25.py smoke-tested on synthetic files (scratchpad, not study data): runs end to end.
