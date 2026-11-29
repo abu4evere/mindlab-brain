@@ -143,3 +143,6 @@ Status: V2-1 win; V2-2 and V2-3 negative; V2-4 "forget the right things" (sleep 
 
 ## V2-4 result (29 Nov 2026, 04:35 EST)
 **NEGATIVE** (tag V24-done; blind recompute agrees). Sleep consolidation from a notebook of the old walker's choices kept the old abilities almost perfectly (home-choice change KL 0.008 against 0.56 for free learning; R2 and A5s restored; SLEEP-TAG passes the no-loss gate, the first adult-learning arm in Brain v2 to do so) but gained nothing in the new world (SLEEP-TAG B − FROZEN −0.004 [−0.046, +0.030]); the tags did not matter. Third Brain v2 negative (V2-2, V2-3, V2-4): unprotected adult learning loses old abilities, protected adult learning learns nothing new. The A-or-B choice now goes to the creator.
+
+## The creator's decision (29 Nov 2026, 09:52 EST)
+"ok lets go with B": a new childhood with the new parts built in from the start, instead of adding parts to the adult brain. Next: a draft plan, the round-table council, the creator's sign-off, then the runs (before the credits end, about 19-20 Dec).
