@@ -81,3 +81,29 @@ childhood world makes a different walker; the profile can move either way).
 ## Compute and timing
 48 childhoods of 4M steps plus tests and the Bob Profile, on Oracle (16 threads) and Google (8); about 2-3 days by
 earlier run times, well before the cloud credits end (about 19-20 Dec). Every result downloaded before about 15 Dec.
+
+---------------------------------------------------------------------------------------------------------------------
+# PROPOSED FINAL PLAN (after the round-table, `roundtable_v25_2026-11-29.md`); becomes `questions.md` (tag V25-frozen)
+# only after the creator's explicit yes
+
+Everything above stays as the record. Changes from the draft, all from the council:
+1. **Goal layer first, isolated** in CW2's world (4/4); a varied childhood is a later study (V2-6).
+2. **g exactly as V2-2** (experienced goal value / (2 x MEAL), capped at 1); **no hunger scaling** (4/4: the walker's
+   hunger level s already multiplies the Ws lens, so hunger-gated goal use can be learned). CHILD-NOGOAL: goal channel
+   empty and g = 0. CHILD-SHAM: the distance-matched wrong place **with the same g** (as V2-2).
+3. **Two test-only ablations** of CHILD-GOAL's walker: **ABLATE-ALL** (goal channel and g = 0; V2-2's GOAL-ABLATE, so
+   the numbers compare) and **ABLATE-PLACE** (goal channel 0, g kept; GPT, Gemini).
+4. **Readings:** "learned to use the goal" needs the primary (CHILD-GOAL − CHILD-NOGOAL lower end above 0) AND
+   CHILD-GOAL − ABLATE-ALL lower end above 0. "Uses the place information" additionally needs CHILD-GOAL − CHILD-SHAM
+   lower end above 0 (GPT). Success means learned goal pursuit, not goal generation (GPT).
+5. **16 seeds** (4/4). The pilot (seeds 1-2, 400k steps, never reused) only times a run and checks the logs.
+6. **Diagnostics, fixed now (DeepSeek, GPT, Gemini):** per life, steps with g > 0, joins, steps hungry (s > 0); the share
+   of goal-active steps that move closer to the goal, hungry vs fed; drive reward in the 50 steps after goal steps,
+   hungry vs fed; the goal-channel weight norm and its mean gradient size per 100k steps; all at snapshots 1M, 2M,
+   2.4M (the parent leaves), 3M and 4M.
+7. **Named limit (GPT):** the parent (W3's scripted forager, copied every 4th step for the first 2.4M steps) knows
+   nothing of things or goals; the same for every arm. The child's own learning runs on every step throughout.
+8. The new goal weights start at exactly 0 (as V2-2), so every other weight starts as its RMS sibling's (check 1).
+
+Expected (the assistant, after the council): primary about 35%; "learned to use the goal" (primary and ABLATE-ALL)
+about 30%; no-loss gates about 35%. Council: GPT 35%, Gemini 40%, Grok 45-50%, DeepSeek 25-30%.
