@@ -1,1 +1,11 @@
-{"step": 100582, "life": 36, "updates": 1576, "paid": 1576, "owed": 0, "payments": 148, "drift": 0.08374091339098698, "seconds": 1175.9}
+{"step": 100582, "life": 36, "updates": 1576, "paid": 1576, "owed": 0, "payments": 148, "drift": 0.0837409133909869, "seconds": 1269.9}
+{"step": 200273, "life": 74, "updates": 3140, "paid": 3140, "owed": 0, "payments": 296, "drift": 0.11709298429621562, "seconds": 2270.5}
+{"step": 302932, "life": 110, "updates": 4750, "paid": 4750, "owed": 0, "payments": 495, "drift": 0.149652060321097, "seconds": 3476.9}
+{"step": 402966, "life": 145, "updates": 6319, "paid": 6319, "owed": 0, "payments": 659, "drift": 0.16725134424575078, "seconds": 4738.1}
+{"step": 501477, "life": 182, "updates": 7866, "paid": 7866, "owed": 0, "payments": 845, "drift": 0.1897720666986415, "seconds": 5650.5}
+{"step": 602262, "life": 220, "updates": 9449, "paid": 9449, "owed": 0, "payments": 1032, "drift": 0.20706271787101369, "seconds": 6783.8}
+{"step": 701084, "life": 256, "updates": 11000, "paid": 11000, "owed": 0, "payments": 1246, "drift": 0.2248449240435592, "seconds": 7882.7}
+{"step": 800166, "life": 298, "updates": 12559, "paid": 12559, "owed": 0, "payments": 1467, "drift": 0.23793640221510298, "seconds": 9122.6}
+{"step": 902414, "life": 333, "updates": 14162, "paid": 14162, "owed": 0, "payments": 1614, "drift": 0.25608781289564253, "seconds": 10093.1}
+{"step": 1000000, "life": 371, "updates": 15695, "paid": 15695, "owed": 0, "payments": 1826, "drift": 0.26935852445226266, "seconds": 11137.6}
+trained SLEEP-TAG 12 1000000

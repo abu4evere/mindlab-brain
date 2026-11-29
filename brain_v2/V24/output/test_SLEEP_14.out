@@ -1,0 +1,14 @@
+tested B SLEEP 14 
+tested B SLEEP 14 _snap250k
+tested B SLEEP 14 _snap500k
+tested H SLEEP 14 
+tested H SLEEP 14 _snap250k
+tested H SLEEP 14 _snap500k
+bp L2 SLEEP 14
+bp R2 SLEEP 14
+bp R5d SLEEP 14
+bp M2 SLEEP 14
+bp M2e SLEEP 14
+bp G2 SLEEP 14
+bp A2 SLEEP 14
+bp A5s SLEEP 14

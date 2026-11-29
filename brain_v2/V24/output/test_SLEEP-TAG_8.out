@@ -1,0 +1,14 @@
+tested B SLEEP-TAG 8 
+tested B SLEEP-TAG 8 _snap250k
+tested B SLEEP-TAG 8 _snap500k
+tested H SLEEP-TAG 8 
+tested H SLEEP-TAG 8 _snap250k
+tested H SLEEP-TAG 8 _snap500k
+bp L2 SLEEP-TAG 8
+bp R2 SLEEP-TAG 8
+bp R5d SLEEP-TAG 8
+bp M2 SLEEP-TAG 8
+bp M2e SLEEP-TAG 8
+bp G2 SLEEP-TAG 8
+bp A2 SLEEP-TAG 8
+bp A5s SLEEP-TAG 8

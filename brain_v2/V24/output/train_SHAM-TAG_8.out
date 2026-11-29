@@ -1,0 +1,11 @@
+{"step": 100157, "life": 41, "updates": 1574, "paid": 1574, "owed": 0, "payments": 282, "drift": 0.22077650672430826, "seconds": 1258.9}
+{"step": 200283, "life": 77, "updates": 3145, "paid": 3145, "owed": 0, "payments": 610, "drift": 0.2694910578807878, "seconds": 2508.8}
+{"step": 301320, "life": 119, "updates": 4734, "paid": 4734, "owed": 0, "payments": 905, "drift": 0.28917653653935005, "seconds": 3774.6}
+{"step": 400977, "life": 160, "updates": 6301, "paid": 6301, "owed": 0, "payments": 1240, "drift": 0.3221378971288436, "seconds": 5017.0}
+{"step": 502649, "life": 203, "updates": 7900, "paid": 7900, "owed": 0, "payments": 1553, "drift": 0.3630846354753311, "seconds": 6283.1}
+{"step": 600206, "life": 247, "updates": 9436, "paid": 9436, "owed": 0, "payments": 1858, "drift": 0.3585061886804706, "seconds": 7502.6}
+{"step": 701091, "life": 286, "updates": 11020, "paid": 11020, "owed": 0, "payments": 2128, "drift": 0.4114500613275365, "seconds": 8758.6}
+{"step": 801627, "life": 327, "updates": 12600, "paid": 12600, "owed": 0, "payments": 2399, "drift": 0.4286327410697269, "seconds": 10013.1}
+{"step": 901941, "life": 369, "updates": 14176, "paid": 14176, "owed": 0, "payments": 2712, "drift": 0.42490611918546833, "seconds": 11273.1}
+{"step": 1000000, "life": 406, "updates": 15715, "paid": 15715, "owed": 0, "payments": 3015, "drift": 0.4534768251651497, "seconds": 12482.5}
+trained SHAM-TAG 8 1000000

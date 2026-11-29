@@ -1,0 +1,14 @@
+tested B SLEEP-TAG 11 
+tested B SLEEP-TAG 11 _snap250k
+tested B SLEEP-TAG 11 _snap500k
+tested H SLEEP-TAG 11 
+tested H SLEEP-TAG 11 _snap250k
+tested H SLEEP-TAG 11 _snap500k
+bp L2 SLEEP-TAG 11
+bp R2 SLEEP-TAG 11
+bp R5d SLEEP-TAG 11
+bp M2 SLEEP-TAG 11
+bp M2e SLEEP-TAG 11
+bp G2 SLEEP-TAG 11
+bp A2 SLEEP-TAG 11
+bp A5s SLEEP-TAG 11

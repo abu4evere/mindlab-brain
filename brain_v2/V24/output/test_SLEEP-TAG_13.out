@@ -1,0 +1,14 @@
+tested B SLEEP-TAG 13 
+tested B SLEEP-TAG 13 _snap250k
+tested B SLEEP-TAG 13 _snap500k
+tested H SLEEP-TAG 13 
+tested H SLEEP-TAG 13 _snap250k
+tested H SLEEP-TAG 13 _snap500k
+bp L2 SLEEP-TAG 13
+bp R2 SLEEP-TAG 13
+bp R5d SLEEP-TAG 13
+bp M2 SLEEP-TAG 13
+bp M2e SLEEP-TAG 13
+bp G2 SLEEP-TAG 13
+bp A2 SLEEP-TAG 13
+bp A5s SLEEP-TAG 13
