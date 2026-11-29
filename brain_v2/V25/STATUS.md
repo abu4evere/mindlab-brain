@@ -1,0 +1,8 @@
+# V2-5 status (2026-11-29 10:58 EST)
+- Frozen (tag V25-frozen, the creator's sign-off), built, checks 4/4 PASS (checks_v25.log), analysis committed before
+  data, implementation notes A1 (amendment.md).
+- Running: Oracle (ubuntu@129.80.176.86, ~/mindlab/brain_v2/V25, jobs_oracle.txt: 32 childhoods, 16 at once) and
+  Google (mindlab-cloud@35.221.60.73, same path, jobs_google.txt: 16 childhoods, 8 at once). Each job: train (4M
+  steps), CW2 tests, snapshots, home lands, the Bob Profile; logs output/main_jobs.log ("all finished" at the end).
+  Key ~/.ssh/mindlab_cloud. Never edit run_arm.sh while jobs run.
+- Then: gather both machines' output/ and bp_output/ here; python analyse_v25.py; blind recompute; findings; V25-done.
