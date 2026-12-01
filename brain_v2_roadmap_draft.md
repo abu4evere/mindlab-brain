@@ -150,3 +150,19 @@ Status: V2-1 win; V2-2 and V2-3 negative; V2-4 "forget the right things" (sleep 
 ## V2-5 result (1 Dec 2026, tag V25-done): NEGATIVE
 
 A new childhood with V2-2's goal layer grown in from birth (option B): primary chains CHILD-GOAL − CHILD-NOGOAL +0.012 [−0.154, +0.172]; switching the goal input off slightly raised chains (−0.050 [−0.095, −0.005]); goal steps move toward the goal no more than toward a sham place; every arm (control included) lost a little on the Bob Profile (0.53-0.55 vs RMS 0.56), so the new childhood world, not the goal part, costs old abilities; the carry reflex stays (−1.04 chains). Blind recompute agrees exactly. Reading: timing was not the problem; the walker's reward gives the goal no reason to matter. Four negatives (V2-2..V2-5) share this shape. Next step to choose with the creator: make goals matter to the reward, a varied childhood (V2-6), or the smaller signal-learning step first.
+
+## The creator's order after V2-5, the Levin meeting and LevinBot (1 Dec 2026, evening)
+The creator met Dr. Michael Levin (office hours, 1 Dec) and asked how to tell an agent's own goals from goals given
+indirectly. His answer (from the creator's memory; his public writing agrees): no sure test is known yet; test flexible
+goal pursuit by perturbation (obstacles, novel conditions, altered components) and in other spaces and worlds, not only
+ordinary movement. A check of our own data found that the chain's payoff lies outside Bob's time horizon (carry to join:
+median 117 steps with the carry reflex, 203 without; the reward halves about every 23 steps at gamma 0.97), which fits
+the four goal-layer negatives. **The creator: "we will go with this order":**
+1. **V2-6** (running): can the walker learn a new input when it pays, inside its time horizon?
+2. **A, the Levin test** (tests only): perturb each brain in Bob's four spaces (map, body, hands, beliefs), plus
+   conflicting needs, a devaluation test and long detours; place each brain on the goals ladder (levels 1-2).
+3. **B, Bob from his best parts** (W3p's detour planner, W3r's meaning table, V2-1's surprise rule, the reflexes),
+   one childhood, before the cloud credits end (download by about 15 Dec).
+4. **Then, by V2-6's answer:** grow Bob's light cone (care further ahead) and grown goals (levels 3-5), or first fix
+   adult learning (candidate: stress-gated plasticity, from Levin's stress sharing).
+Each study keeps the usual rules: a draft, the council, the creator's sign-off, frozen checks before data.
