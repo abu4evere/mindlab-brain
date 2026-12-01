@@ -146,3 +146,7 @@ Status: V2-1 win; V2-2 and V2-3 negative; V2-4 "forget the right things" (sleep 
 
 ## The creator's decision (29 Nov 2026, 09:52 EST)
 "ok lets go with B": a new childhood with the new parts built in from the start, instead of adding parts to the adult brain. Next: a draft plan, the round-table council, the creator's sign-off, then the runs (before the credits end, about 19-20 Dec).
+
+## V2-5 result (1 Dec 2026, tag V25-done): NEGATIVE
+
+A new childhood with V2-2's goal layer grown in from birth (option B): primary chains CHILD-GOAL − CHILD-NOGOAL +0.012 [−0.154, +0.172]; switching the goal input off slightly raised chains (−0.050 [−0.095, −0.005]); goal steps move toward the goal no more than toward a sham place; every arm (control included) lost a little on the Bob Profile (0.53-0.55 vs RMS 0.56), so the new childhood world, not the goal part, costs old abilities; the carry reflex stays (−1.04 chains). Blind recompute agrees exactly. Reading: timing was not the problem; the walker's reward gives the goal no reason to matter. Four negatives (V2-2..V2-5) share this shape. Next step to choose with the creator: make goals matter to the reward, a varied childhood (V2-6), or the smaller signal-learning step first.
