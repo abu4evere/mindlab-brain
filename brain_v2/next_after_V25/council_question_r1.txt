@@ -1,0 +1,21 @@
+Round-table council, round 1 (Mind Lab, Brain v2; you are one of four advisers: GPT, Gemini, DeepSeek, Grok). Please give an independent, critical opinion; do not just pick the option you think is wanted.
+
+Context: Bob's walker is a small learned brain (a value-iteration planner on a map memory, actor-critic learning, own drive reward) in a survival gridworld with food, a shelter, things, two hands and a station where joining two things makes food (a "chain"). Its body has inborn reflexes (a sleep reflex, a hunger reflex at energy 80, and a scripted "carry reflex" that steers to the station). Its reward is the relief of drives: energy pays only below 150 of 200, and the hunger reflex keeps it fed, so it rarely feels a reward from anything but avoiding hunger.
+
+Four studies in a row failed the same way:
+- V2-2: a goal input (a map layer marking where its own experienced value leads, plus a goal level) added to the adult brain and fine-tuned: not used (goal on minus goal off +0.004 chains per life).
+- V2-3: learning on as an adult in a changed world wore down old abilities without a clear gain.
+- V2-4: protected adult learning (sleep distillation) kept the old abilities but learned nothing new.
+- V2-5 (just finished, 16 seeds, blind recompute agrees): the same goal layer grown in from birth over a 4M-step childhood. Chains: goal minus no-goal +0.012 [-0.154, +0.172]; switching the goal input off at test slightly raised chains (-0.050 [-0.095, -0.005]); on goal steps it moved toward the goal no more often than toward a sham place (about 43%); every arm, the no-goal control included, lost a little on the 8-test ability profile (0.53-0.55 vs 0.56), so the new childhood world, not the goal part, cost old abilities; the scripted carry reflex still makes about 2.5x the chains (1.75 vs 0.71).
+
+The options for the next study:
+1. Make finishing a goal pay off: a change to the walker's reward (for example a reward when a chain completes or when a goal is reached), which every plan so far kept fixed.
+2. A varied childhood: several different worlds during childhood, so that adapting within a life pays off.
+3. A smaller signal-learning step first: a simpler, fast test of whether this learner can learn to use a new input signal at all when the signal predicts reward, before adding more Brain v2 parts.
+
+Questions:
+a. Which option would you choose next, and why? Which would you not choose?
+b. What is the strongest argument against your choice, and how would you guard against it (for example, option 1's risk of hand-writing the behaviour through the reward)?
+c. Your probability that your choice gives a clear positive result.
+d. One concrete design point you would insist on.
+Keep it concise.
