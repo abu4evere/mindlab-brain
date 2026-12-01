@@ -9,3 +9,6 @@
 
 ## 1 Dec 2026, 01:15 EST
 Oracle: all 32 jobs done, 0 failures; outputs copied to the laptop (output/, bp_output/; job log main_jobs_oracle.log). Google: 8 of 16 done, the rest finishing. Next steps: ACL docs/HANDOFF_2026-12-01.md.
+
+## 1 Dec 2026, 04:10 EST
+Google finished (16/16, 0 failures); outputs merged (job log main_jobs_google.log); frozen analysis run; blind recompute agrees exactly; findings.md written; tag V25-done. Result: NEGATIVE (see findings.md).
