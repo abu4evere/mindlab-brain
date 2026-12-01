@@ -1,0 +1,43 @@
+4 the reward is R3.reward('D3', ...) only: PASS 
+1a zero check seed 1 land 950001 SIGNAL: PASS (287 steps)
+1a zero check seed 1 land 950001 SHAM: PASS (287 steps)
+1a zero check seed 1 land 950001 NO-SIGNAL: PASS (287 steps)
+1a zero check seed 1 land 950001 FOODMARK: PASS (287 steps)
+1a zero check seed 1 land 950002 SIGNAL: PASS (2933 steps)
+1a zero check seed 1 land 950002 SHAM: PASS (2933 steps)
+1a zero check seed 1 land 950002 NO-SIGNAL: PASS (2933 steps)
+1a zero check seed 1 land 950002 FOODMARK: PASS (2933 steps)
+1a zero check seed 2 land 950001 SIGNAL: PASS (2873 steps)
+1a zero check seed 2 land 950001 SHAM: PASS (2873 steps)
+1a zero check seed 2 land 950001 NO-SIGNAL: PASS (2873 steps)
+1a zero check seed 2 land 950001 FOODMARK: PASS (2873 steps)
+1a zero check seed 2 land 950002 SIGNAL: PASS (2886 steps)
+1a zero check seed 2 land 950002 SHAM: PASS (2886 steps)
+1a zero check seed 2 land 950002 NO-SIGNAL: PASS (2886 steps)
+1a zero check seed 2 land 950002 FOODMARK: PASS (2886 steps)
+{"step": 3000, "life": 2, "Wg_norm": 0.0, "G_norm": 0.0, "critic_loss": 0.24059205033231582, "chains_last_life": 0, "lifespan_last_life": 95, "seconds": 29.7}
+trained FT-NOGOAL 2 3000
+{"step": 3000, "life": 2, "Wg_norm": 0.0, "G_norm": 0.0, "critic_loss": 0.24059205033231582, "flash_meals_per_1000": 0.0, "flash_eaten_share": 0.0, "deaths_share": 0.0, "lives": 2, "seconds": 23.9}
+trained NO-SIGNAL 2 3000
+1b NO-SIGNAL fine-tuning (no flash, line 80) = V2-2's FT-NOGOAL bit for bit: PASS 
+1c flash on, new weights 0: SIGNAL = SHAM = NO-SIGNAL step for step (seed 1, land 950001): PASS (flashes 20, marked steps 1032; FOODMARK differs: True)
+1c flash on, new weights 0: SIGNAL = SHAM = NO-SIGNAL step for step (seed 2, land 950002): PASS (flashes 20, marked steps 890; FOODMARK differs: True)
+2a flash food: gaps 100-200, distance 8-14 on an allowed cell, lifetime, one meal, no regrowth: PASS (98 flashes, ends {'eaten': 29, 'expired': 67, 'absorbed': 0}; problems [])
+2b the sham cell: same path distance, never the flash's cell or a food cell: PASS 
+2c FOODMARK changes only the food channel at the flash cell (memory, levels untouched): PASS (40 states)
+2d the hunger reflex starts at 20 (W3n's Body, hunger on): PASS (H_LINE 20.0, hunger True)
+{"step": 1500, "life": 1, "Wg_norm": 0.006056504924214127, "G_norm": 0.00048334005341431807, "critic_loss": 0.16174704411943264, "flash_meals_per_1000": 1.9157088122605364, "flash_eaten_share": 0.3, "deaths_share": 0.0, "lives": 1, "seconds": 8.7}
+trained SIGNAL 2 1500
+{"step": 4330, "life": 2, "Wg_norm": 0.007612392362386146, "G_norm": 0.0008025806388432533, "critic_loss": 0.2953412963454997, "flash_meals_per_1000": 2.6666666666666665, "flash_eaten_share": 0.42105263157894735, "deaths_share": 0.0, "lives": 1, "seconds": 17.1}
+{"step": 4500, "life": 3, "Wg_norm": 0.008038047958261098, "G_norm": 0.0007386913891397453, "critic_loss": 5.2505189090092355, "flash_meals_per_1000": 4.926108374384237, "flash_eaten_share": 1.0, "deaths_share": 0.0, "lives": 1, "seconds": 18.0}
+trained SIGNAL 2 4500
+{"step": 4330, "life": 2, "Wg_norm": 0.007612392362386146, "G_norm": 0.0008025806388432533, "critic_loss": 0.2953412963454997, "flash_meals_per_1000": 2.6666666666666665, "flash_eaten_share": 0.42105263157894735, "deaths_share": 0.0, "lives": 1, "seconds": 20.6}
+{"step": 4500, "life": 3, "Wg_norm": 0.008038047958261098, "G_norm": 0.0007386913891397453, "critic_loss": 5.2505189090092355, "flash_meals_per_1000": 4.926108374384237, "flash_eaten_share": 1.0, "deaths_share": 0.0, "lives": 1, "seconds": 22.0}
+trained SIGNAL 2 4500
+3a two resumes from the same checkpoint give identical parameters: PASS 
+{"step": 2000, "life": 1, "Wg_norm": 0.006503385462197375, "G_norm": 0.0005948518366303048, "critic_loss": 0.15551649001580414, "flash_meals_per_1000": 1.936108422071636, "flash_eaten_share": 0.3076923076923077, "deaths_share": 0.0, "lives": 1, "seconds": 12.0}
+trained SIGNAL 2 2000
+{"step": 2000, "life": 1, "Wg_norm": 0.006503385462197375, "G_norm": 0.0005948518366303048, "critic_loss": 0.15551649001580414, "flash_meals_per_1000": 1.936108422071636, "flash_eaten_share": 0.3076923076923077, "deaths_share": 0.0, "lives": 1, "seconds": 11.8}
+trained SIGNAL 2 2000
+3b the same fine-tuning twice gives identical parameters (and learning moves them): PASS 
+All: PASS (26/26)
