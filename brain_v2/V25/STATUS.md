@@ -6,3 +6,6 @@
   steps), CW2 tests, snapshots, home lands, the Bob Profile; logs output/main_jobs.log ("all finished" at the end).
   Key ~/.ssh/mindlab_cloud. Never edit run_arm.sh while jobs run.
 - Then: gather both machines' output/ and bp_output/ here; python analyse_v25.py; blind recompute; findings; V25-done.
+
+## 1 Dec 2026, 01:15 EST
+Oracle: all 32 jobs done, 0 failures; outputs copied to the laptop (output/, bp_output/; job log main_jobs_oracle.log). Google: 8 of 16 done, the rest finishing. Next steps: ACL docs/HANDOFF_2026-12-01.md.
