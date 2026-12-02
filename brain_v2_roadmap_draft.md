@@ -166,3 +166,10 @@ the four goal-layer negatives. **The creator: "we will go with this order":**
 4. **Then, by V2-6's answer:** grow Bob's light cone (care further ahead) and grown goals (levels 3-5), or first fix
    adult learning (candidate: stress-gated plasticity, from Levin's stress sharing).
 Each study keeps the usual rules: a draft, the council, the creator's sign-off, frozen checks before data.
+
+## V2-6 result (2 Dec 2026, tag V26-done): NOT LEARNED; the test worked
+The goal channel marked flash food 8-14 steps away (inside the time horizon); FOODMARK (the same information on the food
+map) helped (+0.237 flash meals / 1,000 [+0.119, +0.363]); the signal did not: SIGNAL − SIGNAL-OFF +0.002, SIGNAL −
+SHAM −0.004 (the primary's narrow +0.085 is not from the signal). Blind recompute agrees. Reading: the adult learner,
+not the reward or the horizon alone, is the bottleneck (limit: the payoff was small, about 4.5% of meals). In the
+creator's order: V2-7 (the Levin test), Bob from his best parts, then fix adult learning before any goal study.
