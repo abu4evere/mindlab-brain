@@ -6,3 +6,6 @@
   One job = one family, agent and seed; results output/{FAMILY}_{AGENT}_{SEED}.json (resumable test by test); job log
   output/main_jobs.log ("all finished" at the end). The 40 brain files were uploaded and checked identical.
 - Then: gather both machines' output/ here; python analyse_v27.py; blind recompute; findings.md; tag V27-done.
+
+## 2026-12-02 09:02
+Both machines finished (Oracle 82, Google 40, 0 failures); outputs merged; frozen analysis run; blind recompute agrees on every verdict; findings.md; tag V27-done.
