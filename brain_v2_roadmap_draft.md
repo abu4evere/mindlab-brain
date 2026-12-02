@@ -173,3 +173,11 @@ map) helped (+0.237 flash meals / 1,000 [+0.119, +0.363]); the signal did not: S
 SHAM −0.004 (the primary's narrow +0.085 is not from the signal). Blind recompute agrees. Reading: the adult learner,
 not the reward or the horizon alone, is the bottleneck (limit: the payoff was small, about 4.5% of meals). In the
 creator's order: V2-7 (the Levin test), Bob from his best parts, then fix adult learning before any goal study.
+
+## V2-7 result (2 Dec 2026, tag V27-done): the Levin test
+Planner alone (reflexes off; with reflexes on, the reflexes solve every walk and hide the brain): MBb (W3p's detour
+planner) reaches level 2 on the map (detours 1.000, a wall on the way 0.980, denser lands 0.948) and in needs (3/3);
+the current Bob (RMS) only in needs (devaluation both ways), plus beliefs provisionally with V2-1's surprise rule.
+Turned keys: survival 0 for every brain. Reach halves at 25 steps (RMS, HR) and 30 (MBb). MBb is better or equal
+everywhere tested (seeds 1-8). Next in the creator's order: Bob from his best parts, with MBb's planner and the
+surprise rule; then adult learning (turned keys and V2-6 both show no adult adaptation).
