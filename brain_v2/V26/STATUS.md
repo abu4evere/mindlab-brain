@@ -8,3 +8,6 @@
   SIGNAL also SIGNAL-OFF). Job log output/main_jobs.log ("all finished" at the end). Key ~/.ssh/mindlab_cloud. Never
   edit run_arm.sh while jobs run. A stopped job resumes from its checkpoint: rerun the same job list.
 - Then: gather both machines' output/ here; python analyse_v26.py; blind recompute; findings.md; tag V26-done.
+
+## 2 Dec 2026, 00:00 EST
+Both machines finished (Oracle 43, Google 21, 0 failures); outputs merged; frozen analysis run; blind recompute agrees exactly; findings.md written; tag V26-done. Result: NOT LEARNED (the test worked: FOODMARK +0.237; SIGNAL = SIGNAL-OFF = SHAM).
