@@ -1,0 +1,6 @@
+1 ZERO through v28 = W3r's RM training, bit for bit (3,000 steps): PASS 
+2 v28's bump rule on W3n's world = W3p's MBb training, bit for bit: PASS (lesson batches 36)
+3 BEST learns from balanced bumps while training only; NOBUMP has no bump lessons: PASS (BEST lesson batches 36; NOBUMP 0)
+4 determinism (BEST twice) and resume (paused and resumed = unbroken): PASS 
+5 a MoveVIN kept copy loads and walks in V2-7's battery (W3r's world): PASS (timeout, 27 steps)
+All: PASS (5/5)

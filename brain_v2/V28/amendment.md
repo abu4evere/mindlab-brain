@@ -1,0 +1,30 @@
+# V2-8 implementation notes (A1), recorded 2 Dec 2026, before any study data
+
+None changes an arm, a measure or a threshold of the frozen plan (`questions.md`, tag V28-frozen).
+
+1. **The recipe.** Each run is configured as W3r's "RM" (`w3r.configure("RM", seed)`, the run "RM": every setting and
+   random stream of the recipe is RM's, including the parent, the replay, the kept copies and the W3 snapshot tests at
+   2.4M-3.6M); only the brain class differs (BEST: W3p's BumpVIN; NOBUMP: MoveVIN) and, for BEST, the world's bump
+   lessons. Files are named by the arm (`output/BEST_CS_{seed}.npz` is the kept copy tested). Check 1 confirms that this
+   path with DriveVIN and no bumps trains RM bit for bit.
+2. **The bump lessons in W3r's world** are W3p's rule unchanged (each attempted move while training, the 3 x 3 patch
+   of the map **as the brain sees it**, i.e. the meaning table's predictions, and whether the move happened; balanced
+   batches of 64, learning rate 0.05). Check 2 confirms the same code reproduces W3p's MBb training on W3n's world.
+3. **Tests** are V2-7's battery (`brain_v2/V27/v27.py`, unchanged) in W3r's world (RMW), on the kept copies: BEST with
+   the colour table plain (the primaries) and with the surprise rule (BESTs), NOBUMP plain. The references are V2-7's
+   own files for RM (RMS), RMs and the RMW controls (RAND, GREEDY), not rerun.
+4. **Primary A:** per seed, V2-7's R2 success in the planner column (reflexes off), BEST − RM, seeds 1-16 paired.
+   **Primary B:** fresh-land survival = V2-7's BARE test, body column, undisturbed (lands 910001-050, reflexes on; for RM
+   this is W3r's primary, 0.859), BEST − RM, lower end above −0.03. Bootstrap: 10,000 resamples of seeds, a fresh
+   generator seeded V28_SEED 20261203 for every interval, percentiles 2.5 and 97.5.
+5. **The ablation:** BEST − NOBUMP on seeds 1-8, paired, on the same two measures.
+6. **The Bob Profile secondary** is read from the battery's equivalent tests (R2, R5d, M2 and M2E, DENSE for G2, BARE
+   planner for A5s, LIFE_TEST lifespan for L2, CONFLICT for A2), side by side with RM; the Bob Profile's own scorer is
+   built for W3's brains and is not rerun.
+7. **The Levin profile** uses analyse_v27's rules unchanged (items 16-18 and 20 of V2-7's amendment), with V2-7's RMW
+   controls.
+8. **The filter gap** (W3p's measure: the filter's "can I enter here?" at walls and at open places, memory fully known,
+   the 50 test lands, W3r's probe history in the table) for BEST and NOBUMP; MBb's own value from W3p (0.970) is cited.
+9. **BEST against MBb** (seeds 1-8) is descriptive only (different worlds).
+10. **Machines:** Oracle, Google and the second PC (desktop-b9pa260, Windows, Ryzen 5 5600; W3k's machine guard allows
+    it); each run records its machine. A run that stops resumes from its checkpoint.
