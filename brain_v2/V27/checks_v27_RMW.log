@@ -1,0 +1,12 @@
+1a walk engine = Bob Profile R2 (RMW RM 1): PASS (0.250 vs 0.250)
+1b ordinary lives = Bob Profile run_life; METAB/ROTATE switched off = ordinary: PASS 
+1c BELIEFS and HANDS reproduce V2-1's saved lives (seed 1, 2 lands each): PASS 
+1d/2 BLOCK: identical until the wall; the wall on a shortest path (sham off it); reachable: PASS (12 cases; bad [])
+2 METAB costs 0.5 x the drift after step 1,500 only; ROTATE turns north into east from step 1,500: PASS (rotate (10, 12) vs (10, 12))
+2 needs states: hunger larger, tiredness larger, equal: PASS (0.733, 0.6) (0.4, 0.8) (0.6, 0.6)
+3 determinism (the reach probe twice): PASS (21 s)
+3 control SCRIPT on R2 in [0.9, 1.01]: PASS (1.000)
+3 control RAND on R2 in [-0.01, 0.2]: PASS (0.000)
+4 the planner's map is 15 x 15: PASS 
+timing: one ordinary life 6.4 s
+All: PASS (10/10)
