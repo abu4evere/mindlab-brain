@@ -38,5 +38,7 @@ None changes an arm, a measure or a threshold of the frozen plan (`questions.md`
     runs on 8 cores, about half the PC's speed per run. BEST 4, 5, 6, 8, 9 and 10 were stopped on Oracle at about step
     2.85M and resumed on the PC from their checkpoints at the 2.8M snapshot (`jobs_pc2.txt`); the steps after the
     checkpoint were discarded and are re-trained on the PC. Oracle's copies of their files are kept in
-    `output/moved_to_pc/` (not used). Both machines run the same numerics (W3k's machine guard; AVX-512 off); each run's
-    machine record lists both. Their tests run on the PC, not in Oracle's list. No arm, measure or threshold changes.
+    `output/moved_to_pc/` (not used). Both machines pass W3k's machine guard; each run's machine record lists both. **Not bit for bit:** BEST 4's first
+    line after resuming (step 2,819,157) has the same lives and survivals as Oracle's but weight norms differing in the
+    16th digit (Oracle Ws 4.028515047799013, PC 4.028515047799014), so a moved run's later steps may drift from what
+    Oracle would have produced; it is still a valid run of the same recipe, and the move is marked in the findings. Their tests run on the PC, not in Oracle's list. No arm, measure or threshold changes.
