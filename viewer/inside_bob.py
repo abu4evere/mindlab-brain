@@ -231,7 +231,8 @@ def save(S, ls):
     OUT.mkdir(exist_ok=True)
     (OUT / f"play_{ls}.pkl").write_bytes(pickle.dumps(S))
     rec = {"land": ls, "log": S["log"], "notes": S["notes"], "walls_believed": sorted(S["walls"]),
-           "over": S["w"].done(), "dead": S["w"].dead, "lifespan": S["w"].t}
+           "over": S["w"].done(), "dead": S["w"].dead, "lifespan": S["w"].t,
+           "moves": [[int(e[0]), int(e[1]), [int(e[2][0]), int(e[2][1])]] for e in S["w"].events] if S["w"].done() else None}
     (OUT / f"play_{ls}.json").write_text(json.dumps(rec, separators=(",", ":")))
 
 
@@ -261,7 +262,7 @@ def record(ls, seed):
         here, F0 = w.pos, w.F
         _, ate = w.step(a)
         steps.append({
-            "t": w.t, "p": list(here), "E": round(w.E, 1), "F": round(w.F, 1), "mine": int(mine), "a": int(a),
+            "t": w.t, "p": list(here), "pa": list(w.pos), "E": round(w.E, 1), "F": round(w.F, 1), "mine": int(mine), "a": int(a),
             "led": bool(a != mine or rfx.on or getattr(rfx, "hungry", False)),
             "lev": [round(float(x), 3) for x in lev], "pi": [round(float(x), 3) for x in pi],
             "v": "".join(DIG[q[y, x]] for y in range(N) for x in range(N)),
@@ -275,6 +276,7 @@ def record(ls, seed):
         })
     truth = {"walls": "".join("1" if x else "0" for x in land["walls"].ravel()), "shelter": list(land["shelter"]),
              "colours": {k: LETTER[w3r.code_of(r)] for k, r in zip(("wall", "food", "shelter"), w.codes())}}
+    truth["moves"] = [[int(e[0]), int(e[1]), [int(e[2][0]), int(e[2][1])]] for e in w.events]
     rec = {"land": ls, "seed": seed, "lifespan": w.t, "dead": w.dead, "truth": truth, "steps": steps}
     OUT.mkdir(exist_ok=True)
     (OUT / f"bob_{ls}_{seed}.json").write_text(json.dumps(rec, separators=(",", ":")))
