@@ -34,3 +34,9 @@ None changes an arm, a measure or a threshold of the frozen plan (`questions.md`
     now puts DriveVIN back first. Training is untouched (the kept copies were saved before the tests); finished runs
     get only their tests (`runner.py` lines "test AGENT SEED"; a job would train again from the start, since a finished
     run's checkpoint is removed). No arm, measure or threshold changes.
+12. **Six runs moved to the second PC, 2 Dec 2026 (to finish sooner), before any of their test data.** Oracle ran 16
+    runs on 8 cores, about half the PC's speed per run. BEST 4, 5, 6, 8, 9 and 10 were stopped on Oracle at about step
+    2.85M and resumed on the PC from their checkpoints at the 2.8M snapshot (`jobs_pc2.txt`); the steps after the
+    checkpoint were discarded and are re-trained on the PC. Oracle's copies of their files are kept in
+    `output/moved_to_pc/` (not used). Both machines run the same numerics (W3k's machine guard; AVX-512 off); each run's
+    machine record lists both. Their tests run on the PC, not in Oracle's list. No arm, measure or threshold changes.
