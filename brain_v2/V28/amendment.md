@@ -28,3 +28,9 @@ None changes an arm, a measure or a threshold of the frozen plan (`questions.md`
 9. **BEST against MBb** (seeds 1-8) is descriptive only (different worlds).
 10. **Machines:** Oracle, Google and the second PC (desktop-b9pa260, Windows, Ryzen 5 5600; W3k's machine guard allows
     it); each run records its machine. A run that stops resumes from its checkpoint.
+11. **A wiring fix, 2 Dec 2026, before any test data.** `v28.py job` trains first, which leaves the arm's brain class
+    installed; V2-7's `setup` then loaded RM's reference brain into that class and stopped ("Wp is not a file in the
+    archive"), so every finished job failed at its first test (Google NOBUMP 6; PC BEST 15-16, NOBUMP 7-8). `test()`
+    now puts DriveVIN back first. Training is untouched (the kept copies were saved before the tests); finished runs
+    get only their tests (`runner.py` lines "test AGENT SEED"; a job would train again from the start, since a finished
+    run's checkpoint is removed). No arm, measure or threshold changes.

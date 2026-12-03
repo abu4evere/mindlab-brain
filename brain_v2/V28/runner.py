@@ -1,6 +1,7 @@
 """V2-8's job runner (Linux and Windows): runs `v28.py job ARM SEED` for each line of a job list, N at once, at low
 priority; output/main_jobs.log gets "done ARM SEED" or "FAILED ARM SEED", and "all finished" at the end.
   python runner.py JOBLIST N
+A line "test AGENT SEED" runs only `v28.py test AGENT SEED` (the tests of a finished run; a job would train again).
 """
 import subprocess
 import sys
@@ -13,17 +14,18 @@ OUT = HERE / "output"
 
 
 def run(line):
-    arm, seed = line.split()
-    log = OUT / f"log_{arm}_{seed}.out"
+    parts = line.split()
+    cmd, (arm, seed) = (parts[0], parts[1:]) if len(parts) == 3 else ("job", parts)
+    log = OUT / f"log_{'' if cmd == 'job' else 'test_'}{arm}_{seed}.out"
     kw = {}
     if sys.platform == "win32":
         kw["creationflags"] = 0x00004000                       # BELOW_NORMAL_PRIORITY_CLASS
     else:
         kw["preexec_fn"] = lambda: __import__("os").nice(5)
     with open(log, "a") as f:
-        rc = subprocess.call([sys.executable, str(HERE / "v28.py"), "job", arm, seed], stdout=f, stderr=subprocess.STDOUT,
+        rc = subprocess.call([sys.executable, str(HERE / "v28.py"), cmd, arm, seed], stdout=f, stderr=subprocess.STDOUT,
                              cwd=str(HERE), **kw)
-    ok = rc == 0 and "job done" in log.read_text()
+    ok = rc == 0 and (cmd == "test" or "job done" in log.read_text())
     with open(OUT / "main_jobs.log", "a") as m:
         m.write(f"{'done' if ok else 'FAILED'} {arm} {seed}\n")
 

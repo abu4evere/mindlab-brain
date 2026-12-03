@@ -102,6 +102,7 @@ def test(agent, seed):
     """V2-7's battery (v27.py, unchanged) on a V2-8 kept copy, in W3r's world (RMW)."""
     sys.path.insert(0, str(MIND / "brain_v2" / "V27"))
     import v27
+    B.DriveVIN = DRIVE                     # a job trains first, which leaves the arm's brain class installed
     v27.OUT = OUT / "tests"
     src = {"BEST": "BEST", "BESTs": "BEST", "NOBUMP": "NOBUMP"}[agent]
     orig_setup = v27.setup
