@@ -1,0 +1,26 @@
+trained BEST 13
+Traceback (most recent call last):
+  File "/home/mindlab-cloud/mindlab/brain_v2/V28/v28.py", line 156, in <module>
+    elif a[1] == "job":
+        ^^^^^^^^^^^^^^^
+  File "/home/mindlab-cloud/mindlab/brain_v2/V28/v28.py", line 145, in job
+    for agent in (("BEST", "BESTs") if arm == "BEST" else ("NOBUMP",)):
+        ^^^^^^^^^^^^^^^^^
+  File "/home/mindlab-cloud/mindlab/brain_v2/V28/v28.py", line 115, in test
+    try:
+    
+  File "/home/mindlab-cloud/mindlab/brain_v2/V27/v27.py", line 564, in run
+    setup(family, agent, seed)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mindlab-cloud/mindlab/brain_v2/V28/v28.py", line 110, in setup
+    def setup(family, ag, s):
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mindlab-cloud/mindlab/brain_v2/V27/v27.py", line 78, in setup
+    G["net"] = w3k.load_npz(MIND / "workbench" / "W3r" / "output" / f"RM_CS_{seed}.npz", seed)
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mindlab-cloud/mindlab/workbench/W3k/w3k.py", line 169, in load_npz
+    net.p[k] = z[k].copy()
+               ~^^^
+  File "/home/mindlab-cloud/venv/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'Wp is not a file in the archive'
