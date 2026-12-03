@@ -6,3 +6,8 @@
   E:\mindlab\brain_v2\V28 (jobs_pc.txt, 4, below-normal priority, started detached with wmic). Logs
   output/main_jobs.log ("all finished" at the end), output/log_ARM_SEED.out; test files output/tests/.
 - Then: gather the three machines' output/ here; python analyse_v28.py; blind recompute; findings; tag V28-done.
+
+## 2026-12-03 05:30
+All runs and tests finished (amendment 11-14: test wiring fix, six runs moved and restarted on Oracle after the PC's
+power cut, PC originals used for its four, Google backups stopped unused). Outputs merged by run ownership; frozen
+analysis run; blind recompute agrees on every primary, the ablation and every Levin verdict; findings.md; tag V28-done.
