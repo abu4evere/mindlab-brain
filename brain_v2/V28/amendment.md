@@ -42,3 +42,10 @@ None changes an arm, a measure or a threshold of the frozen plan (`questions.md`
     line after resuming (step 2,819,157) has the same lives and survivals as Oracle's but weight norms differing in the
     16th digit (Oracle Ws 4.028515047799013, PC 4.028515047799014), so a moved run's later steps may drift from what
     Oracle would have produced; it is still a valid run of the same recipe, and the move is marked in the findings. Their tests run on the PC, not in Oracle's list. No arm, measure or threshold changes.
+13. **The second PC lost power, 3 Dec 2026 (~04:50 UTC; electricity cut in Uzbekistan), before any result was read.**
+    (a) BEST 4, 5, 6, 8, 9 and 10 restart on **Oracle** from Oracle's own 2.8M checkpoints (kept in
+    `output/moved_to_pc/`, copied back; `jobs_oracle2.txt`): the same machine as their first 2.8M steps, so they are
+    Oracle's runs as first planned and item 12's caveat no longer applies to them. The PC's partial copies of these six
+    are not used. (b) BEST 15, 16 and NOBUMP 7, 8 trained only on the PC; backups train from the start on **Google**
+    (`jobs_google_backup.txt`). Rule fixed now: if the PC returns with these four runs and their tests complete when the
+    analysis starts, the PC's originals are used; the Google backups are used only if not, and the findings say which.
