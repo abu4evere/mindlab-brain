@@ -56,3 +56,13 @@ fail for every brain, about 90%: yes.
    that the missing piece is learning during adult life.
 4. **For the creator's question to Levin:** Bob pursues his built-in goals flexibly (level 2 in needs, and on the map
    with MBb) but only with goals his body gives him; goals of his own (levels 3-5) remain untested.
+
+## Correction (3 Dec 2026, appended; nothing above rewritten)
+Points 4 and the answer line read "turned keys: survival 0 ... no adult brain can relearn its own body (V2-6's finding
+again)". The number stands; **the reading was wrong.** ROTATE, like every V2-7 test, runs with learning off, so no
+brain had any chance to relearn. And the brains could not remap their moves even with learning on: in DriveVIN and
+MoveVIN each action's logit is the planner's value for one fixed world direction (`brain_mv.MoveVIN.head`:
+z = exp(lb) * q[a] + bo[a], with a bound to MOVES), so only a scale and five biases sit between the plan and the keys.
+Turned keys measure within-life flexibility without any plasticity, and a wiring limit, not adult learning. The
+evidence that adult learning fails is V2-2 to V2-6 (and V2-6's signal), not ROTATE. Found by the assistant while
+drafting the adult-learning study.

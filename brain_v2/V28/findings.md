@@ -69,3 +69,8 @@ gap to MBb.
 ## Files
 `output/tests/RMW_{BEST,BESTs,NOBUMP}_{seed}.json`, `output/tests/FILTER_{BEST,NOBUMP}_{seed}.json`,
 `output/analysis.md/json` (frozen script), `recompute_v28_blind.md` (independent), kept copies `output/{ARM}_CS_{seed}.npz`.
+
+## Correction (3 Dec 2026, appended)
+Point 4 and "What it means" cite turned keys 0 as "no adult learning". As V2-7's correction says, ROTATE runs with
+learning off and the brain's moves are wired to fixed directions, so it cannot show adult learning either way. BEST's
+lack of adult learning rests on V2-2 to V2-6, not on ROTATE.

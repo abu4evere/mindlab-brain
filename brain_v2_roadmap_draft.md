@@ -181,3 +181,19 @@ the current Bob (RMS) only in needs (devaluation both ways), plus beliefs provis
 Turned keys: survival 0 for every brain. Reach halves at 25 steps (RMS, HR) and 30 (MBb). MBb is better or equal
 everywhere tested (seeds 1-8). Next in the creator's order: Bob from his best parts, with MBb's planner and the
 surprise rule; then adult learning (turned keys and V2-6 both show no adult adaptation).
+
+## V2-8 result (3 Dec 2026, tag V28-done)
+Bob from his best parts: **both kept.** BEST (W3r's RM recipe with W3p's MBb brain, bump lessons while training)
+finds detours 1.000 vs the current Bob's 0.278 and survives fresh lands 0.986 vs 0.859, both on 16 of 16 seeds; the
+bump lessons carry the detours (no-bump 0.441); with reflexes off BEST survives fresh lands 0.824 vs 0.274; level 2 on
+the map and in needs (planner alone); colour swap 0.901 even without the surprise rule. Not changed: turned keys 0 (no
+adult learning), reach about 25 steps. **BEST is the main Bob from here.** Next in the creator's order: the
+adult-learning fix (candidate: stress-gated plasticity), then the light cone / grown goals; the creator's new
+"tomorrow test" idea to be placed by the creator.
+
+## Correction (3 Dec 2026, appended; nothing above rewritten)
+"Turned keys: survival 0 for every brain" was read above (V2-7, V2-8 entries) as no adult adaptation. ROTATE runs with
+learning off, and DriveVIN/MoveVIN bind each action to a fixed world direction (only a scale and five biases are
+learnable at the output), so it cannot show adult learning; it shows no within-life flexibility and a wiring limit.
+The adult-learning wall rests on V2-2 to V2-6. A learnable body map (which key moves where), learned from consequences
+like the bump filter, would be needed before turned keys can test relearning.
