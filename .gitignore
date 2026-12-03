@@ -34,3 +34,4 @@ brain_v2/V22/output/*.out
 brain_v2/V23/output_checks/
 brain_v2/V23/output/*.npz
 brain_v2/V23/output/*.out
+viewer/inside/
