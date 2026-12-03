@@ -49,3 +49,7 @@ None changes an arm, a measure or a threshold of the frozen plan (`questions.md`
     are not used. (b) BEST 15, 16 and NOBUMP 7, 8 trained only on the PC; backups train from the start on **Google**
     (`jobs_google_backup.txt`). Rule fixed now: if the PC returns with these four runs and their tests complete when the
     analysis starts, the PC's originals are used; the Google backups are used only if not, and the findings say which.
+14. **The PC came back, 3 Dec 2026 (~06:30 UTC).** Its six test files (BEST and BESTs 15-16, NOBUMP 7-8) held 13 of 15
+    tests each, every one with both columns (V2-7's battery saves after each whole test); the last two (BELIEFS, HANDS)
+    and the filter gap run on the PC from where they stopped. Under item 13's rule these PC originals are used; the
+    Google backups are stopped once these finish. The PC's partial copies of the six moved runs stay unused there.
