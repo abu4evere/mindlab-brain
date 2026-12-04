@@ -1,0 +1,22 @@
+{"step": 3000, "life": 3, "updates": 48, "bump_updates": 43, "dose_so_far": 1.0, "drift": 0.07302999636247913, "seconds": 7.5}
+trained FREE_1
+{"step": 3000, "life": 3, "updates": 48, "bump_updates": 43, "dose_so_far": 1.0, "drift": 0.07302999636247913, "seconds": 8.1}
+trained STRESS-D_1
+PASS 1a STRESS-D with g = 1 equals FREE bit for bit
+{"step": 3000, "life": 1, "updates": 47, "bump_updates": 0, "dose_so_far": 1.0, "drift": 0.0, "seconds": 7.8}
+trained FREE_1
+PASS 1b learning rate 0, no bump lessons: the weights stay BEST's
+PASS 1c FREE's weights moved
+PASS 2a the first segment has g = 1 (no past)
+PASS 2b g is clipped at 4
+PASS 2c g = this segment / the mean of the last 100 past segments (not including itself)
+PASS 2d a gated run's dose is logged
+{"step": 3000, "life": 1, "updates": 47, "bump_updates": 43, "dose_so_far": 1.3297872340425532, "drift": 0.11987115884946144, "seconds": 8.4}
+trained SHAM-D_1
+PASS 3 SHAM-D applies seed 2's recorded multipliers in order (wrapping)  (47 updates)
+PASS 4a H with the extra cost switched off = home, life for life  ([{'survived': 1.0, 'lifespan': 3000}, {'survived': 1.0, 'lifespan': 3000}])
+PASS 4b H with the extra cost is harder (shorter or equal lives)  (H [{'survived': 0.0, 'lifespan': 1485}, {'survived': 1.0, 'lifespan': 3000}] home [{'survived': 1.0, 'lifespan': 3000}, {'survived': 1.0, 'lifespan': 3000}])
+{"step": 3000, "life": 3, "updates": 48, "bump_updates": 43, "dose_so_far": 1.0, "drift": 0.07302999636247913, "seconds": 8.1}
+trained FREE_1
+PASS 5 determinism: FREE twice, identical weights
+All: PASS (11/11)
