@@ -197,3 +197,6 @@ learning off, and DriveVIN/MoveVIN bind each action to a fixed world direction (
 learnable at the output), so it cannot show adult learning; it shows no within-life flexibility and a wiring limit.
 The adult-learning wall rests on V2-2 to V2-6. A learnable body map (which key moves where), learned from consequences
 like the bump filter, would be needed before turned keys can test relearning.
+
+## V2-9 result (5 Dec 2026)
+**Done (tag V29-done; blind recompute agrees).** In the hungry world (1.5x energy cost) steady adult learning (FREE) nearly tripled survival (0.25 -> 0.70) and lost nothing at home: the wall did not appear. Learning gated by stress gained less (STRESS-S 0.52, STRESS-D 0.50) and the drive gate damaged home skills; both were beaten by yoked shams with the same amounts at unrelated moments. STRESS-S formally passes the primary, but no protection claim (no wall) and no timing benefit. Keep FREE as the adult learning rule; next, a world where learning is needed AND some home habits become wrong.
