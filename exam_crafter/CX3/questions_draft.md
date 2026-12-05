@@ -37,6 +37,9 @@ MBb has 8 kept copies (W3p), so both brains use seeds 1-8. (CX2 itself used MBb 
 - **Does he keep his Mind Lab skills?** ADAPT's final brains tested back in Mind Lab: V2-7's R2 (detours, planner) and
   BARE (fresh-land survival, reflexes on and off) against BEST's own (V2-8's), seeds 1-8, paired; no-loss margins as
   V2-9 (survival −0.03; R2 and A5s −0.05).
+- **The Bob Profile (the creator, 5 Dec: "also run bob profile to see difference from last bobs brain"):** the full
+  8-test Bob Profile (W3r's battery, as V2-3/V2-4/V2-5 ran it) for BEST (16 kept copies), MBb (its 8 kept copies) and
+  ADAPT's 8 final brains, beside RMS's existing results; per test and the overall mean, BEST − MBb and ADAPT − BEST.
 - Secondaries: achievement rates (drink, eat cow, wood, wake up, zombies), life length, cells visited, per arm; BEST −
   RANDOM-5P; the reachable-achievement table as CX2.
 
@@ -58,3 +61,21 @@ Every result downloaded before the cloud credits end (about 15 Dec).
 1. Is rotating the 8 kept copies a fair "brain" comparison, and is BEST − MBB the right primary?
 2. Is ADAPT's reward and credit (the brain's move choice, even when the hand turns it into "do") sound?
 3. Is 250k steps per ADAPT seed enough to see learning, and is the Mind Lab retention test the right check?
+
+---------------------------------------------------------------------------------------------------------------------
+# PROPOSED FINAL PLAN (after round 1, `roundtable_cx3_2026-12-05.md`); becomes questions.md only after the creator's yes
+1. **Arms:** MBB, **NOBUMP (added: V2-8's NOBUMP, 8 kept copies; isolates the raising world vs the filter)**, BEST,
+   RANDOM-5P, each 1M Crafter steps, brain copies 1-8 rotating by life; ADAPT as drafted.
+2. **Primary: BEST − MBB on the reachable-achievement score** = the geometric mean of the rates of the achievements the
+   bridge's hand can reach (fixed now: collect_drink, eat_cow, eat_plant, collect_wood, collect_sapling, place_plant,
+   wake_up, defeat_zombie). The full 22-achievement score (CX2's), mean life length and the per-need rates are key
+   secondaries. Decompositions: NOBUMP − MBB (the raising world) and BEST − NOBUMP (the filter); BEST − RANDOM-5P.
+3. **Intervals: a two-level bootstrap** (resample the 8 brain copies, then lives within each), 2,000 resamples, seed 0.
+4. **ADAPT:** the drive is `bridge.levels` (thirst included, 0-1); segments end at each death; elapsed Crafter steps
+   counted when the hand acts. **Frozen evaluations** of each ADAPT brain at 0, 50k, 150k and 250k steps (learning
+   off, 200 fresh Crafter lives per checkpoint, seeds 300001+): the learning curve and the key secondary (250k − 0,
+   reachable score, two-level bootstrap over the 8 seeds).
+5. **Retention:** ADAPT's final brains back in Mind Lab (R2 planner; BARE reflexes on/off) and the full 8-test Bob
+   Profile vs BEST's, paired by seed, margins as V2-9; read together with the weight drift (a brain that barely moved
+   keeps its skills trivially; the drift is reported beside every retention number).
+6. **The Bob Profile** (the creator's request): BEST (16), MBb (8), NOBUMP (8), ADAPT finals (8), beside RMS.
