@@ -91,8 +91,8 @@ def returns_and_td(net, seg, w, rng):
 
 
 class Gate:
-    def __init__(self, arm, seed, yoked=None):
-        self.arm, self.seed = arm, seed
+    def __init__(self, arm, seed, yoked=None, scale=1.0):
+        self.arm, self.seed, self.scale = arm, seed, scale
         self.past = {"D": [], "S": []}
         self.yoked = yoked
         self.log = {"mult": [], "D": [], "S": [], "gD": [], "gS": []}
@@ -108,7 +108,7 @@ class Gate:
         if self.arm == "FREE":
             mult = 1.0
         elif self.arm in GATE:
-            mult = gD if GATE[self.arm] == "D" else gS
+            mult = (gD if GATE[self.arm] == "D" else gS) * self.scale   # scale != 1 only for the dose rule (A1)
         else:
             mult = float(self.yoked[n % len(self.yoked)])
         self.past["D"].append(sD)
@@ -163,7 +163,9 @@ def train(arm, seed, steps=1_000_000, tag=""):
     p0 = {k: x.copy() for k, x in net.p.items()}
     configure(seed, "H", bumps=True)
     w3p.LEARN.update(on=True, net=net, rows=[], ys=[], balanced=True, steps=0)
-    learn = {"name": name, "total": 0, "steps": steps, "updates": 0, "lr0": B.LR, "gate": Gate(arm, seed, yoked)}
+    import os
+    scale = float(os.environ.get("V29_SCALE", "1.0"))          # the dose rule's repeat (amendment A1); 1 otherwise
+    learn = {"name": name, "total": 0, "steps": steps, "updates": 0, "lr0": B.LR, "gate": Gate(arm, seed, yoked, scale)}
     rng = np.random.default_rng([V29_SEED, seed, 7])
     log, t0, next_log, life = [], time.time(), LOG_EVERY, 0
     try:
@@ -186,7 +188,7 @@ def train(arm, seed, steps=1_000_000, tag=""):
     np.savez(OUT / f"gate_{name}.npz", **{k: np.asarray(v, float) for k, v in gl.items()})
     np.savez(OUT / f"net_{name}.npz", **net.p)
     (OUT / f"trainlog_{name}.json").write_text(json.dumps({"log": log, "machine": machine(), "lives": life,
-                                                           "dose": float(np.mean(gl["mult"])),
+                                                           "dose": float(np.mean(gl["mult"])), "scale": scale,
                                                            "yoked_from": None if yoked is None else src}))
     print("trained", name, flush=True)
 

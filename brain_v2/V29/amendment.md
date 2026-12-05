@@ -27,3 +27,6 @@ repeat is still outside, it stands and is reported. A yoked SHAM always applies 
 6. The pilot's snapshot test failed by a file-name slip (pilot snapshots carry "_pilot"); it was run by hand for the
    slope above. Main runs have no such suffix.
 7. Machines: STRESS and SHAM runs on Oracle (the SHAMs need their sources' files there), FREE and FROZEN on Google.
+
+## A1 applied: the dose rule (recorded 2026-12-05 04:03 EST, after the main runs, before any findings)
+Realised doses: STRESS-D all 16 inside 0.95-1.05; STRESS-S 9 runs below 0.95 (seeds 4 0.940, 5 0.943, 7 0.931, 9 0.950, 10 0.937, 11 0.932, 12 0.939, 13 0.941, 16 0.948). By the rule fixed before data, each is repeated once from the start with every multiplier times 1/(its first dose) (factors 1.053-1.074, `dose_redo.txt`; code: an environment value V29_SCALE read by train(), 1 otherwise), and the repeat replaces it. The yoked SHAM-S runs whose source changed (SHAM-S seeds 3, 4, 6, 8, 9, 10, 11, 12, 15) are repeated too with the new sequences. The first runs are kept in `output/first_run/` and reported. The frozen analysis was run once on the first runs (it was run to see the doses; its output is kept as `output/analysis_first.md`); the analysis of record is the one after the repeats.
