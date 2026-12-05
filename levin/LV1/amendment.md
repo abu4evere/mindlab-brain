@@ -14,3 +14,5 @@
    first failed attempt on. RAND and SCRIPT run seeds 1-16 (their random streams and V2-7's case generators). The
    analysis `analyse_lv1.py` was written and smoke-tested on synthetic files before any data. Runs on the second PC
    (Ryzen 5 5600, Windows; tests only, work we can redo), at low priority beside Celtale.
+
+3. **Where it ran (recorded 2026-12-04 22:15 EST):** the second PC came back online; LV1 runs there (6 at once, below-normal priority; Windows, Ryzen 5 5600; checks 9/9 PASS there). The queued cloud runs were cancelled before they started, so every LV1 result comes from the PC. If a power cut stops it, the unfinished jobs resume (each test is saved as it finishes).
