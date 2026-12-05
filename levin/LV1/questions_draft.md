@@ -52,3 +52,25 @@ Tests only: 4 agents x 16 seeds x the battery, a few hours on one cloud machine.
 1. Is BROKEN-MOVE a fair copy of Levin's broken cell, and is the sham right?
 2. Is NAIVE a meaningful "before training" agent, given that its architecture is ours?
 3. What result would be worth reporting to Levin, and how should the claim be worded?
+
+---------------------------------------------------------------------------------------------------------------------
+# PROPOSED FINAL PLAN (after the round-table, `roundtable_lv1_2026-12-04.md`); becomes questions.md only after the
+# creator's yes
+1. **Agents:** BEST, NAIVE, RAND, SCRIPT as drafted, plus **NAIVE-NOPLAN and BEST-NOPLAN** (the same weights with the
+   planner's value-spreading rounds set to 1 instead of 30). NAIVE vs NAIVE-NOPLAN is the clean "is it the planning
+   loop?" comparison; BEST-NOPLAN is out of its training regime (read with that caveat).
+2. **What BROKEN-MOVE tests (stated in every report):** the frozen planner cannot see the failure and keeps valuing the
+   broken direction; actions are sampled, so recovery means the policy kept enough probability on other moves. It is
+   "behavioural recovery under a silent local failure", not detection. BLOCK (a visible wall) is its contrast.
+3. **BROKEN-MOVE cases:** only where the food stays reachable without the broken direction; the sham breaks a direction
+   on no shortest path from the same start; an undisturbed baseline from the same start.
+4. **Logged per walk:** attempts of the broken move, steps to recover, the policy's probability on the broken direction
+   at step 3, and the **signature**: after the first failed attempt, the distance to food (in the undamaged map) rises
+   and the food is then reached. Reported over all eligible walks, with the seeds that never sampled the broken move.
+5. **Readings (95% bootstrap over 16 seeds):** BEST − RAND and NAIVE − RAND on BROKEN-MOVE and BLOCK (disturbed), with
+   disturbed − sham; NAIVE − NAIVE-NOPLAN (the planning loop); the signature rate per agent vs RAND; the descriptive
+   table of what we put in beside what each agent does. Pre-registered: BEST-NOPLAN may beat BEST on BROKEN-MOVE.
+6. **Wording to Levin:** "consistent / not consistent with the framework's behavioural predictions"; "competence from
+   the structure we built" vs "from training"; never evidence about the Platonic space.
+Council estimates: BEST > RAND on BROKEN-MOVE 35-90% (median ~70%); NAIVE > RAND somewhere 35-70%; NAIVE > NAIVE-NOPLAN
+50-75%. Cost: tests only, a few hours on one machine.
