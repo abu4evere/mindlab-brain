@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50078, "updates": 871, "drift": 0.4186586336881197}
+{"ckpt": 150000, "at": 150056, "updates": 2730, "drift": 0.7864477864336933}
+{"ckpt": 250000, "at": 250042, "updates": 4605, "drift": 1.038144877100638}
+adapted 3
+eval 3 0
+eval 3 50
+eval 3 150
+eval 3 250
+battery ADAPT 3
+bp L2 ADAPT 3
+bp R2 ADAPT 3
+bp R5d ADAPT 3
+bp M2 ADAPT 3
+bp M2e ADAPT 3
+bp G2 ADAPT 3
+bp A2 ADAPT 3
+bp A5s ADAPT 3
