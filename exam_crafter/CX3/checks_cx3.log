@@ -1,0 +1,7 @@
+PASS 1 MBB copy 1 through CX3 = CX2's own code, life for life (fresh processes)  (202 {'collect_drink': 150, 'collect_wood': 1})
+PASS 2a reward = 10 x (drive drop) + 0.05 x curiosity  (2.11)
+PASS 2b a death closes the segment with the drive at its maximum and updates the brain
+PASS 3b a short adapt run learns (updates > 0, weights moved) and logs lives  (56 updates, 18 lives)
+FAIL 4 determinism: the same adapt run twice, identical lives
+PASS 5 eval of checkpoint 0 writes lives
+All: FAIL (6/7)
