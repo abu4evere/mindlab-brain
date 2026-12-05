@@ -1,0 +1,10 @@
+PASS 1a NAIVE's weights = BumpVIN(seed)'s starting weights
+PASS 1b NOPLAN sets K = 1, the full agents K = 30  (1, 30)
+PASS 1c K = 1 changes the planner's output (the loop matters for the same weights)
+PASS 2a the disturbed direction is on a shortest path, the sham's on none  (1, None)
+PASS 2b the food stays reachable without the chosen direction
+PASS 3a BROKEN-MOVE finds eligible cases on the test lands  (50 cases)
+PASS 3b every case logs the broken direction and the policy's probability on it
+PASS 3c after the break, no step from the broken cell ever moves Bob in the broken direction  (15 steps)
+PASS 4 determinism: BROKEN-MOVE twice, identical results
+All: PASS (9/9)
