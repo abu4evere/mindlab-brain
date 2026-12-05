@@ -1,0 +1,11 @@
+{"step": 100702, "life": 110, "updates": 1619, "bump_updates": 1392, "dose_so_far": 0.8807070836456886, "drift": 0.5327054815218188, "seconds": 581.3}
+{"step": 202307, "life": 151, "updates": 3218, "bump_updates": 2891, "dose_so_far": 0.9149141517661631, "drift": 0.848628071718186, "seconds": 1182.9}
+{"step": 300666, "life": 190, "updates": 4766, "bump_updates": 4337, "dose_so_far": 0.9303268709299478, "drift": 1.2455812730135944, "seconds": 1762.2}
+{"step": 402863, "life": 232, "updates": 6372, "bump_updates": 5844, "dose_so_far": 0.9456131962821454, "drift": 1.5463762473030152, "seconds": 2350.5}
+{"step": 500765, "life": 280, "updates": 7915, "bump_updates": 7284, "dose_so_far": 0.9520348644808748, "drift": 1.8441672636918927, "seconds": 2916.3}
+{"step": 600920, "life": 326, "updates": 9496, "bump_updates": 8755, "dose_so_far": 0.9436871598656612, "drift": 2.0525839846170086, "seconds": 3492.2}
+{"step": 701435, "life": 377, "updates": 11084, "bump_updates": 10224, "dose_so_far": 0.9437252682002152, "drift": 2.24649929910637, "seconds": 4069.1}
+{"step": 802363, "life": 420, "updates": 12675, "bump_updates": 11690, "dose_so_far": 0.9427955562399127, "drift": 2.4299705876115834, "seconds": 4653.4}
+{"step": 900043, "life": 469, "updates": 14219, "bump_updates": 13118, "dose_so_far": 0.9386775099895954, "drift": 2.607035023259364, "seconds": 5227.9}
+{"step": 1000000, "life": 514, "updates": 15795, "bump_updates": 14571, "dose_so_far": 0.9398137927795189, "drift": 2.7835256210673185, "seconds": 5815.9}
+trained STRESS-S_4

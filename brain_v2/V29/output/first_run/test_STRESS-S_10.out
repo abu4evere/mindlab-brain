@@ -1,0 +1,5 @@
+testH STRESS-S 10 
+testH STRESS-S 10 _snap250k
+testH STRESS-S 10 _snap500k
+kl STRESS-S 10  1.5732081640316755
+battery STRESS-S 10 

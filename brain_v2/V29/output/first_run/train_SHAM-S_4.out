@@ -1,0 +1,11 @@
+{"step": 100793, "life": 50, "updates": 1593, "bump_updates": 1475, "dose_so_far": 0.9273648653021124, "drift": 0.4662324693641683, "seconds": 589.7}
+{"step": 202489, "life": 93, "updates": 3194, "bump_updates": 2967, "dose_so_far": 0.9234430263043526, "drift": 0.7097567639413804, "seconds": 1198.4}
+{"step": 302326, "life": 132, "updates": 4764, "bump_updates": 4433, "dose_so_far": 0.9413120451722641, "drift": 0.9492203595415774, "seconds": 1791.6}
+{"step": 401720, "life": 174, "updates": 6327, "bump_updates": 5891, "dose_so_far": 0.9416901606126112, "drift": 1.2135007419380501, "seconds": 2374.6}
+{"step": 501960, "life": 212, "updates": 7902, "bump_updates": 7370, "dose_so_far": 0.9389773233118744, "drift": 1.4499879143335874, "seconds": 2965.9}
+{"step": 602144, "life": 250, "updates": 9477, "bump_updates": 8846, "dose_so_far": 0.9374870463156688, "drift": 1.6616250590169885, "seconds": 3560.1}
+{"step": 700839, "life": 286, "updates": 11027, "bump_updates": 10311, "dose_so_far": 0.9342698099257192, "drift": 1.9066657849195519, "seconds": 4115.1}
+{"step": 801010, "life": 325, "updates": 12601, "bump_updates": 11789, "dose_so_far": 0.9373449604912519, "drift": 2.1161425111788006, "seconds": 4701.0}
+{"step": 902373, "life": 364, "updates": 14194, "bump_updates": 13281, "dose_so_far": 0.9390416099201357, "drift": 2.353046107657195, "seconds": 5298.2}
+{"step": 1000000, "life": 401, "updates": 15727, "bump_updates": 14712, "dose_so_far": 0.9434535113164239, "drift": 2.529174090045568, "seconds": 5871.2}
+trained SHAM-S_4
