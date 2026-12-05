@@ -61,3 +61,17 @@ the body column identical for every agent). Its one note, added to the limits: i
 eligible BROKEN and BLOCK cases varies a little by agent (43-50 per seed for NAIVE, the NOPLANs and RAND; 50 for BEST),
 because a case is kept only when a direction could be broken where that agent actually stood at step 3; so the paired
 differences compare slightly different sets of lands. Findings final.
+
+## Addendum (post-hoc check, 2026-12-04 23:28 EST; after the findings, decides nothing frozen; `posthoc_alt_routes.py`)
+Before writing to Levin, the creator asked for a double check. One claim needed it: "no move away" only means something
+if a move away was needed. At each break cell (planner column, cases replayed to step 3, all matched to the logged break):
+- **Another shortest direction existed** (no detour needed): BEST 323 of 800 cases, success **0.610**; RAND 436 of 738,
+  success 0.021.
+- **Every shortest route needed the broken direction** (Bob had to leave the shortest route): BEST 477 cases, success
+  **0.109**, 13.4 attempts per walk; RAND 302 cases, success **0.000**.
+- Among BEST's 52 successes of the second kind, only 2 show the distance to food strictly rising (the frozen
+  signature); the rest got around by a **sideways step that kept the distance the same**, not by moving farther away.
+So the corrected reading: when a detour was required, BEST still got around 11% of the time (random moves never did),
+mostly by sideways steps at equal distance; the strict "move farther away, then succeed" pattern was almost absent
+(2 of 800 walks). Also a wording correction: BEST was never trained on **silent** failures, but in childhood its moves
+did fail at visible walls (its bump lessons), so "no training about failed moves at all" would be too strong.
