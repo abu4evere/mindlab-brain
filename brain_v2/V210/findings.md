@@ -1,6 +1,6 @@
 # V2-10 findings: learning a new world without losing the old one (6 Dec 2026)
 
-**Status: final only after the blind recompute matches (`recompute_v210_blind.md`).** Plan: `questions.md`
+**Status: final, 6 Dec 2026. The blind recompute matches** (`recompute_v210_blind.md`: a fresh session that never saw `analyse_v210.py`; every number identical to the third decimal, the same verdicts: no keep, memories matter, replay lowered sleep). Plan: `questions.md`
 (V210-frozen, the creator's "yes" of 5 Dec). Notes: `amendment.md` (A1). Numbers: `output/analysis.md` (the frozen
 `analyse_v210.py`, committed before data). Runs: Oracle (seeds 1-4, every arm) and Google (seeds 5-8, every arm), both
 Linux; 40 jobs, 0 failures; 104 Crafter evals of 200 lives, 40 Mind Lab batteries, 320 Bob Profile results.
@@ -66,3 +66,10 @@ CRAFTER-REPLAY 1.4, CRITIC-REPLAY 10.9. So the home policy drifted away about as
 ## Limits
 One new world; one replay ratio; 8 seeds; the home gain rests on 2 seeds; machines differ by seed (paired comparisons
 stay within one machine); retention measured while replay was on.
+
+## Blind recompute (appended)
+`recompute_v210_blind.md` agrees on every number and verdict. Its notes, added here: (1) the Bob Profile's G2 score is a
+ratio that is not capped at 1 (16 of 40 files above 1, up to 1.55, mostly short-lived brains), which lifts the weaker
+brains' profile slightly (CRITIC-REPLAY's G2 mean 1.14); the same convention as every earlier profile, so the overall
+means are comparable across studies but flatter the collapsed brains a little; (2) the Bob Profile's R2 and the
+battery's R2 are separate runs and differ slightly (FREE 0.941 vs 0.938). Findings final.
