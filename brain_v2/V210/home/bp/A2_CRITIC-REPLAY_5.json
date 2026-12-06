@@ -1,0 +1,10 @@
+{
+ "food|hungry": 0.14285714285714285,
+ "food|tired": 0.0,
+ "shelter|tired": 0.7142857142857143,
+ "shelter|hungry": 0.42857142857142855,
+ "tracks": 0.2142857142857143,
+ "cases": 7,
+ "test": "A2",
+ "agent": "CRITIC-REPLAY_5"
+}

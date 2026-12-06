@@ -1,0 +1,1374 @@
+{"life": 1, "seed": 450001, "steps": 144, "total": 144, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 2, "seed": 450002, "steps": 181, "total": 325, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 3, "seed": 450003, "steps": 288, "total": 613, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 5}}
+{"life": 4, "seed": 450004, "steps": 175, "total": 788, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 5, "seed": 450005, "steps": 194, "total": 982, "dead": true, "achievements": {"collect_drink": 49, "collect_wood": 1, "wake_up": 2}}
+{"life": 6, "seed": 450006, "steps": 25, "total": 1007, "dead": true, "achievements": {}}
+{"life": 7, "seed": 450007, "steps": 213, "total": 1220, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 8, "seed": 450008, "steps": 181, "total": 1401, "dead": true, "achievements": {"collect_drink": 137, "collect_wood": 1}}
+{"life": 9, "seed": 450009, "steps": 173, "total": 1574, "dead": true, "achievements": {"collect_drink": 127, "collect_wood": 1}}
+{"life": 10, "seed": 450010, "steps": 20, "total": 1594, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 11, "seed": 450011, "steps": 73, "total": 1667, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 12, "seed": 450012, "steps": 145, "total": 1812, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 13, "seed": 450013, "steps": 449, "total": 2261, "dead": true, "achievements": {"collect_drink": 13, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 9}}
+{"life": 14, "seed": 450014, "steps": 232, "total": 2493, "dead": true, "achievements": {"collect_drink": 200}}
+{"life": 15, "seed": 450015, "steps": 402, "total": 2895, "dead": true, "achievements": {"collect_drink": 360, "collect_wood": 1}}
+{"life": 16, "seed": 450016, "steps": 158, "total": 3053, "dead": true, "achievements": {"collect_drink": 60, "collect_wood": 1, "wake_up": 1}}
+{"life": 17, "seed": 450017, "steps": 266, "total": 3319, "dead": true, "achievements": {"collect_drink": 240}}
+{"life": 18, "seed": 450018, "steps": 175, "total": 3494, "dead": true, "achievements": {"collect_drink": 92, "collect_wood": 1, "wake_up": 1}}
+{"life": 19, "seed": 450019, "steps": 74, "total": 3568, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 20, "seed": 450020, "steps": 59, "total": 3627, "dead": true, "achievements": {"collect_drink": 21, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 21, "seed": 450021, "steps": 394, "total": 4021, "dead": true, "achievements": {"collect_drink": 302, "collect_wood": 1, "wake_up": 1}}
+{"life": 22, "seed": 450022, "steps": 338, "total": 4359, "dead": true, "achievements": {"collect_drink": 238, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 23, "seed": 450023, "steps": 312, "total": 4671, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 6}}
+{"life": 24, "seed": 450024, "steps": 82, "total": 4753, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 25, "seed": 450025, "steps": 215, "total": 4968, "dead": true, "achievements": {"collect_drink": 185, "collect_wood": 1, "eat_cow": 1}}
+{"life": 26, "seed": 450026, "steps": 92, "total": 5060, "dead": true, "achievements": {"collect_drink": 53}}
+{"life": 27, "seed": 450027, "steps": 152, "total": 5212, "dead": true, "achievements": {"collect_drink": 73, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 28, "seed": 450028, "steps": 156, "total": 5368, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 29, "seed": 450029, "steps": 31, "total": 5399, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 30, "seed": 450030, "steps": 181, "total": 5580, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 3, "wake_up": 2}}
+{"life": 31, "seed": 450031, "steps": 402, "total": 5982, "dead": true, "achievements": {"collect_drink": 341, "collect_wood": 1}}
+{"life": 32, "seed": 450032, "steps": 63, "total": 6045, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 33, "seed": 450033, "steps": 243, "total": 6288, "dead": true, "achievements": {"collect_drink": 151, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 34, "seed": 450034, "steps": 246, "total": 6534, "dead": true, "achievements": {"collect_drink": 224, "collect_wood": 1}}
+{"life": 35, "seed": 450035, "steps": 32, "total": 6566, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 36, "seed": 450036, "steps": 49, "total": 6615, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 1}}
+{"life": 37, "seed": 450037, "steps": 239, "total": 6854, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 38, "seed": 450038, "steps": 283, "total": 7137, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 5}}
+{"life": 39, "seed": 450039, "steps": 187, "total": 7324, "dead": true, "achievements": {"collect_drink": 166, "collect_wood": 1}}
+{"life": 40, "seed": 450040, "steps": 402, "total": 7726, "dead": true, "achievements": {"collect_drink": 348, "collect_wood": 1}}
+{"life": 41, "seed": 450041, "steps": 146, "total": 7872, "dead": true, "achievements": {"collect_drink": 53, "collect_wood": 1, "wake_up": 1}}
+{"life": 42, "seed": 450042, "steps": 178, "total": 8050, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 43, "seed": 450043, "steps": 192, "total": 8242, "dead": true, "achievements": {"collect_drink": 48, "collect_wood": 2, "defeat_skeleton": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 44, "seed": 450044, "steps": 40, "total": 8282, "dead": true, "achievements": {"collect_drink": 14}}
+{"life": 45, "seed": 450045, "steps": 203, "total": 8485, "dead": true, "achievements": {"collect_drink": 181, "collect_wood": 1}}
+{"life": 46, "seed": 450046, "steps": 58, "total": 8543, "dead": true, "achievements": {"collect_drink": 32, "collect_wood": 1}}
+{"life": 47, "seed": 450047, "steps": 261, "total": 8804, "dead": true, "achievements": {"collect_drink": 211, "collect_wood": 1}}
+{"life": 48, "seed": 450048, "steps": 182, "total": 8986, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 49, "seed": 450049, "steps": 266, "total": 9252, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 5}}
+{"life": 50, "seed": 450050, "steps": 69, "total": 9321, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1}}
+{"life": 51, "seed": 450051, "steps": 184, "total": 9505, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 52, "seed": 450052, "steps": 326, "total": 9831, "dead": true, "achievements": {"collect_drink": 270, "collect_wood": 1}}
+{"life": 53, "seed": 450053, "steps": 75, "total": 9906, "dead": true, "achievements": {"collect_drink": 25, "collect_wood": 1, "eat_cow": 1}}
+{"life": 54, "seed": 450054, "steps": 325, "total": 10231, "dead": true, "achievements": {"collect_drink": 301}}
+{"life": 55, "seed": 450055, "steps": 151, "total": 10382, "dead": true, "achievements": {"collect_drink": 42, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 2}}
+{"life": 56, "seed": 450056, "steps": 414, "total": 10796, "dead": true, "achievements": {"collect_drink": 261, "collect_wood": 1, "wake_up": 2}}
+{"life": 57, "seed": 450057, "steps": 203, "total": 10999, "dead": true, "achievements": {"collect_drink": 117, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 58, "seed": 450058, "steps": 226, "total": 11225, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 59, "seed": 450059, "steps": 165, "total": 11390, "dead": true, "achievements": {"collect_drink": 134, "collect_wood": 1}}
+{"life": 60, "seed": 450060, "steps": 68, "total": 11458, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 61, "seed": 450061, "steps": 23, "total": 11481, "dead": true, "achievements": {}}
+{"life": 62, "seed": 450062, "steps": 47, "total": 11528, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 1}}
+{"life": 63, "seed": 450063, "steps": 151, "total": 11679, "dead": true, "achievements": {"collect_drink": 37, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 64, "seed": 450064, "steps": 402, "total": 12081, "dead": true, "achievements": {"collect_drink": 367, "collect_wood": 1}}
+{"life": 65, "seed": 450065, "steps": 191, "total": 12272, "dead": true, "achievements": {"collect_drink": 143, "defeat_zombie": 1}}
+{"life": 66, "seed": 450066, "steps": 163, "total": 12435, "dead": true, "achievements": {"collect_drink": 140, "eat_cow": 1}}
+{"life": 67, "seed": 450067, "steps": 165, "total": 12600, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 68, "seed": 450068, "steps": 304, "total": 12904, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 5}}
+{"life": 69, "seed": 450069, "steps": 198, "total": 13102, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 70, "seed": 450070, "steps": 155, "total": 13257, "dead": true, "achievements": {"collect_drink": 43, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 1}}
+{"life": 71, "seed": 450071, "steps": 186, "total": 13443, "dead": true, "achievements": {"collect_drink": 44, "collect_wood": 1, "wake_up": 2}}
+{"life": 72, "seed": 450072, "steps": 176, "total": 13619, "dead": true, "achievements": {"collect_drink": 145, "collect_wood": 1, "eat_cow": 1}}
+{"life": 73, "seed": 450073, "steps": 76, "total": 13695, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 1}}
+{"life": 74, "seed": 450074, "steps": 23, "total": 13718, "dead": true, "achievements": {}}
+{"life": 75, "seed": 450075, "steps": 74, "total": 13792, "dead": true, "achievements": {"collect_drink": 25, "collect_wood": 1}}
+{"life": 76, "seed": 450076, "steps": 401, "total": 14193, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 7}}
+{"life": 77, "seed": 450077, "steps": 239, "total": 14432, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 4}}
+{"life": 78, "seed": 450078, "steps": 183, "total": 14615, "dead": true, "achievements": {"collect_drink": 6, "collect_wood": 1, "wake_up": 2}}
+{"life": 79, "seed": 450079, "steps": 21, "total": 14636, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 80, "seed": 450080, "steps": 184, "total": 14820, "dead": true, "achievements": {"collect_drink": 156, "collect_wood": 1}}
+{"life": 81, "seed": 450081, "steps": 161, "total": 14981, "dead": true, "achievements": {"collect_drink": 45, "collect_wood": 1, "wake_up": 2}}
+{"life": 82, "seed": 450082, "steps": 187, "total": 15168, "dead": true, "achievements": {"collect_drink": 77, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 1}}
+{"life": 83, "seed": 450083, "steps": 172, "total": 15340, "dead": true, "achievements": {"collect_drink": 117, "collect_wood": 1, "defeat_skeleton": 1}}
+{"life": 84, "seed": 450084, "steps": 164, "total": 15504, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1, "wake_up": 2}}
+{"life": 85, "seed": 450085, "steps": 163, "total": 15667, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 2}}
+{"life": 86, "seed": 450086, "steps": 43, "total": 15710, "dead": true, "achievements": {"collect_drink": 13}}
+{"life": 87, "seed": 450087, "steps": 182, "total": 15892, "dead": true, "achievements": {"collect_drink": 154}}
+{"life": 88, "seed": 450088, "steps": 76, "total": 15968, "dead": true, "achievements": {"collect_drink": 22, "collect_wood": 1}}
+{"life": 89, "seed": 450089, "steps": 191, "total": 16159, "dead": true, "achievements": {"collect_drink": 143, "collect_wood": 1}}
+{"life": 90, "seed": 450090, "steps": 81, "total": 16240, "dead": true, "achievements": {"collect_drink": 17, "collect_wood": 1}}
+{"life": 91, "seed": 450091, "steps": 207, "total": 16447, "dead": true, "achievements": {"collect_drink": 163, "collect_wood": 1}}
+{"life": 92, "seed": 450092, "steps": 402, "total": 16849, "dead": true, "achievements": {"collect_drink": 374, "collect_wood": 1}}
+{"life": 93, "seed": 450093, "steps": 172, "total": 17021, "dead": true, "achievements": {"collect_drink": 140, "collect_wood": 1}}
+{"life": 94, "seed": 450094, "steps": 43, "total": 17064, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 95, "seed": 450095, "steps": 229, "total": 17293, "dead": true, "achievements": {"collect_drink": 165, "collect_wood": 1, "wake_up": 1}}
+{"life": 96, "seed": 450096, "steps": 18, "total": 17311, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 97, "seed": 450097, "steps": 151, "total": 17462, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 98, "seed": 450098, "steps": 273, "total": 17735, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "eat_cow": 2, "wake_up": 5}}
+{"life": 99, "seed": 450099, "steps": 184, "total": 17919, "dead": true, "achievements": {"collect_drink": 156, "collect_wood": 1}}
+{"life": 100, "seed": 450100, "steps": 297, "total": 18216, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 6}}
+{"life": 101, "seed": 450101, "steps": 29, "total": 18245, "dead": true, "achievements": {}}
+{"life": 102, "seed": 450102, "steps": 154, "total": 18399, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 103, "seed": 450103, "steps": 173, "total": 18572, "dead": true, "achievements": {"collect_drink": 120}}
+{"life": 104, "seed": 450104, "steps": 31, "total": 18603, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 105, "seed": 450105, "steps": 399, "total": 19002, "dead": true, "achievements": {"collect_drink": 327, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 106, "seed": 450106, "steps": 96, "total": 19098, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 107, "seed": 450107, "steps": 19, "total": 19117, "dead": true, "achievements": {}}
+{"life": 108, "seed": 450108, "steps": 261, "total": 19378, "dead": true, "achievements": {"collect_drink": 226}}
+{"life": 109, "seed": 450109, "steps": 184, "total": 19562, "dead": true, "achievements": {"collect_drink": 135, "collect_wood": 1}}
+{"life": 110, "seed": 450110, "steps": 188, "total": 19750, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 111, "seed": 450111, "steps": 276, "total": 20026, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 3, "defeat_skeleton": 1, "wake_up": 4}}
+{"life": 112, "seed": 450112, "steps": 219, "total": 20245, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 113, "seed": 450113, "steps": 57, "total": 20302, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 114, "seed": 450114, "steps": 172, "total": 20474, "dead": true, "achievements": {"collect_drink": 94, "collect_wood": 1, "wake_up": 1}}
+{"life": 115, "seed": 450115, "steps": 183, "total": 20657, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 116, "seed": 450116, "steps": 63, "total": 20720, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 117, "seed": 450117, "steps": 85, "total": 20805, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 118, "seed": 450118, "steps": 233, "total": 21038, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 4}}
+{"life": 119, "seed": 450119, "steps": 137, "total": 21175, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 120, "seed": 450120, "steps": 74, "total": 21249, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 121, "seed": 450121, "steps": 204, "total": 21453, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 122, "seed": 450122, "steps": 61, "total": 21514, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 123, "seed": 450123, "steps": 95, "total": 21609, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 124, "seed": 450124, "steps": 218, "total": 21827, "dead": true, "achievements": {"collect_drink": 10, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 125, "seed": 450125, "steps": 203, "total": 22030, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 126, "seed": 450126, "steps": 151, "total": 22181, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 127, "seed": 450127, "steps": 399, "total": 22580, "dead": true, "achievements": {"collect_drink": 237, "collect_wood": 1, "wake_up": 1}}
+{"life": 128, "seed": 450128, "steps": 143, "total": 22723, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 2}}
+{"life": 129, "seed": 450129, "steps": 284, "total": 23007, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 6}}
+{"life": 130, "seed": 450130, "steps": 134, "total": 23141, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 3}}
+{"life": 131, "seed": 450131, "steps": 310, "total": 23451, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 132, "seed": 450132, "steps": 400, "total": 23851, "dead": true, "achievements": {"collect_drink": 353, "collect_wood": 1, "wake_up": 1}}
+{"life": 133, "seed": 450133, "steps": 172, "total": 24023, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 3}}
+{"life": 134, "seed": 450134, "steps": 309, "total": 24332, "dead": true, "achievements": {"collect_drink": 184, "collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 135, "seed": 450135, "steps": 165, "total": 24497, "dead": true, "achievements": {"collect_drink": 62, "collect_wood": 1, "wake_up": 2}}
+{"life": 136, "seed": 450136, "steps": 281, "total": 24778, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 5}}
+{"life": 137, "seed": 450137, "steps": 194, "total": 24972, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 138, "seed": 450138, "steps": 80, "total": 25052, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1}}
+{"life": 139, "seed": 450139, "steps": 68, "total": 25120, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 140, "seed": 450140, "steps": 167, "total": 25287, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 141, "seed": 450141, "steps": 171, "total": 25458, "dead": true, "achievements": {"collect_drink": 46, "collect_wood": 1, "wake_up": 2}}
+{"life": 142, "seed": 450142, "steps": 229, "total": 25687, "dead": true, "achievements": {"collect_drink": 198, "collect_wood": 1}}
+{"life": 143, "seed": 450143, "steps": 170, "total": 25857, "dead": true, "achievements": {"collect_drink": 128, "collect_wood": 1}}
+{"life": 144, "seed": 450144, "steps": 204, "total": 26061, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 145, "seed": 450145, "steps": 216, "total": 26277, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 146, "seed": 450146, "steps": 159, "total": 26436, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 147, "seed": 450147, "steps": 248, "total": 26684, "dead": true, "achievements": {"collect_drink": 166, "collect_wood": 1, "wake_up": 1}}
+{"life": 148, "seed": 450148, "steps": 194, "total": 26878, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 149, "seed": 450149, "steps": 211, "total": 27089, "dead": true, "achievements": {"collect_drink": 154, "collect_wood": 1, "wake_up": 1}}
+{"life": 150, "seed": 450150, "steps": 179, "total": 27268, "dead": true, "achievements": {"collect_drink": 94, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 151, "seed": 450151, "steps": 214, "total": 27482, "dead": true, "achievements": {"collect_drink": 145, "collect_wood": 1, "wake_up": 1}}
+{"life": 152, "seed": 450152, "steps": 141, "total": 27623, "dead": true, "achievements": {"collect_drink": 72, "collect_wood": 1, "wake_up": 1}}
+{"life": 153, "seed": 450153, "steps": 165, "total": 27788, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1, "wake_up": 3}}
+{"life": 154, "seed": 450154, "steps": 150, "total": 27938, "dead": true, "achievements": {"collect_drink": 83, "collect_wood": 1, "wake_up": 1}}
+{"life": 155, "seed": 450155, "steps": 82, "total": 28020, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 156, "seed": 450156, "steps": 35, "total": 28055, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 157, "seed": 450157, "steps": 179, "total": 28234, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 158, "seed": 450158, "steps": 137, "total": 28371, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 159, "seed": 450159, "steps": 206, "total": 28577, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 160, "seed": 450160, "steps": 265, "total": 28842, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "eat_cow": 1, "wake_up": 6}}
+{"life": 161, "seed": 450161, "steps": 48, "total": 28890, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 162, "seed": 450162, "steps": 30, "total": 28920, "dead": true, "achievements": {}}
+{"life": 163, "seed": 450163, "steps": 190, "total": 29110, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 164, "seed": 450164, "steps": 283, "total": 29393, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 6}}
+{"life": 165, "seed": 450165, "steps": 370, "total": 29763, "dead": true, "achievements": {"collect_drink": 336, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 166, "seed": 450166, "steps": 283, "total": 30046, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 6}}
+{"life": 167, "seed": 450167, "steps": 162, "total": 30208, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 168, "seed": 450168, "steps": 36, "total": 30244, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 169, "seed": 450169, "steps": 158, "total": 30402, "dead": true, "achievements": {"collect_drink": 116, "collect_wood": 1}}
+{"life": 170, "seed": 450170, "steps": 230, "total": 30632, "dead": true, "achievements": {"collect_drink": 159, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 171, "seed": 450171, "steps": 268, "total": 30900, "dead": true, "achievements": {"collect_drink": 224, "collect_wood": 1}}
+{"life": 172, "seed": 450172, "steps": 206, "total": 31106, "dead": true, "achievements": {"collect_drink": 138, "collect_wood": 1, "wake_up": 1}}
+{"life": 173, "seed": 450173, "steps": 244, "total": 31350, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 3, "wake_up": 4}}
+{"life": 174, "seed": 450174, "steps": 189, "total": 31539, "dead": true, "achievements": {"collect_drink": 92, "collect_wood": 1, "wake_up": 2}}
+{"life": 175, "seed": 450175, "steps": 384, "total": 31923, "dead": true, "achievements": {"collect_drink": 309, "wake_up": 1}}
+{"life": 176, "seed": 450176, "steps": 36, "total": 31959, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 177, "seed": 450177, "steps": 45, "total": 32004, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 178, "seed": 450178, "steps": 222, "total": 32226, "dead": true, "achievements": {"collect_drink": 151, "collect_wood": 1, "wake_up": 1}}
+{"life": 179, "seed": 450179, "steps": 215, "total": 32441, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 4}}
+{"life": 180, "seed": 450180, "steps": 263, "total": 32704, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 5}}
+{"life": 181, "seed": 450181, "steps": 396, "total": 33100, "dead": true, "achievements": {"collect_drink": 339, "collect_wood": 1, "wake_up": 1}}
+{"life": 182, "seed": 450182, "steps": 173, "total": 33273, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 3}}
+{"life": 183, "seed": 450183, "steps": 15, "total": 33288, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 184, "seed": 450184, "steps": 147, "total": 33435, "dead": true, "achievements": {"collect_drink": 87, "collect_wood": 1, "wake_up": 1}}
+{"life": 185, "seed": 450185, "steps": 211, "total": 33646, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 4}}
+{"life": 186, "seed": 450186, "steps": 219, "total": 33865, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 187, "seed": 450187, "steps": 217, "total": 34082, "dead": true, "achievements": {"collect_drink": 77, "collect_wood": 1, "wake_up": 3}}
+{"life": 188, "seed": 450188, "steps": 225, "total": 34307, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 4}}
+{"life": 189, "seed": 450189, "steps": 143, "total": 34450, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 190, "seed": 450190, "steps": 181, "total": 34631, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 191, "seed": 450191, "steps": 261, "total": 34892, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 5}}
+{"life": 192, "seed": 450192, "steps": 133, "total": 35025, "dead": true, "achievements": {"collect_drink": 110, "collect_wood": 1}}
+{"life": 193, "seed": 450193, "steps": 27, "total": 35052, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 194, "seed": 450194, "steps": 181, "total": 35233, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 195, "seed": 450195, "steps": 44, "total": 35277, "dead": true, "achievements": {}}
+{"life": 196, "seed": 450196, "steps": 182, "total": 35459, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 197, "seed": 450197, "steps": 38, "total": 35497, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 198, "seed": 450198, "steps": 399, "total": 35896, "dead": true, "achievements": {"collect_drink": 329, "collect_wood": 1, "wake_up": 1}}
+{"life": 199, "seed": 450199, "steps": 293, "total": 36189, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 6}}
+{"life": 200, "seed": 450200, "steps": 400, "total": 36589, "dead": true, "achievements": {"collect_drink": 312, "wake_up": 1}}
+{"life": 201, "seed": 450201, "steps": 240, "total": 36829, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 5}}
+{"life": 202, "seed": 450202, "steps": 161, "total": 36990, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 3}}
+{"life": 203, "seed": 450203, "steps": 76, "total": 37066, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 204, "seed": 450204, "steps": 174, "total": 37240, "dead": true, "achievements": {"collect_drink": 104, "collect_wood": 1, "wake_up": 1}}
+{"life": 205, "seed": 450205, "steps": 39, "total": 37279, "dead": true, "achievements": {"collect_drink": 4}}
+{"life": 206, "seed": 450206, "steps": 174, "total": 37453, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 3, "wake_up": 3}}
+{"life": 207, "seed": 450207, "steps": 60, "total": 37513, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 208, "seed": 450208, "steps": 143, "total": 37656, "dead": true, "achievements": {"collect_wood": 2, "defeat_skeleton": 1, "wake_up": 2}}
+{"life": 209, "seed": 450209, "steps": 166, "total": 37822, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 3}}
+{"life": 210, "seed": 450210, "steps": 133, "total": 37955, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 211, "seed": 450211, "steps": 255, "total": 38210, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 212, "seed": 450212, "steps": 204, "total": 38414, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 213, "seed": 450213, "steps": 163, "total": 38577, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 214, "seed": 450214, "steps": 136, "total": 38713, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 3}}
+{"life": 215, "seed": 450215, "steps": 163, "total": 38876, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 216, "seed": 450216, "steps": 163, "total": 39039, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 217, "seed": 450217, "steps": 200, "total": 39239, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 218, "seed": 450218, "steps": 58, "total": 39297, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 219, "seed": 450219, "steps": 144, "total": 39441, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 220, "seed": 450220, "steps": 204, "total": 39645, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 221, "seed": 450221, "steps": 175, "total": 39820, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 222, "seed": 450222, "steps": 162, "total": 39982, "dead": true, "achievements": {"collect_drink": 88, "collect_wood": 1, "wake_up": 2}}
+{"life": 223, "seed": 450223, "steps": 38, "total": 40020, "dead": true, "achievements": {}}
+{"life": 224, "seed": 450224, "steps": 137, "total": 40157, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 225, "seed": 450225, "steps": 142, "total": 40299, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 226, "seed": 450226, "steps": 207, "total": 40506, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 227, "seed": 450227, "steps": 125, "total": 40631, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 2}}
+{"life": 228, "seed": 450228, "steps": 189, "total": 40820, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 229, "seed": 450229, "steps": 179, "total": 40999, "dead": true, "achievements": {"collect_drink": 48, "wake_up": 3}}
+{"life": 230, "seed": 450230, "steps": 212, "total": 41211, "dead": true, "achievements": {"collect_drink": 139, "collect_wood": 1, "wake_up": 1}}
+{"life": 231, "seed": 450231, "steps": 153, "total": 41364, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 232, "seed": 450232, "steps": 239, "total": 41603, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 233, "seed": 450233, "steps": 197, "total": 41800, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 234, "seed": 450234, "steps": 268, "total": 42068, "dead": true, "achievements": {"collect_drink": 172, "collect_wood": 1, "wake_up": 1}}
+{"life": 235, "seed": 450235, "steps": 272, "total": 42340, "dead": true, "achievements": {"collect_drink": 205, "collect_wood": 2, "wake_up": 1}}
+{"life": 236, "seed": 450236, "steps": 117, "total": 42457, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 237, "seed": 450237, "steps": 218, "total": 42675, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 238, "seed": 450238, "steps": 200, "total": 42875, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 239, "seed": 450239, "steps": 214, "total": 43089, "dead": true, "achievements": {"collect_drink": 137, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 240, "seed": 450240, "steps": 173, "total": 43262, "dead": true, "achievements": {"collect_drink": 100, "collect_wood": 1, "wake_up": 1}}
+{"life": 241, "seed": 450241, "steps": 167, "total": 43429, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 242, "seed": 450242, "steps": 206, "total": 43635, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 243, "seed": 450243, "steps": 39, "total": 43674, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 244, "seed": 450244, "steps": 39, "total": 43713, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 245, "seed": 450245, "steps": 170, "total": 43883, "dead": true, "achievements": {"collect_drink": 16, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 246, "seed": 450246, "steps": 213, "total": 44096, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 4}}
+{"life": 247, "seed": 450247, "steps": 133, "total": 44229, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 248, "seed": 450248, "steps": 214, "total": 44443, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 249, "seed": 450249, "steps": 219, "total": 44662, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 4}}
+{"life": 250, "seed": 450250, "steps": 180, "total": 44842, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 251, "seed": 450251, "steps": 195, "total": 45037, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 252, "seed": 450252, "steps": 158, "total": 45195, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 253, "seed": 450253, "steps": 60, "total": 45255, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 254, "seed": 450254, "steps": 40, "total": 45295, "dead": true, "achievements": {}}
+{"life": 255, "seed": 450255, "steps": 205, "total": 45500, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 4}}
+{"life": 256, "seed": 450256, "steps": 186, "total": 45686, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 3, "wake_up": 3}}
+{"life": 257, "seed": 450257, "steps": 163, "total": 45849, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 258, "seed": 450258, "steps": 135, "total": 45984, "dead": true, "achievements": {"collect_drink": 5, "eat_cow": 2, "wake_up": 2}}
+{"life": 259, "seed": 450259, "steps": 165, "total": 46149, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 260, "seed": 450260, "steps": 169, "total": 46318, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 3}}
+{"life": 261, "seed": 450261, "steps": 131, "total": 46449, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 262, "seed": 450262, "steps": 177, "total": 46626, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 263, "seed": 450263, "steps": 135, "total": 46761, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 264, "seed": 450264, "steps": 162, "total": 46923, "dead": true, "achievements": {"collect_drink": 5, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 265, "seed": 450265, "steps": 167, "total": 47090, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 266, "seed": 450266, "steps": 32, "total": 47122, "dead": true, "achievements": {"eat_cow": 1}}
+{"life": 267, "seed": 450267, "steps": 155, "total": 47277, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 2}}
+{"life": 268, "seed": 450268, "steps": 172, "total": 47449, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 269, "seed": 450269, "steps": 395, "total": 47844, "dead": true, "achievements": {"collect_drink": 288, "collect_wood": 1, "wake_up": 2}}
+{"life": 270, "seed": 450270, "steps": 200, "total": 48044, "dead": true, "achievements": {"collect_drink": 55, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 271, "seed": 450271, "steps": 161, "total": 48205, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 3, "wake_up": 3}}
+{"life": 272, "seed": 450272, "steps": 146, "total": 48351, "dead": true, "achievements": {"collect_drink": 29, "collect_wood": 1, "wake_up": 2}}
+{"life": 273, "seed": 450273, "steps": 169, "total": 48520, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 274, "seed": 450274, "steps": 212, "total": 48732, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 4}}
+{"life": 275, "seed": 450275, "steps": 135, "total": 48867, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 276, "seed": 450276, "steps": 171, "total": 49038, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 277, "seed": 450277, "steps": 41, "total": 49079, "dead": true, "achievements": {"defeat_skeleton": 1}}
+{"life": 278, "seed": 450278, "steps": 166, "total": 49245, "dead": true, "achievements": {"collect_drink": 5, "eat_cow": 3, "wake_up": 3}}
+{"life": 279, "seed": 450279, "steps": 211, "total": 49456, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 280, "seed": 450280, "steps": 197, "total": 49653, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 3}}
+{"life": 281, "seed": 450281, "steps": 181, "total": 49834, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 282, "seed": 450282, "steps": 212, "total": 50046, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 283, "seed": 450283, "steps": 190, "total": 50236, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 284, "seed": 450284, "steps": 164, "total": 50400, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 285, "seed": 450285, "steps": 204, "total": 50604, "dead": true, "achievements": {"collect_drink": 26, "collect_wood": 2, "wake_up": 4}}
+{"life": 286, "seed": 450286, "steps": 166, "total": 50770, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 3}}
+{"life": 287, "seed": 450287, "steps": 167, "total": 50937, "dead": true, "achievements": {"collect_drink": 9, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 288, "seed": 450288, "steps": 173, "total": 51110, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 289, "seed": 450289, "steps": 177, "total": 51287, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 290, "seed": 450290, "steps": 39, "total": 51326, "dead": true, "achievements": {}}
+{"life": 291, "seed": 450291, "steps": 148, "total": 51474, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 292, "seed": 450292, "steps": 183, "total": 51657, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 293, "seed": 450293, "steps": 200, "total": 51857, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 294, "seed": 450294, "steps": 204, "total": 52061, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 295, "seed": 450295, "steps": 177, "total": 52238, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 296, "seed": 450296, "steps": 226, "total": 52464, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 4}}
+{"life": 297, "seed": 450297, "steps": 213, "total": 52677, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 298, "seed": 450298, "steps": 182, "total": 52859, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 299, "seed": 450299, "steps": 301, "total": 53160, "dead": true, "achievements": {"collect_drink": 189, "collect_wood": 1, "wake_up": 2}}
+{"life": 300, "seed": 450300, "steps": 204, "total": 53364, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 301, "seed": 450301, "steps": 157, "total": 53521, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 302, "seed": 450302, "steps": 167, "total": 53688, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 303, "seed": 450303, "steps": 175, "total": 53863, "dead": true, "achievements": {"collect_drink": 24, "wake_up": 3}}
+{"life": 304, "seed": 450304, "steps": 174, "total": 54037, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 305, "seed": 450305, "steps": 74, "total": 54111, "dead": true, "achievements": {"collect_drink": 5, "eat_cow": 1, "wake_up": 1}}
+{"life": 306, "seed": 450306, "steps": 185, "total": 54296, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1, "wake_up": 3}}
+{"life": 307, "seed": 450307, "steps": 200, "total": 54496, "dead": true, "achievements": {"collect_drink": 57, "collect_wood": 1, "wake_up": 3}}
+{"life": 308, "seed": 450308, "steps": 141, "total": 54637, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 309, "seed": 450309, "steps": 131, "total": 54768, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 310, "seed": 450310, "steps": 133, "total": 54901, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 311, "seed": 450311, "steps": 167, "total": 55068, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 312, "seed": 450312, "steps": 185, "total": 55253, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 313, "seed": 450313, "steps": 189, "total": 55442, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 314, "seed": 450314, "steps": 166, "total": 55608, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 315, "seed": 450315, "steps": 166, "total": 55774, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 316, "seed": 450316, "steps": 202, "total": 55976, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 317, "seed": 450317, "steps": 215, "total": 56191, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 4}}
+{"life": 318, "seed": 450318, "steps": 168, "total": 56359, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 319, "seed": 450319, "steps": 198, "total": 56557, "dead": true, "achievements": {"collect_drink": 136, "collect_wood": 1, "wake_up": 1}}
+{"life": 320, "seed": 450320, "steps": 173, "total": 56730, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 321, "seed": 450321, "steps": 167, "total": 56897, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 322, "seed": 450322, "steps": 167, "total": 57064, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 323, "seed": 450323, "steps": 198, "total": 57262, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 324, "seed": 450324, "steps": 133, "total": 57395, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 325, "seed": 450325, "steps": 201, "total": 57596, "dead": true, "achievements": {"collect_drink": 24, "collect_wood": 1, "wake_up": 3}}
+{"life": 326, "seed": 450326, "steps": 203, "total": 57799, "dead": true, "achievements": {"collect_drink": 59, "collect_wood": 1, "wake_up": 3}}
+{"life": 327, "seed": 450327, "steps": 181, "total": 57980, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 328, "seed": 450328, "steps": 177, "total": 58157, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 329, "seed": 450329, "steps": 179, "total": 58336, "dead": true, "achievements": {"collect_drink": 125, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 330, "seed": 450330, "steps": 220, "total": 58556, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 331, "seed": 450331, "steps": 166, "total": 58722, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 332, "seed": 450332, "steps": 199, "total": 58921, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 333, "seed": 450333, "steps": 165, "total": 59086, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "wake_up": 3}}
+{"life": 334, "seed": 450334, "steps": 212, "total": 59298, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 335, "seed": 450335, "steps": 166, "total": 59464, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 336, "seed": 450336, "steps": 209, "total": 59673, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 337, "seed": 450337, "steps": 261, "total": 59934, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 338, "seed": 450338, "steps": 144, "total": 60078, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 339, "seed": 450339, "steps": 171, "total": 60249, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 340, "seed": 450340, "steps": 47, "total": 60296, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 341, "seed": 450341, "steps": 207, "total": 60503, "dead": true, "achievements": {"collect_drink": 136, "collect_wood": 1, "wake_up": 1}}
+{"life": 342, "seed": 450342, "steps": 245, "total": 60748, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 5}}
+{"life": 343, "seed": 450343, "steps": 165, "total": 60913, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 344, "seed": 450344, "steps": 262, "total": 61175, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 345, "seed": 450345, "steps": 142, "total": 61317, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 346, "seed": 450346, "steps": 136, "total": 61453, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 2}}
+{"life": 347, "seed": 450347, "steps": 175, "total": 61628, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 348, "seed": 450348, "steps": 134, "total": 61762, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 2}}
+{"life": 349, "seed": 450349, "steps": 21, "total": 61783, "dead": true, "achievements": {}}
+{"life": 350, "seed": 450350, "steps": 163, "total": 61946, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 351, "seed": 450351, "steps": 177, "total": 62123, "dead": true, "achievements": {"collect_drink": 68, "collect_wood": 1, "wake_up": 2}}
+{"life": 352, "seed": 450352, "steps": 242, "total": 62365, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 5}}
+{"life": 353, "seed": 450353, "steps": 189, "total": 62554, "dead": true, "achievements": {"collect_drink": 33, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 354, "seed": 450354, "steps": 223, "total": 62777, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 355, "seed": 450355, "steps": 140, "total": 62917, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 356, "seed": 450356, "steps": 163, "total": 63080, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 357, "seed": 450357, "steps": 131, "total": 63211, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 358, "seed": 450358, "steps": 162, "total": 63373, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 359, "seed": 450359, "steps": 170, "total": 63543, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 360, "seed": 450360, "steps": 174, "total": 63717, "dead": true, "achievements": {"collect_drink": 50, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 361, "seed": 450361, "steps": 260, "total": 63977, "dead": true, "achievements": {"collect_drink": 58, "collect_wood": 3, "wake_up": 4}}
+{"life": 362, "seed": 450362, "steps": 198, "total": 64175, "dead": true, "achievements": {"collect_drink": 11, "collect_wood": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 363, "seed": 450363, "steps": 172, "total": 64347, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 364, "seed": 450364, "steps": 179, "total": 64526, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 365, "seed": 450365, "steps": 169, "total": 64695, "dead": true, "achievements": {"collect_drink": 52, "wake_up": 2}}
+{"life": 366, "seed": 450366, "steps": 395, "total": 65090, "dead": true, "achievements": {"collect_drink": 150, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 367, "seed": 450367, "steps": 225, "total": 65315, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 5}}
+{"life": 368, "seed": 450368, "steps": 133, "total": 65448, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 369, "seed": 450369, "steps": 194, "total": 65642, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 370, "seed": 450370, "steps": 143, "total": 65785, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 371, "seed": 450371, "steps": 164, "total": 65949, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 372, "seed": 450372, "steps": 231, "total": 66180, "dead": true, "achievements": {"collect_drink": 159, "collect_wood": 1, "wake_up": 1}}
+{"life": 373, "seed": 450373, "steps": 124, "total": 66304, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 374, "seed": 450374, "steps": 216, "total": 66520, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 375, "seed": 450375, "steps": 199, "total": 66719, "dead": true, "achievements": {"collect_drink": 109, "collect_wood": 1, "wake_up": 2}}
+{"life": 376, "seed": 450376, "steps": 36, "total": 66755, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 377, "seed": 450377, "steps": 132, "total": 66887, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 3, "wake_up": 1}}
+{"life": 378, "seed": 450378, "steps": 179, "total": 67066, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 3}}
+{"life": 379, "seed": 450379, "steps": 42, "total": 67108, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1}}
+{"life": 380, "seed": 450380, "steps": 267, "total": 67375, "dead": true, "achievements": {"collect_drink": 195, "collect_wood": 1, "wake_up": 1}}
+{"life": 381, "seed": 450381, "steps": 177, "total": 67552, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 382, "seed": 450382, "steps": 170, "total": 67722, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 383, "seed": 450383, "steps": 195, "total": 67917, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 384, "seed": 450384, "steps": 221, "total": 68138, "dead": true, "achievements": {"collect_drink": 64, "collect_wood": 2, "wake_up": 3}}
+{"life": 385, "seed": 450385, "steps": 78, "total": 68216, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 386, "seed": 450386, "steps": 216, "total": 68432, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 387, "seed": 450387, "steps": 303, "total": 68735, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 5}}
+{"life": 388, "seed": 450388, "steps": 151, "total": 68886, "dead": true, "achievements": {"collect_drink": 7, "collect_wood": 1, "eat_cow": 4, "wake_up": 2}}
+{"life": 389, "seed": 450389, "steps": 36, "total": 68922, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 390, "seed": 450390, "steps": 272, "total": 69194, "dead": true, "achievements": {"collect_drink": 106, "collect_wood": 1, "wake_up": 3}}
+{"life": 391, "seed": 450391, "steps": 231, "total": 69425, "dead": true, "achievements": {"collect_drink": 134, "wake_up": 1}}
+{"life": 392, "seed": 450392, "steps": 166, "total": 69591, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 393, "seed": 450393, "steps": 174, "total": 69765, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 5, "wake_up": 2}}
+{"life": 394, "seed": 450394, "steps": 181, "total": 69946, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 3}}
+{"life": 395, "seed": 450395, "steps": 209, "total": 70155, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 4}}
+{"life": 396, "seed": 450396, "steps": 167, "total": 70322, "dead": true, "achievements": {"collect_drink": 55, "collect_wood": 2, "eat_cow": 3, "wake_up": 2}}
+{"life": 397, "seed": 450397, "steps": 191, "total": 70513, "dead": true, "achievements": {"collect_drink": 23, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 398, "seed": 450398, "steps": 400, "total": 70913, "dead": true, "achievements": {"collect_drink": 301, "wake_up": 1}}
+{"life": 399, "seed": 450399, "steps": 155, "total": 71068, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 3}}
+{"life": 400, "seed": 450400, "steps": 305, "total": 71373, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 6}}
+{"life": 401, "seed": 450401, "steps": 186, "total": 71559, "dead": true, "achievements": {"defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 402, "seed": 450402, "steps": 211, "total": 71770, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 403, "seed": 450403, "steps": 166, "total": 71936, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 404, "seed": 450404, "steps": 165, "total": 72101, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 3}}
+{"life": 405, "seed": 450405, "steps": 178, "total": 72279, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 406, "seed": 450406, "steps": 179, "total": 72458, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 407, "seed": 450407, "steps": 64, "total": 72522, "dead": true, "achievements": {}}
+{"life": 408, "seed": 450408, "steps": 194, "total": 72716, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 409, "seed": 450409, "steps": 139, "total": 72855, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 410, "seed": 450410, "steps": 41, "total": 72896, "dead": true, "achievements": {}}
+{"life": 411, "seed": 450411, "steps": 272, "total": 73168, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 5}}
+{"life": 412, "seed": 450412, "steps": 424, "total": 73592, "dead": true, "achievements": {"collect_drink": 188, "collect_wood": 1, "eat_cow": 2, "wake_up": 5}}
+{"life": 413, "seed": 450413, "steps": 179, "total": 73771, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 414, "seed": 450414, "steps": 221, "total": 73992, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 4}}
+{"life": 415, "seed": 450415, "steps": 178, "total": 74170, "dead": true, "achievements": {"collect_drink": 59, "collect_wood": 1, "wake_up": 2}}
+{"life": 416, "seed": 450416, "steps": 164, "total": 74334, "dead": true, "achievements": {"collect_drink": 26, "collect_wood": 1, "wake_up": 3}}
+{"life": 417, "seed": 450417, "steps": 144, "total": 74478, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 418, "seed": 450418, "steps": 188, "total": 74666, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 419, "seed": 450419, "steps": 210, "total": 74876, "dead": true, "achievements": {"collect_drink": 125, "collect_wood": 1, "wake_up": 1}}
+{"life": 420, "seed": 450420, "steps": 61, "total": 74937, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 421, "seed": 450421, "steps": 191, "total": 75128, "dead": true, "achievements": {"collect_wood": 3, "wake_up": 3}}
+{"life": 422, "seed": 450422, "steps": 57, "total": 75185, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 423, "seed": 450423, "steps": 33, "total": 75218, "dead": true, "achievements": {}}
+{"life": 424, "seed": 450424, "steps": 218, "total": 75436, "dead": true, "achievements": {"collect_drink": 29, "collect_wood": 1, "wake_up": 3}}
+{"life": 425, "seed": 450425, "steps": 51, "total": 75487, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 426, "seed": 450426, "steps": 397, "total": 75884, "dead": true, "achievements": {"collect_drink": 332, "collect_wood": 1, "wake_up": 1}}
+{"life": 427, "seed": 450427, "steps": 274, "total": 76158, "dead": true, "achievements": {"collect_drink": 170, "collect_wood": 2, "wake_up": 2}}
+{"life": 428, "seed": 450428, "steps": 102, "total": 76260, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 429, "seed": 450429, "steps": 176, "total": 76436, "dead": true, "achievements": {"collect_drink": 84, "collect_wood": 1, "wake_up": 1}}
+{"life": 430, "seed": 450430, "steps": 152, "total": 76588, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 2, "wake_up": 2}}
+{"life": 431, "seed": 450431, "steps": 185, "total": 76773, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 432, "seed": 450432, "steps": 76, "total": 76849, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 433, "seed": 450433, "steps": 138, "total": 76987, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 434, "seed": 450434, "steps": 248, "total": 77235, "dead": true, "achievements": {"collect_drink": 67, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 435, "seed": 450435, "steps": 148, "total": 77383, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 436, "seed": 450436, "steps": 199, "total": 77582, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 1, "wake_up": 3}}
+{"life": 437, "seed": 450437, "steps": 138, "total": 77720, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 438, "seed": 450438, "steps": 210, "total": 77930, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 4}}
+{"life": 439, "seed": 450439, "steps": 179, "total": 78109, "dead": true, "achievements": {"collect_drink": 70, "wake_up": 1}}
+{"life": 440, "seed": 450440, "steps": 266, "total": 78375, "dead": true, "achievements": {"collect_drink": 192, "wake_up": 1}}
+{"life": 441, "seed": 450441, "steps": 340, "total": 78715, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 6}}
+{"life": 442, "seed": 450442, "steps": 166, "total": 78881, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 443, "seed": 450443, "steps": 170, "total": 79051, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 1, "wake_up": 2}}
+{"life": 444, "seed": 450444, "steps": 168, "total": 79219, "dead": true, "achievements": {"collect_drink": 11, "collect_wood": 1, "wake_up": 3}}
+{"life": 445, "seed": 450445, "steps": 146, "total": 79365, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 446, "seed": 450446, "steps": 192, "total": 79557, "dead": true, "achievements": {"collect_drink": 108, "wake_up": 1}}
+{"life": 447, "seed": 450447, "steps": 179, "total": 79736, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 448, "seed": 450448, "steps": 211, "total": 79947, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 4}}
+{"life": 449, "seed": 450449, "steps": 187, "total": 80134, "dead": true, "achievements": {"collect_wood": 3, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 450, "seed": 450450, "steps": 183, "total": 80317, "dead": true, "achievements": {"collect_wood": 3, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 451, "seed": 450451, "steps": 206, "total": 80523, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 452, "seed": 450452, "steps": 180, "total": 80703, "dead": true, "achievements": {"collect_wood": 3, "wake_up": 3}}
+{"life": 453, "seed": 450453, "steps": 188, "total": 80891, "dead": true, "achievements": {"collect_drink": 49, "collect_wood": 1, "wake_up": 2}}
+{"life": 454, "seed": 450454, "steps": 50, "total": 80941, "dead": true, "achievements": {}}
+{"life": 455, "seed": 450455, "steps": 260, "total": 81201, "dead": true, "achievements": {"collect_drink": 147, "collect_wood": 1, "wake_up": 2}}
+{"life": 456, "seed": 450456, "steps": 194, "total": 81395, "dead": true, "achievements": {"collect_drink": 50, "wake_up": 2}}
+{"life": 457, "seed": 450457, "steps": 145, "total": 81540, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 458, "seed": 450458, "steps": 40, "total": 81580, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 459, "seed": 450459, "steps": 106, "total": 81686, "dead": true, "achievements": {"collect_drink": 45, "collect_wood": 1, "wake_up": 1}}
+{"life": 460, "seed": 450460, "steps": 211, "total": 81897, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 4}}
+{"life": 461, "seed": 450461, "steps": 253, "total": 82150, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 4}}
+{"life": 462, "seed": 450462, "steps": 282, "total": 82432, "dead": true, "achievements": {"collect_drink": 92, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 463, "seed": 450463, "steps": 38, "total": 82470, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 464, "seed": 450464, "steps": 169, "total": 82639, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 465, "seed": 450465, "steps": 170, "total": 82809, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 4, "wake_up": 2}}
+{"life": 466, "seed": 450466, "steps": 219, "total": 83028, "dead": true, "achievements": {"collect_drink": 114, "wake_up": 2}}
+{"life": 467, "seed": 450467, "steps": 176, "total": 83204, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 2}}
+{"life": 468, "seed": 450468, "steps": 214, "total": 83418, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 3}}
+{"life": 469, "seed": 450469, "steps": 162, "total": 83580, "dead": true, "achievements": {"collect_drink": 28, "collect_wood": 1, "wake_up": 2}}
+{"life": 470, "seed": 450470, "steps": 222, "total": 83802, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 471, "seed": 450471, "steps": 46, "total": 83848, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 472, "seed": 450472, "steps": 196, "total": 84044, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 473, "seed": 450473, "steps": 123, "total": 84167, "dead": true, "achievements": {"collect_drink": 54, "wake_up": 1}}
+{"life": 474, "seed": 450474, "steps": 119, "total": 84286, "dead": true, "achievements": {"eat_cow": 1, "wake_up": 2}}
+{"life": 475, "seed": 450475, "steps": 204, "total": 84490, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 476, "seed": 450476, "steps": 184, "total": 84674, "dead": true, "achievements": {"collect_wood": 3, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 477, "seed": 450477, "steps": 234, "total": 84908, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 478, "seed": 450478, "steps": 50, "total": 84958, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 479, "seed": 450479, "steps": 144, "total": 85102, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 480, "seed": 450480, "steps": 144, "total": 85246, "dead": true, "achievements": {"defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 481, "seed": 450481, "steps": 148, "total": 85394, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 482, "seed": 450482, "steps": 193, "total": 85587, "dead": true, "achievements": {"collect_drink": 49, "collect_wood": 2, "wake_up": 1}}
+{"life": 483, "seed": 450483, "steps": 123, "total": 85710, "dead": true, "achievements": {"collect_drink": 14, "wake_up": 1}}
+{"life": 484, "seed": 450484, "steps": 180, "total": 85890, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 3}}
+{"life": 485, "seed": 450485, "steps": 182, "total": 86072, "dead": true, "achievements": {"collect_drink": 36, "collect_wood": 2, "wake_up": 3}}
+{"life": 486, "seed": 450486, "steps": 201, "total": 86273, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 1, "wake_up": 3}}
+{"life": 487, "seed": 450487, "steps": 163, "total": 86436, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 488, "seed": 450488, "steps": 160, "total": 86596, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 489, "seed": 450489, "steps": 167, "total": 86763, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 490, "seed": 450490, "steps": 144, "total": 86907, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 491, "seed": 450491, "steps": 180, "total": 87087, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 492, "seed": 450492, "steps": 94, "total": 87181, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 493, "seed": 450493, "steps": 195, "total": 87376, "dead": true, "achievements": {"collect_drink": 6, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 5, "wake_up": 2}}
+{"life": 494, "seed": 450494, "steps": 137, "total": 87513, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 495, "seed": 450495, "steps": 140, "total": 87653, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 496, "seed": 450496, "steps": 179, "total": 87832, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 497, "seed": 450497, "steps": 133, "total": 87965, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 498, "seed": 450498, "steps": 135, "total": 88100, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 499, "seed": 450499, "steps": 245, "total": 88345, "dead": true, "achievements": {"collect_drink": 65, "wake_up": 3}}
+{"life": 500, "seed": 450500, "steps": 152, "total": 88497, "dead": true, "achievements": {"collect_drink": 37, "collect_wood": 2, "wake_up": 1}}
+{"life": 501, "seed": 450501, "steps": 181, "total": 88678, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 502, "seed": 450502, "steps": 147, "total": 88825, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 503, "seed": 450503, "steps": 116, "total": 88941, "dead": true, "achievements": {"collect_drink": 53}}
+{"life": 504, "seed": 450504, "steps": 168, "total": 89109, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 505, "seed": 450505, "steps": 210, "total": 89319, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 506, "seed": 450506, "steps": 219, "total": 89538, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 4}}
+{"life": 507, "seed": 450507, "steps": 146, "total": 89684, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 508, "seed": 450508, "steps": 168, "total": 89852, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 509, "seed": 450509, "steps": 211, "total": 90063, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 510, "seed": 450510, "steps": 236, "total": 90299, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 4}}
+{"life": 511, "seed": 450511, "steps": 154, "total": 90453, "dead": true, "achievements": {"collect_drink": 3, "collect_wood": 2, "eat_cow": 1, "wake_up": 1}}
+{"life": 512, "seed": 450512, "steps": 158, "total": 90611, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 513, "seed": 450513, "steps": 240, "total": 90851, "dead": true, "achievements": {"collect_drink": 94, "wake_up": 2}}
+{"life": 514, "seed": 450514, "steps": 39, "total": 90890, "dead": true, "achievements": {}}
+{"life": 515, "seed": 450515, "steps": 171, "total": 91061, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 516, "seed": 450516, "steps": 148, "total": 91209, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 517, "seed": 450517, "steps": 122, "total": 91331, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 518, "seed": 450518, "steps": 162, "total": 91493, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 519, "seed": 450519, "steps": 219, "total": 91712, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 2}}
+{"life": 520, "seed": 450520, "steps": 172, "total": 91884, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 521, "seed": 450521, "steps": 181, "total": 92065, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 522, "seed": 450522, "steps": 163, "total": 92228, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 523, "seed": 450523, "steps": 162, "total": 92390, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 524, "seed": 450524, "steps": 414, "total": 92804, "dead": true, "achievements": {"collect_drink": 253, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 525, "seed": 450525, "steps": 247, "total": 93051, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 526, "seed": 450526, "steps": 194, "total": 93245, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 527, "seed": 450527, "steps": 204, "total": 93449, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 528, "seed": 450528, "steps": 47, "total": 93496, "dead": true, "achievements": {}}
+{"life": 529, "seed": 450529, "steps": 230, "total": 93726, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 530, "seed": 450530, "steps": 183, "total": 93909, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 3, "wake_up": 2}}
+{"life": 531, "seed": 450531, "steps": 205, "total": 94114, "dead": true, "achievements": {"collect_drink": 124, "collect_wood": 2, "wake_up": 1}}
+{"life": 532, "seed": 450532, "steps": 184, "total": 94298, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 2}}
+{"life": 533, "seed": 450533, "steps": 180, "total": 94478, "dead": true, "achievements": {"collect_drink": 7, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 534, "seed": 450534, "steps": 211, "total": 94689, "dead": true, "achievements": {"collect_drink": 35, "wake_up": 1}}
+{"life": 535, "seed": 450535, "steps": 29, "total": 94718, "dead": true, "achievements": {}}
+{"life": 536, "seed": 450536, "steps": 175, "total": 94893, "dead": true, "achievements": {"collect_wood": 3, "wake_up": 2}}
+{"life": 537, "seed": 450537, "steps": 180, "total": 95073, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 538, "seed": 450538, "steps": 182, "total": 95255, "dead": true, "achievements": {"collect_drink": 65, "wake_up": 1}}
+{"life": 539, "seed": 450539, "steps": 209, "total": 95464, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 540, "seed": 450540, "steps": 124, "total": 95588, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 541, "seed": 450541, "steps": 163, "total": 95751, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 542, "seed": 450542, "steps": 170, "total": 95921, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 543, "seed": 450543, "steps": 161, "total": 96082, "dead": true, "achievements": {"collect_drink": 21, "wake_up": 2}}
+{"life": 544, "seed": 450544, "steps": 225, "total": 96307, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 545, "seed": 450545, "steps": 399, "total": 96706, "dead": true, "achievements": {"collect_drink": 271, "collect_wood": 1, "wake_up": 1}}
+{"life": 546, "seed": 450546, "steps": 170, "total": 96876, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 547, "seed": 450547, "steps": 179, "total": 97055, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 548, "seed": 450548, "steps": 272, "total": 97327, "dead": true, "achievements": {"collect_drink": 170, "collect_wood": 1, "wake_up": 2}}
+{"life": 549, "seed": 450549, "steps": 201, "total": 97528, "dead": true, "achievements": {"collect_drink": 71, "collect_wood": 1, "wake_up": 1}}
+{"life": 550, "seed": 450550, "steps": 176, "total": 97704, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 551, "seed": 450551, "steps": 147, "total": 97851, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 2}}
+{"life": 552, "seed": 450552, "steps": 50, "total": 97901, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 553, "seed": 450553, "steps": 190, "total": 98091, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 554, "seed": 450554, "steps": 80, "total": 98171, "dead": true, "achievements": {}}
+{"life": 555, "seed": 450555, "steps": 145, "total": 98316, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 556, "seed": 450556, "steps": 139, "total": 98455, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 557, "seed": 450557, "steps": 223, "total": 98678, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 2}}
+{"life": 558, "seed": 450558, "steps": 193, "total": 98871, "dead": true, "achievements": {"collect_drink": 68, "collect_wood": 1, "wake_up": 2}}
+{"life": 559, "seed": 450559, "steps": 218, "total": 99089, "dead": true, "achievements": {"collect_drink": 25, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 560, "seed": 450560, "steps": 179, "total": 99268, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 561, "seed": 450561, "steps": 145, "total": 99413, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 562, "seed": 450562, "steps": 209, "total": 99622, "dead": true, "achievements": {"collect_drink": 16, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 563, "seed": 450563, "steps": 185, "total": 99807, "dead": true, "achievements": {"collect_drink": 70, "collect_wood": 1, "wake_up": 1}}
+{"life": 564, "seed": 450564, "steps": 173, "total": 99980, "dead": true, "achievements": {"collect_drink": 13, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 565, "seed": 450565, "steps": 248, "total": 100228, "dead": true, "achievements": {"collect_drink": 23, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 566, "seed": 450566, "steps": 172, "total": 100400, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 567, "seed": 450567, "steps": 159, "total": 100559, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 568, "seed": 450568, "steps": 236, "total": 100795, "dead": true, "achievements": {"collect_wood": 3, "eat_cow": 2, "wake_up": 2}}
+{"life": 569, "seed": 450569, "steps": 35, "total": 100830, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 570, "seed": 450570, "steps": 168, "total": 100998, "dead": true, "achievements": {"collect_drink": 58, "wake_up": 1}}
+{"life": 571, "seed": 450571, "steps": 217, "total": 101215, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 2}}
+{"life": 572, "seed": 450572, "steps": 150, "total": 101365, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 573, "seed": 450573, "steps": 227, "total": 101592, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 2}}
+{"life": 574, "seed": 450574, "steps": 139, "total": 101731, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 575, "seed": 450575, "steps": 155, "total": 101886, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 576, "seed": 450576, "steps": 223, "total": 102109, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 577, "seed": 450577, "steps": 143, "total": 102252, "dead": true, "achievements": {"collect_drink": 29, "wake_up": 1}}
+{"life": 578, "seed": 450578, "steps": 207, "total": 102459, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 3}}
+{"life": 579, "seed": 450579, "steps": 210, "total": 102669, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 580, "seed": 450580, "steps": 147, "total": 102816, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 581, "seed": 450581, "steps": 174, "total": 102990, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 582, "seed": 450582, "steps": 168, "total": 103158, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 583, "seed": 450583, "steps": 227, "total": 103385, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 584, "seed": 450584, "steps": 155, "total": 103540, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 585, "seed": 450585, "steps": 164, "total": 103704, "dead": true, "achievements": {"collect_drink": 21, "wake_up": 2}}
+{"life": 586, "seed": 450586, "steps": 190, "total": 103894, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 587, "seed": 450587, "steps": 225, "total": 104119, "dead": true, "achievements": {"collect_drink": 32, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 588, "seed": 450588, "steps": 185, "total": 104304, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 589, "seed": 450589, "steps": 48, "total": 104352, "dead": true, "achievements": {"collect_drink": 1, "defeat_skeleton": 1}}
+{"life": 590, "seed": 450590, "steps": 224, "total": 104576, "dead": true, "achievements": {"collect_drink": 101, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 591, "seed": 450591, "steps": 158, "total": 104734, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 592, "seed": 450592, "steps": 189, "total": 104923, "dead": true, "achievements": {"collect_drink": 78, "collect_wood": 1, "wake_up": 1}}
+{"life": 593, "seed": 450593, "steps": 211, "total": 105134, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 594, "seed": 450594, "steps": 149, "total": 105283, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 595, "seed": 450595, "steps": 144, "total": 105427, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 596, "seed": 450596, "steps": 193, "total": 105620, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 2}}
+{"life": 597, "seed": 450597, "steps": 142, "total": 105762, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 598, "seed": 450598, "steps": 178, "total": 105940, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 599, "seed": 450599, "steps": 198, "total": 106138, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "wake_up": 1}}
+{"life": 600, "seed": 450600, "steps": 361, "total": 106499, "dead": true, "achievements": {"collect_drink": 158, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 601, "seed": 450601, "steps": 68, "total": 106567, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 602, "seed": 450602, "steps": 191, "total": 106758, "dead": true, "achievements": {"collect_drink": 30, "collect_wood": 1, "wake_up": 1}}
+{"life": 603, "seed": 450603, "steps": 178, "total": 106936, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 604, "seed": 450604, "steps": 228, "total": 107164, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 605, "seed": 450605, "steps": 175, "total": 107339, "dead": true, "achievements": {"collect_wood": 3, "wake_up": 1}}
+{"life": 606, "seed": 450606, "steps": 266, "total": 107605, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 607, "seed": 450607, "steps": 136, "total": 107741, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 608, "seed": 450608, "steps": 213, "total": 107954, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 609, "seed": 450609, "steps": 86, "total": 108040, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 610, "seed": 450610, "steps": 170, "total": 108210, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 611, "seed": 450611, "steps": 211, "total": 108421, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 3}}
+{"life": 612, "seed": 450612, "steps": 182, "total": 108603, "dead": true, "achievements": {"collect_wood": 3, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 613, "seed": 450613, "steps": 171, "total": 108774, "dead": true, "achievements": {"collect_drink": 41, "collect_wood": 1, "wake_up": 1}}
+{"life": 614, "seed": 450614, "steps": 176, "total": 108950, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 615, "seed": 450615, "steps": 238, "total": 109188, "dead": true, "achievements": {"collect_drink": 35, "wake_up": 2}}
+{"life": 616, "seed": 450616, "steps": 172, "total": 109360, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 2}}
+{"life": 617, "seed": 450617, "steps": 55, "total": 109415, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 618, "seed": 450618, "steps": 46, "total": 109461, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 619, "seed": 450619, "steps": 288, "total": 109749, "dead": true, "achievements": {"collect_drink": 55, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 620, "seed": 450620, "steps": 177, "total": 109926, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 621, "seed": 450621, "steps": 390, "total": 110316, "dead": true, "achievements": {"collect_drink": 246, "collect_wood": 2, "wake_up": 1}}
+{"life": 622, "seed": 450622, "steps": 151, "total": 110467, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 623, "seed": 450623, "steps": 184, "total": 110651, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "wake_up": 2}}
+{"life": 624, "seed": 450624, "steps": 261, "total": 110912, "dead": true, "achievements": {"defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 625, "seed": 450625, "steps": 194, "total": 111106, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 4, "wake_up": 2}}
+{"life": 626, "seed": 450626, "steps": 227, "total": 111333, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 4, "wake_up": 3}}
+{"life": 627, "seed": 450627, "steps": 185, "total": 111518, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 628, "seed": 450628, "steps": 187, "total": 111705, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 629, "seed": 450629, "steps": 71, "total": 111776, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 630, "seed": 450630, "steps": 208, "total": 111984, "dead": true, "achievements": {"collect_drink": 55, "wake_up": 1}}
+{"life": 631, "seed": 450631, "steps": 229, "total": 112213, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 632, "seed": 450632, "steps": 162, "total": 112375, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 633, "seed": 450633, "steps": 172, "total": 112547, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 634, "seed": 450634, "steps": 196, "total": 112743, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 3}}
+{"life": 635, "seed": 450635, "steps": 197, "total": 112940, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 636, "seed": 450636, "steps": 188, "total": 113128, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 637, "seed": 450637, "steps": 213, "total": 113341, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 638, "seed": 450638, "steps": 181, "total": 113522, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 639, "seed": 450639, "steps": 135, "total": 113657, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 640, "seed": 450640, "steps": 155, "total": 113812, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 2}}
+{"life": 641, "seed": 450641, "steps": 242, "total": 114054, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 642, "seed": 450642, "steps": 206, "total": 114260, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 643, "seed": 450643, "steps": 169, "total": 114429, "dead": true, "achievements": {"collect_drink": 1, "wake_up": 2}}
+{"life": 644, "seed": 450644, "steps": 155, "total": 114584, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 645, "seed": 450645, "steps": 173, "total": 114757, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 646, "seed": 450646, "steps": 188, "total": 114945, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 647, "seed": 450647, "steps": 300, "total": 115245, "dead": true, "achievements": {"collect_drink": 70, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 648, "seed": 450648, "steps": 161, "total": 115406, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 649, "seed": 450649, "steps": 182, "total": 115588, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 650, "seed": 450650, "steps": 164, "total": 115752, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 651, "seed": 450651, "steps": 183, "total": 115935, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 2}}
+{"life": 652, "seed": 450652, "steps": 171, "total": 116106, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 653, "seed": 450653, "steps": 208, "total": 116314, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 654, "seed": 450654, "steps": 218, "total": 116532, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 655, "seed": 450655, "steps": 192, "total": 116724, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 656, "seed": 450656, "steps": 216, "total": 116940, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 657, "seed": 450657, "steps": 194, "total": 117134, "dead": true, "achievements": {"collect_drink": 41, "wake_up": 2}}
+{"life": 658, "seed": 450658, "steps": 213, "total": 117347, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 659, "seed": 450659, "steps": 171, "total": 117518, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 660, "seed": 450660, "steps": 218, "total": 117736, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 661, "seed": 450661, "steps": 152, "total": 117888, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 662, "seed": 450662, "steps": 165, "total": 118053, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 663, "seed": 450663, "steps": 198, "total": 118251, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 664, "seed": 450664, "steps": 166, "total": 118417, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 665, "seed": 450665, "steps": 126, "total": 118543, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 666, "seed": 450666, "steps": 144, "total": 118687, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 667, "seed": 450667, "steps": 51, "total": 118738, "dead": true, "achievements": {}}
+{"life": 668, "seed": 450668, "steps": 188, "total": 118926, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 669, "seed": 450669, "steps": 178, "total": 119104, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 670, "seed": 450670, "steps": 218, "total": 119322, "dead": true, "achievements": {"collect_drink": 127, "wake_up": 1}}
+{"life": 671, "seed": 450671, "steps": 154, "total": 119476, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 672, "seed": 450672, "steps": 24, "total": 119500, "dead": true, "achievements": {}}
+{"life": 673, "seed": 450673, "steps": 233, "total": 119733, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 674, "seed": 450674, "steps": 165, "total": 119898, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 675, "seed": 450675, "steps": 213, "total": 120111, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 676, "seed": 450676, "steps": 232, "total": 120343, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 677, "seed": 450677, "steps": 188, "total": 120531, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 678, "seed": 450678, "steps": 132, "total": 120663, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 2}}
+{"life": 679, "seed": 450679, "steps": 30, "total": 120693, "dead": true, "achievements": {}}
+{"life": 680, "seed": 450680, "steps": 166, "total": 120859, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 681, "seed": 450681, "steps": 145, "total": 121004, "dead": true, "achievements": {"collect_wood": 2}}
+{"life": 682, "seed": 450682, "steps": 187, "total": 121191, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 683, "seed": 450683, "steps": 203, "total": 121394, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 2}}
+{"life": 684, "seed": 450684, "steps": 158, "total": 121552, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 685, "seed": 450685, "steps": 146, "total": 121698, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 686, "seed": 450686, "steps": 252, "total": 121950, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 687, "seed": 450687, "steps": 159, "total": 122109, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 688, "seed": 450688, "steps": 145, "total": 122254, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 1, "wake_up": 1}}
+{"life": 689, "seed": 450689, "steps": 188, "total": 122442, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 690, "seed": 450690, "steps": 146, "total": 122588, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 691, "seed": 450691, "steps": 196, "total": 122784, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 692, "seed": 450692, "steps": 195, "total": 122979, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 693, "seed": 450693, "steps": 176, "total": 123155, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 694, "seed": 450694, "steps": 192, "total": 123347, "dead": true, "achievements": {"collect_drink": 24, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 695, "seed": 450695, "steps": 210, "total": 123557, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 696, "seed": 450696, "steps": 84, "total": 123641, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 697, "seed": 450697, "steps": 158, "total": 123799, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 698, "seed": 450698, "steps": 250, "total": 124049, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 699, "seed": 450699, "steps": 215, "total": 124264, "dead": true, "achievements": {"collect_drink": 62, "collect_wood": 1}}
+{"life": 700, "seed": 450700, "steps": 191, "total": 124455, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 3}}
+{"life": 701, "seed": 450701, "steps": 329, "total": 124784, "dead": true, "achievements": {"collect_drink": 18, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 702, "seed": 450702, "steps": 222, "total": 125006, "dead": true, "achievements": {"collect_drink": 14, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 703, "seed": 450703, "steps": 230, "total": 125236, "dead": true, "achievements": {"collect_drink": 7, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 704, "seed": 450704, "steps": 177, "total": 125413, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 705, "seed": 450705, "steps": 165, "total": 125578, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 706, "seed": 450706, "steps": 181, "total": 125759, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 707, "seed": 450707, "steps": 179, "total": 125938, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 708, "seed": 450708, "steps": 142, "total": 126080, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 709, "seed": 450709, "steps": 149, "total": 126229, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 710, "seed": 450710, "steps": 215, "total": 126444, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 711, "seed": 450711, "steps": 220, "total": 126664, "dead": true, "achievements": {"wake_up": 3}}
+{"life": 712, "seed": 450712, "steps": 179, "total": 126843, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 713, "seed": 450713, "steps": 161, "total": 127004, "dead": true, "achievements": {"collect_drink": 1, "wake_up": 2}}
+{"life": 714, "seed": 450714, "steps": 209, "total": 127213, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 715, "seed": 450715, "steps": 185, "total": 127398, "dead": true, "achievements": {"collect_wood": 3}}
+{"life": 716, "seed": 450716, "steps": 113, "total": 127511, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 717, "seed": 450717, "steps": 176, "total": 127687, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 718, "seed": 450718, "steps": 323, "total": 128010, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 719, "seed": 450719, "steps": 219, "total": 128229, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 720, "seed": 450720, "steps": 281, "total": 128510, "dead": true, "achievements": {"collect_drink": 120, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 721, "seed": 450721, "steps": 209, "total": 128719, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 722, "seed": 450722, "steps": 307, "total": 129026, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 723, "seed": 450723, "steps": 185, "total": 129211, "dead": true, "achievements": {"collect_drink": 41, "collect_wood": 1, "wake_up": 1}}
+{"life": 724, "seed": 450724, "steps": 189, "total": 129400, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 725, "seed": 450725, "steps": 193, "total": 129593, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 726, "seed": 450726, "steps": 153, "total": 129746, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 727, "seed": 450727, "steps": 218, "total": 129964, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 728, "seed": 450728, "steps": 194, "total": 130158, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 729, "seed": 450729, "steps": 212, "total": 130370, "dead": true, "achievements": {"collect_drink": 4, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 730, "seed": 450730, "steps": 210, "total": 130580, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 731, "seed": 450731, "steps": 180, "total": 130760, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 732, "seed": 450732, "steps": 179, "total": 130939, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 733, "seed": 450733, "steps": 200, "total": 131139, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 734, "seed": 450734, "steps": 168, "total": 131307, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 735, "seed": 450735, "steps": 188, "total": 131495, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 736, "seed": 450736, "steps": 200, "total": 131695, "dead": true, "achievements": {"collect_wood": 3, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 737, "seed": 450737, "steps": 183, "total": 131878, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 738, "seed": 450738, "steps": 133, "total": 132011, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 739, "seed": 450739, "steps": 256, "total": 132267, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 740, "seed": 450740, "steps": 174, "total": 132441, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 741, "seed": 450741, "steps": 177, "total": 132618, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 742, "seed": 450742, "steps": 56, "total": 132674, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 743, "seed": 450743, "steps": 195, "total": 132869, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 744, "seed": 450744, "steps": 237, "total": 133106, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 745, "seed": 450745, "steps": 174, "total": 133280, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 746, "seed": 450746, "steps": 191, "total": 133471, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 747, "seed": 450747, "steps": 178, "total": 133649, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 748, "seed": 450748, "steps": 199, "total": 133848, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 749, "seed": 450749, "steps": 214, "total": 134062, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 750, "seed": 450750, "steps": 185, "total": 134247, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 751, "seed": 450751, "steps": 46, "total": 134293, "dead": true, "achievements": {"defeat_skeleton": 1}}
+{"life": 752, "seed": 450752, "steps": 163, "total": 134456, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 753, "seed": 450753, "steps": 174, "total": 134630, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 754, "seed": 450754, "steps": 337, "total": 134967, "dead": true, "achievements": {"collect_drink": 95, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 755, "seed": 450755, "steps": 154, "total": 135121, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 756, "seed": 450756, "steps": 178, "total": 135299, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 757, "seed": 450757, "steps": 167, "total": 135466, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 758, "seed": 450758, "steps": 207, "total": 135673, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 759, "seed": 450759, "steps": 167, "total": 135840, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 760, "seed": 450760, "steps": 167, "total": 136007, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 761, "seed": 450761, "steps": 247, "total": 136254, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 762, "seed": 450762, "steps": 205, "total": 136459, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 763, "seed": 450763, "steps": 138, "total": 136597, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 764, "seed": 450764, "steps": 158, "total": 136755, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 765, "seed": 450765, "steps": 168, "total": 136923, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 766, "seed": 450766, "steps": 180, "total": 137103, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 767, "seed": 450767, "steps": 11, "total": 137114, "dead": true, "achievements": {}}
+{"life": 768, "seed": 450768, "steps": 193, "total": 137307, "dead": true, "achievements": {"collect_drink": 35, "collect_wood": 1, "wake_up": 1}}
+{"life": 769, "seed": 450769, "steps": 157, "total": 137464, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 770, "seed": 450770, "steps": 160, "total": 137624, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 771, "seed": 450771, "steps": 188, "total": 137812, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 772, "seed": 450772, "steps": 184, "total": 137996, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 773, "seed": 450773, "steps": 157, "total": 138153, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 774, "seed": 450774, "steps": 220, "total": 138373, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 775, "seed": 450775, "steps": 161, "total": 138534, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 776, "seed": 450776, "steps": 189, "total": 138723, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 777, "seed": 450777, "steps": 188, "total": 138911, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 778, "seed": 450778, "steps": 183, "total": 139094, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 779, "seed": 450779, "steps": 224, "total": 139318, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 780, "seed": 450780, "steps": 195, "total": 139513, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 781, "seed": 450781, "steps": 127, "total": 139640, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 782, "seed": 450782, "steps": 202, "total": 139842, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 783, "seed": 450783, "steps": 164, "total": 140006, "dead": true, "achievements": {"collect_drink": 51, "collect_wood": 1, "wake_up": 1}}
+{"life": 784, "seed": 450784, "steps": 132, "total": 140138, "dead": true, "achievements": {"collect_drink": 13, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 785, "seed": 450785, "steps": 260, "total": 140398, "dead": true, "achievements": {"collect_drink": 8, "collect_wood": 1, "wake_up": 2}}
+{"life": 786, "seed": 450786, "steps": 71, "total": 140469, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 787, "seed": 450787, "steps": 179, "total": 140648, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 788, "seed": 450788, "steps": 160, "total": 140808, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 789, "seed": 450789, "steps": 235, "total": 141043, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 790, "seed": 450790, "steps": 176, "total": 141219, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 791, "seed": 450791, "steps": 150, "total": 141369, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 792, "seed": 450792, "steps": 41, "total": 141410, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 793, "seed": 450793, "steps": 212, "total": 141622, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 794, "seed": 450794, "steps": 175, "total": 141797, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 795, "seed": 450795, "steps": 194, "total": 141991, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 796, "seed": 450796, "steps": 200, "total": 142191, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 2, "wake_up": 1}}
+{"life": 797, "seed": 450797, "steps": 178, "total": 142369, "dead": true, "achievements": {"collect_wood": 2, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 798, "seed": 450798, "steps": 198, "total": 142567, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 799, "seed": 450799, "steps": 116, "total": 142683, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 800, "seed": 450800, "steps": 24, "total": 142707, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1}}
+{"life": 801, "seed": 450801, "steps": 287, "total": 142994, "dead": true, "achievements": {"collect_drink": 78, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 802, "seed": 450802, "steps": 150, "total": 143144, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 803, "seed": 450803, "steps": 146, "total": 143290, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 804, "seed": 450804, "steps": 226, "total": 143516, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 805, "seed": 450805, "steps": 231, "total": 143747, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 806, "seed": 450806, "steps": 193, "total": 143940, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 807, "seed": 450807, "steps": 182, "total": 144122, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 808, "seed": 450808, "steps": 151, "total": 144273, "dead": true, "achievements": {}}
+{"life": 809, "seed": 450809, "steps": 183, "total": 144456, "dead": true, "achievements": {"defeat_skeleton": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 810, "seed": 450810, "steps": 181, "total": 144637, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 811, "seed": 450811, "steps": 132, "total": 144769, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 812, "seed": 450812, "steps": 190, "total": 144959, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 813, "seed": 450813, "steps": 154, "total": 145113, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 814, "seed": 450814, "steps": 183, "total": 145296, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 815, "seed": 450815, "steps": 189, "total": 145485, "dead": true, "achievements": {"collect_drink": 7, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 816, "seed": 450816, "steps": 233, "total": 145718, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 817, "seed": 450817, "steps": 248, "total": 145966, "dead": true, "achievements": {"collect_wood": 2, "eat_cow": 3, "wake_up": 1}}
+{"life": 818, "seed": 450818, "steps": 173, "total": 146139, "dead": true, "achievements": {}}
+{"life": 819, "seed": 450819, "steps": 72, "total": 146211, "dead": true, "achievements": {}}
+{"life": 820, "seed": 450820, "steps": 208, "total": 146419, "dead": true, "achievements": {"collect_drink": 44, "collect_wood": 1, "wake_up": 1}}
+{"life": 821, "seed": 450821, "steps": 183, "total": 146602, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 822, "seed": 450822, "steps": 211, "total": 146813, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 823, "seed": 450823, "steps": 166, "total": 146979, "dead": true, "achievements": {"collect_wood": 2, "wake_up": 1}}
+{"life": 824, "seed": 450824, "steps": 190, "total": 147169, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 825, "seed": 450825, "steps": 59, "total": 147228, "dead": true, "achievements": {}}
+{"life": 826, "seed": 450826, "steps": 204, "total": 147432, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "wake_up": 2}}
+{"life": 827, "seed": 450827, "steps": 272, "total": 147704, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 828, "seed": 450828, "steps": 195, "total": 147899, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_skeleton": 1}}
+{"life": 829, "seed": 450829, "steps": 158, "total": 148057, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 830, "seed": 450830, "steps": 217, "total": 148274, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 831, "seed": 450831, "steps": 143, "total": 148417, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 832, "seed": 450832, "steps": 29, "total": 148446, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 833, "seed": 450833, "steps": 191, "total": 148637, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 834, "seed": 450834, "steps": 50, "total": 148687, "dead": true, "achievements": {}}
+{"life": 835, "seed": 450835, "steps": 166, "total": 148853, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 836, "seed": 450836, "steps": 169, "total": 149022, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 837, "seed": 450837, "steps": 174, "total": 149196, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 838, "seed": 450838, "steps": 111, "total": 149307, "dead": true, "achievements": {}}
+{"life": 839, "seed": 450839, "steps": 182, "total": 149489, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 840, "seed": 450840, "steps": 184, "total": 149673, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 841, "seed": 450841, "steps": 282, "total": 149955, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 842, "seed": 450842, "steps": 164, "total": 150119, "dead": true, "achievements": {"collect_drink": 6, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 843, "seed": 450843, "steps": 223, "total": 150342, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 844, "seed": 450844, "steps": 158, "total": 150500, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 845, "seed": 450845, "steps": 258, "total": 150758, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 846, "seed": 450846, "steps": 188, "total": 150946, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 847, "seed": 450847, "steps": 278, "total": 151224, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 848, "seed": 450848, "steps": 204, "total": 151428, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 849, "seed": 450849, "steps": 179, "total": 151607, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 850, "seed": 450850, "steps": 177, "total": 151784, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 851, "seed": 450851, "steps": 339, "total": 152123, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 852, "seed": 450852, "steps": 257, "total": 152380, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 853, "seed": 450853, "steps": 216, "total": 152596, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 854, "seed": 450854, "steps": 193, "total": 152789, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 855, "seed": 450855, "steps": 49, "total": 152838, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 856, "seed": 450856, "steps": 182, "total": 153020, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 857, "seed": 450857, "steps": 168, "total": 153188, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 858, "seed": 450858, "steps": 221, "total": 153409, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 859, "seed": 450859, "steps": 196, "total": 153605, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 860, "seed": 450860, "steps": 227, "total": 153832, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 861, "seed": 450861, "steps": 195, "total": 154027, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 862, "seed": 450862, "steps": 138, "total": 154165, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "eat_cow": 3}}
+{"life": 863, "seed": 450863, "steps": 206, "total": 154371, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 864, "seed": 450864, "steps": 185, "total": 154556, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 865, "seed": 450865, "steps": 176, "total": 154732, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 866, "seed": 450866, "steps": 158, "total": 154890, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 867, "seed": 450867, "steps": 145, "total": 155035, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 868, "seed": 450868, "steps": 230, "total": 155265, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 869, "seed": 450869, "steps": 211, "total": 155476, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 870, "seed": 450870, "steps": 323, "total": 155799, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 871, "seed": 450871, "steps": 67, "total": 155866, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 872, "seed": 450872, "steps": 305, "total": 156171, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 873, "seed": 450873, "steps": 185, "total": 156356, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 874, "seed": 450874, "steps": 213, "total": 156569, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 875, "seed": 450875, "steps": 168, "total": 156737, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 876, "seed": 450876, "steps": 264, "total": 157001, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 877, "seed": 450877, "steps": 206, "total": 157207, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 878, "seed": 450878, "steps": 141, "total": 157348, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 879, "seed": 450879, "steps": 216, "total": 157564, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 880, "seed": 450880, "steps": 202, "total": 157766, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 881, "seed": 450881, "steps": 19, "total": 157785, "dead": true, "achievements": {}}
+{"life": 882, "seed": 450882, "steps": 161, "total": 157946, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 883, "seed": 450883, "steps": 166, "total": 158112, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 884, "seed": 450884, "steps": 179, "total": 158291, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 885, "seed": 450885, "steps": 160, "total": 158451, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 886, "seed": 450886, "steps": 198, "total": 158649, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 887, "seed": 450887, "steps": 159, "total": 158808, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 888, "seed": 450888, "steps": 57, "total": 158865, "dead": true, "achievements": {}}
+{"life": 889, "seed": 450889, "steps": 159, "total": 159024, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 890, "seed": 450890, "steps": 186, "total": 159210, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 891, "seed": 450891, "steps": 188, "total": 159398, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 892, "seed": 450892, "steps": 216, "total": 159614, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 893, "seed": 450893, "steps": 35, "total": 159649, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 894, "seed": 450894, "steps": 34, "total": 159683, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 895, "seed": 450895, "steps": 236, "total": 159919, "dead": true, "achievements": {"collect_drink": 16, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 896, "seed": 450896, "steps": 199, "total": 160118, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 897, "seed": 450897, "steps": 206, "total": 160324, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 898, "seed": 450898, "steps": 185, "total": 160509, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 899, "seed": 450899, "steps": 170, "total": 160679, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 900, "seed": 450900, "steps": 159, "total": 160838, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 901, "seed": 450901, "steps": 202, "total": 161040, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 902, "seed": 450902, "steps": 183, "total": 161223, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 903, "seed": 450903, "steps": 153, "total": 161376, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 904, "seed": 450904, "steps": 207, "total": 161583, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 905, "seed": 450905, "steps": 267, "total": 161850, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 906, "seed": 450906, "steps": 190, "total": 162040, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 907, "seed": 450907, "steps": 200, "total": 162240, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 908, "seed": 450908, "steps": 154, "total": 162394, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 909, "seed": 450909, "steps": 289, "total": 162683, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 2}}
+{"life": 910, "seed": 450910, "steps": 215, "total": 162898, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 911, "seed": 450911, "steps": 181, "total": 163079, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 912, "seed": 450912, "steps": 191, "total": 163270, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 913, "seed": 450913, "steps": 169, "total": 163439, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 914, "seed": 450914, "steps": 166, "total": 163605, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 915, "seed": 450915, "steps": 38, "total": 163643, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 916, "seed": 450916, "steps": 273, "total": 163916, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 917, "seed": 450917, "steps": 192, "total": 164108, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 918, "seed": 450918, "steps": 183, "total": 164291, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 919, "seed": 450919, "steps": 28, "total": 164319, "dead": true, "achievements": {}}
+{"life": 920, "seed": 450920, "steps": 167, "total": 164486, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 921, "seed": 450921, "steps": 167, "total": 164653, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 922, "seed": 450922, "steps": 175, "total": 164828, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 923, "seed": 450923, "steps": 146, "total": 164974, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 924, "seed": 450924, "steps": 136, "total": 165110, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 925, "seed": 450925, "steps": 170, "total": 165280, "dead": true, "achievements": {"collect_drink": 1, "wake_up": 2}}
+{"life": 926, "seed": 450926, "steps": 176, "total": 165456, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 927, "seed": 450927, "steps": 171, "total": 165627, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 928, "seed": 450928, "steps": 18, "total": 165645, "dead": true, "achievements": {}}
+{"life": 929, "seed": 450929, "steps": 96, "total": 165741, "dead": true, "achievements": {"defeat_skeleton": 1}}
+{"life": 930, "seed": 450930, "steps": 174, "total": 165915, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 931, "seed": 450931, "steps": 162, "total": 166077, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 932, "seed": 450932, "steps": 166, "total": 166243, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 1}}
+{"life": 933, "seed": 450933, "steps": 175, "total": 166418, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 934, "seed": 450934, "steps": 193, "total": 166611, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 935, "seed": 450935, "steps": 28, "total": 166639, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 936, "seed": 450936, "steps": 262, "total": 166901, "dead": true, "achievements": {"collect_drink": 7, "collect_wood": 1, "wake_up": 1}}
+{"life": 937, "seed": 450937, "steps": 195, "total": 167096, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 938, "seed": 450938, "steps": 141, "total": 167237, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 939, "seed": 450939, "steps": 203, "total": 167440, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 940, "seed": 450940, "steps": 128, "total": 167568, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 941, "seed": 450941, "steps": 175, "total": 167743, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 942, "seed": 450942, "steps": 149, "total": 167892, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 943, "seed": 450943, "steps": 164, "total": 168056, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 944, "seed": 450944, "steps": 142, "total": 168198, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 945, "seed": 450945, "steps": 162, "total": 168360, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_skeleton": 1, "wake_up": 1}}
+{"life": 946, "seed": 450946, "steps": 234, "total": 168594, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 947, "seed": 450947, "steps": 172, "total": 168766, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 948, "seed": 450948, "steps": 209, "total": 168975, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 949, "seed": 450949, "steps": 190, "total": 169165, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 950, "seed": 450950, "steps": 157, "total": 169322, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 951, "seed": 450951, "steps": 196, "total": 169518, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 952, "seed": 450952, "steps": 180, "total": 169698, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 953, "seed": 450953, "steps": 186, "total": 169884, "dead": true, "achievements": {}}
+{"life": 954, "seed": 450954, "steps": 309, "total": 170193, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 955, "seed": 450955, "steps": 206, "total": 170399, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 956, "seed": 450956, "steps": 197, "total": 170596, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 957, "seed": 450957, "steps": 193, "total": 170789, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 958, "seed": 450958, "steps": 240, "total": 171029, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 959, "seed": 450959, "steps": 210, "total": 171239, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 960, "seed": 450960, "steps": 246, "total": 171485, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 961, "seed": 450961, "steps": 256, "total": 171741, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 962, "seed": 450962, "steps": 204, "total": 171945, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 963, "seed": 450963, "steps": 212, "total": 172157, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 964, "seed": 450964, "steps": 183, "total": 172340, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 965, "seed": 450965, "steps": 202, "total": 172542, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 966, "seed": 450966, "steps": 166, "total": 172708, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 967, "seed": 450967, "steps": 189, "total": 172897, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 968, "seed": 450968, "steps": 170, "total": 173067, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 969, "seed": 450969, "steps": 206, "total": 173273, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 970, "seed": 450970, "steps": 173, "total": 173446, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 971, "seed": 450971, "steps": 154, "total": 173600, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 972, "seed": 450972, "steps": 237, "total": 173837, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 973, "seed": 450973, "steps": 176, "total": 174013, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1}}
+{"life": 974, "seed": 450974, "steps": 274, "total": 174287, "dead": true, "achievements": {"collect_drink": 10, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 3}}
+{"life": 975, "seed": 450975, "steps": 181, "total": 174468, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 976, "seed": 450976, "steps": 220, "total": 174688, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 977, "seed": 450977, "steps": 176, "total": 174864, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 978, "seed": 450978, "steps": 241, "total": 175105, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 979, "seed": 450979, "steps": 202, "total": 175307, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 980, "seed": 450980, "steps": 37, "total": 175344, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 981, "seed": 450981, "steps": 37, "total": 175381, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 982, "seed": 450982, "steps": 238, "total": 175619, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 983, "seed": 450983, "steps": 169, "total": 175788, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 984, "seed": 450984, "steps": 181, "total": 175969, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 985, "seed": 450985, "steps": 174, "total": 176143, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 986, "seed": 450986, "steps": 166, "total": 176309, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 987, "seed": 450987, "steps": 177, "total": 176486, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 988, "seed": 450988, "steps": 170, "total": 176656, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 989, "seed": 450989, "steps": 36, "total": 176692, "dead": true, "achievements": {}}
+{"life": 990, "seed": 450990, "steps": 205, "total": 176897, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 991, "seed": 450991, "steps": 137, "total": 177034, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 992, "seed": 450992, "steps": 285, "total": 177319, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 993, "seed": 450993, "steps": 213, "total": 177532, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 994, "seed": 450994, "steps": 157, "total": 177689, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 995, "seed": 450995, "steps": 192, "total": 177881, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 996, "seed": 450996, "steps": 255, "total": 178136, "dead": true, "achievements": {"collect_drink": 57, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 997, "seed": 450997, "steps": 175, "total": 178311, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 998, "seed": 450998, "steps": 175, "total": 178486, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 999, "seed": 450999, "steps": 151, "total": 178637, "dead": true, "achievements": {}}
+{"life": 1000, "seed": 451000, "steps": 172, "total": 178809, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1001, "seed": 451001, "steps": 178, "total": 178987, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1002, "seed": 451002, "steps": 208, "total": 179195, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1003, "seed": 451003, "steps": 186, "total": 179381, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1004, "seed": 451004, "steps": 164, "total": 179545, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1005, "seed": 451005, "steps": 142, "total": 179687, "dead": true, "achievements": {}}
+{"life": 1006, "seed": 451006, "steps": 198, "total": 179885, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1007, "seed": 451007, "steps": 176, "total": 180061, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 1008, "seed": 451008, "steps": 206, "total": 180267, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1009, "seed": 451009, "steps": 188, "total": 180455, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1010, "seed": 451010, "steps": 152, "total": 180607, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 1011, "seed": 451011, "steps": 225, "total": 180832, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1012, "seed": 451012, "steps": 178, "total": 181010, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1013, "seed": 451013, "steps": 251, "total": 181261, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1014, "seed": 451014, "steps": 247, "total": 181508, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1015, "seed": 451015, "steps": 198, "total": 181706, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1016, "seed": 451016, "steps": 311, "total": 182017, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1017, "seed": 451017, "steps": 217, "total": 182234, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 1018, "seed": 451018, "steps": 157, "total": 182391, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1019, "seed": 451019, "steps": 183, "total": 182574, "dead": true, "achievements": {"collect_drink": 1}}
+{"life": 1020, "seed": 451020, "steps": 192, "total": 182766, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 2, "wake_up": 2}}
+{"life": 1021, "seed": 451021, "steps": 149, "total": 182915, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 1022, "seed": 451022, "steps": 179, "total": 183094, "dead": true, "achievements": {"collect_drink": 1, "wake_up": 1}}
+{"life": 1023, "seed": 451023, "steps": 226, "total": 183320, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1024, "seed": 451024, "steps": 203, "total": 183523, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1025, "seed": 451025, "steps": 267, "total": 183790, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1026, "seed": 451026, "steps": 255, "total": 184045, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1027, "seed": 451027, "steps": 173, "total": 184218, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "wake_up": 1}}
+{"life": 1028, "seed": 451028, "steps": 137, "total": 184355, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1}}
+{"life": 1029, "seed": 451029, "steps": 159, "total": 184514, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1030, "seed": 451030, "steps": 208, "total": 184722, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1031, "seed": 451031, "steps": 228, "total": 184950, "dead": true, "achievements": {"collect_drink": 54, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1032, "seed": 451032, "steps": 224, "total": 185174, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1033, "seed": 451033, "steps": 39, "total": 185213, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1}}
+{"life": 1034, "seed": 451034, "steps": 195, "total": 185408, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1035, "seed": 451035, "steps": 155, "total": 185563, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1036, "seed": 451036, "steps": 176, "total": 185739, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1037, "seed": 451037, "steps": 237, "total": 185976, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 1038, "seed": 451038, "steps": 197, "total": 186173, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1}}
+{"life": 1039, "seed": 451039, "steps": 30, "total": 186203, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1040, "seed": 451040, "steps": 134, "total": 186337, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 1041, "seed": 451041, "steps": 191, "total": 186528, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1042, "seed": 451042, "steps": 194, "total": 186722, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1043, "seed": 451043, "steps": 166, "total": 186888, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1044, "seed": 451044, "steps": 195, "total": 187083, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 1045, "seed": 451045, "steps": 182, "total": 187265, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 1046, "seed": 451046, "steps": 224, "total": 187489, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1047, "seed": 451047, "steps": 149, "total": 187638, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1048, "seed": 451048, "steps": 169, "total": 187807, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1049, "seed": 451049, "steps": 219, "total": 188026, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1050, "seed": 451050, "steps": 284, "total": 188310, "dead": true, "achievements": {"collect_drink": 14, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1051, "seed": 451051, "steps": 147, "total": 188457, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1052, "seed": 451052, "steps": 132, "total": 188589, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 1053, "seed": 451053, "steps": 135, "total": 188724, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1054, "seed": 451054, "steps": 200, "total": 188924, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1055, "seed": 451055, "steps": 152, "total": 189076, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1056, "seed": 451056, "steps": 208, "total": 189284, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1057, "seed": 451057, "steps": 195, "total": 189479, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1058, "seed": 451058, "steps": 249, "total": 189728, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1059, "seed": 451059, "steps": 207, "total": 189935, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1060, "seed": 451060, "steps": 158, "total": 190093, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1061, "seed": 451061, "steps": 175, "total": 190268, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 2}}
+{"life": 1062, "seed": 451062, "steps": 173, "total": 190441, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 1063, "seed": 451063, "steps": 182, "total": 190623, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1064, "seed": 451064, "steps": 224, "total": 190847, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1065, "seed": 451065, "steps": 243, "total": 191090, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1066, "seed": 451066, "steps": 166, "total": 191256, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1067, "seed": 451067, "steps": 176, "total": 191432, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 1068, "seed": 451068, "steps": 183, "total": 191615, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1069, "seed": 451069, "steps": 154, "total": 191769, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1070, "seed": 451070, "steps": 140, "total": 191909, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 2}}
+{"life": 1071, "seed": 451071, "steps": 237, "total": 192146, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 1072, "seed": 451072, "steps": 218, "total": 192364, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1073, "seed": 451073, "steps": 55, "total": 192419, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1}}
+{"life": 1074, "seed": 451074, "steps": 157, "total": 192576, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1075, "seed": 451075, "steps": 202, "total": 192778, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1076, "seed": 451076, "steps": 225, "total": 193003, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1077, "seed": 451077, "steps": 197, "total": 193200, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1078, "seed": 451078, "steps": 178, "total": 193378, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 1079, "seed": 451079, "steps": 168, "total": 193546, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1080, "seed": 451080, "steps": 146, "total": 193692, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1081, "seed": 451081, "steps": 252, "total": 193944, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 3}}
+{"life": 1082, "seed": 451082, "steps": 203, "total": 194147, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1083, "seed": 451083, "steps": 301, "total": 194448, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1084, "seed": 451084, "steps": 225, "total": 194673, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 1085, "seed": 451085, "steps": 200, "total": 194873, "dead": true, "achievements": {"collect_drink": 4, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1086, "seed": 451086, "steps": 156, "total": 195029, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 1087, "seed": 451087, "steps": 203, "total": 195232, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1088, "seed": 451088, "steps": 200, "total": 195432, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1089, "seed": 451089, "steps": 178, "total": 195610, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1090, "seed": 451090, "steps": 207, "total": 195817, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1091, "seed": 451091, "steps": 179, "total": 195996, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 2, "defeat_skeleton": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1092, "seed": 451092, "steps": 169, "total": 196165, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1093, "seed": 451093, "steps": 167, "total": 196332, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1094, "seed": 451094, "steps": 196, "total": 196528, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1095, "seed": 451095, "steps": 198, "total": 196726, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1096, "seed": 451096, "steps": 139, "total": 196865, "dead": true, "achievements": {"eat_cow": 1, "wake_up": 1}}
+{"life": 1097, "seed": 451097, "steps": 220, "total": 197085, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1098, "seed": 451098, "steps": 205, "total": 197290, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1099, "seed": 451099, "steps": 267, "total": 197557, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1100, "seed": 451100, "steps": 313, "total": 197870, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1101, "seed": 451101, "steps": 148, "total": 198018, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1102, "seed": 451102, "steps": 183, "total": 198201, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1103, "seed": 451103, "steps": 188, "total": 198389, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1104, "seed": 451104, "steps": 285, "total": 198674, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1105, "seed": 451105, "steps": 155, "total": 198829, "dead": true, "achievements": {}}
+{"life": 1106, "seed": 451106, "steps": 223, "total": 199052, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1107, "seed": 451107, "steps": 292, "total": 199344, "dead": true, "achievements": {"collect_drink": 3, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 3}}
+{"life": 1108, "seed": 451108, "steps": 190, "total": 199534, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1109, "seed": 451109, "steps": 246, "total": 199780, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1110, "seed": 451110, "steps": 202, "total": 199982, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1111, "seed": 451111, "steps": 215, "total": 200197, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1112, "seed": 451112, "steps": 212, "total": 200409, "dead": true, "achievements": {"collect_drink": 2, "collect_wood": 1, "wake_up": 1}}
+{"life": 1113, "seed": 451113, "steps": 277, "total": 200686, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 2}}
+{"life": 1114, "seed": 451114, "steps": 217, "total": 200903, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1115, "seed": 451115, "steps": 189, "total": 201092, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1116, "seed": 451116, "steps": 219, "total": 201311, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1117, "seed": 451117, "steps": 51, "total": 201362, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1118, "seed": 451118, "steps": 232, "total": 201594, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1119, "seed": 451119, "steps": 185, "total": 201779, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1120, "seed": 451120, "steps": 220, "total": 201999, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1121, "seed": 451121, "steps": 219, "total": 202218, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 1122, "seed": 451122, "steps": 228, "total": 202446, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1123, "seed": 451123, "steps": 142, "total": 202588, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1124, "seed": 451124, "steps": 234, "total": 202822, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1125, "seed": 451125, "steps": 232, "total": 203054, "dead": true, "achievements": {"collect_drink": 10, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1126, "seed": 451126, "steps": 184, "total": 203238, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1127, "seed": 451127, "steps": 179, "total": 203417, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1128, "seed": 451128, "steps": 147, "total": 203564, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1}}
+{"life": 1129, "seed": 451129, "steps": 163, "total": 203727, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1130, "seed": 451130, "steps": 283, "total": 204010, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1131, "seed": 451131, "steps": 161, "total": 204171, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1132, "seed": 451132, "steps": 262, "total": 204433, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 1133, "seed": 451133, "steps": 220, "total": 204653, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1134, "seed": 451134, "steps": 19, "total": 204672, "dead": true, "achievements": {}}
+{"life": 1135, "seed": 451135, "steps": 201, "total": 204873, "dead": true, "achievements": {}}
+{"life": 1136, "seed": 451136, "steps": 38, "total": 204911, "dead": true, "achievements": {}}
+{"life": 1137, "seed": 451137, "steps": 191, "total": 205102, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1138, "seed": 451138, "steps": 137, "total": 205239, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 1139, "seed": 451139, "steps": 158, "total": 205397, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1}}
+{"life": 1140, "seed": 451140, "steps": 155, "total": 205552, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1141, "seed": 451141, "steps": 68, "total": 205620, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1142, "seed": 451142, "steps": 196, "total": 205816, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1143, "seed": 451143, "steps": 196, "total": 206012, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1144, "seed": 451144, "steps": 303, "total": 206315, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1145, "seed": 451145, "steps": 206, "total": 206521, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1146, "seed": 451146, "steps": 166, "total": 206687, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1147, "seed": 451147, "steps": 202, "total": 206889, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1148, "seed": 451148, "steps": 166, "total": 207055, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1149, "seed": 451149, "steps": 198, "total": 207253, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1150, "seed": 451150, "steps": 213, "total": 207466, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1151, "seed": 451151, "steps": 225, "total": 207691, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1152, "seed": 451152, "steps": 199, "total": 207890, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1153, "seed": 451153, "steps": 186, "total": 208076, "dead": true, "achievements": {"collect_drink": 1}}
+{"life": 1154, "seed": 451154, "steps": 213, "total": 208289, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1155, "seed": 451155, "steps": 188, "total": 208477, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1156, "seed": 451156, "steps": 145, "total": 208622, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1157, "seed": 451157, "steps": 216, "total": 208838, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1158, "seed": 451158, "steps": 207, "total": 209045, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1159, "seed": 451159, "steps": 202, "total": 209247, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 1160, "seed": 451160, "steps": 208, "total": 209455, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1161, "seed": 451161, "steps": 22, "total": 209477, "dead": true, "achievements": {}}
+{"life": 1162, "seed": 451162, "steps": 184, "total": 209661, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1}}
+{"life": 1163, "seed": 451163, "steps": 210, "total": 209871, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1164, "seed": 451164, "steps": 216, "total": 210087, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1165, "seed": 451165, "steps": 171, "total": 210258, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1166, "seed": 451166, "steps": 231, "total": 210489, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1167, "seed": 451167, "steps": 183, "total": 210672, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1168, "seed": 451168, "steps": 173, "total": 210845, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1169, "seed": 451169, "steps": 176, "total": 211021, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1170, "seed": 451170, "steps": 265, "total": 211286, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1171, "seed": 451171, "steps": 194, "total": 211480, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1172, "seed": 451172, "steps": 186, "total": 211666, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1173, "seed": 451173, "steps": 160, "total": 211826, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1174, "seed": 451174, "steps": 158, "total": 211984, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1175, "seed": 451175, "steps": 50, "total": 212034, "dead": true, "achievements": {}}
+{"life": 1176, "seed": 451176, "steps": 204, "total": 212238, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1177, "seed": 451177, "steps": 174, "total": 212412, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1178, "seed": 451178, "steps": 204, "total": 212616, "dead": true, "achievements": {"collect_drink": 5, "eat_cow": 1, "wake_up": 1}}
+{"life": 1179, "seed": 451179, "steps": 208, "total": 212824, "dead": true, "achievements": {"collect_drink": 4, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1180, "seed": 451180, "steps": 170, "total": 212994, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1181, "seed": 451181, "steps": 185, "total": 213179, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1182, "seed": 451182, "steps": 196, "total": 213375, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1183, "seed": 451183, "steps": 194, "total": 213569, "dead": true, "achievements": {"collect_drink": 17, "collect_wood": 2, "wake_up": 2}}
+{"life": 1184, "seed": 451184, "steps": 229, "total": 213798, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1185, "seed": 451185, "steps": 176, "total": 213974, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1186, "seed": 451186, "steps": 185, "total": 214159, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1187, "seed": 451187, "steps": 193, "total": 214352, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1188, "seed": 451188, "steps": 168, "total": 214520, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1189, "seed": 451189, "steps": 197, "total": 214717, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1190, "seed": 451190, "steps": 206, "total": 214923, "dead": true, "achievements": {"collect_drink": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1191, "seed": 451191, "steps": 270, "total": 215193, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1192, "seed": 451192, "steps": 220, "total": 215413, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1193, "seed": 451193, "steps": 118, "total": 215531, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1194, "seed": 451194, "steps": 206, "total": 215737, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1195, "seed": 451195, "steps": 212, "total": 215949, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1196, "seed": 451196, "steps": 210, "total": 216159, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1197, "seed": 451197, "steps": 177, "total": 216336, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1198, "seed": 451198, "steps": 193, "total": 216529, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1199, "seed": 451199, "steps": 171, "total": 216700, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1200, "seed": 451200, "steps": 186, "total": 216886, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1201, "seed": 451201, "steps": 206, "total": 217092, "dead": true, "achievements": {"collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1202, "seed": 451202, "steps": 177, "total": 217269, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1203, "seed": 451203, "steps": 172, "total": 217441, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1204, "seed": 451204, "steps": 163, "total": 217604, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1205, "seed": 451205, "steps": 168, "total": 217772, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1206, "seed": 451206, "steps": 246, "total": 218018, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1207, "seed": 451207, "steps": 183, "total": 218201, "dead": true, "achievements": {"collect_drink": 46, "collect_wood": 1, "wake_up": 1}}
+{"life": 1208, "seed": 451208, "steps": 208, "total": 218409, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1209, "seed": 451209, "steps": 200, "total": 218609, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1210, "seed": 451210, "steps": 212, "total": 218821, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1211, "seed": 451211, "steps": 133, "total": 218954, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1212, "seed": 451212, "steps": 128, "total": 219082, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1213, "seed": 451213, "steps": 47, "total": 219129, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 1214, "seed": 451214, "steps": 186, "total": 219315, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1215, "seed": 451215, "steps": 207, "total": 219522, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1216, "seed": 451216, "steps": 7, "total": 219529, "dead": true, "achievements": {}}
+{"life": 1217, "seed": 451217, "steps": 187, "total": 219716, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1}}
+{"life": 1218, "seed": 451218, "steps": 164, "total": 219880, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1219, "seed": 451219, "steps": 145, "total": 220025, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1220, "seed": 451220, "steps": 183, "total": 220208, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1221, "seed": 451221, "steps": 164, "total": 220372, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1222, "seed": 451222, "steps": 48, "total": 220420, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1223, "seed": 451223, "steps": 194, "total": 220614, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1224, "seed": 451224, "steps": 142, "total": 220756, "dead": true, "achievements": {"collect_drink": 5, "eat_cow": 1}}
+{"life": 1225, "seed": 451225, "steps": 180, "total": 220936, "dead": true, "achievements": {"collect_drink": 6, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 3, "wake_up": 1}}
+{"life": 1226, "seed": 451226, "steps": 227, "total": 221163, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1227, "seed": 451227, "steps": 210, "total": 221373, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1228, "seed": 451228, "steps": 220, "total": 221593, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1229, "seed": 451229, "steps": 50, "total": 221643, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1230, "seed": 451230, "steps": 76, "total": 221719, "dead": true, "achievements": {"collect_wood": 1, "defeat_skeleton": 1}}
+{"life": 1231, "seed": 451231, "steps": 145, "total": 221864, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1232, "seed": 451232, "steps": 177, "total": 222041, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1233, "seed": 451233, "steps": 187, "total": 222228, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1234, "seed": 451234, "steps": 266, "total": 222494, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1235, "seed": 451235, "steps": 227, "total": 222721, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1236, "seed": 451236, "steps": 237, "total": 222958, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1237, "seed": 451237, "steps": 28, "total": 222986, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 1238, "seed": 451238, "steps": 150, "total": 223136, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1239, "seed": 451239, "steps": 208, "total": 223344, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1240, "seed": 451240, "steps": 217, "total": 223561, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1241, "seed": 451241, "steps": 153, "total": 223714, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 1242, "seed": 451242, "steps": 185, "total": 223899, "dead": true, "achievements": {"wake_up": 1}}
+{"life": 1243, "seed": 451243, "steps": 190, "total": 224089, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1244, "seed": 451244, "steps": 215, "total": 224304, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1245, "seed": 451245, "steps": 197, "total": 224501, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1246, "seed": 451246, "steps": 184, "total": 224685, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1247, "seed": 451247, "steps": 130, "total": 224815, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1248, "seed": 451248, "steps": 214, "total": 225029, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1249, "seed": 451249, "steps": 240, "total": 225269, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 2}}
+{"life": 1250, "seed": 451250, "steps": 185, "total": 225454, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1251, "seed": 451251, "steps": 277, "total": 225731, "dead": true, "achievements": {"collect_drink": 15, "collect_wood": 2, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1252, "seed": 451252, "steps": 202, "total": 225933, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1253, "seed": 451253, "steps": 204, "total": 226137, "dead": true, "achievements": {"collect_drink": 4, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1254, "seed": 451254, "steps": 47, "total": 226184, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 1255, "seed": 451255, "steps": 242, "total": 226426, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1256, "seed": 451256, "steps": 185, "total": 226611, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1257, "seed": 451257, "steps": 295, "total": 226906, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 2}}
+{"life": 1258, "seed": 451258, "steps": 173, "total": 227079, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1259, "seed": 451259, "steps": 214, "total": 227293, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1260, "seed": 451260, "steps": 192, "total": 227485, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1261, "seed": 451261, "steps": 190, "total": 227675, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1262, "seed": 451262, "steps": 181, "total": 227856, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1263, "seed": 451263, "steps": 200, "total": 228056, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1264, "seed": 451264, "steps": 246, "total": 228302, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1265, "seed": 451265, "steps": 181, "total": 228483, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1266, "seed": 451266, "steps": 48, "total": 228531, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1267, "seed": 451267, "steps": 158, "total": 228689, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1268, "seed": 451268, "steps": 251, "total": 228940, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1269, "seed": 451269, "steps": 165, "total": 229105, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1270, "seed": 451270, "steps": 222, "total": 229327, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 2}}
+{"life": 1271, "seed": 451271, "steps": 153, "total": 229480, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1272, "seed": 451272, "steps": 282, "total": 229762, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1273, "seed": 451273, "steps": 202, "total": 229964, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1274, "seed": 451274, "steps": 194, "total": 230158, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1275, "seed": 451275, "steps": 223, "total": 230381, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1276, "seed": 451276, "steps": 219, "total": 230600, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1277, "seed": 451277, "steps": 223, "total": 230823, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1278, "seed": 451278, "steps": 150, "total": 230973, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1279, "seed": 451279, "steps": 252, "total": 231225, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1280, "seed": 451280, "steps": 189, "total": 231414, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1281, "seed": 451281, "steps": 211, "total": 231625, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1282, "seed": 451282, "steps": 189, "total": 231814, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1283, "seed": 451283, "steps": 164, "total": 231978, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1284, "seed": 451284, "steps": 223, "total": 232201, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1285, "seed": 451285, "steps": 208, "total": 232409, "dead": true, "achievements": {"collect_drink": 5}}
+{"life": 1286, "seed": 451286, "steps": 187, "total": 232596, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1287, "seed": 451287, "steps": 178, "total": 232774, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1288, "seed": 451288, "steps": 211, "total": 232985, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1289, "seed": 451289, "steps": 186, "total": 233171, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1290, "seed": 451290, "steps": 196, "total": 233367, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1291, "seed": 451291, "steps": 252, "total": 233619, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1292, "seed": 451292, "steps": 203, "total": 233822, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1293, "seed": 451293, "steps": 132, "total": 233954, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1}}
+{"life": 1294, "seed": 451294, "steps": 231, "total": 234185, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1295, "seed": 451295, "steps": 166, "total": 234351, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1296, "seed": 451296, "steps": 180, "total": 234531, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1297, "seed": 451297, "steps": 163, "total": 234694, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1298, "seed": 451298, "steps": 172, "total": 234866, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1299, "seed": 451299, "steps": 311, "total": 235177, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1300, "seed": 451300, "steps": 207, "total": 235384, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1301, "seed": 451301, "steps": 254, "total": 235638, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1302, "seed": 451302, "steps": 230, "total": 235868, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1303, "seed": 451303, "steps": 228, "total": 236096, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1304, "seed": 451304, "steps": 183, "total": 236279, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1305, "seed": 451305, "steps": 194, "total": 236473, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1306, "seed": 451306, "steps": 236, "total": 236709, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1307, "seed": 451307, "steps": 207, "total": 236916, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1308, "seed": 451308, "steps": 208, "total": 237124, "dead": true, "achievements": {"collect_drink": 3, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1309, "seed": 451309, "steps": 153, "total": 237277, "dead": true, "achievements": {"defeat_zombie": 1}}
+{"life": 1310, "seed": 451310, "steps": 218, "total": 237495, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 3, "wake_up": 1}}
+{"life": 1311, "seed": 451311, "steps": 181, "total": 237676, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1312, "seed": 451312, "steps": 157, "total": 237833, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1313, "seed": 451313, "steps": 234, "total": 238067, "dead": true, "achievements": {"collect_drink": 3, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1314, "seed": 451314, "steps": 136, "total": 238203, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1315, "seed": 451315, "steps": 167, "total": 238370, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1316, "seed": 451316, "steps": 193, "total": 238563, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1317, "seed": 451317, "steps": 214, "total": 238777, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1318, "seed": 451318, "steps": 224, "total": 239001, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1319, "seed": 451319, "steps": 243, "total": 239244, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1320, "seed": 451320, "steps": 213, "total": 239457, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1321, "seed": 451321, "steps": 173, "total": 239630, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1322, "seed": 451322, "steps": 169, "total": 239799, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1323, "seed": 451323, "steps": 272, "total": 240071, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1324, "seed": 451324, "steps": 164, "total": 240235, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1325, "seed": 451325, "steps": 177, "total": 240412, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1326, "seed": 451326, "steps": 142, "total": 240554, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1327, "seed": 451327, "steps": 176, "total": 240730, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1328, "seed": 451328, "steps": 189, "total": 240919, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1329, "seed": 451329, "steps": 174, "total": 241093, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1330, "seed": 451330, "steps": 144, "total": 241237, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1}}
+{"life": 1331, "seed": 451331, "steps": 163, "total": 241400, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "eat_cow": 4}}
+{"life": 1332, "seed": 451332, "steps": 16, "total": 241416, "dead": true, "achievements": {}}
+{"life": 1333, "seed": 451333, "steps": 180, "total": 241596, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1334, "seed": 451334, "steps": 162, "total": 241758, "dead": true, "achievements": {"wake_up": 2}}
+{"life": 1335, "seed": 451335, "steps": 181, "total": 241939, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1336, "seed": 451336, "steps": 205, "total": 242144, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1337, "seed": 451337, "steps": 243, "total": 242387, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1338, "seed": 451338, "steps": 214, "total": 242601, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1339, "seed": 451339, "steps": 183, "total": 242784, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1340, "seed": 451340, "steps": 255, "total": 243039, "dead": true, "achievements": {"collect_drink": 6, "collect_wood": 1, "wake_up": 1}}
+{"life": 1341, "seed": 451341, "steps": 180, "total": 243219, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1342, "seed": 451342, "steps": 135, "total": 243354, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1343, "seed": 451343, "steps": 247, "total": 243601, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1344, "seed": 451344, "steps": 298, "total": 243899, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1345, "seed": 451345, "steps": 175, "total": 244074, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1346, "seed": 451346, "steps": 184, "total": 244258, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "wake_up": 1}}
+{"life": 1347, "seed": 451347, "steps": 213, "total": 244471, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1348, "seed": 451348, "steps": 323, "total": 244794, "dead": true, "achievements": {"collect_drink": 85, "collect_wood": 1, "wake_up": 1}}
+{"life": 1349, "seed": 451349, "steps": 164, "total": 244958, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1350, "seed": 451350, "steps": 199, "total": 245157, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1351, "seed": 451351, "steps": 208, "total": 245365, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1352, "seed": 451352, "steps": 268, "total": 245633, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1353, "seed": 451353, "steps": 176, "total": 245809, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "eat_cow": 1, "wake_up": 1}}
+{"life": 1354, "seed": 451354, "steps": 204, "total": 246013, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1355, "seed": 451355, "steps": 246, "total": 246259, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 2}}
+{"life": 1356, "seed": 451356, "steps": 237, "total": 246496, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1357, "seed": 451357, "steps": 204, "total": 246700, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1358, "seed": 451358, "steps": 199, "total": 246899, "dead": true, "achievements": {"collect_wood": 1, "eat_cow": 2, "wake_up": 1}}
+{"life": 1359, "seed": 451359, "steps": 256, "total": 247155, "dead": true, "achievements": {"collect_drink": 5, "wake_up": 1}}
+{"life": 1360, "seed": 451360, "steps": 212, "total": 247367, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1361, "seed": 451361, "steps": 164, "total": 247531, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1362, "seed": 451362, "steps": 165, "total": 247696, "dead": true, "achievements": {"collect_drink": 5, "defeat_skeleton": 1}}
+{"life": 1363, "seed": 451363, "steps": 182, "total": 247878, "dead": true, "achievements": {"collect_wood": 1, "wake_up": 1}}
+{"life": 1364, "seed": 451364, "steps": 205, "total": 248083, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1365, "seed": 451365, "steps": 228, "total": 248311, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "wake_up": 1}}
+{"life": 1366, "seed": 451366, "steps": 194, "total": 248505, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1367, "seed": 451367, "steps": 183, "total": 248688, "dead": true, "achievements": {"collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1368, "seed": 451368, "steps": 180, "total": 248868, "dead": true, "achievements": {"defeat_zombie": 1, "wake_up": 1}}
+{"life": 1369, "seed": 451369, "steps": 173, "total": 249041, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1370, "seed": 451370, "steps": 206, "total": 249247, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1371, "seed": 451371, "steps": 242, "total": 249489, "dead": true, "achievements": {"collect_drink": 5, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 2}}
+{"life": 1372, "seed": 451372, "steps": 193, "total": 249682, "dead": true, "achievements": {"collect_drink": 5, "defeat_zombie": 1, "wake_up": 1}}
+{"life": 1373, "seed": 451373, "steps": 151, "total": 249833, "dead": true, "achievements": {"collect_wood": 1}}
+{"life": 1374, "seed": 451374, "steps": 208, "total": 250041, "dead": true, "achievements": {"collect_drink": 1, "collect_wood": 1, "defeat_zombie": 1, "wake_up": 1}}

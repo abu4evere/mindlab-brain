@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50104, "updates": 867, "replays": 867, "drift": 0.5137240428568859, "replay": {"free_like_updates": 0, "replays": 867, "rho": 0.9437393700283665, "clip": 0.39567814122897543, "ess": 0.9741677955453498, "T": 63.08535178777393, "cos": -0.6978270632766641}, "seconds": 1113.6}
+{"ckpt": 150000, "at": 150165, "updates": 2566, "replays": 2566, "drift": 1.5590142636824087, "replay": {"free_like_updates": 0, "replays": 2566, "rho": 0.65090705914717, "clip": 0.24912448437595777, "ess": 0.7211830309188796, "T": 63.115744349181604, "cos": -0.32165281242359756}, "seconds": 3281.5}
+{"ckpt": 250000, "at": 250292, "updates": 4223, "replays": 4223, "drift": 2.2263916555677477, "replay": {"free_like_updates": 0, "replays": 4223, "rho": 0.4818333593090327, "clip": 0.1812449453292457, "ess": 0.5548183389233333, "T": 63.16102296945299, "cos": -0.1841019730620169}, "seconds": 5339.1}
+adapted REPLAY-IS_3
+eval REPLAY-IS 3 50
+eval REPLAY-IS 3 150
+eval REPLAY-IS 3 250
+kl REPLAY-IS 3
+battery REPLAY-IS 3
+bp L2 REPLAY-IS 3
+bp R2 REPLAY-IS 3
+bp R5d REPLAY-IS 3
+bp M2 REPLAY-IS 3
+bp M2e REPLAY-IS 3
+bp G2 REPLAY-IS 3
+bp A2 REPLAY-IS 3
+bp A5s REPLAY-IS 3

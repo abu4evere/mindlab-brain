@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50087, "updates": 882, "replays": 882, "drift": 0.4798846489682763, "replay": {"free_like_updates": 0, "replays": 882, "rho": 0.9299990563349637, "clip": 0.30937969560791134, "ess": 0.9657378503080678, "T": 63.32993197278912, "cos": -0.6686215516637664}, "seconds": 1485.8}
+{"ckpt": 150000, "at": 150046, "updates": 2658, "replays": 2658, "drift": 1.6870024656495346, "replay": {"free_like_updates": 0, "replays": 2658, "rho": 0.6852230348537217, "clip": 0.2611498257349339, "ess": 0.7377777998004471, "T": 63.22121896162528, "cos": -0.2664907758234786}, "seconds": 4498.3}
+{"ckpt": 250000, "at": 250028, "updates": 4417, "replays": 4417, "drift": 2.7556114945038757, "replay": {"free_like_updates": 0, "replays": 4417, "rho": 0.5390624054431857, "clip": 0.24769109823378238, "ess": 0.5821056918053863, "T": 63.28616708172968, "cos": -0.18886061090859688}, "seconds": 7502.7}
+adapted CRITIC-REPLAY_6
+eval CRITIC-REPLAY 6 50
+eval CRITIC-REPLAY 6 150
+eval CRITIC-REPLAY 6 250
+kl CRITIC-REPLAY 6
+battery CRITIC-REPLAY 6
+bp L2 CRITIC-REPLAY 6
+bp R2 CRITIC-REPLAY 6
+bp R5d CRITIC-REPLAY 6
+bp M2 CRITIC-REPLAY 6
+bp M2e CRITIC-REPLAY 6
+bp G2 CRITIC-REPLAY 6
+bp A2 CRITIC-REPLAY 6
+bp A5s CRITIC-REPLAY 6

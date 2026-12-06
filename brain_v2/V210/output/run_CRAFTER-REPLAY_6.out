@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50102, "updates": 863, "replays": 852, "drift": 0.4700047002166116, "replay": {"free_like_updates": 11, "replays": 852, "rho": 0.8739156579573866, "clip": 0.39065673936720047, "ess": 0.9073008073600982, "T": 51.29929577464789, "cos": 0.2635971855567921}, "seconds": 1460.6}
+{"ckpt": 150000, "at": 150033, "updates": 2626, "replays": 2615, "drift": 0.9133639588289553, "replay": {"free_like_updates": 11, "replays": 2615, "rho": 0.9164625977161694, "clip": 0.4244053695244764, "ess": 0.9391069183333384, "T": 52.09598470363289, "cos": 0.15510552178616194}, "seconds": 4426.0}
+{"ckpt": 250000, "at": 250022, "updates": 4405, "replays": 4394, "drift": 1.432102258655802, "replay": {"free_like_updates": 11, "replays": 4394, "rho": 0.8911109250246494, "clip": 0.3890365802903767, "ess": 0.9329608574245796, "T": 51.97587619481111, "cos": 0.09618129457771425}, "seconds": 7367.5}
+adapted CRAFTER-REPLAY_6
+eval CRAFTER-REPLAY 6 50
+eval CRAFTER-REPLAY 6 150
+eval CRAFTER-REPLAY 6 250
+kl CRAFTER-REPLAY 6
+battery CRAFTER-REPLAY 6
+bp L2 CRAFTER-REPLAY 6
+bp R2 CRAFTER-REPLAY 6
+bp R5d CRAFTER-REPLAY 6
+bp M2 CRAFTER-REPLAY 6
+bp M2e CRAFTER-REPLAY 6
+bp G2 CRAFTER-REPLAY 6
+bp A2 CRAFTER-REPLAY 6
+bp A5s CRAFTER-REPLAY 6

@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50104, "updates": 872, "replays": 0, "drift": 0.4225590520804335, "replay": {"free_like_updates": 0, "replays": 0, "rho": null, "clip": null, "ess": null, "T": null, "cos": null}, "seconds": 1345.5}
+{"ckpt": 150000, "at": 150180, "updates": 2679, "replays": 0, "drift": 0.7922108789772806, "replay": {"free_like_updates": 0, "replays": 0, "rho": null, "clip": null, "ess": null, "T": null, "cos": null}, "seconds": 4075.6}
+{"ckpt": 250000, "at": 250267, "updates": 4532, "replays": 0, "drift": 1.1612290513652967, "replay": {"free_like_updates": 0, "replays": 0, "rho": null, "clip": null, "ess": null, "T": null, "cos": null}, "seconds": 6954.6}
+adapted FREE_8
+eval FREE 8 50
+eval FREE 8 150
+eval FREE 8 250
+kl FREE 8
+battery FREE 8
+bp L2 FREE 8
+bp R2 FREE 8
+bp R5d FREE 8
+bp M2 FREE 8
+bp M2e FREE 8
+bp G2 FREE 8
+bp A2 FREE 8
+bp A5s FREE 8

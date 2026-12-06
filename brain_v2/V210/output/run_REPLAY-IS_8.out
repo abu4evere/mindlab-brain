@@ -1,0 +1,17 @@
+{"ckpt": 50000, "at": 50148, "updates": 883, "replays": 883, "drift": 0.6018622673543814, "replay": {"free_like_updates": 0, "replays": 883, "rho": 0.9385991420391271, "clip": 0.43152929430797615, "ess": 0.966176293824489, "T": 63.28652321630804, "cos": -0.3059640427255703}, "seconds": 1539.3}
+{"ckpt": 150000, "at": 150098, "updates": 2650, "replays": 2650, "drift": 1.2004732133833729, "replay": {"free_like_updates": 0, "replays": 2650, "rho": 0.8934448735807984, "clip": 0.4535428756201533, "ess": 0.9330303951915585, "T": 63.35056603773585, "cos": -0.14647881501186785}, "seconds": 4575.3}
+{"ckpt": 250000, "at": 250204, "updates": 4415, "replays": 4415, "drift": 1.7440432370884926, "replay": {"free_like_updates": 0, "replays": 4415, "rho": 0.8759714850809383, "clip": 0.4374126209955378, "ess": 0.9201823829001885, "T": 63.297168742921855, "cos": -0.14287810699968187}, "seconds": 7642.3}
+adapted REPLAY-IS_8
+eval REPLAY-IS 8 50
+eval REPLAY-IS 8 150
+eval REPLAY-IS 8 250
+kl REPLAY-IS 8
+battery REPLAY-IS 8
+bp L2 REPLAY-IS 8
+bp R2 REPLAY-IS 8
+bp R5d REPLAY-IS 8
+bp M2 REPLAY-IS 8
+bp M2e REPLAY-IS 8
+bp G2 REPLAY-IS 8
+bp A2 REPLAY-IS 8
+bp A5s REPLAY-IS 8
