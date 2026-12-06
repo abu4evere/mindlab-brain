@@ -1,0 +1,9 @@
+PASS 1 FREE's learner = CX3's learner: identical brains after every life (3,000 steps, side by side)  (18 lives, 54 updates)
+PASS 2 V-trace with mu = pi equals the A2C gradient on bootstrapped returns  (max diff 6.39e-14, T 64)
+PASS 3 CRITIC-REPLAY: the actor head gets no gradient, the critic does
+PASS 4 home bank: mu = the brain's probabilities (Mind Lab = Crafter side), whole lives, >= 20,000, lands disjoint  (max diff 0.0e+00, 21000 decisions)
+PASS 5 home segments: contiguous, within one life, the tail 0 exactly at a life's end
+PASS 6 the Crafter bank keeps the last CAP decisions in order; segments stay within one life
+PASS 7 learning rate 0: REPLAY-IS stays BEST; each replay arm replays and logs its diagnostics  ({'REPLAY-IS': (53, 0.982), 'CRITIC-REPLAY': (54, 0.99), 'CRAFTER-REPLAY': (51, 0.967)})
+PASS 8 eval writes lives
+All: PASS (8/8)
