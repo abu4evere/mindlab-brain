@@ -1,7 +1,6 @@
 #!/bin/bash
-# V2-11 on one cloud machine: bash run_v211.sh "SEEDS" PARALLEL.
-# For each seed: FREE, CAPACITY-CTRL, SEP-HEAD (adapt 250k in Crafter, 3 frozen checkpoint evals, then battery + BP),
-# FROZEN-SHARED (battery + BP on SEP-HEAD's 250k checkpoint), and BEST (eval 0k, battery + BP). Never edit while running.
+# V2-11 on one cloud machine: bash run_v211.sh "1,2,3,4" PARALLEL (comma-separated seeds to avoid SSH quoting issues).
+# Resumable: skips adapt if output/{w}_{s}_250k.npz already exists; eval/battery/bp are resumable.
 cd ~/mindlab/brain_v2/V211; CPY=$HOME/exam_crafter/.venv/bin/python; MPY=$HOME/venv/bin/python
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p output home
@@ -13,10 +12,12 @@ run_home() {
 job() {
   w=$1; s=$2; o=output/run_${w}_$s.out
   if [ "$w" = BEST ]; then
-    $CPY v211.py eval BEST $s 0 > $o 2>&1 || echo "FAILED eval BEST $s"
+    $CPY v211.py eval BEST $s 0 >> $o 2>&1 || echo "FAILED eval BEST $s"
     run_home BEST $s $o
   else
-    $CPY v211.py adapt $w $s > $o 2>&1 || { echo "FAILED adapt $w $s"; return; }
+    if [ ! -f "output/${w}_${s}_250k.npz" ]; then
+      $CPY v211.py adapt $w $s > $o 2>&1 || { echo "FAILED adapt $w $s"; return; }
+    fi
     for ck in 50 150 250; do $CPY v211.py eval $w $s $ck >> $o 2>&1 || echo "FAILED eval $w $s $ck"; done
     run_home $w $s $o
     if [ "$w" = SEP-HEAD ]; then
@@ -26,6 +27,7 @@ job() {
   echo "done $w $s $(date '+%F %T')"
 }
 export -f job run_home; export CPY MPY
-{ for w in FREE CAPACITY-CTRL SEP-HEAD; do for s in $1; do echo "$w $s"; done; done
-  for s in $1; do echo "BEST $s"; done; } | xargs -P $2 -L 1 bash -c 'job "$0" "$1"' >> output/jobs_$(hostname).log 2>&1
+SEEDS=${1//,/ }
+{ for w in FREE CAPACITY-CTRL SEP-HEAD; do for s in $SEEDS; do echo "$w $s"; done; done
+  for s in $SEEDS; do echo "BEST $s"; done; } | xargs -P $2 -L 1 bash -c 'job "$0" "$1"' >> output/jobs_$(hostname).log 2>&1
 echo "all finished $(date '+%F %T')" >> output/jobs_$(hostname).log
