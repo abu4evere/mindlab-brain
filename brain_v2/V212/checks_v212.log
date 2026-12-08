@@ -1,0 +1,11 @@
+PASS  1 STALE (no tiles) = V2-9 FREE, 4,000 steps  
+PASS  2 weight 0: STALE = LP = BOTH = ERROR = SHAM-LP, 3,000 steps  
+PASS  3a colours never wall/food/shelter or each other (200 lands)  
+PASS  3b open land connected with tiles as walls; 6 + 6 tiles  
+PASS  3c noise tiles open 50% +/- 2% of 20,000 attempts  0.5016
+PASS  3d puzzle tiles always block (2,000 attempts)  0.0000
+PASS  4a LP on 50/50 events: mean after 20 events < 0.01  0.0000
+PASS  4b LP on a fixed outcome rises then returns to 0  max 0.567, last 0.000
+PASS  5a SHAM-LP term = the yoked sequence at the step  
+PASS  5b determinism: LP seed 3, 2,500 steps twice  
+All: PASS (10/10)
