@@ -207,7 +207,7 @@ REPLAY-IS 0.11 vs FREE 0.005 vs BEST 0.99), though the home memories mattered (+
 Surprise: home replay **stopped the Crafter sleep collapse** (reachable 9.07% vs FREE 5.31%, BEST 9.02%; sleep share
 0.26 vs 0.75). Reading: memories protect value, not skills; 236 shared weights cannot hold both worlds.
 
-## V2-11 result (7 Dec 2026, tag none recorded; findings final, blind recompute matches; appended 8 Dec)
+## V2-11 result (7 Dec 2026, tag V211-done; findings final, blind recompute matches; appended 8 Dec)
 "Room": MoveVIN's 228-parameter planner frozen, a Crafter-only linear actor and critic added (SEP-HEAD). **Home kept
 exactly** (0.990 vs BEST 0.990; A5s 0.818, R2 1.000, Bob Profile 0.865) and **the Crafter collapse prevented** (8.93%,
 sleep 0.091 vs FREE 4.80%, 0.789), but **no new Crafter skill** (8.93% vs BEST 0k 8.97%). The same extra weights with
