@@ -1,0 +1,16 @@
+{"ckpt": 50000, "at": 50108, "updates": 863, "drift": 0.2981307448331493, "seconds": 974.0}
+{"ckpt": 150000, "at": 150019, "updates": 2664, "drift": 0.7101851793577124, "seconds": 3080.4}
+{"ckpt": 250000, "at": 250073, "updates": 4540, "drift": 0.9079711815022227, "seconds": 4791.2}
+adapted FREE_3
+eval FREE 3 50
+eval FREE 3 150
+eval FREE 3 250
+battery FREE 3
+bp L2 FREE 3
+bp R2 FREE 3
+bp R5d FREE 3
+bp M2 FREE 3
+bp M2e FREE 3
+bp G2 FREE 3
+bp A2 FREE 3
+bp A5s FREE 3

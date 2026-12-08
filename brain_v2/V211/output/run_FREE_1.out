@@ -1,0 +1,91 @@
+{"ckpt": 50000, "at": 50031, "updates": 875, "drift": 0.27748321272306825, "seconds": 617.7}
+{"ckpt": 150000, "at": 150029, "updates": 2661, "drift": 0.7376688625834649, "seconds": 1906.3}
+{"ckpt": 250000, "at": 250123, "updates": 4511, "drift": 0.8813112305135439, "seconds": 3208.5}
+adapted FREE_1
+eval FREE 1 50
+eval FREE 1 150
+eval FREE 1 250
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211_home.py", line 18, in <module>
+    import v211  # noqa: E402
+    ^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V211/v211.py", line 28, in <module>
+    import crafter  # noqa: E402
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'crafter'
+eval FREE 1 50
+eval FREE 1 150
+eval FREE 1 250
+battery FREE 1
+bp L2 FREE 1
+bp R2 FREE 1
+bp R5d FREE 1
+bp M2 FREE 1
+bp M2e FREE 1
+bp G2 FREE 1
+bp A2 FREE 1
+bp A5s FREE 1

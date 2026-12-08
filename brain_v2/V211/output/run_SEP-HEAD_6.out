@@ -1,0 +1,25 @@
+{"ckpt": 50000, "at": 50095, "updates": 856, "drift": 0.16203091402521325, "seconds": 1264.0}
+{"ckpt": 150000, "at": 150106, "updates": 2584, "drift": 0.35782600065042464, "seconds": 3841.6}
+{"ckpt": 250000, "at": 250054, "updates": 4319, "drift": 0.4881093918399004, "seconds": 6508.2}
+adapted SEP-HEAD_6
+eval SEP-HEAD 6 50
+eval SEP-HEAD 6 150
+eval SEP-HEAD 6 250
+battery SEP-HEAD 6
+bp L2 SEP-HEAD 6
+bp R2 SEP-HEAD 6
+bp R5d SEP-HEAD 6
+bp M2 SEP-HEAD 6
+bp M2e SEP-HEAD 6
+bp G2 SEP-HEAD 6
+bp A2 SEP-HEAD 6
+bp A5s SEP-HEAD 6
+battery FROZEN-SHARED 6
+bp L2 FROZEN-SHARED 6
+bp R2 FROZEN-SHARED 6
+bp R5d FROZEN-SHARED 6
+bp M2 FROZEN-SHARED 6
+bp M2e FROZEN-SHARED 6
+bp G2 FROZEN-SHARED 6
+bp A2 FROZEN-SHARED 6
+bp A5s FROZEN-SHARED 6

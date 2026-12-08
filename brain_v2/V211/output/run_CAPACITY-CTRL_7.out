@@ -1,0 +1,16 @@
+{"ckpt": 50000, "at": 50166, "updates": 870, "drift": 0.20393500836183387, "seconds": 1382.8}
+{"ckpt": 150000, "at": 150320, "updates": 2621, "drift": 0.5542386874591128, "seconds": 4148.9}
+{"ckpt": 250000, "at": 250149, "updates": 4467, "drift": 0.8356016341638635, "seconds": 7110.0}
+adapted CAPACITY-CTRL_7
+eval CAPACITY-CTRL 7 50
+eval CAPACITY-CTRL 7 150
+eval CAPACITY-CTRL 7 250
+battery CAPACITY-CTRL 7
+bp L2 CAPACITY-CTRL 7
+bp R2 CAPACITY-CTRL 7
+bp R5d CAPACITY-CTRL 7
+bp M2 CAPACITY-CTRL 7
+bp M2e CAPACITY-CTRL 7
+bp G2 CAPACITY-CTRL 7
+bp A2 CAPACITY-CTRL 7
+bp A5s CAPACITY-CTRL 7

@@ -1,0 +1,25 @@
+{"ckpt": 50000, "at": 50248, "updates": 875, "drift": 0.13102267258004263, "seconds": 1349.3}
+{"ckpt": 150000, "at": 150103, "updates": 2612, "drift": 0.32521091774977606, "seconds": 3690.6}
+{"ckpt": 250000, "at": 250157, "updates": 4350, "drift": 0.4789782068550743, "seconds": 5811.2}
+adapted SEP-HEAD_7
+eval SEP-HEAD 7 50
+eval SEP-HEAD 7 150
+eval SEP-HEAD 7 250
+battery SEP-HEAD 7
+bp L2 SEP-HEAD 7
+bp R2 SEP-HEAD 7
+bp R5d SEP-HEAD 7
+bp M2 SEP-HEAD 7
+bp M2e SEP-HEAD 7
+bp G2 SEP-HEAD 7
+bp A2 SEP-HEAD 7
+bp A5s SEP-HEAD 7
+battery FROZEN-SHARED 7
+bp L2 FROZEN-SHARED 7
+bp R2 FROZEN-SHARED 7
+bp R5d FROZEN-SHARED 7
+bp M2 FROZEN-SHARED 7
+bp M2e FROZEN-SHARED 7
+bp G2 FROZEN-SHARED 7
+bp A2 FROZEN-SHARED 7
+bp A5s FROZEN-SHARED 7
