@@ -200,3 +200,17 @@ like the bump filter, would be needed before turned keys can test relearning.
 
 ## V2-9 result (5 Dec 2026)
 **Done (tag V29-done; blind recompute agrees).** In the hungry world (1.5x energy cost) steady adult learning (FREE) nearly tripled survival (0.25 -> 0.70) and lost nothing at home: the wall did not appear. Learning gated by stress gained less (STRESS-S 0.52, STRESS-D 0.50) and the drive gate damaged home skills; both were beaten by yoked shams with the same amounts at unrelated moments. STRESS-S formally passes the primary, but no protection claim (no wall) and no timing benefit. Keep FREE as the adult learning rule; next, a world where learning is needed AND some home habits become wrong.
+
+## V2-10 result (6 Dec 2026, tag V210-done; appended 8 Dec from findings.md)
+Learning Crafter while replaying BEST's own home memories (V-trace corrected): **no keep** of home skills (home survival
+REPLAY-IS 0.11 vs FREE 0.005 vs BEST 0.99), though the home memories mattered (+0.10 vs replaying Crafter memories).
+Surprise: home replay **stopped the Crafter sleep collapse** (reachable 9.07% vs FREE 5.31%, BEST 9.02%; sleep share
+0.26 vs 0.75). Reading: memories protect value, not skills; 236 shared weights cannot hold both worlds.
+
+## V2-11 result (7 Dec 2026, tag none recorded; findings final, blind recompute matches; appended 8 Dec)
+"Room": MoveVIN's 228-parameter planner frozen, a Crafter-only linear actor and critic added (SEP-HEAD). **Home kept
+exactly** (0.990 vs BEST 0.990; A5s 0.818, R2 1.000, Bob Profile 0.865) and **the Crafter collapse prevented** (8.93%,
+sleep 0.091 vs FREE 4.80%, 0.789), but **no new Crafter skill** (8.93% vs BEST 0k 8.97%). The same extra weights with
+the planner unfrozen (CAPACITY-CTRL) still collapsed and lost home (0.013). Reading: freezing the shared planner is
+the protection; Bob in Crafter sits at the interface's ceiling (5 moves, 5-channel eyes, drive-only reward), so a new
+head cannot add skills the hand and eyes don't allow.
