@@ -33,12 +33,13 @@ world faster and live better, without losing what he knew?
     should leave them.
   - Food, shelter, walls and the body are unchanged.
 
-## Arms (16 seeds each, 1M steps of adult learning, then tests)
+## Arms (16 seeds each, 1M steps of adult learning, then tests; 5 trained arms)
 | arm | curiosity reward |
 |---|---|
 | **FROZEN** | none (BEST, no learning) |
 | **STALE** | today's (staleness of newly seen cells), adult learning |
 | **LP** | **learning progress**: for each consequence event the table records, the drop in its prediction error for that colour (older window − recent window of its events, positive part); the same for the bump filter on the cell tried; scaled so its mean equals STALE's mean curiosity reward |
+| **BOTH** | staleness **and** learning progress together, each at half its scale (the creator, 8 Dec: "curiosity feels like both of going where you have not looked and go where you are getting better") |
 | **ERROR** | the size of the prediction error itself (curiosity as surprise, same scaling): the noisy-TV control |
 | **SHAM-LP** | LP's reward values, yoked from another seed's LP run: the same amount, unrelated to his own learning |
 
@@ -49,6 +50,7 @@ world faster and live better, without losing what he knew?
   right on a fresh land, LP − STALE (expect fewer).
 - **No loss:** fresh-land survival, A5s and R2 against FROZEN, lower ends above −0.03 / −0.05 / −0.05.
 - **Is it the progress itself:** LP − SHAM-LP on primaries 1 and 2.
+- **Both together:** BOTH − LP and BOTH − STALE on primaries 1 and 2 and survival (the creator's idea: does the mix beat each kind alone?).
 - Secondaries: sleep share (does LP avoid "sleeping it off"?); lifespan; where the curiosity reward came from (table vs
   filter, which colours) over a life; the stages, if any: the order in which each life's curiosity moves between
   kinds of cell (Oudeyer's playground signature, descriptive).
@@ -65,7 +67,7 @@ for bit; the noise cells' outcomes are seeded and truly 50/50; the yoked SHAM ap
 puzzle and noise colours never coincide with wall, food or shelter colours; determinism; resume.
 
 ## Compute and time
-4 trained arms x 16 seeds x 1M steps plus tests: about a day and a half on Oracle and Google, **before the cloud credits
+5 trained arms x 16 seeds x 1M steps plus tests: about a day and a half on Oracle and Google, **before the cloud credits
 end (about 19-20 Dec; must start by about 12 Dec)**. The second PC only for work we can lose.
 
 ## Expected (the assistant, before data)
@@ -80,6 +82,6 @@ about 35%. No home loss for LP: about 70%.
 ## Questions for the council
 1. Is this a fair test of learning-progress curiosity in Bob? Biggest weakness?
 2. How to compute LP: windows per colour (as drafted), or a smoother running estimate? Count bump-filter progress too?
-3. Replace staleness, or add LP beside it?
+3. The mix (BOTH): equal halves, or a different balance? Is one BOTH arm enough?
 4. Is the noisy-TV world the right first test, or should the payoff be survival in a harder world?
 5. Your probability that LP beats STALE on learning the world faster.
