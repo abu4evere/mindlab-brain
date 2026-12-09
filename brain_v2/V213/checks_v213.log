@@ -1,0 +1,6 @@
+PASS  1 fixed outcome: pays once, then 0 for 5,000 events  payments 1, total 0.283
+PASS  2 50/50 events: total over 1,000 events <= first record (200 trials)  max excess 0.0000
+PASS  3 weight 0: LP-R = STALE, 3,000 steps  
+PASS  4a determinism: LP-R seed 2, 2,500 steps twice  
+PASS  4b SHAM-R term = the yoked sequence at the step  
+All: PASS (5/5)
