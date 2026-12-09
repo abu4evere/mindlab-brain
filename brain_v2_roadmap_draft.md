@@ -214,3 +214,11 @@ sleep 0.091 vs FREE 4.80%, 0.789), but **no new Crafter skill** (8.93% vs BEST 0
 the planner unfrozen (CAPACITY-CTRL) still collapsed and lost home (0.013). Reading: freezing the shared planner is
 the protection; Bob in Crafter sits at the interface's ceiling (5 moves, 5-channel eyes, drive-only reward), so a new
 head cannot add skills the hand and eyes don't allow.
+
+## V2-12 result (9 Dec 2026, tag V212-done)
+Learning-progress curiosity (Oudeyer), with the creator's mix (staleness + LP), in the hungry home with puzzle and noise
+tiles. Learned the world's colours faster (LP/BOTH ~85 steps vs STALE 148; but ERROR too), **survived far worse** (LP
+0.214, BOTH 0.245 vs STALE 0.586, at FROZEN's level), poked puzzle tiles 4x more, and failed the noisy-TV check (touched
+noise more than ERROR). No home loss. Likely cause: the LP signal (lagging averages) paid for repeating known events.
+A random-reward sham destroyed home skills. Blind recompute identical. Next (for the creator): a corrected LP that pays
+only for new progress, or back to the creator's other options.
