@@ -1,0 +1,11 @@
+{"step": 100061, "life": 53, "updates": 1580, "bump_updates": 1438, "cur_mean": 0.033759220285401445, "noise_attempts": 154, "puz_attempts": 160, "seconds": 576.3}
+{"step": 200229, "life": 102, "updates": 3159, "bump_updates": 2890, "cur_mean": 0.033911530252257086, "noise_attempts": 308, "puz_attempts": 304, "seconds": 1150.5}
+{"step": 300402, "life": 146, "updates": 4739, "bump_updates": 4341, "cur_mean": 0.03419050818892183, "noise_attempts": 463, "puz_attempts": 538, "seconds": 1766.0}
+{"step": 401764, "life": 196, "updates": 6340, "bump_updates": 5796, "cur_mean": 0.034638597057676995, "noise_attempts": 608, "puz_attempts": 929, "seconds": 2397.3}
+{"step": 500498, "life": 255, "updates": 7904, "bump_updates": 7224, "cur_mean": 0.03585422144857027, "noise_attempts": 840, "puz_attempts": 1554, "seconds": 3013.0}
+{"step": 601050, "life": 319, "updates": 9500, "bump_updates": 8672, "cur_mean": 0.03731530059653423, "noise_attempts": 1107, "puz_attempts": 2783, "seconds": 3640.3}
+{"step": 701770, "life": 371, "updates": 11091, "bump_updates": 10117, "cur_mean": 0.037586720126076646, "noise_attempts": 1310, "puz_attempts": 4233, "seconds": 4271.0}
+{"step": 801131, "life": 427, "updates": 12667, "bump_updates": 11550, "cur_mean": 0.03802034494465133, "noise_attempts": 1574, "puz_attempts": 6440, "seconds": 4872.6}
+{"step": 901418, "life": 483, "updates": 14255, "bump_updates": 12986, "cur_mean": 0.038420144832368386, "noise_attempts": 1794, "puz_attempts": 8013, "seconds": 5477.1}
+{"step": 1000000, "life": 543, "updates": 15820, "bump_updates": 14406, "cur_mean": 0.038930567308215994, "noise_attempts": 2046, "puz_attempts": 10517, "seconds": 6094.3}
+trained BOTH_3

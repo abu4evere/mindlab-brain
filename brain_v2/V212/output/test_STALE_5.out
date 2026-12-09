@@ -1,0 +1,4 @@
+testPN STALE 5 
+testPN STALE 5 _snap250k
+testPN STALE 5 _snap500k
+battery STALE 5 
