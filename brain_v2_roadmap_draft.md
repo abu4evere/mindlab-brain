@@ -222,3 +222,9 @@ tiles. Learned the world's colours faster (LP/BOTH ~85 steps vs STALE 148; but E
 noise more than ERROR). No home loss. Likely cause: the LP signal (lagging averages) paid for repeating known events.
 A random-reward sham destroyed home skills. Blind recompute identical. Next (for the creator): a corrected LP that pays
 only for new progress, or back to the creator's other options.
+
+## V2-13 result (9 Dec 2026, tag V213-done)
+V2-12 with the record learning-progress signal (pays only for a new best). Poking halved and survival rose (LP-R 0.336,
+BOTH-R 0.405, from 0.214 / 0.245), but both still below staleness (0.586); LP-R learned colours slower (rare reward,
+less exploring) and lost some home skills; the curious arms decline with more training. All primaries fail; blind
+recompute identical. Staleness stays Bob's curiosity; LP may need a world where learning pays.
