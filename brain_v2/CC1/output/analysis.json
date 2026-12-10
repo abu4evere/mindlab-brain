@@ -1,0 +1,58 @@
+{
+ "home: BEST": {
+  "bob": 0.9775,
+  "rand": 0.02,
+  "script": 0.96,
+  "share": 1.018617021276596,
+  "lo": 0.96875,
+  "hi": 1.0923295454545454
+ },
+ "H: BEST (frozen)": {
+  "bob": 0.24875,
+  "rand": 0.0,
+  "script": 0.0,
+  "share": NaN,
+  "lo": NaN,
+  "hi": NaN
+ },
+ "H: FREE (adult learner)": {
+  "bob": 0.6975,
+  "rand": 0.0,
+  "script": 0.0,
+  "share": NaN,
+  "lo": NaN,
+  "hi": NaN
+ },
+ "H: SCRIPT detail": {
+  "lifespan": 463.5,
+  "meals_per_100": 4.425486919215695
+ },
+ "H: RAND detail": {
+  "lifespan": 210.44,
+  "meals_per_100": 2.994854950536996
+ },
+ "PN: BEST (frozen)": {
+  "bob": 0.22,
+  "rand": 0.0,
+  "script": 0.0,
+  "share": NaN,
+  "lo": NaN,
+  "hi": NaN
+ },
+ "PN: STALE (adult learner)": {
+  "bob": 0.58625,
+  "rand": 0.0,
+  "script": 0.0,
+  "share": NaN,
+  "lo": NaN,
+  "hi": NaN
+ },
+ "PN: SCRIPT detail": {
+  "lifespan": 477.58,
+  "meals_per_100": 4.418894653355995
+ },
+ "PN: RAND detail": {
+  "lifespan": 197.42,
+  "meals_per_100": 2.7616111675964414
+ }
+}
