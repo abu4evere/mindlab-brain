@@ -22,3 +22,18 @@ printed reading said "both"; the reading for those rows is given below by hand. 
 - Home and Crafter: the body is the limit, so more brain work there will show little.
 - Hungry worlds: the brain has already outgrown our hand-written knowledge; to know how much room is left we need a
   true upper bound, e.g. an "oracle" forager that sees the real food everywhere and plans perfectly (tests only).
+
+## CC2 (10 Dec 2026, the creator's "ok"): an oracle ceiling for the hungry worlds (`cc2.py`, `output/analysis_cc2.md`)
+An ORACLE forager that sees the true world (every full food cell, the real walls, the shelter) and follows fixed eat
+and rest rules **survives every life in both hungry worlds** (1.000; 5.4 meals per 100 steps, above the 5.0
+break-even). So the hungry body allows full survival. Bob's share of the gap between random moves and the oracle:
+| world | Bob | brain share [95%] | reading (CC1's thresholds) |
+|---|---|---|---|
+| H | BEST frozen 0.249 | 0.25 [0.20, 0.30] | brain is the limit |
+| H | FREE adult learner 0.698 | 0.70 [0.64, 0.76] | on the line: mostly brain |
+| PN | BEST frozen 0.220 | 0.22 [0.17, 0.27] | brain is the limit |
+| PN | STALE adult learner 0.586 | 0.59 [0.51, 0.66] | brain is the limit |
+Limit: the oracle sees everything (including food Bob has never seen); part of the gap is information Bob can't have,
+so the true room for a brain with Bob's senses is somewhat smaller than these shares suggest.
+
+**Overall:** home and Crafter: the body is the limit. Hungry worlds: the brain still has real room (30-40% of the gap).

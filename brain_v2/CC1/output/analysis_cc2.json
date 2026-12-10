@@ -1,0 +1,34 @@
+{
+ "H: BEST (frozen)": {
+  "bob": 0.24875,
+  "rand": 0.0,
+  "script": 1.0,
+  "share": 0.24875,
+  "lo": 0.20125,
+  "hi": 0.3
+ },
+ "H: FREE (adult learner)": {
+  "bob": 0.6975,
+  "rand": 0.0,
+  "script": 1.0,
+  "share": 0.6975,
+  "lo": 0.63625,
+  "hi": 0.75625
+ },
+ "PN: BEST (frozen)": {
+  "bob": 0.22,
+  "rand": 0.0,
+  "script": 1.0,
+  "share": 0.22,
+  "lo": 0.175,
+  "hi": 0.2675
+ },
+ "PN: STALE (adult learner)": {
+  "bob": 0.58625,
+  "rand": 0.0,
+  "script": 1.0,
+  "share": 0.58625,
+  "lo": 0.51375,
+  "hi": 0.655
+ }
+}
