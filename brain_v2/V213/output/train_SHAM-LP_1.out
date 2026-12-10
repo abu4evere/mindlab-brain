@@ -1,0 +1,11 @@
+{"step": 101370, "life": 102, "updates": 1627, "bump_updates": 1450, "cur_mean": 0.04488015380074892, "noise_attempts": 240, "puz_attempts": 285, "seconds": 791.9}
+{"step": 200408, "life": 273, "updates": 3252, "bump_updates": 2867, "cur_mean": 0.05563978563900315, "noise_attempts": 632, "puz_attempts": 1249, "seconds": 1571.9}
+{"step": 300205, "life": 471, "updates": 4907, "bump_updates": 4285, "cur_mean": 0.05544610216202261, "noise_attempts": 1076, "puz_attempts": 2207, "seconds": 2362.0}
+{"step": 402968, "life": 679, "updates": 6602, "bump_updates": 5765, "cur_mean": 0.05534338567483443, "noise_attempts": 1549, "puz_attempts": 3620, "seconds": 3166.4}
+{"step": 501924, "life": 882, "updates": 8243, "bump_updates": 7185, "cur_mean": 0.05405487678135046, "noise_attempts": 2017, "puz_attempts": 4886, "seconds": 3946.8}
+{"step": 601676, "life": 1056, "updates": 9876, "bump_updates": 8598, "cur_mean": 0.05564437225688057, "noise_attempts": 2405, "puz_attempts": 5545, "seconds": 4730.1}
+{"step": 700338, "life": 1305, "updates": 11534, "bump_updates": 10022, "cur_mean": 0.05653870161621772, "noise_attempts": 2967, "puz_attempts": 6537, "seconds": 5503.8}
+{"step": 801687, "life": 1403, "updates": 13158, "bump_updates": 11485, "cur_mean": 0.05714799507757016, "noise_attempts": 3236, "puz_attempts": 7222, "seconds": 6316.0}
+{"step": 900968, "life": 1560, "updates": 14784, "bump_updates": 12899, "cur_mean": 0.05899901995395298, "noise_attempts": 3638, "puz_attempts": 8502, "seconds": 7097.4}
+{"step": 1000000, "life": 1680, "updates": 16381, "bump_updates": 14298, "cur_mean": 0.06081079755684653, "noise_attempts": 3984, "puz_attempts": 9812, "seconds": 7865.2}
+trained SHAM-LP_1
