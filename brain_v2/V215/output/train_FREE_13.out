@@ -1,0 +1,11 @@
+{"step": 100952, "life": 81, "updates": 1616, "bump_updates": 1465, "winters_reached": 95, "onsetE_recent": 159.08, "Wa_norm": 0.040981109998788345, "planner_gamma": 0.9437164063887836, "drift": 0.5360831426371282, "seconds": 604.2}
+{"step": 200578, "life": 157, "updates": 3213, "bump_updates": 2927, "winters_reached": 193, "onsetE_recent": 163.94, "Wa_norm": 0.05955624583930626, "planner_gamma": 0.9424709687087375, "drift": 0.8766923960827465, "seconds": 1193.3}
+{"step": 301032, "life": 225, "updates": 4814, "bump_updates": 4403, "winters_reached": 285, "onsetE_recent": 162.08, "Wa_norm": 0.05871173746288979, "planner_gamma": 0.9400796135458225, "drift": 1.2620664960409986, "seconds": 1783.9}
+{"step": 400848, "life": 298, "updates": 6407, "bump_updates": 5870, "winters_reached": 374, "onsetE_recent": 164.92, "Wa_norm": 0.06774842983877558, "planner_gamma": 0.9395384246256661, "drift": 1.5509806651972415, "seconds": 2372.9}
+{"step": 500488, "life": 383, "updates": 8006, "bump_updates": 7327, "winters_reached": 474, "onsetE_recent": 160.72, "Wa_norm": 0.0886298277656642, "planner_gamma": 0.9401368005510351, "drift": 1.8937898504975295, "seconds": 2958.0}
+{"step": 600633, "life": 464, "updates": 9611, "bump_updates": 8793, "winters_reached": 571, "onsetE_recent": 162.04, "Wa_norm": 0.11044880628385106, "planner_gamma": 0.9408172564732207, "drift": 2.146751655787007, "seconds": 3546.7}
+{"step": 701282, "life": 539, "updates": 11216, "bump_updates": 10265, "winters_reached": 660, "onsetE_recent": 167.38, "Wa_norm": 0.10832571171165985, "planner_gamma": 0.9400745185493595, "drift": 2.439491865451191, "seconds": 4101.5}
+{"step": 800600, "life": 623, "updates": 12809, "bump_updates": 11719, "winters_reached": 756, "onsetE_recent": 167.3, "Wa_norm": 0.11380992650776436, "planner_gamma": 0.9413782658491594, "drift": 2.6630560697601227, "seconds": 4658.2}
+{"step": 901041, "life": 705, "updates": 14421, "bump_updates": 13191, "winters_reached": 850, "onsetE_recent": 163.0, "Wa_norm": 0.12480337842770892, "planner_gamma": 0.9417649400438666, "drift": 2.912348968464579, "seconds": 5263.2}
+{"step": 1000000, "life": 779, "updates": 16003, "bump_updates": 14646, "winters_reached": 943, "onsetE_recent": 168.84, "Wa_norm": 0.12563830831139894, "planner_gamma": 0.9417159528218535, "drift": 3.2045067138052534, "seconds": 5856.7}
+trained FREE 13

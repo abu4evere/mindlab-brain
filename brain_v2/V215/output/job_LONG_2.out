@@ -1,0 +1,7 @@
+test W LONG 2 
+test AO LONG 2 
+test WO LONG 2 
+test W LONG 2 _snap250k
+test W LONG 2 _snap500k
+test W LONG 2 _snap750k
+battery LONG 2
