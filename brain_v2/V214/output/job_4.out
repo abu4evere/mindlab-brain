@@ -1,0 +1,6 @@
+{"stage": "C2M", "lives": 379, "updates": 15704, "seconds": 5906}
+{"stage": "C3M", "lives": 763, "updates": 15710, "seconds": 11807}
+testH C2M 4 
+testH C3M 4 
+battery C3M 4 
+job done 4
