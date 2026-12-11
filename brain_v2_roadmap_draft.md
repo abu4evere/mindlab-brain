@@ -233,3 +233,10 @@ recompute identical. Staleness stays Bob's curiosity; LP may need a world where 
 V2-9's FREE nets learned 2M more steps in the hungry world: survival 0.698 (1M), 0.635 (2M), 0.675 (3M); 3M − 1M
 −0.022 [−0.070, +0.023]: plateau at about two-thirds of the oracle (CC2). A5s slipped slightly past the margin.
 Blind recompute identical. More of the same learning won't close the gap; next: the tomorrow test (planning ahead).
+
+## V2-15 result (11 Dec 2026, tag V215-done)
+The tomorrow test: winters (165 steps, set by the oracle pilot) with a season sense as warning. **No.** LONG (discount
+0.995) got worse (fill-up -5.7, survival -0.039; still recovering at 1M: inconclusive by the curve rule); FREE ate more
+(+11.2) and survived winters slightly better, but the same without a meaningful warning (signature -0.005; probes AO +11.5
+= WO +11.4): a general eat-more habit, not anticipation. RULE (told when) +26.1, survival +0.425: the body can do it.
+Both learners lost home skills (A5s -0.14 / -0.07). Blind recompute identical. Reading: credit over time is the wall.
