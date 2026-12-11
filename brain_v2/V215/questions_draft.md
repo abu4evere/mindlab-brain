@@ -88,3 +88,31 @@ Test lands W 996001-050, U 995001-050 (never trained on); home 910001-050.
 3. Is 1M steps of adult learning enough when a winter comes only twice a life (about 660 winters in 1M steps)?
 4. Should a "body only" arm (no learning, but the hunger reflex eats to EMAX in autumn) be added as a ceiling for the
    reflex route, or would that be writing the answer in?
+
+---------------------------------------------------------------------------------------------------------------------
+## Proposed changes after round 1 of the round-table (10 Dec 2026; `roundtable_v215_2026-12-10.md`)
+All four members voted "run with changes". The assistant's proposal, from their points and the code checks:
+1. **The warning becomes a body sense, and autumn is no longer scarce** (Gemini, GPT, DeepSeek; code checks 2-3). The
+   food channel is binary and looks pass through the meaning table, so neither slower regrowth nor a new colour reaches
+   Bob as a warning; doubling regrowth also made autumn scarce. Instead: a **season sense** a, a fourth body level beside
+   hunger, fatigue and curiosity, rising from 0 to 1 over each autumn's 200 steps and 0 otherwise (like day length,
+   which real animals use to fatten before winter). It enters the planner's reward map the way the other levels do, with
+   new weights Wa (9 x 5 numbers, starting at 0, so FROZEN ignores it and learning must find it). Food regrowth is
+   unchanged in autumn. In U the same sense rises at random times unrelated to winter.
+   Risk recorded: V2-6 found a new input not learned even when it paid (before V2-9's adult learning); a NO here may
+   repeat that.
+2. **Winter onset random in W too** (Gemini): two winters per life at random times (at least 400 steps apart, autumn
+   always the 200 steps before); in U, autumns and winters are placed independently. No clock-like timing to latch on to.
+3. **Probes at test** (GPT): W-trained brains also tested on lives with autumn but no winter, and winter with no autumn
+   (matched lands). Anticipation = fills up after a warning even when no winter follows, and not before an unwarned one.
+4. **A positive control, never evidence** (GPT, Gemini, DeepSeek; Grok against): FROZEN BEST plus a written rule "when
+   the season sense is up, walk to known food even when fed" (tests only). It shows whether Bob's body and planner can
+   fill up when told when; it is not counted for any claim.
+5. **Learning curves** (GPT, Grok, Gemini): snapshots at 250k, 500k, 750k, 1M; if the measure is still rising at 1M, a
+   NO is read as "inconclusive", not "cannot".
+6. **Feasibility extended** (DeepSeek): besides O-FED / O-FILL, FROZEN must survive both winters in at most 0.50 of
+   pilot lives, so there is room to gain.
+7. **LONG unchanged in kind** (code check 5): learner gamma 0.995; the planner's own gamma g keeps learning in every arm,
+   as in V2-9, and is reported.
+Primary 2 now reads the season sense: (share of meals above the setpoint while a > 0) minus (share otherwise), W arm
+minus its U twin. Arms and compute unchanged (64 training jobs).
