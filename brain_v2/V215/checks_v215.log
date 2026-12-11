@@ -1,0 +1,10 @@
+# checks_v215.py on the laptop (Windows), 10 Dec 2026, before any data (output copied from the run)
+PASS  C1 Wa = 0 reproduces BEST exactly (any a; home_net too)  max diff 0.0
+PASS  C2 gradients match finite differences (relative)  worst 3.35e-06
+PASS  C3 season world without seasons = BEST's home, step by step  600 steps
+PASS  C4 schedules follow the plan (W, U, AO, WO; 5 L x 200 lands)  0 bad []
+PASS  C5 sense only in autumn, max 1; no meals, no full food in winter  max a 1.0, winter meals 0, lived 845
+PASS  C6 pilot, test, home, training and V2-9 lands are disjoint
+PASS  C7 training runs (FREE, LONG-U), Wa learns, B.GAMMA untouched  |Wa| 0.0257
+PASS  C8 tests, probes, resume and the pilot run  RULE onsetE [182.0]; O-FED [186.0, 188.0] O-FILL [171.0]
+All: PASS (8/8)
