@@ -228,3 +228,8 @@ V2-12 with the record learning-progress signal (pays only for a new best). Pokin
 BOTH-R 0.405, from 0.214 / 0.245), but both still below staleness (0.586); LP-R learned colours slower (rare reward,
 less exploring) and lost some home skills; the curious arms decline with more training. All primaries fail; blind
 recompute identical. Staleness stays Bob's curiosity; LP may need a world where learning pays.
+
+## V2-14 result (10 Dec 2026, tag V214-done)
+V2-9's FREE nets learned 2M more steps in the hungry world: survival 0.698 (1M), 0.635 (2M), 0.675 (3M); 3M − 1M
+−0.022 [−0.070, +0.023]: plateau at about two-thirds of the oracle (CC2). A5s slipped slightly past the margin.
+Blind recompute identical. More of the same learning won't close the gap; next: the tomorrow test (planning ahead).
