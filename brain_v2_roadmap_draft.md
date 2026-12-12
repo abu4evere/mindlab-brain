@@ -240,3 +240,10 @@ The tomorrow test: winters (165 steps, set by the oracle pilot) with a season se
 (+11.2) and survived winters slightly better, but the same without a meaningful warning (signature -0.005; probes AO +11.5
 = WO +11.4): a general eat-more habit, not anticipation. RULE (told when) +26.1, survival +0.425: the body can do it.
 Both learners lost home skills (A5s -0.14 / -0.07). Blind recompute identical. Reading: credit over time is the wall.
+
+## V2-16 result (12 Dec 2026, tag V216-done)
+Hunger that remembers: a 6-weight slow predictor of the hunger deficit, felt as hunger above its baseline. **No.**
+ANTIC = FREE (fill-up +11.2 vs FROZEN, P4 vs FREE -0.0, probes AO = WO); the predictor learned a *negative* weight on the
+season sense in every seed (W -6.25, U -5.24), so it stayed silent. Likely build faults (after the data): death counted
+as no further hunger; felt hunger too weak to exceed real hunger; a one-moment linear readout cannot tell time to winter.
+Blind recompute matches. The idea is not yet fairly tested.
