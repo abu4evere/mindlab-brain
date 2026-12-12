@@ -1,0 +1,46 @@
+# Mind Lab: building Bob's brain, one ability at a time
+
+Mind Lab is the brain workshop of the [Artificial Civilization Laboratory (ACL)](https://abu4evere.github.io/artificial-civilization-laboratory/),
+an independent research project by Abdurashid Khudoyberdiev. ACL is a world of early people where only nature is
+programmed; its people survived for centuries but never built on what they learned. The world was not the problem; the
+minds were. So since November 2026 the world is frozen and a mind is being built here, from scratch.
+
+**Bob** is that mind: a tiny neural network (a few hundred numbers, no language model) with a body that gets hungry and
+tired, eyes that see a little of the land, and a memory of the map. Nobody tells him what anything is; even the colours
+change on every new land. Everything he knows he learned from his own life.
+
+Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**.
+
+## What Bob can and cannot do (December 2026)
+| | result | record |
+|---|---|---|
+| Plan around walls, learned from bumps | finds food behind a wall in 100% of cases (the brain before: 28%) | `brain_v2/V28` |
+| Learn what things mean on a new land | survives 99% of lands never seen | `brain_v2/V28` |
+| Keep learning as an adult | in a hungrier world, survival 25% -> 70%, no loss of home skills | `brain_v2/V29` |
+| How much room is left | at home the body is the limit; in hungry worlds Bob reaches about two-thirds of a forager that sees everything | `brain_v2/CC1` |
+| Learn a new world without losing the old one | not yet: only by freezing his planner, and then he learns nothing new | `brain_v2/V210`, `V211`, `exam_crafter/CX3` |
+| Prepare for tomorrow | not yet: given a warned winter he eats a little more always, not when warned; a first hunger memory learned the wrong sign | `brain_v2/V215`, `V216` |
+| Running now | the fixed hunger memory (V2-17) | `brain_v2/V217` |
+
+The step-by-step record of the brain line, appended after every study: [`brain_v2_roadmap_draft.md`](brain_v2_roadmap_draft.md).
+
+## How every study is done
+Each study folder holds, in this order:
+1. `questions_draft.md`: the draft, and `roundtable_*.md`: a review by several AI models (GPT, Gemini, DeepSeek, Grok)
+   acting as a critical panel (opinions, never sign-off);
+2. `questions.md`: the **frozen plan**, signed off by the creator and tagged (`V2xx-frozen`) before any code or data;
+3. the code, `checks_*.py` and `checks_*.log` (the checks pass before any run), and `analyse_*.py`, committed **before
+   any data exists**;
+4. `output/`: the raw results (every run records its machine);
+5. `recompute_*_blind.md`: the key numbers recomputed independently by a fresh session that never saw the analysis;
+6. `findings.md`: the answer, including every "no". Corrections are appended, never rewritten.
+
+## Layout
+- `workbench/`: the first brain studies (W1 to W3r: perception, planning, memory, reflexes, learned meanings).
+- `brain_v2/`: Brain v2, the parts Bob is still missing (V2-1 to V2-17), and the ceiling checks (CC1).
+- `exam_crafter/`: the outside exam in the Crafter game world (CX1 to CX3).
+- `levin/`: a test of Michael Levin's proposal for telling an agent's own goals apart (LV1).
+- `body/`: Bob's body (Body v1, hands and a crafting station).
+- `scorecard/`: the Bob Profile, a fixed yardstick of learning, reasoning, memory, generalisation and autonomy.
+
+Studies run on rented cloud machines and the creator's computers, never on GitHub. The code is plain Python and NumPy.
