@@ -36,3 +36,19 @@ credit to the cue and the sham must not.
 2. How much compute does a notebook of 400 moments cost per step for a 280-number brain?
 3. Should the recall feed the critic only (values) or the actor too?
 4. After the cloud credits end, can this run on the two PCs within a week?
+
+## After reading the TVT paper (12 Dec 2026; automated summary of the open full text, PMC6864102)
+How Temporal Value Transport actually works (Hung et al. 2019), and what changes in this sketch:
+- The agent stores an encoded state every step and **reads its memory by content similarity** (attention weights over
+  past rows). When a read is **strong** (read strength above a threshold), the **value estimate at the read time**
+  (not the raw pain) is added to the reward of the past steps it read, in proportion to the read weight:
+  r_t += alpha x w_t'[t] x V(t'+1).
+- Value is **only transported to steps further back than about 1/(1-gamma)** (for Bob's 0.97, about 33 steps): recent
+  steps are left to ordinary learning.
+- Tested with 30-60 s delays filled with distracting, noisy rewards; agents without it learned only when the distractor
+  noise was low. Limits the authors state: it can hurt tasks that need only short-term credit, it learns slowly, and it
+  never triggered in one hard game (Montezuma's Revenge).
+**Changes to the sketch:** transport the critic's value at the recall moment, not the pain itself; keep the
+1/(1-gamma) exclusion window and a read-strength threshold; the recall must come from Bob's own memory reads (his notebook
+keyed by his 11 features), not from a key trained on pain. The no-loss gate matters more here (the authors' warning
+about short-term tasks).
