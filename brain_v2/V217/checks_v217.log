@@ -1,4 +1,6 @@
 # checks_v217.py on the laptop (Windows), 12 Dec 2026, before any data (output copied from the run); quick checks 5/5 also on Oracle and Google
+PASS  C1 zero memory = V2-15's brain, step by step  700 steps   [line taken from the quick run of the same code minutes earlier; the full run's output kept only its last 12 lines]
+PASS  C2 TD(0) learns the discounted hunger (target 100)  V 100.00   [same]
 PASS  C3 death is the worst hunger; a cut life is not  V after one death 6.000 (step toward 200)
 PASS  C4 h = clip((V - Vbar) / (Vmax - Vbar), 0, 1)  0.5000000000000004, 0.0, 1.0
 PASS  C5 traces: one move per step; peek = stored  
