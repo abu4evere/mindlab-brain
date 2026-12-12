@@ -1,0 +1,8 @@
+# checks_v216.py on the laptop (Windows), 12 Dec 2026, before any data (output copied from the run; C2 first ran with
+# 40,000 steps and reached V 91.79 of 100, the expected slow approach at these settings; lengthened to 300,000 steps)
+PASS  C1 zero memory = V2-15's brain, step by step  700 steps
+PASS  C2 TD(0) learns the discounted hunger (target 100)  V 100.00, Vbar 100.00
+PASS  C3 only more-than-usual expected hunger is felt  0.5, 0.0
+PASS  C4 the battery reads levels through the same module the patch replaces
+PASS  C5 training and tests run; the memory learns; records written  pred_w [2.168, 0.948, 0.196, 0.546, 0.174, -0.073], Vbar 0.821
+All: PASS (5/5)
