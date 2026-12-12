@@ -86,7 +86,11 @@ def life(lv):
 
 
 def died_out(lv):
-    return float(np.mean([r.get("died_outside_winter", False) for r in lv]))
+    """Amendment A1 (12 Dec, before the main data were read): computed the same way for every arm from fields all
+    files share (V2-15's files have no died_outside_winter field): died = not survived; outside winter = the step of
+    death t (= lifespan) is not in any [w0, w0 + L)."""
+    return float(np.mean([(not r["survived"]) and not any(w0 <= r["lifespan"] < w0 + r["L"] for w0 in r["wins"])
+                          for r in lv]))
 
 
 def hph(lv, k):
