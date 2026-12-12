@@ -66,3 +66,17 @@ The predictor learns that a foretells hunger (its weight on a > 0) in W: about 7
    one step's eta stable enough in 1M steps?
 4. **gs = 0.995** is LONG's number, not anchored. Should it be learned or evolved instead?
 5. **Time:** must run by about 14 Dec. Is there a cheaper or better single test of the same idea?
+
+---------------------------------------------------------------------------------------------------------------------
+## Proposed changes after round 1 (11 Dec 2026; `roundtable_v216_2026-12-11.md`); all four: "run with changes"
+1. **Relative to a baseline (unanimous):** h = 0.005 x max(0, V(x) - Vbar), with Vbar a slow running average of V
+   (time constant 5,000 steps, much slower than an autumn), so only more-than-usual expected hunger is felt.
+2. **A fullness level in the predictor (Gemini; code check 3):** x = (1, s, f, c, a, e), e = max(0, E - 150) / 50, so
+   being full can lower the prediction. The brain itself still reads (s_eff, f, c, a) as before.
+3. **gamma_slow fixed at 0.995** (GPT, Gemini, DeepSeek), TD(0), eta 0.01 (inputs are already 0-1; code check 1).
+4. **ANTIC - FREE joins the primaries (GPT):** YES needs P1, P2, P3 and **P4: energy at winter onset ANTIC - FREE, lower
+   end above 0**, so the memory must add to plain learning, not only beat FROZEN.
+5. **Predictor diagnostics (GPT, DeepSeek, Grok):** the predictor's weights and h(a = 1) - h(a = 0) in calm states (s = 0,
+   e = 0), W vs U, from the saved predictors; and h before winters vs at other times (does it rise before hunger?).
+6. **Continuous secondaries (DeepSeek):** lifespan in W beside the survival share.
+Arms and compute unchanged (ANTIC, ANTIC-U; 32 jobs).
