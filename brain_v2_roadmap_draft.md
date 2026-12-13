@@ -276,3 +276,10 @@ weaker and curiosity-like. Blind recompute matches.
 ## V2-22 (running from 13 Dec 2026, tag V222-frozen)
 Can that pull grow into a goal? EDGE (food appears where nobody has looked for long) vs RANDOM-FOOD (same food, random
 places) vs HOME, then 250k steps of extinction at home; primary: the sated frontier pull at B250, EDGE - RANDOM-FOOD.
+
+## V2-22 result (13 Dec 2026, tag V222-done)
+Can the edge pull grow into a goal? **No, it never grew.** After 500k steps where food appeared where nobody had looked,
+EDGE Bob leaned to the edge no more than RANDOM-FOOD Bob (A500 −0.036 [−0.074, +0.005]); nothing to retain at B250
+(+0.017 [−0.021, +0.052]); no difference in cost, flexibility or the reader. Learning changed the brain the same way in
+every arm. Reading: reward credits "go to seen food", not "go where nobody looked"; growing an own pull may need
+exploration credit or a habit-like system. Blind recompute matches.
