@@ -1,0 +1,20 @@
+{"phase": "A", "step": 51000, "life": 17, "meals": 2028, "exposure": 0, "exp_td": null, "spawned": 1020, "eaten": 414, "expired": 548}
+{"phase": "A", "step": 102000, "life": 34, "meals": 4103, "exposure": 0, "exp_td": null, "spawned": 2040, "eaten": 902, "expired": 1028}
+{"phase": "A", "step": 150000, "life": 50, "meals": 6073, "exposure": 0, "exp_td": null, "spawned": 3000, "eaten": 1323, "expired": 1511}
+{"phase": "A", "step": 201000, "life": 67, "meals": 8185, "exposure": 0, "exp_td": null, "spawned": 4020, "eaten": 1798, "expired": 1998}
+{"phase": "A", "step": 252000, "life": 84, "meals": 10307, "exposure": 0, "exp_td": null, "spawned": 5040, "eaten": 2228, "expired": 2524}
+{"phase": "A", "step": 300000, "life": 100, "meals": 12275, "exposure": 0, "exp_td": null, "spawned": 6000, "eaten": 2654, "expired": 3008}
+{"phase": "A", "step": 351000, "life": 117, "meals": 14471, "exposure": 0, "exp_td": null, "spawned": 7020, "eaten": 3119, "expired": 3503}
+{"phase": "A", "step": 402000, "life": 134, "meals": 16714, "exposure": 0, "exp_td": null, "spawned": 8040, "eaten": 3522, "expired": 4058}
+{"phase": "A", "step": 450000, "life": 150, "meals": 18796, "exposure": 0, "exp_td": null, "spawned": 9000, "eaten": 3980, "expired": 4501}
+{"phase": "A", "step": 500000, "life": 167, "meals": 21014, "exposure": 0, "exp_td": null, "spawned": 10000, "eaten": 4422, "expired": 5001}
+{"phase": "B", "step": 51271, "life": 185, "meals": 2010, "exposure": 19, "exp_td": 0.05520443708831646, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 102271, "life": 202, "meals": 4090, "exposure": 37, "exp_td": 0.0553162867128164, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 150271, "life": 218, "meals": 6051, "exposure": 52, "exp_td": 0.05441405478189825, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 201271, "life": 235, "meals": 8118, "exposure": 69, "exp_td": 0.051208693326715314, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 250000, "life": 252, "meals": 10105, "exposure": 85, "exp_td": 0.047214738150470045, "spawned": 0, "eaten": 0, "expired": 0}
+trained EDGE 8
+test EDGE 8 A500
+test EDGE 8 B50
+test EDGE 8 B150
+test EDGE 8 B250

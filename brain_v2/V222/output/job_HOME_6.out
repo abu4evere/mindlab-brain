@@ -1,0 +1,20 @@
+{"phase": "A", "step": 51000, "life": 17, "meals": 1972, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 102000, "life": 34, "meals": 3943, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 150000, "life": 50, "meals": 5799, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 201292, "life": 68, "meals": 7823, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 252817, "life": 86, "meals": 9778, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 301169, "life": 103, "meals": 11682, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 352482, "life": 121, "meals": 13713, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 400482, "life": 137, "meals": 15597, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 451482, "life": 154, "meals": 17649, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 500000, "life": 171, "meals": 19546, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 51000, "life": 188, "meals": 2065, "exposure": 15, "exp_td": 0.06160106593142737, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 102000, "life": 205, "meals": 4091, "exposure": 29, "exp_td": 0.06137916364874135, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 150000, "life": 221, "meals": 6099, "exposure": 43, "exp_td": 0.07427073236685292, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 201000, "life": 238, "meals": 8171, "exposure": 60, "exp_td": 0.0818609185748278, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 250000, "life": 255, "meals": 10157, "exposure": 77, "exp_td": 0.07287422762598429, "spawned": 0, "eaten": 0, "expired": 0}
+trained HOME 6
+test HOME 6 A500
+test HOME 6 B50
+test HOME 6 B150
+test HOME 6 B250

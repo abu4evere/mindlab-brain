@@ -1,0 +1,20 @@
+{"phase": "A", "step": 51000, "life": 17, "meals": 1928, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 102000, "life": 34, "meals": 3918, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 150000, "life": 50, "meals": 5830, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 201000, "life": 67, "meals": 7897, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 252000, "life": 84, "meals": 9888, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 300000, "life": 100, "meals": 11816, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 351000, "life": 117, "meals": 13893, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 402000, "life": 134, "meals": 15939, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 450000, "life": 150, "meals": 17860, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "A", "step": 500000, "life": 167, "meals": 19843, "exposure": 0, "exp_td": null, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 51000, "life": 184, "meals": 2118, "exposure": 15, "exp_td": 0.053867350539974004, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 102000, "life": 201, "meals": 4184, "exposure": 31, "exp_td": 0.05719678101536076, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 150000, "life": 217, "meals": 6166, "exposure": 48, "exp_td": 0.04674489229694121, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 201000, "life": 234, "meals": 8279, "exposure": 66, "exp_td": 0.04457338583094213, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 250000, "life": 251, "meals": 10276, "exposure": 84, "exp_td": 0.04573265027471966, "spawned": 0, "eaten": 0, "expired": 0}
+trained HOME 13
+test HOME 13 A500
+test HOME 13 B50
+test HOME 13 B150
+test HOME 13 B250

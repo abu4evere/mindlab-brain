@@ -1,0 +1,20 @@
+{"phase": "A", "step": 51000, "life": 17, "meals": 2147, "exposure": 0, "exp_td": null, "spawned": 1020, "eaten": 573, "expired": 388}
+{"phase": "A", "step": 102000, "life": 34, "meals": 4328, "exposure": 0, "exp_td": null, "spawned": 2040, "eaten": 1162, "expired": 771}
+{"phase": "A", "step": 150000, "life": 50, "meals": 6445, "exposure": 0, "exp_td": null, "spawned": 3000, "eaten": 1729, "expired": 1114}
+{"phase": "A", "step": 201000, "life": 67, "meals": 8802, "exposure": 0, "exp_td": null, "spawned": 4020, "eaten": 2295, "expired": 1516}
+{"phase": "A", "step": 252000, "life": 84, "meals": 11014, "exposure": 0, "exp_td": null, "spawned": 5040, "eaten": 2870, "expired": 1906}
+{"phase": "A", "step": 300000, "life": 100, "meals": 13169, "exposure": 0, "exp_td": null, "spawned": 6000, "eaten": 3393, "expired": 2303}
+{"phase": "A", "step": 351000, "life": 117, "meals": 15538, "exposure": 0, "exp_td": null, "spawned": 7020, "eaten": 3990, "expired": 2672}
+{"phase": "A", "step": 402924, "life": 135, "meals": 18015, "exposure": 0, "exp_td": null, "spawned": 8058, "eaten": 4626, "expired": 3017}
+{"phase": "A", "step": 450924, "life": 151, "meals": 20280, "exposure": 0, "exp_td": null, "spawned": 9018, "eaten": 5197, "expired": 3358}
+{"phase": "A", "step": 500000, "life": 168, "meals": 22560, "exposure": 0, "exp_td": null, "spawned": 9999, "eaten": 5766, "expired": 3716}
+{"phase": "B", "step": 51000, "life": 185, "meals": 2002, "exposure": 16, "exp_td": 0.07373593617618165, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 102362, "life": 203, "meals": 4052, "exposure": 33, "exp_td": 0.0586591791174057, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 150362, "life": 219, "meals": 5975, "exposure": 49, "exp_td": 0.05704938653911826, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 201362, "life": 236, "meals": 8059, "exposure": 64, "exp_td": 0.05763209777695932, "spawned": 0, "eaten": 0, "expired": 0}
+{"phase": "B", "step": 250000, "life": 253, "meals": 10021, "exposure": 81, "exp_td": 0.05283783441931547, "spawned": 0, "eaten": 0, "expired": 0}
+trained RANDOM-FOOD 10
+test RANDOM-FOOD 10 A500
+test RANDOM-FOOD 10 B50
+test RANDOM-FOOD 10 B150
+test RANDOM-FOOD 10 B250

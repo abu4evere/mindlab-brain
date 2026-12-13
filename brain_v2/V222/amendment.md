@@ -14,3 +14,8 @@
    and reported beside every result (DeepSeek's point; the plan's rule matches on the threshold only).
 5. **Checkpoint names in short runs:** the B snapshots are named by thousands of steps (B50, B150 in the real 250k runs).
 6. Runs: Oracle (seeds 1-11) and Google (seeds 12-16), all three arms per seed on the same machine.
+
+# A2 (appended 2026-12-13 18:27 EST, after the runs; a correction of the record, not of the plan)
+- A1.6 said "Oracle (seeds 1-11)". In fact **Oracle ran seeds 1-10, Google 12-16 and the creator's PC seed 11** (all three
+  arms and their tests on User-PC, Windows); the launch is in WORKLOG (13 Dec 12:43). Every arm of a seed ran on one
+  machine, so the pairing holds. Found by the blind recompute.
