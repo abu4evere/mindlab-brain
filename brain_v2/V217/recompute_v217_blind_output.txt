@@ -1,0 +1,90 @@
+
+=== ANTIC2 (U twin ANTIC2-U) ===
+ANTIC2 P1 onsetE(W) arm-FROZEN                                 +26.94 [+23.62, +30.12]  +16/-0 (n=16)
+ANTIC2 P2 signature arm(W)-armU(U)                             +0.0123 [-0.0090, +0.0339]  +10/-6 (n=16)
+ANTIC2 P3 past_last_winter(W) arm-FROZEN                       +0.3563 [+0.3000, +0.4125]  +16/-0 (n=16)
+ANTIC2 P4 onsetE(W) arm-FREE                                   +15.70 [+13.98, +17.32]  +16/-0 (n=16)
+  YES (P1 lo>+10, P2/P3/P4 lo>0): False  | parts: P1 lo>10 True, P2 lo>0 False (mean>0 True), P3 lo>0 True (mean>0 True), P4 lo>0 True (mean>0 True)
+  signature W arm mean +0.0216; U twin mean +0.0093
+ANTIC2 5a AO autumn-end E arm-FROZEN (AO gain)                 +27.31 [+24.47, +29.93]  +16/-0 (n=16)
+ANTIC2 5b WO onsetE arm-FROZEN (WO gain)                       +10.42 [+7.23, +13.35]  +15/-1 (n=16)
+ANTIC2 5c AO gain - WO gain                                    +16.89 [+14.37, +19.05]  +16/-0 (n=16)
+ANTIC2 6 onsetE(W) 1M - snap750k                               -2.35 [-3.75, -1.00]  +4/-12 (n=16)
+  onsetE(W) ANTIC2_snap250k: mean of seeds 165.87
+  onsetE(W) ANTIC2_snap500k: mean of seeds 186.08
+  onsetE(W) ANTIC2_snap750k: mean of seeds 183.10
+  onsetE(W) ANTIC2 1M: mean of seeds 180.75
+ANTIC2 7 home arm-FROZEN                                       -0.0075 [-0.0225, +0.0063]  +4/-5 (n=16)
+ANTIC2 7 home arm-FREE                                         +0.0475 [+0.0213, +0.0737]  +11/-3 (n=16)
+  home means: arm 0.9788, FROZEN 0.9863, FREE 0.9312
+ANTIC2 7 A5s arm-FROZEN                                        -0.0950 [-0.1237, -0.0663]  +1/-15 (n=16)
+ANTIC2 7 A5s arm-FREE                                          +0.0438 [+0.0013, +0.0875]  +11/-4 (n=16)
+  A5s means: arm 0.7288, FROZEN 0.8237, FREE 0.6850
+ANTIC2 7 R2 arm-FROZEN                                         +0.0000 [+0.0000, +0.0000]  +0/-0 (n=16)
+ANTIC2 7 R2 arm-FREE                                           +0.0000 [+0.0000, +0.0000]  +0/-0 (n=16)
+  R2 means: arm 1.0000, FROZEN 1.0000, FREE 1.0000
+ANTIC2 8a h late - h calm (W)                                  +0.1859 [+0.1780, +0.1956]  +16/-0 (n=16)
+ANTIC2 8b h late (W) - h late (ANTIC2-U in U)                  +0.2127 [+0.2044, +0.2232]  +16/-0 (n=16)
+  h means W: late 0.2139 calm 0.0279 early 0.0048 winter 0.3694 other 0.0377; U late 0.0011 (U seeds with late phase: 16)
+ANTIC2 9 mem_w[4] (a) arm                                      +11.567 [+11.091, +12.061]  +16/-0 (n=16)
+ANTIC2 9 mem_w[9] (a~) arm                                     +93.229 [+92.080, +94.338]  +16/-0 (n=16)
+ANTIC2-U 9 mem_w[4] (a) U twin                                 -20.435 [-21.015, -19.879]  +0/-16 (n=16)
+ANTIC2-U 9 mem_w[9] (a~) U twin                                -22.712 [-23.464, -21.951]  +0/-16 (n=16)
+ANTIC2 9 mem_w[4] arm - U twin                                 +32.002 [+31.323, +32.773]  +16/-0 (n=16)
+ANTIC2 9 mem_w[9] arm - U twin                                 +115.940 [+114.243, +117.510]  +16/-0 (n=16)
+ANTIC2 10 died outside winter share arm(field)-FROZEN(rule)    +0.3063 [+0.2400, +0.3712]  +16/-0 (n=16)
+  share means: arm field 0.4838, arm rule 0.4838 (field vs rule mismatched lives: 0), FROZEN rule 0.1775
+
+=== ANTIC2R (U twin ANTIC2R-U) ===
+ANTIC2R P1 onsetE(W) arm-FROZEN                                +28.61 [+25.43, +31.42]  +16/-0 (n=16)
+ANTIC2R P2 signature arm(W)-armU(U)                            +0.0935 [+0.0774, +0.1108]  +16/-0 (n=16)
+ANTIC2R P3 past_last_winter(W) arm-FROZEN                      +0.3875 [+0.3450, +0.4288]  +16/-0 (n=16)
+ANTIC2R P4 onsetE(W) arm-FREE                                  +17.37 [+16.10, +18.79]  +16/-0 (n=16)
+  YES (P1 lo>+10, P2/P3/P4 lo>0): True  | parts: P1 lo>10 True, P2 lo>0 True (mean>0 True), P3 lo>0 True (mean>0 True), P4 lo>0 True (mean>0 True)
+  signature W arm mean +0.1090; U twin mean +0.0155
+ANTIC2R 5a AO autumn-end E arm-FROZEN (AO gain)                +27.92 [+25.14, +30.40]  +16/-0 (n=16)
+ANTIC2R 5b WO onsetE arm-FROZEN (WO gain)                      +11.21 [+8.02, +14.27]  +15/-1 (n=16)
+ANTIC2R 5c AO gain - WO gain                                   +16.71 [+14.62, +18.67]  +16/-0 (n=16)
+ANTIC2R 6 onsetE(W) 1M - snap750k                              +0.39 [-1.08, +1.87]  +8/-8 (n=16)
+  onsetE(W) ANTIC2R_snap250k: mean of seeds 167.62
+  onsetE(W) ANTIC2R_snap500k: mean of seeds 182.67
+  onsetE(W) ANTIC2R_snap750k: mean of seeds 182.02
+  onsetE(W) ANTIC2R 1M: mean of seeds 182.42
+ANTIC2R 7 home arm-FROZEN                                      -0.0013 [-0.0113, +0.0088]  +5/-6 (n=16)
+ANTIC2R 7 home arm-FREE                                        +0.0537 [+0.0275, +0.0787]  +11/-2 (n=16)
+  home means: arm 0.9850, FROZEN 0.9863, FREE 0.9312
+ANTIC2R 7 A5s arm-FROZEN                                       -0.0975 [-0.1363, -0.0600]  +1/-14 (n=16)
+ANTIC2R 7 A5s arm-FREE                                         +0.0412 [-0.0088, +0.0912]  +8/-6 (n=16)
+  A5s means: arm 0.7262, FROZEN 0.8237, FREE 0.6850
+ANTIC2R 7 R2 arm-FROZEN                                        +0.0000 [+0.0000, +0.0000]  +0/-0 (n=16)
+ANTIC2R 7 R2 arm-FREE                                          +0.0000 [+0.0000, +0.0000]  +0/-0 (n=16)
+  R2 means: arm 1.0000, FROZEN 1.0000, FREE 1.0000
+ANTIC2R 8a h late - h calm (W)                                 +0.1859 [+0.1811, +0.1912]  +16/-0 (n=16)
+ANTIC2R 8b h late (W) - h late (ANTIC2R-U in U)                +0.2142 [+0.2051, +0.2228]  +16/-0 (n=16)
+  h means W: late 0.2196 calm 0.0337 early 0.0050 winter 0.3779 other 0.0346; U late 0.0054 (U seeds with late phase: 16)
+ANTIC2R 9 mem_w[4] (a) arm                                     +12.349 [+12.065, +12.629]  +16/-0 (n=16)
+ANTIC2R 9 mem_w[9] (a~) arm                                    +94.946 [+92.720, +97.223]  +16/-0 (n=16)
+ANTIC2R-U 9 mem_w[4] (a) U twin                                -20.442 [-21.029, -19.860]  +0/-16 (n=16)
+ANTIC2R-U 9 mem_w[9] (a~) U twin                               -22.515 [-23.047, -21.999]  +0/-16 (n=16)
+ANTIC2R 9 mem_w[4] arm - U twin                                +32.791 [+32.141, +33.420]  +16/-0 (n=16)
+ANTIC2R 9 mem_w[9] arm - U twin                                +117.461 [+115.075, +119.777]  +16/-0 (n=16)
+ANTIC2R 10 died outside winter share arm(field)-FROZEN(rule)   +0.3675 [+0.3150, +0.4225]  +16/-0 (n=16)
+  share means: arm field 0.5450, arm rule 0.5450 (field vs rule mismatched lives: 0), FROZEN rule 0.1775
+
+=== between arms ===
+ANTIC2R - ANTIC2 P1 onsetE(W)                                  +1.67 [-0.06, +3.44]  +9/-7 (n=16)
+ANTIC2R - ANTIC2 P3 past_last_winter(W)                        +0.0312 [-0.0163, +0.0762]  +9/-5 (n=16)
+ANTIC2 - ANTIC P1 onsetE(W)                                    +15.70 [+13.41, +17.91]  +16/-0 (n=16)
+ANTIC2 - ANTIC P3 past_last_winter(W)                          +0.3000 [+0.2488, +0.3537]  +16/-0 (n=16)
+ANTIC2R - ANTIC P1 onsetE(W)                                   +17.37 [+15.79, +19.01]  +16/-0 (n=16)
+ANTIC2R - ANTIC P3 past_last_winter(W)                         +0.3313 [+0.2925, +0.3712]  +16/-0 (n=16)
+
+=== plain means in W (mean of 16 seed means) ===
+  FROZEN   onsetE  153.808   past_last_winter 0.0488   (lives 800, seeds 16)
+  FREE     onsetE  165.048   past_last_winter 0.0925   (lives 800, seeds 16)
+  ANTIC    onsetE  165.046   past_last_winter 0.1050   (lives 800, seeds 16)
+  ANTIC2   onsetE  180.749   past_last_winter 0.4050   (lives 800, seeds 16)
+  ANTIC2R  onsetE  182.416   past_last_winter 0.4363   (lives 800, seeds 16)
+
+files read: 304; files with lands != 50 or repeated lands: 0
+numpy 2.5.3, python 3.14.7, OPENBLAS_NUM_THREADS=1

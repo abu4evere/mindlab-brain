@@ -247,3 +247,13 @@ ANTIC = FREE (fill-up +11.2 vs FROZEN, P4 vs FREE -0.0, probes AO = WO); the pre
 season sense in every seed (W -6.25, U -5.24), so it stayed silent. Likely build faults (after the data): death counted
 as no further hunger; felt hunger too weak to exceed real hunger; a one-moment linear readout cannot tell time to winter.
 Blind recompute matches. The idea is not yet fairly tested.
+
+## V2-17 result (12 Dec 2026, tag V217-done)
+Hunger that remembers, fixed (death = the worst hunger; felt hunger on a natural scale; slow traces of every sense; a
+gate first, passed). **Yes, for the first time:** ANTIC2R (felt and hurts) passes all four primaries: fill-up +28.6 vs
+FROZEN, season signature vs U +0.094, past the last winter +0.387, fill-up vs FREE +17.4 (16/16 seeds each); it reaches
+the written rule's level (180 energy, 0.47 survival) by learning. ANTIC2 (felt only) passes P1, P3, P4 but misses P2
+(+0.012 [-0.009, +0.033]). Probes show anticipation in both (warning without winter +27 vs winter without warning +11).
+Memory weight on the slow season trace +93 in W, -23 in U. Cost: A5s -0.10 vs FROZEN (home and detours kept). Blind
+recompute matches. The wall of V2-15/V2-16 moved: a slow, felt memory of one's own hunger carries the lesson across the
+gap.
