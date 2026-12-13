@@ -19,8 +19,7 @@ Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civi
 | Keep learning as an adult | in a hungrier world, survival 25% -> 70%, no loss of home skills | `brain_v2/V29` |
 | How much room is left | at home the body is the limit; in hungry worlds Bob reaches about two-thirds of a forager that sees everything | `brain_v2/CC1` |
 | Learn a new world without losing the old one | not yet: only by freezing his planner, and then he learns nothing new | `brain_v2/V210`, `V211`, `exam_crafter/CX3` |
-| Prepare for tomorrow | not yet: given a warned winter he eats a little more always, not when warned; a first hunger memory learned the wrong sign | `brain_v2/V215`, `V216` |
-| Running now | the fixed hunger memory (V2-17) | `brain_v2/V217` |
+| Prepare for tomorrow | **yes, since V2-17:** with a slow memory of his own hunger that he feels and that hurts, he fills up when warned (not when unwarned) and survives both winters in 44% of lives vs 5% untrained; earlier, plain learning only ate more always, and a first memory learned the wrong sign | `brain_v2/V215`, `V216`, `V217` |
 
 The step-by-step record of the brain line, appended after every study: [`brain_v2_roadmap_draft.md`](brain_v2_roadmap_draft.md).
 
