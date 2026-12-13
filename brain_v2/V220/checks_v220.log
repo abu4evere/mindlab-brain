@@ -1,0 +1,40 @@
+PASS C1 FROZEN reproduces saved W rows (lands [996001, 996002, 996003]) 
+PASS C1 RULE reproduces saved W rows (lands [996001, 996002, 996003]) 
+PASS C1 FREE reproduces saved W rows (lands [996001, 996002, 996003]) 
+PASS C1 ANTIC2 reproduces saved W rows (lands [996001, 996002, 996003]) 
+PASS C1 ANTIC2R reproduces saved W rows (lands [996001, 996002, 996003]) 
+PASS C2 conditions set and reset LONG (180, 200, True, 200) SHORT (165, 100) SPARSE R 300 base (165, 200, True, True)
+PASS C3 THREE schedules within the frozen bounds (50 lands) 
+PASS C4 SHORT autumns of 100 steps; probes auts [913, 2078] wins [1013, 2178]
+PASS C5 SPARSE R R 200 -> 300
+PASS C6 smoke LONG FROZEN lifespan 755 onsetE [161.0] past 0.0
+PASS C6 smoke LONG RULE lifespan 1568 onsetE [198.0, 174.0] past 0.0
+PASS C6 smoke LONG FREE lifespan 777 onsetE [183.0] past 0.0
+PASS C6 smoke LONG ANTIC2 lifespan 737 onsetE [143.0] past 0.0
+PASS C6 smoke LONG ANTIC2R lifespan 1585 onsetE [199.0, 191.0] past 1.0
+PASS C6 smoke THREE FROZEN lifespan 421 onsetE [115.0] past 0.0
+PASS C6 smoke THREE RULE lifespan 481 onsetE [175.0] past 0.0
+PASS C6 smoke THREE FREE lifespan 357 onsetE [54.0] past 0.0
+PASS C6 smoke THREE ANTIC2 lifespan 1345 onsetE [197.0, 192.0] past 0.0
+PASS C6 smoke THREE ANTIC2R lifespan 489 onsetE [183.0] past 0.0
+PASS C6 smoke SPARSE FROZEN lifespan 252 onsetE [] past 0.0
+PASS C6 smoke SPARSE RULE lifespan 252 onsetE [] past 0.0
+PASS C6 smoke SPARSE FREE lifespan 1314 onsetE [141.0] past 0.0
+PASS C6 smoke SPARSE ANTIC2 lifespan 1303 onsetE [130.0] past 0.0
+PASS C6 smoke SPARSE ANTIC2R lifespan 2807 onsetE [178.0, 196.0] past 1.0
+PASS C6 smoke SHORT FROZEN lifespan 1194 onsetE [182.0] past 0.0
+PASS C6 smoke SHORT RULE lifespan 1198 onsetE [186.0] past 0.0
+PASS C6 smoke SHORT FREE lifespan 1169 onsetE [157.0] past 0.0
+PASS C6 smoke SHORT ANTIC2 lifespan 1176 onsetE [164.0] past 0.0
+PASS C6 smoke SHORT ANTIC2R lifespan 1149 onsetE [137.0] past 0.0
+PASS C6 smoke SHORT-AO FROZEN lifespan 3000 onsetE [] past 0.0
+PASS C6 smoke SHORT-AO RULE lifespan 3000 onsetE [] past 0.0
+PASS C6 smoke SHORT-AO FREE lifespan 3000 onsetE [] past 0.0
+PASS C6 smoke SHORT-AO ANTIC2 lifespan 3000 onsetE [] past 0.0
+PASS C6 smoke SHORT-AO ANTIC2R lifespan 3000 onsetE [] past 0.0
+PASS C6 smoke SHORT-WO FROZEN lifespan 1194 onsetE [182.0] past 0.0
+PASS C6 smoke SHORT-WO RULE lifespan 1194 onsetE [182.0] past 0.0
+PASS C6 smoke SHORT-WO FREE lifespan 1169 onsetE [157.0] past 0.0
+PASS C6 smoke SHORT-WO ANTIC2 lifespan 1179 onsetE [167.0] past 0.0
+PASS C6 smoke SHORT-WO ANTIC2R lifespan 1179 onsetE [167.0] past 0.0
+ALL PASS
