@@ -1,0 +1,141 @@
+lives per file: [50]
+
+== 1-2. P1/P2/P3 and HOLDS ==
+ANTIC2R LONG   P1 onset vs FROZEN:   +26.566 [  +23.253,   +29.489]  +16/-0/=0 (n=16) PASS
+ANTIC2R LONG   P2 onset vs FREE  :   +16.424 [  +14.579,   +18.334]  +16/-0/=0 (n=16) PASS
+ANTIC2R LONG   P3 plw   vs FROZEN:    +0.159 [   +0.134,    +0.184]  +16/-0/=0 (n=16) PASS
+ANTIC2R THREE  P1 onset vs FROZEN:   +27.891 [  +24.927,   +30.659]  +16/-0/=0 (n=16) PASS
+ANTIC2R THREE  P2 onset vs FREE  :   +17.481 [  +16.254,   +18.826]  +16/-0/=0 (n=16) PASS
+ANTIC2R THREE  P3 plw   vs FROZEN:    +0.233 [   +0.193,    +0.274]  +16/-0/=0 (n=16) PASS
+ANTIC2R SPARSE P1 onset vs FROZEN:   +12.639 [   +8.209,   +16.804]  +14/-2/=0 (n=16) PASS
+ANTIC2R SPARSE P2 onset vs FREE  :   +15.211 [   +9.850,   +20.390]  +15/-1/=0 (n=16) PASS
+ANTIC2R SPARSE P3 plw   vs FROZEN:    +0.030 [   +0.014,    +0.046]  +11/-1/=4 (n=16) PASS
+ANTIC2R SHORT  P1 onset vs FROZEN:   +10.763 [   +8.039,   +13.501]  +16/-0/=0 (n=16) PASS
+ANTIC2R SHORT  P2 onset vs FREE  :    +0.043 [   -2.814,    +2.893]  +7/-9/=0 (n=16) fail
+ANTIC2R SHORT  P3 plw   vs FROZEN:    +0.061 [   +0.030,    +0.091]  +12/-3/=1 (n=16) PASS
+ANTIC2R HOLDS = True; failing: []
+ANTIC2 LONG   P1 onset vs FROZEN:   +26.369 [  +23.227,   +29.202]  +16/-0/=0 (n=16) PASS
+ANTIC2 LONG   P2 onset vs FREE  :   +16.227 [  +14.203,   +18.287]  +16/-0/=0 (n=16) PASS
+ANTIC2 LONG   P3 plw   vs FROZEN:    +0.181 [   +0.146,    +0.219]  +16/-0/=0 (n=16) PASS
+ANTIC2 THREE  P1 onset vs FROZEN:   +27.409 [  +24.158,   +30.263]  +16/-0/=0 (n=16) PASS
+ANTIC2 THREE  P2 onset vs FREE  :   +17.000 [  +15.382,   +18.698]  +16/-0/=0 (n=16) PASS
+ANTIC2 THREE  P3 plw   vs FROZEN:    +0.233 [   +0.193,    +0.272]  +16/-0/=0 (n=16) PASS
+ANTIC2 SPARSE P1 onset vs FROZEN:   +13.382 [  +10.452,   +16.271]  +16/-0/=0 (n=16) PASS
+ANTIC2 SPARSE P2 onset vs FREE  :   +15.954 [  +10.708,   +21.448]  +16/-0/=0 (n=16) PASS
+ANTIC2 SPARSE P3 plw   vs FROZEN:    +0.022 [   +0.007,    +0.038]  +10/-1/=5 (n=16) PASS
+ANTIC2 SHORT  P1 onset vs FROZEN:    +2.447 [   -0.956,    +5.646]  +12/-4/=0 (n=16) fail
+ANTIC2 SHORT  P2 onset vs FREE  :    -8.274 [  -10.156,    -6.368]  +1/-15/=0 (n=16) fail
+ANTIC2 SHORT  P3 plw   vs FROZEN:    +0.004 [   -0.033,    +0.036]  +9/-5/=2 (n=16) fail
+ANTIC2 HOLDS = True; failing: []
+
+== 3. SHORT probes ==
+ANTIC2 AO gain (aut-end E, SHORT-AO):    +2.906 [   -0.753,    +6.391]  +12/-4/=0 (n=16) fail
+ANTIC2 WO gain (onset E, SHORT-WO)  :    +9.498 [   +6.686,   +12.158]  +15/-1/=0 (n=16) PASS
+ANTIC2 AO - WO                      :    -6.592 [   -8.577,    -4.381]  +1/-15/=0 (n=16) fail
+ANTIC2 anticipation = False
+ANTIC2R AO gain (aut-end E, SHORT-AO):   +10.929 [   +8.010,   +14.030]  +16/-0/=0 (n=16) PASS
+ANTIC2R WO gain (onset E, SHORT-WO)  :   +10.539 [   +7.841,   +12.919]  +15/-1/=0 (n=16) PASS
+ANTIC2R AO - WO                      :    +0.390 [   -2.110,    +3.056]  +7/-9/=0 (n=16) fail
+ANTIC2R anticipation = False
+SHORT warning: h late / h early / h calm / warnE / calmE, per arm (mean over seeds)
+  FROZEN   h_late=nan h_early=nan h_calm=nan warnE=152.84 calmE=156.09
+  RULE     h_late=nan h_early=nan h_calm=nan warnE=179.81 calmE=151.70
+  FREE     h_late=nan h_early=nan h_calm=nan warnE=161.50 calmE=159.54
+  ANTIC2   h_late=0.1090 h_early=0.0113 h_calm=0.0118 warnE=153.29 calmE=161.46
+  ANTIC2R  h_late=0.1004 h_early=0.0102 h_calm=0.0168 warnE=155.88 calmE=160.03
+  ANTIC2 SHORT warnE vs FROZEN:    +0.443 [   -2.014,    +2.698]  +8/-8/=0 (n=16) fail
+  ANTIC2R SHORT warnE vs FROZEN:    +3.034 [   +0.914,    +5.313]  +12/-4/=0 (n=16) PASS
+
+== 4. calmE arm - FROZEN ==
+ANTIC2 LONG   calmE:    +2.666 [   +0.984,    +4.304]  +12/-4/=0 (n=16) PASS
+ANTIC2 THREE  calmE:    -2.209 [   -3.298,    -1.129]  +5/-11/=0 (n=16) fail
+ANTIC2 SPARSE calmE:    -3.190 [   -3.815,    -2.583]  +0/-16/=0 (n=16) fail
+ANTIC2 SHORT  calmE:    +5.365 [   +4.049,    +6.702]  +16/-0/=0 (n=16) PASS
+ANTIC2R LONG   calmE:    +2.961 [   +1.605,    +4.268]  +14/-2/=0 (n=16) PASS
+ANTIC2R THREE  calmE:    -3.154 [   -4.203,    -1.995]  +2/-14/=0 (n=16) fail
+ANTIC2R SPARSE calmE:    -3.932 [   -4.681,    -3.294]  +0/-16/=0 (n=16) fail
+ANTIC2R SHORT  calmE:    +3.937 [   +2.452,    +5.365]  +15/-1/=0 (n=16) PASS
+
+== 5. share of written rule's gain closed: mean(ANTIC2R-FREE)/mean(RULE-FREE) ==
+ANTIC2R LONG   onset: num=+16.4242 den=+14.7217 share=+1.116
+ANTIC2R LONG   plw  : num=+0.1450 den=+0.1062 share=+1.365
+ANTIC2R THREE  onset: num=+17.4815 den=+15.0338 share=+1.163
+ANTIC2R THREE  plw  : num=+0.2338 den=+0.2538 share=+0.921
+ANTIC2R SPARSE onset: num=+15.2114 den=+19.9426 share=+0.763
+ANTIC2R SPARSE plw  : num=+0.0363 den=+0.0763 share=+0.475
+ANTIC2R SHORT  onset: num=+0.0425 den=+17.3497 share=+0.002
+ANTIC2R SHORT  plw  : num=+0.0275 den=+0.4300 share=+0.064
+ANTIC2 LONG   onset: num=+16.2269 den=+14.7217 share=+1.102
+ANTIC2 LONG   plw  : num=+0.1675 den=+0.1062 share=+1.576
+ANTIC2 THREE  onset: num=+16.9998 den=+15.0338 share=+1.131
+ANTIC2 THREE  plw  : num=+0.2338 den=+0.2538 share=+0.921
+ANTIC2 SPARSE onset: num=+15.9544 den=+19.9426 share=+0.800
+ANTIC2 SPARSE plw  : num=+0.0288 den=+0.0763 share=+0.377
+ANTIC2 SHORT  onset: num=-8.2741 den=+17.3497 share=-0.477
+ANTIC2 SHORT  plw  : num=-0.0300 den=+0.4300 share=-0.070
+
+== 6. THREE ==
+THREE winters reached mean FROZEN  : 1.1713
+THREE winters reached mean RULE    : 1.8700
+THREE winters reached mean FREE    : 1.1963
+THREE winters reached mean ANTIC2  : 1.8137
+THREE winters reached mean ANTIC2R : 1.8137
+THREE ANTIC2R-FROZEN onset winter 1:   +28.871 [  +25.945,   +31.562]  +16/-0/=0 (n=16) PASS
+THREE ANTIC2R-FROZEN onset winter 2:   +24.810 [  +20.996,   +28.677]  +16/-0/=0 (n=16) PASS
+THREE ANTIC2R-FROZEN onset winter 3:   +17.595 [   +9.366,   +26.680]  +12/-1/=0 (n=13) PASS
+THREE ANTIC2-FROZEN  onset winter 1:   +27.106 [  +23.711,   +30.124]  +16/-0/=0 (n=16) PASS
+THREE ANTIC2-FROZEN  onset winter 2:   +26.074 [  +22.069,   +30.188]  +16/-0/=0 (n=16) PASS
+THREE ANTIC2-FROZEN  onset winter 3:   +18.297 [   +9.156,   +28.503]  +12/-1/=0 (n=13) PASS
+
+== 7. past_last_winter vs FREE ==
+ANTIC2R LONG   plw vs FREE:    +0.145 [   +0.122,    +0.166]  +16/-0/=0 (n=16) PASS
+ANTIC2R THREE  plw vs FREE:    +0.234 [   +0.193,    +0.275]  +16/-0/=0 (n=16) PASS
+ANTIC2R SPARSE plw vs FREE:    +0.036 [   +0.024,    +0.051]  +14/-0/=2 (n=16) PASS
+ANTIC2R SHORT  plw vs FREE:    +0.028 [   -0.001,    +0.058]  +10/-5/=1 (n=16) fail
+ANTIC2 LONG   plw vs FREE:    +0.168 [   +0.131,    +0.205]  +16/-0/=0 (n=16) PASS
+ANTIC2 THREE  plw vs FREE:    +0.234 [   +0.196,    +0.271]  +16/-0/=0 (n=16) PASS
+ANTIC2 SPARSE plw vs FREE:    +0.029 [   +0.016,    +0.042]  +12/-0/=4 (n=16) PASS
+ANTIC2 SHORT  plw vs FREE:    -0.030 [   -0.049,    -0.011]  +3/-11/=2 (n=16) fail
+
+== h late vs calm (ANTIC arms), per condition ==
+ANTIC2 LONG   h_late - h_calm:    +0.191 [   +0.182,    +0.200]  +16/-0/=0 (n=16) PASS
+ANTIC2 THREE  h_late - h_calm:    +0.174 [   +0.167,    +0.182]  +16/-0/=0 (n=16) PASS
+ANTIC2 SPARSE h_late - h_calm:    +0.233 [   +0.216,    +0.252]  +16/-0/=0 (n=16) PASS
+ANTIC2 SHORT  h_late - h_calm:    +0.097 [   +0.092,    +0.102]  +16/-0/=0 (n=16) PASS
+ANTIC2R LONG   h_late - h_calm:    +0.201 [   +0.195,    +0.208]  +16/-0/=0 (n=16) PASS
+ANTIC2R THREE  h_late - h_calm:    +0.177 [   +0.168,    +0.186]  +16/-0/=0 (n=16) PASS
+ANTIC2R SPARSE h_late - h_calm:    +0.258 [   +0.236,    +0.282]  +16/-0/=0 (n=16) PASS
+ANTIC2R SHORT  h_late - h_calm:    +0.084 [   +0.078,    +0.089]  +16/-0/=0 (n=16) PASS
+
+== 8. plain means over seeds ==
+cond      arm        onsetE     plw  lifespan     autE    calmE survived  n_onset
+LONG      FROZEN     154.52  0.0025    1084.1   153.52   155.51   0.0013      852
+LONG      RULE       179.39  0.1225    1359.6   178.38   153.61   0.0563      984
+LONG      FREE       164.67  0.0163    1108.8   163.67   160.45   0.0037      846
+LONG      ANTIC2     180.89  0.1838    1496.5   179.89   158.18   0.0875     1044
+LONG      ANTIC2R    181.09  0.1613    1424.1   180.09   158.47   0.0738     1013
+THREE     FROZEN     153.75  0.0150     872.8   152.75   157.23   0.0088      937
+THREE     RULE       179.20  0.2675    1550.0   178.19   149.97   0.1675     1496
+THREE     FREE       164.16  0.0138     914.0   163.16   159.65   0.0075      957
+THREE     ANTIC2     181.16  0.2475    1501.4   180.16   155.02   0.1550     1451
+THREE     ANTIC2R    181.64  0.2475    1491.7   180.64   154.08   0.1338     1451
+SPARSE    FROZEN     135.96  0.0100     968.6   135.15   147.60   0.0063      756
+SPARSE    RULE       153.33  0.0800    1212.4   152.53   144.70   0.0475      876
+SPARSE    FREE       133.39  0.0037     660.2   132.38   143.33   0.0000      387
+SPARSE    ANTIC2     149.35  0.0325     933.3   148.35   144.41   0.0125      624
+SPARSE    ANTIC2R    148.60  0.0400     891.9   147.60   143.67   0.0100      587
+SHORT     FROZEN     153.18  0.0638    1167.8   152.18   156.09   0.0363      925
+SHORT     RULE       181.25  0.5275    1948.5   180.24   151.70   0.3463     1239
+SHORT     FREE       163.90  0.0975    1217.0   162.90   159.54   0.0425      930
+SHORT     ANTIC2     155.62  0.0675    1196.8   154.62   161.46   0.0400      944
+SHORT     ANTIC2R    163.94  0.1250    1315.2   162.94   160.03   0.0750      995
+SHORT-AO  FROZEN        nan  0.0000    2953.3   153.31   153.57   0.9825        0
+SHORT-AO  RULE          nan  0.0000    2953.4   181.81   154.39   0.9825        0
+SHORT-AO  FREE          nan  0.0000    2818.1   163.53   161.71   0.9175        0
+SHORT-AO  ANTIC2        nan  0.0000    2939.2   156.22   162.69   0.9750        0
+SHORT-AO  ANTIC2R       nan  0.0000    2938.5   164.24   162.29   0.9700        0
+SHORT-WO  FROZEN     153.18  0.0638    1167.8      nan   156.09   0.0363      925
+SHORT-WO  RULE       153.18  0.0638    1167.8      nan   156.09   0.0363      925
+SHORT-WO  FREE       162.18  0.0700    1183.3      nan   160.66   0.0275      914
+SHORT-WO  ANTIC2     162.67  0.1125    1311.7      nan   160.74   0.0675     1003
+SHORT-WO  ANTIC2R    163.72  0.1013    1287.2      nan   160.14   0.0625      977
