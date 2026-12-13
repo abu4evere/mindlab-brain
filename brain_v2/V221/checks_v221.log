@@ -1,0 +1,7 @@
+PASS 1 the pieces sum to the planner's own wanting map  (max diff 2.7e-15)
+PASS 2 the variant code with no change gives the brain's own policy  (max diff 7.5e-15)
+PASS 3 a read life and an unread life take identical moves
+PASS 4 V2-17's saved life reproduced; the memory alone pulls on some autumn steps (Q1b steps exist)  (lifespan 697 vs saved 697, Q1b steps 364)
+PASS 5 HOME has no autumns or winters, W has both
+PASS 6 a run writes one line per life with Q1 and Q2 readings  (332 readings)
+All: PASS (6/6)
