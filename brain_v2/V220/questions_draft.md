@@ -51,3 +51,15 @@ can learn to read, as animals have circannual rhythms), or should it be tried no
 
 ## Compute
 5 arms x 16 seeds x 5 test sets x 50 lives, tests only: about 3-4 hours on Oracle (16 at once) and Google (8 at once).
+
+---------------------------------------------------------------------------------------------------------------------
+## Proposed changes after round 1 (12 Dec 2026; `roundtable_v220_2026-12-12.md`); all four: "run with changes"
+1. **SPARSE added** (all four asked for a food/energy transfer): food regrows half as slowly again all life (regrowth
+   time x 1.5), winters as W (165). Test lands 991001-050.
+2. **HOLDS = P1, P2, P3 pass in LONG, THREE and SPARSE.** SHORT (and its probes) is reported separately as a warning-
+   length dose-response (Gemini, DeepSeek, Grok), with h and energy through the warning (GPT).
+3. **Secondaries added:** calm-time energy vs FROZEN (no chronic overeating; Gemini); the share of the written rule's
+   gain closed, (ANTIC2R - FREE) / (RULE - FREE) (Gemini); winters reached and survival per winter in THREE
+   (survivorship; GPT, Gemini); survival vs plain learning (GPT).
+4. **Labelled zero-shot transfer** of frozen brains, not robustness of the learner (all four).
+5. **No warning at all** becomes its own later study with a slow body rhythm (all four).
