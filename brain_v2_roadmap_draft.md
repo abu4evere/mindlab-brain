@@ -257,3 +257,22 @@ the written rule's level (180 energy, 0.47 survival) by learning. ANTIC2 (felt o
 Memory weight on the slow season trace +93 in W, -23 in U. Cost: A5s -0.10 vs FROZEN (home and detours kept). Blind
 recompute matches. The wall of V2-15/V2-16 moved: a slow, felt memory of one's own hunger carries the lesson across the
 gap.
+
+## V2-20 result (13 Dec 2026, tag V220-done)
+Does preparing for tomorrow hold up, untrained? **Yes** in longer winters (onset +26.6 vs FROZEN, past the last winter
++0.159), three winters (+27.9, +0.233; he prepares for every winter) and scarcer food (+12.6, +0.030): HOLDS true. **No**
+with a warning half as long (P2 +0.0; no anticipation in the probes): the slow memory needs time to build. In longer and
+repeated winters ANTIC2R matches or beats the written rule. Blind recompute matches every primary number.
+
+## V2-21 result (13 Dec 2026, tag V221-done)
+The mind reader: Bob's wanting map split exactly into a feeling-free base pull (W0, split into attraction W0+ and
+constraint W0-) and one piece per feeling; variants re-planned on 1.5 million readings. The reader works (positive
+control 4/4). **V2-17 confirmed from inside:** the hunger share of the pull at food rises in late autumn (+0.357) and
+unplugging the memory lowers food-ward moves beyond matched noise (+0.092). **No own-goal candidate:** the feeling-free
+pull is a gentle frontier-chasing attraction (ring weights) that outlives every need in FROZEN and FREE and is not the
+curiosity feeling, but moves him less than matched noise (C1 fails everywhere); learning to prepare for winter made it
+weaker and curiosity-like. Blind recompute matches.
+
+## V2-22 (running from 13 Dec 2026, tag V222-frozen)
+Can that pull grow into a goal? EDGE (food appears where nobody has looked for long) vs RANDOM-FOOD (same food, random
+places) vs HOME, then 250k steps of extinction at home; primary: the sated frontier pull at B250, EDGE - RANDOM-FOOD.

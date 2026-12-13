@@ -19,7 +19,7 @@ Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civi
 | Keep learning as an adult | in a hungrier world, survival 25% -> 70%, no loss of home skills | `brain_v2/V29` |
 | How much room is left | at home the body is the limit; in hungry worlds Bob reaches about two-thirds of a forager that sees everything | `brain_v2/CC1` |
 | Learn a new world without losing the old one | not yet: only by freezing his planner, and then he learns nothing new | `brain_v2/V210`, `V211`, `exam_crafter/CX3` |
-| Prepare for tomorrow | **yes, since V2-17:** with a slow memory of his own hunger that he feels and that hurts, he fills up when warned (not when unwarned) and survives both winters in 44% of lives vs 5% untrained; earlier, plain learning only ate more always, and a first memory learned the wrong sign | `brain_v2/V215`, `V216`, `V217` |
+| Prepare for tomorrow | **yes, since V2-17:** with a slow memory of his own hunger that he feels and that hurts, he fills up when warned (not when unwarned) and survives both winters in 44% of lives vs 5% untrained; earlier, plain learning only ate more always, and a first memory learned the wrong sign. **It holds untrained in new worlds** (longer winters, three winters, scarcer food; V2-20), not with a much shorter warning | `brain_v2/V215`, `V216`, `V217`, `V220` |
 
 The step-by-step record of the brain line, appended after every study: [`brain_v2_roadmap_draft.md`](brain_v2_roadmap_draft.md).
 
@@ -36,7 +36,8 @@ Each study folder holds, in this order:
 
 ## Layout
 - `workbench/`: the first brain studies (W1 to W3r: perception, planning, memory, reflexes, learned meanings).
-- `brain_v2/`: Brain v2, the parts Bob is still missing (V2-1 to V2-17), and the ceiling checks (CC1).
+- `brain_v2/`: Brain v2, the parts Bob is still missing (V2-1 to V2-22), and the ceiling checks (CC1). V2-21 is the
+  mind reader (Bob's planner read from the inside); V2-22 tests whether his own small pull can grow into a goal.
 - `exam_crafter/`: the outside exam in the Crafter game world (CX1 to CX3).
 - `levin/`: a test of Michael Levin's proposal for telling an agent's own goals apart (LV1).
 - `body/`: Bob's body (Body v1, hands and a crafting station).
