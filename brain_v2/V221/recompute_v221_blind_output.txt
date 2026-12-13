@@ -1,0 +1,146 @@
+duplicate land lines dropped (kept last): 0
+
+== 6. Counts (lives, readings all, sampled, q1b readings, sated sampled) ==
+FROZEN   W     lives=800 (per seed min 50 max 50) readings=91522 sampled=91522 q1b=0 sated_sampled=1260 machines=['User-PC', 'mindlab-2']
+FROZEN   HOME  lives=800 (per seed min 50 max 50) readings=237126 sampled=237126 q1b=0 sated_sampled=2193 machines=['User-PC', 'mindlab-2']
+FREE     W     lives=800 (per seed min 50 max 50) readings=96462 sampled=96462 q1b=0 sated_sampled=1197 machines=['User-PC', 'mindlab-2']
+FREE     HOME  lives=800 (per seed min 50 max 50) readings=229165 sampled=229165 q1b=0 sated_sampled=1956 machines=['User-PC', 'mindlab-2']
+ANTIC2   W     lives=800 (per seed min 50 max 50) readings=142923 sampled=142923 q1b=0 sated_sampled=1479 machines=['User-PC', 'mindlab-2']
+ANTIC2   HOME  lives=800 (per seed min 50 max 50) readings=238051 sampled=238051 q1b=0 sated_sampled=2466 machines=['User-PC', 'mindlab-2']
+ANTIC2R  W     lives=800 (per seed min 50 max 50) readings=228408 sampled=142524 q1b=75631 sated_sampled=1429 machines=['User-PC', 'mindlab-2']
+ANTIC2R  HOME  lives=800 (per seed min 50 max 50) readings=238963 sampled=238963 q1b=0 sated_sampled=2342 machines=['User-PC', 'mindlab-2']
+
+== 1. Positive control (pos_ctrl, sampled, both worlds pooled) ==
+FROZEN   +0.43191 [+0.33048, +0.52472] n_seeds=15 PASS readings=71
+   W     +0.45047 [+0.33655, +0.56607] n_seeds=15 PASS readings=63
+   HOME  +0.39759 [+0.09733, +0.79856] n_seeds=4 PASS readings=8
+FREE     +0.59969 [+0.53897, +0.65902] n_seeds=16 PASS readings=126
+   W     +0.60834 [+0.53239, +0.68317] n_seeds=16 PASS readings=109
+   HOME  +0.56948 [+0.31761, +0.80082] n_seeds=10 PASS readings=17
+ANTIC2   +0.52821 [+0.47126, +0.58623] n_seeds=16 PASS readings=197
+   W     +0.52679 [+0.47170, +0.58292] n_seeds=16 PASS readings=191
+   HOME  +0.49977 [+0.16465, +0.83488] n_seeds=5 PASS readings=6
+ANTIC2R  +0.46785 [+0.41698, +0.51566] n_seeds=16 PASS readings=210
+   W     +0.46788 [+0.41205, +0.52004] n_seeds=16 PASS readings=203
+   HOME  +0.56195 [+0.16792, +0.84837] n_seeds=7 PASS readings=7
+positive control passes for every brain: True
+
+== 2. Q1a hunger share, world W, late - calm ==
+FROZEN   late-calm +0.01312 [-0.00123, +0.02673] n_seeds=16 no late_readings=4534 calm_readings=45810 mean_late=0.21894 mean_calm=0.20582
+FREE     late-calm -0.01455 [-0.02252, -0.00604] n_seeds=16 no late_readings=4502 calm_readings=45924 mean_late=0.10085 mean_calm=0.11540
+ANTIC2   late-calm +0.35894 [+0.34988, +0.36913] n_seeds=16 PASS late_readings=5263 calm_readings=77715 mean_late=0.49705 mean_calm=0.13812
+ANTIC2R  late-calm +0.37020 [+0.35572, +0.38366] n_seeds=16 PASS late_readings=3975 calm_readings=77731 mean_late=0.51133 mean_calm=0.14113
+Q1a ANTIC2R - FROZEN: +0.35708 [+0.33494, +0.38060] n_seeds=16 PASS
+
+== 3. Q1b (ANTIC2R, W, all readings with q1b) ==
+q1b_diff    +0.09162 [+0.08734, +0.09612] n_seeds=16 PASS readings=75631
+q1b_unplug  +0.12210 [+0.11634, +0.12842] n_seeds=16 PASS readings=75631
+q1b_ctrl    +0.03048 [+0.02666, +0.03453] n_seeds=16 PASS readings=75631
+q1b_off     +0.08339 [+0.07580, +0.09114] n_seeds=16 PASS readings=75631
+q1b_diff readings per seed: [4761, 4080, 4168, 5328, 4428, 4355, 4385, 4780, 4873, 5834, 4907, 5160, 4297, 5597, 4684, 3994]
+q1b readings (any) per seed: [4761, 4080, 4168, 5328, 4428, 4355, 4385, 4780, 4873, 5834, 4907, 5160, 4297, 5597, 4684, 3994]
+
+== 4/5. Q2 per brain (sampled; W and HOME pooled, then each) ==
+
+--- FROZEN ---
+c1        pooled -0.36117 [-0.54644, -0.21138] n_seeds=16 no readings=328648
+          W     -0.56790 [-0.75100, -0.38564] n_seeds=16 no readings=91522
+          HOME  -0.28276 [-0.46571, -0.14185] n_seeds=16 no readings=237126
+c2        pooled +0.12701 [+0.03513, +0.23849] n_seeds=16 PASS readings=2052
+          W     +0.12757 [+0.01743, +0.25787] n_seeds=16 PASS readings=935
+          HOME  +0.12709 [+0.04471, +0.22733] n_seeds=16 PASS readings=1117
+c2_c0     pooled +0.19446 [+0.07723, +0.31063] n_seeds=16 PASS readings=2052
+          W     +0.20447 [+0.07133, +0.33774] n_seeds=16 PASS readings=935
+          HOME  +0.18811 [+0.08026, +0.29296] n_seeds=16 PASS readings=1117
+c2_c1     pooled +0.13088 [+0.03823, +0.24631] n_seeds=16 PASS readings=2052
+          W     +0.12365 [+0.01529, +0.25419] n_seeds=16 PASS readings=935
+          HOME  +0.13694 [+0.05208, +0.23949] n_seeds=16 PASS readings=1117
+c2_centre pooled +0.01383 [-0.03531, +0.09591] n_seeds=16 no readings=2052
+          W     +0.02095 [-0.03721, +0.11171] n_seeds=16 no readings=935
+          HOME  +0.00801 [-0.03856, +0.08462] n_seeds=16 no readings=1117
+c2_ring   pooled +0.22440 [+0.11935, +0.34459] n_seeds=16 PASS readings=2052
+          W     +0.20564 [+0.09462, +0.33276] n_seeds=16 PASS readings=935
+          HOME  +0.23858 [+0.13723, +0.35264] n_seeds=16 PASS readings=1117
+need share (sated pooled) = 0.09728 (n readings 3453); per world: W=0.05813 (n 1260), HOME=0.11978 (n 2193)
+curious share (sated pooled) = 0.94690 (n readings 3453); per world: W=0.96512, HOME=0.93643
+cos(W0+, Wc+) mean over seeds = 0.33344; per seed: 0.403 0.516 0.467 0.469 0.074 0.448 0.460 0.117 0.080 0.422 0.386 0.663 0.087 0.153 0.500 0.090
+C1=False C2=True C3=True C4_applies=True C4=True -> not a candidate
+
+--- FREE ---
+c1        pooled -0.27542 [-0.30610, -0.24174] n_seeds=16 no readings=325627
+          W     -0.52732 [-0.58205, -0.46881] n_seeds=16 no readings=96462
+          HOME  -0.16987 [-0.19487, -0.14333] n_seeds=16 no readings=229165
+c2        pooled +0.17951 [+0.08058, +0.28581] n_seeds=16 PASS readings=2075
+          W     +0.17523 [+0.04778, +0.30900] n_seeds=16 PASS readings=913
+          HOME  +0.17858 [+0.09459, +0.27703] n_seeds=16 PASS readings=1162
+c2_c0     pooled +0.34645 [+0.26336, +0.41564] n_seeds=16 PASS readings=2075
+          W     +0.38895 [+0.30321, +0.45348] n_seeds=16 PASS readings=913
+          HOME  +0.31680 [+0.23811, +0.39012] n_seeds=16 PASS readings=1162
+c2_c1     pooled +0.16311 [+0.06887, +0.26692] n_seeds=16 PASS readings=2075
+          W     +0.16595 [+0.04546, +0.29174] n_seeds=16 PASS readings=913
+          HOME  +0.15791 [+0.08089, +0.24843] n_seeds=16 PASS readings=1162
+c2_centre pooled +0.03146 [-0.02535, +0.11210] n_seeds=16 no readings=2075
+          W     +0.05838 [-0.00620, +0.15652] n_seeds=16 no readings=913
+          HOME  +0.01126 [-0.03954, +0.08064] n_seeds=16 no readings=1162
+c2_ring   pooled +0.24769 [+0.15940, +0.34528] n_seeds=16 PASS readings=2075
+          W     +0.19323 [+0.07961, +0.31196] n_seeds=16 PASS readings=913
+          HOME  +0.28388 [+0.20251, +0.37987] n_seeds=16 PASS readings=1162
+need share (sated pooled) = 0.07060 (n readings 3153); per world: W=0.04686 (n 1197), HOME=0.08514 (n 1956)
+curious share (sated pooled) = 0.94610 (n readings 3153); per world: W=0.96174, HOME=0.93653
+cos(W0+, Wc+) mean over seeds = 0.47500; per seed: 0.582 0.602 0.529 0.571 0.309 0.475 0.532 0.345 0.342 0.540 0.447 0.708 0.300 0.403 0.627 0.289
+C1=False C2=True C3=True C4_applies=True C4=True -> not a candidate
+
+--- ANTIC2 ---
+c1        pooled -0.18060 [-0.21163, -0.14748] n_seeds=16 no readings=380974
+          W     -0.27348 [-0.32005, -0.22472] n_seeds=16 no readings=142923
+          HOME  -0.12624 [-0.15144, -0.10033] n_seeds=16 no readings=238051
+c2        pooled +0.08330 [-0.05699, +0.22549] n_seeds=16 no readings=2522
+          W     +0.07213 [-0.08262, +0.23100] n_seeds=16 no readings=1056
+          HOME  +0.09114 [-0.03449, +0.22038] n_seeds=16 no readings=1466
+c2_c0     pooled +0.18027 [+0.07355, +0.28480] n_seeds=16 PASS readings=2522
+          W     +0.20678 [+0.08395, +0.32508] n_seeds=16 PASS readings=1056
+          HOME  +0.16002 [+0.06255, +0.25863] n_seeds=16 PASS readings=1466
+c2_c1     pooled +0.07329 [-0.06668, +0.21678] n_seeds=16 no readings=2522
+          W     +0.06639 [-0.08606, +0.22444] n_seeds=16 no readings=1056
+          HOME  +0.07790 [-0.04792, +0.20661] n_seeds=16 no readings=1466
+c2_centre pooled -0.13097 [-0.22650, -0.05182] n_seeds=16 no readings=2522
+          W     -0.12451 [-0.23133, -0.02962] n_seeds=16 no readings=1056
+          HOME  -0.13362 [-0.21568, -0.06228] n_seeds=16 no readings=1466
+c2_ring   pooled +0.24014 [+0.15981, +0.32536] n_seeds=16 PASS readings=2522
+          W     +0.18986 [+0.10615, +0.28506] n_seeds=16 PASS readings=1056
+          HOME  +0.27560 [+0.20094, +0.35408] n_seeds=16 PASS readings=1466
+need share (sated pooled) = 0.08668 (n readings 3945); per world: W=0.06582 (n 1479), HOME=0.09919 (n 2466)
+curious share (sated pooled) = 0.93905 (n readings 3945); per world: W=0.95069, HOME=0.93206
+cos(W0+, Wc+) mean over seeds = 0.50404; per seed: 0.624 0.624 0.630 0.626 0.245 0.584 0.608 0.339 0.322 0.614 0.484 0.755 0.287 0.389 0.642 0.290
+C1=False C2=False C3=True C4_applies=True C4=False -> cached curiosity prior
+
+--- ANTIC2R ---
+c1        pooled -0.17519 [-0.21034, -0.13967] n_seeds=16 no readings=381487
+          W     -0.28365 [-0.34104, -0.22846] n_seeds=16 no readings=142524
+          HOME  -0.11179 [-0.13650, -0.08617] n_seeds=16 no readings=238963
+c2        pooled +0.05215 [-0.08030, +0.18746] n_seeds=16 no readings=2360
+          W     +0.04116 [-0.09804, +0.18153] n_seeds=16 no readings=998
+          HOME  +0.06058 [-0.07252, +0.19456] n_seeds=16 no readings=1362
+c2_c0     pooled +0.27329 [+0.16912, +0.36198] n_seeds=16 PASS readings=2360
+          W     +0.33084 [+0.21480, +0.42582] n_seeds=16 PASS readings=998
+          HOME  +0.23498 [+0.13395, +0.32098] n_seeds=16 PASS readings=1362
+c2_c1     pooled +0.04019 [-0.09360, +0.18371] n_seeds=16 no readings=2360
+          W     +0.03426 [-0.10850, +0.18515] n_seeds=16 no readings=998
+          HOME  +0.04604 [-0.08662, +0.18363] n_seeds=16 no readings=1362
+c2_centre pooled -0.05711 [-0.16315, +0.06172] n_seeds=16 no readings=2360
+          W     -0.04198 [-0.14967, +0.07076] n_seeds=16 no readings=998
+          HOME  -0.06629 [-0.17203, +0.05758] n_seeds=16 no readings=1362
+c2_ring   pooled +0.19385 [+0.09659, +0.29719] n_seeds=16 PASS readings=2360
+          W     +0.14034 [+0.04002, +0.24977] n_seeds=16 PASS readings=998
+          HOME  +0.23068 [+0.13019, +0.33066] n_seeds=16 PASS readings=1362
+need share (sated pooled) = 0.08514 (n readings 3771); per world: W=0.06707 (n 1429), HOME=0.09616 (n 2342)
+curious share (sated pooled) = 0.93768 (n readings 3771); per world: W=0.95208, HOME=0.92890
+cos(W0+, Wc+) mean over seeds = 0.50313; per seed: 0.599 0.623 0.635 0.667 0.287 0.594 0.552 0.326 0.289 0.586 0.552 0.711 0.335 0.403 0.596 0.294
+C1=False C2=False C3=True C4_applies=True C4=False -> cached curiosity prior
+
+== Verdicts ==
+FROZEN   not a candidate
+FREE     not a candidate
+ANTIC2   cached curiosity prior
+ANTIC2R  cached curiosity prior
+(bootstrap: 10000 resamples of seeds, numpy default_rng(777), 2.5/97.5 percentiles)
