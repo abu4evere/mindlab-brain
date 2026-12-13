@@ -61,3 +61,26 @@ the credits last (~19-20 Dec; everything downloaded by 15-16 Dec); the PC as bac
 3. Where should the pull be allowed to live? If learning puts it into curiosity (Wc) or hunger (Ws), is that a failure
    of the test or an answer?
 4. Anything that would make the result uninterpretable?
+
+---------------------------------------------------------------------------------------------------------------------
+# PROPOSED FINAL PLAN (after the round-table `roundtable_v222_2026-12-13.md`); becomes questions.md after the creator's yes
+1. **Arms (BEST seeds 1-16 each):** EDGE (food appears where nobody has looked for long), **RANDOM-FOOD** (the same
+   extra food at random open cells), HOME. Phase A 500k steps in the arm's world; phase B 250k in HOME for all
+   (**extinction**: the edge stops paying; food keeps its value). 3 x 16 x 750k = 36M steps.
+2. **The law:** every 50 steps one item on a random open cell (not a food patch, not Bob's cell) — EDGE: among cells with
+   staleness in the top quarter; RANDOM-FOOD: among all; gone after 200 steps if not eaten; eating gives a normal meal.
+   **Calibration (before data, both food arms identically):** 2 pilot seeds, 20k steps each; if under 30% of items are
+   eaten in either arm, the spawn interval halves once for both. Pilot runs discarded; main runs start cold.
+3. **Primary:** sated behavioural frontier pull at B 250k (frozen brain, new lands): the probability of a move towards
+   the nearest frontier target, **EDGE − RANDOM-FOOD**, paired by seed, bootstrap over 16 seeds; lower end > 0 =
+   "**retained preference under extinction**".
+4. **The ladder (secondaries, never a composite):** acquired (end of A, EDGE − RANDOM-FOOD and − HOME); retained
+   (B 50k/150k/250k curve); cost (doses 0.25 / 0.5 / 1.0 energy for entering a frontier cell; sated **entries** onto
+   penalised cells; "persistence under cost"); flexible (a designed probe: maps with the usual route to the frontier
+   newly blocked, plus natural detours with N reported). V2-21's reader at every checkpoint: W0+ removal effect, the
+   matched-noise test, storage (W0+ ring, Wc, Ws), curiosity clamps; and the dissociation: hunger-dependent vs
+   feeling-free parts of the pull across extinction.
+5. **Logged:** phase-B unrewarded frontier visits (exposure, also as a covariate), the critic's advantage after them,
+   eaten meals per step, energy and satiation per arm, the staleness of every RANDOM-FOOD spawn.
+6. **Expected (before data):** acquired 65%; retained (the primary) 30%; persistence under cost 20%; flexible 25%; the
+   pull stored mostly in Ws or Wc 55%.
