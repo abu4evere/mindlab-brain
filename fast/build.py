@@ -9,9 +9,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 if sys.platform == "win32":
     gxx = next((g for g in ("D:/msys64/ucrt64/bin/g++.exe", "E:/msys64/ucrt64/bin/g++.exe") if Path(g).exists()), None)
-    out, extra = HERE / "bobcore.dll", ["-static", "-static-libgcc", "-static-libstdc++"]
+    out, extra = HERE / "libbobcore.dll", ["-static", "-static-libgcc", "-static-libstdc++"]
 else:
-    gxx, out, extra = shutil.which("g++"), HERE / "bobcore.so", ["-fPIC"]
+    gxx, out, extra = shutil.which("g++"), HERE / "libbobcore.so", ["-fPIC"]
 if gxx is None:
     sys.exit("no g++ found")
 cmd = [gxx, "-O2", "-ffp-contract=off", "-std=c++17", "-shared", *extra, "-o", str(out), str(HERE / "bobcore.cpp")]

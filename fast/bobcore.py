@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).parent
-LIB = HERE / ("bobcore.dll" if sys.platform == "win32" else "bobcore.so")
+LIB = HERE / ("libbobcore.dll" if sys.platform == "win32" else "libbobcore.so")
 _lib = ctypes.CDLL(str(LIB))
 _P = ctypes.c_void_p
 _I, _D = ctypes.c_int, ctypes.c_double
