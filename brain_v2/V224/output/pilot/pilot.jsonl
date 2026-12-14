@@ -1,0 +1,16 @@
+{"lr": 0.001, "ent": 0.01, "seed": 101, "home_survival": 0.02, "meanE": 104.443829059955, "lives": 1538, "deaths": 1481, "seconds": 1070, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.01, "seed": 101, "home_survival": 0.24, "meanE": 117.34552671595331, "lives": 1131, "deaths": 1060, "seconds": 1085, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.03, "seed": 101, "home_survival": 0.12, "meanE": 112.64306836104089, "lives": 1274, "deaths": 1200, "seconds": 1107, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.03, "seed": 101, "home_survival": 0.14, "meanE": 114.59856715794972, "lives": 1265, "deaths": 1191, "seconds": 1110, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.01, "seed": 102, "home_survival": 0.08, "meanE": 105.27015216122105, "lives": 1496, "deaths": 1427, "seconds": 685, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.01, "seed": 102, "home_survival": 0.02, "meanE": 100.52288146512397, "lives": 1400, "deaths": 1332, "seconds": 733, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.03, "seed": 102, "home_survival": 0.0, "meanE": 105.67047872731499, "lives": 1408, "deaths": 1342, "seconds": 1070, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.03, "seed": 102, "home_survival": 0.08, "meanE": 104.01680608081419, "lives": 1378, "deaths": 1311, "seconds": 1087, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.03, "seed": 103, "home_survival": 0.2, "meanE": 112.59197344843773, "lives": 1211, "deaths": 1146, "seconds": 621, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.01, "seed": 103, "home_survival": 0.06, "meanE": 108.32206749420824, "lives": 1263, "deaths": 1180, "seconds": 675, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.01, "seed": 103, "home_survival": 0.06, "meanE": 100.94043920556695, "lives": 1331, "deaths": 1251, "seconds": 781, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.03, "seed": 103, "home_survival": 0.34, "meanE": 117.6509868475451, "lives": 1072, "deaths": 966, "seconds": 894, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.01, "seed": 104, "home_survival": 0.06, "meanE": 107.59170741451636, "lives": 1328, "deaths": 1270, "seconds": 735, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.0003, "ent": 0.03, "seed": 104, "home_survival": 0.08, "meanE": 107.0914823278663, "lives": 1262, "deaths": 1194, "seconds": 757, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.01, "seed": 104, "home_survival": 0.1, "meanE": 109.99497485667685, "lives": 1327, "deaths": 1260, "seconds": 675, "machine": "mindlab-2", "params": 44646}
+{"lr": 0.001, "ent": 0.03, "seed": 104, "home_survival": 0.1, "meanE": 108.65899242478962, "lives": 1411, "deaths": 1341, "seconds": 659, "machine": "mindlab-2", "params": 44646}

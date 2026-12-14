@@ -1,0 +1,27 @@
+{
+ "lr": 0.001,
+ "ent": 0.03,
+ "table": {
+  "lr 0.0003 ent 0.01": {
+   "survival": 0.095,
+   "meanE": 108.44554577245047,
+   "n": 4
+  },
+  "lr 0.0003 ent 0.03": {
+   "survival": 0.10500000000000001,
+   "meanE": 109.98812541539218,
+   "n": 4
+  },
+  "lr 0.001 ent 0.01": {
+   "survival": 0.065,
+   "meanE": 105.16234882085496,
+   "n": 4
+  },
+  "lr 0.001 ent 0.03": {
+   "survival": 0.16,
+   "meanE": 110.74246342854745,
+   "n": 4
+  }
+ },
+ "rule": "highest mean home survival; ties within 0.02 -> lower lr, then lower entropy"
+}
