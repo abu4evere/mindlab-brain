@@ -42,8 +42,19 @@ ARMS = {"GRU-0.97-W": (0.97, "W", False), "GRU-0.97-U": (0.97, "U", False),
         "GRU-MEM-HURTS": (0.97, "W", True)}
 
 
+def _host():
+    try:
+        return socket.gethostname()
+    except OSError:                                    # A3: Windows once failed this call under load (WinError 19)
+        import os
+        return os.environ.get("COMPUTERNAME", "unknown")
+
+
+HOST = _host()
+
+
 def machine():
-    return socket.gethostname()
+    return HOST
 
 
 # ---------------------------------------------------------------- the world (C++), one life at a time

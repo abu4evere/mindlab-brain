@@ -52,3 +52,9 @@ in the session record (uncapped: ratio inf, gradient inf; capped: finite). The G
 unaffected. All 8 PPO runs restart from the beginning (home phase) on Oracle; nothing else changes.
 - With A2, before any PPO data: the frozen analysis gains the plan's PPO secondary, which it lacked: PPO-LSTM-W@1M
   against PPO-HOME (W onset energy, survival past the last winter) and Bob − PPO-LSTM-W@1M, seeds 1-8.
+
+A3 (14 December 2026, during the runs; no effect on any number). On the Uzbekistan PC two jobs (seeds 14 and 15 at
+gamma 0.995) stopped while writing test rows: `socket.gethostname()`, used only to label each row with its machine,
+raised a spurious Windows error under load ("WinError 19, the media is write-protected"; drive E: checked healthy and
+writable). The machine name is now read once at start, with COMPUTERNAME as a fallback. Both jobs resume where they
+stopped (their home and season brains were saved; tests resume land by land); nothing is retrained.
