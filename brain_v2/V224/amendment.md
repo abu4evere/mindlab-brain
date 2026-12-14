@@ -50,3 +50,5 @@ gave NaN, which then entered every weight. Fix (standard practice): the log-rati
 loss is skipped and counted (`skipped_updates` in the logs), never applied. A demonstration of the fault and the fix is
 in the session record (uncapped: ratio inf, gradient inf; capped: finite). The GRU (A2C) arms have no ratio and are
 unaffected. All 8 PPO runs restart from the beginning (home phase) on Oracle; nothing else changes.
+- With A2, before any PPO data: the frozen analysis gains the plan's PPO secondary, which it lacked: PPO-LSTM-W@1M
+  against PPO-HOME (W onset energy, survival past the last winter) and Bob − PPO-LSTM-W@1M, seeds 1-8.

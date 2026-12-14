@@ -131,6 +131,14 @@ def main():
             w[s] = onset(lv) if lv else None
         ext[f"GRU-{g}-W final-budget fill-up"] = boot(diff(w, per("W", f"GRU-HOME-{g}", onset)))
     res["extended"] = ext
+    # PPO-LSTM (secondary, exploratory, seeds 1-8; added with amendment A2, before any PPO data)
+    def per8(cond, brain, fn):
+        return {k: v for k, v in per(cond, brain, fn).items() if k <= 8}
+    ppo = {"fill-up PPO-LSTM-W@1M - PPO-HOME (W onset)": boot(diff(per8("W", "PPO-LSTM-W@1M", onset), per8("W", "PPO-HOME", onset))),
+           "past last winter PPO-LSTM-W@1M - PPO-HOME": boot(diff(per8("W", "PPO-LSTM-W@1M", past), per8("W", "PPO-HOME", past))),
+           "Bob - PPO-LSTM-W@1M onset (seeds 1-8)": boot(diff({k: v for k, v in bob_on.items() if k <= 8},
+                                                                per8("W", "PPO-LSTM-W@1M", onset)))}
+    res["ppo"] = ppo
     # home phase
     import torch
     for g in GAMMAS:
@@ -163,6 +171,7 @@ def main():
                  f"{f(r['signature'])}; p {r['p']:.4f}; prepares {r['prepares']}; fill-up excludes +10 {r['fill_excludes_10']}")
     L += ["", "## Secondaries"] + [f"- {k}: {f(v)}" for k, v in sec.items()]
     L += ["", "## Extended budgets (descriptive)"] + [f"- {k}: {f(v)}" for k, v in ext.items()]
+    L += ["", "## PPO-LSTM (secondary, 8 seeds)"] + [f"- {k}: {f(v)}" for k, v in ppo.items()]
     L += ["", "## Home phase"] + [f"- gamma {g}: {json.dumps(v)}" for g, v in res["home"].items()]
     L += ["", "## Means"] + [f"- {k}: {json.dumps({kk: round(vv, 3) for kk, vv in v.items()})}" for k, v in res["means"].items()]
     (OUT / "analysis.md").write_text("\n".join(L) + "\n", encoding="utf-8")
