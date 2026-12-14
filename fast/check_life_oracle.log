@@ -1,0 +1,6 @@
+PASS 1 world and reflexes, step by step (24 BEST lives): the same reflex choice, curiosity, meal, body, season, map  (26340 steps; reflex differs 0, step result 0, body 0; map max diff 0.0e+00)
+PASS 2 ONE training, 20,000 steps: the same lives and deaths, brain and memory within 1e-9  (lives 13 vs 13; max weight diff 1.4e-15)
+   ONE: Python (C++ planner) 27.5 s, C++ life 8.0 s (3.4x)
+PASS 2 MULTI training, 20,000 steps: the same lives and deaths, brain and memory within 1e-9  (lives 18 vs 18; max weight diff 2.1e-14)
+   MULTI: Python (C++ planner) 27.5 s, C++ life 8.0 s (3.4x)
+All: PASS (3/3)
