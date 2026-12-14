@@ -27,11 +27,11 @@ from v217 import w3p, brain_mv  # noqa: E402
 
 OUT = HERE / "output"
 TAUS = {"ONE": (100.0,), "MULTI": (25.0, 100.0, 400.0), "SLOW": (100.0, 400.0, 1600.0)}
-CFG = {"taus": (100.0,), "scale": 1.0}
+CFG = {"taus": (100.0,), "scale": 1.0, "swap": False}
 LANDS = {"W": v215.TEST_W, "SHORT": v220.LANDS["SHORT"], "SHORT-AO": v220.LANDS["SHORT-AO"],
          "SHORT-WO": v220.LANDS["SHORT-WO"]}
 CONDS = ("W", "SHORT", "SHORT-AO", "SHORT-WO")
-CLAMPS = (25.0, 100.0, 400.0)
+CLAMPS = {"MULTI": ("25", "100", "400", "swap"), "SLOW": ("1600",)}   # zero a speed's weights; swap: the 25 trace := the 100
 CLAMP_CONDS = ("SHORT", "SHORT-AO")
 _orig_features = v217.features
 
@@ -40,6 +40,7 @@ def set_arm(arm):
     taus = TAUS[arm]
     CFG["taus"] = taus
     CFG["scale"] = 1.0 if len(taus) == 1 else 1.0 / np.sqrt(len(taus))
+    CFG["swap"] = False
     v217.features = features
 
 
@@ -58,7 +59,11 @@ def features(w, peek=False):
         tr = tr + (b - tr) / taus
     if not peek:
         w._trm, w._trm_t = tr, w.t
-    return np.concatenate([[1.0], b, (CFG["scale"] * tr).ravel()])
+    use = tr
+    if CFG["swap"]:                                          # the frozen swap clamp: the fastest trace reads the 100 one
+        use = tr.copy()
+        use[0] = tr[list(CFG["taus"]).index(100.0)]
+    return np.concatenate([[1.0], b, (CFG["scale"] * use).ravel()])
 
 
 def train(arm, seed, steps=1_000_000, out=None):
@@ -105,8 +110,10 @@ def load(arm, seed, out=None, clamp=None):
             net.p[k] = z[k].copy()
         w = z["mem_w"].copy()
         vbar = float(z["mem_vbar"])
-    if clamp is not None:                                   # remove one trace speed's contribution (frozen clamp)
-        i = CFG["taus"].index(clamp)
+    if clamp == "swap":
+        CFG["swap"] = True
+    elif clamp is not None:                                 # remove one trace speed's contribution (frozen clamp)
+        i = CFG["taus"].index(float(clamp))
         w[6 + 5 * i: 6 + 5 * (i + 1)] = 0.0
     return net, v217.Mem(w, vbar)
 
@@ -119,7 +126,7 @@ def test(arm, seed, cond, clamp=None, out=None, lands=None):
     net, mem = load(arm, seed, out, clamp)
     d = out / "test"
     d.mkdir(parents=True, exist_ok=True)
-    tag = arm if clamp is None else f"{arm}-no{int(clamp)}"
+    tag = arm if clamp is None else (f"{arm}-swap" if clamp == "swap" else f"{arm}-no{clamp}")
     path = d / f"{cond}_{tag}_{seed}.jsonl"
     done = set()
     if path.exists():
@@ -141,10 +148,9 @@ def job(arm, seed):
         train(arm, seed)
     for cond in CONDS:
         test(arm, seed, cond)
-    if arm == "MULTI":
-        for c in CLAMPS:
-            for cond in CLAMP_CONDS:
-                test(arm, seed, cond, clamp=c)
+    for c in CLAMPS.get(arm, ()):
+        for cond in CLAMP_CONDS:
+            test(arm, seed, cond, clamp=c)
 
 
 if __name__ == "__main__":
@@ -152,6 +158,6 @@ if __name__ == "__main__":
     if a[1] == "train":
         train(a[2], int(a[3]), int(a[4]) if len(a) > 4 else 1_000_000)
     elif a[1] == "test":
-        test(a[2], int(a[3]), a[4], float(a[5]) if len(a) > 5 else None)
+        test(a[2], int(a[3]), a[4], a[5] if len(a) > 5 else None)
     elif a[1] == "job":
         job(a[2], int(a[3]))

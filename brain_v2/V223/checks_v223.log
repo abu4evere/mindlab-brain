@@ -1,0 +1,7 @@
+PASS 1 ONE's memory inputs = V2-17's, step for step (800 steps)  (max diff 0.0e+00)
+PASS 2 ONE's training = V2-17's ANTIC2R training, weight for weight (brain and memory, 3,000 steps)
+PASS 3 MULTI/SLOW: 21 inputs, traces in [0, 1] before the 1/sqrt(3) scale, the 25 trace moves fastest  (MULTI step sizes by tau [np.float64(0.00317), np.float64(0.00147), np.float64(0.00054)])
+PASS 4 clamps: a zero clamp removes exactly one speed's weights; the swap reads the 100 trace for the 25; off by default
+PASS 5 the test path reproduces V2-20's saved life (V2-17's ANTIC2R, SHORT, land 992001)  (lifespan 1178 vs 1178)
+PASS 6 a tiny MULTI job trains, tests all four conditions and every clamp  (12 files)
+All: PASS (6/6)
