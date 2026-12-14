@@ -39,3 +39,101 @@ def draw(g, kind, n=0, p=None, count=1):
     lib.rng_draw(st.ctypes.data, kind, n, p.ctypes.data, count, out.ctypes.data)
     state_out(g, st)
     return out
+
+
+# ---------------------------------------------------------------- the C++ trainer
+_D = ctypes.c_double
+_LL = ctypes.c_longlong
+lib.tr_new.argtypes = [_I, _P, _D, _I, _I, _I, _P, _P, _D, _P, _LL, _I, _P]
+lib.tr_new.restype = _P
+lib.tr_free.argtypes = [_P]
+lib.tr_start_life.argtypes = [_P, _P, _I, _P, _I, _I, _P, _P, _I, _P, _I, _I, _P, _I, _P]
+lib.tr_run.argtypes = [_P]
+lib.tr_run.restype = _I
+lib.tr_get.argtypes = [_P, _P, _P, _P, _P, _P]
+lib.tr_onset_count.argtypes = [_P]
+lib.tr_onset_count.restype = _I
+lib.tr_world_obs.argtypes = [_P, _P]
+lib.tr_world_step.argtypes = [_P, _I, _P]
+lib.tr_world_step.restype = _D
+lib.tr_reflex.argtypes = [_P, _I]
+lib.tr_reflex.restype = _I
+lib.tr_world_state.argtypes = [_P, _P]
+P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv", "Wa")
+N = 15
+
+
+def life_args(pw):
+    """tr_start_life's arguments from a freshly built Python world (its land, calendar and colours)."""
+    import w3r
+    land = pw.land
+    walls = np.ascontiguousarray(land["walls"].astype(np.uint8).reshape(-1))
+    cell = lambda c: c[1] * N + c[0]                                               # noqa: E731
+    patches = np.array([cell(c) for c in land["patches"]], np.int32)
+    sched = np.array([v for t_i in land["sched"] for v in t_i], np.int32)
+    reloc = state_in(np.random.default_rng(land["reloc_seed"]))
+    code = np.array([w3r.code_of(r) for r in pw.codes0], np.int32)
+    auts, wins = np.array(pw.auts or [0], np.int32), np.array(pw.wins or [0], np.int32)
+    keep = (walls, patches, sched, reloc, code, auts, wins)
+    return keep, (walls.ctypes.data, cell(land["shelter"]), patches.ctypes.data, cell(land["start"]),
+                  len(land["sched"]), sched.ctypes.data, reloc.ctypes.data, int(pw.R), code.ctypes.data, int(pw.L),
+                  len(pw.auts), auts.ctypes.data, len(pw.wins), wins.ctypes.data)
+
+
+class Trainer:
+    def __init__(self, net, mem_w, vbar, taus, scale, rng, steps, snaps=(), mem_learn=True, hurts=True, bumps=True):
+        self.params = np.concatenate([net.p[k].reshape(-1) for k in P_KEYS]).astype(float)
+        assert self.params.size == 281
+        self.taus = np.ascontiguousarray(taus, float)
+        self.nx = 6 + 5 * len(taus)
+        mw = np.ascontiguousarray(mem_w, float)
+        st = state_in(rng)
+        sn = np.array(snaps or [0], np.int64)
+        self.h = lib.tr_new(len(taus), self.taus.ctypes.data, float(scale), int(mem_learn), int(hurts), int(bumps),
+                            self.params.ctypes.data, mw.ctypes.data, float(vbar), st.ctypes.data, int(steps),
+                            len(snaps), sn.ctypes.data)
+        self.rng = rng
+
+    def start(self, pw):
+        self._keep, args = life_args(pw)
+        lib.tr_start_life(self.h, *args)
+
+    def run(self):
+        return lib.tr_run(self.h)
+
+    def get(self, net=None):
+        """Copies the brain back into net (if given) and the action rng back into self.rng; returns (mem_w, info, onsetE)."""
+        p, mw, info, st = np.empty(281), np.empty(self.nx), np.empty(11), np.empty(6, np.uint64)
+        on = np.empty(max(1, lib.tr_onset_count(self.h)))
+        lib.tr_get(self.h, p.ctypes.data, mw.ctypes.data, info.ctypes.data, st.ctypes.data, on.ctypes.data)
+        state_out(self.rng, st)
+        if net is not None:
+            o = 0
+            for k in P_KEYS:
+                n = net.p[k].size
+                net.p[k][...] = p[o:o + n].reshape(net.p[k].shape)
+                o += n
+        return mw, info, on[:int(info[5])]
+
+    def obs(self):
+        m = np.empty((5, N, N))
+        lib.tr_world_obs(self.h, m.ctypes.data)
+        return m
+
+    def step(self, a):
+        ate = np.zeros(1, np.int32)
+        cur = lib.tr_world_step(self.h, int(a), ate.ctypes.data)
+        return cur, bool(ate[0])
+
+    def reflex(self, a):
+        return lib.tr_reflex(self.h, int(a))
+
+    def state(self):
+        s = np.empty(8)
+        lib.tr_world_state(self.h, s.ctypes.data)
+        return s
+
+    def __del__(self):
+        if getattr(self, "h", None):
+            lib.tr_free(self.h)
+            self.h = None
