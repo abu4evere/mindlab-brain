@@ -444,8 +444,10 @@ struct Trainer {
         return std::min(1.0, std::max(x[1], h(x)));
     }
 
+    Plan plan1, planB;                            // reused buffers (no fresh memory every step)
+
     int act(const double* m, const double* lv, int cell, double* val) {     // brains3.act
-        Plan f;
+        Plan& f = plan1;
         plan(net, 1, m, lv, f);
         double beta = std::exp(net.p[LB][0]), z[5], pi[5];
         for (int a = 0; a < 5; ++a) z[a] = beta * f.q[(size_t)a * NN + cell] + net.p[BO][a];
@@ -497,7 +499,7 @@ struct Trainer {
 
     void update() {                               // brains3.update (one A2C step on the segment)
         int T = (int)sa.size();
-        Plan f;
+        Plan& f = planB;
         plan(net, T, sm.data(), sl.data(), f);
         size_t TS = (size_t)T * NN;
         std::vector<int> rows(T);
