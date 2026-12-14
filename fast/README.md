@@ -31,9 +31,11 @@ to BLAS, which adds in another order than this code, and learning amplifies the 
 Windows and Linux in Python (the project's rule: machines do not train bit-identically; record each run's machine).
 So the C++ engine counts as another machine: short runs are checked for identity, long runs by step 4.
 
-## Step 4 (next)
-A check study: V2-17's ANTIC2R (or V2-23's arms) retrained with the C++ engine on new seeds and compared blind with
-the Python results (distributions, not identity), before any new study relies on it.
+## Step 4: done (14 Dec 2026, `S4/findings.md`; blind recompute matches)
+V2-23 repeated in C++ on the PC against V2-23's Python output: ONE's onset energy C++ − Python W −1.05 [−2.30, +0.14],
+SHORT +1.32 [−1.61, +4.40], both inside ±5: SAME RESULTS. 9 of 10 secondaries inside (SLOW SHORT's lower end −5.04).
+V2-23's verdict is the same on both engines. The engine may be used for new studies, recorded as its own machine;
+every arm of a study on the same engine.
 
 ## Speed (the PC, 20k training steps)
 Pure Python 46 s; Python with the C++ planner 11 s; the C++ life 3.7 s (about 12x). Tests about 7x faster than

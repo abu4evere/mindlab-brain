@@ -1,0 +1,51 @@
+Population per file set (engine, cond, arm): seeds, lives per seed (min-max, total), duplicate rows dropped, onset values pooled
+  CPP W     ONE  : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1189 (per seed 67-81) nan_onset_seeds=0
+  CPP W     MULTI: seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1095 (per seed 55-79) nan_onset_seeds=0
+  CPP W     SLOW : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1081 (per seed 58-78) nan_onset_seeds=0
+  CPP SHORT ONE  : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1001 (per seed 54-70) nan_onset_seeds=0
+  CPP SHORT MULTI: seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=920 (per seed 54-66) nan_onset_seeds=0
+  CPP SHORT SLOW : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=911 (per seed 52-65) nan_onset_seeds=0
+  PY  W     ONE  : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1212 (per seed 68-86) nan_onset_seeds=0
+  PY  W     MULTI: seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1098 (per seed 59-82) nan_onset_seeds=0
+  PY  W     SLOW : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=1092 (per seed 60-82) nan_onset_seeds=0
+  PY  SHORT ONE  : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=977 (per seed 53-67) nan_onset_seeds=0
+  PY  SHORT MULTI: seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=913 (per seed 52-64) nan_onset_seeds=0
+  PY  SHORT SLOW : seeds=16 lives/seed 50-50 total=800 dups_dropped=0 onset_values total=939 (per seed 53-71) nan_onset_seeds=0
+
+1. PRIMARY: ONE onset energy, C++ - Python, paired by seed (margin +/-5)
+  ONE onsetE W: mean=-1.050  95% CI [-2.298, +0.136]  inside +/-5: True  seeds>0=5 <0=11 =0=0 (n=16 seeds)
+  ONE onsetE SHORT: mean=+1.320  95% CI [-1.613, +4.403]  inside +/-5: True  seeds>0=7 <0=9 =0=0 (n=16 seeds)
+  PRIMARY both inside: True
+
+2. SECONDARIES (10 intervals)
+  MULTI onsetE W: mean=-0.324  95% CI [-1.956, +1.253]  inside +/-5: True  seeds>0=9 <0=7 =0=0 (n=16 seeds)
+  SLOW onsetE W: mean=+0.150  95% CI [-1.596, +2.029]  inside +/-5: True  seeds>0=6 <0=10 =0=0 (n=16 seeds)
+  MULTI onsetE SHORT: mean=+0.276  95% CI [-2.843, +3.222]  inside +/-5: True  seeds>0=8 <0=8 =0=0 (n=16 seeds)
+  SLOW onsetE SHORT: mean=-2.474  95% CI [-5.044, +0.071]  inside +/-5: False  seeds>0=6 <0=9 =0=1 (n=16 seeds)
+  ONE survival past last winter W: mean=-0.024  95% CI [-0.074, +0.018]  inside +/-0.1: True  seeds>0=6 <0=9 =0=1 (n=16 seeds)
+  MULTI survival past last winter W: mean=+0.009  95% CI [-0.043, +0.057]  inside +/-0.1: True  seeds>0=10 <0=6 =0=0 (n=16 seeds)
+  SLOW survival past last winter W: mean=-0.030  95% CI [-0.061, -0.000]  inside +/-0.1: True  seeds>0=5 <0=9 =0=2 (n=16 seeds)
+  ONE survival past last winter SHORT: mean=+0.021  95% CI [-0.023, +0.067]  inside +/-0.1: True  seeds>0=8 <0=8 =0=0 (n=16 seeds)
+  MULTI survival past last winter SHORT: mean=+0.001  95% CI [-0.029, +0.029]  inside +/-0.1: True  seeds>0=8 <0=6 =0=2 (n=16 seeds)
+  SLOW survival past last winter SHORT: mean=-0.010  95% CI [-0.035, +0.016]  inside +/-0.1: True  seeds>0=5 <0=11 =0=0 (n=16 seeds)
+  secondaries inside: 9 of 10
+
+3. Contrasts on each engine separately: SHORT onset energy (paired by seed)
+  CPP MULTI - SLOW: mean=+0.345 95% CI [-3.157, +3.413] seeds>0=8 <0=8 (n=16 seeds)
+  CPP MULTI - ONE: mean=-3.321 95% CI [-6.296, +0.013] seeds>0=4 <0=12 (n=16 seeds)
+  PY MULTI - SLOW: mean=-2.406 95% CI [-5.507, +0.569] seeds>0=6 <0=10 (n=16 seeds)
+  PY MULTI - ONE: mean=-2.277 95% CI [-4.647, -0.080] seeds>0=5 <0=11 (n=16 seeds)
+
+Per-arm means (mean over 16 seed means): onsetE, survival
+  CPP W     ONE  : onsetE=181.722 survival=0.4288
+  PY  W     ONE  : onsetE=182.772 survival=0.4525
+  CPP W     MULTI: onsetE=181.077 survival=0.3425
+  PY  W     MULTI: onsetE=181.402 survival=0.3337
+  CPP W     SLOW : onsetE=181.948 survival=0.3337
+  PY  W     SLOW : onsetE=181.798 survival=0.3638
+  CPP SHORT ONE  : onsetE=164.028 survival=0.1362
+  PY  SHORT ONE  : onsetE=162.708 survival=0.1150
+  CPP SHORT MULTI: onsetE=160.707 survival=0.0863
+  PY  SHORT MULTI: onsetE=160.431 survival=0.0850
+  CPP SHORT SLOW : onsetE=160.363 survival=0.0850
+  PY  SHORT SLOW : onsetE=162.836 survival=0.0950
