@@ -14,7 +14,7 @@ else:
     gxx, out, extra = shutil.which("g++"), HERE / "libbobcore.so", ["-fPIC"]
 if gxx is None:
     sys.exit("no g++ found")
-cmd = [gxx, "-O2", "-ffp-contract=off", "-std=c++17", "-shared", *extra, "-o", str(out), str(HERE / "bobcore.cpp")]
+cmd = [gxx, "-O2", "-ffp-contract=off", "-std=c++17", "-shared", *extra, "-o", str(out), *[str(f) for f in sorted(HERE.glob("*.cpp"))]]
 print(" ".join(cmd))
 env = dict(__import__("os").environ)
 env["PATH"] = str(Path(gxx).parent) + __import__("os").pathsep + env.get("PATH", "")   # g++ finds its helpers there
