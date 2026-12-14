@@ -294,6 +294,137 @@ class A2C:
         self.updates += 1
 
 
+# ---------------------------------------------------------------- PPO-LSTM (secondary; amendment A1)
+class PPO:
+    """PPO with an LSTM cell: rollouts of 256 steps within a life (shorter at its end), GAE (lambda 0.95), 4 epochs over
+    4 chunks of 64 steps, each chunk replayed from its stored starting state; clip 0.2, Adam 3e-4, value weight 0.5,
+    gradient-norm clip 0.5, advantages normalised per rollout."""
+    ROLL, CHUNK, EPOCHS, CLIP, LAM = 256, 64, 4, 0.2, 0.95
+
+    def __init__(self, net, gamma, ent, seed=0, lr=3e-4):
+        self.net, self.gamma, self.ent = net, gamma, ent
+        self.opt = torch.optim.Adam(net.parameters(), lr=lr)
+        self.rng = np.random.default_rng([2026_12_24, seed, 11])
+        self.total, self.updates, self.onsetE, self.deaths, self.lives = 0, 0, [], 0, 0
+
+    def life(self, env, ls, world, seed, max_total):
+        env.start(ls, world, seed)
+        h = self.net.h0()
+        buf = {"m": [], "lv": [], "a": [], "lp": [], "v": [], "r": [], "h": []}
+        while not env.done() and self.total < max_total:
+            if env.t() + 1 in env.pw.wins:
+                self.onsetE.append(env.E())
+            if len(buf["a"]) % self.CHUNK == 0:
+                buf["h"].append(h)
+            m, lv = env.obs(), levels(env, env.s())
+            with torch.no_grad():
+                logits, v, hs = self.net.step(torch.from_numpy(m[None]), torch.from_numpy(lv[None]), h)
+                p = torch.softmax(logits[0], 0).double().numpy()
+            a_net = int(self.rng.choice(5, p=p / p.sum()))
+            d0 = env.drive()
+            a, cur, _ = env.step(a_net)
+            d1 = D_MAX if env.dead() else env.drive()
+            with torch.no_grad():
+                lp = float(torch.log_softmax(logits[0], 0)[a])
+            for k, x in (("m", m), ("lv", lv), ("a", a), ("lp", lp), ("v", float(v[0])),
+                         ("r", 10.0 * (d0 - d1) + 0.05 * cur)):
+                buf[k].append(x)
+            h = hs[-1]
+            self.total += 1
+            if len(buf["a"]) == self.ROLL or env.done() or self.total >= max_total:
+                last_v = 0.0
+                if not env.done():
+                    with torch.no_grad():
+                        _, lv_, _ = self.net.step(torch.from_numpy(env.obs()[None]),
+                                                  torch.from_numpy(levels(env, env.s())[None]), h)
+                    last_v = float(lv_[0])
+                self.update(buf, last_v)
+                buf = {k: [] for k in buf}
+        self.deaths += int(env.dead())
+        self.lives += 1
+
+    def update(self, buf, last_v):
+        T = len(buf["a"])
+        v = np.array(buf["v"] + [last_v])
+        adv, g = np.zeros(T), 0.0
+        for t in range(T - 1, -1, -1):
+            delta = buf["r"][t] + self.gamma * v[t + 1] - v[t]
+            g = delta + self.gamma * self.LAM * g
+            adv[t] = g
+        ret = adv + v[:T]
+        advn = (adv - adv.mean()) / (adv.std() + 1e-8) if T > 1 else adv
+        m = torch.from_numpy(np.stack(buf["m"]))
+        lv = torch.from_numpy(np.stack(buf["lv"]))
+        a = torch.tensor(buf["a"])
+        lp_old = torch.tensor(buf["lp"], dtype=torch.float32)
+        A = torch.tensor(advn, dtype=torch.float32)
+        R = torch.tensor(ret, dtype=torch.float32)
+        chunks = [(i, min(i + self.CHUNK, T)) for i in range(0, T, self.CHUNK)]
+        for _ in range(self.EPOCHS):
+            for ci in self.rng.permutation(len(chunks)):
+                i, j = chunks[ci]
+                logits, vals, _ = self.net.step(m[i:j], lv[i:j], buf["h"][ci])
+                logp = torch.log_softmax(logits, 1)
+                ratio = torch.exp(logp[torch.arange(j - i), a[i:j]] - lp_old[i:j])
+                pol = -torch.min(ratio * A[i:j], torch.clamp(ratio, 1 - self.CLIP, 1 + self.CLIP) * A[i:j]).mean()
+                val = 0.5 * ((vals - R[i:j]) ** 2).mean()
+                ent = -(logp.exp() * logp).sum(1).mean()
+                loss = pol + val - self.ent * ent
+                self.opt.zero_grad()
+                loss.backward()
+                nn.utils.clip_grad_norm_(self.net.parameters(), 0.5)
+                self.opt.step()
+        self.updates += 1
+
+
+def ppo(seed):
+    """PPO-LSTM: its own home phase (Bob's criterion), then 1M in W (to 5M by the plateau rule). 8 seeds (1-8)."""
+    set_hparams()
+    OUT.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(2000 + seed)
+    net, env = Agent("lstm"), Env()
+    tr = PPO(net, 0.995, CFG["ent"], seed=seed)
+    home_path = OUT / f"ppo_home_0.995_{seed}.pt"
+    log, life, t0 = [], 0, time.time()
+    if home_path.exists():
+        ck = torch.load(home_path, weights_only=False)
+        net.load_state_dict(ck["net"])
+        tr.opt.load_state_dict(ck["opt"])
+    else:
+        target = 4_000_000
+        while True:
+            while tr.total < target:
+                life += 1
+                tr.life(env, HOME_LANDS + 100_000 * seed + life, "home", seed, target)
+            surv, mE = home_survival(net, env, seed)
+            log.append({"steps": tr.total, "home_survival": surv, "meanE": mE, "lives": life, "deaths": tr.deaths,
+                        "seconds": round(time.time() - t0)})
+            print(json.dumps(log[-1]), flush=True)
+            if surv >= 0.9 or target >= 10_000_000:
+                break
+            target += 1_000_000
+        save(home_path, net, {"log": log, "gamma": 0.995, "machine": machine(), "reached": surv >= 0.9,
+                              "opt": tr.opt.state_dict()})
+    tr.total, tr.onsetE, slog, life, prev = 0, [], [], 0, None
+    target = 1_000_000
+    while True:
+        while tr.total < target:
+            life += 1
+            tr.life(env, v215.TRAIN_LIVES + 1000 * seed + life, "W", seed, target)
+        recent = tr.onsetE[(slog[-1]["n_onset"] if slog else 0):]
+        mo = float(np.mean(recent)) if recent else float("nan")
+        slog.append({"steps": tr.total, "lives": life, "deaths": tr.deaths, "onsetE_last_1M": mo,
+                     "n_onset": len(tr.onsetE), "seconds": round(time.time() - t0)})
+        print(json.dumps(slog[-1]), flush=True)
+        save(OUT / f"PPO-LSTM-W_{seed}_{target // 1_000_000}M.pt", net, {"log": slog, "machine": machine()})
+        plateau = prev is not None and np.isfinite(mo) and np.isfinite(prev) and abs(mo - prev) < 0.02 * abs(prev)
+        if target >= 5_000_000 or (target >= 2_000_000 and plateau):
+            break
+        prev = mo
+        target += 1_000_000
+    print("ppo done", seed, flush=True)
+
+
 # ---------------------------------------------------------------- tests
 def test_life(net, env, ls, world, seed, mem=None):
     """V2-15's life measures (v215.life_measures) for one life, sampled actions (rng = default_rng(land), as Bob's
@@ -429,10 +560,12 @@ def season(arm, seed):
 
 
 def load_brain(brain, seed):
-    """brain: 'GRU-HOME-0.97', 'GRU-HOME-0.995', or an arm name with its budget, e.g. 'GRU-0.97-W@1M'."""
-    net = Agent()
+    """brain: 'GRU-HOME-0.97', 'GRU-HOME-0.995', 'PPO-HOME', or an arm with its budget, e.g. 'GRU-0.97-W@1M'."""
+    net = Agent("lstm" if brain.startswith("PPO") else "gru")
     mem = None
-    if brain.startswith("GRU-HOME-"):
+    if brain == "PPO-HOME":
+        ck = torch.load(OUT / f"ppo_home_0.995_{seed}.pt", weights_only=False)
+    elif brain.startswith("GRU-HOME-"):
         ck = torch.load(OUT / f"home_{brain.split('-')[-1]}_{seed}.pt", weights_only=False)
     else:
         arm, budget = brain.split("@")
@@ -475,3 +608,5 @@ if __name__ == "__main__":
         season(a[2], int(a[3]))
     elif a[1] == "test":
         test(a[2], int(a[3]), a[4])
+    elif a[1] == "ppo":
+        ppo(int(a[2]))

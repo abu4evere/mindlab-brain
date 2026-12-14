@@ -2,4 +2,5 @@ PASS 1 the agent's world = the Python world step by step (home, W, U, AO; 12 liv
 PASS 2 GRU-MEM's memory = V2-17's memory step by step (felt hunger and weights, learning on, 3 lives)  (1918 steps, largest difference 0.0e+00)
 PASS 3 the hidden state is carried across segments (each update starts where the agent's acting state was)  (25 segments over 3 lives)
 PASS 4 a tiny job end to end: home, a GRU-MEM season, all 7 test files written; the memory learned  (7 files, 7 rows, memory weights moved True)
-All: PASS (4/4)
+PASS 5 PPO-LSTM: learns (rollouts of 256, 4 chunks) and its brain is tested  (2 updates, 258 steps, 1 test row)
+All: PASS (5/5)

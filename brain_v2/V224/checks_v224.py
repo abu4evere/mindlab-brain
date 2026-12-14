@@ -4,6 +4,7 @@
 2 the agent's memory (Mem, for GRU-MEM-HURTS) = V2-17's (v217.Mem with v217.features), step by step, learning on
 3 the hidden state is carried across segments: each update starts from the state the agent acted with
 4 a tiny job end to end: pilot-sized home, a season run from it, and every test condition write their files
+5 PPO-LSTM (secondary): learns and is tested
 """
 from __future__ import annotations
 
@@ -149,6 +150,16 @@ def main():
         ok = len(files) == 7 and all("onsetE" in r and "meals_in" in r for r in rows) and mem.w.any()
         check("4 a tiny job end to end: home, a GRU-MEM season, all 7 test files written; the memory learned",
               ok, f"{len(files)} files, {len(rows)} rows, memory weights moved {bool(mem.w.any())}")
+        # 5 PPO-LSTM: a short home phase and a test life, from its own home checkpoint
+        torch.manual_seed(3)
+        pnet = v224.Agent("lstm")
+        pp = v224.PPO(pnet, 0.995, 0.01, seed=3)
+        pp.life(env, v224.HOME_LANDS + 11, "home", 1, 600)
+        v224.save(tmp / "ppo_home_0.995_1.pt", pnet, {"log": [], "opt": pp.opt.state_dict()})
+        v224.test("PPO-HOME", 1, "W")
+        r = [json.loads(x) for x in (tmp / "test" / "W_PPO-HOME_1.jsonl").read_text().splitlines()]
+        check("5 PPO-LSTM: learns (rollouts of 256, 4 chunks) and its brain is tested", pp.updates >= 2 and len(r) == 1,
+              f"{pp.updates} updates, {pp.total} steps, {len(r)} test row")
     finally:
         v215.TEST_W, v215.TEST_U = orig_lands
         v224.OUT = keep
