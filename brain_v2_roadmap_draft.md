@@ -283,3 +283,6 @@ EDGE Bob leaned to the edge no more than RANDOM-FOOD Bob (A500 −0.036 [−0.07
 (+0.017 [−0.021, +0.052]); no difference in cost, flexibility or the reader. Learning changed the brain the same way in
 every arm. Reading: reward credits "go to seen food", not "go where nobody looked"; growing an own pull may need
 exploration credit or a habit-like system. Blind recompute matches.
+
+## V2-23 result (14 Dec 2026, tag V223-done; blind recompute matches)
+A faster sense of tomorrow: NO. Traces at 25/100/400 (MULTI) against 100/400/1600 (SLOW) and V2-17's single trace (ONE), SHORT onset energy MULTI - SLOW -2.41 [-5.51, +0.57], MULTI - ONE -2.28 [-4.65, -0.08]. Every speed is used (clamps: no25 +4.9, no100 +8.0), but the felt hunger in late warning halves (SHORT 0.05 vs 0.10), so Bob feels winter coming less, not sooner (W survival -0.12). ONE reproduces V2-17. Next for the short warning: several discounts, not input speeds.
