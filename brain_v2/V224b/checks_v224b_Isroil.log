@@ -1,0 +1,6 @@
+V2-24b checks on Isroil
+PASS 1 the wrapper equals V2-24's Env step for step  (1472 steps over 4 lives (home and W); largest difference 0; end-of-life or executed-action mismatches 0; onset energies equal True)
+PASS 2 untouched library defaults; 3,342,982 numbers  (defaults {'learning_rate': 0.0003, 'n_steps': 128, 'batch_size': 128, 'n_epochs': 10, 'gamma': 0.99, 'gae_lambda': 0.95, 'ent_coef': 0.0, 'vf_coef': 0.5, 'max_grad_norm': 0.5}; 0.995 arm differs only in ['gamma']; numbers 3,342,982)
+PASS 3 the LSTM state is zero at every life; the test agent acts as the library  (31/31 steps the same action as the library's predict; an episode start resets a random state to zero: True)
+PASS 4 a tiny job end to end  (13 files; 6 test lives; a second run changes nothing True)
+All: PASS (4/4)
