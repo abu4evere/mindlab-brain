@@ -45,3 +45,6 @@ fast/tmp*/
 fast/*.new
 fast/*.old*
 brain_v2/V224/output_checks/
+
+# Paper drafts stay local until the arXiv preprint (the creator, 14 Dec 2026)
+papers/
