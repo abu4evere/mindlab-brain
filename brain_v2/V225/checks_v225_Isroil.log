@@ -1,0 +1,8 @@
+V2-25 checks on Isroil Windows-10-10.0.19045-SP0
+PASS 1 DENSE equals BEST's MoveVIN in the 46-input form  (start identical True; plan max diff 1.1e-14; gradients 5.3e-14; bump lesson 1.4e-17)
+PASS 2 the sparse codes as specified  (projection ok True, shared by FLY/RTOPK True; FLY vs numpy reference: 0 of 18 differ; maps = rows True; RTOPK deterministic True, overlap after a 1e-12 change 1.3 of 45)
+PASS 3 the coded planner and its gradients  (plan vs numpy 3.2e-14; finite differences, worst relative error 7.4e-07)
+PASS 4 inactive units untouched by SGD  (A2C: 504 units active in the segment, 418 moved, 0 inactive moved; bump: 1188 active, 1188 moved, 0 inactive moved)
+PASS 5 DARK: the cue only in the perceived map, the cost exactly as defined  (155 steps; other channels equal True; staleness 0 exactly at never-seen cells True; true memory, curiosity and its reward equal True; 20 steps revealed new ground, paid 20, each such step 6 energy lower: True (gap at the end 42; meals cap at 200); map channels equal up to step 8)
+PASS 6 a tiny job end to end  (home trained True; FLYFS shared numbers unchanged True, its filters moved True; FLY's shared moved True; DARK deterministic True; 32 test files)
+All: PASS (6/6)
