@@ -44,3 +44,4 @@ fast/*.so
 fast/tmp*/
 fast/*.new
 fast/*.old*
+brain_v2/V224/output_checks/
