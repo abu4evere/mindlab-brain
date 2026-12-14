@@ -1,0 +1,18 @@
+test W GRU-HOME-0.995 13
+test U GRU-HOME-0.995 13
+test AO GRU-HOME-0.995 13
+test WO GRU-HOME-0.995 13
+test W GRU-0.995-W@1M 13
+test AO GRU-0.995-W@1M 13
+test WO GRU-0.995-W@1M 13
+test W GRU-0.995-W@2M 13
+test AO GRU-0.995-W@2M 13
+test WO GRU-0.995-W@2M 13
+{"steps": 1000000, "lives": 2300, "deaths": 2299, "onsetE_last_1M": 108.29021558872306, "n_onset": 603, "seconds": 671}
+{"steps": 2000000, "lives": 4569, "deaths": 4567, "onsetE_last_1M": 104.32414910858995, "n_onset": 1220, "seconds": 1341}
+{"steps": 3000000, "lives": 6819, "deaths": 6816, "onsetE_last_1M": 106.78897637795275, "n_onset": 1855, "seconds": 1912}
+{"steps": 4000000, "lives": 9031, "deaths": 9027, "onsetE_last_1M": 108.97712418300654, "n_onset": 2467, "seconds": 2503}
+{"steps": 5000000, "lives": 11258, "deaths": 11253, "onsetE_last_1M": 108.08373590982286, "n_onset": 3088, "seconds": 3056}
+season done GRU-0.995-U 13
+test U GRU-0.995-U@1M 13
+test U GRU-0.995-U@5M 13

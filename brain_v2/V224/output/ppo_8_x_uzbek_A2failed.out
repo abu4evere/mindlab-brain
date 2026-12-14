@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "E:\mindlab\brain_v2\V224\v224.py", line 633, in <module>
+    ppo(int(a[2]))
+    ~~~^^^^^^^^^^^
+  File "E:\mindlab\brain_v2\V224\v224.py", line 398, in ppo
+    tr.life(env, HOME_LANDS + 100_000 * seed + life, "home", seed, target)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\mindlab\brain_v2\V224\v224.py", line 323, in life
+    a_net = int(self.rng.choice(5, p=p / p.sum()))
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 895, in numpy.random._generator.Generator.choice
+ValueError: Probabilities contain NaN

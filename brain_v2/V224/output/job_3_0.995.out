@@ -1,0 +1,27 @@
+{"steps": 4000000, "home_survival": 0.06, "meanE": 108.31525717263996, "lives": 6198, "deaths": 5962, "seconds": 4022}
+{"steps": 5000000, "home_survival": 0.06, "meanE": 104.99776433142506, "lives": 7661, "deaths": 7359, "seconds": 5107}
+{"steps": 6000000, "home_survival": 0.12, "meanE": 106.86713906438237, "lives": 9129, "deaths": 8761, "seconds": 6203}
+{"steps": 7000000, "home_survival": 0.12, "meanE": 103.20452415499851, "lives": 10703, "deaths": 10284, "seconds": 7306}
+{"steps": 8000000, "home_survival": 0.02, "meanE": 102.79106674718514, "lives": 12239, "deaths": 11762, "seconds": 8397}
+{"steps": 9000000, "home_survival": 0.08, "meanE": 109.53212255095679, "lives": 13800, "deaths": 13274, "seconds": 9490}
+{"steps": 10000000, "home_survival": 0.06, "meanE": 104.56008931604663, "lives": 15230, "deaths": 14628, "seconds": 10575}
+home done 3 0.995
+test W GRU-HOME-0.995 3
+test U GRU-HOME-0.995 3
+test AO GRU-HOME-0.995 3
+test WO GRU-HOME-0.995 3
+{"steps": 1000000, "lives": 2222, "deaths": 2221, "onsetE_last_1M": 109.43790849673202, "n_onset": 612, "seconds": 1056}
+{"steps": 2000000, "lives": 4364, "deaths": 4362, "onsetE_last_1M": 107.01626016260163, "n_onset": 1227, "seconds": 2114}
+{"steps": 3000000, "lives": 6270, "deaths": 6267, "onsetE_last_1M": 108.6087591240876, "n_onset": 1912, "seconds": 3174}
+season done GRU-0.995-W 3
+test W GRU-0.995-W@1M 3
+test AO GRU-0.995-W@1M 3
+test WO GRU-0.995-W@1M 3
+test W GRU-0.995-W@3M 3
+test AO GRU-0.995-W@3M 3
+test WO GRU-0.995-W@3M 3
+{"steps": 1000000, "lives": 2229, "deaths": 2228, "onsetE_last_1M": 111.5751211631664, "n_onset": 619, "seconds": 1063}
+{"steps": 2000000, "lives": 4451, "deaths": 4449, "onsetE_last_1M": 111.55573248407643, "n_onset": 1247, "seconds": 2129}
+season done GRU-0.995-U 3
+test U GRU-0.995-U@1M 3
+test U GRU-0.995-U@2M 3

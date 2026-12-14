@@ -1,0 +1,35 @@
+{"steps": 4000000, "home_survival": 0.1, "meanE": 102.75200706724634, "lives": 5362, "deaths": 5056, "seconds": 3986}
+{"steps": 5000000, "home_survival": 0.06, "meanE": 106.22764578587075, "lives": 6724, "deaths": 6347, "seconds": 4715}
+{"steps": 6000000, "home_survival": 0.04, "meanE": 105.39205815351636, "lives": 8059, "deaths": 7597, "seconds": 5639}
+{"steps": 7000000, "home_survival": 0.04, "meanE": 107.66313326956451, "lives": 9278, "deaths": 8738, "seconds": 6716}
+{"steps": 8000000, "home_survival": 0.06, "meanE": 108.73230012470523, "lives": 10482, "deaths": 9862, "seconds": 7399}
+{"steps": 9000000, "home_survival": 0.06, "meanE": 104.17436929927926, "lives": 11718, "deaths": 11017, "seconds": 8088}
+{"steps": 10000000, "home_survival": 0.06, "meanE": 108.70795821414609, "lives": 12911, "deaths": 12133, "seconds": 8766}
+home done 6 0.97
+test W GRU-HOME-0.97 6
+test U GRU-HOME-0.97 6
+test AO GRU-HOME-0.97 6
+test WO GRU-HOME-0.97 6
+{"steps": 1000000, "lives": 1866, "deaths": 1865, "onsetE_last_1M": 111.17587209302326, "n_onset": 688, "seconds": 649}
+{"steps": 2000000, "lives": 3676, "deaths": 3674, "onsetE_last_1M": 110.96408045977012, "n_onset": 1384, "seconds": 1449}
+season done GRU-0.97-W 6
+test W GRU-0.97-W@1M 6
+test AO GRU-0.97-W@1M 6
+test WO GRU-0.97-W@1M 6
+test W GRU-0.97-W@2M 6
+test AO GRU-0.97-W@2M 6
+test WO GRU-0.97-W@2M 6
+{"steps": 1000000, "lives": 1781, "deaths": 1780, "onsetE_last_1M": 111.36804564907276, "n_onset": 701, "seconds": 647}
+{"steps": 2000000, "lives": 3622, "deaths": 3620, "onsetE_last_1M": 112.17, "n_onset": 1401, "seconds": 1297}
+season done GRU-0.97-U 6
+test U GRU-0.97-U@1M 6
+test U GRU-0.97-U@2M 6
+{"steps": 1000000, "lives": 1922, "deaths": 1920, "onsetE_last_1M": 111.26339969372128, "n_onset": 653, "seconds": 743}
+{"steps": 2000000, "lives": 3802, "deaths": 3799, "onsetE_last_1M": 112.66379310344827, "n_onset": 1349, "seconds": 1450}
+season done GRU-MEM-HURTS 6
+test W GRU-MEM-HURTS@1M 6
+test AO GRU-MEM-HURTS@1M 6
+test WO GRU-MEM-HURTS@1M 6
+test W GRU-MEM-HURTS@2M 6
+test AO GRU-MEM-HURTS@2M 6
+test WO GRU-MEM-HURTS@2M 6

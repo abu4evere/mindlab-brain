@@ -1,0 +1,14 @@
+{"steps": 4000000, "home_survival": 0.78, "meanE": 142.8083908050486, "lives": 2238, "deaths": 1210, "seconds": 7113}
+{"steps": 5000000, "home_survival": 0.88, "meanE": 148.46929924637695, "lives": 2616, "deaths": 1269, "seconds": 8723}
+Traceback (most recent call last):
+  File "/home/ubuntu/mindlab/brain_v2/V224/v224.py", line 633, in <module>
+    ppo(int(a[2]))
+    ~~~^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V224/v224.py", line 398, in ppo
+    tr.life(env, HOME_LANDS + 100_000 * seed + life, "home", seed, target)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/mindlab/brain_v2/V224/v224.py", line 323, in life
+    a_net = int(self.rng.choice(5, p=p / p.sum()))
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 895, in numpy.random._generator.Generator.choice
+ValueError: Probabilities contain NaN

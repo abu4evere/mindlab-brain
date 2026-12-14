@@ -1,0 +1,46 @@
+=== Per-condition seed means (mean over seeds of per-seed values) ===
+ W GRU-HOME-0.97      seeds=16 lives/seed=[50] onset= 126.10 (seeds w/ onset 16) past=0.0088 sig=-0.0809 onset-values total=485
+ U GRU-HOME-0.97      seeds=16 lives/seed=[50] onset= 127.17 (seeds w/ onset 16) past=0.0075 sig=-0.0520 onset-values total=506
+AO GRU-HOME-0.97      seeds=16 lives/seed=[50] onset=    nan (seeds w/ onset 0) past=0.0000 sig=-0.0312 onset-values total=0
+WO GRU-HOME-0.97      seeds=16 lives/seed=[50] onset= 125.11 (seeds w/ onset 16) past=0.0112 sig=-0.3617 onset-values total=493
+ W GRU-HOME-0.995     seeds=16 lives/seed=[50] onset= 113.13 (seeds w/ onset 16) past=0.0000 sig=-0.1042 onset-values total=196
+ U GRU-HOME-0.995     seeds=16 lives/seed=[50] onset= 112.33 (seeds w/ onset 16) past=0.0013 sig=-0.0526 onset-values total=247
+AO GRU-HOME-0.995     seeds=16 lives/seed=[50] onset=    nan (seeds w/ onset 0) past=0.0000 sig=-0.0716 onset-values total=0
+WO GRU-HOME-0.995     seeds=16 lives/seed=[50] onset= 112.03 (seeds w/ onset 16) past=0.0000 sig=-0.2051 onset-values total=197
+ W GRU-0.97-W@1M      seeds=16 lives/seed=[50] onset= 125.70 (seeds w/ onset 16) past=0.0125 sig=-0.0923 onset-values total=490
+AO GRU-0.97-W@1M      seeds=16 lives/seed=[50] onset=    nan (seeds w/ onset 0) past=0.0000 sig=-0.0559 onset-values total=0
+WO GRU-0.97-W@1M      seeds=16 lives/seed=[50] onset= 126.01 (seeds w/ onset 16) past=0.0138 sig=-0.3704 onset-values total=489
+ W GRU-0.995-W@1M     seeds=16 lives/seed=[50] onset= 110.98 (seeds w/ onset 16) past=0.0000 sig=-0.0909 onset-values total=209
+AO GRU-0.995-W@1M     seeds=16 lives/seed=[50] onset=    nan (seeds w/ onset 0) past=0.0000 sig=-0.0596 onset-values total=0
+WO GRU-0.995-W@1M     seeds=16 lives/seed=[50] onset= 111.19 (seeds w/ onset 16) past=0.0013 sig=-0.2034 onset-values total=212
+ U GRU-0.97-U@1M      seeds=16 lives/seed=[50] onset= 127.89 (seeds w/ onset 16) past=0.0138 sig=-0.0433 onset-values total=542
+ U GRU-0.995-U@1M     seeds=16 lives/seed=[50] onset= 107.05 (seeds w/ onset 16) past=0.0000 sig=-0.0596 onset-values total=236
+ W GRU-MEM-HURTS@1M   seeds=16 lives/seed=[50] onset= 126.80 (seeds w/ onset 16) past=0.0125 sig=-0.0785 onset-values total=476
+AO GRU-MEM-HURTS@1M   seeds=16 lives/seed=[50] onset=    nan (seeds w/ onset 0) past=0.0000 sig=-0.0503 onset-values total=0
+WO GRU-MEM-HURTS@1M   seeds=16 lives/seed=[50] onset= 128.41 (seeds w/ onset 16) past=0.0125 sig=-0.3647 onset-values total=474
+ W PPO-HOME           seeds= 8 lives/seed=[50] onset= 153.13 (seeds w/ onset 8) past=0.0925 sig=-0.0196 onset-values total=462
+ W PPO-LSTM-W@1M      seeds= 8 lives/seed=[50] onset= 140.27 (seeds w/ onset 8) past=0.0175 sig=-0.0551 onset-values total=340
+ W Bob(V223 ONE)      seeds=16 lives/seed=[50] onset= 182.77 past=0.4525 sig=+0.1027
+
+=== PRIMARY ===
+-- discount 0.97 --
+fill-up W onset GRU-0.97-W@1M - GRU-HOME-0.97: mean -0.395  95% [-5.962, +5.058]  p(<=0) 0.5668  (seeds n=16; lives/seed A=[50] B=[50])
+signature W GRU-0.97-W@1M - U GRU-0.97-U@1M: mean -0.049  95% [-0.104, +0.003]  p(<=0) 0.9675  (seeds n=16; lives/seed A=[50] B=[50])
+-- discount 0.995 --
+fill-up W onset GRU-0.995-W@1M - GRU-HOME-0.995: mean -2.149  95% [-10.268, +6.895]  p(<=0) 0.6938  (seeds n=16; lives/seed A=[50] B=[50])
+signature W GRU-0.995-W@1M - U GRU-0.995-U@1M: mean -0.031  95% [-0.080, +0.021]  p(<=0) 0.8821  (seeds n=16; lives/seed A=[50] B=[50])
+
+=== Holm over two discounts (one-sided 0.025) ===
+discount 0.97: p(per-g)=max(fill p, sig p)=0.9675 rank threshold=0.025 Holm pass=False; fill-up mean -0.395 >= +10: False; PREPARES=False
+discount 0.995: p(per-g)=max(fill p, sig p)=0.8821 rank threshold=0.0125 Holm pass=False; fill-up mean -2.149 >= +10: False; PREPARES=False
+
+=== Bob - GRU W@1M (W condition) ===
+Bob - GRU-0.97-W@1M W onset: mean +57.069  95% [+50.718, +62.972]  p(<=0) 0.0000  (seeds n=16; lives/seed A=[50] B=[50])
+Bob - GRU-0.97-W@1M W past: mean +0.440  95% [+0.399, +0.483]  p(<=0) 0.0000  (seeds n=16; lives/seed A=[50] B=[50])
+Bob - GRU-0.995-W@1M W onset: mean +71.787  95% [+66.806, +77.026]  p(<=0) 0.0000  (seeds n=16; lives/seed A=[50] B=[50])
+Bob - GRU-0.995-W@1M W past: mean +0.453  95% [+0.412, +0.495]  p(<=0) 0.0000  (seeds n=16; lives/seed A=[50] B=[50])
+
+=== PPO (seeds 1-8) ===
+PPO fill-up W onset PPO-LSTM-W@1M - PPO-HOME: mean -12.866  95% [-16.227, -9.446]  p(<=0) 1.0000  (seeds n=8; lives/seed A=[50] B=[50])
+PPO past PPO-LSTM-W@1M - PPO-HOME: mean -0.075  95% [-0.098, -0.050]  p(<=0) 1.0000  (seeds n=8; lives/seed A=[50] B=[50])
+Bob - PPO-LSTM-W@1M W onset (seeds 1-8): mean +42.609  95% [+37.204, +48.091]  p(<=0) 0.0000  (seeds n=8; lives/seed A=[50] B=[50])

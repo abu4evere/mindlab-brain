@@ -1,0 +1,11 @@
+{"steps": 4000000, "home_survival": 0.86, "meanE": 143.73197800507518, "lives": 2110, "deaths": 1022, "skipped_updates": 0, "seconds": 6599}
+{"steps": 5000000, "home_survival": 0.8, "meanE": 148.97878202584496, "lives": 2481, "deaths": 1071, "skipped_updates": 0, "seconds": 8287}
+{"steps": 6000000, "home_survival": 0.84, "meanE": 147.09165836516385, "lives": 2857, "deaths": 1128, "skipped_updates": 0, "seconds": 9968}
+{"steps": 7000000, "home_survival": 0.82, "meanE": 146.81695365906901, "lives": 3219, "deaths": 1166, "skipped_updates": 0, "seconds": 11610}
+{"steps": 8000000, "home_survival": 0.9, "meanE": 151.53629340219325, "lives": 3587, "deaths": 1212, "skipped_updates": 0, "seconds": 13170}
+{"steps": 1000000, "lives": 1183, "deaths": 2371, "onsetE_last_1M": 139.59060402684563, "skipped_updates": 0, "n_onset": 894, "seconds": 14632}
+{"steps": 2000000, "lives": 2215, "deaths": 3385, "onsetE_last_1M": 142.0909090909091, "skipped_updates": 0, "n_onset": 1851, "seconds": 16079}
+ppo done 2
+test W PPO-HOME 2
+test W PPO-LSTM-W@1M 2
+test W PPO-LSTM-W@2M 2

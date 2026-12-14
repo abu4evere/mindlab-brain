@@ -1,0 +1,8 @@
+{"steps": 4000000, "home_survival": 0.72, "meanE": 144.3801493029873, "lives": 2354, "deaths": 1320, "skipped_updates": 0, "seconds": 6509}
+{"steps": 5000000, "home_survival": 0.9, "meanE": 151.27971593365456, "lives": 3329, "deaths": 2017, "skipped_updates": 0, "seconds": 8176}
+{"steps": 1000000, "lives": 1540, "deaths": 3541, "onsetE_last_1M": 137.67820512820512, "skipped_updates": 0, "n_onset": 780, "seconds": 9805}
+{"steps": 2000000, "lives": 2787, "deaths": 4773, "onsetE_last_1M": 137.91422121896161, "skipped_updates": 0, "n_onset": 1666, "seconds": 11429}
+ppo done 7
+test W PPO-HOME 7
+test W PPO-LSTM-W@1M 7
+test W PPO-LSTM-W@2M 7

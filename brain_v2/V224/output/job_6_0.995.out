@@ -1,0 +1,31 @@
+{"steps": 4000000, "home_survival": 0.06, "meanE": 105.56095129343451, "lives": 6111, "deaths": 5872, "seconds": 4210}
+{"steps": 5000000, "home_survival": 0.08, "meanE": 106.15828432198695, "lives": 7581, "deaths": 7268, "seconds": 5271}
+{"steps": 6000000, "home_survival": 0.08, "meanE": 103.89319591777856, "lives": 9082, "deaths": 8705, "seconds": 6333}
+{"steps": 7000000, "home_survival": 0.04, "meanE": 102.83306743160809, "lives": 10558, "deaths": 10122, "seconds": 7393}
+{"steps": 8000000, "home_survival": 0.02, "meanE": 104.77616555856547, "lives": 11978, "deaths": 11462, "seconds": 8136}
+{"steps": 9000000, "home_survival": 0.04, "meanE": 105.4401710045912, "lives": 13485, "deaths": 12915, "seconds": 8787}
+{"steps": 10000000, "home_survival": 0.04, "meanE": 103.56314503301088, "lives": 14823, "deaths": 14168, "seconds": 9444}
+home done 6 0.995
+test W GRU-HOME-0.995 6
+test U GRU-HOME-0.995 6
+test AO GRU-HOME-0.995 6
+test WO GRU-HOME-0.995 6
+{"steps": 1000000, "lives": 2095, "deaths": 2094, "onsetE_last_1M": 108.68778979907265, "n_onset": 647, "seconds": 633}
+{"steps": 2000000, "lives": 4261, "deaths": 4259, "onsetE_last_1M": 110.98895899053628, "n_onset": 1281, "seconds": 1271}
+{"steps": 3000000, "lives": 6378, "deaths": 6375, "onsetE_last_1M": 107.37175324675324, "n_onset": 1897, "seconds": 1908}
+{"steps": 4000000, "lives": 8529, "deaths": 8525, "onsetE_last_1M": 106.89324960753532, "n_onset": 2534, "seconds": 2543}
+season done GRU-0.995-W 6
+test W GRU-0.995-W@1M 6
+test AO GRU-0.995-W@1M 6
+test WO GRU-0.995-W@1M 6
+test W GRU-0.995-W@4M 6
+test AO GRU-0.995-W@4M 6
+test WO GRU-0.995-W@4M 6
+{"steps": 1000000, "lives": 2186, "deaths": 2185, "onsetE_last_1M": 108.04084967320262, "n_onset": 612, "seconds": 614}
+{"steps": 2000000, "lives": 4252, "deaths": 4250, "onsetE_last_1M": 111.01374045801526, "n_onset": 1267, "seconds": 1213}
+{"steps": 3000000, "lives": 6306, "deaths": 6303, "onsetE_last_1M": 107.63708399366085, "n_onset": 1898, "seconds": 1811}
+{"steps": 4000000, "lives": 8407, "deaths": 8403, "onsetE_last_1M": 105.26810477657935, "n_onset": 2547, "seconds": 2411}
+{"steps": 5000000, "lives": 10468, "deaths": 10463, "onsetE_last_1M": 106.15348837209302, "n_onset": 3192, "seconds": 3010}
+season done GRU-0.995-U 6
+test U GRU-0.995-U@1M 6
+test U GRU-0.995-U@5M 6

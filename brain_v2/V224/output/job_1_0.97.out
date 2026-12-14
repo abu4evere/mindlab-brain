@@ -1,0 +1,36 @@
+{"steps": 4000000, "home_survival": 0.1, "meanE": 107.01609239251547, "lives": 5512, "deaths": 5212, "seconds": 4186}
+{"steps": 5000000, "home_survival": 0.14, "meanE": 104.07956942714202, "lives": 6761, "deaths": 6376, "seconds": 5194}
+{"steps": 6000000, "home_survival": 0.04, "meanE": 106.77054865274326, "lives": 8028, "deaths": 7560, "seconds": 6272}
+{"steps": 7000000, "home_survival": 0.06, "meanE": 106.31720946837486, "lives": 9305, "deaths": 8753, "seconds": 7269}
+{"steps": 8000000, "home_survival": 0.08, "meanE": 105.4228667541245, "lives": 10640, "deaths": 9990, "seconds": 8380}
+{"steps": 9000000, "home_survival": 0.02, "meanE": 109.08631631963273, "lives": 11903, "deaths": 11172, "seconds": 9448}
+{"steps": 10000000, "home_survival": 0.06, "meanE": 105.6972128328912, "lives": 13173, "deaths": 12365, "seconds": 10393}
+home done 1 0.97
+test W GRU-HOME-0.97 1
+test U GRU-HOME-0.97 1
+test AO GRU-HOME-0.97 1
+test WO GRU-HOME-0.97 1
+{"steps": 1000000, "lives": 2018, "deaths": 2017, "onsetE_last_1M": 109.45548961424332, "n_onset": 674, "seconds": 1056}
+{"steps": 2000000, "lives": 3912, "deaths": 3910, "onsetE_last_1M": 111.2963503649635, "n_onset": 1359, "seconds": 2070}
+season done GRU-0.97-W 1
+test W GRU-0.97-W@1M 1
+test AO GRU-0.97-W@1M 1
+test WO GRU-0.97-W@1M 1
+test W GRU-0.97-W@2M 1
+test AO GRU-0.97-W@2M 1
+test WO GRU-0.97-W@2M 1
+{"steps": 1000000, "lives": 2043, "deaths": 2042, "onsetE_last_1M": 109.10709117221418, "n_onset": 691, "seconds": 1058}
+{"steps": 2000000, "lives": 3938, "deaths": 3935, "onsetE_last_1M": 111.5638450502152, "n_onset": 1388, "seconds": 2010}
+{"steps": 3000000, "lives": 5840, "deaths": 5836, "onsetE_last_1M": 109.66435506241332, "n_onset": 2109, "seconds": 3053}
+season done GRU-0.97-U 1
+test U GRU-0.97-U@1M 1
+test U GRU-0.97-U@3M 1
+{"steps": 1000000, "lives": 1964, "deaths": 1963, "onsetE_last_1M": 108.59375, "n_onset": 704, "seconds": 1009}
+{"steps": 2000000, "lives": 3881, "deaths": 3879, "onsetE_last_1M": 106.80431654676259, "n_onset": 1399, "seconds": 2070}
+season done GRU-MEM-HURTS 1
+test W GRU-MEM-HURTS@1M 1
+test AO GRU-MEM-HURTS@1M 1
+test WO GRU-MEM-HURTS@1M 1
+test W GRU-MEM-HURTS@2M 1
+test AO GRU-MEM-HURTS@2M 1
+test WO GRU-MEM-HURTS@2M 1
