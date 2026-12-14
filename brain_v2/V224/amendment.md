@@ -41,3 +41,12 @@ arms, measures or thresholds changes.
   and AO (0 differences in 7,430 steps). The frozen plan's condition is kept: the pilot (tuning, not data) runs now;
   the main runs start after step 4's verdict.
 - Checks before data: `checks_v224.log`, 4/4 on the PC.
+
+A2 (14 December 2026, before any PPO data: all 8 PPO-LSTM runs had stopped during their home phase with "Probabilities
+contain NaN", on Oracle, the Uzbekistan PC; no PPO brain, test or result exists). A fault in the code: PPO's
+probability ratio exp(log pi_new − log pi_old) overflowed. When a reflex overrode the network, the old probability of
+the action taken can be about 0 (log about −100 in float32), the ratio became inf, and inf × 0 in the loss and gradient
+gave NaN, which then entered every weight. Fix (standard practice): the log-ratio is capped at ±20, and a non-finite
+loss is skipped and counted (`skipped_updates` in the logs), never applied. A demonstration of the fault and the fix is
+in the session record (uncapped: ratio inf, gradient inf; capped: finite). The GRU (A2C) arms have no ratio and are
+unaffected. All 8 PPO runs restart from the beginning (home phase) on Oracle; nothing else changes.

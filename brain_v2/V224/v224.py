@@ -306,6 +306,7 @@ class PPO:
         self.opt = torch.optim.Adam(net.parameters(), lr=lr)
         self.rng = np.random.default_rng([2026_12_24, seed, 11])
         self.total, self.updates, self.onsetE, self.deaths, self.lives = 0, 0, [], 0, 0
+        self.skipped = 0
 
     def life(self, env, ls, world, seed, max_total):
         env.start(ls, world, seed)
@@ -365,11 +366,16 @@ class PPO:
                 i, j = chunks[ci]
                 logits, vals, _ = self.net.step(m[i:j], lv[i:j], buf["h"][ci])
                 logp = torch.log_softmax(logits, 1)
-                ratio = torch.exp(logp[torch.arange(j - i), a[i:j]] - lp_old[i:j])
+                # A2 (before any PPO data): the log-ratio is capped at +-20. When a reflex overrode the network, the old
+                # probability of the action taken can be ~0; the uncapped ratio overflowed to inf and inf * 0 gave NaN.
+                ratio = torch.exp(torch.clamp(logp[torch.arange(j - i), a[i:j]] - lp_old[i:j], -20.0, 20.0))
                 pol = -torch.min(ratio * A[i:j], torch.clamp(ratio, 1 - self.CLIP, 1 + self.CLIP) * A[i:j]).mean()
                 val = 0.5 * ((vals - R[i:j]) ** 2).mean()
                 ent = -(logp.exp() * logp).sum(1).mean()
                 loss = pol + val - self.ent * ent
+                if not torch.isfinite(loss):             # A2: a non-finite loss is skipped and counted, never applied
+                    self.skipped += 1
+                    continue
                 self.opt.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(self.net.parameters(), 0.5)
@@ -398,7 +404,7 @@ def ppo(seed):
                 tr.life(env, HOME_LANDS + 100_000 * seed + life, "home", seed, target)
             surv, mE = home_survival(net, env, seed)
             log.append({"steps": tr.total, "home_survival": surv, "meanE": mE, "lives": life, "deaths": tr.deaths,
-                        "seconds": round(time.time() - t0)})
+                        "skipped_updates": tr.skipped, "seconds": round(time.time() - t0)})
             print(json.dumps(log[-1]), flush=True)
             if surv >= 0.9 or target >= 10_000_000:
                 break
@@ -413,7 +419,7 @@ def ppo(seed):
             tr.life(env, v215.TRAIN_LIVES + 1000 * seed + life, "W", seed, target)
         recent = tr.onsetE[(slog[-1]["n_onset"] if slog else 0):]
         mo = float(np.mean(recent)) if recent else float("nan")
-        slog.append({"steps": tr.total, "lives": life, "deaths": tr.deaths, "onsetE_last_1M": mo,
+        slog.append({"steps": tr.total, "lives": life, "deaths": tr.deaths, "onsetE_last_1M": mo, "skipped_updates": tr.skipped,
                      "n_onset": len(tr.onsetE), "seconds": round(time.time() - t0)})
         print(json.dumps(slog[-1]), flush=True)
         save(OUT / f"PPO-LSTM-W_{seed}_{target // 1_000_000}M.pt", net, {"log": slog, "machine": machine()})
