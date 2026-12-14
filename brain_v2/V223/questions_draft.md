@@ -37,3 +37,20 @@ MULTI fills up in SHORT above ANTIC2R: 50%. MULTI beats its sham: 45%. No loss i
    learned (or inherited and evolved, option B)?
 2. Is the time-shuffled sham right, or should it be the same three traces with all three at 100?
 3. Should SHORT stay test-only (zero-shot), or should one arm also train with mixed warning lengths?
+
+---------------------------------------------------------------------------------------------------------------------
+# SHARPENED DRAFT (13 Dec evening, before the council; the creator: "go ahead with V2-23")
+- **Memory input now (V2-17):** x = (1, the body now: s, f, c, a, e; one slow trace of each at time constant 100) = 11
+  weights (`V217/v217.py`, `features`, `TAU_TR = 100`), TD(0) with discount 0.995, felt hunger h above its baseline.
+- **Arms (BEST seeds 1-16, 1M adult steps in W, V2-17's ANTIC2R rule: felt and hurts, otherwise unchanged):**
+  - **MULTI:** traces of each body level at time constants **25, 100 and 400** (x has 1 + 5 + 15 = 21 weights).
+  - **SAME** (the sham): three traces of each level, **all at 100** (also 21 weights): the same number of inputs and
+    learning, no difference in speed.
+  - **ANTIC2R:** V2-17's saved brains (11 weights), retested; the baseline.
+- **Tests (no learning), V2-20's code and lands:** W (warning 200), SHORT (warning 100), SHORT-AO (autumns, no winters)
+  and SHORT-WO (winters, no autumns), 50 lives per brain and condition.
+- **Primary:** in SHORT, energy at winter onset, **MULTI − SAME**, paired by seed, bootstrap over 16 seeds: lower end > 0.
+- **Key secondaries:** SHORT onset MULTI − ANTIC2R; survival past the last winter in SHORT; the SHORT probes (AO gain −
+  WO gain: anticipation); **no loss in W** (MULTI − ANTIC2R onset energy, lower end above −10); which trace speeds the
+  memory leans on (weights by time constant); V2-21's reader in SHORT's late warning.
+- **Machines:** Oracle, Google, and the Uzbekistan PC at full capacity at night (the creator, 13 Dec).
