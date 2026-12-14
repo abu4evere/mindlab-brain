@@ -1,0 +1,5 @@
+testH STRESS-D 14 
+testH STRESS-D 14 _snap250k
+testH STRESS-D 14 _snap500k
+kl STRESS-D 14  2.2370336492754554
+battery STRESS-D 14 

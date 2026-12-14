@@ -1,0 +1,5 @@
+testH STRESS-D 9 
+testH STRESS-D 9 _snap250k
+testH STRESS-D 9 _snap500k
+kl STRESS-D 9  1.9123577196672996
+battery STRESS-D 9 

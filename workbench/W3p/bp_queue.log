@@ -1,0 +1,552 @@
+2026-11-22 22:46 fetched MB_CS_1.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_2.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_3.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_4.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_5.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_6.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_7.npz from 129.80.176.86
+2026-11-22 22:46 fetched MB_CS_8.npz from 129.80.176.86
+2026-11-22 22:46 fetched MBb_CS_1.npz from 129.80.176.86
+2026-11-22 22:46 fetched MBb_CS_2.npz from 129.80.176.86
+2026-11-22 22:46 fetched MBb_CS_3.npz from 129.80.176.86
+2026-11-22 22:46 fetched MV_CS_1.npz from 129.80.176.86
+2026-11-22 22:46 fetched MV_CS_2.npz from 129.80.176.86
+2026-11-22 22:46 fetched MV_CS_3.npz from 129.80.176.86
+2026-11-22 22:46 fetched MV_CS_4.npz from 129.80.176.86
+2026-11-22 22:47 start R2 HR 4
+2026-11-22 22:47 start R5d HR 4
+2026-11-22 22:47 done R2 HR 4 (exit 0)
+2026-11-22 22:47 done R5d HR 4 (exit 0)
+2026-11-22 22:47 start M2 HR 4
+2026-11-22 22:47 start M2e HR 4
+2026-11-22 22:48 done M2 HR 4 (exit 0)
+2026-11-22 22:48 done M2e HR 4 (exit 0)
+2026-11-22 22:48 start A2 HR 4
+2026-11-22 22:48 start G2 HR 4
+2026-11-22 22:48 fetched MB_CS_1.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_2.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_3.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_4.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_6.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_7.npz from 129.80.176.86
+2026-11-22 22:48 fetched MB_CS_8.npz from 129.80.176.86
+2026-11-22 22:48 fetched MBb_CS_1.npz from 129.80.176.86
+2026-11-22 22:48 fetched MBb_CS_3.npz from 129.80.176.86
+2026-11-22 22:48 fetched MV_CS_1.npz from 129.80.176.86
+2026-11-22 22:48 fetched MV_CS_2.npz from 129.80.176.86
+2026-11-22 22:48 fetched MV_CS_3.npz from 129.80.176.86
+2026-11-22 22:48 fetched MV_CS_4.npz from 129.80.176.86
+2026-11-22 22:49 start G2 HR 4
+2026-11-22 22:49 start L2 HR 4
+2026-11-22 23:01 done L2 HR 4 (exit 0)
+2026-11-22 23:01 start A5s HR 4
+2026-11-22 23:08 done A5s HR 4 (exit 0)
+2026-11-22 23:08 start PLAN HR 1
+2026-11-22 23:09 done PLAN HR 1 (exit 0)
+2026-11-22 23:09 start PLAN HR 2
+2026-11-22 23:09 done G2 HR 4 (exit 0)
+2026-11-22 23:09 done PLAN HR 2 (exit 0)
+2026-11-22 23:09 start PLAN HR 3
+2026-11-22 23:09 start PLAN HR 4
+2026-11-22 23:10 fetched MB_CS_5.npz from 129.80.176.86
+2026-11-22 23:10 fetched MBb_CS_2.npz from 129.80.176.86
+2026-11-22 23:11 done PLAN HR 3 (exit 0)
+2026-11-22 23:11 done PLAN HR 4 (exit 0)
+2026-11-22 23:11 start PLAN HR 5
+2026-11-22 23:11 start PLAN HR 6
+2026-11-22 23:11 done PLAN HR 5 (exit 0)
+2026-11-22 23:11 done PLAN HR 6 (exit 0)
+2026-11-22 23:11 start PLAN HR 7
+2026-11-22 23:11 start PLAN HR 8
+2026-11-22 23:12 done PLAN HR 7 (exit 0)
+2026-11-22 23:12 done PLAN HR 8 (exit 0)
+2026-11-22 23:12 start PLAN MB 1
+2026-11-22 23:12 start WALLS MB 1
+2026-11-22 23:12 done PLAN MB 1 (exit 0)
+2026-11-22 23:12 done WALLS MB 1 (exit 0)
+2026-11-22 23:12 start R2 MB 1
+2026-11-22 23:12 start R5d MB 1
+2026-11-22 23:13 done R2 MB 1 (exit 0)
+2026-11-22 23:13 done R5d MB 1 (exit 0)
+2026-11-22 23:13 start M2 MB 1
+2026-11-22 23:13 start M2e MB 1
+2026-11-22 23:13 done M2 MB 1 (exit 0)
+2026-11-22 23:13 done M2e MB 1 (exit 0)
+2026-11-22 23:13 start A2 MB 1
+2026-11-22 23:13 start G2 MB 1
+2026-11-22 23:14 done A2 MB 1 (exit 0)
+2026-11-22 23:14 start L2 MB 1
+2026-11-22 23:23 done L2 MB 1 (exit 0)
+2026-11-22 23:23 start A5s MB 1
+2026-11-22 23:31 done G2 MB 1 (exit 0)
+2026-11-22 23:31 start PLAN MB 2
+2026-11-22 23:32 done A5s MB 1 (exit 0)
+2026-11-22 23:32 done PLAN MB 2 (exit 0)
+2026-11-22 23:32 start WALLS MB 2
+2026-11-22 23:32 start R2 MB 2
+2026-11-22 23:33 done WALLS MB 2 (exit 0)
+2026-11-22 23:33 done R2 MB 2 (exit 0)
+2026-11-22 23:33 start R5d MB 2
+2026-11-22 23:33 start M2 MB 2
+2026-11-22 23:33 done R5d MB 2 (exit 0)
+2026-11-22 23:33 done M2 MB 2 (exit 0)
+2026-11-22 23:33 start M2e MB 2
+2026-11-22 23:33 start A2 MB 2
+2026-11-22 23:34 done M2e MB 2 (exit 0)
+2026-11-22 23:34 done A2 MB 2 (exit 0)
+2026-11-22 23:34 start G2 MB 2
+2026-11-22 23:34 start L2 MB 2
+2026-11-22 23:44 done L2 MB 2 (exit 0)
+2026-11-22 23:44 start A5s MB 2
+2026-11-22 23:53 done A5s MB 2 (exit 0)
+2026-11-22 23:53 start PLAN MB 3
+2026-11-22 23:53 done G2 MB 2 (exit 0)
+2026-11-22 23:53 done PLAN MB 3 (exit 0)
+2026-11-22 23:53 start WALLS MB 3
+2026-11-22 23:53 start R2 MB 3
+2026-11-22 23:54 done WALLS MB 3 (exit 0)
+2026-11-22 23:54 done R2 MB 3 (exit 0)
+2026-11-22 23:54 start R5d MB 3
+2026-11-22 23:54 start M2 MB 3
+2026-11-22 23:55 done R5d MB 3 (exit 0)
+2026-11-22 23:55 done M2 MB 3 (exit 0)
+2026-11-22 23:55 start M2e MB 3
+2026-11-22 23:55 start A2 MB 3
+2026-11-22 23:55 done M2e MB 3 (exit 0)
+2026-11-22 23:55 done A2 MB 3 (exit 0)
+2026-11-22 23:55 start G2 MB 3
+2026-11-22 23:55 start L2 MB 3
+2026-11-23 00:05 done L2 MB 3 (exit 0)
+2026-11-23 00:05 start A5s MB 3
+2026-11-23 00:14 done G2 MB 3 (exit 0)
+2026-11-23 00:14 done A5s MB 3 (exit 0)
+2026-11-23 00:14 start PLAN MB 4
+2026-11-23 00:14 start WALLS MB 4
+2026-11-23 00:15 done PLAN MB 4 (exit 0)
+2026-11-23 00:15 done WALLS MB 4 (exit 0)
+2026-11-23 00:15 start R2 MB 4
+2026-11-23 00:15 start R5d MB 4
+2026-11-23 00:16 done R2 MB 4 (exit 0)
+2026-11-23 00:16 done R5d MB 4 (exit 0)
+2026-11-23 00:16 start M2 MB 4
+2026-11-23 00:16 start M2e MB 4
+2026-11-23 00:17 done M2 MB 4 (exit 0)
+2026-11-23 00:17 done M2e MB 4 (exit 0)
+2026-11-23 00:17 start A2 MB 4
+2026-11-23 00:17 start G2 MB 4
+2026-11-23 00:17 done A2 MB 4 (exit 0)
+2026-11-23 00:17 start L2 MB 4
+2026-11-23 00:27 done L2 MB 4 (exit 0)
+2026-11-23 00:27 start A5s MB 4
+2026-11-23 00:35 done G2 MB 4 (exit 0)
+2026-11-23 00:35 start PLAN MB 5
+2026-11-23 00:35 done PLAN MB 5 (exit 0)
+2026-11-23 00:35 start WALLS MB 5
+2026-11-23 00:36 done A5s MB 4 (exit 0)
+2026-11-23 00:36 done WALLS MB 5 (exit 0)
+2026-11-23 00:36 start R2 MB 5
+2026-11-23 00:36 start R5d MB 5
+2026-11-23 00:36 done R2 MB 5 (exit 0)
+2026-11-23 00:36 done R5d MB 5 (exit 0)
+2026-11-23 00:36 start M2 MB 5
+2026-11-23 00:36 start M2e MB 5
+2026-11-23 00:37 done M2 MB 5 (exit 0)
+2026-11-23 00:37 done M2e MB 5 (exit 0)
+2026-11-23 00:37 start A2 MB 5
+2026-11-23 00:37 start G2 MB 5
+2026-11-23 00:38 done A2 MB 5 (exit 0)
+2026-11-23 00:38 start L2 MB 5
+2026-11-23 00:48 done L2 MB 5 (exit 0)
+2026-11-23 00:48 start A5s MB 5
+2026-11-23 00:56 done G2 MB 5 (exit 0)
+2026-11-23 00:56 start PLAN MB 6
+2026-11-23 00:57 done A5s MB 5 (exit 0)
+2026-11-23 00:57 done PLAN MB 6 (exit 0)
+2026-11-23 00:57 start WALLS MB 6
+2026-11-23 00:57 start R2 MB 6
+2026-11-23 00:57 done WALLS MB 6 (exit 0)
+2026-11-23 00:57 done R2 MB 6 (exit 0)
+2026-11-23 00:57 start R5d MB 6
+2026-11-23 00:57 start M2 MB 6
+2026-11-23 00:58 done R5d MB 6 (exit 0)
+2026-11-23 00:58 done M2 MB 6 (exit 0)
+2026-11-23 00:58 start M2e MB 6
+2026-11-23 00:58 start A2 MB 6
+2026-11-23 00:59 done M2e MB 6 (exit 0)
+2026-11-23 00:59 done A2 MB 6 (exit 0)
+2026-11-23 00:59 start G2 MB 6
+2026-11-23 00:59 start L2 MB 6
+2026-11-23 01:09 done L2 MB 6 (exit 0)
+2026-11-23 01:09 start A5s MB 6
+2026-11-23 01:18 done G2 MB 6 (exit 0)
+2026-11-23 01:18 done A5s MB 6 (exit 0)
+2026-11-23 01:18 start PLAN MB 7
+2026-11-23 01:18 start WALLS MB 7
+2026-11-23 01:18 done PLAN MB 7 (exit 0)
+2026-11-23 01:18 done WALLS MB 7 (exit 0)
+2026-11-23 01:18 start R2 MB 7
+2026-11-23 01:18 start R5d MB 7
+2026-11-23 01:19 done R2 MB 7 (exit 0)
+2026-11-23 01:19 done R5d MB 7 (exit 0)
+2026-11-23 01:19 start M2 MB 7
+2026-11-23 01:19 start M2e MB 7
+2026-11-23 01:20 done M2 MB 7 (exit 0)
+2026-11-23 01:20 done M2e MB 7 (exit 0)
+2026-11-23 01:20 start A2 MB 7
+2026-11-23 01:20 start G2 MB 7
+2026-11-23 01:20 done A2 MB 7 (exit 0)
+2026-11-23 01:20 start L2 MB 7
+2026-11-23 01:30 done L2 MB 7 (exit 0)
+2026-11-23 01:30 start A5s MB 7
+2026-11-23 01:38 done G2 MB 7 (exit 0)
+2026-11-23 01:38 start PLAN MB 8
+2026-11-23 01:38 done A5s MB 7 (exit 0)
+2026-11-23 01:38 done PLAN MB 8 (exit 0)
+2026-11-23 01:38 start WALLS MB 8
+2026-11-23 01:38 start R2 MB 8
+2026-11-23 01:39 done WALLS MB 8 (exit 0)
+2026-11-23 01:39 done R2 MB 8 (exit 0)
+2026-11-23 01:39 start R5d MB 8
+2026-11-23 01:39 start M2 MB 8
+2026-11-23 01:39 done R5d MB 8 (exit 0)
+2026-11-23 01:39 done M2 MB 8 (exit 0)
+2026-11-23 01:39 start M2e MB 8
+2026-11-23 01:39 start A2 MB 8
+2026-11-23 01:40 done M2e MB 8 (exit 0)
+2026-11-23 01:40 done A2 MB 8 (exit 0)
+2026-11-23 01:40 start G2 MB 8
+2026-11-23 01:40 start L2 MB 8
+2026-11-23 01:50 done L2 MB 8 (exit 0)
+2026-11-23 01:50 start A5s MB 8
+2026-11-23 01:59 done G2 MB 8 (exit 0)
+2026-11-23 01:59 done A5s MB 8 (exit 0)
+2026-11-23 01:59 start PLAN MBb 1
+2026-11-23 01:59 start WALLS MBb 1
+2026-11-23 01:59 done PLAN MBb 1 (exit 0)
+2026-11-23 01:59 done WALLS MBb 1 (exit 0)
+2026-11-23 01:59 start R2 MBb 1
+2026-11-23 01:59 start R5d MBb 1
+2026-11-23 02:00 done R2 MBb 1 (exit 0)
+2026-11-23 02:00 done R5d MBb 1 (exit 0)
+2026-11-23 02:00 start M2 MBb 1
+2026-11-23 02:00 start M2e MBb 1
+2026-11-23 02:01 done M2 MBb 1 (exit 0)
+2026-11-23 02:01 done M2e MBb 1 (exit 0)
+2026-11-23 02:01 start A2 MBb 1
+2026-11-23 02:01 start G2 MBb 1
+2026-11-23 02:01 done A2 MBb 1 (exit 0)
+2026-11-23 02:01 start L2 MBb 1
+2026-11-23 02:11 done L2 MBb 1 (exit 0)
+2026-11-23 02:11 start A5s MBb 1
+2026-11-23 02:20 done G2 MBb 1 (exit 0)
+2026-11-23 02:20 start PLAN MBb 2
+2026-11-23 02:21 done PLAN MBb 2 (exit 0)
+2026-11-23 02:21 start WALLS MBb 2
+2026-11-23 02:21 done A5s MBb 1 (exit 0)
+2026-11-23 02:21 done WALLS MBb 2 (exit 0)
+2026-11-23 02:21 start R2 MBb 2
+2026-11-23 02:21 start R5d MBb 2
+2026-11-23 02:22 done R2 MBb 2 (exit 0)
+2026-11-23 02:22 done R5d MBb 2 (exit 0)
+2026-11-23 02:22 start M2 MBb 2
+2026-11-23 02:22 start M2e MBb 2
+2026-11-23 02:23 done M2 MBb 2 (exit 0)
+2026-11-23 02:23 done M2e MBb 2 (exit 0)
+2026-11-23 02:23 start A2 MBb 2
+2026-11-23 02:23 start G2 MBb 2
+2026-11-23 02:23 done A2 MBb 2 (exit 0)
+2026-11-23 02:23 start L2 MBb 2
+2026-11-23 02:33 done L2 MBb 2 (exit 0)
+2026-11-23 02:33 start A5s MBb 2
+2026-11-23 02:41 done G2 MBb 2 (exit 0)
+2026-11-23 02:41 start PLAN MBb 3
+2026-11-23 02:41 done PLAN MBb 3 (exit 0)
+2026-11-23 02:41 start WALLS MBb 3
+2026-11-23 02:42 done A5s MBb 2 (exit 0)
+2026-11-23 02:42 done WALLS MBb 3 (exit 0)
+2026-11-23 02:42 start R2 MBb 3
+2026-11-23 02:42 start R5d MBb 3
+2026-11-23 02:42 done R2 MBb 3 (exit 0)
+2026-11-23 02:42 done R5d MBb 3 (exit 0)
+2026-11-23 02:42 start M2 MBb 3
+2026-11-23 02:42 start M2e MBb 3
+2026-11-23 02:43 fetched MV_CS_5.npz from 35.221.60.73
+2026-11-23 02:43 fetched MV_CS_7.npz from 35.221.60.73
+2026-11-23 02:43 done M2 MBb 3 (exit 0)
+2026-11-23 02:43 done M2e MBb 3 (exit 0)
+2026-11-23 02:43 start A2 MBb 3
+2026-11-23 02:43 start G2 MBb 3
+2026-11-23 02:44 done A2 MBb 3 (exit 0)
+2026-11-23 02:44 start L2 MBb 3
+2026-11-23 02:54 fetched MV_CS_6.npz from 35.221.60.73
+2026-11-23 02:54 done L2 MBb 3 (exit 0)
+2026-11-23 02:54 start A5s MBb 3
+2026-11-23 03:02 done G2 MBb 3 (exit 0)
+2026-11-23 03:02 start PLAN MV 1
+2026-11-23 03:03 done PLAN MV 1 (exit 0)
+2026-11-23 03:03 start WALLS MV 1
+2026-11-23 03:03 done A5s MBb 3 (exit 0)
+2026-11-23 03:03 done WALLS MV 1 (exit 0)
+2026-11-23 03:03 start R2 MV 1
+2026-11-23 03:03 start R5d MV 1
+2026-11-23 03:04 done R2 MV 1 (exit 0)
+2026-11-23 03:04 done R5d MV 1 (exit 0)
+2026-11-23 03:04 start M2 MV 1
+2026-11-23 03:04 start M2e MV 1
+2026-11-23 03:05 done M2 MV 1 (exit 0)
+2026-11-23 03:05 done M2e MV 1 (exit 0)
+2026-11-23 03:05 start A2 MV 1
+2026-11-23 03:05 start G2 MV 1
+2026-11-23 03:05 done A2 MV 1 (exit 0)
+2026-11-23 03:05 start L2 MV 1
+2026-11-23 03:16 fetched MBb_CS_4.npz from 35.221.60.73
+2026-11-23 03:16 fetched MBb_CS_5.npz from 35.221.60.73
+2026-11-23 03:16 fetched MBb_CS_6.npz from 35.221.60.73
+2026-11-23 03:16 fetched MBb_CS_7.npz from 35.221.60.73
+2026-11-23 03:16 fetched MBb_CS_8.npz from 35.221.60.73
+2026-11-23 03:16 done L2 MV 1 (exit 0)
+2026-11-23 03:16 start PLAN MBb 4
+2026-11-23 03:16 done PLAN MBb 4 (exit 0)
+2026-11-23 03:16 start WALLS MBb 4
+2026-11-23 03:17 done WALLS MBb 4 (exit 0)
+2026-11-23 03:17 start R2 MBb 4
+2026-11-23 03:17 done R2 MBb 4 (exit 0)
+2026-11-23 03:17 start R5d MBb 4
+2026-11-23 03:18 done R5d MBb 4 (exit 0)
+2026-11-23 03:18 start M2 MBb 4
+2026-11-23 03:18 done M2 MBb 4 (exit 0)
+2026-11-23 03:18 start M2e MBb 4
+2026-11-23 03:19 done M2e MBb 4 (exit 0)
+2026-11-23 03:19 start A2 MBb 4
+2026-11-23 03:19 done A2 MBb 4 (exit 0)
+2026-11-23 03:19 start G2 MBb 4
+2026-11-23 03:23 done G2 MV 1 (exit 0)
+2026-11-23 03:23 start L2 MBb 4
+2026-11-23 03:32 done L2 MBb 4 (exit 0)
+2026-11-23 03:32 start A5s MBb 4
+2026-11-23 03:38 done G2 MBb 4 (exit 0)
+2026-11-23 03:38 start PLAN MBb 5
+2026-11-23 03:39 done PLAN MBb 5 (exit 0)
+2026-11-23 03:39 start WALLS MBb 5
+2026-11-23 03:39 done WALLS MBb 5 (exit 0)
+2026-11-23 03:39 start R2 MBb 5
+2026-11-23 03:40 done A5s MBb 4 (exit 0)
+2026-11-23 03:40 done R2 MBb 5 (exit 0)
+2026-11-23 03:40 start R5d MBb 5
+2026-11-23 03:40 start M2 MBb 5
+2026-11-23 03:40 done R5d MBb 5 (exit 0)
+2026-11-23 03:40 done M2 MBb 5 (exit 0)
+2026-11-23 03:40 start M2e MBb 5
+2026-11-23 03:40 start A2 MBb 5
+2026-11-23 03:41 done M2e MBb 5 (exit 0)
+2026-11-23 03:41 done A2 MBb 5 (exit 0)
+2026-11-23 03:41 start G2 MBb 5
+2026-11-23 03:41 start L2 MBb 5
+2026-11-23 03:49 done L2 MBb 5 (exit 0)
+2026-11-23 03:49 start A5s MBb 5
+2026-11-23 03:58 done G2 MBb 5 (exit 0)
+2026-11-23 03:58 done A5s MBb 5 (exit 0)
+2026-11-23 03:58 start PLAN MBb 6
+2026-11-23 03:58 start WALLS MBb 6
+2026-11-23 03:59 done PLAN MBb 6 (exit 0)
+2026-11-23 03:59 done WALLS MBb 6 (exit 0)
+2026-11-23 03:59 start R2 MBb 6
+2026-11-23 03:59 start R5d MBb 6
+2026-11-23 04:00 done R2 MBb 6 (exit 0)
+2026-11-23 04:00 done R5d MBb 6 (exit 0)
+2026-11-23 04:00 start M2 MBb 6
+2026-11-23 04:00 start M2e MBb 6
+2026-11-23 04:00 done M2 MBb 6 (exit 0)
+2026-11-23 04:00 done M2e MBb 6 (exit 0)
+2026-11-23 04:00 start A2 MBb 6
+2026-11-23 04:00 start G2 MBb 6
+2026-11-23 04:01 done A2 MBb 6 (exit 0)
+2026-11-23 04:01 start L2 MBb 6
+2026-11-23 04:10 done L2 MBb 6 (exit 0)
+2026-11-23 04:10 start A5s MBb 6
+2026-11-23 04:18 done G2 MBb 6 (exit 0)
+2026-11-23 04:18 start PLAN MBb 7
+2026-11-23 04:18 done PLAN MBb 7 (exit 0)
+2026-11-23 04:18 start WALLS MBb 7
+2026-11-23 04:19 done A5s MBb 6 (exit 0)
+2026-11-23 04:19 done WALLS MBb 7 (exit 0)
+2026-11-23 04:19 start R2 MBb 7
+2026-11-23 04:19 start R5d MBb 7
+2026-11-23 04:19 done R2 MBb 7 (exit 0)
+2026-11-23 04:19 done R5d MBb 7 (exit 0)
+2026-11-23 04:19 start M2 MBb 7
+2026-11-23 04:19 start M2e MBb 7
+2026-11-23 04:20 done M2 MBb 7 (exit 0)
+2026-11-23 04:20 done M2e MBb 7 (exit 0)
+2026-11-23 04:20 start A2 MBb 7
+2026-11-23 04:20 start G2 MBb 7
+2026-11-23 04:21 done A2 MBb 7 (exit 0)
+2026-11-23 04:21 start L2 MBb 7
+2026-11-23 04:30 done L2 MBb 7 (exit 0)
+2026-11-23 04:30 start A5s MBb 7
+2026-11-23 04:38 done G2 MBb 7 (exit 0)
+2026-11-23 04:38 start PLAN MBb 8
+2026-11-23 04:38 done PLAN MBb 8 (exit 0)
+2026-11-23 04:38 start WALLS MBb 8
+2026-11-23 04:39 done A5s MBb 7 (exit 0)
+2026-11-23 04:39 done WALLS MBb 8 (exit 0)
+2026-11-23 04:39 start R2 MBb 8
+2026-11-23 04:39 start R5d MBb 8
+2026-11-23 04:39 done R2 MBb 8 (exit 0)
+2026-11-23 04:39 done R5d MBb 8 (exit 0)
+2026-11-23 04:39 start M2 MBb 8
+2026-11-23 04:39 start M2e MBb 8
+2026-11-23 04:40 done M2 MBb 8 (exit 0)
+2026-11-23 04:40 done M2e MBb 8 (exit 0)
+2026-11-23 04:40 start A2 MBb 8
+2026-11-23 04:40 start G2 MBb 8
+2026-11-23 04:40 done A2 MBb 8 (exit 0)
+2026-11-23 04:40 start L2 MBb 8
+2026-11-23 04:49 done L2 MBb 8 (exit 0)
+2026-11-23 04:49 start A5s MBb 8
+2026-11-23 04:57 done G2 MBb 8 (exit 0)
+2026-11-23 04:57 start A5s MV 1
+2026-11-23 04:58 done A5s MBb 8 (exit 0)
+2026-11-23 04:58 start PLAN MV 2
+2026-11-23 04:58 done PLAN MV 2 (exit 0)
+2026-11-23 04:58 start WALLS MV 2
+2026-11-23 04:59 done WALLS MV 2 (exit 0)
+2026-11-23 04:59 start R2 MV 2
+2026-11-23 04:59 done R2 MV 2 (exit 0)
+2026-11-23 04:59 start R5d MV 2
+2026-11-23 05:00 done R5d MV 2 (exit 0)
+2026-11-23 05:00 start M2 MV 2
+2026-11-23 05:00 done M2 MV 2 (exit 0)
+2026-11-23 05:00 start M2e MV 2
+2026-11-23 05:01 done M2e MV 2 (exit 0)
+2026-11-23 05:01 start A2 MV 2
+2026-11-23 05:01 done A2 MV 2 (exit 0)
+2026-11-23 05:01 start G2 MV 2
+2026-11-23 05:05 done A5s MV 1 (exit 0)
+2026-11-23 05:05 start L2 MV 2
+2026-11-23 05:13 done L2 MV 2 (exit 0)
+2026-11-23 05:13 start A5s MV 2
+2026-11-23 05:18 done G2 MV 2 (exit 0)
+2026-11-23 05:18 start PLAN MV 3
+2026-11-23 05:18 done PLAN MV 3 (exit 0)
+2026-11-23 05:18 start WALLS MV 3
+2026-11-23 05:19 done WALLS MV 3 (exit 0)
+2026-11-23 05:19 start R2 MV 3
+2026-11-23 05:19 done R2 MV 3 (exit 0)
+2026-11-23 05:19 start R5d MV 3
+2026-11-23 05:20 done R5d MV 3 (exit 0)
+2026-11-23 05:20 start M2 MV 3
+2026-11-23 05:20 done A5s MV 2 (exit 0)
+2026-11-23 05:20 done M2 MV 3 (exit 0)
+2026-11-23 05:20 start M2e MV 3
+2026-11-23 05:20 start A2 MV 3
+2026-11-23 05:21 done M2e MV 3 (exit 0)
+2026-11-23 05:21 done A2 MV 3 (exit 0)
+2026-11-23 05:21 start G2 MV 3
+2026-11-23 05:21 start L2 MV 3
+2026-11-23 05:29 done L2 MV 3 (exit 0)
+2026-11-23 05:29 start A5s MV 3
+2026-11-23 05:37 done A5s MV 3 (exit 0)
+2026-11-23 05:37 start PLAN MV 4
+2026-11-23 05:37 done G2 MV 3 (exit 0)
+2026-11-23 05:37 done PLAN MV 4 (exit 0)
+2026-11-23 05:37 start WALLS MV 4
+2026-11-23 05:37 start R2 MV 4
+2026-11-23 05:38 done WALLS MV 4 (exit 0)
+2026-11-23 05:38 done R2 MV 4 (exit 0)
+2026-11-23 05:38 start R5d MV 4
+2026-11-23 05:38 start M2 MV 4
+2026-11-23 05:38 done R5d MV 4 (exit 0)
+2026-11-23 05:38 done M2 MV 4 (exit 0)
+2026-11-23 05:38 start M2e MV 4
+2026-11-23 05:38 start A2 MV 4
+2026-11-23 05:39 done M2e MV 4 (exit 0)
+2026-11-23 05:39 done A2 MV 4 (exit 0)
+2026-11-23 05:39 start G2 MV 4
+2026-11-23 05:39 start L2 MV 4
+2026-11-23 05:48 done L2 MV 4 (exit 0)
+2026-11-23 05:48 start A5s MV 4
+2026-11-23 05:55 done G2 MV 4 (exit 0)
+2026-11-23 05:55 start PLAN MV 5
+2026-11-23 05:55 done A5s MV 4 (exit 0)
+2026-11-23 05:55 done PLAN MV 5 (exit 0)
+2026-11-23 05:55 start WALLS MV 5
+2026-11-23 05:55 start R2 MV 5
+2026-11-23 05:56 done WALLS MV 5 (exit 0)
+2026-11-23 05:56 done R2 MV 5 (exit 0)
+2026-11-23 05:56 start R5d MV 5
+2026-11-23 05:56 start M2 MV 5
+2026-11-23 05:56 done R5d MV 5 (exit 0)
+2026-11-23 05:56 done M2 MV 5 (exit 0)
+2026-11-23 05:56 start M2e MV 5
+2026-11-23 05:56 start A2 MV 5
+2026-11-23 05:57 done M2e MV 5 (exit 0)
+2026-11-23 05:57 done A2 MV 5 (exit 0)
+2026-11-23 05:57 start G2 MV 5
+2026-11-23 05:57 start L2 MV 5
+2026-11-23 06:05 done L2 MV 5 (exit 0)
+2026-11-23 06:05 start A5s MV 5
+2026-11-23 06:12 done G2 MV 5 (exit 0)
+2026-11-23 06:12 done A5s MV 5 (exit 0)
+2026-11-23 06:12 start PLAN MV 6
+2026-11-23 06:12 start WALLS MV 6
+2026-11-23 06:13 done PLAN MV 6 (exit 0)
+2026-11-23 06:13 done WALLS MV 6 (exit 0)
+2026-11-23 06:13 start R2 MV 6
+2026-11-23 06:13 start R5d MV 6
+2026-11-23 06:13 done R2 MV 6 (exit 0)
+2026-11-23 06:13 done R5d MV 6 (exit 0)
+2026-11-23 06:13 start M2 MV 6
+2026-11-23 06:13 start M2e MV 6
+2026-11-23 06:14 done M2 MV 6 (exit 0)
+2026-11-23 06:14 done M2e MV 6 (exit 0)
+2026-11-23 06:14 start A2 MV 6
+2026-11-23 06:14 start G2 MV 6
+2026-11-23 06:14 done A2 MV 6 (exit 0)
+2026-11-23 06:14 start L2 MV 6
+2026-11-23 06:22 done L2 MV 6 (exit 0)
+2026-11-23 06:22 start A5s MV 6
+2026-11-23 06:28 done G2 MV 6 (exit 0)
+2026-11-23 06:28 done A5s MV 6 (exit 0)
+2026-11-23 06:28 start PLAN MV 7
+2026-11-23 06:28 start WALLS MV 7
+2026-11-23 06:29 done PLAN MV 7 (exit 0)
+2026-11-23 06:29 done WALLS MV 7 (exit 0)
+2026-11-23 06:29 start R2 MV 7
+2026-11-23 06:29 start R5d MV 7
+2026-11-23 06:29 done R2 MV 7 (exit 0)
+2026-11-23 06:29 done R5d MV 7 (exit 0)
+2026-11-23 06:29 start M2 MV 7
+2026-11-23 06:29 start M2e MV 7
+2026-11-23 06:30 done M2 MV 7 (exit 0)
+2026-11-23 06:30 done M2e MV 7 (exit 0)
+2026-11-23 06:30 start A2 MV 7
+2026-11-23 06:30 start G2 MV 7
+2026-11-23 06:30 done A2 MV 7 (exit 0)
+2026-11-23 06:30 start L2 MV 7
+2026-11-23 06:37 done L2 MV 7 (exit 0)
+2026-11-23 06:37 start A5s MV 7
+2026-11-23 06:44 done G2 MV 7 (exit 0)
+2026-11-23 06:44 done A5s MV 7 (exit 0)
+2026-11-23 15:52 fetched MV_CS_8.npz from 35.221.60.73
+2026-11-23 15:52 start PLAN MV 8
+2026-11-23 15:52 start WALLS MV 8
+2026-11-23 15:53 done PLAN MV 8 (exit 0)
+2026-11-23 15:53 done WALLS MV 8 (exit 0)
+2026-11-23 15:53 start R2 MV 8
+2026-11-23 15:53 start R5d MV 8
+2026-11-23 15:53 done R2 MV 8 (exit 0)
+2026-11-23 15:53 done R5d MV 8 (exit 0)
+2026-11-23 15:53 start M2 MV 8
+2026-11-23 15:53 start M2e MV 8
+2026-11-23 15:54 done M2 MV 8 (exit 0)
+2026-11-23 15:54 done M2e MV 8 (exit 0)
+2026-11-23 15:54 start A2 MV 8
+2026-11-23 15:54 start G2 MV 8
+2026-11-23 15:54 done A2 MV 8 (exit 0)
+2026-11-23 15:54 start L2 MV 8
+2026-11-23 16:03 done L2 MV 8 (exit 0)
+2026-11-23 16:03 start A5s MV 8
+2026-11-23 16:09 done G2 MV 8 (exit 0)
+2026-11-23 16:09 done A5s MV 8 (exit 0)
+2026-11-23 16:09 all done

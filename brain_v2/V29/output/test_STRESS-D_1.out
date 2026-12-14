@@ -1,0 +1,5 @@
+testH STRESS-D 1 
+testH STRESS-D 1 _snap250k
+testH STRESS-D 1 _snap500k
+kl STRESS-D 1  2.1372142917935633
+battery STRESS-D 1 

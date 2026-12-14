@@ -1,0 +1,5 @@
+testH STRESS-S 8 
+testH STRESS-S 8 _snap250k
+testH STRESS-S 8 _snap500k
+kl STRESS-S 8  2.103078062976282
+battery STRESS-S 8 
