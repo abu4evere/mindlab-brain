@@ -1,89 +1,64 @@
-# V2-24 (DRAFT, not frozen): the fly's trick for learning without forgetting
+# V2-24 (DRAFT, not frozen): would a standard AI agent prepare for winter too?
 
-**Status: draft by the assistant, 13 December 2026 (night), while V2-23 runs.** Option F in
-`D:/acl/docs/brain_next_options_2026-12-12.md` (the creator's yes to put it in the plan). Not shown to the council yet.
-It needs the round-table, a frozen plan and the creator's yes before any code or data. The number V2-24 is provisional:
-if V2-23's result calls for a direct follow-up, that goes first.
+**Status: draft by the assistant, 14 December 2026**, at the creator's word ("yes add the baseline to the plan after
+V2-23"), for paper 1 (`D:/mindlab/papers/paper1_winter/outline.md`). It needs the round-table, a frozen plan and the
+creator's yes before any code or data.
 
 ## Why
-- **The wall.** Bob cannot learn a second world without losing the first. In CX3, learning in Crafter dropped his home
-  survival from 0.99 to 0.01. Three attempts so far:
-  - **V2-10, replay of home memories:** did not keep home (0.11).
-  - **V2-11, freezing the planner and adding a Crafter-only head:** kept home exactly, but learned nothing new.
-  - The V2-10 reading: "a mind that keeps old skills probably needs room".
-- **The fly's answer** (Shen, Dasgupta and Navlakha, arXiv 2107.07617; abstract read). The fly's smell circuit learns
-  new associations with little forgetting through two tricks:
-  1. each input is expanded into a large, **sparse** code (few neurons active, different inputs use different neurons);
-  2. **only the synapses of the active neurons change.**
-- Bob's version: today each feeling reads the same 45 numbers (5 channels × the 3 × 3 patch: `brain_mv.py`, W0/Ws/Wf/Wc),
-  dense and shared by every place and every world. So any lesson moves the weights that every other lesson also uses.
+Paper 1's claim: a slow, felt memory of hunger lets Bob (a small learned planner) fill up before warned winters
+(V2-17), and a longer horizon alone does not (V2-15). Every reviewer will ask: **would an ordinary modern agent, a
+recurrent neural network trained by standard reinforcement learning with the same senses and the same reward, learn
+to prepare without our memory?**
+- If it does not, while Bob does, the felt memory is shown to add something a standard learner lacks.
+- If it does, we must know it before a reviewer tells us. The paper then becomes about the mechanism and what each
+  agent needs, not about being first.
 
-## The change (a general body property, not a named skill)
-- **Expansion:** the 45 patch numbers go through a fixed random sparse projection into M "Kenyon" units. Each unit
-  samples k of the 45 inputs.
-- **Sparseness:** a winner-take-all keeps only the top A% of units active; the rest are set to 0.
-- **Reading:** each feeling's filter (W0, Ws, Wf, Wc) and the passability perception (Wp) read the sparse code instead
-  of the raw patch. The planner loop, the hand and the critic stay as they are.
-- **Proposed numbers** (to be set by the council and a pilot, then frozen): M = 900 (20×), k = 6, A = 5%.
-  - The projection is drawn once per seed and never learned.
-  - The fly-like M/k/A (2,000 Kenyon cells, ~7 inputs each, ~5% active) is the anchor; scaled down for speed.
-- **Locality comes free:** a linear readout's gradient on an inactive unit is exactly 0. So "only active synapses
-  change" holds for the filters without an extra rule.
-  - The shared numbers stay shared: the hand's lb and bo, the critic's wv and bv, and the planner's g and br.
-  - A second arm freezes them while learning the new world, as the fly's circuit has no shared actor
-    (V2-11 showed that freezing the shared part is what protects).
+## The standard agent (proposed; numbers to be set by the council and a pilot, then frozen)
+- **Senses:** exactly Bob's.
+  - The same 5-channel remembered map (15 × 15).
+  - The same body levels: hunger, tiredness, curiosity, the season sense.
+  - Its own position.
+- **Network:** a small convolutional encoder, a GRU (the standard recurrent memory, so it can hold the warning over
+  time), and actor and critic heads. Roughly 20-50k numbers, about 100 times Bob's 281.
+- **Learning:** A2C with the same segment length, discount 0.97 (and a 0.995 arm), entropy bonus and gradient clip as
+  Bob. PPO as a check arm if A2C fails to learn the home world at all.
+- **Reward:** the same drive reward Bob learns from (the fall in hunger² + tiredness², plus 0.05 × curiosity; the
+  drive at its maximum at death). It has no hunger memory, nothing felt beyond the body.
+- **The same reflexes** (sleep, hunger), so the comparison is about the brain, not the body.
 
 ## Arms (proposed; 16 seeds each)
-| arm | representation | role |
+| arm | what | role |
 |---|---|---|
-| DENSE | today's 45-number patch | baseline (BEST's own architecture, retrained here) |
-| FLY | sparse expansion, top 5% | the test |
-| WIDE | the same M = 900 expansion, no winner-take-all (all units on, ReLU) | sham: the same size and the same randomness, no sparseness |
-| FLY-FROZEN-SHARED | FLY, and the shared numbers frozen during world B | secondary (the fly's full recipe) |
+| GRU | the standard agent, trained from scratch: first the home world (no seasons) to criterion, then the season world W | the baseline |
+| GRU-U | the same in the U world (autumns that predict nothing) | its sham: is any filling up because of the warning? |
+| GRU-MEM | GRU given V2-17's felt hunger memory as an extra input and in its drive | does the felt memory help a standard agent too? |
+| ANTIC2R | V2-17's saved results, Bob's | the reference |
 
-Each arm learns home from scratch (V2-8's home recipe) to criterion, then learns world B, then is tested back home with
-learning off.
+Budget: the standard agent gets **at least Bob's total experience** (BEST's 4M home steps plus 1M season steps), and
+more if its learning curve is still rising (a frozen curve rule, as V2-15's).
 
-## World B (the open question for the council)
-The test needs a second world where **new learning is possible and conflicts with home**. Crafter has a conflict, but
-V2-11 found Bob at the interface's ceiling there: a free head added no skill. Candidates:
-1. **Crafter (CX3's ADAPT):** the known wall, but little room to gain. Measures keeping only.
-2. **A Mind Lab "other meanings" world:** the same body and drives, but the meaning of some colours is swapped (what
-   looks like food at home is the hazard, and the reverse). This is a clean conflict, and new learning is clearly
-   possible. Named limit: a made-up world.
-3. **Both,** with 2 as the primary and Crafter as the outside check (the plan order Mind Lab → Crafter).
+## Measures (V2-17's, unchanged)
+Energy at winter onset; the season signature (W against U); alive past the last winter; the probes (autumn without
+winter, winter without autumn).
 
-## Measures (proposed)
-- **Primary (keeping):** home fresh-land survival after world B, FLY − WIDE, paired by seed. Pass: lower end > 0, **and**
-  FLY learned world B no worse than DENSE (world-B survival, FLY − DENSE lower end > −0.10). The second condition stops
-  "kept home by learning nothing" from counting.
-- Secondaries:
-  - FLY − DENSE on keeping;
-  - FLY-FROZEN-SHARED vs FLY;
-  - home skill before world B (the sparse code must not cost home learning: FLY − DENSE > −0.10);
-  - the overlap of active units between home and world-B patches (manipulation check: the sparse codes should overlap
-    less than WIDE's);
-  - the mind reader (V2-21) on what each world's lesson changed;
-  - the Bob Profile before and after.
+## Primary (proposed)
+GRU's fill-up against an untrained GRU and its season signature against GRU-U, each paired by seed. Then
+**ANTIC2R − GRU** on fill-up and survival: does Bob prepare more than the standard agent?
 
 ## Expected (the assistant, before data; to be restated when frozen)
-- FLY keeps home better than WIDE: 45%.
-- FLY learns home as well as DENSE: 60%.
-- FLY also learns world B at DENSE's level: 50%.
-- Main risk: the 3 × 3 patch is too small and too similar across worlds for sparse codes to separate them. Then the
-  overlap check will show it.
+- GRU learns the home world: 70%.
+- GRU fills up before winter because of the warning: 30%.
+- Bob beats GRU on survival past the last winter: 65%.
+- GRU-MEM beats GRU: 50%.
 
-## Method and limits
-Checks before data, the analysis committed before data, the blind recompute, and machines recorded. Limits:
-- one expansion size;
-- a fixed random projection (the fly's is random too, but shaped by development);
-- the planner, hand and critic stay dense;
-- a made-up world B if option 2 is chosen.
+## What is needed
+- **Software:** PyTorch (free, CPU version), installed on the PC and the clouds, with the creator's OK. Or a hand-written
+  GRU in numpy/C++, which is slower to build.
+- **Compute:** the world runs in the C++ engine (step 4 must pass first). PyTorch gives the network; a bridge passes
+  observations and actions each step.
 
 ## Questions for the round-table
-1. Is world 2 ("other meanings") a fair second world, or does it build in the answer?
-2. Is WIDE the right sham, or should it also have the same number of active units (a random top-5% without learning
-   locality)?
-3. Should the shared numbers (hand, critic) be frozen in the main arm, or kept free as in the fly-less baseline?
-4. Is retraining home from scratch per arm needed, or can FLY start from BEST by distillation? Distillation would be
-   cheaper but changes the brain's history.
+1. Which standard agent would a reviewer accept: A2C-GRU, PPO-LSTM, or both?
+2. What budget is fair against Bob's pretraining (BEST's 4M home steps)?
+3. Should the standard agent see the whole remembered map (as Bob) or only a local view?
+4. Is GRU-MEM worth its cost in this study, or a follow-up?
