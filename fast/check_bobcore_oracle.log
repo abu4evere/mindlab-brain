@@ -1,0 +1,6 @@
+PASS 1 plan: r, p, q, v agree to 1e-9; the chosen move differs only at ties (the two moves' values within 1e-9)  (max diffs {'r': '4.4e-15', 'pas': '1.5e-15', 'q': '1.4e-13', 'v': '1.4e-13'}; choices differing 1213 of 9234000, largest value gap between them 7.1e-15)
+PASS 2 backprop: every gradient agrees to 1e-9 (relative), T=64 with repeated rows  (max 8.9e-15)
+PASS 3 V2-17 training (ONE), 20,000 steps: the same number of lives and weights equal to 1e-6  (lives 13 vs 13; max weight diff 2.7e-14)
+   whole training: Python 142.5 s, with C++ planner 36.4 s (3.9x)
+   one plan (T=1): Python 3.356 ms, C++ 0.305 ms (11x); plan+backprop T=64: Python 133.8 ms, C++ 37.9 ms (4x)
+All: PASS (3/3)
