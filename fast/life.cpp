@@ -30,7 +30,7 @@ const int N = 15, NN = N * N, C = 5, NP = 45, K = 30;
 const int MV[5][2] = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}, {0, 0}};
 const double E0 = 150, EMAX = 200, E_SET = 150, MEAL = 30;
 const double F_SHELTER = 10, F_TIRED = 100, F_CAP = 200;
-const int LIFE = 3000, REL_FAR = 5, AUT = 200;
+const int LIFE = 3000, REL_FAR = 5;
 const double TAU = 200.0;
 const double F_LINE = 90.0, E_HUNGER = 40.0, H_LINE = 80.0;
 const double LR = 0.01, ENT = 0.01, CLIP = 1.0, BUMP_LR = 0.05;
@@ -84,7 +84,7 @@ struct World {
     int m_last[NN];
     int code[3];                                  // colour codes of wall, food, shelter
     double tpos[8][3], tneg[8][3];                // the meaning table
-    int L, nauts, nwins, auts[2], wins[2];
+    int L, aut, nauts, nwins, auts[4], wins[4];      // aut: autumn length (v215.AUT; SHORT: 100)
     bool has_tr;                                  // V2-23's traces (the memory's slow inputs), kept on the world
     int tr_t;
     double tr[4][5];
@@ -99,10 +99,27 @@ struct World {
     }
     double season() const {
         for (int i = 0; i < nauts; ++i)
-            if (auts[i] <= t && t < auts[i] + AUT) return (double)(t - auts[i] + 1) / AUT;
+            if (auts[i] <= t && t < auts[i] + aut) return (double)(t - auts[i] + 1) / aut;
         return 0.0;
     }
     bool food_full(int c) const { return !in_winter() && food_has[c] && food_t[c] <= t; }
+
+    // v217.phase: 0 calm, 1 other, 2 early, 3 late, 4 winter (late / early: the last / first 50 steps of an autumn)
+    int phase() const {
+        for (int i = 0; i < nauts; ++i)
+            if (auts[i] <= t && t < auts[i] + aut) {
+                if (t >= auts[i] + aut - 50) return 3;
+                if (t < auts[i] + 50) return 2;
+                return 1;
+            }
+        if (in_winter()) return 4;
+        if (season() == 0) {
+            bool soon = false;
+            for (int i = 0; i < nwins; ++i) soon = soon || (t < wins[i] && wins[i] <= t + 300);
+            if (!soon) return 0;
+        }
+        return 1;
+    }
 
     void write_view() {
         int x = cx(pos), y = cy(pos);
@@ -370,6 +387,7 @@ struct Trainer {
     Net net;
     int ntau;                                     // the memory (v217.Mem with V2-23's features)
     double taus[4], scale;
+    int swap_from = -1;                           // V2-23's swap clamp: the fastest trace reads this one
     std::vector<double> mw;
     double vbar;
     bool mem_learn, has_prev;
@@ -409,7 +427,10 @@ struct Trainer {
         }
         x[0] = 1.0;
         for (int j = 0; j < 5; ++j) x[1 + j] = b[j];
-        for (int i = 0; i < ntau; ++i) for (int j = 0; j < 5; ++j) x[6 + 5 * i + j] = scale * tr[i][j];
+        for (int i = 0; i < ntau; ++i) {
+            int src = (i == 0 && swap_from >= 0) ? swap_from : i;
+            for (int j = 0; j < 5; ++j) x[6 + 5 * i + j] = scale * tr[src][j];
+        }
     }
     double h(const double* x) const {
         double den = VMAX - vbar;
@@ -593,6 +614,68 @@ struct Trainer {
         deaths_out += (w.dead && !w.in_winter());
         return 0;
     }
+
+    // v220.life with v215.life_measures: a test life, nothing learns (call with mem_learn and bumps off).
+    // info: survived, lifespan, n_onset, winters_survived, past_last_winter, n_autend, meals_in[2], meals_out[2],
+    //       n_calm, calm mean, n_warn, warn mean, died_outside_winter, n_phases
+    // hmean[phase] and horder (phases in the order they first came, as Python's dict keeps them)
+    void test_life(bool has_mem, double* info, double* onset, double* autend, double* hmean, int* horder) {
+        std::vector<double> on, ae, calm, warn, hs[5];
+        int order[5], nph = 0, wint_alive = 0;
+        double meals[2][2] = {{0, 0}, {0, 0}};
+        while (!w.done()) {
+            for (int i = 0; i < w.nwins; ++i)
+                if (w.t + 1 == w.wins[i]) on.push_back(w.E);
+            double a_now = w.season(), E0 = w.E;
+            double lv[4];
+            if (has_mem) {
+                double s, s_eff;
+                observe(&s, &s_eff);
+                int ph = w.phase();
+                double x[26];
+                features(true, x);
+                if (hs[ph].empty()) order[nph++] = ph;
+                hs[ph].push_back(h(x));
+                lv[0] = s_eff;
+            } else lv[0] = w.s_def();
+            lv[1] = w.f_def(); lv[2] = w.curiosity_level(); lv[3] = w.season();
+            if (w.phase() == 0) calm.push_back(w.E);
+            if (w.season() > 0) warn.push_back(w.E);
+            double m[C * NN], val;
+            w.obs_map(m);
+            int a = rfx.act(w, act(m, lv, w.pos, &val));
+            bool ate;
+            w.step(a, &ate);
+            if (ate) {
+                int k = a_now > 0 ? 0 : 1;
+                meals[k][0] += E0 >= E_SET;
+                meals[k][1] += 1;
+            }
+            bool end_aut = false, end_win = false;
+            for (int i = 0; i < w.nauts; ++i) end_aut = end_aut || w.t == w.auts[i] + w.aut;
+            for (int i = 0; i < w.nwins; ++i) end_win = end_win || w.t == w.wins[i] + w.L;
+            if (end_aut && !w.dead) ae.push_back(w.E);
+            if (end_win && !w.dead) wint_alive++;
+        }
+        has_prev = false;
+        int last_end = -1;
+        for (int i = 0; i < w.nwins; ++i) last_end = std::max(last_end, w.wins[i] + w.L);
+        info[0] = (w.t >= LIFE && !w.dead) ? 1.0 : 0.0;
+        info[1] = w.t;
+        info[2] = (double)on.size();
+        info[3] = wint_alive;
+        info[4] = (last_end >= 0 && (w.t > last_end || (w.t == last_end && !w.dead))) ? 1.0 : 0.0;
+        info[5] = (double)ae.size();
+        info[6] = meals[0][0]; info[7] = meals[0][1]; info[8] = meals[1][0]; info[9] = meals[1][1];
+        info[10] = (double)calm.size(); info[11] = calm.empty() ? 0.0 : pairwise(calm.data(), (long)calm.size()) / calm.size();
+        info[12] = (double)warn.size(); info[13] = warn.empty() ? 0.0 : pairwise(warn.data(), (long)warn.size()) / warn.size();
+        info[14] = (w.dead && !w.in_winter()) ? 1.0 : 0.0;
+        info[15] = nph;
+        for (size_t i = 0; i < on.size(); ++i) onset[i] = on[i];
+        for (size_t i = 0; i < ae.size(); ++i) autend[i] = ae[i];
+        for (int k = 0; k < 5; ++k) hmean[k] = hs[k].empty() ? 0.0 : pairwise(hs[k].data(), (long)hs[k].size()) / hs[k].size();
+        for (int i = 0; i < nph; ++i) horder[i] = order[i];
+    }
 };
 
 }  // namespace
@@ -632,7 +715,7 @@ void tr_free(void* h) { delete (Trainer*)h; }
 // one life's land and calendar, from Python (make_land, schedule, codes_for, default_rng(reloc_seed))
 void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* patches, int start,
                    int nsched, const int* sched, const uint64_t* reloc_state, int R, const int* code,
-                   int L, int nauts, const int* auts, int nwins, const int* wins) {
+                   int L, int aut, int nauts, const int* auts, int nwins, const int* wins) {
     Trainer* T = (Trainer*)h;
     World& w = T->w;
     w = World();
@@ -653,7 +736,7 @@ void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     w.R = R;
     for (int i = 0; i < 3; ++i) w.code[i] = code[i];
     std::memset(w.tpos, 0, sizeof(w.tpos)); std::memset(w.tneg, 0, sizeof(w.tneg));
-    w.L = L; w.nauts = nauts; w.nwins = nwins;
+    w.L = L; w.aut = aut; w.nauts = nauts; w.nwins = nwins;
     for (int i = 0; i < nauts; ++i) w.auts[i] = auts[i];
     for (int i = 0; i < nwins; ++i) w.wins[i] = wins[i];
     w.has_tr = false; w.tr_t = -1;
@@ -666,6 +749,17 @@ void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* 
 }
 
 int tr_run(void* h) { return ((Trainer*)h)->run(); }
+
+void tr_set_rng(void* h, const uint64_t* st) { ((Trainer*)h)->rng.set(st); }
+void tr_set_mem(void* h, const double* mem_w, double vbar, int swap_from) {
+    Trainer* T = (Trainer*)h;
+    T->mw.assign(mem_w, mem_w + T->nx());
+    T->vbar = vbar;
+    T->swap_from = swap_from;
+}
+void tr_test_life(void* h, int has_mem, double* info, double* onset, double* autend, double* hmean, int* horder) {
+    ((Trainer*)h)->test_life(has_mem, info, onset, autend, hmean, horder);
+}
 
 // read back: params (281), mem_w, info [vbar, total, updates, deaths, deaths_out, n_onset, t, E, F, pos, dead],
 // the action rng's state, onsetE (n_onset values)

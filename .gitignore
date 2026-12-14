@@ -42,3 +42,5 @@ brain_v2/V223/output_checks/
 fast/*.dll
 fast/*.so
 fast/tmp*/
+fast/*.new
+fast/*.old*

@@ -18,5 +18,17 @@ cmd = [gxx, "-O3", "-march=native", "-ffp-contract=off", "-std=c++17", "-shared"
 print(" ".join(cmd))
 env = dict(__import__("os").environ)
 env["PATH"] = str(Path(gxx).parent) + __import__("os").pathsep + env.get("PATH", "")   # g++ finds its helpers there
-subprocess.run(cmd, check=True, env=env)
+if sys.platform == "win32" and out.exists():          # a loaded DLL cannot be overwritten, but it can be renamed
+    tmp = out.with_suffix(".new")
+    cmd[cmd.index(str(out))] = str(tmp)
+    subprocess.run(cmd, check=True, env=env)
+    old = out.with_suffix(".old")
+    try:
+        old.unlink(missing_ok=True)
+    except OSError:
+        old = out.with_suffix(f".old{__import__('os').getpid()}")
+    out.rename(old)
+    tmp.rename(out)
+else:
+    subprocess.run(cmd, check=True, env=env)
 print("built", out)
