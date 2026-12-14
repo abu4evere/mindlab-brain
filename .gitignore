@@ -39,3 +39,6 @@ viewer/inside/
 # V2-21 raw readings (kept as output/read.tar.gz)
 brain_v2/V221/output/read/
 brain_v2/V223/output_checks/
+fast/*.dll
+fast/*.so
+fast/tmp*/
