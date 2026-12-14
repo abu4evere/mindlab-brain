@@ -1,7 +1,7 @@
-# V2-25: the fly's trick for learning without forgetting (PLAN, ready to freeze; not frozen)
+# V2-25: the fly's trick for learning without forgetting (FROZEN plan)
 
-**Status: written after the round-table (`roundtable_v225_2026-12-14.md`, 3 rounds; GPT, Gemini, DeepSeek; Grok in
-rounds 1-2), 14 Dec 2026. It waits for the creator's yes, then is tagged `V225-frozen`.** Changes go into `amendment.md`.
+**Frozen 14 Dec 2026, the creator's "yes you can freeze it"** (after the round-table
+`roundtable_v225_2026-12-14.md`, 3 rounds). Tag `V225-frozen`. Changes go into `amendment.md`.
 
 ## Question
 Bob cannot learn a second world without losing the first (CX3: home 0.99 → 0.01 after Crafter). The fruit fly's
