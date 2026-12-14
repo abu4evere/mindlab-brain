@@ -1,7 +1,7 @@
-# V2-24: would a standard AI agent prepare for winter too? (PLAN, ready to freeze; not frozen)
+# V2-24: would a standard AI agent prepare for winter too? (FROZEN plan)
 
-**Status: revised after the round-table (`roundtable_v224_2026-12-14.md`, 2 rounds, 4 members), 14 Dec 2026.
-It waits for the creator's yes, then is tagged `V224-frozen`.** Changes after freezing go into `amendment.md`.
+**Frozen 14 Dec 2026, the creator's "yes go ahead freeze it and start"** (after the round-table
+`roundtable_v224_2026-12-14.md`, 2 rounds, 4 members). Tag `V224-frozen`. Changes go into `amendment.md`.
 For paper 1 (`D:/mindlab/papers/paper1_winter/outline.md`).
 
 ## Question
