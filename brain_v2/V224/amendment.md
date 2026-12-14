@@ -58,3 +58,11 @@ gamma 0.995) stopped while writing test rows: `socket.gethostname()`, used only 
 raised a spurious Windows error under load ("WinError 19, the media is write-protected"; drive E: checked healthy and
 writable). The machine name is now read once at start, with COMPUTERNAME as a fallback. Both jobs resume where they
 stopped (their home and season brains were saved; tests resume land by land); nothing is retrained.
+
+A4 (14 December 2026, during the runs; the primary is unaffected). On the Uzbekistan PC the four jobs for seeds 11, 12,
+13 and 16 at gamma 0.995 stopped together at 17:42 local time without any error (the processes were gone; the cause is
+outside the code: a restart, power or Windows). Their saved brains were intact; the jobs were resumed (tests resume land
+by land). For seeds 12, 13 and 16 the GRU-0.995-W season run was cut after its 2M snapshot, before the plateau rule
+decided whether to continue; the resumed job takes the last saved snapshot (2M) as that run's final budget. The primary
+reads the 1M snapshots and is unaffected; the extended-budget result (descriptive) uses 2M for those three seeds,
+reported as such.
