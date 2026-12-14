@@ -598,6 +598,27 @@ def test(brain, seed, cond):
     print("test", cond, brain, seed, flush=True)
 
 
+def job(seed, g):
+    """One seed and discount: the home phase (skipped if its checkpoint exists), GRU-HOME's tests, then each season
+    arm of that discount (skipped if its run finished) with its tests at 1M and at its final budget."""
+    gamma = float(g)
+    if not (OUT / f"home_{g}_{seed}.pt").exists():
+        home(seed, gamma)
+    for c in ("W", "U", "AO", "WO"):
+        test(f"GRU-HOME-{g}", seed, c)
+    for arm, (ga, world, _) in ARMS.items():
+        if ga != gamma:
+            continue
+        if not any((OUT / f"{arm}_{seed}_{k}M.pt").exists() for k in range(2, 6)) and \
+                not (OUT / f"{arm}_{seed}_1M.pt").exists():
+            season(arm, seed)
+        fb = sorted(int(p.stem.split("_")[-1][:-1]) for p in OUT.glob(f"{arm}_{seed}_*M.pt"))
+        conds = ("U",) if world == "U" else ("W", "AO", "WO")
+        for b in sorted({1, fb[-1]}):
+            for c in conds:
+                test(f"{arm}@{b}M", seed, c)
+
+
 if __name__ == "__main__":
     a = sys.argv
     if a[1] == "pilot":
@@ -610,3 +631,9 @@ if __name__ == "__main__":
         test(a[2], int(a[3]), a[4])
     elif a[1] == "ppo":
         ppo(int(a[2]))
+        test("PPO-HOME", int(a[2]), "W")
+        fb = sorted(int(p.stem.split("_")[-1][:-1]) for p in OUT.glob(f"PPO-LSTM-W_{a[2]}_*M.pt"))
+        for b in sorted({1, fb[-1]}):
+            test(f"PPO-LSTM-W@{b}M", int(a[2]), "W")
+    elif a[1] == "job":
+        job(int(a[2]), a[3])
