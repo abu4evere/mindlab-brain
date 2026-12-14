@@ -1,8 +1,10 @@
-# V2-24b: Bob against an off-the-shelf library agent (READY TO FREEZE, awaiting the creator's yes)
+# V2-24b: Bob against an off-the-shelf library agent (FROZEN)
+
+**Frozen 14 Dec 2026, the creator's "yes go ahead freeze it and start".** Tag `V224b-frozen`.
 
 After the round-table `roundtable_v224b_2026-12-14.md` (2 rounds; GPT, Gemini, DeepSeek; Grok out of free tier).
 Libraries installed at the creator's word: stable-baselines3 2.9.2, sb3-contrib 2.9.2, gymnasium 1.4.0 (PC and the
-Uzbekistan PC). Once frozen: tag `V224b-frozen`; any change goes into `amendment.md` before data.
+Uzbekistan PC). Any change goes into `amendment.md` before data.
 
 ## Question
 V2-24's rivals were built by us. Does an agent nobody can say we built, a standard library agent with its default
