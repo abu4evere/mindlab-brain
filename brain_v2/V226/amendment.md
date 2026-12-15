@@ -35,3 +35,6 @@ question, arms, primary and its rule are unchanged.
   sight of the moved patch on the test lands; M = the median over all relocations of the 4 seeds (relocations never
   found count as not found and are ignored for the median, their share reported); W = max(60, floor(0.5 M)).
 - Checks before data: `checks_v226_<host>.log`, 4/4 on the PC.
+- (Added before data.) "Found" is the world's own record (`world3`): a relocation counts as found when a moved cell is
+  first seen within 300 steps (FIND_WINDOW); later sightings are not recorded. So the pilot's M is the median over
+  relocations found within 300 steps, and the share not found within 300 steps is reported beside it.
