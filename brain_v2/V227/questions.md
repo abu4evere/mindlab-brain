@@ -1,8 +1,8 @@
-# V2-27: poison and traps — can Bob learn what hurts? (READY TO FREEZE, awaiting the creator)
+# V2-27: poison and traps — can Bob learn what hurts? (FROZEN)
 
 From the creator's idea (15 Dec 2026: traps and poisoned food that looks like food). Round-table
-`roundtable_v227_2026-12-15.md` (GPT, Gemini, DeepSeek, Grok; one round, agreed). Once frozen: tag `V227-frozen`;
-changes into `amendment.md` before data. Next: V2-28 (two real Bobs who both eat: does danger knowledge pass?).
+`roundtable_v227_2026-12-15.md` (GPT, Gemini, DeepSeek, Grok; one round, agreed). **Frozen 15 Dec 2026, the creator's
+"yes".** Tag `V227-frozen`; changes into `amendment.md` before data. Next: V2-28 (two real Bobs who both eat: does danger knowledge pass?).
 
 ## Question
 When Bob meets things that hurt him, an obvious trap and a poison that fools his body's food sense, does he learn,
