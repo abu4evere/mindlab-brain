@@ -1,0 +1,112 @@
+{
+ "cost": 1,
+ "gate_pass": false,
+ "rows": [
+  {
+   "cost": 1,
+   "dark_before": 0.6699999999999999,
+   "dark_after": 0.975,
+   "home_before": 0.975,
+   "home_after": 1.0,
+   "gain": 0.30500000000000005,
+   "loss": -0.025000000000000022,
+   "per_seed": {
+    "dark_before": [
+     0.76,
+     0.46,
+     0.66,
+     0.8
+    ],
+    "dark_after": [
+     0.98,
+     0.98,
+     1.0,
+     0.94
+    ],
+    "home_before": [
+     0.96,
+     0.96,
+     1.0,
+     0.98
+    ],
+    "home_after": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "cost": 2,
+   "dark_before": 0.555,
+   "dark_after": 0.7949999999999999,
+   "home_before": 0.975,
+   "home_after": 0.99,
+   "gain": 0.23999999999999988,
+   "loss": -0.015000000000000013,
+   "per_seed": {
+    "dark_before": [
+     0.58,
+     0.38,
+     0.6,
+     0.66
+    ],
+    "dark_after": [
+     0.82,
+     0.66,
+     0.92,
+     0.78
+    ],
+    "home_before": [
+     0.96,
+     0.96,
+     1.0,
+     0.98
+    ],
+    "home_after": [
+     1.0,
+     0.96,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "cost": 3,
+   "dark_before": 0.28500000000000003,
+   "dark_after": 0.47000000000000003,
+   "home_before": 0.975,
+   "home_after": 0.995,
+   "gain": 0.185,
+   "loss": -0.020000000000000018,
+   "per_seed": {
+    "dark_before": [
+     0.24,
+     0.28,
+     0.3,
+     0.32
+    ],
+    "dark_after": [
+     0.44,
+     0.44,
+     0.46,
+     0.54
+    ],
+    "home_before": [
+     0.96,
+     0.96,
+     1.0,
+     0.98
+    ],
+    "home_after": [
+     0.98,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "rule": "largest cost with DENSE's DARK gain >= +0.30; the full study only if its home loss >= 0.25"
+}
