@@ -18,8 +18,9 @@
 static const int N = 15, C = 5, NP = C * 9, K = 30, NN = N * N;
 static const int MOVES[4][2] = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}};   // (dx, dy): north, south, east, west
 
-static inline void patch(const double* map, int y, int x, double* out) {   // map: (C, N, N)
-    for (int c = 0; c < C; ++c)
+static const int CMAX = 8;                                          // most channels a map may have (V2-26: 6)
+static inline void patch(const double* map, int y, int x, double* out, int nc = C) {   // map: (nc, N, N)
+    for (int c = 0; c < nc; ++c)
         for (int ky = 0; ky < 3; ++ky)
             for (int kx = 0; kx < 3; ++kx) {
                 int yy = y + ky - 1, xx = x + kx - 1;
@@ -105,16 +106,18 @@ int bob_dims(int* out) { out[0] = N; out[1] = C; out[2] = K; return 1; }
 // out: r, pas (T,N,N); pn (4,T,N,N); vtr (K,T,N,N); amtr (K,T,N,N); q (5,T,N,N); v (T,N,N)
 // (v3, 14 Dec: cells side by side so the processor can do several at once; each cell's sums still run in the same
 // order, i = 0..44, so every value is as before)
-void bob_plan(int T, int nlev, const double* maps, const double* levels, const double* W, double br,
-              const double* Wp, double bp, double gam,
-              double* r, double* pas, double* pn, double* vtr, unsigned char* amtr, double* q, double* v) {
+// V2-26: the same plan for maps of nc channels (W: (nlev, 9 nc), Wp: (9 nc)); nc = 5 is Bob's own, unchanged
+void bob_plan_c(int nc, int T, int nlev, const double* maps, const double* levels, const double* W, double br,
+                const double* Wp, double bp, double gam,
+                double* r, double* pas, double* pn, double* vtr, unsigned char* amtr, double* q, double* v) {
     const size_t TS = (size_t)T * NN;
+    const int NPc = nc * 9;
     static thread_local std::vector<double> X, part, tot, u, lev;
-    X.resize(NP * TS); part.resize(TS); tot.resize(TS); u.resize(TS); lev.resize(TS);
+    X.resize(NPc * TS); part.resize(TS); tot.resize(TS); u.resize(TS); lev.resize(TS);
     // the patches, input-major: X[i][c]
     for (int t = 0; t < T; ++t) {
-        const double* mp = maps + (size_t)t * C * NN;
-        for (int ch = 0; ch < C; ++ch)
+        const double* mp = maps + (size_t)t * nc * NN;
+        for (int ch = 0; ch < nc; ++ch)
             for (int ky = 0; ky < 3; ++ky)
                 for (int kx = 0; kx < 3; ++kx) {
                     double* Xi = &X[(size_t)(ch * 9 + ky * 3 + kx) * TS + (size_t)t * NN];
@@ -128,8 +131,8 @@ void bob_plan(int T, int nlev, const double* maps, const double* levels, const d
     std::fill(tot.begin(), tot.end(), 0.0);
     for (int j = 0; j < nlev; ++j) {
         std::fill(part.begin(), part.end(), 0.0);
-        for (int i = 0; i < NP; ++i) {
-            const double w = W[j * NP + i];
+        for (int i = 0; i < NPc; ++i) {
+            const double w = W[j * NPc + i];
             const double* Xi = &X[(size_t)i * TS];
             for (size_t c = 0; c < TS; ++c) part[c] += Xi[c] * w;
         }
@@ -140,13 +143,19 @@ void bob_plan(int T, int nlev, const double* maps, const double* levels, const d
     }
     for (size_t c = 0; c < TS; ++c) r[c] = tot[c] + br;
     std::fill(u.begin(), u.end(), 0.0);
-    for (int i = 0; i < NP; ++i) {
+    for (int i = 0; i < NPc; ++i) {
         const double w = Wp[i];
         const double* Xi = &X[(size_t)i * TS];
         for (size_t c = 0; c < TS; ++c) u[c] += Xi[c] * w;
     }
     for (size_t c = 0; c < TS; ++c) pas[c] = 1.0 / (1.0 + std::exp(-(u[c] + bp)));
     vi(T, r, pas, gam, pn, vtr, amtr, q, v);
+}
+
+void bob_plan(int T, int nlev, const double* maps, const double* levels, const double* W, double br,
+              const double* Wp, double bp, double gam,
+              double* r, double* pas, double* pn, double* vtr, unsigned char* amtr, double* q, double* v) {
+    bob_plan_c(C, T, nlev, maps, levels, W, br, Wp, bp, gam, r, pas, pn, vtr, amtr, q, v);
 }
 
 }  // extern "C"
@@ -241,20 +250,21 @@ extern "C" {
 // gW (nlev, 45), gWp (45), scal = [br, bp, g, lb, wv, bv], gbo (5)
 // (v2, 14 Dec: before the last round only the chosen move carries a gradient, so only it is visited; each cell's
 // sums are taken in Python's order: dvp = dm_stay, then for each move its own part and its neighbour's part)
-void bob_backprop(int T, int nlev, const double* maps, const double* levels, double beta, double wv, double gam,
-                  const double* r, const double* pas, const double* pn, const double* vtr,
-                  const unsigned char* amtr, const double* q, const double* v,
-                  int R, const int* rows, const double* dl, const double* dv,
-                  double* gW, double* gWp, double* scal, double* gbo) {
+void bob_backprop_c(int nc, int T, int nlev, const double* maps, const double* levels, double beta, double wv,
+                    double gam, const double* r, const double* pas, const double* pn, const double* vtr,
+                    const unsigned char* amtr, const double* q, const double* v,
+                    int R, const int* rows, const double* dl, const double* dv,
+                    double* gW, double* gWp, double* scal, double* gbo) {
     (void)r;
+    const int NPc = nc * 9;
     const size_t TS = (size_t)T * NN;
     std::vector<double> dr, dpas;
     core_back(T, beta, wv, gam, pas, pn, vtr, amtr, q, v, R, rows, dl, dv, dr, dpas, scal, gbo);
-    for (int i = 0; i < nlev * NP; ++i) gW[i] = 0.0;
-    for (int i = 0; i < NP; ++i) gWp[i] = 0.0;
-    double gbp = 0.0, gbr = 0.0, x[NP];
+    for (int i = 0; i < nlev * NPc; ++i) gW[i] = 0.0;
+    for (int i = 0; i < NPc; ++i) gWp[i] = 0.0;
+    double gbp = 0.0, gbr = 0.0, x[CMAX * 9];
     for (int t = 0; t < T; ++t) {
-        const double* mp = maps + (size_t)t * C * NN;
+        const double* mp = maps + (size_t)t * nc * NN;
         for (int y = 0; y < N; ++y)
             for (int xx = 0; xx < N; ++xx) {
                 size_t c = (size_t)t * NN + y * N + xx;
@@ -263,16 +273,25 @@ void bob_backprop(int T, int nlev, const double* maps, const double* levels, dou
                 gbp += du;
                 gbr += drc;
                 if (du == 0.0 && drc == 0.0) continue;
-                patch(mp, y, xx, x);
-                for (int i = 0; i < NP; ++i) gWp[i] += x[i] * du;
+                patch(mp, y, xx, x, nc);
+                for (int i = 0; i < NPc; ++i) gWp[i] += x[i] * du;
                 for (int j = 0; j < nlev; ++j) {
                     double lev = j == 0 ? 1.0 : levels[t * (nlev - 1) + j - 1];
                     double d = drc * lev;
-                    for (int i = 0; i < NP; ++i) gW[j * NP + i] += x[i] * d;
+                    for (int i = 0; i < NPc; ++i) gW[j * NPc + i] += x[i] * d;
                 }
             }
     }
     scal[0] = gbr; scal[1] = gbp;
+}
+
+void bob_backprop(int T, int nlev, const double* maps, const double* levels, double beta, double wv, double gam,
+                  const double* r, const double* pas, const double* pn, const double* vtr,
+                  const unsigned char* amtr, const double* q, const double* v,
+                  int R, const int* rows, const double* dl, const double* dv,
+                  double* gW, double* gWp, double* scal, double* gbo) {
+    bob_backprop_c(C, T, nlev, maps, levels, beta, wv, gam, r, pas, pn, vtr, amtr, q, v, R, rows, dl, dv, gW, gWp,
+                   scal, gbo);
 }
 
 }  // extern "C"

@@ -1,0 +1,6 @@
+V2-26 checks on Isroil
+PASS 1 zero check: with no Bob seen, Bob is today's Bob  (plan 0.0e+00; gradients 0.0e+00; channel-6 gradients 0.0; 3,000 adult steps: weights 8.3e-17, channel-6 weights stay 0: True)
+PASS 2 channel 6 only in view, cleared, off when unseen  (cases in view 2, out of view 1; exact True; blind arm all 0 True; gone -> all 0 True)
+PASS 3 the demonstrators and the window  (knower: spawned 18, near 18, reached the moved patch 18, present exactly W 17; naive: spawned 18, reached the old place 18; food untouched by them True)
+PASS 4 a tiny job end to end  (test files ['COPY-CH6OFF_1.json', 'COPY_1.json', 'EXPOSED_1.json', 'NAIVE_1.json', 'SEE_1.json']; COPY's copy steps 4; its channel-6 weights moved 0.0259; yoke entries 6)
+All: PASS (4/4)
