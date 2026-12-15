@@ -1,0 +1,10 @@
+{"step": 150000, "life": 50, "copies": 1396, "ch6_norm": 2.1036774687358366, "seconds": 181}
+{"step": 297901, "life": 100, "copies": 3924, "ch6_norm": 2.621904169704005, "seconds": 362}
+{"step": 445978, "life": 150, "copies": 6446, "ch6_norm": 3.4227728979144976, "seconds": 538}
+{"step": 593996, "life": 200, "copies": 9113, "ch6_norm": 3.7505210130681843, "seconds": 715}
+{"step": 743996, "life": 250, "copies": 11541, "ch6_norm": 4.001042353997967, "seconds": 897}
+{"step": 893996, "life": 300, "copies": 14029, "ch6_norm": 4.2910264588416105, "seconds": 1082}
+{"step": 1000000, "life": 336, "copies": 15843, "ch6_norm": 4.493063426468061, "seconds": 1213}
+adult done NAIVE 5
+test NAIVE 5
+job done NAIVE 5

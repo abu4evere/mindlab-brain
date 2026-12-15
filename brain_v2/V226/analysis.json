@@ -1,0 +1,119 @@
+{
+ "verdict": "NOT SHOWN",
+ "primary": {
+  "COPY - ALONE": {
+   "mean": -1.034320882447807,
+   "lo": -1.1664764946927046,
+   "hi": -0.9009726525847412,
+   "lo_one": -1.1461227192924583,
+   "p": 1.0,
+   "plus": 0,
+   "minus": 16,
+   "n": 16
+  },
+  "COPY - NAIVE": {
+   "mean": -1.2706798322777386,
+   "lo": -1.4718852847173352,
+   "hi": -1.0749252653647663,
+   "lo_one": -1.43926742464227,
+   "p": 1.0,
+   "plus": 0,
+   "minus": 16,
+   "n": 16
+  }
+ },
+ "secondary": {
+  "COPY - SEE": {
+   "mean": -1.0156251934009113,
+   "lo": -1.1775288793571357,
+   "hi": -0.8572914348975103,
+   "lo_one": -1.1501487830091686,
+   "p": 1.0,
+   "plus": 0,
+   "minus": 16,
+   "n": 16
+  },
+  "COPY - EXPOSED": {
+   "mean": -1.0733031315974664,
+   "lo": -1.2209889455782312,
+   "hi": -0.9297266962819609,
+   "lo_one": -1.1980301870748302,
+   "p": 1.0,
+   "plus": 0,
+   "minus": 16,
+   "n": 16
+  },
+  "COPY - COPY-CH6OFF": {
+   "mean": -0.7235327234342009,
+   "lo": -0.783198411476659,
+   "hi": -0.6595817169540226,
+   "lo_one": -0.7743131304245832,
+   "p": 1.0,
+   "plus": 0,
+   "minus": 16,
+   "n": 16
+  },
+  "old-land survival COPY - ALONE": {
+   "mean": -0.0012500000000000011,
+   "lo": -0.01125000000000001,
+   "hi": 0.008750000000000008,
+   "lo_one": -0.010000000000000009,
+   "p": 0.6449,
+   "plus": 5,
+   "minus": 6,
+   "n": 16
+  }
+ },
+ "means": {
+  "ALONE": {
+   "meals_after": 11.175907206632653,
+   "meals_present": 1.5360602678571427,
+   "found_share": 1.0,
+   "found_median": 24.03125,
+   "old_survival": 0.99125
+  },
+  "SEE": {
+   "meals_after": 11.157211517585758,
+   "meals_present": 1.5638368432479375,
+   "found_share": 1.0,
+   "found_median": 23.65625,
+   "old_survival": 0.9975
+  },
+  "COPY": {
+   "meals_after": 10.141586324184846,
+   "meals_present": 3.4599690652122916,
+   "found_share": 0.9997916666666666,
+   "found_median": 10.9375,
+   "old_survival": 0.99
+  },
+  "NAIVE": {
+   "meals_after": 11.412266156462586,
+   "meals_present": 1.0446173469387756,
+   "found_share": 1.0,
+   "found_median": 44.40625,
+   "old_survival": 0.995
+  },
+  "EXPOSED": {
+   "meals_after": 11.214889455782313,
+   "meals_present": 1.5712585034013604,
+   "found_share": 0.9997916666666666,
+   "found_median": 23.59375,
+   "old_survival": 0.9875
+  },
+  "COPY-CH6OFF": {
+   "meals_after": 10.865119047619046,
+   "meals_present": 1.44828231292517,
+   "found_share": 1.0,
+   "found_median": 22.6875,
+   "old_survival": 0.99
+  }
+ },
+ "W": {
+  "M": 23.0,
+  "W": 60,
+  "n_found": 1182,
+  "n_unfound": 0,
+  "share_unfound": 0.0
+ },
+ "no_loss_old": true
+}

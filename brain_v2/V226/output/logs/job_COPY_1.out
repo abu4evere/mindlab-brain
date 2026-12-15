@@ -1,0 +1,11 @@
+{"step": 150000, "life": 50, "copies": 1360, "ch6_norm": 2.128918086121891, "seconds": 183}
+{"step": 300000, "life": 100, "copies": 4188, "ch6_norm": 2.754633260000368, "seconds": 367}
+{"step": 444738, "life": 150, "copies": 6723, "ch6_norm": 3.0339588978687573, "seconds": 544}
+{"step": 594738, "life": 200, "copies": 9480, "ch6_norm": 3.4185331088283037, "seconds": 728}
+{"step": 744738, "life": 250, "copies": 12163, "ch6_norm": 3.701800541379877, "seconds": 911}
+{"step": 894738, "life": 300, "copies": 14791, "ch6_norm": 4.013987718118432, "seconds": 1094}
+{"step": 1000000, "life": 336, "copies": 16605, "ch6_norm": 4.114304503157391, "seconds": 1223}
+adult done COPY 1
+test COPY 1
+test COPY-CH6OFF 1
+job done COPY 1

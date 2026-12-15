@@ -1,0 +1,45 @@
+=== Population ===
+ALONE: 16 seeds; lives per file min 50 max 50 total 800; events per file min 288 max 300 total 4776; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+SEE: 16 seeds; lives per file min 50 max 50 total 800; events per file min 282 max 300 total 4776; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+COPY: 16 seeds; lives per file min 50 max 50 total 800; events per file min 290 max 300 total 4784; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+NAIVE: 16 seeds; lives per file min 50 max 50 total 800; events per file min 294 max 300 total 4788; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+EXPOSED: 16 seeds; lives per file min 50 max 50 total 800; events per file min 294 max 300 total 4752; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+COPY-CH6OFF: 16 seeds; lives per file min 50 max 50 total 800; events per file min 294 max 300 total 4788; machines ['mindlab-1.us-east4-a.c.aiiab-515203.internal', 'mindlab-2']
+
+Events per file:
+  ALONE: s1:300 s2:300 s3:294 s4:300 s5:288 s6:294 s7:300 s8:300 s9:300 s10:300 s11:300 s12:300 s13:300 s14:300 s15:300 s16:300
+  SEE: s1:300 s2:300 s3:300 s4:294 s5:300 s6:300 s7:282 s8:300 s9:300 s10:300 s11:300 s12:300 s13:300 s14:300 s15:300 s16:300
+  COPY: s1:300 s2:300 s3:300 s4:300 s5:300 s6:300 s7:300 s8:300 s9:300 s10:300 s11:290 s12:300 s13:300 s14:300 s15:300 s16:294
+  NAIVE: s1:300 s2:300 s3:300 s4:294 s5:300 s6:300 s7:294 s8:300 s9:300 s10:300 s11:300 s12:300 s13:300 s14:300 s15:300 s16:300
+  EXPOSED: s1:300 s2:300 s3:300 s4:300 s5:294 s6:294 s7:294 s8:300 s9:294 s10:300 s11:294 s12:300 s13:294 s14:294 s15:294 s16:300
+  COPY-CH6OFF: s1:300 s2:300 s3:300 s4:300 s5:300 s6:300 s7:300 s8:300 s9:300 s10:300 s11:294 s12:300 s13:300 s14:300 s15:300 s16:294
+
+=== 1. PRIMARY (meals_after) ===
+meals_after: COPY - ALONE = -1.0343  95% CI [-1.1665, -0.9010]  one-sided p = 1.0000  (n = 16 seeds)
+meals_after: COPY - NAIVE = -1.2707  95% CI [-1.4719, -1.0749]  one-sided p = 1.0000  (n = 16 seeds)
+smaller p = 1.0000 (<= 0.025?), larger p = 1.0000 (<= 0.05?) -> BOTH PASS: False
+
+=== 2. Secondaries ===
+meals_after: COPY - SEE = -1.0156  95% CI [-1.1775, -0.8573]  one-sided p = 1.0000  (n = 16 seeds)
+meals_after: COPY - EXPOSED = -1.0733  95% CI [-1.2210, -0.9297]  one-sided p = 1.0000  (n = 16 seeds)
+meals_after: COPY - COPY-CH6OFF = -0.7235  95% CI [-0.7832, -0.6596]  one-sided p = 1.0000  (n = 16 seeds)
+old_survival: COPY - ALONE = -0.0013  95% CI [-0.0113, +0.0088]  one-sided p = 0.6449  (n = 16 seeds)
+
+=== 3. Per-arm means over 16 seeds ===
+arm          meals_after  meals_pres found_share  found_med  old_surv     total
+ALONE            11.1759      1.5361      1.0000     24.031    0.9912   12.7120
+SEE              11.1572      1.5638      1.0000     23.656    0.9975   12.7210
+COPY             10.1416      3.4600      0.9998     10.938    0.9900   13.6016
+NAIVE            11.4123      1.0446      1.0000     44.406    0.9950   12.4569
+EXPOSED          11.2149      1.5713      0.9998     23.594    0.9875   12.7861
+COPY-CH6OFF      10.8651      1.4483      1.0000     22.688    0.9900   12.3134
+seeds with no found event (found_median NaN, excluded from its mean): {'ALONE': 0, 'SEE': 0, 'COPY': 0, 'NAIVE': 0, 'EXPOSED': 0, 'COPY-CH6OFF': 0}
+
+=== 4. Total meals at the moved patch per event (meals_present + meals_after) ===
+  ALONE: 12.7120
+  SEE: 12.7210
+  COPY: 13.6016
+  NAIVE: 12.4569
+  EXPOSED: 12.7861
+  COPY-CH6OFF: 12.3134
+total: COPY - ALONE = +0.8896  95% CI [+0.7382, +1.0370]  one-sided p = 0.0000  (n = 16 seeds)
