@@ -1,0 +1,11 @@
+{"step": 125047, "life": 50, "bites": 977, "trap_steps": 1599, "ch6_norm": 0.9912585214037113, "seconds": 157}
+{"step": 267958, "life": 100, "bites": 1749, "trap_steps": 2618, "ch6_norm": 1.1477902841230772, "seconds": 287}
+{"step": 406854, "life": 150, "bites": 2378, "trap_steps": 3194, "ch6_norm": 1.3580843952491253, "seconds": 414}
+{"step": 554062, "life": 200, "bites": 2821, "trap_steps": 3747, "ch6_norm": 1.5689885748764765, "seconds": 549}
+{"step": 701323, "life": 250, "bites": 3354, "trap_steps": 4266, "ch6_norm": 1.6043773176039395, "seconds": 685}
+{"step": 845849, "life": 300, "bites": 3863, "trap_steps": 4822, "ch6_norm": 1.7581168909302516, "seconds": 817}
+{"step": 990139, "life": 350, "bites": 4329, "trap_steps": 5252, "ch6_norm": 1.8398494858114116, "seconds": 947}
+{"step": 1000000, "life": 354, "bites": 4344, "trap_steps": 5270, "ch6_norm": 1.8809926684118141, "seconds": 956}
+adult done ADAPT 10
+test ADAPT 10
+job done ADAPT 10

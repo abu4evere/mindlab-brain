@@ -1,0 +1,11 @@
+{"step": 94384, "life": 50, "bites": 1036, "trap_steps": 1261, "ch6_norm": 0.702446902108818, "seconds": 130}
+{"step": 214980, "life": 100, "bites": 1807, "trap_steps": 2180, "ch6_norm": 1.264462498981317, "seconds": 294}
+{"step": 340255, "life": 150, "bites": 2409, "trap_steps": 2948, "ch6_norm": 1.4284041278714177, "seconds": 465}
+{"step": 484486, "life": 200, "bites": 3069, "trap_steps": 3437, "ch6_norm": 1.7368610509428886, "seconds": 660}
+{"step": 628145, "life": 250, "bites": 3504, "trap_steps": 4058, "ch6_norm": 1.8627834344559682, "seconds": 856}
+{"step": 757516, "life": 300, "bites": 3904, "trap_steps": 4606, "ch6_norm": 1.9901140483191688, "seconds": 1032}
+{"step": 886852, "life": 350, "bites": 4333, "trap_steps": 4967, "ch6_norm": 2.159812915471093, "seconds": 1207}
+{"step": 1000000, "life": 393, "bites": 4724, "trap_steps": 5328, "ch6_norm": 2.204297154948547, "seconds": 1360}
+adult done HURT 5
+test HURT 5
+job done HURT 5
