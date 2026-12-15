@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <deque>
 #include <vector>
 #include "rng.hpp"
 
@@ -540,6 +541,13 @@ struct Trainer {
             for (int a = 0; a < 5; ++a) dl[t * 5 + a] = d[a] + ENT * (pi[a] * lp1[a] - pi[a] * m);
             dv[t] = v - sr_ret[t];
         }
+        learn(f, T, rows, dl, dv);
+        updates++;
+    }
+
+    // brains3.DriveVIN.backprop + apply: the gradients of a planned batch, clipped by their norm, one SGD step
+    void learn(Plan& f, int T, std::vector<int>& rows, std::vector<double>& dl, std::vector<double>& dv) {
+        double beta = std::exp(net.p[LB][0]);
         double gW[5 * NP], gWp[NP], scal[6], gbo[5];
         bob_backprop(T, 5, f.maps.data(), f.levels.data(), beta, net.p[WV][0], net.gam(), f.r.data(), f.pas.data(),
                      f.pn.data(), f.vtr.data(), f.amtr.data(), f.q.data(), f.v.data(), T, rows.data(), dl.data(),
@@ -561,7 +569,213 @@ struct Trainer {
         double n = std::sqrt(n2), s = n > 0 ? std::min(1.0, CLIP / n) : 1.0;
         for (int k = 0; k < 13; ++k)
             for (int i = 0; i < P_SIZES[k]; ++i) net.p[k][i] -= LR * s * g[k][i];
-        updates++;
+    }
+
+    // ------------------------------------------------------------------------- the childhood (C++ step 5)
+    // W3k's run as BEST grows up (v28 BEST = W3r's RM: w3b.train_net with W3d's parent, W3k's hooks, W3m/W3n's body):
+    // per step: the brain's draw, the body's reflexes, the parent (W3's Script on the child's own map memory; while
+    // present, every 4th step one copy step at weight 0.5 (1 - total / fade)), the world step (with bump lessons), the
+    // segment update, Y (an event of strong relief: imitate the recent window) and FR (store the window; replay one
+    // stored window on each step at the shelter, at most 64 per life). The kept copies are taken in Python between lives.
+    struct Rec { std::vector<double> m; double lev[4]; int cell, a; };
+    bool child = false, script_resting = false;
+    long long fade = 0, since_event = 0;
+    int partY = 0, partFR = 0, replays = 0, events = 0;
+    double wsum = 0.0;
+    double st_n[2] = {0, 0}, st_s1[2] = {0, 0}, st_s2[2] = {0, 0};
+    std::deque<Rec> records;
+    std::deque<std::pair<std::vector<Rec>, std::vector<double>>> store;
+    PCG64 rrng;
+    long long upd_copy = 0, upd_y = 0, upd_replay = 0;
+
+    int shelter_known() const {
+        for (int c = 0; c < NN; ++c)
+            if (w.m_shelter[c]) return c;
+        return -1;
+    }
+    void reach(unsigned char* seen) const {         // world3.reachable on the map memory (unknown cells open)
+        std::memset(seen, 0, NN);
+        int q[NN], qh = 0, qt = 0;
+        seen[w.pos] = 1;
+        q[qt++] = w.pos;
+        while (qh < qt) {
+            int c = q[qh++];
+            for (int a = 0; a < 4; ++a) {
+                int nx = c % N + MV[a][0], ny = c / N + MV[a][1];
+                if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;
+                int n = ny * N + nx;
+                if (seen[n] || w.m_wall[n]) continue;
+                seen[n] = 1;
+                q[qt++] = n;
+            }
+        }
+    }
+    // world3.Script.act on the child's MapView
+    int script() {
+        unsigned char rc[NN], goal[NN];
+        reach(rc);
+        int pos = w.pos, sk = shelter_known();
+        double u[NN];
+        w.uncertainty(u);
+        if (w.F == 0) script_resting = false;
+        if (script_resting && pos == sk) return 4;
+        if (w.E < 120) {
+            for (int c = 0; c < NN; ++c) goal[c] = w.m_food[c];
+            int a = bfs_path(w.m_wall, pos, goal);
+            if (a >= 0) return a;
+            double best = -1.0;
+            bool any = false;
+            for (int c = 0; c < NN; ++c)
+                if (rc[c] && c != pos && u[c] > 0) { best = any ? std::max(best, u[c]) : u[c]; any = true; }
+            if (any) {
+                for (int c = 0; c < NN; ++c) goal[c] = rc[c] && c != pos && u[c] > 0 && u[c] >= best - 1e-9;
+                a = bfs_path(w.m_wall, pos, goal);
+                if (a >= 0) return a;
+            }
+        }
+        if (w.F > 80 && sk >= 0) {
+            script_resting = true;
+            std::memset(goal, 0, NN);
+            goal[sk] = 1;
+            int a = bfs_path(w.m_wall, pos, goal);
+            if (a >= 0) return a;
+        }
+        for (int c = 0; c < NN; ++c) goal[c] = !w.m_seen[c] && rc[c];
+        int a = bfs_path(w.m_wall, pos, goal);
+        if (a >= 0 && a != 4) return a;
+        double best = -1.0;
+        bool any = false;
+        for (int c = 0; c < NN; ++c)
+            if (u[c] >= 0.5 && c != pos && rc[c]) { best = any ? std::max(best, u[c]) : u[c]; any = true; }
+        if (any) {
+            for (int c = 0; c < NN; ++c) goal[c] = u[c] >= 0.5 && c != pos && rc[c] && u[c] >= best - 1e-9;
+            a = bfs_path(w.m_wall, pos, goal);
+            if (a >= 0) return a;
+        }
+        return 4;
+    }
+    // w3b.imitate: one supervised step toward the given actions (dv = 0: the critic's weights get no direct pull)
+    void imitate(const std::vector<const Rec*>& recs, const std::vector<double>& wts) {
+        int T = (int)recs.size();
+        std::vector<double> maps((size_t)T * C * NN), lev((size_t)T * 4);
+        for (int t = 0; t < T; ++t) {
+            std::memcpy(&maps[(size_t)t * C * NN], recs[t]->m.data(), C * NN * sizeof(double));
+            std::memcpy(&lev[(size_t)t * 4], recs[t]->lev, 4 * sizeof(double));
+        }
+        Plan& f = planB;
+        plan(net, T, maps.data(), lev.data(), f);
+        size_t TS = (size_t)T * NN;
+        std::vector<int> rows(T);
+        std::vector<double> dl(T * 5), dv(T, 0.0);
+        double beta = std::exp(net.p[LB][0]);
+        for (int t = 0; t < T; ++t) {
+            rows[t] = t * NN + recs[t]->cell;
+            double z[5], pi[5];
+            for (int a = 0; a < 5; ++a) z[a] = beta * f.q[a * TS + rows[t]] + net.p[BO][a];
+            softmax(z, pi);
+            pi[recs[t]->a] -= 1.0;
+            for (int a = 0; a < 5; ++a) dl[t * 5 + a] = pi[a] * wts[t];
+        }
+        learn(f, T, rows, dl, dv);
+    }
+    void stats_mean_sd(int c, double* m, double* sd) const {
+        if (st_n[c] == 0) { *m = 0.0; *sd = 0.0; return; }
+        *m = st_s1[c] / st_n[c];
+        double v = std::max(0.0, st_s2[c] / st_n[c] - *m * *m);
+        *sd = std::sqrt(v);
+    }
+
+    int run_child() {
+        const double HIGH[2] = {0.2, 0.4};
+        while (!w.done() && total < steps) {
+            double m[C * NN];
+            w.obs_map(m);
+            double lv[4] = {w.s_def(), w.f_def(), w.curiosity_level(), w.season()};
+            int cell = w.pos;
+            double val;
+            int a = rfx.act(w, act(m, lv, cell, &val));
+            if (total < fade) {                                     // the parent is present
+                int pa = script();
+                double wc = 0.5 * (1.0 - (double)total / (double)fade);
+                if (total % 4 == 0 && wc > 0) {
+                    Rec r{std::vector<double>(m, m + C * NN), {lv[0], lv[1], lv[2], lv[3]}, cell, pa};
+                    imitate({&r}, {wc});
+                    upd_copy++;
+                }
+            }
+            double d0 = w.drive(), nb[2] = {w.s_def(), w.f_def()};
+            bool ate;
+            double cur = world_step(a, &ate);
+            double na[2] = {w.s_def(), w.f_def()};
+            double d1 = w.dead ? D_MAX : w.drive();
+            double r = 1.0 * 10.0 * (d0 - d1) + 1.0 * 0.05 * cur;
+            sm.insert(sm.end(), m, m + C * NN);
+            sl.insert(sl.end(), lv, lv + 4);
+            sc.push_back(cell); sa.push_back(a); sr.push_back(r);
+            total++;
+            records.push_back(Rec{std::vector<double>(m, m + C * NN), {lv[0], lv[1], lv[2], lv[3]}, cell, a});
+            if (records.size() > 15) records.pop_front();
+            since_event++;
+            if ((int)sa.size() == SEG || w.done() || total >= steps) {
+                double G = 0.0;
+                if (!(w.dead || w.t >= LIFE)) {
+                    double m2[C * NN];
+                    w.obs_map(m2);
+                    double lv2[4] = {w.s_def(), w.f_def(), w.curiosity_level(), w.season()};
+                    act(m2, lv2, w.pos, &G);
+                }
+                int T = (int)sa.size();
+                sr_ret.assign(T, 0.0);
+                for (int t = T - 1; t >= 0; --t) { G = sr[t] + 0.97 * G; sr_ret[t] = G; }
+                update();
+                sm.clear(); sl.clear(); sc.clear(); sa.clear(); sr.clear();
+            }
+            if (partY || partFR) {                                  // w3b: relief, event, Stats
+                double rel[2] = {std::max(0.0, nb[0] - na[0]), std::max(0.0, nb[1] - na[1])};
+                double best = 0.0;
+                int which = -1;
+                if (total >= 1000)
+                    for (int c = 0; c < 2; ++c)
+                        if (nb[c] >= HIGH[c] && rel[c] >= 0.05) {
+                            double mm, sd;
+                            stats_mean_sd(c, &mm, &sd);
+                            if (rel[c] >= mm + 2.0 * sd) {
+                                double wv = std::min(3.0, (rel[c] - mm) / (sd + 1e-6));
+                                if (wv > best) { best = wv; which = c; }
+                            }
+                        }
+                for (int c = 0; c < 2; ++c) { st_n[c] += 1; st_s1[c] += rel[c]; st_s2[c] += rel[c] * rel[c]; }
+                if (which >= 0) {
+                    int n = (int)std::min<long long>(std::min<long long>(15, since_event), (long long)records.size());
+                    std::vector<Rec> recs(records.end() - n, records.end());
+                    std::vector<double> wts(n);
+                    for (int i = 0; i < n; ++i) wts[i] = best * std::pow(0.9, (double)(n - 1 - i));
+                    events++;
+                    wsum += pairwise(wts.data(), n) / n;
+                    since_event = 0;
+                    if (partY) {
+                        std::vector<const Rec*> rp(n);
+                        for (int i = 0; i < n; ++i) rp[i] = &recs[i];
+                        imitate(rp, wts);
+                        upd_y++;
+                    }
+                    if (partFR) {
+                        store.emplace_back(std::move(recs), std::move(wts));
+                        if (store.size() > 256) store.pop_front();
+                    }
+                }
+            }
+            if (partFR && w.pos == w.shelter && replays < 64 && !store.empty()) {
+                auto& s = store[(size_t)rrng.integers((int64_t)store.size())];
+                std::vector<const Rec*> rp(s.first.size());
+                for (size_t i = 0; i < rp.size(); ++i) rp[i] = &s.first[i];
+                imitate(rp, s.second);
+                upd_replay++;
+                replays++;
+            }
+        }
+        deaths += w.dead;
+        return 0;
     }
 
     // v217.life_train's loop; returns 0 when the life is over, 1 when paused at a snapshot step
@@ -793,6 +1007,27 @@ void tr_world_state(void* h, double* s) {            // t, E, F, pos, dead, curi
     World& w = ((Trainer*)h)->w;
     s[0] = w.t; s[1] = w.E; s[2] = w.F; s[3] = w.pos; s[4] = w.dead; s[5] = w.curiosity_level(); s[6] = w.season();
     s[7] = w.in_winter();
+}
+
+
+// the childhood (C++ step 5): fade (the parent present while total < fade), parts Y and FR, the replay generator
+void tr_child_setup(void* h, long long fade, int partY, int partFR, const uint64_t* rrng_state) {
+    Trainer* T = (Trainer*)h;
+    T->child = true; T->fade = fade; T->partY = partY; T->partFR = partFR;
+    T->rrng.set(rrng_state);
+}
+// one training life of the childhood (call tr_start_life first); the per-life state reset as w3b's loop does
+int tr_run_child(void* h) {
+    Trainer* T = (Trainer*)h;
+    T->records.clear(); T->since_event = 0; T->replays = 0; T->events = 0; T->wsum = 0.0; T->script_resting = false;
+    return T->run_child();
+}
+// [copy, y, replay updates; the last life's events, replays and summed mean window weight; the store's size]
+void tr_child_info(void* h, double* out, uint64_t* rrng_state) {
+    Trainer* T = (Trainer*)h;
+    out[0] = (double)T->upd_copy; out[1] = (double)T->upd_y; out[2] = (double)T->upd_replay;
+    out[3] = T->events; out[4] = T->replays; out[5] = T->wsum; out[6] = (double)T->store.size();
+    T->rrng.get(rrng_state);
 }
 
 }  // extern "C"

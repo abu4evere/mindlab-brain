@@ -1,0 +1,6 @@
+C++ step 5 check on Isroil: BEST's childhood, seed 1, 30,000 steps, parent until 20,000
+lives: Python 30, C++ 30; first life that differs (length, events, replays): None
+updates: Python {'ac': 482, 'copy': 5000, 'y': 463, 'replay': 1322}; C++ {'ac': 482, 'copy': 5000, 'y': 463, 'replay': 1322}
+final numbers: largest difference 3.55e-15
+time: Python 53 s, C++ 16 s (3.3x)
+PASS
