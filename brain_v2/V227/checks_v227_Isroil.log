@@ -1,0 +1,6 @@
+V2-27 checks on Isroil
+PASS 1 with no harm, the world is today's world  (132 steps; largest difference 0.0; channel 6 max 0.0; table's three meanings equal (0.0))
+PASS 2 poison fools the food sense but feeds nothing; traps; the hurt meaning  (poison marked as food True, own colour True; bite cost exact True; table: fed 0.0, hurt 1.0; trap cost exact True; hurt channel on the trap True; no other colour ever hurt True)
+PASS 3 the reflexes  (fooled reflex goes to poison True; adaptive keeps the brain's choice True; memory restored True)
+PASS 4 a tiny job end to end  (tests ['ADAPT_1.json', 'HURT_1.json', 'NOHARM_1.json', 'TODAY_1.json']; pilots ['poison_20_1.json', 'trap_20_1.json']; HURT's channel-6 weights 0.0787 (harm met: bites 41, trap steps 76); TODAY's stay 0.0)
+All: PASS (4/4)
