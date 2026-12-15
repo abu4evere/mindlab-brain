@@ -1,8 +1,9 @@
-# V2-26: eyes for others — does Bob gain lasting knowledge from another Bob? (READY TO FREEZE, awaiting the creator)
+# V2-26: eyes for others — does Bob gain lasting knowledge from another Bob? (FROZEN)
 
 After the round-table `roundtable_v226_2026-12-15.md` (2 rounds; GPT, Gemini, DeepSeek, Grok). Roadmap part 2 ("learning
-from others") and body step 1 ("eyes for others"), agreed by the creator on 15 Dec. Once frozen: tag `V226-frozen`;
-changes go into `amendment.md` before data.
+from others") and body step 1 ("eyes for others"), agreed by the creator on 15 Dec.
+**Frozen 15 Dec 2026, the creator's "yes i agree"** (to freezing and building it, with the voice as the next study). Tag
+`V226-frozen`; changes go into `amendment.md` before data.
 
 ## Question
 With one new sense (seeing another Bob), can Bob use an informed Bob to find food he did not know about, **and keep
