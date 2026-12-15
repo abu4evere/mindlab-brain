@@ -1,0 +1,20 @@
+{"step": 100058, "life": 543, "deaths": 540, "dark_paid": 9571, "updates": 1803, "bump_updates": 1281, "shared_drift": 0.4894221752419126, "filter_drift": 1.1893033669608382, "seconds": 183.6}
+{"step": 200811, "life": 993, "deaths": 984, "dark_paid": 18153, "updates": 3603, "bump_updates": 2672, "shared_drift": 0.6148644994974762, "filter_drift": 1.869918331525804, "seconds": 371.7}
+{"step": 301279, "life": 1480, "deaths": 1458, "dark_paid": 31704, "updates": 5392, "bump_updates": 4099, "shared_drift": 0.8082815602762544, "filter_drift": 2.6846081719724415, "seconds": 561.1}
+{"step": 402725, "life": 2140, "deaths": 2111, "dark_paid": 50482, "updates": 7289, "bump_updates": 5454, "shared_drift": 1.0953396979449515, "filter_drift": 3.2806726765856733, "seconds": 749.7}
+{"step": 500017, "life": 2817, "deaths": 2786, "dark_paid": 68054, "updates": 9129, "bump_updates": 6764, "shared_drift": 1.3597956925072903, "filter_drift": 3.9327476886009065, "seconds": 930.6}
+{"step": 600173, "life": 3486, "deaths": 3451, "dark_paid": 85215, "updates": 11026, "bump_updates": 8135, "shared_drift": 1.4745204435499097, "filter_drift": 4.423610195011087, "seconds": 1118.0}
+{"step": 700817, "life": 4215, "deaths": 4180, "dark_paid": 104047, "updates": 12956, "bump_updates": 9525, "shared_drift": 1.628770653142748, "filter_drift": 4.739077467162811, "seconds": 1306.1}
+{"step": 800005, "life": 4977, "deaths": 4940, "dark_paid": 124315, "updates": 14875, "bump_updates": 10908, "shared_drift": 1.7550683704873469, "filter_drift": 5.08588550197042, "seconds": 1491.6}
+{"step": 900101, "life": 5672, "deaths": 5632, "dark_paid": 142348, "updates": 16784, "bump_updates": 12283, "shared_drift": 1.8268131184960636, "filter_drift": 5.2309165634403785, "seconds": 1678.8}
+{"step": 1000000, "life": 6423, "deaths": 6380, "dark_paid": 162285, "updates": 18707, "bump_updates": 13670, "shared_drift": 1.8977405597624273, "filter_drift": 5.385819778806638, "seconds": 1866.4}
+dark trained DENSE_c6_102
+test HOME DENSE_home_c6_102 0.96
+test DARK DENSE_home_c6_102 0.02
+test HOME DENSE_c6_102_250k 0.82
+test DARK DENSE_c6_102_250k 0.02
+test HOME DENSE_c6_102_500k 0.34
+test DARK DENSE_c6_102_500k 0.0
+test HOME DENSE_c6_102_1000k 0.06
+test DARK DENSE_c6_102_1000k 0.0
+job done DENSE 102 6.0
