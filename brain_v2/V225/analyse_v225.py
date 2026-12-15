@@ -46,7 +46,8 @@ def fmt(b):
 
 
 def main():
-    cost = json.loads((HERE / "output" / "pilot" / "choice.json").read_text())["cost"]
+    pick = HERE / "output" / "pilot" / "choice_1_2_3.json"            # A2: the decision uses the costs {1, 2, 3}
+    cost = json.loads((pick if pick.exists() else HERE / "output" / "pilot" / "choice.json").read_text())["cost"]
     c = f"c{cost:g}"
     S = list(SEEDS)
     home0 = {a: np.array([surv("HOME", f"{HOME[a]}_home_{c}_{s}") for s in S]) for a in ARMS}

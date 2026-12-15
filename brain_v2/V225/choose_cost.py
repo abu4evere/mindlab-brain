@@ -9,6 +9,7 @@ otherwise (or if no cost qualifies) it returns to the creator. Writes output/pil
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,8 @@ import numpy as np
 HERE = Path(__file__).parent
 T = HERE / "output" / "test"
 COSTS, SEEDS = (4, 6, 10), (101, 102, 103, 104)
+if len(sys.argv) > 1:                                  # A2: python choose_cost.py 1 2 3
+    COSTS = tuple(int(x) for x in sys.argv[1:])
 
 
 def surv(world, label):
@@ -40,7 +43,8 @@ def main():
     out = {"cost": cost, "gate_pass": gate, "rows": rows,
            "rule": "largest cost with DENSE's DARK gain >= +0.30; the full study only if its home loss >= 0.25"}
     (HERE / "output" / "pilot").mkdir(parents=True, exist_ok=True)
-    (HERE / "output" / "pilot" / "choice.json").write_text(json.dumps(out, indent=1))
+    name = "choice.json" if COSTS == (4, 6, 10) else "choice_" + "_".join(map(str, COSTS)) + ".json"
+    (HERE / "output" / "pilot" / name).write_text(json.dumps(out, indent=1))
     for r in rows:
         print(f"cost {r['cost']:>2}: DARK {r['dark_before']:.2f} -> {r['dark_after']:.2f} (gain {r['gain']:+.2f}); "
               f"home {r['home_before']:.2f} -> {r['home_after']:.2f} (loss {r['loss']:+.2f})")

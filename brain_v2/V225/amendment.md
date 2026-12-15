@@ -51,3 +51,12 @@ cost is paid exactly on those steps and nowhere else.
 its check still passing). Every arm on the same engine; each run's machine recorded.
 
 Checks before data: `checks_v225_<host>.log`, 6/6 on the PC.
+
+A2 (15 December 2026, after the failed gate pilot, before any data at the new costs; the creator's decision: "yes ...
+we can go ahead with your recommendation"). The pilot (`pilot_result.md`) found DARK nearly lethal at every frozen cost
+(4, 6, 10): no behaviour survives, so nothing is learnable. **The cost set becomes {1, 2, 3}** (new pilot runs, the same
+pilot seeds 101-104 and their home brains, already grown); **the rule is unchanged**: the largest cost at which DENSE
+gains >= +0.30 DARK survival over its home brain, and the full study runs only if DENSE then also loses >= 0.25 home
+survival. If no cost in {1, 2, 3} passes, the study returns to the creator again. Nothing else changes (the home
+childhoods of every arm are reused as grown). `choose_cost.py` reads the costs from its argument (default the frozen
+set); the decision uses {1, 2, 3}.
