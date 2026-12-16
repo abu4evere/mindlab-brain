@@ -133,10 +133,58 @@ Benchmark first. Cut first: DEEP, GRID, MEAN-only, then set B / 1D / irregular; 
 (e) Not ready to freeze: fix the transfer primary, set-B tolerances, power / oracle / negative-share rules, run a
 24-hour benchmark, then cut arms to fit.
 
-## Grok (Fast; first part only, read before the session stopped)
-(a) Clear and one-sided but not fully fair: a weak native denominator inflates ratios; ordered pairs are averaged
-without weighting or reciprocity. Change: geometric mean of the 12 ratios, or the fraction of pairs above 0.5, or a
-direct test that the transferred share stays > 0.5 in absolute terms on every target; keep the native denominator as a
-secondary diagnostic. (b) Matching mean path length and scaling food is "a reasonable first..." [rest not yet read]
+## Grok (Fast; full answer)
+(a) Clear and one-sided but not fully fair: a weak native denominator inflates ratios; the mean of 12 ordered pairs is
+unweighted and ignores reciprocity. Change: geometric mean or the fraction of pairs above 0.5, or a direct test that the
+transferred share stays > 0.5 in absolute terms on every target; keep the native denominator as a secondary diagnostic.
+(b) A reasonable first-order control, but it does not control diameter, local degree, food-shelter distances, or how
+informative 30 planning rounds stay; usable as a secondary; a null difference is not proof that dimension is
+irrelevant. (c) No power analysis for the joint primary; ORACLE is a heuristic (share can exceed 1); a transfer failure
+can be blamed on the fixed parent; 30 rounds checked only in 1D (DEEP); the set-B sizes and the analysis script must be
+fixed and listed before data. (d) About 156 childhoods is tight-to-impossible in 3 days with build and debugging; cut
+DEEP, MEAN-only and GRID-Bob (or 4 seeds), irregular and set B to 4 seeds; keep the 16-seed 2-5D core and the two
+primaries. (e) Not ready: fix the transfer primary, list set-B sizes and the analysis, add a power note, prune.
 
-## Still to read: Grok's full answer (Chrome tab), ChatGPT's (sent, answering), Gemini's (sent).
+## GPT (round 2, new chat, signed in)
+Not ready to freeze. (a) Comparing transferred with native brains in the same target is right, but: unstable
+denominators (require native minus RANDOM survival >= 0.15 or declare the target uninterpretable); the average of 12
+pairs hides failures (2D->3D can mask 5D collapse); resample native brains too and keep correlations. Proposed: the mean
+transfer ratio into each of the four targets, all four above 0.5 (intersection-union); report all 12 pairs. Say that
+"no retraining" freezes the actor-critic weights while within-life colour learning and map updating stay on. (b) Mean
+path length alone does not match neighbours per step, nearest-food distance, food accessibility, diameter or reach
+within 30 rounds; match within a tolerance, report and constrain nearest-food distance; a sensitivity analysis, not
+causal isolation. (c) Most serious: **degree confounding**: the maximum grows with the number of neighbours even for
+identical features, and a single shared move bias makes moving more likely than staying as neighbours grow; add a
+degree-aware action normalisation or control it. Also: check the scripted parent's competence in each dimension; 50
+lives should span many lands (shared-land correlation); guard against ORACLE close to RANDOM; the exact 2D equivalence
+check must match the planner's connectivity and update. (d) The arms total **160** childhoods, not 156 (640M steps);
+cut set B from this run, postpone DEEP, GRID-Bob, MEAN-only; keep 2D-5D graph-Bob, the transfer tests and a small
+NO-PLAN; benchmark first. (e) Freeze after: target-wise transfer, degenerate-baseline rules and full bootstrap, the
+degree effects, and a scope set by measured runtime.
+
+## Gemini (round 2, new chat, signed in)
+(a) Leaky and forgiving: the native mean is treated as exact; if natives barely clear 0.5 in 5D, a transferred 0.26
+passes; averaging lets easy downward transfers mask upward collapse (higher degree pushes m and M out of range);
+negative shares distort the mean. Fix: resample source and native brains jointly, clamp ratios at 0, add an
+upward-transfer check. (b) Unsound in high dimensions: matching 2D's mean path (about 9.5-10) needs about 1,000 places
+in 3D, 2,401 in 4D and 7,776 in 5D; Bob cannot explore that in 3,000 steps, and a 6^5 box is mostly boundary, so its
+degree falls well below 10. Fix: periodic boundaries (tori) for set B, or match the median distance to nearest food.
+(c) The reflexes walk shortest paths on the remembered map: report the share of steps taken by reflexes and run a
+local-only reflex ablation, or reviewers will credit the reflex, not the planner; check in a pilot that the scripted
+parent survives well in 4D-5D. (d) The core fits; set B 5D does not; cut set B 5D, then DEEP, then the irregular world.
+(e) Not ready: reflex share and isolation, set B (tori or food-distance matching), the transfer bootstrap and an
+upward-transfer check.
+
+## Round 2: where they agree (the assistant's reading)
+All four: **not ready to freeze.**
+1. **Transfer primary:** drop the pooled mean of ratios; test each target dimension on its own (all four required),
+   in absolute terms (transferred brain share above 0.5), so easy downward transfers cannot hide upward failures;
+   native comparisons secondary; full bootstrap.
+2. **Degenerate baselines:** a world counts only if ORACLE beats RANDOM by a set margin; rule for negative shares.
+3. **Degree effects (GPT):** the max over more neighbours runs higher, and more move options favour moving: correct
+   the actor for the number of neighbours, and name the max effect (MEAN-only shows it).
+4. **Reflexes (Gemini):** report the share of steps and meals the reflexes decide in every world.
+5. **Pilot before the run:** the scripted parent, ORACLE and RANDOM in each world; a throughput benchmark.
+6. **Scope:** set B as specified is unsound (place counts explode in 4D-5D); postpone it (tori later), with DEEP,
+   GRID-Bob and MEAN-only; keep 2D-5D at 16 seeds, NO-PLAN, 1D and irregular at 8.
+7. A power note; the arithmetic: 160, not 156.
