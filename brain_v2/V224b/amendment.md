@@ -29,3 +29,12 @@ the resume. All PASS on the Uzbekistan PC, 16 Dec 2026.
 (`v224b_uz_restart.cmd`: `run_pc.py 8 "1 2 3 4 5 6 7 8" 0.99`). Expected: the first home check (4M) about 38 hours
 later (~22:00 EST 17 Dec); the whole job about 80 hours (~19-20 Dec) if home is reached at 4M, longer if it needs
 up to 10M.
+
+## A1b (16 Dec 2026, 15:15 EST): a safety copy every 100,000 steps
+The Uzbekistan PC lost power again at 21:16 local (11:16 EST), about 3.5 hours after the restart, before the first
+500,000-step copy (about 4.7 hours at 34 ms per step); Windows then restarted twice (00:07-00:09 local), and the jobs
+were started again at 00:52 local by someone at the PC. Nothing had been saved; no result existed. `SAVE` goes from
+500,000 to 100,000 steps (about one hour); `check_save.py` already showed that saving in pieces leaves the brain exactly
+the same. The 18-minute-old jobs were stopped and all 8 seeds started again from zero at about 15:12 EST, 16 Dec.
+Expected: the first home check (4M) about 38 hours later (~05:00 EST 18 Dec) if the power holds; each cut now costs at
+most about an hour.

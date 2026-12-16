@@ -28,7 +28,7 @@ OBS = 6 * N * N + 4
 N_PARAMS = 3_342_982
 DEFAULTS = {"learning_rate": 0.0003, "n_steps": 128, "batch_size": 128, "n_epochs": 10, "gamma": 0.99,
             "gae_lambda": 0.95, "ent_coef": 0.0, "vf_coef": 0.5, "max_grad_norm": 0.5}
-SAVE = 500_000          # amendment A1: a safety copy of the home phase every 500,000 steps (the PC lost power on 16 Dec)
+SAVE = 100_000          # amendment A1 (A1b: 500,000 -> 100,000 after a second power cut): a safety copy of the home phase
 
 
 def machine():
