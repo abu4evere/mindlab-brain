@@ -1,0 +1,14 @@
+You are one of four independent advisers to a small, independent artificial-life research project. Be critical and specific; say what is wrong or missing before what is good. Under 600 words.
+
+Background. "Bob" is a small learning agent (a 281-number brain: value-iteration planning over a remembered 15x15 map, actor-critic learning with discount 0.97, written reflexes, and a meaning table that learns per colour: blocked, fed, rested, hurt). In a world with a SAFE food and a POISON food (a poison bite: +30 energy now, -50 exactly D = 14 or 42 steps later), Bob's credit rule MEM keeps a fading list of colours eaten (weight x 0.98 per step, 200-step window) and splits each sickness's blame by those recency weights, stored per bite (blame / bites). Results so far (pre-registered, blind-recomputed): the table "knows" poison from safe (hurt 0.39 vs 0.12 at D 14; only 0.27 vs 0.14 at D 42), the planner sees it as a map channel, but Bob eats poison as often as safe food (V2-28, V2-28b). V2-29 added a felt-sickness ledger (each bite opens a felt cost p(colour) x 50 in the reward drive, closing D steps later): NO at both delays; survival fell (0.91 -> 0.81 at D 14, 0.92 -> 0.66 at D 42) because MEM's blame also lands on the ordinary food (eaten ~100 times a life), so the felt cost became a general malaise (Bob felt 20-25 energy poorer at D 42). A colour-blind control (BLIND) did as badly. Lesson drawn: a feeling is only as good as the knowledge under it.
+
+The proposed study (V2-29b, draft below) replaces the recency-weighted blame with an episodic meal memory: every bite stored (step, colour, place); each colour's record (bites b, blame s); suspicion q(c) = (s + 1) / (b + 2); at a sickness, the bites of the last 200 steps share the blame in proportion to their colour's suspicion (no recency weight). Arms: MEM, EPI, MEM-FELT, EPI-FELT (MEM and MEM-FELT reused from V2-29 after a reproduction check); 16 seeds, two delays. Primaries: (1) knowing sharper (hurt at the moments of bites: poison minus safe and poison minus ordinary, EPI vs MEM); (2) caring (EPI-FELT vs MEM: poison share of new-food bites, with guards on poison bites, safe bites and survival). Holm.
+
+Questions:
+1. Is suspicion-weighted blame a sound "richer memory"? Will it actually sharpen knowledge (think about the first sicknesses, when every colour starts at q = 0.5 and ordinary food dominates the window by count; could it lock in a wrong early guess?). Is there a better simple rule (e.g. a proper per-colour hazard model, contrast with sickness-free windows, novelty weighting)?
+2. Is the 2 x 2 design right, and is reusing V2-29's MEM and MEM-FELT arms acceptable?
+3. Are the two primaries well chosen? Should "knowing" be the primary at all, or only a manipulation check?
+4. What would make a positive or negative result convincing, and what is missing?
+5. What single change would you insist on before freezing?
+
+The draft follows.
