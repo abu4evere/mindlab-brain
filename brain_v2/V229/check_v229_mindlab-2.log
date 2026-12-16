@@ -1,0 +1,13 @@
+PASS 1 zero check: H = 0 makes FELT, BLIND, WRONG = MEM; FAR at 0.97 = MEM; FAR at 0.99 differs  (10,000 steps, 4 lives, 63 poison bites; differing: none; FAR 0.97 same)
+PASS 2 FELT-S: the ledger, felt energy, body, table and measures step by step  (5200 steps, 3 lives, 64 poison bites, 64 sicknesses, up to 7 open; body 0, felt 0, ledger/measures 0, table 0, reflex 0, rule 0)
+PASS 2 FELT-L: the ledger, felt energy, body, table and measures step by step  (3086 steps, 3 lives, 47 poison bites, 47 sicknesses, up to 16 open; body 0, felt 0, ledger/measures 0, table 0, reflex 0, rule 0)
+PASS 2 BLIND-S: the ledger, felt energy, body, table and measures step by step  (6244 steps, 3 lives, 67 poison bites, 67 sicknesses, up to 8 open; body 0, felt 0, ledger/measures 0, table 0, reflex 0, rule 0)
+PASS 2 WRONG-L: the ledger, felt energy, body, table and measures step by step  (7001 steps, 3 lives, 101 poison bites, 101 sicknesses, up to 14 open; body 0, felt 0, ledger/measures 0, table 0, reflex 0, rule 0)
+PASS 3 FELT-S: test lives (normal, both-safe, home), every field and measure  (2 lands x 3, 168 values, worst difference 0.0e+00)
+PASS 3 WRONG-L: test lives (normal, both-safe, home), every field and measure  (2 lands x 3, 168 values, worst difference 0.0e+00)
+PASS 4 FELT-S: 10,000 adult steps, Python vs C++  (lives 5 / 5, poison bites 91 / 91, safe bites 99 / 99, brain max diff 5.6e-16)
+PASS 4 BLIND-L: 10,000 adult steps, Python vs C++  (lives 5 / 5, poison bites 115 / 115, safe bites 129 / 129, brain max diff 9.9e-16)
+PASS 4 WRONG-S: 10,000 adult steps, Python vs C++  (lives 4 / 4, poison bites 73 / 73, safe bites 83 / 83, brain max diff 4.4e-16)
+PASS 4 FAR-L: 10,000 adult steps, Python vs C++  (lives 4 / 4, poison bites 96 / 96, safe bites 95 / 95, brain max diff 4.4e-16)
+PASS 5 determinism: FELT-L twice  (10,000 steps, 7 lives, 118 poison bites)
+All: PASS (12/12) on mindlab-2
