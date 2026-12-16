@@ -770,7 +770,7 @@ struct Trainer {
         }
         deaths += w.dead;
     }
-    // a test life: mode 0 the brain, 1 ORACLE, 2 RANDOM (all with the reflexes); nothing learns.
+    // a test life: mode 0 the brain, 1 ORACLE, 2 RANDOM, 3 the parent script (all with the reflexes); nothing learns.
     // out: survived, t, meals, mean energy, reflex steps, reflex meals
     void test_life(int mode, double* out) {
         Oracle orc;
@@ -787,6 +787,8 @@ struct Trainer {
                 a0 = act(X, lv, w.pos, w.move_count(), &val);
             } else if (mode == 1) {
                 a0 = orc.act(w);
+            } else if (mode == 3) {
+                a0 = script();
             } else {
                 std::vector<int> valid;
                 for (int s = 0; s < w.D; ++s)

@@ -42,7 +42,7 @@ lib.gr_loss_grad.restype = _D
 NPAR = lib.gr_npar()
 KEYS = (("W0", 15), ("br", 1), ("Ws", 15), ("Wf", 15), ("Wc", 15), ("Wp", 15), ("bp", 1), ("g", 1), ("lb", 1),
         ("bs", 1), ("bm", 1), ("wv", 1), ("bv", 1))
-MODES = {"brain": 0, "oracle": 1, "random": 2}
+MODES = {"brain": 0, "oracle": 1, "random": 2, "parent": 3}
 
 
 def init_params(seed):
