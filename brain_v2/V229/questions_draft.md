@@ -36,6 +36,13 @@ within it. Childhood brains: V2-28b's (same seeds).
   to the bite (exactly l earlier). A liability with no sickness (a safe or ordinary bite) closes after 200 steps, the
   meal memory's own window (a small, late relief). All liabilities close at death.
 - With H = 0 every liability is 0 and the arm is MEM exactly (zero check).
+- **Exact order (from Gemini's engine map, `agents/results/T003.md`):** p(c) is read before the bite's own provisional
+  "not hurt" count enters the table (what the planner saw when choosing); a liability opened at step t closes at t + D
+  (its sickness) or t + 200, never on its own step; settling and the sickness's energy loss happen on the same step.
+  **Felt energy is floored at 0** (as V2-17 capped felt hunger at 1): otherwise stacked liabilities at low energy
+  could push the drive above its death value and make dying look like a gain. Liabilities are summed fresh each step
+  in a fixed order (no running total), so C++ and Python agree exactly. "Bites taken with felt energy below 150" uses
+  felt energy just before the bite.
 - Bob's drive is flat above energy 150 (s = max(0, 150 - E) / 150; drive = s^2 + f^2): a felt cost on a full Bob is not
   felt, exactly as a real sickness on a full Bob is not. The ledger moves the real harm earlier through the same body;
   it does not make it bigger. Reported: the share of bites taken with felt energy below 150.
