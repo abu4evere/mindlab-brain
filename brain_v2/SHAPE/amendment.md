@@ -47,3 +47,46 @@ before growing brains there. Nothing is grown until the creator decides (see the
 4. Machines: the clouds are free until 18 Dec, so the childhoods run there first (Oracle the 64 2D-5D jobs, Google
    the other 32 after its step-6 check finishes); anything left goes to the PC and the Uzbekistan PC. Every arm runs
    the same engine; each record names its machine.
+
+## A3 (16 Dec 2026, an independent code review while the childhoods run; no result downloaded or seen)
+
+An independent review of the engine and the scripts (a second AI, Gemini in Antigravity; `agents/tasks/T001.md`,
+`agents/results/T001.md`) found no error in the brain's maths (its own finite-difference reference of the whole
+training loop agreed to about 1e-11) and seven points. I checked each against the code. What follows changes no
+brain, no test and no primary rule; the brains are being grown, so the engine stays as frozen.
+
+1. **Training lands overlap between seeds (certain; kept, reported).** `train_land(seed, life) = 50,000,000 +
+   1000 x seed + life`, and a childhood lives more than 1,000 lives, so seed s's lives 1,001-2,000 use seed s+1's
+   lands 1-1,000 (in the same world; worlds and test lands never overlap). The brains still differ in their starting
+   weights, their random streams and when each land comes, so the seeds stay separate childhoods, but they are not
+   on fully separate lands. Reported as a limit; later studies use a stride of 100,000 or a seed sequence.
+2. **Colours are not dealt per land (certain; no effect here).** `shape1.codes` returns [6, 3, 5] on every land
+   (the colour shuffle is switched on only by BEST's configure, which SHAPE does not call). The brain sees a place
+   only through the meaning table's counts for that place's colour, and the table starts empty each life, so a
+   reshuffle is a pure relabelling and gives the same lives. The plan's words "colours dealt per land" were not
+   carried out; reported; fixed in later studies.
+3. **The minus log k of the move bias (as frozen; reported).** k counts the moves to places not remembered as walls
+   (the plan's words), while every linked move stays in the softmax; next to walls the correction is weaker, and k
+   uses what the map remembers of walls, which the brain itself has not yet learned. Kept as frozen; to be named in
+   the methods; SHAPE-1b can use the number of links instead.
+4. **`PCG64::choice` keeps 16 numbers on the stack (certain code fault; probably never reached).** An action set
+   larger than 16 (a place with 16 or more links) would write past it. Lattices reach at most 11 (5D). IRR places
+   had at most 12 links on the 4,100 lands the reviewer drew. Before the findings, the IRR training lands each seed
+   actually lived on (from its life count) are checked for 16 or more links; any seed that met one is reported.
+   Fixed (a size check) in the engine for later studies, not in the running one.
+5. **Analysis (changed now, before any data; the primaries unchanged).** `analyse_shape1.py` gains the secondaries
+   the plan names that it left out: mean energy and meals per 1,000 steps per arm and world (and ORACLE, RANDOM),
+   reflex shares for every grown-in x tested-in pair (so transfer done by the reflexes is visible), the raw survival
+   of G seeds 1-8 beside NO-PLAN (and the difference), the kept copies' 83 numbers per world (mean, sd) for "what the
+   filters learn", and the transferred-minus-native difference with the bootstrap drawn within each source world as
+   Primary 2 is (the first, pooled version is kept and printed too). A guard: a primary world whose ORACLE - RANDOM gap
+   on the test lands is 0 or less makes that primary "not testable" (the share would be undefined; before, a NaN
+   could have read as p = 0). The [95%] columns are two-sided intervals; the Holm decision uses the one-sided p's,
+   which are saved in `analysis.json`. Tested on made-up data (runs to the end).
+6. **"The kept copy" (wording).** The plan says "the kept copy from snapshots 2.4M-3.6M"; the code uses BEST's
+   actual rule (`w3k.life_hook`: the copy with the best mean lifespan over a rolling 200,000 steps, checked at every
+   life end from 2.6M to 4.0M), which is what BEST did. The plan's wording was wrong, not the code.
+7. **Small points** (no effect on these runs): no guard if a relocation finds no far place (never seen: at least 19
+   places in 5D over 100 lands); curiosity sums over a place and its links, so it grows with the number of links (as
+   in the reference world); comments and unused fields in `graph.cpp`; NO-PLAN still runs the wall lessons (they do
+   not change its actions). Noted for the engine's next version.

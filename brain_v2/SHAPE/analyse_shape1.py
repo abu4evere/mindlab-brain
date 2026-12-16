@@ -84,7 +84,8 @@ def main():
         point = np.concatenate([sh[s][t] for s in srcs]).mean()
         p2[t] = summary(draws / n, point)
         p2[t]["meaningful"] = bool(choice[t]["meaningful"])
-    testable = {1: all(p1[t]["meaningful"] for t in PRIM), 2: all(p2[t]["meaningful"] for t in PRIM)}
+    ok_gap = all(np.isfinite(gap[t]) and gap[t] > 0 for t in PRIM)      # A3: no gap -> undefined share, never YES
+    testable = {1: ok_gap and all(p1[t]["meaningful"] for t in PRIM), 2: ok_gap and all(p2[t]["meaningful"] for t in PRIM)}
     pmax = {1: max(p1[t]["p"] for t in PRIM), 2: max(p2[t]["p"] for t in PRIM)}
     order = sorted((1, 2), key=lambda i: pmax[i])
     holm = {order[0]: pmax[order[0]] <= 0.025, order[1]: pmax[order[0]] <= 0.025 and pmax[order[1]] <= 0.05}
@@ -126,10 +127,44 @@ def main():
             reflex[f"{mode}_{k}"] = {"steps": sum(x["reflex_steps"] for x in lv) / max(1, sum(x["t"] for x in lv)),
                                      "meals": sum(x["reflex_meals"] for x in lv) / max(1, sum(x["meals"] for x in lv))}
 
+    # amendment A3 (before any data): the secondaries the plan names that the first script left out
+    def body(blist, t):
+        lv = [x for b in blist for x in b["lives"][t]]
+        return {"meanE": float(np.mean([x["meanE"] for x in lv])),
+                "meals_per_1000": 1000 * sum(x["meals"] for x in lv) / max(1, sum(x["t"] for x in lv))}
+    measures = {k: {t: body(G[k], t) for t in KINDS} for k in KINDS}
+    for k in KINDS:
+        for mode in ("oracle", "random"):
+            measures[f"{mode}_{k}"] = body([{"lives": {k: scripts[k]["lives"][mode]}}], k)
+    reflex_all = {k: {t: reflex_share(G[k], t) for t in KINDS} for k in KINDS}
+    nonin_strat = {}
+    for t in PRIM:
+        nat, srcs = sh[t][t], [s for s in PRIM if s != t]
+        rng = np.random.default_rng(0)
+        tra = np.zeros(B)
+        for s in srcs:
+            x = sh[s][t]
+            tra += x[rng.integers(0, len(x), (B, len(x)))].sum(1)
+        tra /= sum(len(sh[s][t]) for s in srcs)
+        d = tra - nat[rng.integers(0, len(nat), (B, len(nat)))].mean(1)
+        lo, hi = np.percentile(d, [2.5, 97.5])
+        nonin_strat[t] = {"mean": float(np.concatenate([sh[s][t] for s in srcs]).mean() - nat.mean()),
+                          "lo": float(lo), "hi": float(hi)}
+    for t in ("2D", "5D"):
+        noplan[t]["g_survival_seeds_1_8"] = float(raw[t][t][:8].mean())
+        noplan[t]["survival_diff"] = noplan[t]["np_survival"] - noplan[t]["g_survival_seeds_1_8"]
+    filters = {}
+    for k in KINDS:
+        P = np.array([np.load(OUT / "brains" / f"G_{k}_{s}.npz")["cs"] for s in range(1, SEEDS[k] + 1)])
+        filters[k] = {"mean": P.mean(0).tolist(), "sd": P.std(0, ddof=1).tolist()}
+    nan_worlds = [t for t in KINDS if not np.isfinite(gap[t]) or gap[t] <= 0]
+
     res = {"verdict": {"primary_1": verdict[1], "primary_2": verdict[2]}, "holm": {str(k): v for k, v in holm.items()},
            "p_max": {str(k): v for k, v in pmax.items()}, "primary_1": p1, "primary_2": p2,
            "oracle": orc, "random": rnd, "gap": gap, "table": table, "transferred_minus_native": nonin,
-           "noplan_minus_g": noplan, "reflex": reflex}
+           "noplan_minus_g": noplan, "reflex": reflex,
+           "A3": {"measures": measures, "reflex_all": reflex_all, "transferred_minus_native_stratified": nonin_strat,
+                  "filters_cs": filters, "filter_layout": "graphcore.KEYS order", "worlds_with_no_gap": nan_worlds}}
     (HERE / "analysis.json").write_text(json.dumps(res, indent=1))
     L = ["# SHAPE-1 analysis (frozen script)", "",
          f"**Primary 1, lives in 2-4 dimensions: {verdict[1]}**; **Primary 2, lives untrained in another dimension: "
@@ -149,6 +184,20 @@ def main():
     L += [f"- NO-PLAN - G share, {t} (seeds 1-8): {v['mean']:+.3f} [{v['lo']:+.3f}, {v['hi']:+.3f}]" for t, v in noplan.items()]
     L += [f"- reflex share {k}: steps {v['steps']:.3f}, meals {v['meals']:.3f}" for k, v in reflex.items()]
     L += [f"- ORACLE - RANDOM on the test lands, {k}: {gap[k]:+.3f}" for k in KINDS]
+    L += ["", "## Amendment A3 secondaries (added before any data)", ""]
+    L += [f"- transferred - native share, {t}, bootstrap within each source world: {v['mean']:+.3f} "
+          f"[{v['lo']:+.3f}, {v['hi']:+.3f}]" for t, v in nonin_strat.items()]
+    L += [f"- NO-PLAN - G raw survival, {t} (seeds 1-8): {v['survival_diff']:+.3f} (NO-PLAN {v['np_survival']:.3f}, "
+          f"G {v['g_survival_seeds_1_8']:.3f})" for t, v in noplan.items()]
+    L += ["", "| grown \\ tested | " + " | ".join(KINDS) + " |", "|---" * (len(KINDS) + 1) + "|"]
+    for k in KINDS:
+        L.append(f"| {k} | " + " | ".join(f"E {measures[k][t]['meanE']:.0f}, meals {measures[k][t]['meals_per_1000']:.1f}"
+                                         f", reflex steps {reflex_all[k][t]['steps']:.2f}" for t in KINDS) + " |")
+    L += [f"- ORACLE {k}: E {measures['oracle_' + k]['meanE']:.0f}, meals per 1,000 "
+          f"{measures['oracle_' + k]['meals_per_1000']:.1f}; RANDOM {k}: E {measures['random_' + k]['meanE']:.0f}, "
+          f"meals per 1,000 {measures['random_' + k]['meals_per_1000']:.1f}" for k in KINDS]
+    if nan_worlds:
+        L.append(f"- worlds with no ORACLE - RANDOM gap on the test lands (brain share undefined): {nan_worlds}")
     (HERE / "findings_numbers.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
