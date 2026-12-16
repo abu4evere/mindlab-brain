@@ -92,3 +92,82 @@ Design").
   to differ, a confound of its own; the VOL control covers the volume question).
 - The claim narrows, as GPT says: "one architecture lives and transfers across 2D-5D lattice worlds of matched
   difficulty", and, if Primary 3 holds, "equally well in them, off the ceiling"; not "dimension has no effect".
+
+# Round 2 (16 Dec 2026; draft v2, `council_question_r2.txt`, sent as `council_question_r2_flat.txt` through the
+creator's Chrome, in the same four conversations; condensed by the assistant)
+
+## GPT: "Almost ready, but not yet frozen"
+(a) Slower regrowth tests scarcity and revisiting memory; one shared R preferred (separate R means separately
+calibrated conditions). The ORACLE band 0.60-0.90 is too wide (30 points, three times the margin): aim at 0.75 ±0.05;
+50 pilot lives give limited precision. **Biggest problem: Bob could survive 0% in all four HARD worlds and pass
+equivalence.** Pre-register a HARD competence requirement against RANDOM. ±0.10 is defensible as a practical
+threshold, but not "because ±0.05 is underpowered" (power does not decide importance).
+(b) DEG changes degree and also paths, clustering, local geometry, feature distributions (king's moves are not eight
+dimensional directions). VOL: 48 patches change foraging; **critical: a 56x56 torus has diameter 56, beyond the 30
+rounds of planning**, so VOL cannot tell volume from planning reach. Keep DEG as a diagnostic, remove VOL's causal
+reading. Eight DEG-grown childhoods would tell "cannot transfer into DEG" from "cannot learn there".
+(c) Keep all 12 pairs; max of the twelve one-sided p's is a valid intersection-union test; a pair not shown is "not
+established", not "failed".
+(d) Keep pairing across brains and lands; one rollout per brain and land (policy randomness is inside the land
+noise); define how bootstrap p's are made (including TOST); Holm on the three family p's; resample ORACLE/RANDOM on
+the same lands; freeze every "not testable" fallback; check real path lengths with walls, not only torus diameters.
+(e) Non-negotiable: the HARD competence gate (e.g. the lower bound of native HARD survival minus RANDOM above 0.20 in
+every world). Downgrade VOL.
+
+## Gemini: "not ready to freeze"
+(a) Testing an unseen R mixes competence with scarcity adaptation. A 0.60-0.90 band lets T2 sit at 0.62 and T5 at
+0.89 under one R, using up the margin: tighten to 0.70-0.80 (per-world R if needed). ±0.10 workable only if ORACLE is
+tightly matched.
+(b) **VOL's diameter 56 exceeds 30 rounds** (and 48 patches turn search into grazing); DEG's king's moves make
+triangles (4D lattices have none) and T2 weights may be out of distribution for 8 links. Fix VOL (60 rounds or a 30x30
+torus with 12 patches); replace NO-PLAN T2 with a DEG childhood arm (12 seeds).
+(c) Keep the 12-way intersection (SHAPE-1's transfers were above 0.85).
+(d) Holm valid. Percentile intervals may undercover at 16 (suggests basic or BCa); define the one-sided p as the share
+of resamples violating the bound; pre-commit that a world failing calibration leaves the others at the frozen
+thresholds, no alpha recycling.
+(e) Insist: fix VOL's diameter and narrow the HARD band to 0.70-0.80.
+
+## DeepSeek: "Not ready to freeze after the pilot yet"
+(a) HARD tests transfer into scarcity, not the trained condition; one shared R much better; ±0.10 too loose for
+"equally good" and 16 brains show it only if the true difference is near 0 (raise T4/T5 seeds or justify the margin).
+(b) DEG and VOL are bundle diagnostics, not clean separators; **a DEG childhood arm (16 seeds) is cheap** and tells
+links from places in learning; VOL childhood too costly and still confounded.
+(c) All 12 is right for the universal claim but demanding; report the worst pair.
+(d) Separate the equivalence family from the two superiority tests (Holm only within superiority); define how "not
+testable" enters Holm; report per-pair and per-land distributions.
+(e) Insist: a DEG childhood arm (16 seeds); if possible also more seeds in T4/T5.
+
+## Grok (Fast): "Not yet ready to freeze"
+(a) Shared R only if all worlds fall in the band, else per-world, pre-registered. ±0.10 still loose; prefer ±0.07, or
+energy as a secondary. (b) Partial separators only (king's moves are not 4D; 48 patches change foraging); a childhood
+arm would be stronger but costly; interpret cautiously. (c) All 12 is the honest test; report the worst pair.
+(d) Holm with the TOST p is fine; add a power simulation for the 12-way intersection and a rule for a world that misses
+the HARD band. (e) Insist: margin ±0.07 (or energy as the equivalence measure) and a power simulation.
+
+## Where they agree
+1. **VOL is broken as specified** (GPT, Gemini: diameter 56 > 30 rounds; all four: 48 patches change foraging).
+2. **A DEG childhood arm is worth its small cost** (GPT 8, Gemini 12, DeepSeek 16 seeds; Grok: stronger but costly).
+3. **The HARD ORACLE band is too wide** (GPT, Gemini: about 0.70-0.80); one shared R preferred (GPT, DeepSeek).
+4. **Keep all 12 transfer pairs** (all four; report the worst pair).
+5. **Freeze every fallback** ("not testable" in Holm, a world missing the HARD band).
+Split: the margin (GPT, Gemini: ±0.10 defensible/workable if ORACLE is tight; Grok ±0.07; DeepSeek: too loose);
+Holm with the TOST p (GPT, Gemini, Grok: fine; DeepSeek: separate family).
+
+## Power check (the assistant, from SHAPE-1's data, before v3)
+SHAPE-1's six transfer pairs among 2D-4D had 16-brain means 0.88-0.99 (spread 0.02-0.19); worst lower end about 0.80.
+Simulated: if every one of 12 pairs had mean 0.80 and spread 0.25, all 12 pass 99% of the time; at 0.70 and 0.30,
+14%; at 0.65, 0.4%. The 12-way test is passed by strong transfer and failed by modest transfer: as intended.
+
+## The assistant's reading (v3)
+- VOL dropped (no 2D torus of about 3,000 places fits inside 30 rounds of planning); the volume question becomes a named
+  limit. **DEG becomes a childhood arm** (16 seeds; about 16 core-hours) and stays a test world for every brain.
+- HARD: ORACLE band 0.70-0.80; one shared R if it puts every main world in the band, otherwise per-world R (recorded);
+  a finer menu; 100 pilot lands for this calibration.
+- **HARD competence gate (GPT):** Primary 3 counts only if, in every main world, the native brains' HARD survival
+  minus RANDOM's has a lower end above 0.20; otherwise Primary 3 reads "no competence, not testable".
+- Margin kept at ±0.10 raw survival, justified as a practical difference (one life in ten) with ORACLE matched within
+  0.10; ±0.07 reported as a secondary (Grok). Holm kept over the three family p's (three of four advisers).
+- Fallbacks frozen: a world failing its pilot rule after the next size up is "not testable"; Holm runs over the
+  testable primaries at the frozen thresholds, no recycling. One-sided p = share of resamples violating the bound
+  (percentile bootstrap, as in every Mind Lab study; intervals labelled as such).
+- Paths with walls checked in the pilot: the open graph's largest distance must be at most 30 on every land used.
