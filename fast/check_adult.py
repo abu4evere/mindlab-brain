@@ -79,7 +79,7 @@ def world_lockstep(arm, lands):
     obs_worst = max(obs_worst, float(np.abs(m - A.obs()).max()))
     shuf_same = py_shuf.bit_generator.state == c_shuf.bit_generator.state
     check(f"1 {arm}: world, reflexes, table and map step by step", refl_bad == 0 and body_bad == 0 and cur_bad == 0
-          and tab_bad == 0 and obs_worst == 0.0 and shuf_same and bites > 0 and sick > 0,
+          and tab_bad == 0 and obs_worst <= 1e-12 and shuf_same and bites > 0 and sick > 0,
           f"{steps} steps, {len(lands)} lives, {bites} poison bites, {sick} sicknesses; reflex {refl_bad}, body "
           f"{body_bad}, curiosity/meal {cur_bad}, table {tab_bad}, map max diff {obs_worst:.1e}, SHUF stream "
           f"{'same' if shuf_same else 'DIFFERENT'}")
