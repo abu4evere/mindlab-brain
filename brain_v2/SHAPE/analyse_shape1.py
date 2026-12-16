@@ -3,12 +3,12 @@
 Per brain and world: survival = the mean over its 50 test lives of "survived" (lands 920001-050); ORACLE and RANDOM
 the same from the scripts' test lives. Brain share = (brain - RANDOM) / (ORACLE - RANDOM), not clipped. A world is
 meaningful if the pilot's ORACLE - RANDOM survival is at least 0.15 (output/pilot/choice.json).
-PRIMARY 1 (lives in 2-5 dimensions): for each t in 2D, 3D, 4D, 5D, the 16 native graph-Bob (G) brains' mean brain
+PRIMARY 1 (lives in 2-4 dimensions; A2): for each t in 2D, 3D, 4D, the 16 native graph-Bob (G) brains' mean brain
 share; percentile bootstrap over brains (10,000, default_rng(0)); one-sided p = the share of resampled means <= 0.5;
-the test's p is the largest of the four (all four must hold).
-PRIMARY 2 (lives untrained in another dimension): for each target t in 2D-5D, the 48 G brains grown in the other three
-of 2D-5D, tested in t: mean brain share; bootstrap resampling 16 brains within each source world; p as above; the
-test's p is the largest of the four targets.
+the test's p is the largest of the three (all three must hold).
+PRIMARY 2 (lives untrained in another dimension; A2): for each target t in 2D-4D, the 32 G brains grown in the other
+two of 2D-4D, tested in t: mean brain share; bootstrap resampling 16 brains within each source world; p as above; the
+test's p is the largest of the three targets. 5D is reported, not tested (A2).
 Holm over the two: the smaller p <= 0.025, then the larger <= 0.05. A primary whose world is not meaningful is "not
 testable" (never YES).
 Secondaries: the 6 x 6 table (mean brain share and raw survival, sources x targets); transferred minus native share
@@ -27,7 +27,7 @@ import numpy as np
 HERE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
 OUT = HERE / "output"
 KINDS = ("1D", "2D", "3D", "4D", "5D", "IRR")
-PRIM = ("2D", "3D", "4D", "5D")
+PRIM = ("2D", "3D", "4D")                     # amendment A2: 5D failed the meaningful-world rule
 SEEDS = {"2D": 16, "3D": 16, "4D": 16, "5D": 16, "1D": 8, "IRR": 8}
 B = 10_000
 
@@ -132,7 +132,7 @@ def main():
            "noplan_minus_g": noplan, "reflex": reflex}
     (HERE / "analysis.json").write_text(json.dumps(res, indent=1))
     L = ["# SHAPE-1 analysis (frozen script)", "",
-         f"**Primary 1, lives in 2-5 dimensions: {verdict[1]}**; **Primary 2, lives untrained in another dimension: "
+         f"**Primary 1, lives in 2-4 dimensions: {verdict[1]}**; **Primary 2, lives untrained in another dimension: "
          f"{verdict[2]}** (Holm on p_max: {pmax[1]:.4f}, {pmax[2]:.4f})", "",
          "| world | ORACLE | RANDOM | P1 native share [95%] | P2 transferred share [95%] |", "|---|---|---|---|---|"]
     for t in PRIM:

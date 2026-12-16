@@ -32,3 +32,18 @@ before growing brains there. Nothing is grown until the creator decides (see the
 - Also: lattice distances are now computed once per world (`lands.py`; the same values, faster); job lists
   `jobs_oracle.txt` (the 64 primary childhoods), `jobs_google.txt` (the other 32 and the scripts); `run_shape1.sh`.
 - `analyse_shape1.py` committed now, before any brain (smoke-tested on synthetic data).
+
+## A2 (16 Dec 2026, the creator's decisions after the pilot; before any brain)
+1. **The primaries are on 2D, 3D and 4D** (the creator: "Main tests on 2D-4D"). 5D failed the frozen
+   meaningful-world rule (RANDOM survives 0.90, ORACLE - RANDOM 0.10 < 0.15: with food 1-2 links away the reflexes
+   alone keep a random walker alive). 5D is still grown (16 seeds) and tested everywhere, and reported as a finding,
+   not in the yes/no. Primary 1: native brain share lower end > 0.5 in each of 2D, 3D, 4D. Primary 2: for each target
+   in 2D-4D, the 32 brains grown in the other two of 2D-4D. The claim, if YES, becomes "2 to 4 dimensions".
+2. **1D brains are grown anyway** (the creator chose to grow them, knowing that the parent script fails there); 1D
+   stays outside the primaries and is reported.
+3. Exploratory, the creator's question (`explore_ring.py`, `output/pilot/explore_ring.json`; not study data): the 1D
+   line bent into a ring of 200: ORACLE 0.02, RANDOM 0.00, parent 0.00 (farthest place 100, mean path 50, food 22):
+   bending the line barely helps; the limit is the energy budget along a single path.
+4. Machines: the clouds are free until 18 Dec, so the childhoods run there first (Oracle the 64 2D-5D jobs, Google
+   the other 32 after its step-6 check finishes); anything left goes to the PC and the Uzbekistan PC. Every arm runs
+   the same engine; each record names its machine.
