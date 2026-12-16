@@ -1,0 +1,22 @@
+FAIL 1 NOW-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 1.1e-16, SHUF stream same)
+PASS 2 NOW-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 2}
+adult done NOW-L 3
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 1}
+adult done NOW-L 3
+PASS 3 NOW-L: 2,000 adult steps, Python vs C++  (lives 1 / 1, poison bites 27 / 27, safe bites 29 / 29, brain max diff 2.2e-16, seconds 2 / 1)
+FAIL 1 MEM-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 1.1e-16, SHUF stream same)
+PASS 2 MEM-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 2}
+adult done MEM-L 3
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 1}
+adult done MEM-L 3
+PASS 3 MEM-L: 2,000 adult steps, Python vs C++  (lives 1 / 1, poison bites 27 / 27, safe bites 29 / 29, brain max diff 1.7e-16, seconds 2 / 1)
+FAIL 1 SHUF-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 1.1e-16, SHUF stream same)
+PASS 2 SHUF-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 2}
+adult done SHUF-L 3
+{"step": 2000, "life": 1, "bites_p": 27, "bites_s": 29, "seconds": 1}
+adult done SHUF-L 3
+PASS 3 SHUF-L: 2,000 adult steps, Python vs C++  (lives 1 / 1, poison bites 27 / 27, safe bites 29 / 29, brain max diff 1.4e-16, seconds 2 / 1)
+All: FAIL (6/9) on mindlab-1.us-east4-a.c.aiiab-515203.internal
