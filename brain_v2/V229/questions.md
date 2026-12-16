@@ -1,5 +1,8 @@
-# V2-29: the delay wall: does feeling the predicted sickness now make Bob care? (DRAFT v3, not frozen)
+# V2-29: the delay wall: does feeling the predicted sickness now make Bob care? (FROZEN)
 
+
+**Frozen 16 Dec 2026 with the creator's "yes freeze it and start the build"** (draft v3). Tag `V229-frozen`; any change
+goes into `amendment.md` before the data it touches.
 History: v1 (16 Dec 2026, `questions_draft_v1.md`, after the creator's "lets shelve SHAPE-1b and go with the delay
 wall") -> the advisers' round 1 (GPT, Gemini, DeepSeek; Grok missed it: free limit; `roundtable_v229_2026-12-16.md`)
 -> v2 -> round 2 (GPT, Gemini, DeepSeek; the creator: "go with B without Grok") -> v3. Frozen only on the creator's
