@@ -1,0 +1,13 @@
+1D {'oracle': 0.0, 'random': 0.0, 'parent': 0.0} 1051 steps/s
+2D {'oracle': 1.0, 'random': 0.0, 'parent': 0.96} 1752 steps/s
+3D {'oracle': 1.0, 'random': 0.42, 'parent': 1.0} 1527 steps/s
+4D {'oracle': 1.0, 'random': 0.7, 'parent': 1.0} 1807 steps/s
+5D {'oracle': 1.0, 'random': 0.9, 'parent': 1.0} 1689 steps/s
+IRR {'oracle': 1.0, 'random': 0.0, 'parent': 0.94} 1734 steps/s
+1D {'oracle': 0.0, 'random': 0.0, 'parent': 0.0, 'meaningful': False, 'parent_ok': False, 'steps_per_second': 1050.7111369675426}
+2D {'oracle': 1.0, 'random': 0.0, 'parent': 0.96, 'meaningful': True, 'parent_ok': True, 'steps_per_second': 1751.81719588017}
+3D {'oracle': 1.0, 'random': 0.42, 'parent': 1.0, 'meaningful': True, 'parent_ok': True, 'steps_per_second': 1527.1049492163359}
+4D {'oracle': 1.0, 'random': 0.7, 'parent': 1.0, 'meaningful': True, 'parent_ok': True, 'steps_per_second': 1806.5266619529816}
+5D {'oracle': 1.0, 'random': 0.9, 'parent': 1.0, 'meaningful': False, 'parent_ok': True, 'steps_per_second': 1688.6570390264683}
+IRR {'oracle': 1.0, 'random': 0.0, 'parent': 0.94, 'meaningful': True, 'parent_ok': True, 'steps_per_second': 1733.8516129428306}
+_throughput {'childhoods': 96, 'core_hours_at_slowest': 101.5185457865397}

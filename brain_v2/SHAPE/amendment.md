@@ -20,3 +20,15 @@ of 200 places. Every other world keeps 10% walls. 1D is not in the primaries.
   largest relative difference 6.8e-8; (3) the C++ world = the independent Python reference
   (`ref_world.py`), 16,931 steps on 3 lands of each world, 26 food moves, 0 mismatches in channels, body, table,
   reflex, parent script and oracle; (4) determinism; (5) ORACLE and RANDOM run in every world.
+
+## Pilot (16 Dec 2026, the PC; before any brain; `output/pilot/`)
+Survival on the 50 pilot lands, ORACLE / RANDOM / the parent script (all with the reflexes):
+1D 0.00 / 0.00 / 0.00; 2D 1.00 / 0.00 / 0.96; 3D 1.00 / 0.42 / 1.00; 4D 1.00 / 0.70 / 1.00; 5D 1.00 / 0.90 / 1.00;
+IRR 1.00 / 0.00 / 0.94. Throughput 1,050-1,810 childhood steps per second per core (96 childhoods about 100
+core-hours at the slowest world's speed).
+By the frozen rules: **5D is not meaningful** (ORACLE - RANDOM 0.10 < 0.15), so as written both primaries would read
+"not testable"; and **in 1D the parent script fails** (0.00 < 0.5), so the plan says stop and return to the creator
+before growing brains there. Nothing is grown until the creator decides (see the creator's decision, to be recorded).
+- Also: lattice distances are now computed once per world (`lands.py`; the same values, faster); job lists
+  `jobs_oracle.txt` (the 64 primary childhoods), `jobs_google.txt` (the other 32 and the scripts); `run_shape1.sh`.
+- `analyse_shape1.py` committed now, before any brain (smoke-tested on synthetic data).

@@ -132,6 +132,7 @@ def cluster(adj, walls, centre):
 
 
 GRAPHS = {}
+DISTS = {}
 
 
 def graph(kind, rng=None):
@@ -177,7 +178,12 @@ def make_land(kind, seed):
         sched += [(t1, i), (t2, i)]
     sched.sort()
     reloc_seed = int(rng.integers(0, 2**31 - 1))
-    dist = np.stack([bfs_dist(adj, s) for s in range(P)]).astype(np.int16)     # whole graph, walls included
+    if kind != "IRR" and kind in DISTS:                                         # a lattice's distances never change
+        dist = DISTS[kind]
+    else:
+        dist = np.stack([bfs_dist(adj, s) for s in range(P)]).astype(np.int16)  # whole graph, walls included
+        if kind != "IRR":
+            DISTS[kind] = dist
     return {"kind": kind, "seed": seed, "adj": adj, "walls": walls, "shelter": shelter, "patches": patches,
             "clus": clus, "start": start, "sched": sched, "reloc_seed": reloc_seed, "dist": dist}
 

@@ -1,0 +1,38 @@
+job G 1D 1
+job G 1D 2
+job G 1D 3
+job G 1D 4
+job G 1D 5
+job G 1D 6
+job G 1D 7
+job G 1D 8
+job G IRR 1
+job G IRR 2
+job G IRR 3
+job G IRR 4
+job G IRR 5
+job G IRR 6
+job G IRR 7
+job G IRR 8
+job NP 2D 1
+job NP 2D 2
+job NP 2D 3
+job NP 2D 4
+job NP 2D 5
+job NP 2D 6
+job NP 2D 7
+job NP 2D 8
+job NP 5D 1
+job NP 5D 2
+job NP 5D 3
+job NP 5D 4
+job NP 5D 5
+job NP 5D 6
+job NP 5D 7
+job NP 5D 8
+scripts 1D
+scripts 2D
+scripts 3D
+scripts 4D
+scripts 5D
+scripts IRR
