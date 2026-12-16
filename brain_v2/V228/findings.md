@@ -31,3 +31,11 @@ map (V2-21's reader) to see whether "hurts" enters his planning at all.
 
 ## Limits
 H = 30 energy-neutral (the frozen pilot rule's pick); one poison, one safe food; Bob alone; the credit rule is written.
+
+## From the inside (post-hoc read, the creator's request after the findings; `read_hurt.py`, `read_hurt_output.txt`)
+How much "hurts" (map channel 6) pulls each brain's wanting (half-hungry Bob), against the food channel's pull (about +0.75):
+V2-27's HURT brains −0.58 (16/16 below 0); V2-28 MEM −0.06 (D 14) and −0.03 (D 42) (15/16 below 0); SHUF −0.02, −0.01;
+NOW +0.03, +0.00. **The meal-memory brains point the right way in almost every seed, but about ten to twenty times more
+weakly than when harm was immediate and real**: with the poison's table value near 0.4, its push away (about −0.02) is
+lost against the food pull (+0.75). This matches the reading above: with an energy-neutral poison, learning gave "hurts"
+almost no weight.
