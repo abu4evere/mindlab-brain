@@ -1,0 +1,4 @@
+start 2026-12-16 08:14:19
+/usr/bin/g++ -O3 -march=native -ffp-contract=off -std=c++17 -shared -fPIC -o /home/ubuntu/mindlab/fast/libbobcore.so /home/ubuntu/mindlab/fast/adult.cpp /home/ubuntu/mindlab/fast/bobcore.cpp /home/ubuntu/mindlab/fast/graph.cpp /home/ubuntu/mindlab/fast/life.cpp
+built /home/ubuntu/mindlab/fast/libbobcore.so
+checks passed 2026-12-16 08:15:17

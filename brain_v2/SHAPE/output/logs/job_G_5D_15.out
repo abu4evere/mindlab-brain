@@ -1,0 +1,15 @@
+{"step": 300000, "life": 100, "t": 3000, "updates": 4700, "copy": 75000, "y": 4496, "replay": 6400, "seconds": 432}
+{"step": 600000, "life": 200, "t": 3000, "updates": 9400, "copy": 150000, "y": 10204, "replay": 12800, "seconds": 876}
+{"step": 898528, "life": 300, "t": 3000, "updates": 14077, "copy": 224632, "y": 16226, "replay": 19200, "seconds": 1322}
+{"step": 1198528, "life": 400, "t": 3000, "updates": 18777, "copy": 299632, "y": 22554, "replay": 25600, "seconds": 1783}
+{"step": 1498528, "life": 500, "t": 3000, "updates": 23477, "copy": 374632, "y": 28756, "replay": 32000, "seconds": 2248}
+{"step": 1798528, "life": 600, "t": 3000, "updates": 28177, "copy": 449632, "y": 35617, "replay": 38400, "seconds": 2719}
+{"step": 2098528, "life": 700, "t": 3000, "updates": 32877, "copy": 524632, "y": 42311, "replay": 44800, "seconds": 3188}
+{"step": 2398528, "life": 800, "t": 3000, "updates": 37577, "copy": 599632, "y": 48577, "replay": 51200, "seconds": 3654}
+{"step": 2696303, "life": 900, "t": 3000, "updates": 42243, "copy": 600000, "y": 54116, "replay": 57600, "seconds": 4055}
+{"step": 2988353, "life": 1000, "t": 3000, "updates": 46820, "copy": 600000, "y": 61386, "replay": 63808, "seconds": 4454}
+{"step": 3273146, "life": 1100, "t": 3000, "updates": 51285, "copy": 600000, "y": 68936, "replay": 69952, "seconds": 4862}
+{"step": 3562835, "life": 1200, "t": 3000, "updates": 55824, "copy": 600000, "y": 76292, "replay": 76177, "seconds": 5268}
+{"step": 3855233, "life": 1300, "t": 352, "updates": 60407, "copy": 600000, "y": 84136, "replay": 82385, "seconds": 5683}
+{"step": 4000000, "life": 1350, "t": 393, "updates": 62676, "copy": 600000, "y": 87968, "replay": 85491, "seconds": 5883}
+job done G 5D 15

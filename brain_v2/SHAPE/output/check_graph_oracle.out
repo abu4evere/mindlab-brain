@@ -1,0 +1,6 @@
+PASS  1 graph value iteration = grid planner on a 15 x 15 lattice  5 random maps; largest difference: values 0.0e+00, q 0.0e+00
+PASS  2 backprop = finite differences (every world, planning and NO-PLAN)  12 cases x 83 numbers; largest relative difference 6.8e-08
+PASS  3 the C++ graph world = the Python reference, step by step  16931 steps on 3 lands x 6 worlds, food moves 26; mismatches {'obs': 0, 'state': 0, 'table': 0, 'reflex': 0, 'script': 0, 'oracle': 0, 'cur': 0}
+PASS  4 determinism: a 3,000-step 3D childhood twice  
+PASS  5 ORACLE and RANDOM test lives run in every world (5 pilot lands each)  1D oracle 0.00 random 0.00; 2D oracle 1.00 random 0.00; 3D oracle 1.00 random 0.20; 4D oracle 1.00 random 0.40; 5D oracle 1.00 random 0.80; IRR oracle 1.00 random 0.00
+All: PASS (5/5) on mindlab-2
