@@ -1,5 +1,9 @@
-# V2-29b: a "what and when" memory for the delay wall (DRAFT v2, not frozen)
+# V2-29b: a "what and when" memory for the delay wall (FROZEN)
 
+
+**Frozen 16 Dec 2026 with the creator's "yes"** (draft v2; stage 1 already run and passed, as the plan's stopping
+rule required: `output/stage1/score.md`). Tag `V229b-frozen`; any change goes into `amendment.md` before the data it
+touches.
 History: v1 (16 Dec 2026, `questions_draft_v1.md`, after the creator's "lets give Bob that richer memory for the delay
 wall") -> the advisers' round 1 (GPT, Gemini, DeepSeek, Grok; `roundtable_v229b_2026-12-16.md`: all four found v1's
 suspicion rule flawed) -> v2 (the creator: "yes"). Frozen only on the creator's yes.
