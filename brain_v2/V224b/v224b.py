@@ -18,6 +18,9 @@ MIND = HERE.parents[1]
 sys.path.insert(0, str(MIND / "brain_v2" / "V224"))
 import v224  # noqa: E402  (V2-24's world, levels, tests; it sets torch to one thread)
 from v224 import np, torch, v215, W, levels, E_SET, D_MAX, FRESH, HOME_LANDS  # noqa: E402
+import os  # noqa: E402
+if os.environ.get("V224B_THREADS"):          # amendment A1c: more torch threads per job on the clouds (speed only)
+    torch.set_num_threads(int(os.environ["V224B_THREADS"]))
 import gymnasium as gym  # noqa: E402
 from sb3_contrib import RecurrentPPO  # noqa: E402
 from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402

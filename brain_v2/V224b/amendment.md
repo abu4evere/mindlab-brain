@@ -38,3 +38,17 @@ were started again at 00:52 local by someone at the PC. Nothing had been saved; 
 the same. The 18-minute-old jobs were stopped and all 8 seeds started again from zero at about 15:12 EST, 16 Dec.
 Expected: the first home check (4M) about 38 hours later (~05:00 EST 18 Dec) if the power holds; each cut now costs at
 most about an hour.
+
+## A1c (16 Dec 2026, 17:50 EST): speed: fewer jobs per machine, seeds 5-8 to the clouds for their last day
+A timing run on the Uzbekistan PC under load: 2,048 steps took 246 s with 8 jobs running (about 120 ms per step),
+against 42 s alone earlier (about 20 ms per step). The 8 jobs choke each other on memory (each carries a 3.3-million-
+number network and its optimiser; the PC has 6 cores and 16 GB); 8 at once gave little more total progress than 2-3.
+The earlier "34 ms per step" was an estimate never checked against real progress (the first version printed nothing
+before 4M). Changes (no result exists; the plan, the agent and the analysis are unchanged):
+- The Uzbekistan PC runs seeds 1-4 only (4 jobs at once); its restart file now starts seeds 1-4.
+- Seeds 5-8 were stopped there (about 2.5 hours in, before any copy) and start again from zero on the clouds when
+  V2-29 has finished there (Oracle: 5-7; Google: 8), with more torch threads per job (`V224B_THREADS`; speed only:
+  thread count changes floating-point order, as a machine change does). Their safety copies are fetched to the PC
+  every hour; when the clouds stop (18 Dec), seeds 5-8 resume on the Uzbekistan PC from their last copies (recorded as
+  resumes, as in A1).
+- Every job's machine is recorded (as before).
