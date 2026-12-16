@@ -54,4 +54,6 @@ Python's built-in sum() of floats (Neumaier's compensated sum since 3.12) is cop
 Not ported: V2-26's demonstrators and V2-27's hazard patches (poison that feeds nothing, traps, the adaptive body).
 Speed on the PC: adult training 30k steps Python (C++ planner) 16-17 s vs 6 s (about 2.7x); test lives about 5x;
 a V2-28-size job (1M steps and 200 test lives) about 11-12 min -> about 4 min. Long runs will part by rounding, as
-between machines (step 2): a statistical check like steps 4 and 5 is drafted in `S6/questions_draft.md`.
+between machines (step 2). The statistical check (`S6/`, tag CPP6-done; blind recompute matches): V2-28b repeated in C++
+gives SAME RESULTS (poison bites C++ - Python MEM-L -0.02 [-0.10, +0.06], NOW-L -0.17 [-0.60, +0.16]), the same verdicts,
+and 61 of 96 runs bit-identical. The engine may be used for hurt and poison studies.
