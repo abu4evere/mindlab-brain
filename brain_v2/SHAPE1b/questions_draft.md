@@ -1,5 +1,10 @@
-# SHAPE-1b: one brain, worlds of 2 to 5 dimensions made equally hard (DRAFT v3, not frozen)
+# SHAPE-1b: one brain, worlds of 2 to 5 dimensions made equally hard (DRAFT v3, SHELVED)
 
+
+**SHELVED 16 Dec 2026 (the creator):** "I am feeling like our SHAPE experiment is not for our mission but more for
+papers"; no result of SHAPE-1b would change what is built next. Kept ready (advisers' rounds 1-2 done, v3 not frozen)
+for when Paper 2 or a reviewer needs it, or free compute appears. The PC time goes to the delay wall (V2-28b's open
+problem).
 History: v1 -> the advisers' round 1 -> v2 -> round 2 (GPT, Gemini, DeepSeek, Grok; `roundtable_shape1b_2026-12-16.md`)
 -> v3 (16 Dec 2026). Frozen only on the creator's yes. Paper 2's "any dimension" evidence.
 
