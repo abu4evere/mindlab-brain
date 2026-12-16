@@ -1,0 +1,11 @@
+{"step": 136110, "life": 50, "bites_p": 1669, "bites_s": 1882, "seconds": 254}
+{"step": 271148, "life": 100, "bites_p": 3243, "bites_s": 3601, "seconds": 506}
+{"step": 398965, "life": 150, "bites_p": 4580, "bites_s": 5040, "seconds": 744}
+{"step": 540819, "life": 200, "bites_p": 6115, "bites_s": 6750, "seconds": 1007}
+{"step": 682725, "life": 250, "bites_p": 7586, "bites_s": 8419, "seconds": 1271}
+{"step": 821561, "life": 300, "bites_p": 9074, "bites_s": 10042, "seconds": 1525}
+{"step": 965710, "life": 350, "bites_p": 10654, "bites_s": 11753, "seconds": 1789}
+{"step": 1000000, "life": 363, "bites_p": 10978, "bites_s": 12145, "seconds": 1852}
+adult done SHUF-S 15
+test SHUF-S 15
+job done SHUF-S 15

@@ -1,0 +1,11 @@
+{"step": 150000, "life": 50, "bites_p": 1571, "bites_s": 1704, "seconds": 275}
+{"step": 297243, "life": 100, "bites_p": 3093, "bites_s": 3380, "seconds": 546}
+{"step": 441822, "life": 150, "bites_p": 4535, "bites_s": 5066, "seconds": 811}
+{"step": 580349, "life": 200, "bites_p": 5802, "bites_s": 6659, "seconds": 1064}
+{"step": 721938, "life": 250, "bites_p": 7170, "bites_s": 8362, "seconds": 1325}
+{"step": 863766, "life": 300, "bites_p": 8429, "bites_s": 10100, "seconds": 1498}
+{"step": 993860, "life": 350, "bites_p": 9683, "bites_s": 11749, "seconds": 1641}
+{"step": 1000000, "life": 353, "bites_p": 9745, "bites_s": 11832, "seconds": 1648}
+adult done MEM-S 16
+test MEM-S 16
+job done MEM-S 16
