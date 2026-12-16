@@ -52,3 +52,10 @@ before 4M). Changes (no result exists; the plan, the agent and the analysis are 
   every hour; when the clouds stop (18 Dec), seeds 5-8 resume on the Uzbekistan PC from their last copies (recorded as
   resumes, as in A1).
 - Every job's machine is recorded (as before).
+
+## A1d (16 Dec 2026, 18:50 EST): seeds 3-4 to the creator's PC
+The creator: "if you need it u can use this pc bro". Seeds 3 and 4 were stopped on the Uzbekistan PC (about an hour
+after their first copy at 100,096 steps) and resumed from that copy on the creator's PC (Intel i3-1315U, 6 cores; 2 jobs,
+1 thread each, below-normal priority so the creator's own work comes first; recorded as resumes). The Uzbekistan PC now
+runs seeds 1-2 only (its restart file too). Placement: seeds 1-2 Uzbekistan PC, 3-4 the creator's PC, 5-7 Oracle,
+8 Google; when the clouds stop, 5-8 resume from their fetched copies.
