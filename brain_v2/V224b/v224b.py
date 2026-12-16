@@ -28,6 +28,7 @@ OBS = 6 * N * N + 4
 N_PARAMS = 3_342_982
 DEFAULTS = {"learning_rate": 0.0003, "n_steps": 128, "batch_size": 128, "n_epochs": 10, "gamma": 0.99,
             "gae_lambda": 0.95, "ent_coef": 0.0, "vf_coef": 0.5, "max_grad_norm": 0.5}
+SAVE = 500_000          # amendment A1: a safety copy of the home phase every 500,000 steps (the PC lost power on 16 Dec)
 
 
 def machine():
@@ -130,12 +131,40 @@ def home(seed, g, first=4_000_000, step=1_000_000, last=10_000_000, lands=None):
     model = make(env, g, 3000 + seed)
     w = Watch()
     log, t0, target = [], time.time(), first
+    # amendment A1: a safety copy every SAVE steps in two alternating slots (brain + notes, matched by step count);
+    # after a crash the job goes on from the newest matching copy (a new life on the next land)
+    def slot(i):
+        return OUT / f"{arm(g)}_home_{seed}_part{i}.zip", OUT / f"{arm(g)}_home_{seed}_part{i}.json"
+    resumed, best = [], None
+    for i in (0, 1):
+        z, j = slot(i)
+        if z.exists() and j.exists():
+            st, m = json.loads(j.read_text()), RecurrentPPO.load(z, env=env)
+            if m.num_timesteps == st["steps"] and (best is None or st["steps"] > best[0]["steps"]):
+                best = (st, m)
+    if best is not None:
+        st, model = best
+        env.life, w.ent, log, target, resumed = st["life"], st["entropy"], st["log"], st["target"], st["resumed"]
+        env.deaths, env.steps, env.overrides = st["deaths"], st["env_steps"], st["overrides"]
+        resumed.append({"steps": int(model.num_timesteps), "at": time.strftime("%Y-%m-%d %H:%M:%S")})
+        print(json.dumps({"resumed_at": int(model.num_timesteps)}), flush=True)
     fresh0 = v224.FRESH
     if lands is not None:
         v224.FRESH = lands
+
+    def learn_to(n):
+        while model.num_timesteps < n:
+            model.learn(min(n, (model.num_timesteps // SAVE + 1) * SAVE) - model.num_timesteps, callback=w,
+                        reset_num_timesteps=False)
+            z, j = slot(model.num_timesteps // SAVE % 2)
+            model.save(z)
+            j.write_text(json.dumps({"steps": int(model.num_timesteps), "life": env.life, "deaths": env.deaths,
+                                     "env_steps": env.steps, "overrides": env.overrides, "entropy": w.ent,
+                                     "log": log, "target": target, "resumed": resumed}))
+            print(json.dumps({"steps": int(model.num_timesteps), "seconds": round(time.time() - t0)}), flush=True)
     try:
         while True:
-            model.learn(target - model.num_timesteps, callback=w, reset_num_timesteps=False)
+            learn_to(target)
             surv, mE = home_survival(model)
             log.append({"steps": int(model.num_timesteps), "home_survival": surv, "meanE": mE, "lives": env.life,
                         "deaths": env.deaths, "override_rate": env.overrides / max(1, env.steps),
@@ -149,7 +178,7 @@ def home(seed, g, first=4_000_000, step=1_000_000, last=10_000_000, lands=None):
         v224.FRESH = fresh0
     model.save(path)
     (OUT / f"{arm(g)}_home_{seed}.json").write_text(json.dumps({"log": log, "reached": surv >= 0.9, "machine": machine(),
-                                                                "entropy": w.ent}))
+                                                                "entropy": w.ent, "resumed": resumed}))
 
 
 def season(seed, g, world, step=1_000_000, last=5_000_000):
