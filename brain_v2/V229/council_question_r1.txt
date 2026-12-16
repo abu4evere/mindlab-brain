@@ -1,0 +1,14 @@
+You are one of four independent advisers to a small, independent artificial-life research project. Be critical and specific; say what is wrong or missing before what is good. Under 700 words.
+
+Background. "Bob" is a small learning agent (a 281-number brain: value-iteration planning over a remembered 15x15 map, an actor-critic learner with discount 0.97, written reflexes for sleep and hunger, and a meaning table that learns what each colour does: blocked, fed, rested, hurt). Previous pre-registered studies: when a POISON food hurts Bob AT ONCE (V2-27), the learned "hurt" channel works and he avoids it. When the poison's harm comes 14 or 42 steps AFTER the bite (V2-28, and V2-28b where a bite is a net energy loss of 20 and survival drops from 0.99 to 0.90-0.94), a fading memory of recent meals blames the right colour (the table "knows": hurt 0.44 vs 0.13 at delay 14), the planner sees that blame as a map channel, and still Bob eats the poison exactly as often as the safe food. A post hoc count showed the brain, not a reflex, chooses those bites. Reading: knowing is there, caring is not; the delay starves the reward learning. In an earlier winter study, "looking further ahead" did not help but "a forecast felt now" did (the forecast of hunger counted in the reward drive).
+
+The proposed study (V2-29, draft below) adds FELT: a felt-sickness store S; at each bite of colour c, S += p(c) x H (p = the table's current hurt for c, H = 50 the sickness size); S fades x 0.98 per step (the meal memory's fade); at each real sickness S = max(0, S - H); the reward drive is computed on E - S instead of energy E, so the predicted pain arrives at the bite and is used up when the real sickness comes. Arms: MEM (baseline), FELT, FELT-SHUF (felt store driven by a table with shuffled blame), FAR (no felt store, discount 0.99). Two delays, 16 seeds, 128 jobs. Primary: poison bites per 1,000 steps, FELT - MEM, at each delay, Holm; guard on safe bites.
+
+Questions:
+1. Is FELT a fair test of "a felt prediction bridges the delay", or does it build the answer in (it is close to giving immediate harm)? What would make the result informative rather than trivial?
+2. Is the felt rule well specified (size p x H, fade 0.98, used up at sickness)? Any double counting, reward-hacking path (e.g. Bob learning to keep p low by avoiding learning, or to eat when S is already used up), or interaction with the shuffled control that would mislead?
+3. Are the controls right? Is FELT-SHUF the right "any felt cost" control, and is FAR (discount 0.99) the right "look further" competitor? What is missing (e.g. a felt cost of the right size but blind to colour; eligibility traces; a learned rather than written link)?
+4. Primary, guard and analysis: anything wrong? Is one adult phase of 1M steps enough for the reward learning to show?
+5. What single change would you insist on before freezing?
+
+The draft follows.
