@@ -1,0 +1,8 @@
+PASS  1 H = 0: NOW-L = MEM-L = SHUF-L after 3,000 adult steps  
+PASS  2 sickness strikes exactly D steps after a poison bite, and only then  bites 24, sicknesses 21
+PASS  3 MEM: split by trace weight, per-bite dilution, 200-step cap  P 0.450 S 0.550
+PASS  4 SHUF: blame only on colours already bitten  blamed [3, 4]
+PASS  5 determinism: MEM-L seed 2, 2,500 steps twice  
+PASS  6 each sickness costs exactly H = 45, only when due  sicknesses 57
+PASS  7 adult lands 87,000,000 + 1,000 seed + life  
+All: PASS (7/7)
