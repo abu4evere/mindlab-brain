@@ -38,12 +38,14 @@ lib.ad_felt_E.argtypes = [_P]
 lib.ad_felt_E.restype = _D
 lib.ad_ledger_n.argtypes = [_P]
 lib.ad_ledger_n.restype = _I
+lib.ad_haz_gap.argtypes = [_P, _I]
+lib.ad_haz_gap.restype = _I
 N, NC = 15, 6
-RULES = {"NOW": 0, "MEM": 1, "SHUF": 2}
+RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
 V229_KEYS = ("liab_poison", "n_poison", "liab_safe", "n_safe", "liab_ord", "n_ord", "bites_low", "bites_all",
              "neg_steps", "steps", "hurt_p_at_bites", "hurt_s_at_bites", "n_new_bites", "opp_p", "took_p", "opp_s",
-             "took_s", "liab_step_sum")
+             "took_s", "liab_step_sum", "sep_at_bites", "hurt_o_at_bites")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -130,6 +132,9 @@ class Adult:
 
     def ledger_n(self):
         return lib.ad_ledger_n(self.h)
+
+    def haz_gap(self, c):
+        return lib.ad_haz_gap(self.h, int(c))
 
     def set_bumps(self, on):
         lib.ad_set_bumps(self.h, int(on))

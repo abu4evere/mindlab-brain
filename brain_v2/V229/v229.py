@@ -43,7 +43,7 @@ CURVE = 100_000                                  # learning-curve points every 1
 class FeltWorld(v228.SickWorld):
     def __init__(self, land, R):
         self.ledger = []                         # (closing step, amount), in the order opened
-        self.vst = [0.0] * 18
+        self.vst = [0.0] * 20
         super().__init__(land, R)
 
     def open_liab(self):
@@ -91,9 +91,12 @@ class FeltWorld(v228.SickWorld):
             v[6] += fe0 < W.E_SET
             v[7] += 1.0
             if on in self.poison_cells or on in self.safe_cells:
-                v[10] += self.hurt_of(self.c_poison)
-                v[11] += self.hurt_of(self.c_safe)
+                hp, hs, ho = self.hurt_of(self.c_poison), self.hurt_of(self.c_safe), self.hurt_of(self.c_ord())
+                v[10] += hp
+                v[11] += hs
                 v[12] += 1.0
+                v[18] += hp - max(hs, ho)
+                v[19] += ho
             if l_ > 0.0:
                 self.ledger.append((self.t + S["D"], l_))
             if on in self.poison_cells:

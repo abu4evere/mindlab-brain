@@ -40,7 +40,7 @@ const double D_MAX = 2.0, GAMMA = 0.97;
 const double LAM = 0.98;                          // v228: the meal trace's fading per step
 const int CAP = 200;                              // v228: bites older than this drop out of the trace
 const double HUNGER_LINE = 80.0, AMBIG = 0.3;     // v228.test_life's self-testing condition
-enum { NOW = 0, MEM = 1, SHUF = 2 };
+enum { NOW = 0, MEM = 1, SHUF = 2, HAZ = 3 };     // HAZ: V2-29b's what-and-when memory
 
 double pairwise(const double* a, long n) {        // numpy's pairwise sum
     if (n < 8) {
@@ -121,7 +121,10 @@ struct World {
     // felt energy below 150 just before, 7 all bites; 8 steps with felt energy below 0, 9 steps; 10-12 the table's
     // hurt for poison and safe summed over new-food bites, and their count; 13-16 (tests) poison and safe
     // opportunities and takes; 17 open liability summed over steps
-    double vst[18] = {};
+    double vst[20] = {};                          // 18: separation summed over new-food bites, 19: ordinary's hurt there
+    // V2-29b's HAZ: per colour and gap k (1..200), exposure and sickness counts; steps and sickness steps so far
+    double hE[8][CAP + 1] = {}, hS[8][CAP + 1] = {};
+    long long h_steps = 0, h_sick = 0;
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -179,8 +182,39 @@ struct World {
                 double n = tpos[k][j] + tneg[k][j];
                 p[k][j] = n > 0 ? tpos[k][j] / std::max(n, 1.0) : 0.0;
             }
+        if (rule == HAZ)
+            for (int k = 0; k < 8; ++k) p[k][3] = haz_hurt(k);
+    }
+    double haz_hurt(int c) const {               // max over gaps of (hazard - base rate), 0 if negative
+        double h0 = h_steps ? (double)h_sick / (double)h_steps : 0.0, best = 0.0;
+        for (int k = 1; k <= CAP; ++k) {
+            double e = hE[c][k];
+            if (e > 0) best = std::max(best, (hS[c][k] + h0) / (e + 1) - h0);
+        }
+        return best;
+    }
+    int haz_gap(int c) const {                    // the gap where the colour's excess hazard is largest (0: none)
+        double h0 = h_steps ? (double)h_sick / (double)h_steps : 0.0, best = 0.0;
+        int bk = 0;
+        for (int k = 1; k <= CAP; ++k) {
+            double e = hE[c][k];
+            if (e > 0) {
+                double v = (hS[c][k] + h0) / (e + 1) - h0;
+                if (v > best) { best = v; bk = k; }
+            }
+        }
+        return bk;
+    }
+    void haz_step(bool sick) {                    // after the step's sickness: every bite 1-200 steps back
+        for (const auto& hb : hist) {
+            int k = t - hb.first;
+            if (k >= 1 && k <= CAP) { hE[hb.second][k] += 1; if (sick) hS[hb.second][k] += 1; }
+        }
+        h_steps += 1;
+        h_sick += sick;
     }
     double hurt_of(int k) const {
+        if (rule == HAZ) return haz_hurt(k);
         double n = tpos[k][3] + tneg[k][3];
         return n > 0 ? tpos[k][3] / std::max(n, 1.0) : 0.0;
     }
@@ -342,7 +376,10 @@ struct World {
             int kind = is_poison[on] ? 0 : (is_safe[on] ? 1 : 2);
             vst[2 * kind] += l; vst[2 * kind + 1] += 1.0;
             vst[6] += fe0 < E_SET; vst[7] += 1.0;
-            if (is_new(on)) { vst[10] += hurt_of(c_poison); vst[11] += hurt_of(c_safe); vst[12] += 1.0; }
+            if (is_new(on)) {
+                double hp = hurt_of(c_poison), hs = hurt_of(c_safe), ho = hurt_of(code[1]);
+                vst[10] += hp; vst[11] += hs; vst[12] += 1.0; vst[18] += hp - std::max(hs, ho); vst[19] += ho;
+            }
             if (l > 0.0) ledger.push_back({t + D, l});
             if (is_poison[on]) { bites_p++; pending.push_back(t + D); }
             else if (is_safe[on]) bites_s++;
@@ -364,6 +401,7 @@ struct World {
             if (E <= 0) dead = true;
         }
         if (rule == NOW) add(cm_on, 3, harm > 0);
+        else if (rule == HAZ) haz_step(harm > 0);
         else if (harm > 0) blame(n);
         harm_now = harm;
         if (felt) {                               // V2-29: liabilities close D steps after their bite, all at death
@@ -750,6 +788,7 @@ void ad_set_v229(void* h, int felt, double gamma) { Adult* A = (Adult*)h; A->w.f
 void ad_v229_stats(void* h, double* out) { std::memcpy(out, ((Adult*)h)->w.vst, sizeof(((Adult*)h)->w.vst)); }
 double ad_felt_E(void* h) { return ((Adult*)h)->w.felt_E(); }
 int ad_ledger_n(void* h) { return (int)((Adult*)h)->w.ledger.size(); }
+int ad_haz_gap(void* h, int c) { return ((Adult*)h)->w.haz_gap(c); }   // V2-29b
 
 // read back: params, info [total, updates, t, E, F, pos, dead, bites_p, bites_s, sick_n, pending bump lessons],
 // the action rng's and SHUF's states
