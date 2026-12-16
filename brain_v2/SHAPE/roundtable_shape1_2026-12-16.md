@@ -109,3 +109,34 @@ baseline with the same inputs and reflexes but no value iteration**, to isolate 
 6. The claim must be narrow: "this embodied architecture lives across a family of graph worlds", not "any dimension".
 They differ on the single most important change: GPT, **transfer between dimensions as the central test**; Gemini, a
 **distance-matched control and a no-planning baseline**.
+
+# Round 2 (16 Dec 2026; plan v2, `council_question_r2.txt`; sent through the creator's Chrome)
+
+## DeepSeek (final answer, as received; its visible thinking left out)
+(a) Transfer ratio: defined but not fair as a primary. If the native mean share is <= 0 the ratio is undefined or
+negative; a mean of 12 ratios is dominated by small denominators; it ignores uncertainty in the target-native
+denominator; and 0.5 is weaker than primary 1 (native 0.8 -> transferred only > 0.4). Change to a ratio of mean shares,
+or better an absolute retention / non-inferiority test: transferred mean share > 0.5 and the lower CI of (transferred
+- native) above a predeclared margin, e.g. -0.10. Bootstrap source and target brains jointly; predefine handling of
+non-positive denominators; report each target separately.
+(b) Set B not sound as stated; acceptable only as a toleranced secondary: matching the mean path length does not match
+the distance distribution, nearest-food distance, degree, diameter, bottlenecks or boundaries; scaling food changes
+patch counts and may make "move >= 5 links away" impossible; "smallest box that reaches" overshoots. Predeclare
+tolerances (mean and upper-quantile path length, nearest-food distance, degree, diameter within 10-20%) and check that
+relocation is feasible; if no size fits, report failure.
+(c) Still missing: power / sample-size reasoning for 16 seeds and 50 lives; ORACLE may not exceed RANDOM (share
+undefined); test-world generation and world-level variance; a rule for negative shares; multiplicity for secondaries;
+NO-PLAN / MEAN / DEEP comparability under the same childhood; "without retraining" should be equivalence /
+non-inferiority, not ratio > 0.5.
+(d) Probably too big: 156 x 4M = 624M steps; 30 rounds over ~200 places ~ 3.7e12 node updates plus DEEP and backprop.
+Benchmark first. Cut first: DEEP, GRID, MEAN-only, then set B / 1D / irregular; keep 2D-5D graph-Bob and one NO-PLAN.
+(e) Not ready to freeze: fix the transfer primary, set-B tolerances, power / oracle / negative-share rules, run a
+24-hour benchmark, then cut arms to fit.
+
+## Grok (Fast; first part only, read before the session stopped)
+(a) Clear and one-sided but not fully fair: a weak native denominator inflates ratios; ordered pairs are averaged
+without weighting or reciprocity. Change: geometric mean of the 12 ratios, or the fraction of pairs above 0.5, or a
+direct test that the transferred share stays > 0.5 in absolute terms on every target; keep the native denominator as a
+secondary diagnostic. (b) Matching mean path length and scaling food is "a reasonable first..." [rest not yet read]
+
+## Still to read: Grok's full answer (Chrome tab), ChatGPT's (sent, answering), Gemini's (sent).
