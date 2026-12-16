@@ -32,8 +32,18 @@ lib.ad_world_step.restype = _D
 lib.ad_reflex.argtypes = [_P, _I]
 lib.ad_reflex.restype = _I
 lib.ad_table.argtypes = [_P, _P, _P]
+lib.ad_set_v229.argtypes = [_P, _I, _D]
+lib.ad_v229_stats.argtypes = [_P, _P]
+lib.ad_felt_E.argtypes = [_P]
+lib.ad_felt_E.restype = _D
+lib.ad_ledger_n.argtypes = [_P]
+lib.ad_ledger_n.restype = _I
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2}
+FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
+V229_KEYS = ("liab_poison", "n_poison", "liab_safe", "n_safe", "liab_ord", "n_ord", "bites_low", "bites_all",
+             "neg_steps", "steps", "hurt_p_at_bites", "hurt_s_at_bites", "n_new_bites", "opp_p", "took_p", "opp_s",
+             "took_s", "liab_step_sum")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -105,6 +115,21 @@ class Adult:
         self.shuf = g
         st = state_in(g)
         lib.ad_set_shuf(self.h, st.ctypes.data)
+
+    def set_v229(self, felt="NONE", gamma=0.97):
+        """V2-29: the felt ledger's mode and the A2C discount (kept across lives)."""
+        lib.ad_set_v229(self.h, FELTS[felt], float(gamma))
+
+    def v229_stats(self):
+        o = np.empty(len(V229_KEYS))
+        lib.ad_v229_stats(self.h, o.ctypes.data)
+        return dict(zip(V229_KEYS, o.tolist()))
+
+    def felt_E(self):
+        return lib.ad_felt_E(self.h)
+
+    def ledger_n(self):
+        return lib.ad_ledger_n(self.h)
 
     def set_bumps(self, on):
         lib.ad_set_bumps(self.h, int(on))

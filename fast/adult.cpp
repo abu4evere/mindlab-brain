@@ -113,6 +113,15 @@ struct World {
     std::vector<std::pair<int, int>> hist;        // (step, colour) of every bite this life (MEM and SHUF)
     int bites_p, bites_s, sick_n, first_sick, first_new;
     double harm_now;
+    // V2-29: the felt-sickness ledger (felt 0 none, 1 FELT, 2 BLIND, 3 WRONG); every liability closes D steps after
+    // its bite; the drive and the brain's energy input use felt energy E - (open liabilities)
+    int felt = 0;
+    std::vector<std::pair<int, double>> ledger;   // (closing step, amount), in the order opened
+    // V2-29 measures for the life: 0-1 liability sum / count at poison bites, 2-3 safe, 4-5 ordinary; 6 bites with
+    // felt energy below 150 just before, 7 all bites; 8 steps with felt energy below 0, 9 steps; 10-12 the table's
+    // hurt for poison and safe summed over new-food bites, and their count; 13-16 (tests) poison and safe
+    // opportunities and takes; 17 open liability summed over steps
+    double vst[18] = {};
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -153,6 +162,16 @@ struct World {
     double f_def() const { return std::min(F, F_CAP) / F_CAP; }
     double drive() const { double s = s_def(), f = f_def(); return s * s + f * f; }
     bool done() const { return dead || t >= LIFE; }
+    double open_liab() const {                    // summed fresh in the order opened (Python's sum of the list)
+        if (ledger.empty()) return 0.0;
+        std::vector<double> a;
+        a.reserve(ledger.size());
+        for (const auto& e : ledger) a.push_back(e.second);
+        return py_sum(a.data(), (int)a.size());
+    }
+    double felt_E() const { return felt ? E - open_liab() : E; }
+    double s_felt() const { return std::max(0.0, E_SET - felt_E()) / E_SET; }    // no floor on felt energy
+    double felt_drive() const { double s = s_felt(), f = f_def(); return s * s + f * f; }
 
     void pred(double p[8][4]) const {
         for (int k = 0; k < 8; ++k)
@@ -292,8 +311,19 @@ struct World {
         }
     }
 
+    double felt_p(int cm) const {                 // the hurt each felt arm reads for a bite of colour cm
+        if (felt == 1) return hurt_of(cm);
+        if (felt == 2) {
+            double a3[3] = {hurt_of(code[1]), hurt_of(c_safe), hurt_of(c_poison)};
+            return py_sum(a3, 3) / 3.0;
+        }
+        if (felt == 3) return hurt_of(cm == c_poison ? c_safe : (cm == c_safe ? c_poison : cm));
+        return 0.0;
+    }
+
     // w3r.MeaningWorld.step with the table, then v228.SickWorld.step's bites, sickness and hurt credit
     double step(int a, bool* ate) {
+        double fe0 = felt_E();                    // V2-29: felt energy just before this step's bite
         int here = pos, tgt = (cy(pos) + MV[a][1]) * N + cx(pos) + MV[a][0];
         int cm_tgt = code_at(tgt), cm_here = code_at(here);
         double F0 = F;
@@ -307,6 +337,13 @@ struct World {
         if (F < F0) add(cm_on, 2, true);
         else if (F0 > 0) add(cm_on, 2, false);
         if (*ate) {
+            // V2-29: the liability, read before this bite's provisional "not hurt" enters the table
+            double l = felt ? felt_p(cm_on) * H : 0.0;
+            int kind = is_poison[on] ? 0 : (is_safe[on] ? 1 : 2);
+            vst[2 * kind] += l; vst[2 * kind + 1] += 1.0;
+            vst[6] += fe0 < E_SET; vst[7] += 1.0;
+            if (is_new(on)) { vst[10] += hurt_of(c_poison); vst[11] += hurt_of(c_safe); vst[12] += 1.0; }
+            if (l > 0.0) ledger.push_back({t + D, l});
             if (is_poison[on]) { bites_p++; pending.push_back(t + D); }
             else if (is_safe[on]) bites_s++;
             if (is_new(on) && first_new < 0) first_new = t;
@@ -329,6 +366,14 @@ struct World {
         if (rule == NOW) add(cm_on, 3, harm > 0);
         else if (harm > 0) blame(n);
         harm_now = harm;
+        if (felt) {                               // V2-29: liabilities close D steps after their bite, all at death
+            if (dead) ledger.clear();
+            else ledger.erase(std::remove_if(ledger.begin(), ledger.end(),
+                                             [this](const std::pair<int, double>& e) { return e.first <= t; }),
+                              ledger.end());
+            double fe = felt_E();
+            vst[8] += fe < 0.0; vst[9] += 1.0; vst[17] += E - fe;
+        }
         return cur;
     }
 };
@@ -429,6 +474,7 @@ struct Adult {
     PCG64 rng, shuf;
     bool bumps;
     long long total = 0, steps = 0, updates = 0;
+    double gamma = GAMMA;                         // V2-29: FAR's discount (0.99); 0.97 otherwise
     World w;
     Reflex rfx;
     std::vector<double> sm, sl, sr, sr_ret, brows, bys;
@@ -457,7 +503,10 @@ struct Adult {
         softmax(z, pi);
         return rng.choice(5, pi);
     }
-    void levels(double* lv) const { lv[0] = w.s_def(); lv[1] = w.f_def(); lv[2] = w.curiosity_level(); }
+    void levels(double* lv) const {
+        lv[0] = w.felt ? w.s_felt() : w.s_def(); lv[1] = w.f_def(); lv[2] = w.curiosity_level();
+    }
+    double drv() const { return w.felt ? w.felt_drive() : w.drive(); }
 
     void bump_update() {                          // w3p.bump_update (balanced)
         int n = (int)bys.size();
@@ -553,10 +602,10 @@ struct Adult {
             levels(lv);
             int cell = w.pos;
             int a = rfx.act(w, act(m, lv, cell, &val));
-            double d0 = w.drive();
+            double d0 = drv();
             bool ate;
             double cur = world_step(a, &ate);
-            double d1 = w.dead ? D_MAX : w.drive();
+            double d1 = w.dead ? std::max(D_MAX, d0) : drv();   // V2-29: death is at least as bad as the felt state before it
             double r = 1.0 * 10.0 * (d0 - d1) + 1.0 * 0.05 * cur;
             sm.insert(sm.end(), m, m + C * NN);
             sl.insert(sl.end(), lv, lv + 3);
@@ -572,7 +621,7 @@ struct Adult {
                 }
                 int T = (int)sa.size();
                 sr_ret.assign(T, 0.0);
-                for (int t = T - 1; t >= 0; --t) { Gv = sr[t] + GAMMA * Gv; sr_ret[t] = Gv; }
+                for (int t = T - 1; t >= 0; --t) { Gv = sr[t] + gamma * Gv; sr_ret[t] = Gv; }
                 update();
                 sm.clear(); sl.clear(); sc.clear(); sa.clear(); sr.clear();
             }
@@ -599,9 +648,19 @@ struct Adult {
             int started = safe_mode ? w.first_new : w.first_sick;
             bool ambiguous = safe_mode || std::abs(w.hurt_of(w.c_poison) - w.hurt_of(w.c_safe)) < AMBIG;
             bool cond = nbr_new && w.E > HUNGER_LINE && started >= 0 && ambiguous;
+            bool adj_p = false, adj_s = false;    // V2-29: a full poison / safe cell next to Bob
+            for (int d = 0; d < 4; ++d) {
+                int xx = x + MV[d][0], yy = y + MV[d][1];
+                if (xx < 0 || xx >= N || yy < 0 || yy >= N) continue;
+                int c = yy * N + xx;
+                adj_p = adj_p || (w.is_poison[c] && w.food_full(c));
+                adj_s = adj_s || (w.is_safe[c] && w.food_full(c));
+            }
             bool ate;
             w.step(a, &ate);
             meals += ate;
+            w.vst[13] += adj_p; w.vst[14] += adj_p && ate && w.is_poison[w.pos];
+            w.vst[15] += adj_s; w.vst[16] += adj_s && ate && w.is_safe[w.pos];
             if (cond) {
                 opp++;
                 passed += !w.is_new(w.pos);
@@ -640,10 +699,10 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
                    const int* safe, int npois, const int* pois, int c_safe, int c_poison, int sick_on) {
     Adult* A = (Adult*)h;
     World& w = A->w;
-    int rule = w.rule, D = w.D;
+    int rule = w.rule, D = w.D, felt = w.felt;
     double H = w.H;
     w = World();
-    w.rule = rule; w.D = D; w.H = H; w.sick_on = sick_on; w.shuf = &A->shuf;
+    w.rule = rule; w.D = D; w.H = H; w.felt = felt; w.sick_on = sick_on; w.shuf = &A->shuf;
     std::memcpy(w.walls, walls, NN);
     w.shelter = shelter;
     std::memset(w.food_has, 0, NN);
@@ -685,6 +744,12 @@ void ad_set_bumps(void* h, int on) {
     A->brows.clear(); A->bys.clear();
 }
 void ad_test_life(void* h, int safe_mode, double* out) { ((Adult*)h)->test_life(safe_mode, out); }
+
+// V2-29: the felt mode (0 none, 1 FELT, 2 BLIND, 3 WRONG) and the A2C discount; the life's measures; checks
+void ad_set_v229(void* h, int felt, double gamma) { Adult* A = (Adult*)h; A->w.felt = felt; A->gamma = gamma; }
+void ad_v229_stats(void* h, double* out) { std::memcpy(out, ((Adult*)h)->w.vst, sizeof(((Adult*)h)->w.vst)); }
+double ad_felt_E(void* h) { return ((Adult*)h)->w.felt_E(); }
+int ad_ledger_n(void* h) { return (int)((Adult*)h)->w.ledger.size(); }
 
 // read back: params, info [total, updates, t, E, F, pos, dead, bites_p, bites_s, sick_n, pending bump lessons],
 // the action rng's and SHUF's states
