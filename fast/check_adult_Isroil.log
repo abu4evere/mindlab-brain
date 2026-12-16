@@ -1,0 +1,10 @@
+PASS 1 NOW-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 0.0e+00, SHUF stream same)
+PASS 2 NOW-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+PASS 3 NOW-L: 30,000 adult steps, Python vs C++  (lives 10 / 10, poison bites 274 / 274, safe bites 395 / 395, brain max diff 8.9e-16, seconds 16 / 6)
+PASS 1 MEM-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 0.0e+00, SHUF stream same)
+PASS 2 MEM-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+PASS 3 MEM-L: 30,000 adult steps, Python vs C++  (lives 10 / 10, poison bites 272 / 272, safe bites 373 / 373, brain max diff 8.9e-16, seconds 17 / 6)
+PASS 1 SHUF-L: world, reflexes, table and map step by step  (6097 steps, 3 lives, 75 poison bites, 75 sicknesses; reflex 0, body 0, curiosity/meal 0, table 0, map max diff 0.0e+00, SHUF stream same)
+PASS 2 SHUF-L: test lives (normal, both-safe, home), every field  (2 lands x 3, 84 values, worst difference 0.0e+00)
+PASS 3 SHUF-L: 30,000 adult steps, Python vs C++  (lives 12 / 12, poison bites 302 / 302, safe bites 370 / 370, brain max diff 1.8e-15, seconds 17 / 6)
+All: PASS (9/9) on Isroil

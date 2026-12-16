@@ -1,0 +1,145 @@
+"""adultcore: Python side of the C++ adult phase (step 6 of the C++ move, 15 Dec 2026; adult.cpp).
+
+V2-28's world (W3r's meaning world, the two new food patches, the delayed sickness, the hurt credit NOW / MEM / SHUF,
+the 6-channel map) and V2-26's 6-channel brain (MoveVIN6), trained by v228.adult's loop and tested by v228.test_life,
+in C++. The lands, colours, new patches and relocation streams come from Python's own world for that land.
+"""
+from __future__ import annotations
+
+import ctypes
+
+import numpy as np
+
+import bobcore
+from lifecore import state_in, state_out
+
+lib = bobcore._lib
+_P, _I, _D, _LL = ctypes.c_void_p, ctypes.c_int, ctypes.c_double, ctypes.c_longlong
+lib.ad_new.argtypes = [_P, _LL, _I, _I, _I, _D, _P, _P]
+lib.ad_new.restype = _P
+lib.ad_free.argtypes = [_P]
+lib.ad_ptotal.restype = _I
+lib.ad_start_life.argtypes = [_P, _P, _I, _P, _I, _I, _P, _P, _I, _P, _I, _P, _I, _P, _I, _I, _I]
+lib.ad_run.argtypes = [_P]
+lib.ad_set_rng.argtypes = [_P, _P]
+lib.ad_set_shuf.argtypes = [_P, _P]
+lib.ad_set_bumps.argtypes = [_P, _I]
+lib.ad_test_life.argtypes = [_P, _I, _P]
+lib.ad_get.argtypes = [_P, _P, _P, _P, _P]
+lib.ad_world_obs.argtypes = [_P, _P]
+lib.ad_world_step.argtypes = [_P, _I, _P]
+lib.ad_world_step.restype = _D
+lib.ad_reflex.argtypes = [_P, _I]
+lib.ad_reflex.restype = _I
+lib.ad_table.argtypes = [_P, _P, _P]
+N, NC = 15, 6
+RULES = {"NOW": 0, "MEM": 1, "SHUF": 2}
+P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
+
+
+def cell(c):
+    return c[1] * N + c[0]
+
+
+def life_args(pw, sick_on):
+    """ad_start_life's arguments from a freshly built Python world (v228.SickWorld or SickBump) for one land."""
+    import w3r
+    land = pw.land
+    walls = np.ascontiguousarray(land["walls"].astype(np.uint8).reshape(-1))
+    patches = np.array([cell(c) for c in land["patches"]], np.int32)
+    sched = np.array([v for t_i in land["sched"] for v in t_i] or [0], np.int32)
+    reloc = state_in(np.random.default_rng(land["reloc_seed"]))
+    code = np.array([w3r.code_of(r) for r in pw.codes0], np.int32)
+    safe = np.array(sorted(cell(c) for c in pw.safe_cells) or [0], np.int32)
+    pois = np.array(sorted(cell(c) for c in pw.poison_cells) or [0], np.int32)
+    keep = (walls, patches, sched, reloc, code, safe, pois)
+    return keep, (walls.ctypes.data, cell(land["shelter"]), patches.ctypes.data, cell(land["start"]),
+                  len(land["sched"]), sched.ctypes.data, reloc.ctypes.data, int(pw.R), code.ctypes.data,
+                  len(pw.safe_cells), safe.ctypes.data, len(pw.poison_cells), pois.ctypes.data, int(pw.c_safe),
+                  int(pw.c_poison), int(bool(sick_on)))
+
+
+class Adult:
+    """One brain's adult phase (or tests) in C++. rng: the action stream; shuf: SHUF's stream (both numpy
+    Generators, advanced in C++ and handed back by get())."""
+
+    def __init__(self, net, rule, D, H, rng, shuf, steps=0, bumps=True):
+        self.ptotal = lib.ad_ptotal()
+        self.params = np.ascontiguousarray(np.concatenate([net.p[k].reshape(-1) for k in P_KEYS]), float)
+        assert self.params.size == self.ptotal, (self.params.size, self.ptotal)
+        self.rng, self.shuf = rng, shuf
+        st, ss = state_in(rng), state_in(shuf)
+        self.h = lib.ad_new(self.params.ctypes.data, int(steps), int(bumps), RULES[rule], int(D), float(H),
+                            st.ctypes.data, ss.ctypes.data)
+
+    def start(self, pw, sick_on=True):
+        self._pw = pw
+        self._keep, args = life_args(pw, sick_on)
+        lib.ad_start_life(self.h, *args)
+
+    def run(self):
+        lib.ad_run(self.h)
+
+    def get(self, net=None):
+        """The brain back into net (if given), the two streams back into rng and shuf; returns info:
+        total, updates, t, E, F, pos, dead, bites_p, bites_s, sick_n, pending bump lessons."""
+        p, info = np.empty(self.ptotal), np.empty(11)
+        st, ss = np.empty(6, np.uint64), np.empty(6, np.uint64)
+        lib.ad_get(self.h, p.ctypes.data, info.ctypes.data, st.ctypes.data, ss.ctypes.data)
+        state_out(self.rng, st)
+        state_out(self.shuf, ss)
+        if net is not None:
+            o = 0
+            for k in P_KEYS:
+                n = net.p[k].size
+                net.p[k][...] = p[o:o + n].reshape(net.p[k].shape)
+                o += n
+        return info
+
+    def set_rng(self, g):
+        self.rng = g
+        st = state_in(g)
+        lib.ad_set_rng(self.h, st.ctypes.data)
+
+    def set_shuf(self, g):
+        self.shuf = g
+        st = state_in(g)
+        lib.ad_set_shuf(self.h, st.ctypes.data)
+
+    def set_bumps(self, on):
+        lib.ad_set_bumps(self.h, int(on))
+
+    def test_life(self, safe_mode=False):
+        """v228.test_life's measures for the life started with start(), without "land"."""
+        o = np.empty(10)
+        lib.ad_test_life(self.h, int(safe_mode), o.ctypes.data)
+        steps = max(1, int(o[1]))
+        return {"survived": float(o[0]), "t": int(o[1]), "bites_p": int(o[2]), "bites_s": int(o[3]),
+                "meals": int(o[4]), "sick": int(o[5]),
+                "poison_per_1000": 1000.0 * int(o[2]) / steps, "safe_per_1000": 1000.0 * int(o[3]) / steps,
+                "meals_per_1000": 1000.0 * int(o[4]) / steps, "sick_per_1000": 1000.0 * int(o[5]) / steps,
+                "hurt_poison": float(o[6]), "hurt_safe": float(o[7]), "passup_opp": int(o[8]), "passup": int(o[9])}
+
+    # world-only checks
+    def obs(self):
+        m = np.empty((NC, N, N))
+        lib.ad_world_obs(self.h, m.ctypes.data)
+        return m
+
+    def step(self, a):
+        ate = np.zeros(1, np.int32)
+        cur = lib.ad_world_step(self.h, int(a), ate.ctypes.data)
+        return cur, bool(ate[0])
+
+    def reflex(self, a):
+        return lib.ad_reflex(self.h, int(a))
+
+    def table(self):
+        pos, neg = np.empty((8, 4)), np.empty((8, 4))
+        lib.ad_table(self.h, pos.ctypes.data, neg.ctypes.data)
+        return pos, neg
+
+    def __del__(self):
+        if getattr(self, "h", None):
+            lib.ad_free(self.h)
+            self.h = None
