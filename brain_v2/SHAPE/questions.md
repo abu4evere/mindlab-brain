@@ -1,10 +1,10 @@
-# SHAPE-1 (DRAFT v3, not frozen): one brain, worlds of 1 to 5 dimensions
+# SHAPE-1: one brain, worlds of 1 to 5 dimensions (FROZEN)
 
-**Status: draft v3 by the assistant, 16 December 2026.** v1 -> round 1 (GPT, Gemini); the creator: "Yes i agree we can
-go with this pathway"; v2 -> round 2 (all four: DeepSeek, Grok, GPT, Gemini; all "not ready to freeze");
-`roundtable_shape1_2026-12-16.md`. v3 takes round 2's shared fixes. It needs the creator's yes, then it is frozen (tag
-SHAPE1-frozen); nothing is built or run before that. The big version (learning which places connect,
-`questions_draft.md`) is later; SHAPE is Paper 2's "any dimension" evidence.
+**Frozen 16 December 2026 with the creator's "yes" to draft v3** (tag `SHAPE1-frozen`). History: v1 -> round 1
+(GPT, Gemini); the creator: "Yes i agree we can go with this pathway"; v2 -> round 2 (DeepSeek, Grok, GPT, Gemini);
+v3 took round 2's shared fixes (`roundtable_shape1_2026-12-16.md`). Any change goes into `amendment.md` before the data
+it touches. The big version (learning which places connect, `questions_draft.md`) is later; SHAPE is Paper 2's
+"any dimension" evidence.
 
 ## Question
 If the world tells the brain only **which places connect to which**, can one unchanged brain, with Bob's body, needs,
