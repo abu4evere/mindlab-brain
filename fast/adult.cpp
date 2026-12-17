@@ -40,6 +40,7 @@ const int SEG = 64, BUMP_BATCH = 64;
 const double D_MAX = 2.0, GAMMA = 0.97;
 const double LAM = 0.98;                          // v228: the meal trace's fading per step
 const double SURE_LINE = 0.5;                     // V2-30b: the high excess-hazard line
+const int HURT_CH = 5;                            // V2-30c: the map's hurt channel (wall, unseen, food, shelter, staleness, hurt)
 const int CAP = 200;                              // v228: bites older than this drop out of the trace
 const double HUNGER_LINE = 80.0, AMBIG = 0.3;     // v228.test_life's self-testing condition
 enum { NOW = 0, MEM = 1, SHUF = 2, HAZ = 3 };     // HAZ: V2-29b's what-and-when memory
@@ -132,7 +133,8 @@ struct World {
     long long h_steps = 0, h_sick = 0;
     // V2-30: blame the bite (0 off, 1 BLAME: HAZ's weights, 2 RAND: the same weights shuffled, 3 OLD: the meal
     // trace's weights; V2-30b: 4 SURE: HAZ's weights, only those >= 0.5; 5 SURE-RAND: SURE's kept weights given to
-    // as many candidates drawn at random). At a sickness, the raw weight of every bite 0-200 steps back, computed before the sickness
+    // as many candidates drawn at random; V2-30c: 6 MEAN: SURE's weights, the step only on the hurt-channel reward
+    // weights). At a sickness, the raw weight of every bite 0-200 steps back, computed before the sickness
     // enters HAZ's counts; Adult picks the bites Bob's brain chose and takes the blame step
     int blame_mode = 0;
     bool blame_ready = false;
@@ -630,6 +632,7 @@ struct Adult {
     double bst[10] = {};
     // the last blame, for the checks: per candidate (bite step, raw weight, final weight), and s
     std::vector<double> last_blame;
+    std::vector<double> last_delta;               // the checks: what the last blame step added to each number
 
     double gam() const { return 1.0 / (1.0 + std::exp(-p[G][0])); }
 
@@ -813,7 +816,7 @@ struct Adult {
         if (cs.empty()) { bst[6] += 1; return; }
         if (s >= 0.0) { bst[7] += 1; return; }
         std::vector<double> wt(raw);
-        if (w.blame_mode == 4 || w.blame_mode == 5)     // V2-30b: only the bites the memory is sure of
+        if (w.blame_mode == 4 || w.blame_mode == 5 || w.blame_mode == 6)   // V2-30b/c: only the sure bites
             for (double& x : wt) if (x < SURE_LINE) x = 0.0;
         double tot = py_sum(wt.data(), (int)wt.size());
         if (tot > 1.0)
@@ -847,6 +850,15 @@ struct Adult {
         if (advs.empty()) return;
         std::vector<double> g[NK];
         blame_grad((int)advs.size(), maps.data(), lvs.data(), cells.data(), acts.data(), advs.data(), g);
+        if (w.blame_mode == 6) {                        // V2-30c: keep only the hurt channel's 9 weights in W0, Ws, Wf, Wc
+            const int keys[NLEV] = {W0, WS, WF, WC};
+            for (int k = 0; k < NK; ++k) {
+                bool lev = false;
+                for (int j = 0; j < NLEV; ++j) lev = lev || keys[j] == k;
+                for (int i = 0; i < P_SIZES[k]; ++i)
+                    if (!(lev && i >= HURT_CH * 9 && i < (HURT_CH + 1) * 9)) g[k][i] = 0.0;
+            }
+        }
         double n2 = 0.0;
         for (int k = 0; k < NK; ++k) {
             std::vector<double> sq(P_SIZES[k]);
@@ -854,8 +866,9 @@ struct Adult {
             n2 += pairwise(sq.data(), P_SIZES[k]);
         }
         double nn = std::sqrt(n2), sc_ = nn > 0 ? std::min(1.0, CLIP / nn) : 1.0;
+        last_delta.clear();
         for (int k = 0; k < NK; ++k)
-            for (int i = 0; i < P_SIZES[k]; ++i) p[k][i] -= LR * sc_ * g[k][i];
+            for (int i = 0; i < P_SIZES[k]; ++i) { p[k][i] -= LR * sc_ * g[k][i]; last_delta.push_back(-LR * sc_ * g[k][i]); }
         bst[1] += 1; bst[4] += nn > CLIP; bst[5] += nn; bst[9] += later;
         pver++;
     }
@@ -1058,6 +1071,17 @@ int ad_blame_last(void* h, double* out, int cap) {     // (bite step, raw, final
     int n = std::min(cap, (int)A->last_blame.size());
     std::memcpy(out, A->last_blame.data(), n * sizeof(double));
     return n;
+}
+void ad_plan_rv(void* h, const double* map, const double* lv, double* r, double* v) {   // V2-30c: one map's plan
+    Adult* A = (Adult*)h;
+    A->plan(1, map, lv, A->planC);
+    std::memcpy(r, A->planC.r.data(), NN * sizeof(double));
+    std::memcpy(v, A->planC.v.data(), NN * sizeof(double));
+}
+int ad_blame_delta(void* h, double* out) {       // the last blame step's change to each of the P_TOTAL numbers
+    Adult* A = (Adult*)h;
+    std::memcpy(out, A->last_delta.data(), A->last_delta.size() * sizeof(double));
+    return (int)A->last_delta.size();
 }
 int ad_bites_stored(void* h, double* out, int cap) {   // (bite step, own) of the stored bites
     Adult* A = (Adult*)h;
