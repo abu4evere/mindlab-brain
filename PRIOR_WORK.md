@@ -4,7 +4,7 @@ The creator, 17 Dec 2026: "I am not the first or only person working on this; we
 of wasting time." This map lists, for each of Bob's pieces, the work closest to it, what they found, where they got
 stuck, and what Bob takes. **Rule from now on:** before a plan goes to the advisers, its draft gets a *Prior work*
 section from this map (and a fresh search for that study).
-Sources marked **(DOI checked)** were confirmed on Crossref on 17 Dec 2026; **none has been read in full yet** (summaries
+Sources marked **(DOI checked)** were confirmed on Crossref on 17 Dec 2026; **only Hung et al. 2019 has been read (method section)** (summaries
 from general knowledge; to read before citing in a paper).
 
 ## 1. What Bob already borrows
@@ -22,6 +22,13 @@ from general knowledge; to read before citing in a paper).
   10.1038/s41467-019-13073-w, DOI checked): an agent with memory recalls the past event that matters and sends value
   back to it, solving tasks with long gaps between action and result. **Closest machine work to "blame the bite"**;
   read first: how did they keep the transported value from spreading to unrelated actions (our V2-30 problem)?
+- **Read 17 Dec (method section, arXiv 1810.06721):** TVT sends value back only when a memory read is strong
+  (read strength above a fixed threshold; weak matches send nothing, like SURE); it skips events within one half-life
+  1/(1-gamma) of the read (ordinary learning covers short gaps; for Bob about 33 steps, so the 42-step delay and not the
+  14-step one); and it **adds the transported value as a fictitious reward at the past step** (r_t += alpha x read
+  weight x the value at the read), which then goes through **ordinary learning, critic included**. Bob's blame did the
+  opposite (an actor-only push with no baseline), a likely cause of the general "don't bite". **Next candidate if
+  V2-30c still spreads: blame as a reward at the bite, TVT's way.**
 - **RUDDER** (Arjona-Medina et al., NeurIPS 2019; no DOI): redistributes a delayed reward back to the steps that
   caused it. Same idea, different machinery.
 - **Where they got stuck (to check):** both need a learned model of which past step mattered; Bob has HAZ for that.
