@@ -17,3 +17,10 @@ v230.py), with what the plan left to the build:
 6. Poison taken / offered = V2-29's measure (a full poison cell next to Bob; taken when he eats it that step).
    The energy band of a chance = energy before that step.
 7. Checks before data: `check_v230.py`, 10/10 on the creator's PC (`checks_v230_Isroil.log`), 20,000 steps per check.
+
+## A2: where it runs (17 Dec 2026, before any brain data)
+The plan expected V2-30 to wait until after the clouds stop (18 Dec). The build and its checks were done in time, and
+Google had 4 free cores, so the runs start on Google now (checks re-run there first). Any job not finished when Google
+stops moves to another machine (Azure for Students if granted, or the PCs) and runs from the start there; every brain
+and test records its machine. Nothing else changes. Google's own build was made from the same sources; its previous
+engine is kept apart for check 6.
