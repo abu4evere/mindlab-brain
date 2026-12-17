@@ -1,9 +1,11 @@
-# V2-30: blame the bite (taste aversion for the delay wall), DRAFT v2
+# V2-30: blame the bite (taste aversion for the delay wall) (draft v2, as frozen)
 
-**Draft v2, 17 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "yes we will go ahead with that
+**Frozen 17 Dec 2026 with the creator's "yes"** (draft v2). Tag `V230-frozen`; any change goes into
+`amendment.md` before the data it touches.
+
+History: v1 (`questions_draft_v1.md`, after the creator's "yes we will go ahead with that
 option") -> round 1 (ChatGPT, Gemini, DeepSeek; Grok at its free limit; `roundtable_v230_2026-12-17.md`) -> v2 (the
-creator: "ok" to the changes). Not frozen: frozen only on the creator's yes (tag `V230-frozen`); any change after that
-goes into `amendment.md` before the data it touches.
+creator: "ok" to the changes).
 
 ## Why
 V2-29b: the HAZ memory knows the poison and its exact delay (found in 1,599 of 1,600 lives; the poison's hurt 0.95,
