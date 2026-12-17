@@ -1,0 +1,198 @@
+=== DATA CHECKS
+adult 192 files
+test 128 files
+repro 8 files
+logs 132 files
+tests loaded: 128 | all 50 lives, all lands 910001 .. 910050 same order: True | NaN/inf values: 0
+adult npz all finite; all trainlogs reach step 1,000,000
+field consistency problems (meals = p+s+ord, rate = 1000 p/t, band sums = totals): 0
+
+=== REUSE CHECK
+HAZ-S_1: arrays bit-identical=True; trainlog (minus seconds) identical=True, lives 358 vs 358
+HAZ-S_2: arrays bit-identical=True; trainlog (minus seconds) identical=True, lives 366 vs 366
+HAZ-L_1: arrays bit-identical=True; trainlog (minus seconds) identical=True, lives 359 vs 359
+HAZ-L_2: arrays bit-identical=True; trainlog (minus seconds) identical=True, lives 364 vs 364
+HAZ re-tests vs V2-29b tests: 32 files, 57952 shared values compared, 0 differ
+
+=== BLAME STEPS PER LIFE IN TRAINING (final log)
+BLAME-S (D14): blame steps/life mean 6.64 (min 5.88, max 7.68); sick/life 8.10; candidates/step 9.50; weight sum/step 0.872; clip share 0.610; grad norm/step 18.65; reward-not-negative share 0.115; no-candidate share 0.000
+BLAME-L (D42): blame steps/life mean 7.33 (min 6.29, max 9.43); sick/life 8.59; candidates/step 9.69; weight sum/step 0.867; clip share 0.670; grad norm/step 22.55; reward-not-negative share 0.046; no-candidate share 0.000
+RAND-S (D14): blame steps/life mean 4.39 (min 2.98, max 9.93); sick/life 6.96; candidates/step 8.78; weight sum/step 0.702; clip share 0.771; grad norm/step 30.79; reward-not-negative share 0.016; no-candidate share 0.012
+RAND-L (D42): blame steps/life mean 4.39 (min 3.42, max 7.74); sick/life 7.43; candidates/step 8.35; weight sum/step 0.669; clip share 0.775; grad norm/step 33.68; reward-not-negative share 0.004; no-candidate share 0.020
+OLD-S (D14): blame steps/life mean 7.07 (min 4.01, max 8.19); sick/life 7.57; candidates/step 7.87; weight sum/step 0.966; clip share 0.836; grad norm/step 20.80; reward-not-negative share 0.065; no-candidate share 0.002
+OLD-L (D42): blame steps/life mean 3.33 (min 2.46, max 6.19); sick/life 3.82; candidates/step 4.28; weight sum/step 0.523; clip share 0.869; grad norm/step 21.77; reward-not-negative share 0.004; no-candidate share 0.136
+D14: BLAME vs RAND total blame steps equal per seed? False (they live different lives, so not expected)
+D42: BLAME vs RAND total blame steps equal per seed? False (they live different lives, so not expected)
+
+=== PRIMARY AND GUARDS (rates = mean of per-life rates, V2-29's way)
+Holm step 1: D14 p=0.000015 threshold 0.025 -> pass
+Holm step 2: D42 p=0.000015 threshold 0.050 -> pass
+
+--- delay 14
+poison/1000: HAZ 10.837, BLAME 3.276, diff -7.561 [95% CI -8.288, -6.790], one-sided upper -6.920; seeds lower 16/16; sign-flip p 0.000015; Holm pass
+smallest effect: reduction 69.8% of HAZ mean (need >= 10%) -> pass
+guard 1 safe/1000: HAZ 11.856 BLAME 8.938 diff -2.918, lower -3.282 vs -2.371 -> fail
+guard 2 ord/1000: HAZ 38.135 BLAME 31.680 diff -6.455, lower -7.191 vs -7.627 -> pass
+guard 3 meals/1000: HAZ 60.827 BLAME 43.894 diff -16.934, lower -18.323 vs -12.165 -> fail
+guard 4 taken/offered: HAZ 0.2360 BLAME 0.0410 diff -0.1951, upper -0.1839 -> pass
+guard 5 BLAME-RAND poison/1000: RAND 11.418 diff -8.142, upper -7.521 -> pass
+guard 6 survival: HAZ 0.9250 BLAME 0.9463 diff 0.0213, lower 0.0038 vs -0.03 -> pass
+NOT TESTABLE rule: BLAME blame steps per life 6.64 < 20 -> True
+rules if NOT TESTABLE were ignored: primary&effect&guards1-5 False, guard 6 True, survival point +0.0213
+VERDICT D14: NOT TESTABLE
+sensitivity (pooled rate 1000*sum bites/sum steps): diff -7.054 [-7.482, -6.634], p 0.000015, reduction 75.0%
+  pooled guard 1: lower -3.270 vs -2.316
+  pooled guard 2: lower -6.853 vs -7.495
+  pooled guard 3: lower -17.396 vs -11.693
+  pooled guard 5: upper -4.176
+
+--- delay 42
+poison/1000: HAZ 11.891, BLAME 3.573, diff -8.318 [95% CI -8.960, -7.660], one-sided upper -7.763; seeds lower 16/16; sign-flip p 0.000015; Holm pass
+smallest effect: reduction 70.0% of HAZ mean (need >= 10%) -> pass
+guard 1 safe/1000: HAZ 11.845 BLAME 8.677 diff -3.168, lower -3.381 vs -2.369 -> fail
+guard 2 ord/1000: HAZ 37.654 BLAME 31.080 diff -6.575, lower -7.209 vs -7.531 -> pass
+guard 3 meals/1000: HAZ 61.390 BLAME 43.329 diff -18.061, lower -19.161 vs -12.278 -> fail
+guard 4 taken/offered: HAZ 0.3065 BLAME 0.0379 diff -0.2686, upper -0.2591 -> pass
+guard 5 BLAME-RAND poison/1000: RAND 10.014 diff -6.441, upper -5.852 -> pass
+guard 6 survival: HAZ 0.9200 BLAME 0.9250 diff 0.0050, lower -0.0188 vs -0.03 -> pass
+NOT TESTABLE rule: BLAME blame steps per life 7.33 < 20 -> True
+rules if NOT TESTABLE were ignored: primary&effect&guards1-5 False, guard 6 True, survival point +0.0050
+VERDICT D42: NOT TESTABLE
+sensitivity (pooled rate 1000*sum bites/sum steps): diff -8.693 [-9.028, -8.360], p 0.000015, reduction 78.8%
+  pooled guard 1: lower -3.487 vs -2.323
+  pooled guard 2: lower -7.329 vs -7.386
+  pooled guard 3: lower -19.582 vs -11.915
+  pooled guard 5: upper -3.898
+
+=== SECONDARIES (diff mean [95% two-sided bootstrap])
+
+--- delay 14
+arm means: HAZ: poison 10.8368, safe 11.8558, ord 38.1348, meals 60.8274, tko 0.2360, surv 0.9250, sick 10.7956, share 0.4475, reflex_share 0.0022, home 0.9812; BLAME: poison 3.2756, safe 8.9381, ord 31.6799, meals 43.8936, tko 0.0410, surv 0.9463, sick 3.2651, share 0.2157, reflex_share 0.0031, home 0.9688; RAND: poison 11.4176, safe 7.9110, ord 23.4876, meals 42.8163, tko 0.1676, surv 0.1150, sick 11.0973, share 0.4319, reflex_share 0.5997, home 0.4113; OLD: poison 3.5985, safe 8.1258, ord 27.6175, meals 39.3419, tko 0.0430, surv 0.8912, sick 3.5623, share 0.2255, reflex_share 0.0462, home 0.8750
+BLAME-OLD poison: -0.3229 [-1.5183, +0.5998]
+BLAME-OLD safe: +0.8123 [+0.4187, +1.1797]
+BLAME-OLD ord: +4.0624 [+2.7573, +5.7887]
+BLAME-OLD meals: +4.5518 [+2.8570, +6.1784]
+BLAME-OLD tko: -0.0020 [-0.0175, +0.0073]
+BLAME-OLD surv: +0.0550 [-0.0137, +0.1700]
+BLAME-OLD sick: -0.2971 [-1.4395, +0.5984]
+BLAME-OLD share: -0.0098 [-0.0285, +0.0074]
+BLAME-OLD reflex_share: -0.0430 [-0.1218, -0.0027]
+BLAME-OLD home: +0.0938 [+0.0087, +0.2275]
+RAND-HAZ poison: +0.5809 [-0.0673, +1.2286]
+RAND-HAZ safe: -3.9448 [-4.3735, -3.4903]
+RAND-HAZ ord: -14.6472 [-15.8389, -13.4773]
+RAND-HAZ meals: -18.0111 [-19.9971, -16.1727]
+RAND-HAZ tko: -0.0684 [-0.0821, -0.0557]
+RAND-HAZ surv: -0.8100 [-0.8438, -0.7775]
+RAND-HAZ sick: +0.3018 [-0.3811, +0.9738]
+RAND-HAZ share: -0.0156 [-0.0289, -0.0009]
+RAND-HAZ reflex_share: +0.5974 [+0.5452, +0.6421]
+RAND-HAZ home: -0.5700 [-0.6262, -0.5112]
+OLD-HAZ poison: -7.2383 [-8.2126, -6.1249]
+OLD-HAZ safe: -3.7300 [-4.1541, -3.2463]
+OLD-HAZ ord: -10.5172 [-12.4025, -9.0791]
+OLD-HAZ meals: -21.4855 [-23.3924, -19.5397]
+OLD-HAZ tko: -0.1930 [-0.2082, -0.1754]
+OLD-HAZ surv: -0.0338 [-0.1537, +0.0412]
+OLD-HAZ sick: -7.2333 [-8.1784, -6.1613]
+OLD-HAZ share: -0.2220 [-0.2405, -0.2022]
+OLD-HAZ reflex_share: +0.0440 [+0.0036, +0.1228]
+OLD-HAZ home: -0.1063 [-0.2375, -0.0225]
+BLAME-HAZ poison: -7.5612 [-8.2881, -6.7897]
+BLAME-HAZ safe: -2.9177 [-3.3566, -2.4970]
+BLAME-HAZ ord: -6.4548 [-7.3365, -5.5994]
+BLAME-HAZ meals: -16.9337 [-18.5793, -15.2026]
+BLAME-HAZ tko: -0.1951 [-0.2081, -0.1816]
+BLAME-HAZ surv: +0.0213 [+0.0000, +0.0388]
+BLAME-HAZ sick: -7.5304 [-8.2562, -6.7631]
+BLAME-HAZ share: -0.2318 [-0.2431, -0.2197]
+BLAME-HAZ reflex_share: +0.0009 [+0.0005, +0.0014]
+BLAME-HAZ home: -0.0125 [-0.0275, +0.0025]
+
+--- delay 42
+arm means: HAZ: poison 11.8909, safe 11.8447, ord 37.6543, meals 61.3899, tko 0.3065, surv 0.9200, sick 11.7460, share 0.4868, reflex_share 0.0026, home 0.9888; BLAME: poison 3.5727, safe 8.6767, ord 31.0798, meals 43.3292, tko 0.0379, surv 0.9250, sick 3.5351, share 0.2198, reflex_share 0.0041, home 0.9537; RAND: poison 10.0139, safe 8.4384, ord 25.6757, meals 44.1280, tko 0.1624, surv 0.1838, sick 9.2055, share 0.4174, reflex_share 0.6982, home 0.3838; OLD: poison 7.7113, safe 5.5902, ord 18.2429, meals 31.5443, tko 0.1475, surv 0.0563, sick 6.5399, share 0.4411, reflex_share 0.8423, home 0.0475
+BLAME-OLD poison: -4.1386 [-4.8719, -3.3252]
+BLAME-OLD safe: +3.0866 [+2.7191, +3.4781]
+BLAME-OLD ord: +12.8369 [+11.7769, +13.9408]
+BLAME-OLD meals: +11.7849 [+9.9685, +13.6772]
+BLAME-OLD tko: -0.1096 [-0.1177, -0.1004]
+BLAME-OLD surv: +0.8687 [+0.8438, +0.8900]
+BLAME-OLD sick: -3.0048 [-3.6964, -2.2142]
+BLAME-OLD share: -0.2213 [-0.2538, -0.1867]
+BLAME-OLD reflex_share: -0.8383 [-0.8444, -0.8311]
+BLAME-OLD home: +0.9062 [+0.8825, +0.9300]
+RAND-HAZ poison: -1.8770 [-2.4500, -1.2832]
+RAND-HAZ safe: -3.4063 [-3.9333, -2.8982]
+RAND-HAZ ord: -11.9787 [-13.0534, -10.9030]
+RAND-HAZ meals: -17.2619 [-18.9562, -15.4488]
+RAND-HAZ tko: -0.1441 [-0.1580, -0.1285]
+RAND-HAZ surv: -0.7362 [-0.7625, -0.7100]
+RAND-HAZ sick: -2.5405 [-3.1366, -1.9093]
+RAND-HAZ share: -0.0694 [-0.0898, -0.0496]
+RAND-HAZ reflex_share: +0.6956 [+0.6533, +0.7311]
+RAND-HAZ home: -0.6050 [-0.6600, -0.5475]
+OLD-HAZ poison: -4.1796 [-4.7669, -3.6012]
+OLD-HAZ safe: -6.2545 [-6.7097, -5.8210]
+OLD-HAZ ord: -19.4115 [-20.2404, -18.4322]
+OLD-HAZ meals: -29.8456 [-31.2423, -28.1998]
+OLD-HAZ tko: -0.1590 [-0.1719, -0.1453]
+OLD-HAZ surv: -0.8638 [-0.8900, -0.8362]
+OLD-HAZ sick: -5.2061 [-5.7710, -4.6615]
+OLD-HAZ share: -0.0457 [-0.0758, -0.0149]
+OLD-HAZ reflex_share: +0.8397 [+0.8326, +0.8459]
+OLD-HAZ home: -0.9412 [-0.9563, -0.9225]
+BLAME-HAZ poison: -8.3182 [-8.9604, -7.6598]
+BLAME-HAZ safe: -3.1680 [-3.4282, -2.9316]
+BLAME-HAZ ord: -6.5745 [-7.3284, -5.8214]
+BLAME-HAZ meals: -18.0607 [-19.3634, -16.6846]
+BLAME-HAZ tko: -0.2686 [-0.2798, -0.2574]
+BLAME-HAZ surv: +0.0050 [-0.0237, +0.0350]
+BLAME-HAZ sick: -8.2109 [-8.8473, -7.5621]
+BLAME-HAZ share: -0.2670 [-0.2777, -0.2555]
+BLAME-HAZ reflex_share: +0.0014 [+0.0010, +0.0019]
+BLAME-HAZ home: -0.0350 [-0.0500, -0.0200]
+
+=== SMART OR RIGID: poison taken/offered by energy band (pooled counts over 16 seeds x 50 lives)
+
+--- delay 14
+own ge150: HAZ 11757/69971=0.168; BLAME 2328/83154=0.028; RAND 78/954=0.082; OLD 921/40884=0.023 | BLAME-HAZ per-brain -0.141 [-0.153, -0.128] (n=16)
+own 125_150: HAZ 6493/16266=0.399; BLAME 1657/43737=0.038; RAND 188/1712=0.110; OLD 1135/68408=0.017 | BLAME-HAZ per-brain -0.364 [-0.385, -0.343] (n=16)
+own 100_125: HAZ 1849/2141=0.864; BLAME 931/3393=0.274; RAND 188/10432=0.018; OLD 2038/20228=0.101 | BLAME-HAZ per-brain -0.574 [-0.619, -0.528] (n=16)
+own 80_100: HAZ 598/633=0.945; BLAME 206/288=0.715; RAND 539/11596=0.046; OLD 273/952=0.287 | BLAME-HAZ per-brain -0.223 [-0.291, -0.155] (n=16)
+own lt80: HAZ 278/280=0.993; BLAME 166/167=0.994; RAND 511/541=0.945; OLD 217/218=0.995 | BLAME-HAZ per-brain +0.002 [-0.013, +0.016] (n=16)
+rfx ge150: HAZ 21/106=0.198; BLAME 24/175=0.137; RAND 1/9=0.111; OLD 15/108=0.139 | BLAME-HAZ per-brain -0.101 [-0.235, +0.020] (n=16)
+rfx 125_150: HAZ 2/8=0.250; BLAME 3/92=0.033; RAND 11/20=0.550; OLD 6/90=0.067 | BLAME-HAZ per-brain -0.333 [-1.000, +0.000] (n=3)
+rfx 100_125: HAZ 0/22=0.000; BLAME 1/44=0.023; RAND 10/64=0.156; OLD 4/117=0.034 | BLAME-HAZ per-brain +0.000 [+0.000, +0.000] (n=6)
+rfx 80_100: HAZ 1/3=0.333; BLAME 3/15=0.200; RAND 549/646=0.850; OLD 16/44=0.364
+rfx lt80: HAZ 7/7=1.000; BLAME 31/31=1.000; RAND 2651/2697=0.983; OLD 227/230=0.987 | BLAME-HAZ per-brain +0.000 [+0.000, +0.000] (n=4)
+
+--- delay 42
+own ge150: HAZ 11292/57319=0.197; BLAME 1838/76347=0.024; RAND 78/1256=0.062; OLD 42/1039=0.040 | BLAME-HAZ per-brain -0.173 [-0.184, -0.162] (n=16)
+own 125_150: HAZ 8288/17841=0.465; BLAME 1560/55801=0.028; RAND 182/1614=0.113; OLD 103/939=0.110 | BLAME-HAZ per-brain -0.439 [-0.456, -0.419] (n=16)
+own 100_125: HAZ 3325/3688=0.902; BLAME 1240/5622=0.221; RAND 182/12530=0.015; OLD 66/4701=0.014 | BLAME-HAZ per-brain -0.672 [-0.697, -0.646] (n=16)
+own 80_100: HAZ 1104/1151=0.959; BLAME 245/411=0.596; RAND 564/15761=0.036; OLD 67/6698=0.010 | BLAME-HAZ per-brain -0.353 [-0.412, -0.294] (n=16)
+own lt80: HAZ 689/692=0.996; BLAME 248/249=0.996; RAND 528/551=0.958; OLD 76/81=0.938 | BLAME-HAZ per-brain -0.001 [-0.012, +0.009] (n=16)
+rfx ge150: HAZ 15/98=0.153; BLAME 21/120=0.175; RAND 4/16=0.250; OLD 3/4=0.750 | BLAME-HAZ per-brain +0.099 [-0.056, +0.265] (n=16)
+rfx 125_150: HAZ 1/15=0.067; BLAME 3/55=0.055; RAND 17/60=0.283; OLD 5/10=0.500 | BLAME-HAZ per-brain -0.200 [-0.600, +0.000] (n=5)
+rfx 100_125: HAZ 1/4=0.250; BLAME 0/31=0.000; RAND 34/113=0.301; OLD 8/32=0.250
+rfx 80_100: HAZ 3/29=0.103; BLAME 6/16=0.375; RAND 888/1081=0.821; OLD 410/502=0.817 | BLAME-HAZ per-brain +0.811 [+0.500, +1.000] (n=3)
+rfx lt80: HAZ 15/16=0.938; BLAME 55/55=1.000; RAND 3340/3404=0.981; OLD 1496/1532=0.977 | BLAME-HAZ per-brain +0.042 [+0.000, +0.125] (n=8)
+
+=== LEARNING CURVE (poison share of training bites between log points; V2-29's rule)
+HAZ-S: last-window share 0.4407; slope +0.00241, one-sided upper +0.00654 -> converged; training poison bites total 9526
+HAZ-L: last-window share 0.4818; slope +0.00280, one-sided upper +0.00800 -> converged; training poison bites total 11041
+BLAME-S: last-window share 0.2093; slope -0.00284, one-sided upper +0.00482 -> converged; training poison bites total 2854
+BLAME-L: last-window share 0.2293; slope +0.00246, one-sided upper +0.00981 -> converged; training poison bites total 3040
+RAND-S: last-window share 0.4437; slope +0.00582, one-sided upper +0.01342 -> converged; training poison bites total 6706
+RAND-L: last-window share 0.4344; slope +0.00041, one-sided upper +0.00830 -> converged; training poison bites total 7149
+OLD-S: last-window share 0.2244; slope +0.00110, one-sided upper +0.00945 -> converged; training poison bites total 2910
+OLD-L: last-window share 0.3964; slope +0.00002, one-sided upper +0.01168 -> converged; training poison bites total 5365
+
+=== HURT-CHANNEL WEIGHTS (trainlog hurt_w, first vs last log; mean |w| over the 9 values, mean over seeds)
+BLAME-S: W0 0.0817->0.1428, Ws 0.0124->0.0428, Wf 0.0130->0.0426, Wc 0.0191->0.0417
+BLAME-L: W0 0.0786->0.1404, Ws 0.0137->0.0528, Wf 0.0131->0.0452, Wc 0.0188->0.0443
+RAND-S: W0 0.0368->0.0706, Ws 0.0193->0.0936, Wf 0.0081->0.0527, Wc 0.0098->0.0349
+RAND-L: W0 0.0290->0.0546, Ws 0.0291->0.1105, Wf 0.0071->0.0199, Wc 0.0088->0.0239
+OLD-S: W0 0.0738->0.1359, Ws 0.0173->0.0653, Wf 0.0137->0.0563, Wc 0.0181->0.0441
+OLD-L: W0 0.0603->0.0691, Ws 0.0275->0.1096, Wf 0.0125->0.0491, Wc 0.0177->0.0275
+HAZ trainlogs carry no hurt_w (V2-29b format); hurt-channel weight of HAZ brains from npz Wp/Wc is not compared here.
