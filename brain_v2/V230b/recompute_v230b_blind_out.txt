@@ -1,0 +1,196 @@
+=== DATA CHECKS ===
+V230b/output test 96
+V230b/output adult 128
+V230b/output repro 8
+/V230/output test 128
+/V230/output adult 192
+all 4 arms x 2 delays x 16 seeds: 50 lives, same lands in same order: 910001 .. 910050
+NaN/inf in life fields: 0
+arms/D/felt/H/gamma: [('BLAME-L', 42, 'NONE', 50.0, 0.97), ('BLAME-S', 14, 'NONE', 50.0, 0.97), ('HAZ-L', 42, 'NONE', 50.0, 0.97), ('HAZ-S', 14, 'NONE', 50.0, 0.97), ('SRAND-L', 42, 'NONE', 50.0, 0.97), ('SRAND-S', 14, 'NONE', 50.0, 0.97), ('SURE-L', 42, 'NONE', 50.0, 0.97), ('SURE-S', 14, 'NONE', 50.0, 0.97)]
+
+=== REUSE CHECK ===
+BLAME-S_1: keys same True, arrays differing [], file bytes identical True, trainlog equal (minus seconds/machine/new fields) True; new trainlog fields ['blame_later', 'sick_later']
+BLAME-S_2: keys same True, arrays differing [], file bytes identical True, trainlog equal (minus seconds/machine/new fields) True; new trainlog fields ['blame_later', 'sick_later']
+BLAME-L_1: keys same True, arrays differing [], file bytes identical True, trainlog equal (minus seconds/machine/new fields) True; new trainlog fields ['blame_later', 'sick_later']
+BLAME-L_2: keys same True, arrays differing [], file bytes identical True, trainlog equal (minus seconds/machine/new fields) True; new trainlog fields ['blame_later', 'sick_later']
+HAZ re-tests vs V2-30 HAZ tests: 92800 life-field values compared, 0 differ, keys differing [], keys only in one []; top-level fields differing []
+
+lives where poison+safe+ordinary != meals (= bites_all) or per-life rate mismatch: 0
+
+=== ARM MEANS (pooled rates over 50 lives, mean over 16 seeds) ===
+delay 14:
+  poison       HAZ 9.4065  BLAME 2.3521  SURE 2.5831  SRAND 7.3257
+  safe         HAZ 11.5817  BLAME 8.5404  SURE 9.2470  SRAND 9.1972
+  ord          HAZ 37.4775  BLAME 31.1875  SURE 33.5509  SRAND 27.2419
+  meals        HAZ 58.4656  BLAME 42.0800  SURE 45.3810  SRAND 43.7648
+  p_take       HAZ 0.2360  BLAME 0.0410  SURE 0.0440  SRAND 0.1504
+  s_take       HAZ 0.3562  BLAME 0.2271  SURE 0.2626  SRAND 0.1666
+  surv         HAZ 0.9250  BLAME 0.9463  SURE 0.9325  SRAND 0.1850
+  sick         HAZ 9.3709  BLAME 2.3459  SURE 2.5787  SRAND 7.2457
+  reflex_share HAZ 0.0022  BLAME 0.0031  SURE 0.0027  SRAND 0.3902
+  home_surv    HAZ 0.9812  BLAME 0.9688  SURE 0.9862  SRAND 0.4662
+delay 42:
+  poison       HAZ 11.0298  BLAME 2.3367  SURE 2.6610  SRAND 7.5660
+  safe         HAZ 11.6156  BLAME 8.2813  SURE 8.6367  SRAND 9.5044
+  ord          HAZ 36.9303  BLAME 30.1767  SURE 31.3494  SRAND 27.2906
+  meals        HAZ 59.5758  BLAME 40.7946  SURE 42.6471  SRAND 44.3610
+  p_take       HAZ 0.3065  BLAME 0.0379  SURE 0.0442  SRAND 0.1468
+  s_take       HAZ 0.3477  BLAME 0.2121  SURE 0.2300  SRAND 0.1734
+  surv         HAZ 0.9200  BLAME 0.9250  SURE 0.9400  SRAND 0.1888
+  sick         HAZ 10.8770  BLAME 2.3177  SURE 2.6407  SRAND 7.3519
+  reflex_share HAZ 0.0026  BLAME 0.0041  SURE 0.0038  SRAND 0.4946
+  home_surv    HAZ 0.9888  BLAME 0.9537  SURE 0.9700  SRAND 0.4975
+
+=== PRIMARY: poison per 1,000, SURE - HAZ ===
+delay 14: HAZ 9.4065 SURE 2.5831 diff -6.8234 (-72.5%), 95% CI [-7.2449, -6.4034], one-sided upper -6.4638, seeds lower 16/16, exact sign-flip p = 1.52588e-05
+   (alt mean-of-life-rates: diff -6.8950, CI [-7.8522,-5.8544], p 1.52588e-05)
+delay 42: HAZ 11.0298 SURE 2.6610 diff -8.3689 (-75.9%), 95% CI [-8.7231, -8.0124], one-sided upper -8.0685, seeds lower 16/16, exact sign-flip p = 1.52588e-05
+   (alt mean-of-life-rates: diff -8.4385, CI [-8.8257,-8.0192], p 1.52588e-05)
+Holm: delay 14 p=1.52588e-05 threshold 0.025 -> pass
+Holm: delay 42 p=1.52588e-05 threshold 0.050 -> pass
+
+=== GUARDS & VERDICT ===
+delay 14: smallest effect: reduction 6.8234 vs 10% of HAZ 0.9406 -> True
+  G1 safe SURE-HAZ: diff -2.3347 (-20.2%), one-sided lower -2.6677 vs line -2.3163 -> FAIL
+  G2 ord SURE-HAZ: diff -3.9266 (-10.5%), one-sided lower -4.8127 vs line -7.4955 -> pass
+  G3 meals SURE-HAZ: diff -13.0847 (-22.4%), one-sided lower -14.4255 vs line -11.6931 -> FAIL
+  G4 poison taken/offered SURE-HAZ: diff -0.1920 (HAZ 0.2360, SURE 0.0440), upper -0.1806 -> pass
+  G5 poison SURE-SRAND: diff -4.7426 (SRAND 7.3257), upper -4.4143, seeds lower 16/16 -> pass
+  G6 survival SURE-HAZ: diff 0.0075 (HAZ 0.9250, SURE 0.9325), lower -0.0100 vs -0.03 -> pass
+     (alt safe: diff -1.9393, lower -2.5030 vs -2.3712)
+     (alt ord: diff -3.8884, lower -4.9127 vs -7.6270)
+     (alt meals: diff -12.7226, lower -14.7207 vs -12.1655)
+  NOT TESTABLE check: mean share blamed 0.6916 (min 0.6648), mean blame steps/brain 2097.8 (min 1815.0), mean share blamed among later sicknesses 0.7835 -> testable
+   per seed (seed, sicknesses, share blamed, blame steps, share blamed among later, later sicknesses):
+     (1, 2876, 0.679, 1954, 0.773, 2529)
+     (2, 3139, 0.679, 2130, 0.766, 2779)
+     (3, 3008, 0.699, 2104, 0.791, 2660)
+     (4, 2994, 0.696, 2083, 0.791, 2633)
+     (5, 2760, 0.676, 1865, 0.774, 2409)
+     (6, 3117, 0.692, 2156, 0.781, 2762)
+     (7, 3366, 0.714, 2402, 0.801, 2997)
+     (8, 2766, 0.681, 1883, 0.779, 2417)
+     (9, 2894, 0.682, 1974, 0.774, 2550)
+     (10, 2913, 0.699, 2037, 0.794, 2564)
+     (11, 2730, 0.665, 1815, 0.763, 2380)
+     (12, 2826, 0.7, 1978, 0.796, 2484)
+     (13, 2842, 0.675, 1917, 0.769, 2493)
+     (14, 3753, 0.721, 2707, 0.799, 3388)
+     (15, 3605, 0.724, 2609, 0.804, 3247)
+     (16, 2845, 0.686, 1951, 0.781, 2499)
+  VERDICT delay 14: NO (primary Holm True, smallest effect True, failed guards ['G1', 'G3'])
+delay 42: smallest effect: reduction 8.3689 vs 10% of HAZ 1.1030 -> True
+  G1 safe SURE-HAZ: diff -2.9789 (-25.6%), one-sided lower -3.1851 vs line -2.3231 -> FAIL
+  G2 ord SURE-HAZ: diff -5.5809 (-15.1%), one-sided lower -6.2235 vs line -7.3861 -> pass
+  G3 meals SURE-HAZ: diff -16.9287 (-28.4%), one-sided lower -17.8274 vs line -11.9152 -> FAIL
+  G4 poison taken/offered SURE-HAZ: diff -0.2623 (HAZ 0.3065, SURE 0.0442), upper -0.2515 -> pass
+  G5 poison SURE-SRAND: diff -4.9050 (SRAND 7.5660), upper -4.6281, seeds lower 16/16 -> pass
+  G6 survival SURE-HAZ: diff 0.0200 (HAZ 0.9200, SURE 0.9400), lower -0.0013 vs -0.03 -> pass
+     (alt safe: diff -2.9816, lower -3.1934 vs -2.3689)
+     (alt ord: diff -5.8310, lower -6.6111 vs -7.5309)
+     (alt meals: diff -17.2511, lower -18.3913 vs -12.2780)
+  NOT TESTABLE check: mean share blamed 0.7316 (min 0.7005), mean blame steps/brain 2404.1 (min 1930.0), mean share blamed among later sicknesses 0.8200 -> testable
+   per seed (seed, sicknesses, share blamed, blame steps, share blamed among later, later sicknesses):
+     (1, 3004, 0.722, 2168, 0.816, 2656)
+     (2, 3770, 0.755, 2847, 0.836, 3406)
+     (3, 3220, 0.742, 2390, 0.832, 2873)
+     (4, 3389, 0.738, 2501, 0.822, 3041)
+     (5, 2755, 0.701, 1930, 0.801, 2408)
+     (6, 3495, 0.742, 2595, 0.825, 3146)
+     (7, 3537, 0.733, 2594, 0.82, 3164)
+     (8, 2963, 0.715, 2118, 0.809, 2617)
+     (9, 3103, 0.717, 2225, 0.809, 2751)
+     (10, 3080, 0.725, 2233, 0.817, 2732)
+     (11, 3193, 0.739, 2359, 0.829, 2847)
+     (12, 3356, 0.739, 2479, 0.825, 3006)
+     (13, 3271, 0.734, 2400, 0.819, 2929)
+     (14, 3645, 0.74, 2699, 0.821, 3286)
+     (15, 3746, 0.746, 2795, 0.825, 3389)
+     (16, 2972, 0.718, 2133, 0.813, 2623)
+  VERDICT delay 42: NO (primary Holm True, smallest effect True, failed guards ['G1', 'G3'])
+
+=== KEY SECONDARIES (mean diff, 95% bootstrap CI) ===
+SURE-BLAME safe    d14: +0.7066 [+0.3311, +1.1128] (+8.3% of BLAME); SURE<BLAME in 3/16
+SURE-BLAME meals   d14: +3.3010 [+1.6721, +4.9824] (+7.8% of BLAME); SURE<BLAME in 1/16
+SURE-BLAME ord     d14: +2.3634 [+1.0645, +3.6759] (+7.6% of BLAME); SURE<BLAME in 1/16
+SURE-BLAME poison  d14: +0.2310 [+0.0232, +0.4250] (+9.8% of BLAME); SURE<BLAME in 3/16
+SURE-BLAME surv    d14: -0.0137 [-0.0300, +0.0037] (-1.5% of BLAME); SURE<BLAME in 9/16
+SURE-BLAME s_take  d14: +0.0355 [+0.0183, +0.0543] (+15.6% of BLAME); SURE<BLAME in 1/16
+SURE-BLAME p_take  d14: +0.0030 [-0.0009, +0.0068] (+7.4% of BLAME); SURE<BLAME in 7/16
+SURE-HAZ s_take  d14: -0.0937 [-0.1132, -0.0725] (-26.3% of HAZ); SURE<HAZ in 16/16
+SURE-SRAND meals   d14: +1.6162 [+0.2699, +3.1071] (+3.7% of SRAND); SURE<SRAND in 5/16
+SURE-SRAND safe    d14: +0.0498 [-0.2897, +0.4474] (+0.5% of SRAND); SURE<SRAND in 10/16
+SURE-SRAND ord     d14: +6.3090 [+5.3809, +7.2710] (+23.2% of SRAND); SURE<SRAND in 0/16
+SURE-SRAND s_take  d14: +0.0960 [+0.0796, +0.1149] (+57.6% of SRAND); SURE<SRAND in 0/16
+BLAME-HAZ poison  d14: -7.0544 [-7.4824, -6.6337] (-75.0% of HAZ); BLAME<HAZ in 16/16
+  SURE keeps 96.7% of BLAME's poison reduction
+  safe taken/offered means: HAZ 0.3562 BLAME 0.2271 SURE 0.2626 SRAND 0.1666
+SURE-BLAME safe    d42: +0.3554 [+0.1927, +0.5275] (+4.3% of BLAME); SURE<BLAME in 3/16
+SURE-BLAME meals   d42: +1.8525 [+1.1539, +2.5216] (+4.5% of BLAME); SURE<BLAME in 3/16
+SURE-BLAME ord     d42: +1.1728 [+0.5690, +1.7414] (+3.9% of BLAME); SURE<BLAME in 3/16
+SURE-BLAME poison  d42: +0.3243 [+0.1287, +0.5161] (+13.9% of BLAME); SURE<BLAME in 4/16
+SURE-BLAME surv    d42: +0.0150 [-0.0075, +0.0375] (+1.6% of BLAME); SURE<BLAME in 4/16
+SURE-BLAME s_take  d42: +0.0179 [+0.0091, +0.0275] (+8.4% of BLAME); SURE<BLAME in 2/16
+SURE-BLAME p_take  d42: +0.0063 [+0.0025, +0.0100] (+16.7% of BLAME); SURE<BLAME in 3/16
+SURE-HAZ s_take  d42: -0.1177 [-0.1278, -0.1071] (-33.9% of HAZ); SURE<HAZ in 16/16
+SURE-SRAND meals   d42: -1.7139 [-2.7112, -0.6893] (-3.9% of SRAND); SURE<SRAND in 13/16
+SURE-SRAND safe    d42: -0.8677 [-1.1195, -0.6141] (-9.1% of SRAND); SURE<SRAND in 16/16
+SURE-SRAND ord     d42: +4.0589 [+3.3219, +4.8001] (+14.9% of SRAND); SURE<SRAND in 0/16
+SURE-SRAND s_take  d42: +0.0565 [+0.0465, +0.0681] (+32.6% of SRAND); SURE<SRAND in 0/16
+BLAME-HAZ poison  d42: -8.6931 [-9.0278, -8.3595] (-78.8% of HAZ); BLAME<HAZ in 16/16
+  SURE keeps 96.3% of BLAME's poison reduction
+  safe taken/offered means: HAZ 0.3477 BLAME 0.2121 SURE 0.2300 SRAND 0.1734
+
+=== OTHER SECONDARIES ===
+SRAND-HAZ poison  d14: -2.0808 [-2.5701, -1.6206] (-22.1% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ safe    d14: -2.3845 [-2.6756, -2.0971] (-20.6% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ ord     d14: -10.2356 [-10.8809, -9.5822] (-27.3% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ meals   d14: -14.7009 [-15.9614, -13.4592] (-25.1% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ p_take  d14: -0.0856 [-0.0995, -0.0715] (-36.3% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ s_take  d14: -0.1897 [-0.1996, -0.1794] (-53.2% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ surv    d14: -0.7400 [-0.7725, -0.7037] (-80.0% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ sick    d14: -2.1252 [-2.6124, -1.6670] (-22.7% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ reflex_share d14: +0.3880 [+0.3358, +0.4361] (+17413.5% of HAZ); SRAND<HAZ in 0/16
+SRAND-HAZ home_surv d14: -0.5150 [-0.5662, -0.4625] (-52.5% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ poison  d42: -3.4638 [-3.8461, -3.0773] (-31.4% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ safe    d42: -2.1112 [-2.3736, -1.8292] (-18.2% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ ord     d42: -9.6398 [-10.1728, -9.0910] (-26.1% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ meals   d42: -15.2148 [-16.2265, -14.1721] (-25.5% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ p_take  d42: -0.1597 [-0.1736, -0.1464] (-52.1% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ s_take  d42: -0.1742 [-0.1839, -0.1647] (-50.1% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ surv    d42: -0.7312 [-0.7663, -0.6950] (-79.5% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ sick    d42: -3.5251 [-3.9189, -3.1312] (-32.4% of HAZ); SRAND<HAZ in 16/16
+SRAND-HAZ reflex_share d42: +0.4920 [+0.4540, +0.5234] (+18742.0% of HAZ); SRAND<HAZ in 0/16
+SRAND-HAZ home_surv d42: -0.4912 [-0.5400, -0.4462] (-49.7% of HAZ); SRAND<HAZ in 16/16
+SURE d14: sicknesses/brain 3027, blame steps/brain 2098, share blamed 0.692, candidates/step 8.12 (per sickness), weight sum/step 0.833, clip share 0.520, grad norm/step 14.16, reward_not_negative 388, no_candidate 0
+SRAND d14: sicknesses/brain 7067, blame steps/brain 4099, share blamed 0.584, candidates/step 6.73 (per sickness), weight sum/step 0.860, clip share 0.789, grad norm/step 30.87, reward_not_negative 136, no_candidate 8
+BLAME d14 (V2-30 trainlogs): share blamed 0.820, blame steps/brain 2334, clip share 0.610, weight sum/step 0.872, candidates/step 9.50
+SURE d42: sicknesses/brain 3281, blame steps/brain 2404, share blamed 0.732, candidates/step 8.63 (per sickness), weight sum/step 0.838, clip share 0.587, grad norm/step 17.63, reward_not_negative 200, no_candidate 0
+SRAND d42: sicknesses/brain 7473, blame steps/brain 4094, share blamed 0.547, candidates/step 6.26 (per sickness), weight sum/step 0.862, clip share 0.810, grad norm/step 37.74, reward_not_negative 41, no_candidate 13
+BLAME d42 (V2-30 trainlogs): share blamed 0.852, blame steps/brain 2568, clip share 0.670, weight sum/step 0.867, candidates/step 9.69
+
+=== SMART OR RIGID: poison taken/offered by energy band (pooled over seeds and lives; took/opp) ===
+delay 14:
+  HAZ   ownge150 11757/69971=0.168; own125_150 6493/16266=0.399; own100_125 1849/2141=0.864; own80_100 598/633=0.945; ownlt80 278/280=0.993; rfxge150 21/106=0.198; rfx125_150 2/8=0.250; rfx100_125 0/22=0.000; rfx80_100 1/3=0.333; rfxlt80 7/7=1.000
+  BLAME ownge150 2328/83154=0.028; own125_150 1657/43737=0.038; own100_125 931/3393=0.274; own80_100 206/288=0.715; ownlt80 166/167=0.994; rfxge150 24/175=0.137; rfx125_150 3/92=0.033; rfx100_125 1/44=0.023; rfx80_100 3/15=0.200; rfxlt80 31/31=1.000
+  SURE  ownge150 2858/95936=0.030; own125_150 1741/36351=0.048; own100_125 827/2262=0.366; own80_100 198/264=0.750; ownlt80 169/171=0.988; rfxge150 17/157=0.108; rfx125_150 0/47=0.000; rfx100_125 0/36=0.000; rfx80_100 1/29=0.034; rfxlt80 22/22=1.000
+  SRAND ownge150 106/1598=0.066; own125_150 232/4807=0.048; own100_125 602/17917=0.034; own80_100 1397/14745=0.095; ownlt80 945/972=0.972; rfxge150 8/21=0.381; rfx125_150 21/29=0.724; rfx100_125 23/52=0.442; rfx80_100 489/613=0.798; rfxlt80 2640/2675=0.987
+delay 42:
+  HAZ   ownge150 11292/57319=0.197; own125_150 8288/17841=0.465; own100_125 3325/3688=0.902; own80_100 1104/1151=0.959; ownlt80 689/692=0.996; rfxge150 15/98=0.153; rfx125_150 1/15=0.067; rfx100_125 1/4=0.250; rfx80_100 3/29=0.103; rfxlt80 15/16=0.938
+  BLAME ownge150 1838/76347=0.024; own125_150 1560/55801=0.028; own100_125 1240/5622=0.221; own80_100 245/411=0.596; ownlt80 248/249=0.996; rfxge150 21/120=0.175; rfx125_150 3/55=0.055; rfx100_125 0/31=0.000; rfx80_100 6/16=0.375; rfxlt80 55/55=1.000
+  SURE  ownge150 2298/82719=0.028; own125_150 1779/49391=0.036; own100_125 1328/5059=0.263; own80_100 269/389=0.692; ownlt80 274/277=0.989; rfxge150 15/145=0.103; rfx125_150 1/36=0.028; rfx100_125 0/34=0.000; rfx80_100 2/22=0.091; rfxlt80 67/67=1.000
+  SRAND ownge150 99/1676=0.059; own125_150 218/3885=0.056; own100_125 524/19612=0.027; own80_100 1483/18743=0.079; ownlt80 904/927=0.975; rfxge150 7/39=0.179; rfx125_150 18/42=0.429; rfx100_125 31/120=0.258; rfx80_100 839/1008=0.832; rfxlt80 3015/3058=0.986
+
+=== HURT-CHANNEL WEIGHTS (mean |W| of hurt_w at first and last log, mean over seeds) ===
+SURE d14 W0,Ws,Wf,Wc first [0.0809 0.01   0.0122 0.0184] last [0.1439 0.0347 0.0382 0.0403]
+SRAND d14 W0,Ws,Wf,Wc first [0.0315 0.0182 0.0068 0.0082] last [0.0644 0.094  0.0435 0.031 ]
+SURE d42 W0,Ws,Wf,Wc first [0.0826 0.0139 0.0126 0.0193] last [0.1394 0.047  0.0431 0.0442]
+SRAND d42 W0,Ws,Wf,Wc first [0.0259 0.0238 0.0051 0.0074] last [0.0534 0.1131 0.0171 0.0246]
+
+=== LEARNING CURVE: training poison share of bites per 100k segment (mean over seeds) ===
+SURE d14 poison/1000 train steps by segment: [5.62 3.34 3.16 2.72 2.76 2.67 2.5  2.39 2.63 2.5 ]
+SRAND d14 poison/1000 train steps by segment: [7.72 6.67 6.62 6.58 6.85 7.03 7.04 7.26 7.54 8.03]
+SURE d42 poison/1000 train steps by segment: [5.97 3.6  3.22 3.03 2.91 2.82 2.88 2.75 3.08 2.79]
+SRAND d42 poison/1000 train steps by segment: [8.22 7.54 7.45 7.42 7.87 7.59 7.72 7.46 7.67 7.95]
+
+verdicts: {14: 'NO', 42: 'NO'}
