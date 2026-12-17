@@ -1,0 +1,12 @@
+PASS 1 raw weights use HAZ's counts from before the sickness; only sicknesses set them  (99 sicknesses, 1252 bites weighed (551 > 0); mismatches 0, changes away from sicknesses 0; counts after the sickness would differ at 99)
+PASS 2 OLD's raw weights per colour = what MEM's own blame adds to the table at each sickness  (99 sicknesses, worst difference 1.8e-15)
+PASS 3 BLAME-L: blame at sicknesses only, candidates = own bites of the last 200 steps, weights, s < 0  (20,000 steps, 10 lives, 196 sicknesses, 180 blame steps (113 scaled); bad candidates 0, bad weights 0, s >= 0 0, stray blames 0; reflex bites stored 1005; measures {'sick_seen': 196.0, 'blame_steps': 174.0, 'candidates': 1876.0, 'weight_sum': 167.36339793532557, 'clip_hits': 100.0, 'grad_norm_sum': 4300.050832490488, 'no_candidate': 0.0, 'reward_not_negative': 16.0})
+PASS 3 RAND-L: blame at sicknesses only, candidates = own bites of the last 200 steps, weights, s < 0  (20,000 steps, 29 lives, 184 sicknesses, 164 blame steps (119 scaled, 155 shuffled); bad candidates 0, bad weights 0, s >= 0 0, stray blames 0; reflex bites stored 3209; measures {'sick_seen': 184.0, 'blame_steps': 156.0, 'candidates': 1997.0, 'weight_sum': 151.341485801452, 'clip_hits': 105.0, 'grad_norm_sum': 8642.386119380813, 'no_candidate': 0.0, 'reward_not_negative': 20.0})
+PASS 3 OLD-L: blame at sicknesses only, candidates = own bites of the last 200 steps, weights, s < 0  (20,000 steps, 25 lives, 227 sicknesses, 208 blame steps (11 scaled); bad candidates 0, bad weights 0, s >= 0 0, stray blames 0; reflex bites stored 1119; measures {'sick_seen': 227.0, 'blame_steps': 208.0, 'candidates': 2576.0, 'weight_sum': 207.88461336724959, 'clip_hits': 174.0, 'grad_norm_sum': 11876.709869179505, 'no_candidate': 0.0, 'reward_not_negative': 19.0})
+PASS 4 actor-only gradient = finite differences of sum adv * (-log pi); critic numbers get 0  (281 numbers, 6 stored steps, max |fd - g| 6.7e-07 (largest |g| 4.35e+02); wv 0.0, bv 0.0)
+PASS 5 no felt energy in the blame arms: felt energy = energy every step  (5000 steps, 0 differ)
+PASS 6 HAZ unchanged by the build: HAZ-L training on this build = on the build before V2-30  (20,000 steps, 7 lives, max diff 0.0e+00)
+test HAZ-L 1
+PASS 7 a V2-29b HAZ brain re-tested on this build: every V2-29b field identical, V2-30's fields added  (50 lives, lives differing 0, header fields differing [], new fields 22)
+PASS 8 determinism: BLAME-L twice  (20,000 steps)
+10/10 checks pass on mindlab-1.us-east4-a.c.aiiab-515203.internal
