@@ -1,0 +1,182 @@
+## file counts
+test *.json 128
+adult *.npz 128
+adult trainlog_*.json 64
+repro *.npz 8
+repro trainlog_*.json 8
+logs *.out 136
+test files loaded 128 missing 0 []
+lives per test file: min 50 max 50
+same lands in same order in every file: True first/last 910001 910050
+header mismatches (arm/seed/D): []
+felt field per arm: {'MEM': ['NONE'], 'FELT': ['FELT'], 'HAZ': ['NONE'], 'HAZF': ['FELT']}
+NaN/inf values: 0  None values: 0
+lives where n_new_bites != bites_p + bites_s: 0 of 6400
+lives where per-1000 rates != 1000*count/t: 0
+brains with no new-food bites over 50 lives: []
+
+## reuse check
+repro MEM-S_1: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 354 vs 354
+repro MEM-S_2: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 359 vs 359
+repro MEM-L_1: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 356 vs 356
+repro MEM-L_2: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 362 vs 362
+repro FELT-S_1: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 384 vs 384
+repro FELT-S_2: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 399 vs 399
+repro FELT-L_1: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 429 vs 429
+repro FELT-L_2: arrays equal True, file bytes equal True, trainlog (minus seconds) equal True, lives 473 vs 473
+V2-29b adult/MEM,FELT npz identical to V2-29 adult: 64 of 64
+shared life fields compared: 105600 differing: 0 []
+header fields differing (excluding machine): []
+header machine differences: 43
+
+## per-arm means (over 16 brains)
+arm D share poison safe ordinary meals sick surv sep sep_life home
+MEM 14 0.4640 12.0400 12.2391 37.4607 61.7398 11.9979 0.9137 0.2738 0.2628 0.9812
+FELT 14 0.4595 12.4652 12.6324 39.4936 64.5912 12.4078 0.8088 0.2498 0.2467 0.9837
+HAZ 14 0.4475 10.8368 11.8558 38.1348 60.8274 10.7956 0.9250 0.6841 0.6464 0.9812
+HAZF 14 0.4132 13.5600 14.3130 43.0624 70.9353 13.5359 0.3288 0.5687 0.4772 0.9763
+MEM 42 0.4874 11.8768 11.9545 37.2922 61.1235 11.7533 0.9187 0.1252 0.1210 0.9862
+FELT 42 0.4715 12.7554 13.0410 39.9046 65.7009 12.6260 0.6562 0.1078 0.1054 0.9863
+HAZ 42 0.4868 11.8909 11.8447 37.6543 61.3899 11.7460 0.9200 0.6757 0.6402 0.9888
+HAZF 42 0.3965 14.6222 15.5126 48.6866 78.8214 14.5903 0.1625 0.4484 0.3275 0.9938
+
+## manipulation check: separation HAZ - MEM (pooled per brain over new-food bites)
+D14 sep: mean 0.4103 CI [0.4044, 0.4166] passes(lower>0) True  seeds>0 16/16
+D14 sep_life: mean 0.3835 CI [0.3704, 0.3957] passes(lower>0) True  seeds>0 16/16
+  (info) D14 HAZF - FELT sep: 0.3189 [0.3089, 0.3283]
+D42 sep: mean 0.5505 CI [0.5449, 0.5566] passes(lower>0) True  seeds>0 16/16
+D42 sep_life: mean 0.5192 CI [0.5098, 0.5290] passes(lower>0) True  seeds>0 16/16
+  (info) D42 HAZF - FELT sep: 0.3406 [0.3253, 0.3542]
+
+## primary HAZF - HAZ and guards
+D14 share diff -0.0343 CI [-0.0486, -0.0222] one-sided p 0.00003 (excluded pairs 0); seeds lower 15/16
+  guard1 poison/1000 diff 2.7232 CI [1.7856, 3.6591] pass(upper<0) False
+  guard2 safe/1000 diff 2.4572 CI [1.8111, 3.1892] margin -2.3712 pass(lower>margin) True
+  guard3 ordinary/1000 diff 4.9276 CI [3.5668, 6.3056] margin -7.6270 pass(lower>margin) True
+  guard4 survival diff -0.5962 CI [-0.6337, -0.5600] pass(lower>-0.03) False
+D42 share diff -0.0903 CI [-0.1133, -0.0697] one-sided p 0.00002 (excluded pairs 0); seeds lower 16/16
+  guard1 poison/1000 diff 2.7313 CI [1.8199, 3.5848] pass(upper<0) False
+  guard2 safe/1000 diff 3.6679 CI [3.3802, 3.9452] margin -2.3689 pass(lower>margin) True
+  guard3 ordinary/1000 diff 11.0323 CI [9.9948, 12.1854] margin -7.5309 pass(lower>margin) True
+  guard4 survival diff -0.7575 CI [-0.7987, -0.7100] pass(lower>-0.03) False
+Holm order [(42, 2e-05), (14, 3e-05)] pass {14: True, 42: True}
+VERDICT D14: NO  (Holm pass True, guards {'poison': False, 'safe': np.True_, 'ordinary': np.True_, 'surv': False}, manip True)
+VERDICT D42: NO  (Holm pass True, guards {'poison': False, 'safe': np.True_, 'ordinary': np.True_, 'surv': False}, manip True)
+
+## secondaries (bootstrap 95% CI; two-sided exact sign-flip p, descriptive)
+D14 interaction share: -0.0298 [-0.0458, -0.0147] p2 0.00204
+D14 interaction surv: -0.4912 [-0.5500, -0.4263] p2 0.00003
+D14 HAZF - MEM share: -0.0509 [-0.0600, -0.0417] p2 0.00003
+D14 HAZF - MEM surv: -0.5850 [-0.6175, -0.5500] p2 0.00003
+D14 HAZF - MEM poison: 1.5200 [0.6977, 2.3538] p2 0.00366
+D14 HAZ - MEM share: -0.0165 [-0.0263, -0.0071] p2 0.00436
+D14 HAZ - MEM surv: 0.0113 [-0.0212, 0.0450] p2 0.56555
+D14 HAZ - MEM poison: -1.2032 [-2.4216, -0.0155] p2 0.08170
+D14 FELT - MEM share: -0.0045 [-0.0099, 0.0010] p2 0.14374
+D14 FELT - MEM surv: -0.1050 [-0.1412, -0.0725] p2 0.00006
+D14 FELT - MEM poison: 0.4252 [-0.6080, 1.5415] p2 0.47113
+D42 interaction share: -0.0744 [-0.0973, -0.0521] p2 0.00006
+D42 interaction surv: -0.4950 [-0.5712, -0.4175] p2 0.00003
+D42 HAZF - MEM share: -0.0909 [-0.1117, -0.0738] p2 0.00003
+D42 HAZF - MEM surv: -0.7563 [-0.7988, -0.7087] p2 0.00003
+D42 HAZF - MEM poison: 2.7454 [2.1089, 3.4106] p2 0.00003
+D42 HAZ - MEM share: -0.0007 [-0.0070, 0.0053] p2 0.84219
+D42 HAZ - MEM surv: 0.0013 [-0.0237, 0.0263] p2 1.00000
+D42 HAZ - MEM poison: 0.0141 [-0.6865, 0.6643] p2 0.96890
+D42 FELT - MEM share: -0.0159 [-0.0218, -0.0105] p2 0.00003
+D42 FELT - MEM surv: -0.2625 [-0.3075, -0.2162] p2 0.00003
+D42 FELT - MEM poison: 0.8786 [0.2856, 1.4524] p2 0.01309
+
+hurt at new-food bites (poison/safe/ordinary) and at end of lives (poison/safe), arm means
+MEM 14 hp_b 0.411 hs_b 0.115 ho_b 0.112 hp_end 0.443 hs_end 0.126
+FELT 14 hp_b 0.392 hs_b 0.118 ho_b 0.110 hp_end 0.431 hs_end 0.133
+HAZ 14 hp_b 0.838 hs_b 0.145 ho_b 0.074 hp_end 0.939 hs_end 0.101
+HAZF 14 hp_b 0.767 hs_b 0.180 ho_b 0.102 hp_end 0.901 hs_end 0.228
+MEM 42 hp_b 0.295 hs_b 0.146 ho_b 0.145 hp_end 0.326 hs_end 0.154
+FELT 42 hp_b 0.274 hs_b 0.141 ho_b 0.139 hp_end 0.307 hs_end 0.156
+HAZ 42 hp_b 0.844 hs_b 0.162 ho_b 0.081 hp_end 0.945 hs_end 0.112
+HAZF 42 hp_b 0.678 hs_b 0.205 ho_b 0.129 hp_end 0.865 hs_end 0.276
+
+HAZ gap for the poison (haz_gap_poison over all lives) vs true D
+MEM D14 no haz_gap_poison field
+FELT D14 no haz_gap_poison field
+HAZ D14 share==D 0.999 within +-1 0.999 most common (count,gap): [(799, 14), (1, 0)]
+HAZF D14 share==D 1.000 within +-1 1.000 most common (count,gap): [(800, 14)]
+MEM D42 no haz_gap_poison field
+FELT D42 no haz_gap_poison field
+HAZ D42 share==D 1.000 within +-1 1.000 most common (count,gap): [(800, 42)]
+HAZF D42 share==D 1.000 within +-1 1.000 most common (count,gap): [(800, 42)]
+
+felt cost per bite by food (liability/bite), share of bites with felt energy < 150, steps with felt energy < 0
+MEM 14 lc_p 0.0000 lc_s 0.0000 lc_o 0.0000 low150 0.5495 neg0 nan
+FELT 14 lc_p 18.7558 lc_s 5.9650 lc_o 5.6411 low150 0.6372 neg0 0.0002
+HAZ 14 lc_p 0.0000 lc_s 0.0000 lc_o 0.0000 low150 0.5236 neg0 nan
+HAZF 14 lc_p 36.2244 lc_s 8.9820 lc_o 5.5222 low150 0.7097 neg0 0.0049
+MEM 42 lc_p 0.0000 lc_s 0.0000 lc_o 0.0000 low150 0.5947 neg0 nan
+FELT 42 lc_p 13.4021 lc_s 7.0219 lc_o 7.0951 low150 0.8366 neg0 0.0016
+HAZ 42 lc_p 0.0000 lc_s 0.0000 lc_o 0.0000 low150 0.5848 neg0 nan
+HAZF 42 lc_p 30.8819 lc_s 9.8694 lc_o 6.3033 low150 0.6917 neg0 0.0403
+
+choices given a real opportunity: took_p/opp_p, took_s/opp_s
+MEM 14 0.2598 0.3514
+FELT 14 0.2732 0.3735
+HAZ 14 0.2360 0.3562
+HAZF 14 0.2142 0.4044
+MEM 42 0.3093 0.3493
+FELT 42 0.3080 0.3647
+HAZ 42 0.3065 0.3477
+HAZF 42 0.2315 0.4457
+
+home survival (per arm mean, min)
+MEM 14 0.9812 min 0.92
+FELT 14 0.9837 min 0.94
+HAZ 14 0.9812 min 0.94
+HAZF 14 0.9763 min 0.90
+MEM 42 0.9862 min 0.96
+FELT 42 0.9863 min 0.96
+HAZ 42 0.9888 min 0.96
+HAZF 42 0.9938 min 0.96
+
+learning curves: poison share of training bites per window between log points (mean over seeds)
+MEM 14 0.462 0.464 0.459 0.455 0.455 0.459 0.456 0.447 0.453 0.458 | slope last 200k 0.0053 [0.0007, 0.0100] unconverged False
+FELT 14 0.462 0.467 0.457 0.461 0.458 0.455 0.451 0.452 0.453 0.454 | slope last 200k 0.0013 [-0.0048, 0.0078] unconverged False
+HAZ 14 0.456 0.454 0.448 0.437 0.439 0.442 0.436 0.436 0.440 0.441 | slope last 200k 0.0024 [-0.0029, 0.0073] unconverged False
+HAZF 14 0.481 0.459 0.440 0.426 0.428 0.425 0.420 0.415 0.397 0.400 | slope last 200k -0.0072 [-0.0120, -0.0022] unconverged True
+MEM 42 0.476 0.482 0.481 0.483 0.484 0.482 0.482 0.478 0.482 0.488 | slope last 200k 0.0052 [0.0010, 0.0096] unconverged False
+FELT 42 0.466 0.471 0.469 0.471 0.471 0.470 0.474 0.472 0.469 0.475 | slope last 200k 0.0015 [-0.0007, 0.0037] unconverged False
+HAZ 42 0.472 0.478 0.481 0.478 0.479 0.480 0.479 0.476 0.475 0.482 | slope last 200k 0.0028 [-0.0035, 0.0090] unconverged False
+HAZF 42 0.497 0.476 0.464 0.453 0.441 0.428 0.421 0.419 0.406 0.399 | slope last 200k -0.0103 [-0.0161, -0.0047] unconverged True
+
+## per-seed primary data (share HAZ, HAZF; sep MEM, HAZ)
+14 1 0.4374 0.3974 0.2838 0.6835
+14 2 0.4606 0.4210 0.2601 0.6793
+14 3 0.4718 0.3632 0.2832 0.7017
+14 4 0.4445 0.4199 0.2833 0.6794
+14 5 0.4698 0.3962 0.2629 0.6824
+14 6 0.4452 0.4205 0.2764 0.6805
+14 7 0.4663 0.4078 0.2763 0.6811
+14 8 0.4559 0.4421 0.2890 0.6962
+14 9 0.4506 0.4390 0.2606 0.6850
+14 10 0.4439 0.4225 0.2858 0.6824
+14 11 0.4578 0.4122 0.2661 0.6939
+14 12 0.4439 0.4209 0.2780 0.6789
+14 13 0.4389 0.4210 0.2549 0.6712
+14 14 0.4140 0.4150 0.2847 0.6768
+14 15 0.4227 0.3830 0.2827 0.6840
+14 16 0.4366 0.4289 0.2531 0.6893
+42 1 0.4883 0.4084 0.1284 0.6813
+42 2 0.4885 0.3778 0.1150 0.6747
+42 3 0.4835 0.3953 0.1328 0.6719
+42 4 0.4974 0.4030 0.1108 0.6752
+42 5 0.4937 0.3662 0.1270 0.6646
+42 6 0.4766 0.4338 0.1218 0.6874
+42 7 0.4769 0.4157 0.1391 0.6783
+42 8 0.4788 0.4357 0.1324 0.6691
+42 9 0.4699 0.4045 0.1217 0.6731
+42 10 0.5080 0.3948 0.1118 0.6900
+42 11 0.4704 0.4074 0.1299 0.6754
+42 12 0.4948 0.4190 0.1337 0.6818
+42 13 0.4799 0.4489 0.1307 0.6670
+42 14 0.4962 0.2891 0.1130 0.6749
+42 15 0.4940 0.4142 0.1253 0.6761
+42 16 0.4912 0.3298 0.1296 0.6707

@@ -1,0 +1,12 @@
+{"step": 100256, "life": 40, "bites_p": 1274, "bites_s": 1408, "seconds": 60}
+{"step": 201631, "life": 80, "bites_p": 2613, "bites_s": 2702, "seconds": 120}
+{"step": 300340, "life": 113, "bites_p": 3700, "bites_s": 3893, "seconds": 179}
+{"step": 400736, "life": 151, "bites_p": 4852, "bites_s": 5131, "seconds": 239}
+{"step": 500031, "life": 185, "bites_p": 6008, "bites_s": 6315, "seconds": 298}
+{"step": 601002, "life": 221, "bites_p": 7145, "bites_s": 7566, "seconds": 358}
+{"step": 702862, "life": 256, "bites_p": 8319, "bites_s": 8755, "seconds": 413}
+{"step": 802114, "life": 290, "bites_p": 9542, "bites_s": 9972, "seconds": 463}
+{"step": 901320, "life": 327, "bites_p": 10706, "bites_s": 11201, "seconds": 513}
+{"step": 1000000, "life": 362, "bites_p": 11888, "bites_s": 12325, "seconds": 562}
+adult done MEM-L 2
+repro done MEM-L 2
