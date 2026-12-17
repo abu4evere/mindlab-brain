@@ -1,8 +1,10 @@
-# V2-30b: a surer blame (taste aversion without the overreach), DRAFT v2
+# V2-30b: a surer blame (taste aversion without the overreach) (draft v2, as frozen)
 
-**Draft v2, 17 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "you can draft it") -> round 1
-(ChatGPT, Gemini, DeepSeek; `roundtable_v230b_2026-12-17.md`) -> v2. Not frozen: frozen only on the creator's yes
-(tag `V230b-frozen`).
+**Frozen 17 Dec 2026 with the creator's "yes"** (draft v2). Tag `V230b-frozen`; any change goes into
+`amendment.md` before the data it touches.
+
+History: v1 (`questions_draft_v1.md`, after the creator's "you can draft it") -> round 1
+(ChatGPT, Gemini, DeepSeek; `roundtable_v230b_2026-12-17.md`) -> v2.
 
 ## Why
 V2-30: sending the sickness back to the bite the HAZ memory blames cut poison by 70% (16/16 brains, both delays), and
