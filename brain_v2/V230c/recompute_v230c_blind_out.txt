@@ -1,0 +1,174 @@
+=== DATA CHECKS ===
+/output/test MEAN-S_           .json  n=16
+/output/test MEAN-L_           .json  n=16
+output/adult MEAN-S_           .npz   n=16
+output/adult MEAN-L_           .npz   n=16
+output/adult trainlog_MEAN-S_  .json  n=16
+output/adult trainlog_MEAN-L_  .json  n=16
+/output/test HAZ-S_            .json  n=16
+/output/test HAZ-L_            .json  n=16
+/output/test SURE-S_           .json  n=16
+/output/test SURE-L_           .json  n=16
+output/adult SURE-S_           .npz   n=16
+output/adult SURE-L_           .npz   n=16
+output/repro SURE-             .npz   n=4
+output/repro trainlog_SURE-    .json  n=4
+all 96 test files: arm/seed/D fields match names; 50 lives each; lands identical and in same order: 910001 ... 910050
+non-finite floats in lives: 0
+lives where took_p != bites_p: 317 ; took_s != bites_s: 619 (of 4800 )
+MEAN test machines: ['mindlab-1.us-east4-a.c.aiiab-515203.internal'] felt: ['NONE'] gamma: [0.97] H: [50.0]
+
+=== REUSE CHECK (SURE seeds 1-2 rerun vs V2-30b) ===
+SURE-S seed 1: npz 12 arrays bit-identical=True; trainlog identical (except seconds/machine)=True; blame=SURE/SURE, lives 347/347
+SURE-S seed 2: npz 12 arrays bit-identical=True; trainlog identical (except seconds/machine)=True; blame=SURE/SURE, lives 360/360
+SURE-L seed 1: npz 12 arrays bit-identical=True; trainlog identical (except seconds/machine)=True; blame=SURE/SURE, lives 348/348
+SURE-L seed 2: npz 12 arrays bit-identical=True; trainlog identical (except seconds/machine)=True; blame=SURE/SURE, lives 364/364
+
+=== NOT TESTABLE (MEAN blame dose, pooled over each brain's training; last log point) ===
+D=14: share blamed mean 0.610 (min 0.569, max 0.663); blame steps per brain mean 1593 (min 1263); sicknesses mean 2601 -> NOT TESTABLE=False
+D=42: share blamed mean 0.639 (min 0.606, max 0.696); blame steps per brain mean 1835 (min 1417); sicknesses mean 2860 -> NOT TESTABLE=False
+
+
+################ READING: mean ################
+
+--- delay 14 ---
+arm means: poison: HAZ 10.8368 SURE 3.9418 MEAN 6.7607; safe: HAZ 11.8558 SURE 9.9165 MEAN 11.5454; ordin: HAZ 38.1348 SURE 34.2464 MEAN 42.6194; meals: HAZ 60.8274 SURE 48.1048 MEAN 60.9255; p_to: HAZ 0.2818 SURE 0.0828 MEAN 0.1276; s_to: HAZ 0.3782 SURE 0.2946 MEAN 0.3788; surv: HAZ 0.9250 SURE 0.9325 MEAN 0.8250
+PRIMARY poison/1000 MEAN-HAZ: diff -4.0761 (rel -37.6%), 95% two-sided [-5.5855,-2.5027], one-sided upper -2.7611; seeds lower 14/16; exact sign-flip p=0.000198364; Holm pass=True; >=10% of HAZ (1.0837): True
+G1 safe/1000 MEAN-HAZ: diff -0.3104, lower95 -0.8936 vs -2.3712 -> True
+G2 ordin/1000 MEAN-HAZ: diff 4.4846, lower95 3.1387 vs -7.6270 -> True
+G3 meals/1000 MEAN-HAZ: diff 0.0981, lower95 -2.5892 vs -12.1655 -> True
+G4 poison taken/offered MEAN-HAZ: diff -0.1542, upper95 -0.1335 -> True
+G5 safe taken/offered MEAN-SURE: diff 0.0842, lower95 0.0669 -> True
+G6 HAZ-MEAN 4.0761 vs 0.5*(HAZ-SURE) 3.4475 (kept 59.1% of SURE reduction) -> True
+G7 survival MEAN-HAZ: diff -0.1000, lower95 -0.1263 vs -0.03 -> False
+VERDICT delay 14: NO  (primary+smallest=True; failed guards=[7])
+secondaries (two-sided 95% bootstrap; one-sided bounds in brackets):
+  safe/1000 MEAN-SURE        +1.6288 [+0.7345,+2.4473] (lo1 +0.8873, hi1 +2.3284); MEAN-side higher in 14/16, rel to ref mean +16.4%
+  all meals/1000 MEAN-SURE   +12.8207 [+9.6307,+15.9594] (lo1 +10.1101, hi1 +15.4828); MEAN-side higher in 16/16, rel to ref mean +26.7%
+  ordinary/1000 MEAN-SURE    +8.3729 [+6.9492,+9.7734] (lo1 +7.1761, hi1 +9.5479); MEAN-side higher in 16/16, rel to ref mean +24.4%
+  poison/1000 MEAN-SURE      +2.8189 [+1.2500,+4.4001] (lo1 +1.5066, hi1 +4.1487); MEAN-side higher in 13/16, rel to ref mean +71.5%
+  poison t/o MEAN-SURE       +0.0448 [+0.0238,+0.0667] (lo1 +0.0270, hi1 +0.0631); MEAN-side higher in 13/16, rel to ref mean +54.1%
+  safe t/o MEAN-SURE         +0.0842 [+0.0633,+0.1044] (lo1 +0.0669, hi1 +0.1011); MEAN-side higher in 16/16, rel to ref mean +28.6%
+  survival MEAN-SURE         -0.1075 [-0.1413,-0.0750] (lo1 -0.1350, hi1 -0.0800); MEAN-side higher in 1/16, rel to ref mean -11.5%
+  safe t/o MEAN-HAZ          +0.0006 [-0.0219,+0.0206] (lo1 -0.0180, hi1 +0.0177); MEAN-side higher in 9/16, rel to ref mean +0.2%
+  poison t/o MEAN-HAZ        -0.1542 [-0.1778,-0.1292] (lo1 -0.1740, hi1 -0.1335); MEAN-side higher in 0/16, rel to ref mean -54.7%
+  survival MEAN-HAZ          -0.1000 [-0.1325,-0.0675] (lo1 -0.1263, hi1 -0.0725); MEAN-side higher in 1/16, rel to ref mean -10.8%
+  safe/1000 MEAN-HAZ         -0.3104 [-0.9898,+0.4082] (lo1 -0.8936, hi1 +0.2955); MEAN-side higher in 6/16, rel to ref mean -2.6%
+  meals/1000 MEAN-HAZ        +0.0981 [-3.1111,+3.3280] (lo1 -2.5892, hi1 +2.8221); MEAN-side higher in 9/16, rel to ref mean +0.2%
+  poison/1000 SURE-HAZ       -6.8950 [-7.8522,-5.8544] (lo1 -7.6912, hi1 -6.0375); MEAN-side higher in 0/16, rel to ref mean -63.6%
+  safe t/o SURE-HAZ          -0.0836 [-0.1060,-0.0594] (lo1 -0.1027, hi1 -0.0636); MEAN-side higher in 1/16, rel to ref mean -22.1%
+
+--- delay 42 ---
+arm means: poison: HAZ 11.8909 SURE 3.4524 MEAN 5.4579; safe: HAZ 11.8447 SURE 8.8631 MEAN 11.1408; ordin: HAZ 37.6543 SURE 31.8233 MEAN 42.9052; meals: HAZ 61.3899 SURE 44.1388 MEAN 59.5039; p_to: HAZ 0.3446 SURE 0.0798 MEAN 0.1533; s_to: HAZ 0.3660 SURE 0.2567 MEAN 0.3747; surv: HAZ 0.9200 SURE 0.9400 MEAN 0.7950
+PRIMARY poison/1000 MEAN-HAZ: diff -6.4330 (rel -54.1%), 95% two-sided [-7.3008,-5.5914], one-sided upper -5.7170; seeds lower 16/16; exact sign-flip p=1.52588e-05; Holm pass=True; >=10% of HAZ (1.1891): True
+G1 safe/1000 MEAN-HAZ: diff -0.7039, lower95 -1.1723 vs -2.3689 -> True
+G2 ordin/1000 MEAN-HAZ: diff 5.2509, lower95 4.3704 vs -7.5309 -> True
+G3 meals/1000 MEAN-HAZ: diff -1.8860, lower95 -3.7472 vs -12.2780 -> True
+G4 poison taken/offered MEAN-HAZ: diff -0.1913, upper95 -0.1760 -> True
+G5 safe taken/offered MEAN-SURE: diff 0.1180, lower95 0.0980 -> True
+G6 HAZ-MEAN 6.4330 vs 0.5*(HAZ-SURE) 4.2192 (kept 76.2% of SURE reduction) -> True
+G7 survival MEAN-HAZ: diff -0.1250, lower95 -0.1537 vs -0.03 -> False
+VERDICT delay 42: NO  (primary+smallest=True; failed guards=[7])
+secondaries (two-sided 95% bootstrap; one-sided bounds in brackets):
+  safe/1000 MEAN-SURE        +2.2777 [+1.6128,+2.9499] (lo1 +1.7179, hi1 +2.8350); MEAN-side higher in 15/16, rel to ref mean +25.7%
+  all meals/1000 MEAN-SURE   +15.3651 [+12.9159,+17.9149] (lo1 +13.2738, hi1 +17.5486); MEAN-side higher in 16/16, rel to ref mean +34.8%
+  ordinary/1000 MEAN-SURE    +11.0819 [+9.9079,+12.3692] (lo1 +10.0758, hi1 +12.1524); MEAN-side higher in 16/16, rel to ref mean +34.8%
+  poison/1000 MEAN-SURE      +2.0055 [+1.1870,+2.8388] (lo1 +1.3047, hi1 +2.7066); MEAN-side higher in 13/16, rel to ref mean +58.1%
+  poison t/o MEAN-SURE       +0.0734 [+0.0528,+0.0939] (lo1 +0.0559, hi1 +0.0909); MEAN-side higher in 16/16, rel to ref mean +91.9%
+  safe t/o MEAN-SURE         +0.1180 [+0.0945,+0.1423] (lo1 +0.0980, hi1 +0.1381); MEAN-side higher in 16/16, rel to ref mean +45.9%
+  survival MEAN-SURE         -0.1450 [-0.1850,-0.1037] (lo1 -0.1787, hi1 -0.1112); MEAN-side higher in 0/16, rel to ref mean -15.4%
+  safe t/o MEAN-HAZ          +0.0087 [-0.0106,+0.0285] (lo1 -0.0079, hi1 +0.0252); MEAN-side higher in 9/16, rel to ref mean +2.4%
+  poison t/o MEAN-HAZ        -0.1913 [-0.2109,-0.1731] (lo1 -0.2076, hi1 -0.1760); MEAN-side higher in 0/16, rel to ref mean -55.5%
+  survival MEAN-HAZ          -0.1250 [-0.1588,-0.0900] (lo1 -0.1537, hi1 -0.0950); MEAN-side higher in 0/16, rel to ref mean -13.6%
+  safe/1000 MEAN-HAZ         -0.7039 [-1.2588,-0.1967] (lo1 -1.1723, hi1 -0.2664); MEAN-side higher in 4/16, rel to ref mean -5.9%
+  meals/1000 MEAN-HAZ        -1.8860 [-4.1081,+0.3162] (lo1 -3.7472, hi1 -0.0354); MEAN-side higher in 6/16, rel to ref mean -3.1%
+  poison/1000 SURE-HAZ       -8.4385 [-8.8257,-8.0192] (lo1 -8.7675, hi1 -8.0879); MEAN-side higher in 0/16, rel to ref mean -71.0%
+  safe t/o SURE-HAZ          -0.1093 [-0.1189,-0.0993] (lo1 -0.1175, hi1 -0.1010); MEAN-side higher in 0/16, rel to ref mean -29.9%
+
+
+################ READING: pooled ################
+
+--- delay 14 ---
+arm means: poison: HAZ 9.4065 SURE 2.5831 MEAN 1.7671; safe: HAZ 11.5817 SURE 9.2470 MEAN 10.2697; ordin: HAZ 37.4775 SURE 33.5509 MEAN 39.8677; meals: HAZ 58.4656 SURE 45.3810 MEAN 51.9044; p_to: HAZ 0.2360 SURE 0.0440 MEAN 0.0338; s_to: HAZ 0.3562 SURE 0.2626 MEAN 0.3190; surv: HAZ 0.9250 SURE 0.9325 MEAN 0.8250
+PRIMARY poison/1000 MEAN-HAZ: diff -7.6394 (rel -81.2%), 95% two-sided [-8.0754,-7.2314], one-sided upper -7.2904; seeds lower 16/16; exact sign-flip p=1.52588e-05; Holm pass=True; >=10% of HAZ (0.9406): True
+G1 safe/1000 MEAN-HAZ: diff -1.3120, lower95 -1.5648 vs -2.3163 -> True
+G2 ordin/1000 MEAN-HAZ: diff 2.3902, lower95 1.6363 vs -7.4955 -> True
+G3 meals/1000 MEAN-HAZ: diff -6.5612, lower95 -7.7092 vs -11.6931 -> True
+G4 poison taken/offered MEAN-HAZ: diff -0.2022, upper95 -0.1917 -> True
+G5 safe taken/offered MEAN-SURE: diff 0.0564, lower95 0.0395 -> True
+G6 HAZ-MEAN 7.6394 vs 0.5*(HAZ-SURE) 3.4117 (kept 112.0% of SURE reduction) -> True
+G7 survival MEAN-HAZ: diff -0.1000, lower95 -0.1263 vs -0.03 -> False
+VERDICT delay 14: NO  (primary+smallest=True; failed guards=[7])
+secondaries (two-sided 95% bootstrap; one-sided bounds in brackets):
+  safe/1000 MEAN-SURE        +1.0227 [+0.5643,+1.4739] (lo1 +0.6277, hi1 +1.4040); MEAN-side higher in 13/16, rel to ref mean +11.1%
+  all meals/1000 MEAN-SURE   +6.5234 [+5.2403,+7.7105] (lo1 +5.4630, hi1 +7.5345); MEAN-side higher in 16/16, rel to ref mean +14.4%
+  ordinary/1000 MEAN-SURE    +6.3167 [+5.3418,+7.2455] (lo1 +5.4944, hi1 +7.1008); MEAN-side higher in 16/16, rel to ref mean +18.8%
+  poison/1000 MEAN-SURE      -0.8160 [-1.0164,-0.5812] (lo1 -0.9871, hi1 -0.6233); MEAN-side higher in 1/16, rel to ref mean -31.6%
+  poison t/o MEAN-SURE       -0.0102 [-0.0149,-0.0051] (lo1 -0.0143, hi1 -0.0060); MEAN-side higher in 3/16, rel to ref mean -23.2%
+  safe t/o MEAN-SURE         +0.0564 [+0.0360,+0.0737] (lo1 +0.0395, hi1 +0.0714); MEAN-side higher in 14/16, rel to ref mean +21.5%
+  survival MEAN-SURE         -0.1075 [-0.1413,-0.0750] (lo1 -0.1350, hi1 -0.0800); MEAN-side higher in 1/16, rel to ref mean -11.5%
+  safe t/o MEAN-HAZ          -0.0373 [-0.0530,-0.0229] (lo1 -0.0503, hi1 -0.0252); MEAN-side higher in 2/16, rel to ref mean -10.5%
+  poison t/o MEAN-HAZ        -0.2022 [-0.2142,-0.1896] (lo1 -0.2124, hi1 -0.1917); MEAN-side higher in 0/16, rel to ref mean -85.7%
+  survival MEAN-HAZ          -0.1000 [-0.1325,-0.0675] (lo1 -0.1263, hi1 -0.0725); MEAN-side higher in 1/16, rel to ref mean -10.8%
+  safe/1000 MEAN-HAZ         -1.3120 [-1.6147,-1.0142] (lo1 -1.5648, hi1 -1.0609); MEAN-side higher in 0/16, rel to ref mean -11.3%
+  meals/1000 MEAN-HAZ        -6.5612 [-7.9524,-5.3480] (lo1 -7.7092, hi1 -5.5128); MEAN-side higher in 0/16, rel to ref mean -11.2%
+  poison/1000 SURE-HAZ       -6.8234 [-7.2449,-6.4034] (lo1 -7.1799, hi1 -6.4638); MEAN-side higher in 0/16, rel to ref mean -72.5%
+  safe t/o SURE-HAZ          -0.0937 [-0.1132,-0.0725] (lo1 -0.1104, hi1 -0.0762); MEAN-side higher in 0/16, rel to ref mean -26.3%
+
+--- delay 42 ---
+arm means: poison: HAZ 11.0298 SURE 2.6610 MEAN 1.9854; safe: HAZ 11.6156 SURE 8.6367 MEAN 9.7249; ordin: HAZ 36.9303 SURE 31.3494 MEAN 40.2342; meals: HAZ 59.5758 SURE 42.6471 MEAN 51.9445; p_to: HAZ 0.3065 SURE 0.0442 MEAN 0.0386; s_to: HAZ 0.3477 SURE 0.2300 MEAN 0.3021; surv: HAZ 0.9200 SURE 0.9400 MEAN 0.7950
+PRIMARY poison/1000 MEAN-HAZ: diff -9.0444 (rel -82.0%), 95% two-sided [-9.4113,-8.6766], one-sided upper -8.7330; seeds lower 16/16; exact sign-flip p=1.52588e-05; Holm pass=True; >=10% of HAZ (1.1030): True
+G1 safe/1000 MEAN-HAZ: diff -1.8907, lower95 -2.2776 vs -2.3231 -> True
+G2 ordin/1000 MEAN-HAZ: diff 3.3039, lower95 2.7106 vs -7.3861 -> True
+G3 meals/1000 MEAN-HAZ: diff -7.6312, lower95 -8.6806 vs -11.9152 -> True
+G4 poison taken/offered MEAN-HAZ: diff -0.2679, upper95 -0.2576 -> True
+G5 safe taken/offered MEAN-SURE: diff 0.0721, lower95 0.0553 -> True
+G6 HAZ-MEAN 9.0444 vs 0.5*(HAZ-SURE) 4.1844 (kept 108.1% of SURE reduction) -> True
+G7 survival MEAN-HAZ: diff -0.1250, lower95 -0.1537 vs -0.03 -> False
+VERDICT delay 42: NO  (primary+smallest=True; failed guards=[7])
+secondaries (two-sided 95% bootstrap; one-sided bounds in brackets):
+  safe/1000 MEAN-SURE        +1.0882 [+0.5957,+1.5599] (lo1 +0.6693, hi1 +1.4939); MEAN-side higher in 13/16, rel to ref mean +12.6%
+  all meals/1000 MEAN-SURE   +9.2974 [+8.1619,+10.4844] (lo1 +8.3383, hi1 +10.2914); MEAN-side higher in 16/16, rel to ref mean +21.8%
+  ordinary/1000 MEAN-SURE    +8.8848 [+8.2068,+9.6285] (lo1 +8.3100, hi1 +9.4925); MEAN-side higher in 16/16, rel to ref mean +28.3%
+  poison/1000 MEAN-SURE      -0.6755 [-0.9176,-0.4330] (lo1 -0.8784, hi1 -0.4731); MEAN-side higher in 2/16, rel to ref mean -25.4%
+  poison t/o MEAN-SURE       -0.0056 [-0.0103,-0.0009] (lo1 -0.0096, hi1 -0.0016); MEAN-side higher in 5/16, rel to ref mean -12.6%
+  safe t/o MEAN-SURE         +0.0721 [+0.0523,+0.0921] (lo1 +0.0553, hi1 +0.0889); MEAN-side higher in 16/16, rel to ref mean +31.3%
+  survival MEAN-SURE         -0.1450 [-0.1850,-0.1037] (lo1 -0.1787, hi1 -0.1112); MEAN-side higher in 0/16, rel to ref mean -15.4%
+  safe t/o MEAN-HAZ          -0.0456 [-0.0634,-0.0281] (lo1 -0.0605, hi1 -0.0309); MEAN-side higher in 1/16, rel to ref mean -13.1%
+  poison t/o MEAN-HAZ        -0.2679 [-0.2795,-0.2558] (lo1 -0.2777, hi1 -0.2576); MEAN-side higher in 0/16, rel to ref mean -87.4%
+  survival MEAN-HAZ          -0.1250 [-0.1588,-0.0900] (lo1 -0.1537, hi1 -0.0950); MEAN-side higher in 0/16, rel to ref mean -13.6%
+  safe/1000 MEAN-HAZ         -1.8907 [-2.3539,-1.4602] (lo1 -2.2776, hi1 -1.5203); MEAN-side higher in 0/16, rel to ref mean -16.3%
+  meals/1000 MEAN-HAZ        -7.6312 [-8.8888,-6.3591] (lo1 -8.6806, hi1 -6.5769); MEAN-side higher in 0/16, rel to ref mean -12.8%
+  poison/1000 SURE-HAZ       -8.3689 [-8.7231,-8.0124] (lo1 -8.6647, hi1 -8.0685); MEAN-side higher in 0/16, rel to ref mean -75.9%
+  safe t/o SURE-HAZ          -0.1177 [-0.1278,-0.1071] (lo1 -0.1262, hi1 -0.1088); MEAN-side higher in 0/16, rel to ref mean -33.9%
+
+
+=== SMART vs RIGID: poison taken/offered by energy band (pooled over seeds and lives; took/opp) ===
+--- delay 14 ---
+  own HAZ  ge150: 11757/69971=0.168 | 125_150: 6493/16266=0.399 | 100_125: 1849/2141=0.864 | 80_100: 598/633=0.945 | lt80: 278/280=0.993
+  own SURE ge150: 2858/95936=0.030 | 125_150: 1741/36351=0.048 | 100_125: 827/2262=0.366 | 80_100: 198/264=0.750 | lt80: 169/171=0.988
+  own MEAN ge150: 2210/89084=0.025 | 125_150: 485/16694=0.029 | 100_125: 336/1325=0.254 | 80_100: 233/273=0.853 | lt80: 271/272=0.996
+  rfx HAZ  ge150: 21/106=0.198 | 125_150: 2/8=0.250 | 100_125: 0/22=0.000 | 80_100: 1/3=0.333 | lt80: 7/7=1.000
+  rfx SURE ge150: 17/157=0.108 | 125_150: 0/47=0.000 | 100_125: 0/36=0.000 | 80_100: 1/29=0.034 | lt80: 22/22=1.000
+  rfx MEAN ge150: 13/106=0.123 | 125_150: 4/20=0.200 | 100_125: 4/7=0.571 | 80_100: 3/11=0.273 | lt80: 23/23=1.000
+  own, per-brain gap SURE-HAZ: ge150: -0.139 (n=16) | 125_150: -0.352 (n=16) | 100_125: -0.477 (n=16) | 80_100: -0.182 (n=16)
+  own, per-brain gap MEAN-HAZ: ge150: -0.144 (n=16) | 125_150: -0.373 (n=16) | 100_125: -0.600 (n=16) | 80_100: -0.097 (n=16)
+  home survival means: {'HAZ': np.float64(0.98125), 'SURE': np.float64(0.98625), 'MEAN': np.float64(0.9837499999999999)}
+--- delay 42 ---
+  own HAZ  ge150: 11292/57319=0.197 | 125_150: 8288/17841=0.465 | 100_125: 3325/3688=0.902 | 80_100: 1104/1151=0.959 | lt80: 689/692=0.996
+  own SURE ge150: 2298/82719=0.028 | 125_150: 1779/49391=0.036 | 100_125: 1328/5059=0.263 | 80_100: 269/389=0.692 | lt80: 274/277=0.989
+  own MEAN ge150: 2248/82816=0.027 | 125_150: 502/17301=0.029 | 100_125: 438/1529=0.286 | 80_100: 300/382=0.785 | lt80: 333/334=0.997
+  rfx HAZ  ge150: 15/98=0.153 | 125_150: 1/15=0.067 | 100_125: 1/4=0.250 | 80_100: 3/29=0.103 | lt80: 15/16=0.938
+  rfx SURE ge150: 15/145=0.103 | 125_150: 1/36=0.028 | 100_125: 0/34=0.000 | 80_100: 2/22=0.091 | lt80: 67/67=1.000
+  rfx MEAN ge150: 22/127=0.173 | 125_150: 3/31=0.097 | 100_125: 1/23=0.043 | 80_100: 4/9=0.444 | lt80: 48/50=0.960
+  own, per-brain gap SURE-HAZ: ge150: -0.169 (n=16) | 125_150: -0.430 (n=16) | 100_125: -0.610 (n=16) | 80_100: -0.255 (n=16)
+  own, per-brain gap MEAN-HAZ: ge150: -0.170 (n=16) | 125_150: -0.438 (n=16) | 100_125: -0.613 (n=16) | 80_100: -0.172 (n=16)
+  home survival means: {'HAZ': np.float64(0.98875), 'SURE': np.float64(0.97), 'MEAN': np.float64(0.98625)}
+
+=== LIFE LENGTH vs POISON RATE (why mean-of-lives and pooled differ) ===
+D=14 HAZ : deaths 60/800, died-life t median 248 (min 22, max 2988); poison/1000 in died lives 29.68 vs survived 9.31; poison bites per died life 7.75; survived-life t values [3000]
+D=14 SURE: deaths 54/800, died-life t median 335 (min 30, max 2715); poison/1000 in died lives 25.05 vs survived 2.41; poison bites per died life 8.70; survived-life t values [3000]
+D=14 MEAN: deaths 140/800, died-life t median 223 (min 22, max 2957); poison/1000 in died lives 32.05 vs survived 1.40; poison bites per died life 5.96; survived-life t values [3000]
+D=42 HAZ : deaths 64/800, died-life t median 266 (min 49, max 2959); poison/1000 in died lives 22.58 vs survived 10.96; poison bites per died life 10.33; survived-life t values [3000]
+D=42 SURE: deaths 48/800, died-life t median 322 (min 90, max 2809); poison/1000 in died lives 17.52 vs survived 2.55; poison bites per died life 6.23; survived-life t values [3000]
+D=42 MEAN: deaths 164/800, died-life t median 222 (min 48, max 2813); poison/1000 in died lives 20.65 vs survived 1.54; poison bites per died life 5.98; survived-life t values [3000]
