@@ -1,8 +1,10 @@
-# V2-30c: blame the meaning, not the move (taste aversion on the map), DRAFT v2
+# V2-30c: blame the meaning, not the move (taste aversion on the map) (draft v2, as frozen)
 
-**Draft v2, 17 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "yes you can go ahead") -> round 1
-(ChatGPT, Gemini, DeepSeek; `roundtable_v230c_2026-12-17.md`) -> v2. Not frozen: frozen only on the creator's yes (tag
-`V230c-frozen`).
+**Frozen 17 Dec 2026 with the creator's "yes you can freeze it"** (draft v2). Tag `V230c-frozen`; any change goes into
+`amendment.md` before the data it touches.
+
+History: v1 (`questions_draft_v1.md`, after the creator's "yes you can go ahead") -> round 1
+(ChatGPT, Gemini, DeepSeek; `roundtable_v230c_2026-12-17.md`) -> v2.
 
 ## Why
 V2-30 and V2-30b: sending the sickness back to the bite (one extra actor step on the bite move) cut poison by 64-76%
