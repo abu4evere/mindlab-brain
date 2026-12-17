@@ -119,7 +119,7 @@ if __name__ == "__main__":
     a = sys.argv
     if a[1] == "job":
         job(a[2], int(a[3]))
-    elif a[1] == "test":
-        v229.test_c(a[2], int(a[3]))
+    elif a[1] == "test":                         # HAZ: V2-29b's brain, re-tested here (output/test)
+        v229.test_c(a[2], int(a[3]), adult_dir=HERE.parent / "V229b" / "output" / "adult" if a[2].startswith("HAZ") else None)
     elif a[1] == "repro":
         repro(a[2], int(a[3]))
