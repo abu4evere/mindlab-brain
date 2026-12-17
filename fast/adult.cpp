@@ -39,6 +39,7 @@ const double LR = 0.01, ENT = 0.01, CLIP = 1.0, BUMP_LR = 0.05;
 const int SEG = 64, BUMP_BATCH = 64;
 const double D_MAX = 2.0, GAMMA = 0.97;
 const double LAM = 0.98;                          // v228: the meal trace's fading per step
+const double SURE_LINE = 0.5;                     // V2-30b: the high excess-hazard line
 const int CAP = 200;                              // v228: bites older than this drop out of the trace
 const double HUNGER_LINE = 80.0, AMBIG = 0.3;     // v228.test_life's self-testing condition
 enum { NOW = 0, MEM = 1, SHUF = 2, HAZ = 3 };     // HAZ: V2-29b's what-and-when memory
@@ -130,7 +131,8 @@ struct World {
     double hE[8][CAP + 1] = {}, hS[8][CAP + 1] = {};
     long long h_steps = 0, h_sick = 0;
     // V2-30: blame the bite (0 off, 1 BLAME: HAZ's weights, 2 RAND: the same weights shuffled, 3 OLD: the meal
-    // trace's weights). At a sickness, the raw weight of every bite 0-200 steps back, computed before the sickness
+    // trace's weights; V2-30b: 4 SURE: HAZ's weights, only those >= 0.5; 5 SURE-RAND: SURE's kept weights given to
+    // as many candidates drawn at random). At a sickness, the raw weight of every bite 0-200 steps back, computed before the sickness
     // enters HAZ's counts; Adult picks the bites Bob's brain chose and takes the blame step
     int blame_mode = 0;
     bool blame_ready = false;
@@ -622,9 +624,10 @@ struct Adult {
     }
     // V2-30: the bites of the last 200 steps; blame measures: 0 sicknesses seen, 1 blame steps taken, 2 candidates
     // (own bites in the window), 3 summed final weights, 4 steps where the clip bit, 5 summed gradient norms,
-    // 6 sicknesses with no own bite in the window, 7 sicknesses whose step reward was not negative
+    // 6 sicknesses with no own bite in the window, 7 sicknesses whose step reward was not negative; V2-30b: 8 sicknesses
+    // after the first of their life, 9 blame steps among those
     std::deque<Bite> bb;
-    double bst[8] = {};
+    double bst[10] = {};
     // the last blame, for the checks: per candidate (bite step, raw weight, final weight), and s
     std::vector<double> last_blame;
 
@@ -793,6 +796,8 @@ struct Adult {
     // same learning rate and gradient clip as every step
     void blame_step(double r) {
         bst[0] += 1;
+        bool later = w.sick_n >= 2;                // V2-30b: not the first sickness of this life
+        bst[8] += later;
         std::vector<const Bite*> cs;
         std::vector<double> raw;
         for (const auto& b : bb) {
@@ -808,11 +813,23 @@ struct Adult {
         if (cs.empty()) { bst[6] += 1; return; }
         if (s >= 0.0) { bst[7] += 1; return; }
         std::vector<double> wt(raw);
+        if (w.blame_mode == 4 || w.blame_mode == 5)     // V2-30b: only the bites the memory is sure of
+            for (double& x : wt) if (x < SURE_LINE) x = 0.0;
         double tot = py_sum(wt.data(), (int)wt.size());
         if (tot > 1.0)
             for (double& x : wt) x /= tot;
         if (w.blame_mode == 2)
             for (int i = (int)wt.size() - 1; i > 0; --i) std::swap(wt[i], wt[(size_t)shuf.integers((int64_t)i + 1)]);
+        if (w.blame_mode == 5) {                        // the kept weights, in order, to candidates drawn at random
+            std::vector<double> kept;
+            for (double x : wt) if (x > 0.0) kept.push_back(x);
+            std::vector<int> idx(wt.size());
+            for (size_t i = 0; i < idx.size(); ++i) idx[i] = (int)i;
+            for (size_t i = 0; i < kept.size(); ++i)      // a partial Fisher-Yates: the first kept.size() of a shuffle
+                std::swap(idx[i], idx[i + (size_t)shuf.integers((int64_t)(idx.size() - i))]);
+            std::fill(wt.begin(), wt.end(), 0.0);
+            for (size_t i = 0; i < kept.size(); ++i) wt[(size_t)idx[i]] = kept[i];
+        }
         for (size_t i = 0; i < cs.size(); ++i) {
             last_blame.push_back(cs[i]->t); last_blame.push_back(raw[i]); last_blame.push_back(wt[i]);
         }
@@ -839,7 +856,7 @@ struct Adult {
         double nn = std::sqrt(n2), sc_ = nn > 0 ? std::min(1.0, CLIP / nn) : 1.0;
         for (int k = 0; k < NK; ++k)
             for (int i = 0; i < P_SIZES[k]; ++i) p[k][i] -= LR * sc_ * g[k][i];
-        bst[1] += 1; bst[4] += nn > CLIP; bst[5] += nn;
+        bst[1] += 1; bst[4] += nn > CLIP; bst[5] += nn; bst[9] += later;
         pver++;
     }
 
@@ -1028,7 +1045,7 @@ void ad_set_v230(void* h, int mode) { ((Adult*)h)->w.blame_mode = mode; }
 void ad_v230_stats(void* h, double* out) {
     Adult* A = (Adult*)h;
     std::memcpy(out, A->w.vst + 20, 24 * sizeof(double));
-    std::memcpy(out + 24, A->bst, 8 * sizeof(double));
+    std::memcpy(out + 24, A->bst, 10 * sizeof(double));
 }
 int ad_blame_w(void* h, double* out, int cap) {        // (bite step, raw weight) pairs; returns how many
     World& w = ((Adult*)h)->w;

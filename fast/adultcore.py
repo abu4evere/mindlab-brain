@@ -57,13 +57,13 @@ FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
 V229_KEYS = ("liab_poison", "n_poison", "liab_safe", "n_safe", "liab_ord", "n_ord", "bites_low", "bites_all",
              "neg_steps", "steps", "hurt_p_at_bites", "hurt_s_at_bites", "n_new_bites", "opp_p", "took_p", "opp_s",
              "took_s", "liab_step_sum", "sep_at_bites", "hurt_o_at_bites")
-BLAMES = {"NONE": 0, "BLAME": 1, "RAND": 2, "OLD": 3}       # V2-30
+BLAMES = {"NONE": 0, "BLAME": 1, "RAND": 2, "OLD": 3, "SURE": 4, "SRAND": 5}       # V2-30, V2-30b
 BANDS = ("ge150", "125_150", "100_125", "80_100", "lt80")
 V230_KEYS = (tuple(f"opp_p_own_{b}" for b in BANDS) + tuple(f"took_p_own_{b}" for b in BANDS)
              + tuple(f"opp_p_rfx_{b}" for b in BANDS) + tuple(f"took_p_rfx_{b}" for b in BANDS)
              + ("bites_own", "bites_all_v230"))
 BLAME_KEYS = ("sick_seen", "blame_steps", "candidates", "weight_sum", "clip_hits", "grad_norm_sum", "no_candidate",
-              "reward_not_negative")
+              "reward_not_negative", "sick_later", "blame_later")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -173,7 +173,7 @@ class Adult:
         lib.ad_set_v230(self.h, BLAMES[mode])
 
     def v230_stats(self):
-        o = np.empty(32)
+        o = np.empty(34)
         lib.ad_v230_stats(self.h, o.ctypes.data)
         return dict(zip(V230_KEYS, o[:24].tolist())), dict(zip(BLAME_KEYS, o[24:].tolist()))
 

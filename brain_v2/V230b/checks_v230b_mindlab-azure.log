@@ -1,0 +1,11 @@
+PASS 1 SURE-L: blame at sicknesses only, own candidates, kept weights >= 0.5, s < 0  (20,000 steps, 20 lives, 202 sicknesses, 168 with blame, 170 bites blamed; bad candidates 0, bad weights 0, s >= 0 0, stray 0)
+PASS 2 SURE never blames the first sickness of a life  (first sicknesses blamed 0; blame steps 168, on later sicknesses 168)
+PASS 3 SURE-L: the measures add up  ({'sick_seen': 202, 'blame_steps': 168, 'candidates': 2263, 'weight_sum': 149, 'clip_hits': 66, 'grad_norm_sum': 2078, 'no_candidate': 0, 'reward_not_negative': 16, 'sick_later': 191, 'blame_later': 168})
+PASS 1 SRAND-L: blame at sicknesses only, own candidates, the same kept weights on random candidates, s < 0  (20,000 steps, 24 lives, 235 sicknesses, 184 with blame, 204 bites blamed; bad candidates 0, bad weights 0, s >= 0 0, stray 0, moved to other bites 165)
+PASS 3 SRAND-L: the measures add up  ({'sick_seen': 235, 'blame_steps': 184, 'candidates': 2519, 'weight_sum': 164, 'clip_hits': 77, 'grad_norm_sum': 5732, 'no_candidate': 0, 'reward_not_negative': 16, 'sick_later': 216, 'blame_later': 184})
+PASS 1 SURE-S: blame at sicknesses only, own candidates, kept weights >= 0.5, s < 0  (20,000 steps, 7 lives, 157 sicknesses, 132 with blame, 132 bites blamed; bad candidates 0, bad weights 0, s >= 0 0, stray 0)
+PASS 2 SURE never blames the first sickness of a life  (first sicknesses blamed 0; blame steps 132, on later sicknesses 132)
+PASS 3 SURE-S: the measures add up  ({'sick_seen': 157, 'blame_steps': 132, 'candidates': 1385, 'weight_sum': 116, 'clip_hits': 52, 'grad_norm_sum': 1409, 'no_candidate': 0, 'reward_not_negative': 13, 'sick_later': 150, 'blame_later': 132})
+PASS 4 the V2-30 modes unchanged by the build (HAZ-L, BLAME-L, RAND-L, OLD-L)  (20,000 steps each; differing [])
+PASS 5 determinism: SURE-L twice  (20,000 steps)
+10/10 pass
