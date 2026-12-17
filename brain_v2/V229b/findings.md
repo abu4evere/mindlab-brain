@@ -54,3 +54,18 @@ The order chosen on 16 Dec assumed a "no" would be a memory failure; it is a use
 test is not the natural next step. Candidates: (a) the cost check above, from existing data; (b) the same HAZ knowledge
 in a world where poison is costlier; (c) the knowledge sent to the choice itself (a learned aversion to that colour's
 bite, a three-factor rule) rather than to hunger or the map.
+
+## Added after the data (17 Dec 2026): does the poison cost enough to matter? (exploratory, not a test)
+`explore_poison_cost.py` -> `explore_poison_cost.txt`, on the existing MEM and HAZ test lives (no felt cost). The guess
+in Reading 3 was **mostly wrong**: the poison is not free.
+- Each poison bite is a net loss of 20; over a life the poison takes back 27-31% of the meal energy Bob gains (a net
+  loss of 11-12%); skipping every poison bite would give about +220 to +240 energy per 1,000 steps.
+- **Almost every death is in lives with much poison:** survival by poison-rate thirds is 0.99-1.00 / 0.97-0.99 /
+  0.74-0.78; within a brain, lives that died ate +10 to +22 more poison per 1,000 steps than lives that survived.
+- Caveat: this is a correlation; lives in poor food spots may die of hunger and eat more poison because of it, and a
+  short life inflates its per-1,000 rate.
+**New reading (not tested):** avoiding the poison would pay, but Bob's planner can only learn to weigh the hurt channel
+from reward, and the loss arrives D steps after the bite, so the credit lands on whatever Bob is doing then, not on
+the bite. The table knows the cause, but nothing carries that knowledge back to the value of the bite. In V2-27 the
+pain came at the bite, so learning to use the hurt channel was easy. This points to option (c): use the table to route
+the delayed loss back to the bite that caused it (a three-factor or eligibility rule), not into hunger or a feeling.

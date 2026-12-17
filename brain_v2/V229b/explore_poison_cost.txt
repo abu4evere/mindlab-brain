@@ -1,0 +1,12 @@
+MEM-S: survival 0.914; deaths 69/800; poison takes back 28.6% of meal energy (net loss 11.5%); skipping all poison = +241 energy per 1,000 steps
+   poison/1000 died - survived, within brain (15 brains with both): +21.735 [+16.786, +26.859]
+   survival by poison-rate thirds (low / mid / high): 1.000 / 0.977 / 0.741  (cut points 9.3, 12.0)
+HAZ-S: survival 0.925; deaths 60/800; poison takes back 26.8% of meal energy (net loss 10.7%); skipping all poison = +217 energy per 1,000 steps
+   poison/1000 died - survived, within brain (16 brains with both): +18.310 [+13.756, +23.029]
+   survival by poison-rate thirds (low / mid / high): 0.996 / 0.993 / 0.776  (cut points 8.0, 11.3)
+MEM-L: survival 0.919; deaths 65/800; poison takes back 31.1% of meal energy (net loss 12.5%); skipping all poison = +238 energy per 1,000 steps
+   poison/1000 died - survived, within brain (15 brains with both): +9.777 [+6.726, +13.307]
+   survival by poison-rate thirds (low / mid / high): 1.000 / 0.978 / 0.740  (cut points 10.7, 13.0)
+HAZ-L: survival 0.920; deaths 64/800; poison takes back 30.9% of meal energy (net loss 12.3%); skipping all poison = +238 energy per 1,000 steps
+   poison/1000 died - survived, within brain (16 brains with both): +11.712 [+7.664, +16.079]
+   survival by poison-rate thirds (low / mid / high): 0.986 / 0.971 / 0.780  (cut points 10.3, 13.0)
