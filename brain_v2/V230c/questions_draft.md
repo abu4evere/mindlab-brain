@@ -1,7 +1,8 @@
-# V2-30c: blame the meaning, not the move (taste aversion on the map), DRAFT v1
+# V2-30c: blame the meaning, not the move (taste aversion on the map), DRAFT v2
 
-**Draft, 17 Dec 2026, after the creator's "yes you can go ahead" (following V2-30b's findings).** Not frozen. Next: the
-advisers' round 1, then the creator's yes, then freeze (tag `V230c-frozen`).
+**Draft v2, 17 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "yes you can go ahead") -> round 1
+(ChatGPT, Gemini, DeepSeek; `roundtable_v230c_2026-12-17.md`) -> v2. Not frozen: frozen only on the creator's yes (tag
+`V230c-frozen`).
 
 ## Why
 V2-30 and V2-30b: sending the sickness back to the bite (one extra actor step on the bite move) cut poison by 64-76%
@@ -34,8 +35,9 @@ aversion as animals have it: the taste becomes bad, eating does not.
 - **HAZ** and **SURE**: reused (V2-30b's; HAZ's tests as re-tested there; SURE seeds 1-2 rerun bit-exact on the new
   build, else SURE is rerun in full).
 - **MEAN**: the change above.
-- **MEAN-RAND** (MRAND in files): SURE-RAND's random bites (the kept weights on as many candidates drawn at random),
-  with the same hurt-channel-only step.
+No random-bite control this time (all three advisers): the hurt-only step scales with the bite's hurt value, so blame
+on random bites (hurt near 0 or 0.10) would barely move anything and the comparison would be easy and empty; the
+specificity of the blame was already shown in V2-30 and V2-30b. The compute goes to what this study asks.
 
 ## Primary
 **Poison bites per 1,000 living steps, MEAN - HAZ, per delay**, paired by seed, exact one-sided sign-flip, bootstrap
@@ -45,9 +47,12 @@ aversion as animals have it: the taste becomes bad, eating does not.
 2. ordinary meals per 1,000: the same rule;
 3. all meals per 1,000: the same rule;
 4. selectivity: poison taken / offered, MEAN - HAZ: upper bound below 0;
-5. specificity: poison per 1,000, MEAN - MEAN-RAND: upper bound below 0;
-6. survival, MEAN - HAZ: lower bound above -0.03.
-**INCONCLUSIVE** if only guard 6 fails with a survival mean difference at or above 0.
+5. **appetite recovered:** safe food taken when offered, MEAN - SURE: lower bound above 0 (Bob refuses safe food next
+   to him less than with SURE; the question of this study, made confirmatory as ChatGPT advised);
+6. **avoidance kept:** MEAN keeps at least half of SURE's poison reduction (point estimates: HAZ - MEAN >= 0.5 x
+   (HAZ - SURE) in poison per 1,000), so a weaker aversion cannot pass as a more selective one;
+7. survival, MEAN - HAZ: lower bound above -0.03.
+**INCONCLUSIVE** if only guard 7 fails with a survival mean difference at or above 0.
 **NOT TESTABLE** at a delay where MEAN's brains, pooled over each brain's training, took a blame step at fewer than 20%
 of their sicknesses on average, or fewer than 100 blame steps per brain.
 
@@ -55,17 +60,20 @@ of their sicknesses on average, or fewer than 100 blame steps per brain.
 - **Did it stop the general "don't bite"?** Safe food taken when offered, MEAN - HAZ and MEAN - SURE; safe and all meals
   per 1,000, MEAN - SURE.
 - **Did it keep the avoidance?** Poison per 1,000 and taken when offered, MEAN - SURE.
-- The hurt-channel weights over training (MEAN vs SURE); how often the clip bites now that the step is small.
-- MEAN-RAND - HAZ on every measure; smart or rigid (poison taken when offered by energy band, own choices and reflex
+- Manipulation checks (all three advisers): the hurt-channel weights over training (MEAN vs SURE); the gradient norm
+  before clipping and how often the clip bites (masking removes the other weights from the clip's norm, so the hurt
+  weights may move more per step than in SURE; Gemini); the planner's reward and value at poison vs safe cells,
+  computed offline from the saved brains on the test lands' first maps.
+- Smart or rigid (poison taken when offered by energy band, own choices and reflex
   apart, with counts); home survival; learning curves.
 
 ## Expected before data (the creator fills in; Claude's guesses)
 MEAN passes at delay 14: 40%; at delay 42: 35%. MEAN refuses safe food less than SURE (safe taken when offered
 higher): 70%. MEAN keeps at least half of SURE's poison reduction: 50% (the planner may weigh the hurt channel too
-weakly to steer away from food it can see). MEAN-RAND hurts Bob much less than SURE-RAND did: 60%.
+weakly to steer away from food it can see). MEAN's hurt weights end more negative than SURE's: 70%.
 
 ## Compute
-64 new jobs (MEAN, MEAN-RAND x 2 delays x 16 seeds) + 4 SURE reruns + tests; about 5 hours on Google, which stops about
+32 new jobs (MEAN x 2 delays x 16 seeds) + 4 SURE reruns; about 3 hours on Google, which stops about
 19 Dec 1-2 AM; else Azure and the PCs.
 
 ## Questions for the advisers
@@ -73,5 +81,5 @@ weakly to steer away from food it can see). MEAN-RAND hurts Bob much less than S
    blame go straight into a per-colour value (a learned aversion number per colour) instead?
 2. With 36 of 281 weights, could the planner simply not be able to avoid the poison (weights too weak), and how would
    we tell that apart from "no effect"?
-3. Is MEAN-RAND still a useful control when the step only touches the hurt channel (random bites have low hurt values)?
+3. (answered in round 1: MEAN-RAND dropped)
 4. Anything that could still teach a general "don't bite" through this route?
