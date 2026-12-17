@@ -1,0 +1,9 @@
+PASS 1 MEAN-L: blame at sicknesses only, own candidates, SURE's weights, s < 0  (20,000 steps, 30 lives, 203 sicknesses, 148 blame steps; bad candidates 0, bad weights 0, s >= 0 0, stray 0)
+PASS 2 MEAN-L: a blame step changes only the 36 hurt-channel weights  (148 clean blame steps checked; changed elsewhere 0; moved the hurt weights 113)
+PASS 3 MEAN-L: no first sickness blamed; the measures add up  (first sicknesses blamed 0; {'sick_seen': 203, 'blame_steps': 148, 'candidates': 2410, 'weight_sum': 130, 'clip_hits': 33, 'grad_norm_sum': 995, 'no_candidate': 0, 'reward_not_negative': 12, 'sick_later': 179, 'blame_later': 148})
+PASS 1 MEAN-S: blame at sicknesses only, own candidates, SURE's weights, s < 0  (20,000 steps, 9 lives, 197 sicknesses, 160 blame steps; bad candidates 0, bad weights 0, s >= 0 0, stray 0)
+PASS 2 MEAN-S: a blame step changes only the 36 hurt-channel weights  (160 clean blame steps checked; changed elsewhere 0; moved the hurt weights 154)
+PASS 3 MEAN-S: no first sickness blamed; the measures add up  (first sicknesses blamed 0; {'sick_seen': 197, 'blame_steps': 160, 'candidates': 1916, 'weight_sum': 143, 'clip_hits': 38, 'grad_norm_sum': 575, 'no_candidate': 0, 'reward_not_negative': 22, 'sick_later': 188, 'blame_later': 160})
+PASS 4 the earlier modes unchanged by the build (HAZ-L, BLAME-L, SURE-L, SRAND-L)  (20,000 steps each; differing [])
+PASS 5 determinism: MEAN-L twice  (20,000 steps)
+8/8 checks pass on mindlab-1.us-east4-a.c.aiiab-515203.internal
