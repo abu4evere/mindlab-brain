@@ -1,0 +1,76 @@
+# Prior work map: who already worked on Bob's pieces (17 Dec 2026)
+
+The creator, 17 Dec 2026: "I am not the first or only person working on this; we should borrow from their work instead
+of wasting time." This map lists, for each of Bob's pieces, the work closest to it, what they found, where they got
+stuck, and what Bob takes. **Rule from now on:** before a plan goes to the advisers, its draft gets a *Prior work*
+section from this map (and a fresh search for that study).
+Sources marked **(DOI checked)** were confirmed on Crossref on 17 Dec 2026; **none has been read in full yet** (summaries
+from general knowledge; to read before citing in a paper).
+
+## 1. What Bob already borrows
+- **Planner:** Value Iteration Networks (Tamar, Wu, Thomas, Levine & Abbeel, NeurIPS 2016; no DOI). Bob's MoveVIN.
+- **Reward from the body:** homeostatic reinforcement learning (Keramati & Gutkin 2014, *eLife*,
+  10.7554/eLife.04811, DOI checked): reward = the reduction of the distance to the body's set points. Bob's drive reward.
+- **Learning:** actor-critic (A2C; Mnih et al. 2016, in Paper 1's references); temporal differences (Sutton 1988,
+  *Machine Learning*, 10.1007/BF00115009, DOI checked).
+- **Food and seasons:** Brea, Clayton & Gerstner 2023 (in Paper 1).
+
+## 2. The delay wall (V2-28 to V2-30c): getting a late harm back to the bite
+- **Taste aversion** in animals: Garcia & Koelling 1966, *Psychonomic Science*, 10.3758/BF03342209 (DOI checked): rats
+  link illness to taste even hours later, and to taste rather than to light or sound. Our V2-30 line copies this.
+- **Temporal Value Transport** (Hung, Lillicrap, Abramson et al. 2019, *Nature Communications*,
+  10.1038/s41467-019-13073-w, DOI checked): an agent with memory recalls the past event that matters and sends value
+  back to it, solving tasks with long gaps between action and result. **Closest machine work to "blame the bite"**;
+  read first: how did they keep the transported value from spreading to unrelated actions (our V2-30 problem)?
+- **RUDDER** (Arjona-Medina et al., NeurIPS 2019; no DOI): redistributes a delayed reward back to the steps that
+  caused it. Same idea, different machinery.
+- **Where they got stuck (to check):** both need a learned model of which past step mattered; Bob has HAZ for that.
+
+## 3. Learning without forgetting (part 1)
+- **Elastic Weight Consolidation** (Kirkpatrick et al. 2017, *PNAS*, 10.1073/pnas.1611835114, DOI checked): protect
+  the weights that mattered for old skills. Council's suggestion for Bob (16 Dec).
+- **CLEAR** (Rolnick et al., NeurIPS 2019; no DOI): replay of old experiences with behaviour preservation in
+  reinforcement learning. Council's top pick for Bob's forgetting.
+
+## 4. Learning from others (part 2) and V2-31
+- **Rats learn food choices from others' breath** (Galef & Wigmore 1983, *Animal Behaviour*,
+  10.1016/s0003-3472(83)80232-2, DOI checked). **Important for V2-31:** Galef's later work (*What observer rats don't
+  learn about foods from demonstrator rats*, Galef, Whiskin & Horn 1999, 10.3758/bf03199730, DOI checked) points to
+  rats learning *preferences* from others far more easily than *aversions* from a sick companion. To read before V2-31
+  is frozen: it may predict that watching another's sickness teaches little.
+- **Monkeys learn snake fear by watching** (Mineka, Davidson, Cook et al. 1984, *Journal of Abnormal Psychology*,
+  10.1037/0021-843X.93.4.355, DOI checked).
+- **People learn fear from others** (Olsson & Phelps 2007, *Nature Neuroscience*, 10.1038/nn1968, DOI checked): the
+  same brain circuits as learning from one's own pain.
+
+## 5. Signals and language (part 3)
+- **Emergent communication between learning agents:** Foerster et al. 2016 (NeurIPS; no DOI); Lazaridou, Peysakhovich &
+  Baroni 2017 (ICLR; no DOI). Known lesson: agents invent signals that work but often are not human-like or stable; the
+  "why would I help you?" problem appears when rewards are not shared. Our automatic pain cry avoids it at first.
+- Signalling games in philosophy and biology: Lewis 1969 (*Convention*); Skyrms 2010 (*Signals*, Oxford). To check.
+
+## 6. Goals of his own, curiosity (part 4)
+- **Intrinsic motivation** (Oudeyer & Kaplan 2007, *Frontiers in Neurorobotics*, 10.3389/neuro.12.006.2007, DOI
+  checked): learning progress as curiosity; the council suggested it twice for Bob.
+
+## 7. Emotions (the new research line)
+- **Survey:** Moerland, Broekens & Jonker, *Emotion in reinforcement learning agents and robots: a survey*, *Machine
+  Learning* (online 2017), 10.1007/s10994-017-5666-0 (DOI checked). Read first: what has been tried and failed.
+- **Robots whose emotions come from body needs:** Lola Cañamero (1997, *Modeling motivations and emotions as a basis
+  for intelligent behavior*, Agents '97, 10.1145/267658.267688, DOI checked): the closest older work to Bob's way.
+- **Body-first theories:** Friston 2010, *The free-energy principle*, *Nature Reviews Neuroscience*, 10.1038/nrn2787;
+  Seth 2013, *Interoceptive inference, emotion, and the embodied self*, *Trends in Cognitive Sciences*,
+  10.1016/j.tics.2013.09.007; Barrett & Simmons 2015 (in Paper 1). All DOIs checked.
+
+## 8. First-person eyes and building maps
+- **Cognitive maps:** Tolman 1948, *Psychological Review*, 10.1037/h0061626 (DOI checked).
+- Agents that learn to navigate from first-person views: Mirowski et al. 2017 (ICLR; no DOI). To check.
+- *Flatland* (Abbott 1884) for how a 2D being sees.
+
+## 9. Worlds like ACL
+- Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
+- Newer many-agent worlds: Neural MMO (Suarez et al. 2019), Melting Pot (Leibo et al. 2021). To check.
+
+## First reading order (Claude's suggestion)
+1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
+(emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).
