@@ -40,12 +40,29 @@ lib.ad_ledger_n.argtypes = [_P]
 lib.ad_ledger_n.restype = _I
 lib.ad_haz_gap.argtypes = [_P, _I]
 lib.ad_haz_gap.restype = _I
+lib.ad_set_v230.argtypes = [_P, _I]                       # V2-30
+lib.ad_v230_stats.argtypes = [_P, _P]
+for _f in (lib.ad_blame_w, lib.ad_blame_last, lib.ad_bites_stored):
+    _f.argtypes = [_P, _P, _I]
+    _f.restype = _I
+lib.ad_haz_counts.argtypes = [_P, _P, _P, _P]
+lib.ad_blame_grad.argtypes = [_P, _I, _P, _P, _P, _P, _P, _P]
+lib.ad_logpi.argtypes = [_P, _I, _P, _P, _P, _P, _P]
+lib.ad_set_params.argtypes = [_P, _P]
+lib.ad_set_steps.argtypes = [_P, _LL]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
 V229_KEYS = ("liab_poison", "n_poison", "liab_safe", "n_safe", "liab_ord", "n_ord", "bites_low", "bites_all",
              "neg_steps", "steps", "hurt_p_at_bites", "hurt_s_at_bites", "n_new_bites", "opp_p", "took_p", "opp_s",
              "took_s", "liab_step_sum", "sep_at_bites", "hurt_o_at_bites")
+BLAMES = {"NONE": 0, "BLAME": 1, "RAND": 2, "OLD": 3}       # V2-30
+BANDS = ("ge150", "125_150", "100_125", "80_100", "lt80")
+V230_KEYS = (tuple(f"opp_p_own_{b}" for b in BANDS) + tuple(f"took_p_own_{b}" for b in BANDS)
+             + tuple(f"opp_p_rfx_{b}" for b in BANDS) + tuple(f"took_p_rfx_{b}" for b in BANDS)
+             + ("bites_own", "bites_all_v230"))
+BLAME_KEYS = ("sick_seen", "blame_steps", "candidates", "weight_sum", "clip_hits", "grad_norm_sum", "no_candidate",
+              "reward_not_negative")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -149,6 +166,61 @@ class Adult:
                 "poison_per_1000": 1000.0 * int(o[2]) / steps, "safe_per_1000": 1000.0 * int(o[3]) / steps,
                 "meals_per_1000": 1000.0 * int(o[4]) / steps, "sick_per_1000": 1000.0 * int(o[5]) / steps,
                 "hurt_poison": float(o[6]), "hurt_safe": float(o[7]), "passup_opp": int(o[8]), "passup": int(o[9])}
+
+    # V2-30
+    def set_v230(self, mode="NONE"):
+        lib.ad_set_v230(self.h, BLAMES[mode])
+
+    def v230_stats(self):
+        o = np.empty(32)
+        lib.ad_v230_stats(self.h, o.ctypes.data)
+        return dict(zip(V230_KEYS, o[:24].tolist())), dict(zip(BLAME_KEYS, o[24:].tolist()))
+
+    def _pairs(self, fn, k):                    # k = 2: the C side counts pairs; k = 0: it counts numbers
+        o = np.empty(8192)
+        n = fn(self.h, o.ctypes.data, 4096 if k else 8192)
+        return o[:n * k].reshape(-1, k) if k else o[:n]
+
+    def blame_w(self):
+        return self._pairs(lib.ad_blame_w, 2)
+
+    def blame_last(self):
+        o = self._pairs(lib.ad_blame_last, 0)
+        return (o[:-1].reshape(-1, 3), float(o[-1])) if len(o) else (np.empty((0, 3)), None)
+
+    def bites_stored(self):
+        return self._pairs(lib.ad_bites_stored, 2)
+
+    def haz_counts(self):
+        E, S, ss = np.empty((8, 201)), np.empty((8, 201)), np.empty(2)
+        lib.ad_haz_counts(self.h, E.ctypes.data, S.ctypes.data, ss.ctypes.data)
+        return E, S, int(ss[0]), int(ss[1])
+
+    def _stored(self, maps, lvs, cells, acts):
+        T = len(cells)
+        a = [np.ascontiguousarray(maps, float), np.ascontiguousarray(lvs, float),
+             np.ascontiguousarray(cells, np.int32), np.ascontiguousarray(acts, np.int32)]
+        return T, a
+
+    def blame_grad(self, maps, lvs, cells, acts, advs):
+        T, a = self._stored(maps, lvs, cells, acts)
+        adv = np.ascontiguousarray(advs, float)
+        g = np.empty(self.ptotal)
+        lib.ad_blame_grad(self.h, T, *[x.ctypes.data for x in a], adv.ctypes.data, g.ctypes.data)
+        return g
+
+    def logpi(self, maps, lvs, cells, acts):
+        T, a = self._stored(maps, lvs, cells, acts)
+        o = np.empty(T)
+        lib.ad_logpi(self.h, T, *[x.ctypes.data for x in a], o.ctypes.data)
+        return o
+
+    def set_steps(self, n):
+        lib.ad_set_steps(self.h, int(n))
+
+    def set_params(self, params):
+        q = np.ascontiguousarray(params, float)
+        lib.ad_set_params(self.h, q.ctypes.data)
 
     # world-only checks
     def obs(self):

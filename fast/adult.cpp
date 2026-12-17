@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <deque>
 #include <vector>
 #include "rng.hpp"
 
@@ -121,10 +122,19 @@ struct World {
     // felt energy below 150 just before, 7 all bites; 8 steps with felt energy below 0, 9 steps; 10-12 the table's
     // hurt for poison and safe summed over new-food bites, and their count; 13-16 (tests) poison and safe
     // opportunities and takes; 17 open liability summed over steps
-    double vst[20] = {};                          // 18: separation summed over new-food bites, 19: ordinary's hurt there
+    // 18: separation summed over new-food bites, 19: ordinary's hurt there. V2-30 (tests): 20-24 poison chances when
+    // Bob's brain chose the move, by energy band (>= 150, 125-150, 100-125, 80-100, < 80), 25-29 poison taken there;
+    // 30-34 / 35-39 the same when a reflex chose it; 40 bites Bob's brain chose, 41 all bites
+    double vst[44] = {};
     // V2-29b's HAZ: per colour and gap k (1..200), exposure and sickness counts; steps and sickness steps so far
     double hE[8][CAP + 1] = {}, hS[8][CAP + 1] = {};
     long long h_steps = 0, h_sick = 0;
+    // V2-30: blame the bite (0 off, 1 BLAME: HAZ's weights, 2 RAND: the same weights shuffled, 3 OLD: the meal
+    // trace's weights). At a sickness, the raw weight of every bite 0-200 steps back, computed before the sickness
+    // enters HAZ's counts; Adult picks the bites Bob's brain chose and takes the blame step
+    int blame_mode = 0;
+    bool blame_ready = false;
+    std::vector<std::pair<int, double>> blame_w;  // (bite step, raw weight), in the order of hist
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -345,6 +355,32 @@ struct World {
         }
     }
 
+    // V2-30: each bite's raw blame at this sickness. HAZ (BLAME, RAND): max(0, h[c, k] - h0) at the bite's own gap
+    // k, from the counts before this step's sickness (k = 0 or a gap never seen: 0). OLD: the meal trace's share,
+    // LAM^k over the sum of LAM^k of every bite 0-200 steps back (V2-28's MEM blame, per bite)
+    void blame_weights() {
+        blame_w.clear();
+        double h0 = h_steps ? (double)h_sick / (double)h_steps : 0.0, tot = 0.0;
+        if (blame_mode == 3) {
+            std::vector<double> tr;
+            for (const auto& hb : hist) {
+                int k = t - hb.first;
+                if (k >= 0 && k <= CAP) tr.push_back(std::pow(LAM, (double)k));
+            }
+            tot = py_sum(tr.data(), (int)tr.size());
+        }
+        for (const auto& hb : hist) {
+            int k = t - hb.first;
+            if (k < 0 || k > CAP) continue;
+            double x = 0.0;
+            if (blame_mode == 3) x = tot > 0 ? std::pow(LAM, (double)k) / tot : 0.0;
+            else if (k >= 1 && hE[hb.second][k] > 0)
+                x = std::max(0.0, (hS[hb.second][k] + h0) / (hE[hb.second][k] + 1) - h0);
+            blame_w.push_back({hb.first, x});
+        }
+        blame_ready = true;
+    }
+
     double felt_p(int cm) const {                 // the hurt each felt arm reads for a bite of colour cm
         if (felt == 1) return hurt_of(cm);
         if (felt == 2) {
@@ -400,6 +436,7 @@ struct World {
             E -= harm;
             if (E <= 0) dead = true;
         }
+        if (blame_mode && harm > 0) blame_weights();
         if (rule == NOW) add(cm_on, 3, harm > 0);
         else if (rule == HAZ) haz_step(harm > 0);
         else if (harm > 0) blame(n);
@@ -507,6 +544,12 @@ void softmax(const double* z, double* pi) {
     for (int a = 0; a < 5; ++a) pi[a] = e[a] / s;
 }
 
+struct Bite {                                     // V2-30: a bite, stored as the learning step stores a step
+    int t, cell, a;
+    bool own;                                     // Bob's brain chose this move (no reflex changed it)
+    std::vector<double> m, lv;
+};
+
 struct Adult {
     std::vector<double> p[NK];
     PCG64 rng, shuf;
@@ -517,7 +560,14 @@ struct Adult {
     Reflex rfx;
     std::vector<double> sm, sl, sr, sr_ret, brows, bys;
     std::vector<int> sc, sa;
-    Plan plan1, planB;
+    Plan plan1, planB, planC;
+    // V2-30: the bites of the last 200 steps; blame measures: 0 sicknesses seen, 1 blame steps taken, 2 candidates
+    // (own bites in the window), 3 summed final weights, 4 steps where the clip bit, 5 summed gradient norms,
+    // 6 sicknesses with no own bite in the window, 7 sicknesses whose step reward was not negative
+    std::deque<Bite> bb;
+    double bst[8] = {};
+    // the last blame, for the checks: per candidate (bite step, raw weight, final weight), and s
+    std::vector<double> last_blame;
 
     double gam() const { return 1.0 / (1.0 + std::exp(-p[G][0])); }
 
@@ -632,6 +682,105 @@ struct Adult {
         updates++;
     }
 
+    // V2-30: the actor-only gradient of sum_t adv[t] * (-log pi(a_t | map_t)) for T stored steps (no entropy term,
+    // no critic term), into g[NK] in the parameters' layout
+    void blame_grad(int T, const double* maps, const double* lvs, const int* cells, const int* acts,
+                    const double* advs, std::vector<double>* g) {
+        Plan& f = planC;
+        plan(T, maps, lvs, f);
+        size_t TS = (size_t)T * NN;
+        std::vector<int> rows(T);
+        std::vector<double> dl(T * 5), dv(T, 0.0);
+        double beta = std::exp(p[LB][0]);
+        for (int t = 0; t < T; ++t) {
+            rows[t] = t * NN + cells[t];
+            double z[5], pi[5];
+            for (int a = 0; a < 5; ++a) z[a] = beta * f.q[a * TS + rows[t]] + p[BO][a];
+            softmax(z, pi);
+            for (int a = 0; a < 5; ++a) dl[t * 5 + a] = pi[a] * advs[t];
+            dl[t * 5 + acts[t]] -= advs[t];
+        }
+        double gW[NLEV * NP], gWp[NP], scal[6], gbo[5];
+        bob_backprop_c(C, T, NLEV, f.maps.data(), f.levels.data(), beta, p[WV][0], gam(), f.r.data(), f.pas.data(),
+                       f.pn.data(), f.vtr.data(), f.amtr.data(), f.q.data(), f.v.data(), T, rows.data(), dl.data(),
+                       dv.data(), gW, gWp, scal, gbo);
+        for (int k = 0; k < NK; ++k) g[k].assign(P_SIZES[k], 0.0);
+        const int keys[NLEV] = {W0, WS, WF, WC};
+        for (int j = 0; j < NLEV; ++j) std::memcpy(g[keys[j]].data(), gW + j * NP, NP * sizeof(double));
+        std::memcpy(g[WP].data(), gWp, NP * sizeof(double));
+        g[BR][0] = scal[0]; g[BP][0] = scal[1]; g[G][0] = scal[2]; g[LB][0] = scal[3];
+        g[WV][0] = 0.0; g[BV][0] = 0.0;           // the critic is not touched
+        std::memcpy(g[BO].data(), gbo, 5 * sizeof(double));
+    }
+    // log pi(a_t | map_t) for T stored steps (the checks' finite differences)
+    void logpi(int T, const double* maps, const double* lvs, const int* cells, const int* acts, double* out) {
+        Plan& f = planC;
+        plan(T, maps, lvs, f);
+        size_t TS = (size_t)T * NN;
+        double beta = std::exp(p[LB][0]);
+        for (int t = 0; t < T; ++t) {
+            double z[5], pi[5];
+            for (int a = 0; a < 5; ++a) z[a] = beta * f.q[a * TS + (size_t)t * NN + cells[t]] + p[BO][a];
+            softmax(z, pi);
+            out[t] = std::log(pi[acts[t]]);
+        }
+    }
+
+    // V2-30: one blame step at a sickness (the world has set its raw weights). Candidates: the stored bites of the
+    // last 200 steps that Bob's brain chose; their raw weights, divided by their sum if it is above 1; RAND shuffles
+    // the weights among the candidates; s = min(the step's reward, 0); advantage w_i * s on the actor only, with the
+    // same learning rate and gradient clip as every step
+    void blame_step(double r) {
+        bst[0] += 1;
+        std::vector<const Bite*> cs;
+        std::vector<double> raw;
+        for (const auto& b : bb) {
+            if (!b.own) continue;
+            double x = 0.0;
+            for (const auto& e : w.blame_w)
+                if (e.first == b.t) { x = e.second; break; }
+            cs.push_back(&b);
+            raw.push_back(x);
+        }
+        double s = std::min(r, 0.0);
+        last_blame.clear();
+        if (cs.empty()) { bst[6] += 1; return; }
+        if (s >= 0.0) { bst[7] += 1; return; }
+        std::vector<double> wt(raw);
+        double tot = py_sum(wt.data(), (int)wt.size());
+        if (tot > 1.0)
+            for (double& x : wt) x /= tot;
+        if (w.blame_mode == 2)
+            for (int i = (int)wt.size() - 1; i > 0; --i) std::swap(wt[i], wt[(size_t)shuf.integers((int64_t)i + 1)]);
+        for (size_t i = 0; i < cs.size(); ++i) {
+            last_blame.push_back(cs[i]->t); last_blame.push_back(raw[i]); last_blame.push_back(wt[i]);
+        }
+        last_blame.push_back(s);
+        std::vector<double> maps, lvs, advs;
+        std::vector<int> cells, acts;
+        for (size_t i = 0; i < cs.size(); ++i) {
+            if (wt[i] <= 0.0) continue;
+            maps.insert(maps.end(), cs[i]->m.begin(), cs[i]->m.end());
+            lvs.insert(lvs.end(), cs[i]->lv.begin(), cs[i]->lv.end());
+            cells.push_back(cs[i]->cell); acts.push_back(cs[i]->a); advs.push_back(wt[i] * s);
+        }
+        bst[2] += (double)cs.size();
+        bst[3] += py_sum(wt.data(), (int)wt.size());
+        if (advs.empty()) return;
+        std::vector<double> g[NK];
+        blame_grad((int)advs.size(), maps.data(), lvs.data(), cells.data(), acts.data(), advs.data(), g);
+        double n2 = 0.0;
+        for (int k = 0; k < NK; ++k) {
+            std::vector<double> sq(P_SIZES[k]);
+            for (int i = 0; i < P_SIZES[k]; ++i) sq[i] = g[k][i] * g[k][i];
+            n2 += pairwise(sq.data(), P_SIZES[k]);
+        }
+        double nn = std::sqrt(n2), sc_ = nn > 0 ? std::min(1.0, CLIP / nn) : 1.0;
+        for (int k = 0; k < NK; ++k)
+            for (int i = 0; i < P_SIZES[k]; ++i) p[k][i] -= LR * sc_ * g[k][i];
+        bst[1] += 1; bst[4] += nn > CLIP; bst[5] += nn;
+    }
+
     // v228.adult's loop for the life in progress (until it ends or the step budget is spent)
     void run() {
         while (!w.done() && total < steps) {
@@ -639,12 +788,19 @@ struct Adult {
             w.obs_map(m);
             levels(lv);
             int cell = w.pos;
-            int a = rfx.act(w, act(m, lv, cell, &val));
+            int ab = act(m, lv, cell, &val);
+            int a = rfx.act(w, ab);
             double d0 = drv();
             bool ate;
             double cur = world_step(a, &ate);
             double d1 = w.dead ? std::max(D_MAX, d0) : drv();   // V2-29: death is at least as bad as the felt state before it
             double r = 1.0 * 10.0 * (d0 - d1) + 1.0 * 0.05 * cur;
+            if (w.blame_mode) {                   // V2-30: keep the bite, drop bites older than 200 steps, blame
+                if (ate) bb.push_back({w.t, cell, a, a == ab, std::vector<double>(m, m + C * NN),
+                                       std::vector<double>(lv, lv + 3)});
+                while (!bb.empty() && w.t - bb.front().t > CAP) bb.pop_front();
+                if (w.blame_ready) { blame_step(r); w.blame_ready = false; }
+            }
             sm.insert(sm.end(), m, m + C * NN);
             sl.insert(sl.end(), lv, lv + 3);
             sc.push_back(cell); sa.push_back(a); sr.push_back(r);
@@ -674,7 +830,10 @@ struct Adult {
             double m[C * NN], lv[3], val;
             w.obs_map(m);
             levels(lv);
-            int a = rfx.act(w, act(m, lv, w.pos, &val));
+            int ab = act(m, lv, w.pos, &val);
+            int a = rfx.act(w, ab);
+            bool own = a == ab;                   // V2-30: Bob's brain chose this move
+            int band = w.E >= 150 ? 0 : (w.E >= 125 ? 1 : (w.E >= 100 ? 2 : (w.E >= 80 ? 3 : 4)));
             int x = World::cx(w.pos), y = World::cy(w.pos);
             bool nbr_new = false;
             for (int d = 0; d < 4; ++d) {
@@ -699,6 +858,10 @@ struct Adult {
             meals += ate;
             w.vst[13] += adj_p; w.vst[14] += adj_p && ate && w.is_poison[w.pos];
             w.vst[15] += adj_s; w.vst[16] += adj_s && ate && w.is_safe[w.pos];
+            bool took_p = adj_p && ate && w.is_poison[w.pos];
+            int o = own ? 20 : 30;
+            w.vst[o + band] += adj_p; w.vst[o + 5 + band] += took_p;
+            w.vst[40] += ate && own; w.vst[41] += ate;
             if (cond) {
                 opp++;
                 passed += !w.is_new(w.pos);
@@ -737,10 +900,12 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
                    const int* safe, int npois, const int* pois, int c_safe, int c_poison, int sick_on) {
     Adult* A = (Adult*)h;
     World& w = A->w;
-    int rule = w.rule, D = w.D, felt = w.felt;
+    int rule = w.rule, D = w.D, felt = w.felt, blame_mode = w.blame_mode;
     double H = w.H;
     w = World();
     w.rule = rule; w.D = D; w.H = H; w.felt = felt; w.sick_on = sick_on; w.shuf = &A->shuf;
+    w.blame_mode = blame_mode;                    // V2-30
+    A->bb.clear();
     std::memcpy(w.walls, walls, NN);
     w.shelter = shelter;
     std::memset(w.food_has, 0, NN);
@@ -785,10 +950,65 @@ void ad_test_life(void* h, int safe_mode, double* out) { ((Adult*)h)->test_life(
 
 // V2-29: the felt mode (0 none, 1 FELT, 2 BLIND, 3 WRONG) and the A2C discount; the life's measures; checks
 void ad_set_v229(void* h, int felt, double gamma) { Adult* A = (Adult*)h; A->w.felt = felt; A->gamma = gamma; }
-void ad_v229_stats(void* h, double* out) { std::memcpy(out, ((Adult*)h)->w.vst, sizeof(((Adult*)h)->w.vst)); }
+void ad_v229_stats(void* h, double* out) { std::memcpy(out, ((Adult*)h)->w.vst, 20 * sizeof(double)); }
 double ad_felt_E(void* h) { return ((Adult*)h)->w.felt_E(); }
 int ad_ledger_n(void* h) { return (int)((Adult*)h)->w.ledger.size(); }
 int ad_haz_gap(void* h, int c) { return ((Adult*)h)->w.haz_gap(c); }   // V2-29b
+
+// V2-30: the blame mode (0 off, 1 BLAME, 2 RAND, 3 OLD, kept across lives); measures: the tests' 24 numbers
+// (vst[20..43]) then the 8 blame measures; checks: the world's raw weights at the last sickness, the last blame step,
+// HAZ's counts, the actor-only gradient and log pi of stored steps
+void ad_set_v230(void* h, int mode) { ((Adult*)h)->w.blame_mode = mode; }
+void ad_v230_stats(void* h, double* out) {
+    Adult* A = (Adult*)h;
+    std::memcpy(out, A->w.vst + 20, 24 * sizeof(double));
+    std::memcpy(out + 24, A->bst, 8 * sizeof(double));
+}
+int ad_blame_w(void* h, double* out, int cap) {        // (bite step, raw weight) pairs; returns how many
+    World& w = ((Adult*)h)->w;
+    int n = std::min(cap, (int)w.blame_w.size());
+    for (int i = 0; i < n; ++i) { out[2 * i] = w.blame_w[i].first; out[2 * i + 1] = w.blame_w[i].second; }
+    return n;
+}
+int ad_blame_last(void* h, double* out, int cap) {     // (bite step, raw, final) per candidate, then s
+    Adult* A = (Adult*)h;
+    int n = std::min(cap, (int)A->last_blame.size());
+    std::memcpy(out, A->last_blame.data(), n * sizeof(double));
+    return n;
+}
+int ad_bites_stored(void* h, double* out, int cap) {   // (bite step, own) of the stored bites
+    Adult* A = (Adult*)h;
+    int n = 0;
+    for (const auto& b : A->bb) {
+        if (n >= cap) break;
+        out[2 * n] = b.t; out[2 * n + 1] = b.own;
+        ++n;
+    }
+    return n;
+}
+void ad_haz_counts(void* h, double* E, double* S, double* steps_sick) {
+    World& w = ((Adult*)h)->w;
+    std::memcpy(E, w.hE, sizeof(w.hE));
+    std::memcpy(S, w.hS, sizeof(w.hS));
+    steps_sick[0] = (double)w.h_steps; steps_sick[1] = (double)w.h_sick;
+}
+void ad_blame_grad(void* h, int T, const double* maps, const double* lvs, const int* cells, const int* acts,
+                   const double* advs, double* out) {
+    Adult* A = (Adult*)h;
+    std::vector<double> g[NK];
+    A->blame_grad(T, maps, lvs, cells, acts, advs, g);
+    int o = 0;
+    for (int k = 0; k < NK; ++k) { std::memcpy(out + o, g[k].data(), P_SIZES[k] * sizeof(double)); o += P_SIZES[k]; }
+}
+void ad_logpi(void* h, int T, const double* maps, const double* lvs, const int* cells, const int* acts, double* out) {
+    ((Adult*)h)->logpi(T, maps, lvs, cells, acts, out);
+}
+void ad_set_steps(void* h, long long n) { ((Adult*)h)->steps = n; }   // the checks: run a few steps at a time
+void ad_set_params(void* h, const double* params) {    // the checks' finite differences
+    Adult* A = (Adult*)h;
+    int o = 0;
+    for (int k = 0; k < NK; ++k) { A->p[k].assign(params + o, params + o + P_SIZES[k]); o += P_SIZES[k]; }
+}
 
 // read back: params, info [total, updates, t, E, F, pos, dead, bites_p, bites_s, sick_n, pending bump lessons],
 // the action rng's and SHUF's states
