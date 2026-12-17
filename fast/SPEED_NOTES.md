@@ -20,3 +20,9 @@ that keeps its numbers bit-identical; anything else waits for a new study.
 2. **Loop-level speed-ups in `vi` and `core_back`** (memory layout, avoiding recomputation) are possible only if every
    floating-point operation keeps its order (-ffp-contract=off already); each needs the same bit-exact check.
 3. The big lever is hardware: more cores in parallel (one job per core), e.g. OSPool if granted.
+
+## Done (17 Dec 2026): plan reuse
+Speed-up 1 is in `adult.cpp` (`plan_segment`, weight version `pver`; `ad_set_reuse` turns it off for checks). Check
+`check_reuse.py` on Azure: training with reuse on equals reuse off **bit for bit** for HAZ-L, BLAME-L, RAND-S, OLD-L,
+MEM-S and HAZF-L (30,000 steps each), and runs **1.14-1.21x faster**. V2-30's checks pass 10/10 on this build
+(including check 6, HAZ unchanged against the build before V2-30). Running studies are unaffected (same numbers).

@@ -560,7 +560,66 @@ struct Adult {
     Reflex rfx;
     std::vector<double> sm, sl, sr, sr_ret, brows, bys;
     std::vector<int> sc, sa;
-    Plan plan1, planB, planC;
+    Plan plan1, planB, planC, planM;
+    // speed (17 Dec 2026, bit-identical): each step's own plan is kept, with the weights' version it was made with;
+    // the segment's update reuses the plans whose weights have not changed since, and plans only the others
+    long long pver = 0;
+    bool reuse = true;
+    std::vector<long long> sver;
+    std::vector<double> cr, cpas, cpn, cvtr, cq, cv;
+    std::vector<unsigned char> camtr;
+    void cache_clear() {
+        sver.clear(); cr.clear(); cpas.clear(); cpn.clear(); cvtr.clear(); cq.clear(); cv.clear(); camtr.clear();
+    }
+    void cache_step(long long ver) {            // plan1 holds this step's plan (T = 1)
+        sver.push_back(ver);
+        const Plan& f = plan1;
+        cr.insert(cr.end(), f.r.begin(), f.r.begin() + NN);
+        cpas.insert(cpas.end(), f.pas.begin(), f.pas.begin() + NN);
+        cpn.insert(cpn.end(), f.pn.begin(), f.pn.begin() + 4 * NN);
+        cvtr.insert(cvtr.end(), f.vtr.begin(), f.vtr.begin() + (size_t)K * NN);
+        camtr.insert(camtr.end(), f.amtr.begin(), f.amtr.begin() + (size_t)K * NN);
+        cq.insert(cq.end(), f.q.begin(), f.q.begin() + 5 * NN);
+        cv.insert(cv.end(), f.v.begin(), f.v.begin() + NN);
+    }
+    // the segment's plan for update(): stored plans where the weights are unchanged, fresh plans for the rest
+    void plan_segment(int T, Plan& f) {
+        std::vector<int> miss;
+        if (reuse && (int)sver.size() == T)
+            for (int t = 0; t < T; ++t) { if (sver[t] != pver) miss.push_back(t); }
+        if (!reuse || (int)sver.size() != T || (int)miss.size() == T) { plan(T, sm.data(), sl.data(), f); return; }
+        int M = (int)miss.size();
+        if (M) {
+            std::vector<double> mm, ml;
+            for (int t : miss) {
+                mm.insert(mm.end(), sm.begin() + (size_t)t * C * NN, sm.begin() + (size_t)(t + 1) * C * NN);
+                ml.insert(ml.end(), sl.begin() + (size_t)t * 3, sl.begin() + (size_t)(t + 1) * 3);
+            }
+            plan(M, mm.data(), ml.data(), planM);
+        }
+        const Plan& g = planM;
+        size_t TS = (size_t)T * NN, MS = (size_t)M * NN;
+        f.maps.assign(sm.begin(), sm.begin() + TS * C);
+        f.levels.assign(sl.begin(), sl.begin() + (size_t)T * (NLEV - 1));
+        f.r.resize(TS); f.pas.resize(TS); f.v.resize(TS); f.pn.resize(4 * TS); f.q.resize(5 * TS);
+        f.vtr.resize(K * TS); f.amtr.resize(K * TS);
+        int mi = 0;
+        for (int t = 0; t < T; ++t) {
+            bool fm = mi < M && miss[mi] == t;
+            size_t o = (size_t)t * NN, j = fm ? (size_t)mi * NN : 0;
+            auto cp = [&](double* dst, const double* src) { std::memcpy(dst, src, NN * sizeof(double)); };
+            cp(&f.r[o], fm ? &g.r[j] : &cr[o]);
+            cp(&f.pas[o], fm ? &g.pas[j] : &cpas[o]);
+            cp(&f.v[o], fm ? &g.v[j] : &cv[o]);
+            for (int a = 0; a < 4; ++a) cp(&f.pn[a * TS + o], fm ? &g.pn[a * MS + j] : &cpn[(size_t)t * 4 * NN + a * NN]);
+            for (int a = 0; a < 5; ++a) cp(&f.q[a * TS + o], fm ? &g.q[a * MS + j] : &cq[(size_t)t * 5 * NN + a * NN]);
+            for (int k = 0; k < K; ++k) {
+                cp(&f.vtr[k * TS + o], fm ? &g.vtr[k * MS + j] : &cvtr[(size_t)t * K * NN + k * NN]);
+                std::memcpy(&f.amtr[k * TS + o], fm ? &g.amtr[k * MS + j] : &camtr[(size_t)t * K * NN + k * NN], NN);
+            }
+            if (fm) ++mi;
+        }
+    }
     // V2-30: the bites of the last 200 steps; blame measures: 0 sicknesses seen, 1 blame steps taken, 2 candidates
     // (own bites in the window), 3 summed final weights, 4 steps where the clip bit, 5 summed gradient norms,
     // 6 sicknesses with no own bite in the window, 7 sicknesses whose step reward was not negative
@@ -613,6 +672,7 @@ struct Adult {
             p[WP][k] -= BUMP_LR * s;
         }
         p[BP][0] -= BUMP_LR * pairwise(g.data(), n);
+        pver++;
     }
     double world_step(int a, bool* ate) {         // v28.BumpMeaning.step: a lesson for each attempted move
         if (!bumps || a == 4) return w.step(a, ate);
@@ -639,7 +699,7 @@ struct Adult {
     void update() {                               // brains3.update: one A2C step on the segment
         int T = (int)sa.size();
         Plan& f = planB;
-        plan(T, sm.data(), sl.data(), f);
+        plan_segment(T, f);
         size_t TS = (size_t)T * NN;
         std::vector<int> rows(T);
         std::vector<double> dl(T * 5), dv(T);
@@ -680,6 +740,7 @@ struct Adult {
         for (int k = 0; k < NK; ++k)
             for (int i = 0; i < P_SIZES[k]; ++i) p[k][i] -= LR * s * g[k][i];
         updates++;
+        pver++;
     }
 
     // V2-30: the actor-only gradient of sum_t adv[t] * (-log pi(a_t | map_t)) for T stored steps (no entropy term,
@@ -779,6 +840,7 @@ struct Adult {
         for (int k = 0; k < NK; ++k)
             for (int i = 0; i < P_SIZES[k]; ++i) p[k][i] -= LR * sc_ * g[k][i];
         bst[1] += 1; bst[4] += nn > CLIP; bst[5] += nn;
+        pver++;
     }
 
     // v228.adult's loop for the life in progress (until it ends or the step budget is spent)
@@ -789,6 +851,7 @@ struct Adult {
             levels(lv);
             int cell = w.pos;
             int ab = act(m, lv, cell, &val);
+            long long ver = pver;                 // the weights this step's plan was made with
             int a = rfx.act(w, ab);
             double d0 = drv();
             bool ate;
@@ -804,6 +867,7 @@ struct Adult {
             sm.insert(sm.end(), m, m + C * NN);
             sl.insert(sl.end(), lv, lv + 3);
             sc.push_back(cell); sa.push_back(a); sr.push_back(r);
+            if (reuse) cache_step(ver);
             total++;
             if ((int)sa.size() == SEG || w.done() || total >= steps) {
                 double Gv = 0.0;
@@ -818,6 +882,7 @@ struct Adult {
                 for (int t = T - 1; t >= 0; --t) { Gv = sr[t] + gamma * Gv; sr_ret[t] = Gv; }
                 update();
                 sm.clear(); sl.clear(); sc.clear(); sa.clear(); sr.clear();
+                cache_clear();
             }
         }
     }
@@ -936,6 +1001,7 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     w.write_view();
     A->rfx = Reflex();
     A->sm.clear(); A->sl.clear(); A->sc.clear(); A->sa.clear(); A->sr.clear();
+    A->cache_clear();
 }
 
 void ad_run(void* h) { ((Adult*)h)->run(); }
@@ -1003,11 +1069,13 @@ void ad_blame_grad(void* h, int T, const double* maps, const double* lvs, const 
 void ad_logpi(void* h, int T, const double* maps, const double* lvs, const int* cells, const int* acts, double* out) {
     ((Adult*)h)->logpi(T, maps, lvs, cells, acts, out);
 }
+void ad_set_reuse(void* h, int on) { Adult* A = (Adult*)h; A->reuse = on; A->cache_clear(); }   // speed check
 void ad_set_steps(void* h, long long n) { ((Adult*)h)->steps = n; }   // the checks: run a few steps at a time
 void ad_set_params(void* h, const double* params) {    // the checks' finite differences
     Adult* A = (Adult*)h;
     int o = 0;
     for (int k = 0; k < NK; ++k) { A->p[k].assign(params + o, params + o + P_SIZES[k]); o += P_SIZES[k]; }
+    A->pver++;
 }
 
 // read back: params, info [total, updates, t, E, F, pos, dead, bites_p, bites_s, sick_n, pending bump lessons],

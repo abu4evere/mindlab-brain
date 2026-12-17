@@ -50,6 +50,7 @@ lib.ad_blame_grad.argtypes = [_P, _I, _P, _P, _P, _P, _P, _P]
 lib.ad_logpi.argtypes = [_P, _I, _P, _P, _P, _P, _P]
 lib.ad_set_params.argtypes = [_P, _P]
 lib.ad_set_steps.argtypes = [_P, _LL]
+lib.ad_set_reuse.argtypes = [_P, _I]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -214,6 +215,9 @@ class Adult:
         o = np.empty(T)
         lib.ad_logpi(self.h, T, *[x.ctypes.data for x in a], o.ctypes.data)
         return o
+
+    def set_reuse(self, on):                    # speed: reuse each step's own plan in the update
+        lib.ad_set_reuse(self.h, int(on))
 
     def set_steps(self, n):
         lib.ad_set_steps(self.h, int(n))
