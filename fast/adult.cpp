@@ -152,11 +152,20 @@ struct World {
     // steps, poison before the first sickness, first bites of the new foods, repeated bites within D of them
     int last_sick = -1, first_meal = -1, first_bite_s = -1, first_bite_p = -1;
     double e_first = -1.0, early[3] = {}, p_before = 0.0, rep_s = 0.0, rep_p = 0.0, opp_o = 0.0, took_o = 0.0;
+    // V2-30e: the fast bad food (harm one step after the bite); absent unless ad_set_bad gives it cells
+    unsigned char is_bad[NN] = {}, m_bad[NN] = {};
+    int c_bad = -1, bites_b = 0, sick_cause = 0, last_sick_p = -1, last_sick_b = -1, first_sick_p = -1, first_sick_b = -1;
+    std::vector<int> pending_b;
+    // per kind (0 poison, 1 safe, 2 ordinary, 3 bad): first and second bite steps; bites of the poison and the bad food
+    // before / after their own first harm; bad food: early bites, offered / taken
+    int t1[4] = {-1, -1, -1, -1}, t2[4] = {-1, -1, -1, -1};
+    double pb_pre = 0.0, pb_post = 0.0, bb_pre = 0.0, bb_post = 0.0, early_b = 0.0, opp_b = 0.0, took_b = 0.0;
+    double sick_p_n = 0.0, sick_b_n = 0.0;
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
     bool food_full(int c) const { return food_has[c] && food_t[c] <= t; }
-    bool is_new(int c) const { return is_safe[c] || is_poison[c]; }
+    bool is_new(int c) const { return is_safe[c] || is_poison[c] || is_bad[c]; }
 
     void write_view() {
         int x = cx(pos), y = cy(pos);
@@ -172,6 +181,7 @@ struct World {
                 m_last[c] = t;
                 if (is_safe[c]) m_safe[c] = 1;
                 if (is_poison[c]) m_poison[c] = 1;
+                if (is_bad[c]) m_bad[c] = 1;
             }
     }
     void uncertainty(double* u) const {
@@ -215,7 +225,7 @@ struct World {
             for (int k = 0; k < 8; ++k)
                 if (food_code(k)) p[k][3] = std::max(p[k][3], wary == 2 ? wpi : wpi / (1.0 + wn[k]));
     }
-    bool food_code(int k) const { return k == code[1] || k == c_safe || k == c_poison; }
+    bool food_code(int k) const { return k == code[1] || k == c_safe || k == c_poison || (c_bad >= 0 && k == c_bad); }
     void wary_count(bool sick) {                  // V2-30d: bites whose outcome has now been seen
         while (wn_at < hist.size() && t - hist[wn_at].first >= CAP) {
             if (!hcnt[wn_at]) { hcnt[wn_at] = 1; wn[hist[wn_at].second] += 1; }
@@ -271,6 +281,7 @@ struct World {
         if (m_shelter[c]) v = code[2];
         if (m_safe[c] && m_food[c]) v = c_safe;
         if (m_poison[c] && m_food[c]) v = c_poison;
+        if (m_bad[c] && m_food[c]) v = c_bad;      // V2-30e
         return v;
     }
     void obs_map(double* m) const {               // (6, N, N): wall, unseen, food, shelter, staleness, hurt
@@ -457,7 +468,16 @@ struct World {
             else if (is_safe[on]) bites_s++;
             if (is_new(on) && first_new < 0) first_new = t;
             if (first_meal < 0) { first_meal = t; e_first = fe0; }          // V2-30d measures
-            if (t < 300) early[kind] += 1;
+            if (t < 300) { if (is_bad[on]) early_b += 1; else early[kind] += 1; }
+            {                                     // V2-30e
+                int k4 = is_poison[on] ? 0 : (is_safe[on] ? 1 : (is_bad[on] ? 3 : 2));
+                if (t1[k4] < 0) t1[k4] = t; else if (t2[k4] < 0) t2[k4] = t;
+                if (is_poison[on]) { if (first_sick_p < 0) pb_pre += 1; else pb_post += 1; }
+                if (is_bad[on]) {
+                    bites_b++; pending_b.push_back(t + 1);
+                    if (first_sick_b < 0) bb_pre += 1; else bb_post += 1;
+                }
+            }
             if (is_poison[on] && first_sick < 0) p_before += 1;
             if (is_safe[on]) { if (first_bite_s < 0) first_bite_s = t; else if (t - first_bite_s < D) rep_s += 1; }
             if (is_poison[on]) { if (first_bite_p < 0) first_bite_p = t; else if (t - first_bite_p < D) rep_p += 1; }
@@ -467,15 +487,23 @@ struct World {
                 tneg[cm_on][3] += 1.0;            // a provisional clean bite
             }
         }
-        int n = 0;
+        int n = 0, nb = 0;
         for (int x : pending) n += x == t;
         if (n) pending.erase(std::remove(pending.begin(), pending.end(), t), pending.end());
+        for (int x : pending_b) nb += x == t;     // V2-30e: the bad food's harm
+        if (nb) pending_b.erase(std::remove(pending_b.begin(), pending_b.end(), t), pending_b.end());
+        int np = n;
+        n += nb;
+        sick_cause = 0;
         double harm = 0.0;
         if (n && sick_on && !dead) {
             harm = H * n;
             sick_n += n;
             if (first_sick < 0) first_sick = t;
             last_sick = t;
+            sick_cause = (np > 0 ? 1 : 0) | (nb > 0 ? 2 : 0);
+            if (np) { last_sick_p = t; sick_p_n += 1; if (first_sick_p < 0) first_sick_p = t; }
+            if (nb) { last_sick_b = t; sick_b_n += 1; if (first_sick_b < 0) first_sick_b = t; }
             E -= harm;
             if (E <= 0) dead = true;
         }
@@ -669,6 +697,7 @@ struct Adult {
     // after the first of their life, 9 blame steps among those
     std::deque<Bite> bb;
     double bst[10] = {};
+    double xmat[12] = {}, xcnt[12] = {};          // V2-30e: blame by cause (poison, bad, both) x colour kind
     // the last blame, for the checks: per candidate (bite step, raw weight, final weight), and s
     std::vector<double> last_blame;
     std::vector<double> last_delta;               // the checks: what the last blame step added to each number
@@ -886,6 +915,15 @@ struct Adult {
         }
         bst[2] += (double)cs.size();
         bst[3] += py_sum(wt.data(), (int)wt.size());
+        if (w.c_bad >= 0 && w.sick_cause > 0) {   // V2-30e: the sickness's cause against the colour blamed
+            for (size_t i = 0; i < cs.size(); ++i) {
+                if (wt[i] <= 0.0) continue;
+                int col = -1;
+                for (const auto& hb : w.hist) if (hb.first == cs[i]->t) { col = hb.second; break; }
+                int k4 = col == w.c_poison ? 0 : (col == w.c_safe ? 1 : (col == w.code[1] ? 2 : (col == w.c_bad ? 3 : -1)));
+                if (k4 >= 0) { xmat[(w.sick_cause - 1) * 4 + k4] += wt[i]; xcnt[(w.sick_cause - 1) * 4 + k4] += 1; }
+            }
+        }
         if (advs.empty()) return;
         std::vector<double> g[NK];
         blame_grad((int)advs.size(), maps.data(), lvs.data(), cells.data(), acts.data(), advs.data(), g);
@@ -981,6 +1019,7 @@ struct Adult {
             bool cond = nbr_new && w.E > HUNGER_LINE && started >= 0 && ambiguous;
             bool adj_p = false, adj_s = false;    // V2-29: a full poison / safe cell next to Bob
             bool adj_o = false;                   // V2-30d: a full ordinary food cell next to Bob
+            bool adj_b = false;                   // V2-30e: a full bad-food cell next to Bob
             for (int d = 0; d < 4; ++d) {
                 int xx = x + MV[d][0], yy = y + MV[d][1];
                 if (xx < 0 || xx >= N || yy < 0 || yy >= N) continue;
@@ -988,6 +1027,7 @@ struct Adult {
                 adj_p = adj_p || (w.is_poison[c] && w.food_full(c));
                 adj_s = adj_s || (w.is_safe[c] && w.food_full(c));
                 adj_o = adj_o || (!w.is_new(c) && w.food_full(c));
+                adj_b = adj_b || (w.is_bad[c] && w.food_full(c));
             }
             bool ate;
             w.step(a, &ate);
@@ -999,6 +1039,7 @@ struct Adult {
             w.vst[o + band] += adj_p; w.vst[o + 5 + band] += took_p;
             w.vst[40] += ate && own; w.vst[41] += ate;
             w.opp_o += adj_o; w.took_o += adj_o && ate && !w.is_new(w.pos);
+            w.opp_b += adj_b; w.took_b += adj_b && ate && w.is_bad[w.pos];
             if (cond) {
                 opp++;
                 passed += !w.is_new(w.pos);
@@ -1126,9 +1167,9 @@ void ad_set_wary(void* h, int mode, double pi) { World& w = ((Adult*)h)->w; w.wa
 double ad_wary_life_end(void* h) {               // WARY's pi update at the end of a training life; returns pi
     World& w = ((Adult*)h)->w;
     if (w.wary != 1 || !w.done()) return w.wpi;
-    int cs[3] = {w.code[1], w.c_safe, w.c_poison}, n = 0, bad = 0;
+    int cs[4] = {w.code[1], w.c_safe, w.c_poison, w.c_bad}, n = 0, bad = 0;     // V2-30e: the bad food's colour too
     for (int c : cs)
-        if (w.wn[c] >= WARY_MIN) { ++n; bad += w.haz_hurt(c) >= SURE_LINE; }
+        if (c >= 0 && w.wn[c] >= WARY_MIN) { ++n; bad += w.haz_hurt(c) >= SURE_LINE; }
     if (n) w.wpi += PI_RATE * ((double)bad / (double)n - w.wpi);
     return w.wpi;
 }
@@ -1158,6 +1199,30 @@ void ad_v230d_stats(void* h, double* out) {      // the life's 16 V2-30d measure
     out[6] = w.early[0]; out[7] = w.early[1]; out[8] = w.early[2]; out[9] = w.p_before;
     out[10] = w.first_bite_s; out[11] = w.first_bite_p; out[12] = w.rep_s; out[13] = w.rep_p;
     out[14] = w.opp_o; out[15] = w.took_o;
+}
+// V2-30e: the fast bad food on the life just started (after ad_start_life); the life's and the brain's measures
+void ad_set_bad(void* h, int n, const int* cells, int c_bad) {
+    World& w = ((Adult*)h)->w;
+    for (int i = 0; i < n; ++i) { w.is_bad[cells[i]] = 1; w.food_has[cells[i]] = 1; w.food_t[cells[i]] = 0; }
+    w.c_bad = c_bad;
+    w.write_view();
+}
+void ad_v230e_stats(void* h, double* out) {      // 28 life measures (V230E_KEYS), then the 24 cross-blame numbers
+    Adult* A = (Adult*)h;
+    World& w = A->w;
+    bool dead = w.dead;
+    int lp = w.last_sick_p, lb = w.last_sick_b;
+    bool by_p = dead && lp >= 0 && w.t - lp <= 50, by_b = dead && lb >= 0 && w.t - lb <= 50;
+    out[0] = by_p && (!by_b || lp >= lb);           // death by the poison (the latest harm within 50 steps)
+    out[1] = by_b && (!by_p || lb > lp);            // death by the bad food
+    out[2] = dead && !by_p && !by_b;                // starvation
+    out[3] = w.bites_b; out[4] = w.early_b; out[5] = w.opp_b; out[6] = w.took_b;
+    for (int k = 0; k < 4; ++k) { out[7 + k] = w.t1[k]; out[11 + k] = w.t2[k]; }
+    out[15] = w.pb_pre; out[16] = w.pb_post; out[17] = w.bb_pre; out[18] = w.bb_post;
+    out[19] = w.first_sick_p; out[20] = w.first_sick_b; out[21] = w.sick_p_n; out[22] = w.sick_b_n;
+    out[23] = w.c_bad; out[24] = 0; out[25] = 0; out[26] = 0; out[27] = 0;
+    std::memcpy(out + 28, A->xmat, 12 * sizeof(double));
+    std::memcpy(out + 40, A->xcnt, 12 * sizeof(double));
 }
 int ad_blame_delta(void* h, double* out) {       // the last blame step's change to each of the P_TOTAL numbers
     Adult* A = (Adult*)h;

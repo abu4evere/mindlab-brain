@@ -61,6 +61,8 @@ lib.ad_wary_state.argtypes = [_P, _P]
 lib.ad_hist.argtypes = [_P, _P, _I]
 lib.ad_hist.restype = _I
 lib.ad_v230d_stats.argtypes = [_P, _P]
+lib.ad_set_bad.argtypes = [_P, _I, _P, _I]                # V2-30e
+lib.ad_v230e_stats.argtypes = [_P, _P]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -78,6 +80,9 @@ WARYS = {"NONE": 0, "WARY": 1, "FLAT": 2}                                       
 V230D_KEYS = ("death_poison", "dead", "death_step", "first_meal", "e_first_meal", "dead_before_meal", "early_p",
               "early_s", "early_o", "poison_before_sick", "first_bite_s", "first_bite_p", "repeat_s", "repeat_p",
               "opp_o", "took_o")
+V230E_KEYS = ("death_by_poison", "death_by_bad", "death_starve", "bites_b", "early_b", "opp_b", "took_b",
+              "t1_p", "t1_s", "t1_o", "t1_b", "t2_p", "t2_s", "t2_o", "t2_b", "p_pre", "p_post", "b_pre", "b_post",
+              "first_sick_p", "first_sick_b", "sick_p_n", "sick_b_n", "c_bad")                          # V2-30e
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -236,6 +241,17 @@ class Adult:
         o = np.empty(16)
         lib.ad_v230d_stats(self.h, o.ctypes.data)
         return dict(zip(V230D_KEYS, o.tolist()))
+
+    # V2-30e
+    def set_bad(self, cells, c_bad):
+        self._bad = np.array(sorted(cell(c) for c in cells), np.int32)
+        lib.ad_set_bad(self.h, len(self._bad), self._bad.ctypes.data, int(c_bad))
+
+    def v230e_stats(self):
+        o = np.empty(52)
+        lib.ad_v230e_stats(self.h, o.ctypes.data)
+        return dict(zip(V230E_KEYS, o[:24].tolist())), {"blame_w": o[28:40].reshape(3, 4).tolist(),
+                                                         "blame_n": o[40:52].reshape(3, 4).tolist()}
 
     def bites_stored(self):
         return self._pairs(lib.ad_bites_stored, 2)

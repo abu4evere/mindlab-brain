@@ -1,0 +1,7 @@
+PASS 1 the MIX world: the bad food apart from everything else; the other foods as in V2-30d  (30 lands, wrong 0)
+PASS 2 MEAN-L in MIX: each bad-food bite is followed by its sickness exactly one step later  (4,000 steps, 8 lives; bad bites 71, bad sicknesses 70, missing 0, stray 0)
+PASS 3 the cross-blame record equals the blame steps seen  (engine [[42.0, 3.0, 2.0, 0.0], [1.0, 0.0, 3.0, 49.0], [0.0, 0.0, 0.0, 0.0]] vs seen [[42.0, 3.0, 2.0, 0.0], [1.0, 0.0, 3.0, 49.0], [0.0, 0.0, 0.0, 0.0]])
+PASS 4 the earlier modes unchanged in the plain world (HAZ-L, SURE-L, MEAN-L, WARY-L)  (4,000 steps each; differing [])
+PASS 5 tests in MIX: the new measures add up; HAZ finds gap 1 for the bad food  (15 lives, inconsistent 0; bad-food gaps found [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; deaths 12 (poison 6, bad 6); pi 0.030)
+PASS 6 determinism: WARY-L in MIX twice  (4,000 steps)
+6/6 pass
