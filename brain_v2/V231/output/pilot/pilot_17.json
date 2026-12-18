@@ -1,0 +1,59 @@
+{
+ "S": {
+  "pi": 0.18597547406309012,
+  "lives": 20,
+  "tastes_mean": 117.85,
+  "taste_p_mean": 28.6,
+  "cries_mean": 28.4,
+  "gate_share": 0.6,
+  "far_steps_mean": 0.0,
+  "survival": 0.85,
+  "reward_at_hurt": {
+   "pi": {
+    "mean": 0.5539152282602399,
+    "positive": 16
+   },
+   "pi/1.5": {
+    "mean": 0.6496536851941648,
+    "positive": 16
+   },
+   "pi/2": {
+    "mean": 0.6975229136611272,
+    "positive": 16
+   },
+   "0": {
+    "mean": 0.8411305990620147,
+    "positive": 16
+   }
+  }
+ },
+ "L": {
+  "pi": 0.21212970654140892,
+  "lives": 20,
+  "tastes_mean": 130.3,
+  "taste_p_mean": 34.1,
+  "cries_mean": 33.8,
+  "gate_share": 0.7,
+  "far_steps_mean": 0.0,
+  "survival": 0.95,
+  "reward_at_hurt": {
+   "pi": {
+    "mean": 0.5398922249249214,
+    "positive": 16
+   },
+   "pi/1.5": {
+    "mean": 0.645230142350623,
+    "positive": 16
+   },
+   "pi/2": {
+    "mean": 0.6978991010634736,
+    "positive": 16
+   },
+   "0": {
+    "mean": 0.8559059772020259,
+    "positive": 16
+   }
+  }
+ },
+ "machine": "Isroil"
+}

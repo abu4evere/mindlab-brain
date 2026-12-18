@@ -68,6 +68,12 @@ lib.ad_trust_life_end.argtypes = [_P]
 lib.ad_trust_life_end.restype = _I
 lib.ad_trust_gaps.argtypes = [_P, _P]
 lib.ad_trust_gaps.restype = _I
+lib.ad_set_comp.argtypes = [_P, _I, _I, _P, _P]          # V2-31
+lib.ad_v231_stats.argtypes = [_P, _P]
+lib.ad_comp_state.argtypes = [_P, _P]
+lib.ad_whist.argtypes = [_P, _P, _I]
+lib.ad_whist.restype = _I
+lib.ad_watch_counts.argtypes = [_P, _P, _P, _P]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -89,6 +95,11 @@ V230E_KEYS = ("death_by_poison", "death_by_bad", "death_starve", "bites_b", "ear
               "t1_p", "t1_s", "t1_o", "t1_b", "t2_p", "t2_s", "t2_o", "t2_b", "p_pre", "p_post", "b_pre", "b_post",
               "first_sick_p", "first_sick_b", "sick_p_n", "sick_b_n", "c_bad",                          # V2-30e
               "prem_p", "low_steps", "opp_s0", "took_s0")                                                # V2-30f
+WATCHES = {"NOWATCH": 0, "WATCH": 1, "SHAM": 2, "HARM": 3}                               # V2-31
+V231_KEYS = ("c_tastes", "c_cries", "c_cries_before", "c_far_steps", "c_unheard_steps", "c_taste_p", "c_taste_s",
+             "c_taste_o", "c_taste_b", "c_first_p", "c_first_s", "c_first_o", "c_first_b", "c_first_cry", "opp_sm",
+             "took_sm", "opp_pw", "took_pw", "m_safe", "m_poison", "whurt_p", "whurt_s", "wgap_p", "fa_hurt_s",
+             "fa_hurt_p", "first_sick")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -270,6 +281,31 @@ class Adult:
         o = np.empty(128)
         n = lib.ad_trust_gaps(self.h, o.ctypes.data)
         return o[:n].astype(int).tolist()
+
+    # V2-31
+    def set_comp(self, on, watch, crng, srng):
+        c, r = state_in(crng), state_in(srng)
+        lib.ad_set_comp(self.h, int(on), WATCHES[watch], c.ctypes.data, r.ctypes.data)
+
+    def v231_stats(self):
+        o = np.empty(len(V231_KEYS))
+        lib.ad_v231_stats(self.h, o.ctypes.data)
+        return dict(zip(V231_KEYS, o.tolist()))
+
+    def comp_state(self):
+        o = np.empty(6)
+        lib.ad_comp_state(self.h, o.ctypes.data)
+        return o
+
+    def whist(self):
+        o = np.empty(3 * 4096)
+        n = lib.ad_whist(self.h, o.ctypes.data, 4096)
+        return o[:3 * n].reshape(n, 3)
+
+    def watch_counts(self):
+        E, S, m = np.empty((8, 201)), np.empty((8, 201)), np.empty(8)
+        lib.ad_watch_counts(self.h, E.ctypes.data, S.ctypes.data, m.ctypes.data)
+        return E, S, m
 
     def bites_stored(self):
         return self._pairs(lib.ad_bites_stored, 2)

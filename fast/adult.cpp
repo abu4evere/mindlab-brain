@@ -46,6 +46,8 @@ const int HURT_CH = 5;                            // V2-30c: the map's hurt chan
 const int CAP = 200;                              // v228: bites older than this drop out of the trace
 const double HUNGER_LINE = 80.0, AMBIG = 0.3;     // v228.test_life's self-testing condition
 enum { NOW = 0, MEM = 1, SHUF = 2, HAZ = 3 };     // HAZ: V2-29b's what-and-when memory
+const int HEAR = 5, C_GAP = 10;                   // V2-31: hearing range (cells), the companion's taste gap (steps)
+int bfs_path(const unsigned char* m_wall, int start, const unsigned char* goal);
 
 double pairwise(const double* a, long n) {        // numpy's pairwise sum
     if (n < 8) {
@@ -165,6 +167,29 @@ struct World {
     // measures: poison bites credited safe before their delay D, steps below the hunger line, safe offers / takes at n = 0
     int trust = 0, wwin = CAP;
     double prem_p = 0.0, low_steps = 0.0, opp_s0 = 0.0, took_s0 = 0.0;
+    // V2-31: the companion (comp 0 none, 1 present), scripted: it keeps within 1 cell of Bob (up to 2 steps a step over
+    // the true walls), tastes a full food cell in reach and in Bob's view at most once every C_GAP steps (a food kind
+    // drawn at random among those in reach, then a cell), uses up no food, gets sick D steps after a poison taste (1
+    // after a bad food) and cries (loudness = energy lost / the largest loss, at most 1); Bob hears within HEAR cells.
+    // watch 0 NOWATCH (Bob's memory ignores it), 1 WATCH, 2 SHAM (each seen taste recorded under a food colour drawn at
+    // random), 3 HARM-ONLY (watched harm, no watched trust). The watched tables are HAZ's, filled from the seen tastes
+    // and the heard cries; m_c (wmc) counts seen tastes whose outcome Bob has seen (CAP steps heard throughout, or the
+    // cry at the gap the watched table blames)
+    int comp = 0, watch = 0;
+    PCG64 crng, srng;
+    int cpos = -1, c_last = -1000000, last_unheard = -1, first_cry = -1;
+    std::vector<int> c_pending;
+    std::vector<std::pair<int, int>> whist;       // (step, colour as recorded) of the companion's seen tastes
+    std::vector<unsigned char> wcnt;              // per taste: 0 not yet, 1 counted in wmc, 2 never (not heard)
+    size_t wm_at = 0;
+    double wE[8][CAP + 1] = {}, wS[8][CAP + 1] = {}, wmc[8] = {};
+    long long w_steps = 0;
+    double w_sick = 0.0;
+    int c_first[4] = {-1, -1, -1, -1};
+    double cst[6] = {};                            // tastes seen (all), cries, cries heard before Bob's first sickness,
+                                                   // steps farther than 1, steps unheard, (spare)
+    double ctaste[4] = {};                         // tastes by kind (poison, safe, ordinary, bad)
+    double opp_sm = 0.0, took_sm = 0.0, opp_pw = 0.0, took_pw = 0.0, fa_s = -1.0, fa_p = -1.0;
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -225,9 +250,114 @@ struct World {
             }
         if (rule == HAZ)
             for (int k = 0; k < 8; ++k) p[k][3] = haz_hurt(k);
+        if (comp && watch)                        // V2-31: watched harm
+            for (int k = 0; k < 8; ++k) p[k][3] = std::max(p[k][3], whaz_hurt(k));
+        bool wt = comp && (watch == 1 || watch == 2);   // V2-31: watched trust (a seen taste counts half an own bite)
         if (wary)                                 // V2-30d: the food colours' suspicion
             for (int k = 0; k < 8; ++k)
-                if (food_code(k)) p[k][3] = std::max(p[k][3], wary == 2 ? wpi : wpi / (1.0 + wn[k]));
+                if (food_code(k))
+                    p[k][3] = std::max(p[k][3], wary == 2 ? wpi : (wt ? wpi / (1.0 + wn[k] + 0.5 * wmc[k])
+                                                                      : wpi / (1.0 + wn[k])));
+    }
+    static int cheb(int a, int b) { return std::max(std::abs(cx(a) - cx(b)), std::abs(cy(a) - cy(b))); }
+    double whaz_hurt(int c) const {               // V2-31: HAZ's rule on the watched tables
+        double h0 = w_steps ? w_sick / (double)w_steps : 0.0, best = 0.0;
+        for (int k = 1; k <= CAP; ++k) {
+            double e = wE[c][k];
+            if (e > 0) best = std::max(best, (wS[c][k] + h0) / (e + 1) - h0);
+        }
+        return best;
+    }
+    int whaz_gap(int c) const {
+        double h0 = w_steps ? w_sick / (double)w_steps : 0.0, best = 0.0;
+        int bk = 0;
+        for (int k = 1; k <= CAP; ++k) {
+            double e = wE[c][k];
+            if (e > 0) {
+                double v = (wS[c][k] + h0) / (e + 1) - h0;
+                if (v > best) { best = v; bk = k; }
+            }
+        }
+        return bk;
+    }
+    int kind4(int c) const { return is_poison[c] ? 0 : (is_safe[c] ? 1 : (is_bad[c] ? 3 : 2)); }
+    void comp_place() {                           // V2-31: a free cell next to Bob (Bob's own if none)
+        std::vector<int> cs;
+        for (int c = 0; c < NN; ++c)
+            if (!walls[c] && cheb(c, pos) == 1) cs.push_back(c);
+        cpos = cs.empty() ? pos : cs[(size_t)crng.integers((int64_t)cs.size())];
+    }
+    void comp_step() {                            // V2-31: after Bob's step (his own sickness and HAZ already done)
+        for (int s = 0; s < 2 && cheb(cpos, pos) > 1; ++s) {
+            unsigned char goal[NN] = {0};
+            goal[pos] = 1;
+            int a = bfs_path(walls, cpos, goal);
+            if (a < 0 || a == 4) break;
+            cpos = (cy(cpos) + MV[a][1]) * N + cx(cpos) + MV[a][0];
+        }
+        cst[3] += cheb(cpos, pos) > 1;
+        if (cheb(cpos, pos) > HEAR) { last_unheard = t; cst[4] += 1; }
+        if (cheb(cpos, pos) <= 1 && t - c_last >= C_GAP) {
+            std::vector<int> cand[4];
+            for (int dy = -1; dy <= 1; ++dy)
+                for (int dx = -1; dx <= 1; ++dx) {
+                    int xx = cx(cpos) + dx, yy = cy(cpos) + dy;
+                    if (xx < 0 || xx >= N || yy < 0 || yy >= N) continue;
+                    int c = yy * N + xx;
+                    if (!walls[c] && food_full(c) && cheb(c, pos) <= 1) cand[kind4(c)].push_back(c);
+                }
+            int ks[4], nk = 0;
+            for (int k = 0; k < 4; ++k) if (!cand[k].empty()) ks[nk++] = k;
+            if (nk) {
+                int k = ks[(size_t)crng.integers((int64_t)nk)];
+                int c = cand[k][(size_t)crng.integers((int64_t)cand[k].size())];
+                cpos = c; c_last = t;
+                int rec = code_at(c);             // in Bob's view: the colour as he sees it
+                if (watch == 2) {
+                    int fc[4] = {code[1], c_safe, c_poison, c_bad};
+                    rec = fc[(size_t)srng.integers((int64_t)(c_bad >= 0 ? 4 : 3))];
+                }
+                whist.push_back({t, rec});
+                wcnt.push_back(0);
+                cst[0] += 1; ctaste[k] += 1;
+                if (c_first[k] < 0) c_first[k] = t;
+                if (k == 0) c_pending.push_back(t + D);
+                if (k == 3) c_pending.push_back(t + 1);
+            }
+        }
+        int nc = 0;
+        for (int x : c_pending) nc += x == t;
+        if (nc) c_pending.erase(std::remove(c_pending.begin(), c_pending.end(), t), c_pending.end());
+        bool heard = nc && cheb(cpos, pos) <= HEAR;
+        double s = heard ? std::min(1.0, (double)nc) : 0.0;
+        if (nc) {
+            cst[1] += 1;
+            if (first_cry < 0) first_cry = t;
+            if (heard && first_sick < 0) cst[2] += 1;
+        }
+        for (const auto& hb : whist) {
+            int k = t - hb.first;
+            if (k >= 1 && k <= CAP) { wE[hb.second][k] += 1; if (s > 0) wS[hb.second][k] += s; }
+        }
+        w_steps += 1;
+        w_sick += s;
+        while (wm_at < whist.size() && t - whist[wm_at].first >= CAP) {
+            if (!wcnt[wm_at]) {
+                if (last_unheard < whist[wm_at].first) { wcnt[wm_at] = 1; wmc[whist[wm_at].second] += 1; }
+                else wcnt[wm_at] = 2;
+            }
+            ++wm_at;
+        }
+        if (s > 0) {
+            int g[8];
+            for (int k = 0; k < 8; ++k) g[k] = -1;
+            for (size_t i = wm_at; i < whist.size(); ++i) {
+                if (wcnt[i]) continue;
+                int c = whist[i].second;
+                if (g[c] < 0) g[c] = whaz_gap(c);
+                if (g[c] > 0 && t - whist[i].first == g[c]) { wcnt[i] = 1; wmc[c] += 1; }
+            }
+        }
     }
     bool food_code(int k) const { return k == code[1] || k == c_safe || k == c_poison || (c_bad >= 0 && k == c_bad); }
     void wary_count(bool sick) {                  // V2-30d: bites whose outcome has now been seen
@@ -528,6 +658,7 @@ struct World {
             double fe = felt_E();
             vst[8] += fe < 0.0; vst[9] += 1.0; vst[17] += E - fe;
         }
+        if (comp && !dead) comp_step();           // V2-31
         return cur;
     }
 };
@@ -1040,8 +1171,21 @@ struct Adult {
             }
             bool s0 = w.wn[w.c_safe] == 0;            // V2-30f: the safe food not yet trusted at all
             w.low_steps += w.E < HUNGER_LINE;
+            bool sm = false, pw = false;          // V2-31: never eaten but seen eaten; never harmed but seen harm
+            if (w.comp) {
+                sm = s0 && w.wmc[w.c_safe] >= 1;
+                pw = w.haz_hurt(w.c_poison) < SURE_LINE && w.whaz_hurt(w.c_poison) >= SURE_LINE;
+                if ((adj_s && w.fa_s < 0) || (adj_p && w.fa_p < 0)) {   // the map's hurt at Bob's first chance at each
+                    double p[8][4];
+                    w.pred(p);
+                    if (adj_s && w.fa_s < 0) w.fa_s = p[w.c_safe][3];
+                    if (adj_p && w.fa_p < 0) w.fa_p = p[w.c_poison][3];
+                }
+            }
             bool ate;
             w.step(a, &ate);
+            if (sm) { w.opp_sm += adj_s; w.took_sm += adj_s && ate && w.is_safe[w.pos]; }
+            if (pw) { w.opp_pw += adj_p; w.took_pw += adj_p && ate && w.is_poison[w.pos]; }
             meals += ate;
             w.vst[13] += adj_p; w.vst[14] += adj_p && ate && w.is_poison[w.pos];
             w.vst[15] += adj_s; w.vst[16] += adj_s && ate && w.is_safe[w.pos];
@@ -1265,6 +1409,41 @@ void ad_v230e_stats(void* h, double* out) {      // 28 life measures (V230E_KEYS
     out[23] = w.c_bad; out[24] = w.prem_p; out[25] = w.low_steps; out[26] = w.opp_s0; out[27] = w.took_s0;
     std::memcpy(out + 28, A->xmat, 12 * sizeof(double));
     std::memcpy(out + 40, A->xcnt, 12 * sizeof(double));
+}
+// V2-31: the companion on the life just started (after ad_start_life and ad_set_bad): on / off, the watch mode, its
+// own stream (crng: placing, moving, tasting) and SHAM's (srng: the recorded colours)
+void ad_set_comp(void* h, int on, int watch, const uint64_t* crng_state, const uint64_t* srng_state) {
+    World& w = ((Adult*)h)->w;
+    w.comp = on; w.watch = watch;
+    w.crng.set(crng_state); w.srng.set(srng_state);
+    if (on) w.comp_place();
+}
+void ad_v231_stats(void* h, double* out) {        // the life's 26 V2-31 measures (V231_KEYS)
+    World& w = ((Adult*)h)->w;
+    std::memcpy(out, w.cst, 5 * sizeof(double));
+    std::memcpy(out + 5, w.ctaste, 4 * sizeof(double));
+    for (int k = 0; k < 4; ++k) out[9 + k] = w.c_first[k];
+    out[13] = w.first_cry; out[14] = w.opp_sm; out[15] = w.took_sm; out[16] = w.opp_pw; out[17] = w.took_pw;
+    out[18] = w.wmc[w.c_safe]; out[19] = w.wmc[w.c_poison];
+    out[20] = w.whaz_hurt(w.c_poison); out[21] = w.whaz_hurt(w.c_safe); out[22] = w.whaz_gap(w.c_poison);
+    out[23] = w.fa_s; out[24] = w.fa_p; out[25] = w.first_sick;
+}
+void ad_comp_state(void* h, double* out) {        // checks: cpos, c_last, tastes recorded, w_steps, w_sick, pending
+    World& w = ((Adult*)h)->w;
+    out[0] = w.cpos; out[1] = w.c_last; out[2] = (double)w.whist.size(); out[3] = (double)w.w_steps; out[4] = w.w_sick;
+    out[5] = (double)w.c_pending.size();
+}
+int ad_whist(void* h, double* out, int cap) {    // (taste step, recorded colour, counted) of this life's seen tastes
+    World& w = ((Adult*)h)->w;
+    int n = std::min(cap, (int)w.whist.size());
+    for (int i = 0; i < n; ++i) { out[3 * i] = w.whist[i].first; out[3 * i + 1] = w.whist[i].second; out[3 * i + 2] = w.wcnt[i]; }
+    return n;
+}
+void ad_watch_counts(void* h, double* E, double* S, double* wmc) {
+    World& w = ((Adult*)h)->w;
+    std::memcpy(E, w.wE, sizeof(w.wE));
+    std::memcpy(S, w.wS, sizeof(w.wS));
+    std::memcpy(wmc, w.wmc, sizeof(w.wmc));
 }
 int ad_blame_delta(void* h, double* out) {       // the last blame step's change to each of the P_TOTAL numbers
     Adult* A = (Adult*)h;

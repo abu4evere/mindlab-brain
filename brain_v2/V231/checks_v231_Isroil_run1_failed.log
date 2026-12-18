@@ -1,0 +1,7 @@
+PASS 1 zero check: NOWATCH (companion present, ignored) = WARY without it, bit for bit  (20,000 training steps; 12 test lives, differing 0; tastes in life 1: 143)
+PASS 2 the earlier modes unchanged (MIX: HAZ, MEAN, SURE, WARY; one-poison: WARY)  (20,000 steps each; differing [])
+FAIL 3 the companion's rules; Bob's world unchanged by it  ({'world_diff': 0, 'steps': 3478}; {'far': 3, 'gap': 0, 'out_view': 0, 'colour': 0, 'cry_bad': np.int64(34), 'tastes': 107, 'poison': 20, 'cries': np.int64(20)})
+FAIL 4 the watched memory replayed (tables, m_c, the map's hurt) in WATCH, SHAM, HARM, NOWATCH  (WATCH-S: {'tables': 3, 'm': 0, 'map': np.int64(1), 'steps': 752, 'counted': 4}; SHAM-L: {'tables': 3, 'm': 0, 'map': np.int64(2), 'steps': 1538, 'counted': 16}; HARM-S: {'tables': 3, 'm': 0, 'map': np.int64(0), 'steps': 978, 'counted': 5}; NOWATCH-S: {'tables': 3, 'm': 0, 'map': np.int64(0), 'steps': 1005, 'counted': 15})
+PASS 5 SHAM = WATCH but the recorded colours (same path, tastes, cries; colours among the food colours)  (4422 steps traced; tastes on land 1: 5, colours differing 3)
+PASS 6 tests leave pi; the new measures add up; determinism (WATCH-S twice)  (pi 0.038 -> 0.038; 12 lives, inconsistent 0; 20,000 steps twice)
+4/6 pass
