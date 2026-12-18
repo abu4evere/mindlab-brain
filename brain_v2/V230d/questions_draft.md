@@ -30,6 +30,17 @@ whose hurt ended at 0.5 or more; a running mean over his lives, starting at 0 in
 this world about one food colour in three is the poison, so pi should settle near 1/3.
 Everything else is MEAN: the same blame (sure bites, hurt-channel weights only), learning and world.
 
+**Built as a general rule, tested on food first (the creator, 17 Dec 2026: "make sure we are adding that generally,
+not only about food").** The prior is written for *any kind of event the memory tracks*, not as a food patch: an event
+kind never met this life starts with suspicion pi (learned across lives for that kind of event), fading with every
+safe meeting and growing with harm. Today HAZ tracks one kind of event, the bites of each colour, so in V2-30d the rule
+shows as caution with new food. When the memory later tracks other kinds (stepping on a kind of ground, meeting a
+given Bob, hearing a sound), each gets the same rule with no rebuilding, so Bob is wary of unexplored places or of a
+stranger Bob and relaxed with what has proved safe. Two safeguards stay general too: links count only when they beat
+chance (the base rate), and blame needs the high excess-hazard line (SURE), so that tracking more kinds of event does
+not make Bob superstitious (more things tracked, more chance coincidences). Recognising *which* Bob is which is a
+separate step needed before wariness of strangers can work (V2-26's eyes show "a Bob", not who).
+
 ## Arms (16 seeds; delays 14 and 42)
 - **HAZ** and **MEAN**: reused (V2-30b's HAZ tests, V2-30c's MEAN tests; MEAN seeds 1-2 rerun bit-exact on the new build).
 - **WARY**: MEAN + the prior above.
