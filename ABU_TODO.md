@@ -21,7 +21,10 @@ Last updated: 18 Dec 2026, 12:30
   18 Dec, resumed from their safety copies), seeds 3, 4 on your PC. Keep both PCs on.
 
 ## Coming up
-- **Sunday 21 Dec:** if OSPool (ticket #86147) hasn't replied, reply to their ticket email with a short follow-up.
+- **OSPool replied (18 Dec, ticket #86147): book the consultation** at osgfacilitation.setmore.com ('Researcher
+  Consultation for OSG Access Point') or join their Office Hours. Talking points and questions: Claude's message of 18 Dec
+  (independent single-core jobs, 1-3 h, Python + a small C++ library, checkpoints; ask time limit, containers, C++,
+  file transfer, parallel jobs, acknowledgement). Tell Claude when the account is active.
 - **Done 18 Dec:** everything downloaded from Google and Oracle; V2-24b seeds 5-8 moved to Selim's PC (all 4 there, as
   Azure's address is not on this account). Tell Selim his PC is busier (6 jobs).
 - **Tell Claude the Azure VM's address** (user@IP) so V2-30f can run there, or stop the VM to save credit.
