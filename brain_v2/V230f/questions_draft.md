@@ -36,6 +36,13 @@ If Bob learns across lives **how long harm usually takes to come**, and counts a
   **WARY** (V2-30d's brains, reused; seeds 1-2 rerun) and HAZ (reused).
 64 new jobs + 8 reruns.
 
+## Eating less is not the same as going hungry (the creator, 18 Dec 2026)
+"Animals eat more when there is food and store fat for later; if Bob eats less, that may be his body, not his brain."
+Bob's body: energy at most 200, comfortable at 150, a meal +30, and his drive rewards only getting back toward 150, so
+eating more than he needs gains him nothing and he can store only about 1.5 meals above comfort (no fat). Meals per
+1,000 is therefore a weak measure of appetite. In V2-30e WARY ate less but **starved least** (4 starvation deaths in 800
+lives vs HAZ's 22). So here hunger is judged by the body: **guard 6** below, and a fat store is a roadmap body step.
+
 ## Rates: pooled
 Lesson of V2-30d and V2-30e: per-life rates weigh short lives heavily, and the arms differ in short lives, so the two
 readings disagreed. Here every food rate is **pooled per brain** (sum of bites / sum of living steps over the brain's 50
@@ -50,6 +57,8 @@ test lives); survival stays the share of lives survived; taken when offered pool
 3. one-poison world: survival, TRUST - WARY: lower bound above -0.03; poison, TRUST against WARY: below +25% (the first YES
    not broken);
 4. the safe gain is real trust, not hunger: safe food taken when offered, TRUST-MIX - WARY-MIX: lower bound above 0.
+6. the body does not go hungry: starvation deaths and the share of living steps with energy below the hunger line (80),
+   TRUST-MIX against WARY-MIX: each upper bound below +25% (per seed, TRUST - 1.25 x WARY).
 5. practical size: TRUST-MIX recovers at least 25% of WARY-MIX's safe-food deficit against HAZ-MIX (pooled means).
 Guards 2 and 3's caps are judged per seed as TRUST - 1.25 x WARY (upper bound below 0); absolute differences reported.
 A learned w above 150 on average at a delay is a NO (the window failed to adapt), reported with w per seed.
