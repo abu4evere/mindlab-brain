@@ -54,6 +54,13 @@ lib.ad_logpi.argtypes = [_P, _I, _P, _P, _P, _P, _P]
 lib.ad_set_params.argtypes = [_P, _P]
 lib.ad_set_steps.argtypes = [_P, _LL]
 lib.ad_set_reuse.argtypes = [_P, _I]
+lib.ad_set_wary.argtypes = [_P, _I, _D]                   # V2-30d
+lib.ad_wary_life_end.argtypes = [_P]
+lib.ad_wary_life_end.restype = _D
+lib.ad_wary_state.argtypes = [_P, _P]
+lib.ad_hist.argtypes = [_P, _P, _I]
+lib.ad_hist.restype = _I
+lib.ad_v230d_stats.argtypes = [_P, _P]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -67,6 +74,10 @@ V230_KEYS = (tuple(f"opp_p_own_{b}" for b in BANDS) + tuple(f"took_p_own_{b}" fo
              + ("bites_own", "bites_all_v230"))
 BLAME_KEYS = ("sick_seen", "blame_steps", "candidates", "weight_sum", "clip_hits", "grad_norm_sum", "no_candidate",
               "reward_not_negative", "sick_later", "blame_later")
+WARYS = {"NONE": 0, "WARY": 1, "FLAT": 2}                                                 # V2-30d
+V230D_KEYS = ("death_poison", "dead", "death_step", "first_meal", "e_first_meal", "dead_before_meal", "early_p",
+              "early_s", "early_o", "poison_before_sick", "first_bite_s", "first_bite_p", "repeat_s", "repeat_p",
+              "opp_o", "took_o")
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -202,6 +213,29 @@ class Adult:
         o = np.empty(self.ptotal)
         n = lib.ad_blame_delta(self.h, o.ctypes.data)
         return o[:n]
+
+    # V2-30d
+    def set_wary(self, mode="NONE", pi=0.0):
+        lib.ad_set_wary(self.h, WARYS[mode], float(pi))
+
+    def wary_life_end(self):
+        return float(lib.ad_wary_life_end(self.h))
+
+    def wary_state(self):
+        o = np.empty(28)
+        lib.ad_wary_state(self.h, o.ctypes.data)
+        return {"pi": float(o[0]), "n": o[1:9].copy(), "hurt_map": o[9:17].copy(), "hurt_haz": o[17:25].copy(),
+                "food_codes": [int(x) for x in o[25:28]]}
+
+    def hist(self):
+        o = np.empty(3 * 8192)
+        n = lib.ad_hist(self.h, o.ctypes.data, 8192)
+        return o[:3 * n].reshape(-1, 3)
+
+    def v230d_stats(self):
+        o = np.empty(16)
+        lib.ad_v230d_stats(self.h, o.ctypes.data)
+        return dict(zip(V230D_KEYS, o.tolist()))
 
     def bites_stored(self):
         return self._pairs(lib.ad_bites_stored, 2)

@@ -1,6 +1,6 @@
 # V2-30d: caution with new food (neophobia), DRAFT v2
 
-**Draft v2, 18 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "ok do it") -> round 1 (ChatGPT,
+**Draft v2, 17 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "ok do it") -> round 1 (ChatGPT,
 Gemini, DeepSeek; `roundtable_v230d_2026-12-17.md`) -> v2. Not frozen: frozen only on the creator's yes (tag
 `V230d-frozen`).
 

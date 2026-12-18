@@ -1,0 +1,8 @@
+PASS 1 WARY-L: hurt = max(HAZ, pi / (1 + n_c)) on food colours only; n_c counts the seen bites  (4,000 steps, 2 lives; {'steps': 4000, 'bad_map': np.int64(0), 'bad_other': np.int64(0), 'bad_n': 0, 'old_uncounted': 0, 'young': 50, 'bad_young': 0, 'counted': 148, 'pi_moved': 0})
+PASS 1 WARY-S: hurt = max(HAZ, pi / (1 + n_c)) on food colours only; n_c counts the seen bites  (4,000 steps, 2 lives; {'steps': 4000, 'bad_map': np.int64(0), 'bad_other': np.int64(0), 'bad_n': 0, 'old_uncounted': 0, 'young': 46, 'bad_young': 0, 'counted': 148, 'pi_moved': 0})
+PASS 2 FLAT-L: hurt = max(HAZ, pi) on food colours, whatever n_c  (4,000 steps, 2 lives; {'steps': 4000, 'bad': np.int64(0), 'n_pos': np.int64(10935)} (n_c is not counted in FLAT))
+PASS 3 pi's update at a life's end (WARY); none for an unfinished life or FLAT  (24 lives, wrong 0, moved 23, last life unfinished and unchanged True, FLAT True)
+PASS 4 the earlier modes unchanged by the build (HAZ-L, SURE-L, MEAN-L)  (4,000 steps each; differing [])
+PASS 5 tests leave pi as it was; the new measures add up  (pi 0.3007 -> 0.3007 over 12 test lives; inconsistent 0; deaths 4, by poison 2)
+PASS 6 determinism: WARY-L twice (pi learned)  (4,000 steps, pi 0.31503)
+7/7 pass

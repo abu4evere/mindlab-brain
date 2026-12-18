@@ -1,6 +1,6 @@
 # V2-30d: caution with new food (neophobia) (FROZEN)
 
-**Frozen 18 Dec 2026 with the creator's "yes"** (draft v2). Tag `V230d-frozen`; any change goes into `amendment.md`
+**Frozen 17 Dec 2026 with the creator's "yes"** (draft v2). Tag `V230d-frozen`; any change goes into `amendment.md`
 before the data it touches.
 
 History: v1 (`questions_draft_v1.md`, after the creator's "ok do it") -> round 1 (ChatGPT, Gemini, DeepSeek;
