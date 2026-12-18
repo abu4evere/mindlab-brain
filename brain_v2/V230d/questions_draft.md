@@ -1,7 +1,8 @@
-# V2-30d: caution with new food (neophobia), DRAFT v1
+# V2-30d: caution with new food (neophobia), DRAFT v2
 
-**Draft, 17 Dec 2026, after the creator's "ok do it" (following V2-30c's findings).** Not frozen. Next: the advisers'
-round 1, then the creator's yes, then freeze (tag `V230d-frozen`).
+**Draft v2, 18 Dec 2026.** History: v1 (`questions_draft_v1.md`, after the creator's "ok do it") -> round 1 (ChatGPT,
+Gemini, DeepSeek; `roundtable_v230d_2026-12-17.md`) -> v2. Not frozen: frozen only on the creator's yes (tag
+`V230d-frozen`).
 
 ## Why
 V2-30c: blaming the poison's meaning on the map (MEAN) ended the general "don't bite" (all meals back to HAZ's level,
@@ -20,14 +21,20 @@ first harm; neophobia protects before it.
 If Bob treats a food he has not yet eaten this life as somewhat suspect, with the suspicion fading as he eats it without
 harm, does he survive as well as before while keeping MEAN's poison avoidance and appetite?
 
-## The change: WARY (one change, no hand-set number)
-HAZ's hazard for a colour at a gap is (S + h0) / (E + 1): one pseudo-observation at the base rate h0, so a food never
-eaten has no hurt. WARY sets that one pseudo-observation at **pi, the share of new colours that turned out harmful in
-Bob's own past lives**, instead of h0: (S + pi) / (E + 1). A colour never eaten this life then has hurt pi - h0 on the
-map; each bite without a following sickness at that gap adds to E and lets it fade; a colour that does make him sick
-keeps rising as before. **pi is learned by Bob across lives** (at the end of each adult life, the share of food colours
-whose hurt ended at 0.5 or more; a running mean over his lives, starting at 0 in the first life), not set by us. In
-this world about one food colour in three is the poison, so pi should settle near 1/3.
+## The change: WARY (one new term; pi learned by Bob, not set by us)
+**A separate novelty term** (all three advisers; v1 put the prior inside HAZ's every gap, and because hurt is the
+maximum over 200 gaps a safe food would have stayed suspicious for up to 200 steps after its first bite):
+**hurt(c) = max(HAZ's hurt(c), pi / (1 + n_c))**, where n_c counts this life's bites of colour c whose outcome has been
+seen (a bite counts once 200 steps have passed, or at once when a sickness follows it at the gap HAZ blames). HAZ
+itself is unchanged and still decides the blame. A food never eaten this life starts at hurt pi; each bite whose
+outcome turned out safe divides the suspicion (pi/2, pi/3, ...); a food that does make Bob sick rises through HAZ.
+**pi is learned by Bob across lives**, guarded against the biases round 1 named: at the end of each adult life, the
+share of food colours with at least 3 observed bites whose HAZ hurt ended at 0.5 or more (colours with too little
+evidence are left out, so early deaths and avoided colours do not pull it down); pi is a slow average of these shares
+(each life moves it 2% of the way), starting at 0; **pi is frozen during tests**. In this world one food colour in
+three is the poison, so pi should settle near 1/3. Checked before freezing on V2-30c's MEAN brains: a lone food with
+hurt 0.3 keeps a positive map reward (+0.47 vs +0.85 for a trusted food) in 16/16 brains, so the prior alone does not
+make Bob refuse all food.
 Everything else is MEAN: the same blame (sure bites, hurt-channel weights only), learning and world.
 
 **Built as a general rule, tested on food first (the creator, 17 Dec 2026: "make sure we are adding that generally,
@@ -42,11 +49,13 @@ not make Bob superstitious (more things tracked, more chance coincidences). Reco
 separate step needed before wariness of strangers can work (V2-26's eyes show "a Bob", not who).
 
 ## Arms (16 seeds; delays 14 and 42)
-- **HAZ** and **MEAN**: reused (V2-30b's HAZ tests, V2-30c's MEAN tests; MEAN seeds 1-2 rerun bit-exact on the new build).
+- **HAZ**, **SURE** and **MEAN**: reused (V2-30b's HAZ and SURE tests, V2-30c's MEAN tests; MEAN seeds 1-2 rerun
+  bit-exact on the new build). SURE is the reference for guard 4.
 - **WARY**: MEAN + the prior above.
-- **WARY-FLAT** (a control): the same prior hurt pi on every colour, but **it never fades** (the pseudo-observation is
-  not overtaken by experience: hurt = max(pi - h0, the ordinary hazard)). Separates "caution that learns" from "a
-  general fear of all food".
+- **WARY-FLAT** (a control): hurt(c) = max(HAZ's hurt(c), pi): the same suspicion on every colour that **never fades**,
+  with **pi yoked to WARY's** (the same seed's WARY pi schedule), so the two differ only in the fading. Separates
+  "caution that learns" from "a general fear of all food".
+- **WARY-FIXED** (a diagnostic, not in the verdict): WARY with pi fixed at 1/3 from the start (is learning pi needed?).
 
 ## Primary
 **Survival, WARY - MEAN, per delay** (the thing to fix), paired by seed, one-sided exact sign-flip (WARY higher),
@@ -57,19 +66,23 @@ bootstrap, Holm over the two delays.
 3. all meals per 1,000, WARY - HAZ: lower bound above -20% of HAZ's mean (appetite kept);
 4. safe food taken when offered, WARY - SURE: lower bound above 0 (no general "don't bite" back);
 5. survival, WARY - WARY-FLAT: lower bound above 0 (the fading matters, not a general fear).
-NOT TESTABLE at a delay where pi stays below 0.05 at the end of training on average (the prior never formed).
+NOT TESTABLE at a delay where WARY's pi stays below 0.05 at the end of training on average (the prior never formed).
 
 ## Secondaries
-Poison bites in the first 300 steps of a life and before the first sickness (where MEAN died); time to the first bite
-of each new food; deaths by the step they happen; pi over training; the map's reward of a never-eaten food (fixed-map
-check as V2-30c); smart or rigid by energy band; home survival.
+- **Cause of death** (poison: a sickness in the 50 steps before death; else starvation) and the step of death.
+- **The first 300 steps of a life:** poison, safe and ordinary bites; poison before the first sickness; deaths before the
+  first meal; time and energy at the first meal.
+- **"Sample, wait, then trust"** (ChatGPT): repeated bites of a colour before its first possible sickness; time to the
+  first bite of each new food; ordinary food taken when offered.
+- pi over training (WARY, WARY-FIXED); the map's reward of a never-eaten food (fixed-map check as V2-30c); brain vs
+  reflex bites; smart or rigid by energy band; home survival; WARY-FIXED - WARY on every measure.
 
 ## Expected before data (the creator fills in; Claude's guesses)
 WARY survives better than MEAN: 70%. WARY reaches HAZ's survival: 50%. WARY keeps at least half of MEAN's poison cut:
 65%. WARY-FLAT starves more than WARY: 70%.
 
 ## Compute
-64 new jobs (WARY, WARY-FLAT x 2 delays x 16 seeds) + 4 MEAN reruns; Azure and the PCs (the clouds stop about 19 Dec
+96 new jobs (WARY, WARY-FLAT, WARY-FIXED x 2 delays x 16 seeds) + 4 MEAN reruns; Azure and the PCs (the clouds stop about 19 Dec
 1-2 AM; Google may still take part of it).
 
 ## Questions for the advisers (round 1)
