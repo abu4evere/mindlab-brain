@@ -5,8 +5,7 @@ Last updated: 18 Dec 2026, 12:30
 ## Waiting on you
 1. **Check Paper 1's 23 references.** Open `D:\mindlab\papers\paper1_winter\reference_check.html`, click each link,
    check title/authors/year, skim the abstract, tick it. About 30-40 min. Only needed before submission.
-2. **Acknowledgements:** email to James M. Michel sent (17 Dec); tell Claude his reply. **Selim Jabbarov added** (line is in the
-   paper; just check he's OK being named).
+2. ~~Acknowledgements~~ **done 18 Dec:** Jamie Michel said yes (his name: "Jamie Michel"), Selim said yes; paper updated.
 3. **Keep your AI chats** (Gemini, ChatGPT, DeepSeek, Grok). Don't delete them; MIT Press can ask for the prompts.
 4. **Keep Selim's PC on** until V2-24b finishes (seeds 1-2 run there).
 5. **Later, near submission:** make a free Zenodo account (sign in with GitHub) and tell Claude.
