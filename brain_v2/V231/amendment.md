@@ -46,3 +46,10 @@ after a poison taste in a delay-14 arm), and checks 3 and 4 also compared the st
 companion by design does nothing (the life is over). Fixed in the script (the delay read after configuring; the death
 step skipped); checks 3 and 4 rerun on the PC: both pass (0 wrong cries in 20, 0 table, m_c or map differences). The
 full 6 checks run again on the Azure VM before any job (`go.sh`).
+
+**A2 (18 Dec 2026, during the runs, before any analysis): a correction to the plan's "Why", nothing else changes.**
+The plan says "a rat avoids a food after a companion fell ill from it". For rats this is wrong: observer rats come to
+*prefer* foods eaten by poisoned demonstrators; rats learn from others what to eat, not what to avoid (Galef and
+colleagues; Jing, Zhou & Xu 2014, *Zoological Research* 35: 256-261). Learning to avoid a food by watching another fall
+ill is shown in birds: red-winged blackbirds avoid a coloured food after watching another eat it and fall ill (Mason &
+Reidinger 1982, *The Auk* 99: 548-554). Notes and what was read: ACL `docs/research/social_food_learning_2026-12-18.md`.
