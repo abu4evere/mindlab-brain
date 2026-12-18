@@ -39,6 +39,14 @@ from general knowledge; to read before citing in a paper).
 - **CLEAR** (Rolnick et al., NeurIPS 2019; no DOI): replay of old experiences with behaviour preservation in
   reinforcement learning. Council's top pick for Bob's forgetting.
 
+- **Thousand Brains Project / Monty** (Hawkins and colleagues; Numenta's research arm, a non-profit since early 2025;
+  open source). Learning by moving sensors, each learning unit with its own map (reference frame) of an object, units
+  voting; new objects learned without overwriting old ones. **What Bob takes** (roadmap, 17 Dec 2026): separate small
+  stores for what is learned (like HAZ), read by the brain; tracking position from his own moves when he gets
+  first-person eyes. **To read first:** their papers on Monty and the Thousand Brains Theory (Hawkins et al., 2019,
+  *Frontiers in Neural Circuits*, "A framework for intelligence and cortical function based on grid cells in the
+  neocortex"; DOI to check). Contact: their reply of 17 Dec 2026 points to the community forum.
+
 ## 4. Learning from others (part 2) and V2-31
 - **Rats learn food choices from others' breath** (Galef & Wigmore 1983, *Animal Behaviour*,
   10.1016/s0003-3472(83)80232-2, DOI checked). **Important for V2-31:** Galef's later work (*What observer rats don't
