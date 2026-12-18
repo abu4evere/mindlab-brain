@@ -57,3 +57,10 @@ the new, fading with safe experience.** Together they make the first Bob that bo
 well as the Bob that ignores it. The caution rule is general (any event kind the memory tracks); here it was tested on
 food. Open points: pi's downward drift (a better evidence rule for "how often is the new harmful"), the 15% lower
 eating, and whether the same rule helps with places and other Bobs (roadmap).
+
+## The pi drift: noted, not rerun (the creator, 17 Dec 2026: "note it and move on")
+Possible fix, for when the caution rule is applied to new kinds of event: a life updates pi only if **every** food colour's
+outcome is known in it (HAZ hurt >= 0.5, or at least 3 observed bites); lives with an untested colour are skipped, so an
+avoided poison no longer counts as "new food is safe". Not run because FIXED (pi 1/3, what the fix would reach) already
+shows the result here: the same survival, less safe food. The drift may also be adaptive (caution relaxes when it costs
+nothing). Revisit where a wrongly lowered caution could cost more (places, other Bobs).
