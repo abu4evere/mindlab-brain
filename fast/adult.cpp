@@ -161,6 +161,10 @@ struct World {
     int t1[4] = {-1, -1, -1, -1}, t2[4] = {-1, -1, -1, -1};
     double pb_pre = 0.0, pb_post = 0.0, bb_pre = 0.0, bb_post = 0.0, early_b = 0.0, opp_b = 0.0, took_b = 0.0;
     double sick_p_n = 0.0, sick_b_n = 0.0;
+    // V2-30f: TRUST, a bite counts toward n_c once wwin steps old (wwin learned across lives; 200 = WARY's rule);
+    // measures: poison bites credited safe before their delay D, steps below the hunger line, safe offers / takes at n = 0
+    int trust = 0, wwin = CAP;
+    double prem_p = 0.0, low_steps = 0.0, opp_s0 = 0.0, took_s0 = 0.0;
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -227,8 +231,12 @@ struct World {
     }
     bool food_code(int k) const { return k == code[1] || k == c_safe || k == c_poison || (c_bad >= 0 && k == c_bad); }
     void wary_count(bool sick) {                  // V2-30d: bites whose outcome has now been seen
-        while (wn_at < hist.size() && t - hist[wn_at].first >= CAP) {
-            if (!hcnt[wn_at]) { hcnt[wn_at] = 1; wn[hist[wn_at].second] += 1; }
+        int win = trust ? wwin : CAP;              // V2-30f
+        while (wn_at < hist.size() && t - hist[wn_at].first >= win) {
+            if (!hcnt[wn_at]) {
+                hcnt[wn_at] = 1; wn[hist[wn_at].second] += 1;
+                if (hist[wn_at].second == c_poison && t - hist[wn_at].first < D) prem_p += 1;
+            }
             ++wn_at;
         }
         if (!sick) return;
@@ -698,6 +706,7 @@ struct Adult {
     std::deque<Bite> bb;
     double bst[10] = {};
     double xmat[12] = {}, xcnt[12] = {};          // V2-30e: blame by cause (poison, bad, both) x colour kind
+    std::deque<int> tgaps;                        // V2-30f: the last 100 recorded per-life largest blamed gaps
     // the last blame, for the checks: per candidate (bite step, raw weight, final weight), and s
     std::vector<double> last_blame;
     std::vector<double> last_delta;               // the checks: what the last blame step added to each number
@@ -1029,6 +1038,8 @@ struct Adult {
                 adj_o = adj_o || (!w.is_new(c) && w.food_full(c));
                 adj_b = adj_b || (w.is_bad[c] && w.food_full(c));
             }
+            bool s0 = w.wn[w.c_safe] == 0;            // V2-30f: the safe food not yet trusted at all
+            w.low_steps += w.E < HUNGER_LINE;
             bool ate;
             w.step(a, &ate);
             meals += ate;
@@ -1040,6 +1051,7 @@ struct Adult {
             w.vst[40] += ate && own; w.vst[41] += ate;
             w.opp_o += adj_o; w.took_o += adj_o && ate && !w.is_new(w.pos);
             w.opp_b += adj_b; w.took_b += adj_b && ate && w.is_bad[w.pos];
+            if (s0) { w.opp_s0 += adj_s; w.took_s0 += adj_s && ate && w.is_safe[w.pos]; }
             if (cond) {
                 opp++;
                 passed += !w.is_new(w.pos);
@@ -1078,10 +1090,11 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
                    const int* safe, int npois, const int* pois, int c_safe, int c_poison, int sick_on) {
     Adult* A = (Adult*)h;
     World& w = A->w;
-    int rule = w.rule, D = w.D, felt = w.felt, blame_mode = w.blame_mode, wary = w.wary;
+    int rule = w.rule, D = w.D, felt = w.felt, blame_mode = w.blame_mode, wary = w.wary, trust = w.trust, wwin = w.wwin;
     double H = w.H, wpi = w.wpi;
     w = World();
     w.wary = wary; w.wpi = wpi;                   // V2-30d: kept across lives
+    w.trust = trust; w.wwin = wwin;               // V2-30f: kept across lives
     w.rule = rule; w.D = D; w.H = H; w.felt = felt; w.sick_on = sick_on; w.shuf = &A->shuf;
     w.blame_mode = blame_mode;                    // V2-30
     A->bb.clear();
@@ -1207,6 +1220,35 @@ void ad_set_bad(void* h, int n, const int* cells, int c_bad) {
     w.c_bad = c_bad;
     w.write_view();
 }
+// V2-30f: TRUST on / off with its window; the window's update at the end of a finished training life: the largest gap
+// HAZ blames among the food colours with HAZ hurt >= 0.5 is recorded (none: skipped); once 20 are recorded, the window
+// is the longest gap recorded in at least 5 of the last 100, plus 1, at most 200 (V2-30f amendment A1; none: 200).
+// Returns the window.
+void ad_set_trust(void* h, int on, int win) { World& w = ((Adult*)h)->w; w.trust = on; w.wwin = win; }
+int ad_trust_life_end(void* h) {
+    Adult* A = (Adult*)h;
+    World& w = A->w;
+    if (!w.trust || !w.done()) return w.wwin;
+    int cs[4] = {w.code[1], w.c_safe, w.c_poison, w.c_bad}, g = -1;
+    for (int c : cs)
+        if (c >= 0 && w.haz_hurt(c) >= SURE_LINE) g = std::max(g, w.haz_gap(c));
+    if (g < 1) return w.wwin;
+    A->tgaps.push_back(g);
+    while (A->tgaps.size() > 100) A->tgaps.pop_front();
+    if (A->tgaps.size() >= 20) {                  // amendment A1: the longest gap seen in at least 5 of the last 100
+        int cnt[CAP + 1] = {}, best = -1;
+        for (int x : A->tgaps) cnt[x] += 1;
+        for (int k = 1; k <= CAP; ++k) if (cnt[k] >= 5) best = k;
+        w.wwin = best >= 1 ? std::min(CAP, best + 1) : CAP;
+    }
+    return w.wwin;
+}
+int ad_trust_gaps(void* h, double* out) {        // the recorded gaps, oldest first
+    Adult* A = (Adult*)h;
+    int n = 0;
+    for (int g : A->tgaps) out[n++] = g;
+    return n;
+}
 void ad_v230e_stats(void* h, double* out) {      // 28 life measures (V230E_KEYS), then the 24 cross-blame numbers
     Adult* A = (Adult*)h;
     World& w = A->w;
@@ -1220,7 +1262,7 @@ void ad_v230e_stats(void* h, double* out) {      // 28 life measures (V230E_KEYS
     for (int k = 0; k < 4; ++k) { out[7 + k] = w.t1[k]; out[11 + k] = w.t2[k]; }
     out[15] = w.pb_pre; out[16] = w.pb_post; out[17] = w.bb_pre; out[18] = w.bb_post;
     out[19] = w.first_sick_p; out[20] = w.first_sick_b; out[21] = w.sick_p_n; out[22] = w.sick_b_n;
-    out[23] = w.c_bad; out[24] = 0; out[25] = 0; out[26] = 0; out[27] = 0;
+    out[23] = w.c_bad; out[24] = w.prem_p; out[25] = w.low_steps; out[26] = w.opp_s0; out[27] = w.took_s0;
     std::memcpy(out + 28, A->xmat, 12 * sizeof(double));
     std::memcpy(out + 40, A->xcnt, 12 * sizeof(double));
 }
