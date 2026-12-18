@@ -30,3 +30,11 @@
 11. **The planner's view of a new food** (secondary): `diag_values_v230d.py`, after the data, on V2-30c's fixed map,
     for a lone food at hurt pi (each brain's final pi; FIXED 1/3) against hurt 0, for MEAN, WARY, FLAT and FIXED brains.
 12. The frozen plan's date read 18 Dec by mistake; corrected to 17 Dec (no other change).
+
+## A2: after the data (17 Dec 2026, labelled as after the data; no verdict depends on it)
+1. **FLAT-L seed 16's test pi.** FLAT trained 3 fewer lives than WARY; the code stored FLAT's own last pi (0.2649, WARY's
+   pi in life 352) as `pi_final`, and the test used it, not WARY's final 0.2559 as A1.4 says. Found by the blind
+   recompute. Re-tested on Azure with 0.2559 (`output/fix_flat16`): survival 0.86 both ways; poison 3.19 -> 3.11,
+   all meals 47.4 -> 48.5 per 1,000. The frozen analysis keeps the original file; G5 (lo +0.035 at D 42) cannot change.
+   The other 31 FLAT brains trained at least as many lives as WARY or ended on WARY's final pi (checked by the recompute:
+   pi_final equals WARY's in 31/32).

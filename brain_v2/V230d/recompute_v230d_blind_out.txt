@@ -1,0 +1,616 @@
+====================================================================================================
+1. DATA CHECKS
+====================================================================================================
+WARY   S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-azure']
+WARY   L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-azure']
+FLAT   S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-azure']
+FLAT   L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-azure']
+FIXED  S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+FIXED  L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+HAZ    S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+HAZ    L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+SURE   S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+SURE   L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+MEAN   S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+MEAN   L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+HAZr   S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+HAZr   L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+MEANr  S: files=16 seeds 1-16=True lives/file=[50] D=14 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+MEANr  L: files=16 seeds 1-16=True lives/file=[50] D=42 ok=True arm/seed fields ok=True all finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+
+Lands (same lands in the same order as WARY for every arm, delay, seed):
+  all arms identical land lists: True; lands = 910001..910050 (n=50, consecutive=True); same lands for every seed and both delays: True
+
+Per-life consistency (counts of violating lives, over all arms incl. reused and re-tests):
+  lives checked: 12800
+  t in 1..3000                                  violations: 0
+  survived == (t==3000)                         violations: 0
+  meals == bites_p+bites_s+n_ord                violations: 0
+  meals == bites_all                            violations: 0
+  n_poison == bites_p                           violations: 0
+  n_safe == bites_s                             violations: 0
+  took_p <= opp_p                               violations: 0
+  took_s <= opp_s                               violations: 0
+  took_p <= bites_p                             violations: 0
+  took_s <= bites_s                             violations: 0
+  poison_per_1000 == 1000*bites_p/t             violations: 0
+  safe_per_1000 == 1000*bites_s/t               violations: 0
+  meals_per_1000 == 1000*meals/t                violations: 0
+  sick_per_1000 == 1000*sick/t                  violations: 0
+  dead == 1-survived                            violations: 0
+  death_poison <= dead                          violations: 0
+  death_step == t if dead else -1               violations: 0
+  early_p<=bites_p, early_s<=bites_s, early_o<=n_ord violations: 0
+  t>=300 -> nothing; early sum <= meals         violations: 0
+  poison_before_sick <= bites_p                 violations: 0
+  took_o <= opp_o                               violations: 0
+  took_o <= n_ord                               violations: 0
+  first_bite_p == -1 iff bites_p == 0           violations: 0
+  first_bite_s == -1 iff bites_s == 0           violations: 0
+  repeat_p <= max(bites_p-1,0)                  violations: 0
+  repeat_s <= max(bites_s-1,0)                  violations: 0
+  first_meal >= 1 (all ate) or dead_before_meal violations: 0
+  death_poison -> sick >= 1                     violations: 0
+  first_meal < t                                violations: 0
+
+Training logs and brains:
+  WARY  S: trainlogs=16 npz=16 finite=True machine=['mindlab-azure'] wary field=['WARY'] blame=['MEAN'] lives per brain 345-362
+  WARY  L: trainlogs=16 npz=16 finite=True machine=['mindlab-azure'] wary field=['WARY'] blame=['MEAN'] lives per brain 342-362
+  FLAT  S: trainlogs=16 npz=16 finite=True machine=['mindlab-azure'] wary field=['FLAT'] blame=['MEAN'] lives per brain 346-372
+  FLAT  L: trainlogs=16 npz=16 finite=True machine=['mindlab-azure'] wary field=['FLAT'] blame=['MEAN'] lives per brain 352-378
+  FIXED S: trainlogs=16 npz=16 finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal'] wary field=['WARY'] blame=['MEAN'] lives per brain 343-366
+  FIXED L: trainlogs=16 npz=16 finite=True machine=['mindlab-1.us-east4-a.c.aiiab-515203.internal'] wary field=['WARY'] blame=['MEAN'] lives per brain 341-365
+  Test-file machine vs trainlog machine, per seed (WARY/FLAT/FIXED):
+    WARY S: same machine for training and test in 16/16: True
+    WARY L: same machine for training and test in 16/16: True
+    FLAT S: same machine for training and test in 16/16: True
+    FLAT L: same machine for training and test in 16/16: True
+    FIXED S: same machine for training and test in 16/16: True
+    FIXED L: same machine for training and test in 16/16: True
+  WARY and FLAT of each seed on the same machine: True
+
+Job logs:
+  jobs_mindlab-1.us-east4-a.c.aiiab-515203.internal.log: 101 lines; {'repro MEAN-L': 2, 'repro MEAN-S': 2, 'job FIXED-S': 16, 'job FIXED-L': 16, 'retest HAZ-S': 16, 'retest MEAN-S': 16, 'retest HAZ-L': 16, 'retest MEAN-L': 16}; last: all finished 2026-12-18 02:58:08
+  jobs_mindlab-azure.log: 33 lines; {'pair S': 16, 'pair L': 16}; last: all finished 2026-12-18 02:43:45
+
+pi schedule checks:
+  WARY pi_life steps: 11267; implied share per life (pi += 0.02(share-pi)) counts: {'0.333': 8066, '1.000': 243, '0.000': 2694, '0.500': 233, 'no change': 12, '0.667': 19}; steps not matching a share in {0,1/3,1/2,2/3,1} or no change: 0
+  WARY pi_life[0]==0 in all: True
+  WARY pi_final == pi_life[-1] (pi during the last, budget-cut life) in 32/32
+    yoke note L seed 16: WARY lives 356, FLAT lives 353, FLAT pi_life == WARY pi_life over the shared lives: True; WARY pi_final 0.25589306872377265, FLAT pi_final 0.2649403473366107 (= WARY pi_life[352] 0.2649403473366107: True)
+  FLAT pi yoked to WARY (life i = WARY's life i; beyond WARY's count = WARY final; FLAT final = WARY final): False [('L', 16, True, True, False)]
+  FIXED pi_life all 1/3 and pi_final 1/3: True
+
+====================================================================================================
+2. REUSE CHECK (MEAN repro brains) AND RE-TEST CHECK
+====================================================================================================
+  MEAN-S seed 1: arrays 12 same keys=True bit-identical=True max|diff|=0.0 (repro machine mindlab-1.us-east4-a.c.aiiab-515203.internal, lives 389)
+  MEAN-S seed 2: arrays 12 same keys=True bit-identical=True max|diff|=0.0 (repro machine mindlab-1.us-east4-a.c.aiiab-515203.internal, lives 396)
+  MEAN-L seed 1: arrays 12 same keys=True bit-identical=True max|diff|=0.0 (repro machine mindlab-1.us-east4-a.c.aiiab-515203.internal, lives 415)
+  MEAN-L seed 2: arrays 12 same keys=True bit-identical=True max|diff|=0.0 (repro machine mindlab-1.us-east4-a.c.aiiab-515203.internal, lives 413)
+
+Re-test check (old measures, life by life, re-test vs reused test):
+  HAZ-S: lives differing on the 10 listed measures: 0/800; on all 58 shared fields: 0/800; top-level (safe_passup_opp, safe_passup, home_survival) differing files: 0/16; re-test machine ['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+  HAZ-L: lives differing on the 10 listed measures: 0/800; on all 58 shared fields: 0/800; top-level (safe_passup_opp, safe_passup, home_survival) differing files: 0/16; re-test machine ['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+  MEAN-S: lives differing on the 10 listed measures: 0/800; on all 58 shared fields: 0/800; top-level (safe_passup_opp, safe_passup, home_survival) differing files: 0/16; re-test machine ['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+  MEAN-L: lives differing on the 10 listed measures: 0/800; on all 58 shared fields: 0/800; top-level (safe_passup_opp, safe_passup, home_survival) differing files: 0/16; re-test machine ['mindlab-1.us-east4-a.c.aiiab-515203.internal']
+
+====================================================================================================
+3. NOT TESTABLE RULE (WARY's final pi, mean over 16 brains, vs 0.05)
+====================================================================================================
+  WARY-S: mean pi_final = 0.232721 (min 0.1860, median 0.2391, max 0.2663); below 0.05 in 0/16 brains -> testable
+    per seed: 0.186 0.216 0.265 0.199 0.226 0.220 0.246 0.249 0.222 0.248 0.201 0.239 0.266 0.249 0.251 0.239
+  WARY-L: mean pi_final = 0.237828 (min 0.1883, median 0.2387, max 0.2852); below 0.05 in 0/16 brains -> testable
+    per seed: 0.212 0.248 0.228 0.238 0.219 0.188 0.234 0.241 0.268 0.221 0.240 0.232 0.252 0.243 0.285 0.256
+
+====================================================================================================
+4. PRIMARY AND GUARDS - reading A (frozen: per-life rates averaged over 50 lives; taken-when-offered pooled per brain)
+====================================================================================================
+  Arm means over 16 brains:
+  arm    dl    surv   poison     safe      ord    meals     sick   tko_s   tko_p
+  WARY   S   0.9238   2.6096   9.6818  39.3909  51.6823   2.6071  0.2918  0.0278
+  FLAT   S   0.8625   3.5982   9.8834  38.0565  51.5381   3.5921  0.2966  0.0266
+  FIXED  S   0.9350   2.2132   8.7281  39.0898  50.0311   2.2064  0.2499  0.0245
+  HAZ    S   0.9250  10.8368  11.8558  38.1348  60.8274  10.7956  0.3562  0.2360
+  SURE   S   0.9325   3.9418   9.9165  34.2464  48.1048   3.9377  0.2626  0.0440
+  MEAN   S   0.8250   6.7607  11.5454  42.6194  60.9255   6.7466  0.3190  0.0338
+  WARY   L   0.9325   2.2683   9.7718  39.3327  51.3728   2.2598  0.2950  0.0266
+  FLAT   L   0.8825   2.8007   9.7152  38.0076  50.5235   2.7531  0.2872  0.0253
+  FIXED  L   0.9375   2.3720   9.0721  38.4852  49.9294   2.3587  0.2644  0.0242
+  HAZ    L   0.9200  11.8909  11.8447  37.6543  61.3899  11.7460  0.3477  0.3065
+  SURE   L   0.9400   3.4524   8.8631  31.8233  44.1388   3.4130  0.2300  0.0442
+  MEAN   L   0.7950   5.4579  11.1408  42.9052  59.5039   5.4238  0.3021  0.0386
+
+  Primary: survival WARY - MEAN (one-sided sign-flip, WARY higher; Holm 0.025 then 0.05)
+    S: mean diff +0.09875  bootstrap 5th +0.07625 95th +0.12250  sign-flip p = 0.000015  (+16 / -0 / 0 0)  Holm pass = True
+    L: mean diff +0.13750  bootstrap 5th +0.10875 95th +0.16500  sign-flip p = 0.000031  (+15 / -1 / 0 0)  Holm pass = True
+
+  Guards (one-sided 95% bootstrap bounds, paired by seed):
+   delay S:
+    guard 1: PASS - survival WARY-HAZ: diff -0.00125, LB -0.01625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -8.2271 (HAZ mean 10.8368; cut 75.9%), UB -7.5272 < 0 [True], cut 8.2271 >= 10% 1.0837 [True]; strict reading UB < -10% (-1.0837): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -9.1451 (-15.0% of HAZ 60.8274), LB -10.6357 > -20% (-12.1655)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.02918, LB +0.01214 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.06125, LB +0.04250 > 0
+   delay L:
+    guard 1: PASS - survival WARY-HAZ: diff +0.01250, LB -0.00625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -9.6226 (HAZ mean 11.8909; cut 80.9%), UB -9.1419 < 0 [True], cut 9.6226 >= 10% 1.1891 [True]; strict reading UB < -10% (-1.1891): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -10.0171 (-16.3% of HAZ 61.3899), LB -11.3202 > -20% (-12.2780)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.06502, LB +0.05179 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.05000, LB +0.03500 > 0
+
+  Verdicts:
+    delay S (D=14): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+    delay L (D=42): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+
+====================================================================================================
+4. PRIMARY AND GUARDS - reading B (pooled per brain: 1000*sum counts / sum steps; taken-when-offered pooled)
+====================================================================================================
+  Arm means over 16 brains:
+  arm    dl    surv   poison     safe      ord    meals     sick   tko_s   tko_p
+  WARY   S   0.9238   1.5225   9.7001  39.4956  50.7181   1.5198  0.2918  0.0278
+  FLAT   S   0.8625   1.4268   9.9018  38.6969  50.0254   1.4245  0.2966  0.0266
+  FIXED  S   0.9350   1.3680   8.7301  39.3206  49.4187   1.3653  0.2499  0.0245
+  HAZ    S   0.9250   9.4065  11.5817  37.4775  58.4656   9.3709  0.3562  0.2360
+  SURE   S   0.9325   2.5831   9.2470  33.5509  45.3810   2.5787  0.2626  0.0440
+  MEAN   S   0.8250   1.7671  10.2697  39.8677  51.9044   1.7636  0.3190  0.0338
+  WARY   L   0.9325   1.4757   9.7115  39.3809  50.5680   1.4713  0.2950  0.0266
+  FLAT   L   0.8825   1.3467   9.6937  38.2292  49.2695   1.3320  0.2872  0.0253
+  FIXED  L   0.9375   1.3399   9.1104  39.3752  49.8256   1.3309  0.2644  0.0242
+  HAZ    L   0.9200  11.0298  11.6156  36.9303  59.5758  10.8770  0.3477  0.3065
+  SURE   L   0.9400   2.6610   8.6367  31.3494  42.6471   2.6407  0.2300  0.0442
+  MEAN   L   0.7950   1.9854   9.7249  40.2342  51.9445   1.9758  0.3021  0.0386
+
+  Primary: survival WARY - MEAN (one-sided sign-flip, WARY higher; Holm 0.025 then 0.05)
+    S: mean diff +0.09875  bootstrap 5th +0.07625 95th +0.12250  sign-flip p = 0.000015  (+16 / -0 / 0 0)  Holm pass = True
+    L: mean diff +0.13750  bootstrap 5th +0.10875 95th +0.16500  sign-flip p = 0.000031  (+15 / -1 / 0 0)  Holm pass = True
+
+  Guards (one-sided 95% bootstrap bounds, paired by seed):
+   delay S:
+    guard 1: PASS - survival WARY-HAZ: diff -0.00125, LB -0.01625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -7.8840 (HAZ mean 9.4065; cut 83.8%), UB -7.5426 < 0 [True], cut 7.8840 >= 10% 0.9406 [True]; strict reading UB < -10% (-0.9406): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -7.7475 (-13.3% of HAZ 58.4656), LB -8.7721 > -20% (-11.6931)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.02918, LB +0.01214 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.06125, LB +0.04250 > 0
+   delay L:
+    guard 1: PASS - survival WARY-HAZ: diff +0.01250, LB -0.00625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -9.5542 (HAZ mean 11.0298; cut 86.6%), UB -9.2720 < 0 [True], cut 9.5542 >= 10% 1.1030 [True]; strict reading UB < -10% (-1.1030): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -9.0078 (-15.1% of HAZ 59.5758), LB -10.0511 > -20% (-11.9152)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.06502, LB +0.05179 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.05000, LB +0.03500 > 0
+
+  Verdicts:
+    delay S (D=14): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+    delay L (D=42): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+
+====================================================================================================
+4. PRIMARY AND GUARDS - reading C (per-life rates averaged; taken-when-offered = mean of per-life ratios over lives with opp>0)
+====================================================================================================
+  Arm means over 16 brains:
+  arm    dl    surv   poison     safe      ord    meals     sick   tko_s   tko_p
+  WARY   S   0.9238   2.6096   9.6818  39.3909  51.6823   2.6071  0.3144  0.0596
+  FLAT   S   0.8625   3.5982   9.8834  38.0565  51.5381   3.5921  0.3234  0.0772
+  FIXED  S   0.9350   2.2132   8.7281  39.0898  50.0311   2.2064  0.2786  0.0488
+  HAZ    S   0.9250  10.8368  11.8558  38.1348  60.8274  10.7956  0.3782  0.2818
+  SURE   S   0.9325   3.9418   9.9165  34.2464  48.1048   3.9377  0.2946  0.0828
+  MEAN   S   0.8250   6.7607  11.5454  42.6194  60.9255   6.7466  0.3788  0.1276
+  WARY   L   0.9325   2.2683   9.7718  39.3327  51.3728   2.2598  0.3168  0.0576
+  FLAT   L   0.8825   2.8007   9.7152  38.0076  50.5235   2.7531  0.3193  0.0678
+  FIXED  L   0.9375   2.3720   9.0721  38.4852  49.9294   2.3587  0.2899  0.0558
+  HAZ    L   0.9200  11.8909  11.8447  37.6543  61.3899  11.7460  0.3660  0.3446
+  SURE   L   0.9400   3.4524   8.8631  31.8233  44.1388   3.4130  0.2567  0.0798
+  MEAN   L   0.7950   5.4579  11.1408  42.9052  59.5039   5.4238  0.3747  0.1533
+
+  Primary: survival WARY - MEAN (one-sided sign-flip, WARY higher; Holm 0.025 then 0.05)
+    S: mean diff +0.09875  bootstrap 5th +0.07625 95th +0.12250  sign-flip p = 0.000015  (+16 / -0 / 0 0)  Holm pass = True
+    L: mean diff +0.13750  bootstrap 5th +0.10875 95th +0.16500  sign-flip p = 0.000031  (+15 / -1 / 0 0)  Holm pass = True
+
+  Guards (one-sided 95% bootstrap bounds, paired by seed):
+   delay S:
+    guard 1: PASS - survival WARY-HAZ: diff -0.00125, LB -0.01625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -8.2271 (HAZ mean 10.8368; cut 75.9%), UB -7.5272 < 0 [True], cut 8.2271 >= 10% 1.0837 [True]; strict reading UB < -10% (-1.0837): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -9.1451 (-15.0% of HAZ 60.8274), LB -10.6357 > -20% (-12.1655)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.01975, LB +0.00129 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.06125, LB +0.04250 > 0
+   delay L:
+    guard 1: PASS - survival WARY-HAZ: diff +0.01250, LB -0.00625 > -0.03
+    guard 2: PASS - poison/1000 WARY-HAZ: diff -9.6226 (HAZ mean 11.8909; cut 80.9%), UB -9.1419 < 0 [True], cut 9.6226 >= 10% 1.1891 [True]; strict reading UB < -10% (-1.1891): True
+    guard 3: PASS - meals/1000 WARY-HAZ: diff -10.0171 (-16.3% of HAZ 61.3899), LB -11.3202 > -20% (-12.2780)
+    guard 4: PASS - safe taken/offered WARY-SURE: diff +0.06005, LB +0.04662 > 0
+    guard 5: PASS - survival WARY-FLAT: diff +0.05000, LB +0.03500 > 0
+
+  Verdicts:
+    delay S (D=14): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+    delay L (D=42): YES   (primary Holm pass True, primary bootstrap LB>0 True; failed guards [])
+
+  Verdicts reading A {'S': 'YES', 'L': 'YES'}; reading B {'S': 'YES', 'L': 'YES'}; reading C {'S': 'YES', 'L': 'YES'}; any difference: False
+
+====================================================================================================
+5. MORE PAIRED COMPARISONS (reading A; diff mean, 5th/95th bootstrap, sign-flip p upper/lower, n+/n-)
+====================================================================================================
+  delay S:
+    WARY-MEAN  surv  :   +0.0988  [  +0.0763,   +0.1225]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-MEAN  poison:   -4.1511  [  -5.2103,   -3.1234]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  safe  :   -1.8636  [  -2.4415,   -1.3052]  p_up 1.0000 p_down 0.0001  +1/-15
+    WARY-MEAN  ord   :   -3.2285  [  -4.6136,   -1.9026]  p_up 0.9992 p_down 0.0008  +3/-13
+    WARY-MEAN  meals :   -9.2432  [ -11.6770,   -6.8257]  p_up 1.0000 p_down 0.0000  +1/-15
+    WARY-MEAN  sick  :   -4.1394  [  -5.1940,   -3.1121]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  tko_s :   -0.0272  [  -0.0441,   -0.0107]  p_up 0.9902 p_down 0.0099  +3/-13
+    WARY-MEAN  tko_p :   -0.0060  [  -0.0085,   -0.0035]  p_up 0.9990 p_down 0.0010  +2/-14
+    WARY-HAZ   surv  :   -0.0012  [  -0.0162,   +0.0138]  p_up 0.6021 p_down 0.5000  +5/-7
+    WARY-HAZ   poison:   -8.2271  [  -8.9100,   -7.5272]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   safe  :   -2.1740  [  -2.5132,   -1.8256]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   ord   :   +1.2561  [  +0.3512,   +2.1854]  p_up 0.0235 p_down 0.9765  +11/-5
+    WARY-HAZ   meals :   -9.1451  [ -10.6357,   -7.6258]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   sick  :   -8.1884  [  -8.8725,   -7.4920]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   tko_s :   -0.0645  [  -0.0777,   -0.0511]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   tko_p :   -0.2082  [  -0.2183,   -0.1977]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  surv  :   -0.0088  [  -0.0225,   +0.0050]  p_up 0.8691 p_down 0.2021  +5/-6
+    WARY-SURE  poison:   -1.3322  [  -1.9532,   -0.7778]  p_up 0.9996 p_down 0.0004  +3/-13
+    WARY-SURE  safe  :   -0.2348  [  -0.7123,   +0.2042]  p_up 0.7726 p_down 0.2274  +6/-10
+    WARY-SURE  ord   :   +5.1445  [  +4.1089,   +6.0992]  p_up 0.0000 p_down 1.0000  +15/-1
+    WARY-SURE  meals :   +3.5775  [  +1.7648,   +5.2273]  p_up 0.0031 p_down 0.9969  +14/-2
+    WARY-SURE  sick  :   -1.3305  [  -1.9511,   -0.7763]  p_up 0.9996 p_down 0.0004  +3/-13
+    WARY-SURE  tko_s :   +0.0292  [  +0.0121,   +0.0459]  p_up 0.0083 p_down 0.9917  +12/-4
+    WARY-SURE  tko_p :   -0.0162  [  -0.0199,   -0.0124]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-FLAT  surv  :   +0.0613  [  +0.0425,   +0.0800]  p_up 0.0001 p_down 1.0000  +14/-1
+    WARY-FLAT  poison:   -0.9885  [  -1.4162,   -0.5377]  p_up 0.9979 p_down 0.0021  +3/-13
+    WARY-FLAT  safe  :   -0.2016  [  -0.5778,   +0.1840]  p_up 0.7940 p_down 0.2060  +5/-11
+    WARY-FLAT  ord   :   +1.3344  [  +0.6553,   +1.9992]  p_up 0.0044 p_down 0.9956  +12/-4
+    WARY-FLAT  meals :   +0.1442  [  -0.7648,   +1.0201]  p_up 0.3987 p_down 0.6013  +8/-8
+    WARY-FLAT  sick  :   -0.9849  [  -1.4102,   -0.5348]  p_up 0.9979 p_down 0.0022  +3/-13
+    WARY-FLAT  tko_s :   -0.0048  [  -0.0259,   +0.0165]  p_up 0.6387 p_down 0.3613  +6/-10
+    WARY-FLAT  tko_p :   +0.0012  [  -0.0006,   +0.0030]  p_up 0.1659 p_down 0.8341  +9/-7
+    FIXED-WARY  surv  :   +0.0112  [  -0.0075,   +0.0300]  p_up 0.2085 p_down 0.8452  +8/-5
+    FIXED-WARY  poison:   -0.3964  [  -0.8887,   +0.0731]  p_up 0.8947 p_down 0.1053  +8/-8
+    FIXED-WARY  safe  :   -0.9537  [  -1.3377,   -0.5191]  p_up 0.9985 p_down 0.0015  +1/-15
+    FIXED-WARY  ord   :   -0.3011  [  -0.9820,   +0.3851]  p_up 0.7552 p_down 0.2448  +7/-9
+    FIXED-WARY  meals :   -1.6512  [  -2.5536,   -0.6898]  p_up 0.9924 p_down 0.0077  +4/-12
+    FIXED-WARY  sick  :   -0.4008  [  -0.8902,   +0.0653]  p_up 0.8985 p_down 0.1015  +8/-8
+    FIXED-WARY  tko_s :   -0.0418  [  -0.0592,   -0.0233]  p_up 0.9984 p_down 0.0016  +3/-13
+    FIXED-WARY  tko_p :   -0.0033  [  -0.0051,   -0.0013]  p_up 0.9902 p_down 0.0099  +4/-12
+    FLAT-MEAN  surv  :   +0.0375  [  +0.0162,   +0.0575]  p_up 0.0073 p_down 0.9956  +11/-3
+    FLAT-MEAN  poison:   -3.1625  [  -4.0853,   -2.2461]  p_up 0.9999 p_down 0.0001  +1/-15
+    FLAT-MEAN  safe  :   -1.6620  [  -2.1446,   -1.1883]  p_up 1.0000 p_down 0.0000  +1/-15
+    FLAT-MEAN  ord   :   -4.5628  [  -5.5937,   -3.5691]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  meals :   -9.3874  [ -11.4598,   -7.3350]  p_up 1.0000 p_down 0.0000  +1/-15
+    FLAT-MEAN  sick  :   -3.1545  [  -4.0780,   -2.2370]  p_up 0.9999 p_down 0.0001  +1/-15
+    FLAT-MEAN  tko_s :   -0.0224  [  -0.0421,   -0.0036]  p_up 0.9613 p_down 0.0387  +5/-11
+    FLAT-MEAN  tko_p :   -0.0072  [  -0.0092,   -0.0052]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  surv  :   +0.1100  [  +0.0763,   +0.1437]  p_up 0.0001 p_down 1.0000  +14/-1
+    FIXED-MEAN  poison:   -4.5475  [  -5.6915,   -3.4123]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  safe  :   -2.8173  [  -3.4749,   -2.1596]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  ord   :   -3.5295  [  -4.7157,   -2.4219]  p_up 0.9999 p_down 0.0001  +1/-15
+    FIXED-MEAN  meals :  -10.8944  [ -13.3670,   -8.4072]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  sick  :   -4.5402  [  -5.6819,   -3.4098]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  tko_s :   -0.0691  [  -0.0867,   -0.0505]  p_up 1.0000 p_down 0.0001  +1/-15
+    FIXED-MEAN  tko_p :   -0.0092  [  -0.0122,   -0.0063]  p_up 1.0000 p_down 0.0000  +1/-15
+    MEAN-HAZ   surv  :   -0.1000  [  -0.1263,   -0.0725]  p_up 1.0000 p_down 0.0001  +1/-15
+    MEAN-HAZ   poison:   -4.0761  [  -5.3628,   -2.7611]  p_up 0.9998 p_down 0.0002  +2/-14
+    MEAN-HAZ   safe  :   -0.3104  [  -0.8936,   +0.2955]  p_up 0.7932 p_down 0.2068  +6/-10
+    MEAN-HAZ   ord   :   +4.4846  [  +3.1387,   +5.7748]  p_up 0.0001 p_down 0.9999  +14/-2
+    MEAN-HAZ   meals :   +0.0981  [  -2.5892,   +2.8221]  p_up 0.4774 p_down 0.5226  +9/-7
+    MEAN-HAZ   sick  :   -4.0490  [  -5.3371,   -2.7316]  p_up 0.9998 p_down 0.0002  +2/-14
+    MEAN-HAZ   tko_s :   -0.0373  [  -0.0503,   -0.0252]  p_up 0.9999 p_down 0.0001  +2/-14
+    MEAN-HAZ   tko_p :   -0.2022  [  -0.2124,   -0.1917]  p_up 1.0000 p_down 0.0000  +0/-16
+  delay L:
+    WARY-MEAN  surv  :   +0.1375  [  +0.1087,   +0.1650]  p_up 0.0000 p_down 1.0000  +15/-1
+    WARY-MEAN  poison:   -3.1896  [  -3.7960,   -2.5901]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  safe  :   -1.3690  [  -1.8876,   -0.8471]  p_up 0.9997 p_down 0.0003  +1/-15
+    WARY-MEAN  ord   :   -3.5725  [  -4.6513,   -2.5109]  p_up 0.9999 p_down 0.0001  +1/-15
+    WARY-MEAN  meals :   -8.1311  [ -10.0595,   -6.2215]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  sick  :   -3.1639  [  -3.7705,   -2.5616]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  tko_s :   -0.0071  [  -0.0241,   +0.0110]  p_up 0.7388 p_down 0.2612  +7/-9
+    WARY-MEAN  tko_p :   -0.0121  [  -0.0146,   -0.0097]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   surv  :   +0.0125  [  -0.0063,   +0.0325]  p_up 0.1859 p_down 0.8638  +7/-7
+    WARY-HAZ   poison:   -9.6226  [ -10.0682,   -9.1419]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   safe  :   -2.0729  [  -2.4048,   -1.7261]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   ord   :   +1.6784  [  +0.8880,   +2.5353]  p_up 0.0021 p_down 0.9979  +13/-3
+    WARY-HAZ   meals :  -10.0171  [ -11.3202,   -8.5697]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   sick  :   -9.4862  [  -9.9319,   -9.0028]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   tko_s :   -0.0527  [  -0.0652,   -0.0396]  p_up 1.0000 p_down 0.0001  +2/-14
+    WARY-HAZ   tko_p :   -0.2799  [  -0.2893,   -0.2701]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  surv  :   -0.0075  [  -0.0225,   +0.0087]  p_up 0.8140 p_down 0.2632  +3/-10
+    WARY-SURE  poison:   -1.1841  [  -1.4893,   -0.8998]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  safe  :   +0.9087  [  +0.6186,   +1.1936]  p_up 0.0002 p_down 0.9998  +14/-2
+    WARY-SURE  ord   :   +7.5095  [  +6.8906,   +8.1155]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  meals :   +7.2340  [  +6.3512,   +8.0938]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  sick  :   -1.1532  [  -1.4538,   -0.8734]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  tko_s :   +0.0650  [  +0.0518,   +0.0782]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  tko_p :   -0.0176  [  -0.0208,   -0.0143]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-FLAT  surv  :   +0.0500  [  +0.0350,   +0.0638]  p_up 0.0002 p_down 0.9999  +14/-2
+    WARY-FLAT  poison:   -0.5324  [  -0.8376,   -0.2283]  p_up 0.9931 p_down 0.0070  +4/-12
+    WARY-FLAT  safe  :   +0.0565  [  -0.3736,   +0.4813]  p_up 0.4157 p_down 0.5843  +9/-7
+    WARY-FLAT  ord   :   +1.3252  [  +0.6592,   +2.0223]  p_up 0.0033 p_down 0.9968  +12/-4
+    WARY-FLAT  meals :   +0.8493  [  -0.1369,   +1.9022]  p_up 0.1026 p_down 0.8975  +8/-8
+    WARY-FLAT  sick  :   -0.4933  [  -0.7819,   -0.2047]  p_up 0.9917 p_down 0.0083  +4/-12
+    WARY-FLAT  tko_s :   +0.0077  [  -0.0099,   +0.0257]  p_up 0.2509 p_down 0.7491  +9/-7
+    WARY-FLAT  tko_p :   +0.0013  [  -0.0008,   +0.0032]  p_up 0.1596 p_down 0.8405  +10/-6
+    FIXED-WARY  surv  :   +0.0050  [  -0.0125,   +0.0225]  p_up 0.3638 p_down 0.7196  +7/-6
+    FIXED-WARY  poison:   +0.1037  [  -0.3022,   +0.5273]  p_up 0.3508 p_down 0.6492  +8/-8
+    FIXED-WARY  safe  :   -0.6996  [  -1.0879,   -0.2963]  p_up 0.9925 p_down 0.0076  +5/-11
+    FIXED-WARY  ord   :   -0.8475  [  -1.6088,   -0.0915]  p_up 0.9513 p_down 0.0487  +6/-10
+    FIXED-WARY  meals :   -1.4435  [  -2.3925,   -0.5254]  p_up 0.9867 p_down 0.0134  +6/-10
+    FIXED-WARY  sick  :   +0.0988  [  -0.3088,   +0.5248]  p_up 0.3575 p_down 0.6426  +8/-8
+    FIXED-WARY  tko_s :   -0.0305  [  -0.0494,   -0.0109]  p_up 0.9878 p_down 0.0122  +5/-11
+    FIXED-WARY  tko_p :   -0.0024  [  -0.0044,   -0.0003]  p_up 0.9612 p_down 0.0389  +6/-10
+    FLAT-MEAN  surv  :   +0.0875  [  +0.0575,   +0.1163]  p_up 0.0003 p_down 0.9999  +14/-1
+    FLAT-MEAN  poison:   -2.6572  [  -3.2294,   -2.0762]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  safe  :   -1.4255  [  -1.8910,   -0.9592]  p_up 0.9999 p_down 0.0001  +1/-15
+    FLAT-MEAN  ord   :   -4.8976  [  -5.7556,   -4.0452]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  meals :   -8.9803  [ -10.6762,   -7.3122]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  sick  :   -2.6706  [  -3.2555,   -2.0723]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  tko_s :   -0.0148  [  -0.0319,   +0.0029]  p_up 0.9041 p_down 0.0959  +5/-11
+    FLAT-MEAN  tko_p :   -0.0133  [  -0.0169,   -0.0095]  p_up 0.9999 p_down 0.0001  +1/-15
+    FIXED-MEAN  surv  :   +0.1425  [  +0.1150,   +0.1700]  p_up 0.0000 p_down 1.0000  +16/-0
+    FIXED-MEAN  poison:   -3.0859  [  -3.8110,   -2.3385]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  safe  :   -2.0686  [  -2.6257,   -1.5139]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  ord   :   -4.4200  [  -5.1377,   -3.6587]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  meals :   -9.5745  [ -11.2874,   -7.8335]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  sick  :   -3.0651  [  -3.7993,   -2.3069]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  tko_s :   -0.0376  [  -0.0559,   -0.0185]  p_up 0.9963 p_down 0.0037  +3/-13
+    FIXED-MEAN  tko_p :   -0.0144  [  -0.0179,   -0.0110]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   surv  :   -0.1250  [  -0.1537,   -0.0950]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   poison:   -6.4330  [  -7.1572,   -5.7170]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   safe  :   -0.7039  [  -1.1723,   -0.2664]  p_up 0.9877 p_down 0.0123  +4/-12
+    MEAN-HAZ   ord   :   +5.2509  [  +4.3704,   +6.1422]  p_up 0.0000 p_down 1.0000  +16/-0
+    MEAN-HAZ   meals :   -1.8860  [  -3.7472,   -0.0354]  p_up 0.9361 p_down 0.0639  +6/-10
+    MEAN-HAZ   sick  :   -6.3222  [  -7.0579,   -5.6022]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   tko_s :   -0.0456  [  -0.0605,   -0.0309]  p_up 0.9999 p_down 0.0001  +1/-15
+    MEAN-HAZ   tko_p :   -0.2679  [  -0.2777,   -0.2576]  p_up 1.0000 p_down 0.0000  +0/-16
+
+  Reading B (pooled per brain) for the same pairs, rates only:
+  delay S:
+    WARY-MEAN  poison:   -0.2446  [  -0.3684,   -0.1191]  p_up 0.9963 p_down 0.0037  +4/-12
+    WARY-MEAN  safe  :   -0.5696  [  -0.9977,   -0.1459]  p_up 0.9740 p_down 0.0260  +6/-10
+    WARY-MEAN  ord   :   -0.3721  [  -1.1056,   +0.3562]  p_up 0.7842 p_down 0.2158  +7/-9
+    WARY-MEAN  meals :   -1.1863  [  -2.1573,   -0.2008]  p_up 0.9616 p_down 0.0385  +6/-10
+    WARY-MEAN  sick  :   -0.2438  [  -0.3666,   -0.1195]  p_up 0.9964 p_down 0.0036  +4/-12
+    WARY-HAZ   poison:   -7.8840  [  -8.2187,   -7.5426]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   safe  :   -1.8816  [  -2.1873,   -1.5864]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   ord   :   +2.0181  [  +1.4288,   +2.5725]  p_up 0.0001 p_down 0.9999  +15/-1
+    WARY-HAZ   meals :   -7.7475  [  -8.7721,   -6.7419]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   sick  :   -7.8511  [  -8.1876,   -7.5088]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  poison:   -1.0606  [  -1.1918,   -0.9207]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  safe  :   +0.4531  [  +0.1264,   +0.7850]  p_up 0.0234 p_down 0.9766  +11/-5
+    WARY-SURE  ord   :   +5.9446  [  +5.0697,   +6.7723]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  meals :   +5.3371  [  +4.1201,   +6.5187]  p_up 0.0000 p_down 1.0000  +15/-1
+    WARY-SURE  sick  :   -1.0589  [  -1.1880,   -0.9209]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-FLAT  poison:   +0.0957  [  +0.0005,   +0.1918]  p_up 0.0678 p_down 0.9322  +9/-7
+    WARY-FLAT  safe  :   -0.2017  [  -0.6136,   +0.2129]  p_up 0.7775 p_down 0.2225  +6/-10
+    WARY-FLAT  ord   :   +0.7987  [  +0.2001,   +1.3539]  p_up 0.0222 p_down 0.9778  +12/-4
+    WARY-FLAT  meals :   +0.6927  [  -0.2464,   +1.5865]  p_up 0.1237 p_down 0.8763  +10/-6
+    WARY-FLAT  sick  :   +0.0953  [  +0.0005,   +0.1913]  p_up 0.0678 p_down 0.9322  +9/-7
+    FIXED-WARY  poison:   -0.1545  [  -0.2449,   -0.0516]  p_up 0.9871 p_down 0.0129  +2/-14
+    FIXED-WARY  safe  :   -0.9700  [  -1.3679,   -0.5271]  p_up 0.9986 p_down 0.0014  +1/-15
+    FIXED-WARY  ord   :   -0.1749  [  -0.8118,   +0.4647]  p_up 0.6666 p_down 0.3334  +7/-9
+    FIXED-WARY  meals :   -1.2994  [  -2.1265,   -0.4467]  p_up 0.9861 p_down 0.0139  +4/-12
+    FIXED-WARY  sick  :   -0.1545  [  -0.2430,   -0.0538]  p_up 0.9881 p_down 0.0119  +2/-14
+    FLAT-MEAN  poison:   -0.3403  [  -0.4413,   -0.2418]  p_up 1.0000 p_down 0.0000  +1/-15
+    FLAT-MEAN  safe  :   -0.3679  [  -0.8008,   +0.0123]  p_up 0.9158 p_down 0.0842  +7/-9
+    FLAT-MEAN  ord   :   -1.1708  [  -1.7892,   -0.5404]  p_up 0.9942 p_down 0.0058  +5/-11
+    FLAT-MEAN  meals :   -1.8790  [  -2.6768,   -1.0870]  p_up 0.9988 p_down 0.0012  +2/-14
+    FLAT-MEAN  sick  :   -0.3391  [  -0.4401,   -0.2403]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  poison:   -0.3991  [  -0.5338,   -0.2587]  p_up 0.9998 p_down 0.0002  +3/-13
+    FIXED-MEAN  safe  :   -1.5396  [  -1.9338,   -1.1447]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  ord   :   -0.5470  [  -1.0543,   -0.0176]  p_up 0.9416 p_down 0.0584  +6/-10
+    FIXED-MEAN  meals :   -2.4857  [  -3.3019,   -1.6445]  p_up 0.9998 p_down 0.0002  +2/-14
+    FIXED-MEAN  sick  :   -0.3983  [  -0.5319,   -0.2589]  p_up 0.9998 p_down 0.0002  +3/-13
+    MEAN-HAZ   poison:   -7.6394  [  -8.0030,   -7.2904]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   safe  :   -1.3120  [  -1.5648,   -1.0609]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   ord   :   +2.3902  [  +1.6363,   +3.1119]  p_up 0.0002 p_down 0.9998  +14/-2
+    MEAN-HAZ   meals :   -6.5612  [  -7.7092,   -5.5128]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   sick  :   -7.6073  [  -7.9693,   -7.2571]  p_up 1.0000 p_down 0.0000  +0/-16
+  delay L:
+    WARY-MEAN  poison:   -0.5098  [  -0.6271,   -0.3988]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-MEAN  safe  :   -0.0135  [  -0.4419,   +0.4251]  p_up 0.5197 p_down 0.4803  +7/-9
+    WARY-MEAN  ord   :   -0.8533  [  -1.3494,   -0.3509]  p_up 0.9911 p_down 0.0089  +4/-12
+    WARY-MEAN  meals :   -1.3766  [  -2.2073,   -0.5137]  p_up 0.9893 p_down 0.0107  +3/-13
+    WARY-MEAN  sick  :   -0.5045  [  -0.6198,   -0.3958]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   poison:   -9.5542  [  -9.8306,   -9.2720]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   safe  :   -1.9042  [  -2.2647,   -1.5334]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   ord   :   +2.4505  [  +1.8337,   +3.1016]  p_up 0.0000 p_down 1.0000  +15/-1
+    WARY-HAZ   meals :   -9.0078  [ -10.0511,   -7.9153]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-HAZ   sick  :   -9.4057  [  -9.6823,   -9.1246]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  poison:   -1.1853  [  -1.3533,   -1.0168]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-SURE  safe  :   +1.0747  [  +0.7661,   +1.3773]  p_up 0.0001 p_down 0.9999  +14/-2
+    WARY-SURE  ord   :   +8.0314  [  +7.4911,   +8.5615]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  meals :   +7.9209  [  +7.2137,   +8.6112]  p_up 0.0000 p_down 1.0000  +16/-0
+    WARY-SURE  sick  :   -1.1694  [  -1.3356,   -1.0028]  p_up 1.0000 p_down 0.0000  +0/-16
+    WARY-FLAT  poison:   +0.1290  [  +0.0303,   +0.2257]  p_up 0.0260 p_down 0.9740  +12/-4
+    WARY-FLAT  safe  :   +0.0177  [  -0.4017,   +0.4358]  p_up 0.4734 p_down 0.5266  +7/-9
+    WARY-FLAT  ord   :   +1.1517  [  +0.6888,   +1.6314]  p_up 0.0003 p_down 0.9997  +14/-2
+    WARY-FLAT  meals :   +1.2984  [  +0.5430,   +2.0602]  p_up 0.0080 p_down 0.9920  +11/-5
+    WARY-FLAT  sick  :   +0.1393  [  +0.0412,   +0.2357]  p_up 0.0186 p_down 0.9814  +12/-4
+    FIXED-WARY  poison:   -0.1357  [  -0.2310,   -0.0277]  p_up 0.9744 p_down 0.0256  +3/-13
+    FIXED-WARY  safe  :   -0.6010  [  -0.9923,   -0.1904]  p_up 0.9845 p_down 0.0155  +5/-11
+    FIXED-WARY  ord   :   -0.0057  [  -0.4873,   +0.4820]  p_up 0.5074 p_down 0.4926  +9/-7
+    FIXED-WARY  meals :   -0.7424  [  -1.4371,   -0.0667]  p_up 0.9478 p_down 0.0522  +6/-10
+    FIXED-WARY  sick  :   -0.1404  [  -0.2351,   -0.0325]  p_up 0.9779 p_down 0.0221  +3/-13
+    FLAT-MEAN  poison:   -0.6388  [  -0.7736,   -0.4972]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  safe  :   -0.0312  [  -0.3046,   +0.2586]  p_up 0.5686 p_down 0.4314  +8/-8
+    FLAT-MEAN  ord   :   -2.0050  [  -2.3295,   -1.6640]  p_up 1.0000 p_down 0.0000  +0/-16
+    FLAT-MEAN  meals :   -2.6750  [  -3.2169,   -2.0956]  p_up 1.0000 p_down 0.0000  +1/-15
+    FLAT-MEAN  sick  :   -0.6438  [  -0.7783,   -0.5034]  p_up 1.0000 p_down 0.0000  +0/-16
+    FIXED-MEAN  poison:   -0.6455  [  -0.7923,   -0.4955]  p_up 1.0000 p_down 0.0000  +1/-15
+    FIXED-MEAN  safe  :   -0.6145  [  -0.9896,   -0.2265]  p_up 0.9881 p_down 0.0119  +4/-12
+    FIXED-MEAN  ord   :   -0.8590  [  -1.1599,   -0.5512]  p_up 0.9996 p_down 0.0004  +3/-13
+    FIXED-MEAN  meals :   -2.1190  [  -2.7438,   -1.4840]  p_up 0.9999 p_down 0.0001  +1/-15
+    FIXED-MEAN  sick  :   -0.6449  [  -0.7910,   -0.4952]  p_up 1.0000 p_down 0.0000  +1/-15
+    MEAN-HAZ   poison:   -9.0444  [  -9.3557,   -8.7330]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   safe  :   -1.8907  [  -2.2776,   -1.5203]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   ord   :   +3.3039  [  +2.7106,   +3.8840]  p_up 0.0000 p_down 1.0000  +16/-0
+    MEAN-HAZ   meals :   -7.6312  [  -8.6806,   -6.5769]  p_up 1.0000 p_down 0.0000  +0/-16
+    MEAN-HAZ   sick  :   -8.9012  [  -9.2129,   -8.5922]  p_up 1.0000 p_down 0.0000  +0/-16
+
+====================================================================================================
+6. SECONDARIES (new measures: WARY, FLAT, FIXED tests; HAZ and MEAN re-tests). Pooled over 16 x 50 = 800 lives
+====================================================================================================
+
+  delay S (D=14):
+            arm          dead         poisD        starvD     poisD<300    poisD<1000      D<300all    deadBfMeal  medDeathStep meanDeathStep
+           WARY            61            46            15            16            25            17             0         906.0        1093.6
+           FLAT           110            82            28            41            62            44             0         514.0         811.9
+          FIXED            52            42            10            12            22            13             0        1009.0        1080.6
+           HAZr            60            41            19            25            34            40             0         248.5         471.1
+          MEANr           140           108            32            82            92           103             0         223.0         457.3
+  Median death step: poison deaths / starvation deaths:
+    WARY  : poison 799.0 (n 46), starvation 1195.0 (n 15)
+    FLAT  : poison 299.0 (n 82), starvation 1296.5 (n 28)
+    FIXED : poison 498.0 (n 42), starvation 1476.5 (n 10)
+    HAZr  : poison 238.0 (n 41), starvation 254.0 (n 19)
+    MEANr : poison 196.0 (n 108), starvation 253.5 (n 32)
+            arm  firstMealMed firstMealMean    eFirstMeal       early_p       early_s       early_o      p_bfSick     rep_p|bit     rep_s|bit      fb_p med      fb_s med       never_p       never_s       ord tko
+           WARY          28.0         33.42        117.58         2.085         2.726        11.611         1.927         0.951         1.058         101.0          96.0            10            13        0.4196
+           FLAT          31.0         37.87        113.13         1.805         2.888        12.659         2.059         1.288         1.405         121.0         106.0            82            74        0.3991
+          FIXED          32.0         37.48        113.52         1.685         2.189        10.944         1.671         0.785         0.933         122.0         115.0            51            54        0.4162
+           HAZr          14.0         16.50        134.50         4.090         4.346        13.410         2.174         1.176         1.292          50.0          48.0             1             9        0.3661
+          MEANr          13.0         16.40        134.60         3.291         4.101        13.697         2.441         1.448         1.542          50.0          51.0             3            18        0.4270
+  Mean per life (all lives): repeat_p, repeat_s; poison_before_sick among lives with a poison bite:
+    WARY  : repeat_p 0.939 repeat_s 1.041  p_before_sick|bitten 1.952  ord taken/offered per-brain mean 0.4207
+    FLAT  : repeat_p 1.156 repeat_s 1.275  p_before_sick|bitten 2.294  ord taken/offered per-brain mean 0.4003
+    FIXED : repeat_p 0.735 repeat_s 0.870  p_before_sick|bitten 1.785  ord taken/offered per-brain mean 0.4167
+    HAZr  : repeat_p 1.175 repeat_s 1.278  p_before_sick|bitten 2.176  ord taken/offered per-brain mean 0.3667
+    MEANr : repeat_p 1.442 repeat_s 1.508  p_before_sick|bitten 2.450  ord taken/offered per-brain mean 0.4289
+  Poison per 1,000 (per-life mean) in survived vs died lives; early poison bites by outcome:
+    WARY  : survived 1.285 (n 739), died 18.657 (n 61); early poison bites (<300) per life survived 2.003 died 3.082
+    FLAT  : survived 1.113 (n 690), died 19.190 (n 110); early poison bites (<300) per life survived 1.690 died 2.527
+    FIXED : survived 1.195 (n 748), died 16.857 (n 52); early poison bites (<300) per life survived 1.606 died 2.827
+    HAZr  : survived 9.309 (n 740), died 29.685 (n 60); early poison bites (<300) per life survived 4.077 died 4.250
+    MEANr : survived 1.395 (n 660), died 32.054 (n 140); early poison bites (<300) per life survived 3.123 died 4.086
+
+  delay L (D=42):
+            arm          dead         poisD        starvD     poisD<300    poisD<1000      D<300all    deadBfMeal  medDeathStep meanDeathStep
+           WARY            54            46             8            18            26            20             0         898.5        1034.5
+           FLAT            94            82            12            35            59            37             0         452.0         789.6
+          FIXED            50            43             7            24            32            24             0         309.0         794.9
+           HAZr            64            52            12            25            35            36             0         266.5         727.6
+          MEANr           164           125            39           102           110           128             0         222.0         453.7
+  Median death step: poison deaths / starvation deaths:
+    WARY  : poison 768.5 (n 46), starvation 1265.5 (n 8)
+    FLAT  : poison 402.5 (n 82), starvation 753.0 (n 12)
+    FIXED : poison 167.0 (n 43), starvation 1753.0 (n 7)
+    HAZr  : poison 303.0 (n 52), starvation 254.5 (n 12)
+    MEANr : poison 210.0 (n 125), starvation 258.0 (n 39)
+            arm  firstMealMed firstMealMean    eFirstMeal       early_p       early_s       early_o      p_bfSick     rep_p|bit     rep_s|bit      fb_p med      fb_s med       never_p       never_s       ord tko
+           WARY          27.0         32.55        118.45         2.058         2.836        11.434         1.925         0.933         1.236          98.5          94.0             4            16        0.4229
+           FLAT          36.0         39.00        112.00         1.799         2.769        12.412         2.034         1.317         1.571         121.0         112.0            99            64        0.3975
+          FIXED          34.0         38.07        112.93         1.617         2.276        10.467         1.667         0.777         1.000         124.0         111.0            51            47        0.4228
+           HAZr          12.0         15.50        135.50         4.290         4.351        13.069         2.214         1.211         1.387          45.5          50.0             0             6        0.3478
+          MEANr          14.0         16.44        134.56         3.506         4.190        14.074         2.605         1.604         1.733          52.0          52.0             0             5        0.4398
+  Mean per life (all lives): repeat_p, repeat_s; poison_before_sick among lives with a poison bite:
+    WARY  : repeat_p 0.929 repeat_s 1.211  p_before_sick|bitten 1.935  ord taken/offered per-brain mean 0.4234
+    FLAT  : repeat_p 1.154 repeat_s 1.445  p_before_sick|bitten 2.321  ord taken/offered per-brain mean 0.3983
+    FIXED : repeat_p 0.728 repeat_s 0.941  p_before_sick|bitten 1.781  ord taken/offered per-brain mean 0.4234
+    HAZr  : repeat_p 1.211 repeat_s 1.376  p_before_sick|bitten 2.214  ord taken/offered per-brain mean 0.3484
+    MEANr : repeat_p 1.604 repeat_s 1.722  p_before_sick|bitten 2.605  ord taken/offered per-brain mean 0.4414
+  Poison per 1,000 (per-life mean) in survived vs died lives; early poison bites by outcome:
+    WARY  : survived 1.302 (n 746), died 15.617 (n 54); early poison bites (<300) per life survived 2.005 died 2.778
+    FLAT  : survived 1.097 (n 706), died 15.598 (n 94); early poison bites (<300) per life survived 1.703 died 2.521
+    FIXED : survived 1.216 (n 750), died 19.712 (n 50); early poison bites (<300) per life survived 1.547 died 2.680
+    HAZr  : survived 10.962 (n 736), died 22.579 (n 64); early poison bites (<300) per life survived 4.306 died 4.109
+    MEANr : survived 1.539 (n 636), died 20.654 (n 164); early poison bites (<300) per life survived 3.366 died 4.049
+
+  Paired by seed (per-brain counts over 50 lives), WARY - MEANr and WARY - HAZr:
+    S WARY-MEANr poison deaths       : WARY   2.8750 MEANr   6.7500 diff  -3.8750 [-4.8750, -2.8750] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr starvation deaths   : WARY   0.9375 MEANr   2.0000 diff  -1.0625 [-1.6250, -0.4375] p_down 0.0117 p_up 0.9954
+    S WARY-MEANr poison deaths <300  : WARY   1.0000 MEANr   5.1250 diff  -4.1250 [-4.9375, -3.3125] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr poison deaths <1000 : WARY   1.5625 MEANr   5.7500 diff  -4.1875 [-5.1875, -3.2500] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr early_p per life    : WARY   2.0850 MEANr   3.2912 diff  -1.2062 [-1.3237, -1.0937] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr early_s per life    : WARY   2.7263 MEANr   4.1013 diff  -1.3750 [-1.4812, -1.2662] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr early_o per life    : WARY  11.6113 MEANr  13.6975 diff  -2.0862 [-2.3987, -1.7750] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr poison_before_sick  : WARY   1.9275 MEANr   2.4413 diff  -0.5138 [-0.5687, -0.4575] p_down 0.0000 p_up 1.0000
+    S WARY-MEANr ord taken/offered   : WARY   0.4207 MEANr   0.4289 diff  -0.0082 [-0.0226, +0.0066] p_down 0.1910 p_up 0.8090
+    S WARY-HAZr  poison deaths       : WARY   2.8750 HAZr   2.5625 diff  +0.3125 [-0.3125, +0.9375] p_down 0.8301 p_up 0.2646
+    S WARY-HAZr  starvation deaths   : WARY   0.9375 HAZr   1.1875 diff  -0.2500 [-0.6875, +0.1875] p_down 0.2461 p_up 0.8770
+    S WARY-HAZr  poison deaths <300  : WARY   1.0000 HAZr   1.5625 diff  -0.5625 [-1.1875, +0.0000] p_down 0.1025 p_up 0.9497
+    S WARY-HAZr  poison deaths <1000 : WARY   1.5625 HAZr   2.1250 diff  -0.5625 [-1.1875, +0.0000] p_down 0.1077 p_up 0.9446
+    S WARY-HAZr  early_p per life    : WARY   2.0850 HAZr   4.0900 diff  -2.0050 [-2.1475, -1.8625] p_down 0.0000 p_up 1.0000
+    S WARY-HAZr  early_s per life    : WARY   2.7263 HAZr   4.3462 diff  -1.6200 [-1.7600, -1.4637] p_down 0.0000 p_up 1.0000
+    S WARY-HAZr  early_o per life    : WARY  11.6113 HAZr  13.4100 diff  -1.7988 [-2.1700, -1.4412] p_down 0.0000 p_up 1.0000
+    S WARY-HAZr  poison_before_sick  : WARY   1.9275 HAZr   2.1738 diff  -0.2463 [-0.3175, -0.1750] p_down 0.0001 p_up 1.0000
+    S WARY-HAZr  ord taken/offered   : WARY   0.4207 HAZr   0.3667 diff  +0.0540 [+0.0425, +0.0646] p_down 1.0000 p_up 0.0000
+    S WARY-FLAT  poison deaths       : WARY   2.8750 FLAT   5.1250 diff  -2.2500 [-3.0625, -1.4375] p_down 0.0007 p_up 0.9997
+    S WARY-FLAT  starvation deaths   : WARY   0.9375 FLAT   1.7500 diff  -0.8125 [-1.5625, -0.1250] p_down 0.0547 p_up 0.9766
+    S WARY-FLAT  poison deaths <300  : WARY   1.0000 FLAT   2.5625 diff  -1.5625 [-2.3750, -0.8125] p_down 0.0051 p_up 0.9978
+    S WARY-FLAT  poison deaths <1000 : WARY   1.5625 FLAT   3.8750 diff  -2.3125 [-3.1875, -1.4375] p_down 0.0009 p_up 0.9996
+    S WARY-FLAT  early_p per life    : WARY   2.0850 FLAT   1.8050 diff  +0.2800 [+0.1800, +0.3725] p_down 0.9996 p_up 0.0005
+    S WARY-FLAT  early_s per life    : WARY   2.7263 FLAT   2.8875 diff  -0.1612 [-0.2875, -0.0288] p_down 0.0367 p_up 0.9657
+    S WARY-FLAT  early_o per life    : WARY  11.6113 FLAT  12.6587 diff  -1.0475 [-1.3362, -0.7575] p_down 0.0001 p_up 1.0000
+    S WARY-FLAT  poison_before_sick  : WARY   1.9275 FLAT   2.0587 diff  -0.1312 [-0.2025, -0.0650] p_down 0.0040 p_up 0.9968
+    S WARY-FLAT  ord taken/offered   : WARY   0.4207 FLAT   0.4003 diff  +0.0205 [+0.0045, +0.0357] p_down 0.9729 p_up 0.0271
+    L WARY-MEANr poison deaths       : WARY   2.8750 MEANr   7.8125 diff  -4.9375 [-6.2500, -3.6250] p_down 0.0001 p_up 1.0000
+    L WARY-MEANr starvation deaths   : WARY   0.5000 MEANr   2.4375 diff  -1.9375 [-2.6875, -1.2500] p_down 0.0004 p_up 0.9999
+    L WARY-MEANr poison deaths <300  : WARY   1.1250 MEANr   6.3750 diff  -5.2500 [-6.5625, -3.9375] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr poison deaths <1000 : WARY   1.6250 MEANr   6.8750 diff  -5.2500 [-6.6250, -3.8750] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr early_p per life    : WARY   2.0575 MEANr   3.5062 diff  -1.4487 [-1.5962, -1.3062] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr early_s per life    : WARY   2.8362 MEANr   4.1900 diff  -1.3538 [-1.5050, -1.1950] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr early_o per life    : WARY  11.4337 MEANr  14.0738 diff  -2.6400 [-3.0025, -2.2763] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr poison_before_sick  : WARY   1.9250 MEANr   2.6050 diff  -0.6800 [-0.7550, -0.6000] p_down 0.0000 p_up 1.0000
+    L WARY-MEANr ord taken/offered   : WARY   0.4234 MEANr   0.4414 diff  -0.0180 [-0.0297, -0.0063] p_down 0.0146 p_up 0.9854
+    L WARY-HAZr  poison deaths       : WARY   2.8750 HAZr   3.2500 diff  -0.3750 [-1.3750, +0.5625] p_down 0.3093 p_up 0.7578
+    L WARY-HAZr  starvation deaths   : WARY   0.5000 HAZr   0.7500 diff  -0.2500 [-0.6875, +0.1250] p_down 0.2598 p_up 0.8721
+    L WARY-HAZr  poison deaths <300  : WARY   1.1250 HAZr   1.5625 diff  -0.4375 [-1.1250, +0.2500] p_down 0.2064 p_up 0.8643
+    L WARY-HAZr  poison deaths <1000 : WARY   1.6250 HAZr   2.1875 diff  -0.5625 [-1.3125, +0.1875] p_down 0.1582 p_up 0.8965
+    L WARY-HAZr  early_p per life    : WARY   2.0575 HAZr   4.2900 diff  -2.2325 [-2.3675, -2.0938] p_down 0.0000 p_up 1.0000
+    L WARY-HAZr  early_s per life    : WARY   2.8362 HAZr   4.3513 diff  -1.5150 [-1.6700, -1.3625] p_down 0.0000 p_up 1.0000
+    L WARY-HAZr  early_o per life    : WARY  11.4337 HAZr  13.0687 diff  -1.6350 [-1.9350, -1.3163] p_down 0.0000 p_up 1.0000
+    L WARY-HAZr  poison_before_sick  : WARY   1.9250 HAZr   2.2138 diff  -0.2888 [-0.3575, -0.2175] p_down 0.0001 p_up 1.0000
+    L WARY-HAZr  ord taken/offered   : WARY   0.4234 HAZr   0.3484 diff  +0.0750 [+0.0682, +0.0818] p_down 1.0000 p_up 0.0000
+    L WARY-FLAT  poison deaths       : WARY   2.8750 FLAT   5.1250 diff  -2.2500 [-2.9375, -1.5000] p_down 0.0005 p_up 1.0000
+    L WARY-FLAT  starvation deaths   : WARY   0.5000 FLAT   0.7500 diff  -0.2500 [-0.5625, +0.0625] p_down 0.1992 p_up 0.9258
+    L WARY-FLAT  poison deaths <300  : WARY   1.1250 FLAT   2.1875 diff  -1.0625 [-1.6250, -0.5000] p_down 0.0095 p_up 0.9967
+    L WARY-FLAT  poison deaths <1000 : WARY   1.6250 FLAT   3.6875 diff  -2.0625 [-2.6875, -1.4375] p_down 0.0002 p_up 1.0000
+    L WARY-FLAT  early_p per life    : WARY   2.0575 FLAT   1.7988 diff  +0.2587 [+0.1300, +0.3900] p_down 0.9971 p_up 0.0032
+    L WARY-FLAT  early_s per life    : WARY   2.8362 FLAT   2.7687 diff  +0.0675 [-0.0563, +0.1800] p_down 0.8155 p_up 0.1936
+    L WARY-FLAT  early_o per life    : WARY  11.4337 FLAT  12.4125 diff  -0.9787 [-1.2325, -0.7225] p_down 0.0001 p_up 1.0000
+    L WARY-FLAT  poison_before_sick  : WARY   1.9250 FLAT   2.0338 diff  -0.1088 [-0.1688, -0.0487] p_down 0.0076 p_up 0.9937
+    L WARY-FLAT  ord taken/offered   : WARY   0.4234 FLAT   0.3983 diff  +0.0251 [+0.0167, +0.0330] p_down 0.9998 p_up 0.0002
+
+  pi over training (mean over 16 seeds of pi_life at life index; WARY; FLAT yoked; FIXED = 1/3):
+    WARY  S: 0:0.000(16) 10:0.070(16) 25:0.145(16) 50:0.221(16) 100:0.267(16) 150:0.263(16) 200:0.259(16) 250:0.253(16) 300:0.246(16) 340:0.235(16)  final 0.2327
+    FLAT  S: 0:0.000(16) 10:0.070(16) 25:0.145(16) 50:0.221(16) 100:0.267(16) 150:0.263(16) 200:0.259(16) 250:0.253(16) 300:0.246(16) 340:0.235(16)  final 0.2327
+    FIXED S: 0:0.333(16) 10:0.333(16) 25:0.333(16) 50:0.333(16) 100:0.333(16) 150:0.333(16) 200:0.333(16) 250:0.333(16) 300:0.333(16) 340:0.333(16)  final 0.3333
+    WARY S log points (k: mean step, mean pi): 0:101540,0.187 1:201522,0.256 2:301493,0.268 3:401146,0.263 4:501472,0.264 5:601715,0.261 6:701424,0.257 7:801482,0.240 8:901452,0.243 9:1000000,0.233
+    WARY S: pi change over the last 100 lives, mean -0.0213 (min -0.0675, max +0.0086)
+    WARY  L: 0:0.000(16) 10:0.068(16) 25:0.143(16) 50:0.222(16) 100:0.275(16) 150:0.277(16) 200:0.265(16) 250:0.251(16) 300:0.246(16) 340:0.241(16)  final 0.2378
+    FLAT  L: 0:0.000(16) 10:0.068(16) 25:0.143(16) 50:0.222(16) 100:0.275(16) 150:0.277(16) 200:0.265(16) 250:0.251(16) 300:0.246(16) 340:0.241(16)  final 0.2384
+    FIXED L: 0:0.333(16) 10:0.333(16) 25:0.333(16) 50:0.333(16) 100:0.333(16) 150:0.333(16) 200:0.333(16) 250:0.333(16) 300:0.333(16) 340:0.333(16)  final 0.3333
+    WARY L log points (k: mean step, mean pi): 0:101918,0.188 1:201558,0.258 2:301722,0.277 3:401591,0.277 4:501425,0.271 5:601742,0.264 6:701329,0.252 7:800906,0.246 8:901326,0.248 9:1000000,0.238
+    WARY L: pi change over the last 100 lives, mean -0.0097 (min -0.0591, max +0.0242)
+
+  Per-seed survival (reading A) WARY / MEAN / HAZ / FLAT / FIXED / SURE, and WARY pi_final:
+   delay S:
+    seed  1: WARY 0.94 MEAN 0.80 HAZ 0.98 FLAT 0.80 FIXED 0.98 SURE 0.94  pi 0.186
+    seed  2: WARY 0.90 MEAN 0.86 HAZ 0.90 FLAT 0.92 FIXED 0.98 SURE 0.92  pi 0.216
+    seed  3: WARY 0.92 MEAN 0.88 HAZ 0.98 FLAT 0.86 FIXED 0.92 SURE 0.98  pi 0.265
+    seed  4: WARY 0.90 MEAN 0.84 HAZ 0.86 FLAT 0.82 FIXED 0.96 SURE 0.90  pi 0.199
+    seed  5: WARY 0.90 MEAN 0.72 HAZ 0.90 FLAT 0.84 FIXED 0.92 SURE 0.90  pi 0.226
+    seed  6: WARY 0.92 MEAN 0.84 HAZ 0.90 FLAT 0.88 FIXED 0.92 SURE 0.98  pi 0.220
+    seed  7: WARY 0.94 MEAN 0.90 HAZ 0.88 FLAT 0.82 FIXED 0.88 SURE 0.92  pi 0.246
+    seed  8: WARY 0.94 MEAN 0.78 HAZ 0.94 FLAT 0.84 FIXED 0.96 SURE 0.92  pi 0.249
+    seed  9: WARY 0.92 MEAN 0.80 HAZ 0.94 FLAT 0.86 FIXED 0.92 SURE 0.92  pi 0.222
+    seed 10: WARY 0.90 MEAN 0.84 HAZ 0.94 FLAT 0.86 FIXED 0.98 SURE 0.96  pi 0.248
+    seed 11: WARY 0.90 MEAN 0.80 HAZ 0.90 FLAT 0.86 FIXED 0.84 SURE 0.92  pi 0.201
+    seed 12: WARY 0.92 MEAN 0.70 HAZ 0.90 FLAT 0.78 FIXED 1.00 SURE 0.98  pi 0.239
+    seed 13: WARY 0.98 MEAN 0.88 HAZ 0.90 FLAT 0.94 FIXED 0.92 SURE 0.96  pi 0.266
+    seed 14: WARY 0.96 MEAN 0.94 HAZ 0.98 FLAT 0.94 FIXED 0.94 SURE 0.92  pi 0.249
+    seed 15: WARY 0.92 MEAN 0.84 HAZ 0.94 FLAT 0.92 FIXED 0.90 SURE 0.88  pi 0.251
+    seed 16: WARY 0.92 MEAN 0.78 HAZ 0.96 FLAT 0.86 FIXED 0.94 SURE 0.92  pi 0.239
+   delay L:
+    seed  1: WARY 0.94 MEAN 0.82 HAZ 0.94 FLAT 0.86 FIXED 0.94 SURE 0.96  pi 0.212
+    seed  2: WARY 0.98 MEAN 0.88 HAZ 0.90 FLAT 0.92 FIXED 0.94 SURE 0.90  pi 0.248
+    seed  3: WARY 0.96 MEAN 0.70 HAZ 0.86 FLAT 0.92 FIXED 0.98 SURE 1.00  pi 0.228
+    seed  4: WARY 0.88 MEAN 0.72 HAZ 0.90 FLAT 0.90 FIXED 0.92 SURE 0.94  pi 0.238
+    seed  5: WARY 0.92 MEAN 0.78 HAZ 0.96 FLAT 0.84 FIXED 0.92 SURE 0.86  pi 0.219
+    seed  6: WARY 0.92 MEAN 0.78 HAZ 0.96 FLAT 0.90 FIXED 0.92 SURE 0.92  pi 0.188
+    seed  7: WARY 0.98 MEAN 0.88 HAZ 0.92 FLAT 0.90 FIXED 0.94 SURE 0.94  pi 0.234
+    seed  8: WARY 0.94 MEAN 0.88 HAZ 0.92 FLAT 0.96 FIXED 0.98 SURE 0.96  pi 0.241
+    seed  9: WARY 0.94 MEAN 0.80 HAZ 0.90 FLAT 0.92 FIXED 0.92 SURE 0.96  pi 0.268
+    seed 10: WARY 0.90 MEAN 0.92 HAZ 0.96 FLAT 0.86 FIXED 0.96 SURE 0.92  pi 0.221
+    seed 11: WARY 0.90 MEAN 0.78 HAZ 0.92 FLAT 0.84 FIXED 0.96 SURE 0.96  pi 0.240
+    seed 12: WARY 0.94 MEAN 0.72 HAZ 0.96 FLAT 0.84 FIXED 0.96 SURE 0.96  pi 0.232
+    seed 13: WARY 0.94 MEAN 0.74 HAZ 0.96 FLAT 0.90 FIXED 0.88 SURE 0.94  pi 0.252
+    seed 14: WARY 0.88 MEAN 0.76 HAZ 0.88 FLAT 0.82 FIXED 0.96 SURE 0.90  pi 0.243
+    seed 15: WARY 0.94 MEAN 0.70 HAZ 0.90 FLAT 0.88 FIXED 0.90 SURE 0.96  pi 0.285
+    seed 16: WARY 0.96 MEAN 0.86 HAZ 0.88 FLAT 0.86 FIXED 0.92 SURE 0.96  pi 0.256
