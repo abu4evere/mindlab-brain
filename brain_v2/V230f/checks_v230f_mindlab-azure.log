@@ -1,0 +1,7 @@
+PASS 1 TRUST with the window pinned at 200 = WARY bit for bit (MIX and one-poison)  (20,000 steps each; differing [])
+PASS 2 TRUSTX-L, window 30: n_c counts bites 30+ steps old (or at their blamed sickness); the map's hurt  (20,000 steps, 47 lives; {'bad_map': np.int64(0), 'bad_n': 0, 'old_uncounted': 0, 'young': 394, 'bad_young': 0, 'prem_seen': 266})
+PASS 3 the window's update (the longest gap seen 5+ times in the last 100, plus 1)  (79 lives, recorded 78, wrong 0, window 43, gaps seen [36, 41, 42, 62, 83, 85, 95, 100, 104, 106, 109, 116])
+PASS 4 the earlier modes unchanged (MIX: HAZ, MEAN, SURE, WARY; one-poison: WARY)  (20,000 steps each; differing [])
+PASS 5 tests leave pi and the window; the new measures add up  (pi 0.134 -> 0.134, window 200 -> 200; 12 lives, inconsistent 0)
+PASS 6 determinism: TRUSTX-L twice (window learned)  (20,000 steps)
+6/6 checks pass on mindlab-azure
