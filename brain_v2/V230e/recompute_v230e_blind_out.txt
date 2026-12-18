@@ -1,0 +1,367 @@
+====================================================================================================
+V2-30e BLIND RECOMPUTE
+====================================================================================================
+
+## 1. DATA CHECKS
+test files loaded: 128 / 128; trainlogs loaded: 128 / 128; missing files (json/trainlog/npz): 0
+extra files in test/: []
+header problems (arm/seed/D/H=50/50 lives): 0 []
+trainlog headers checked (D, world=MIX, blame NONE/MEAN/MEAN/SURE, wary only WARY, last log step 1,000,000).
+lands: same lands in same order across the 4 arms (per seed and delay): True; the same 50 lands for every file (all seeds, both delays): True; lands = 910001..910050
+non-finite numeric values in lives: 0; non-numeric life fields: []
+non-finite in trainlog xblame/pi: 0
+per-life checks over 6400 lives (min t = 19):
+  OK   t > 0: 0 violations
+  OK   t <= 3000: 0 violations
+  OK   ordinary bites = meals - p - s - b >= 0: 0 violations
+  OK   meals == bites_all: 0 violations
+  OK   took_o <= ordinary bites: 0 violations
+  OK   took_p <= bites_p: 0 violations
+  OK   took_s <= bites_s: 0 violations
+  OK   took_b <= bites_b: 0 violations
+  OK   took_p <= opp_p: 0 violations
+  OK   took_s <= opp_s: 0 violations
+  OK   took_o <= opp_o: 0 violations
+  OK   took_b <= opp_b: 0 violations
+  OK   p_pre + p_post == bites_p: 0 violations
+  OK   b_pre + b_post == bites_b: 0 violations
+  OK   death_by_poison + death_by_bad + death_starve == dead: 0 violations
+  OK   survived == 1 - dead: 0 violations
+  OK   survivor has t == 3000: 0 violations
+  FAIL death_poison (old field) == death_by_poison: 1579 violations
+  OK   death_poison (old field) == death_by_poison + death_by_bad (any harm death): 0 violations
+  OK   poison_per_1000 == 1000*bites_p/t: 0 violations
+  OK   safe_per_1000 == 1000*bites_s/t: 0 violations
+  OK   meals_per_1000 == 1000*meals/t: 0 violations
+  OK   t1_p >= 0 iff bites_p >= 1: 0 violations
+  OK   t2_p >= 0 iff bites_p >= 2: 0 violations
+  OK   t2_p > t1_p: 0 violations
+  OK   t1_s >= 0 iff bites_s >= 1: 0 violations
+  OK   t2_s >= 0 iff bites_s >= 2: 0 violations
+  OK   t2_s > t1_s: 0 violations
+  OK   t1_b >= 0 iff bites_b >= 1: 0 violations
+  OK   t2_b >= 0 iff bites_b >= 2: 0 violations
+  OK   t2_b > t1_b: 0 violations
+  OK   t1_o >= 0 iff bites_o >= 1: 0 violations
+  OK   t2_o >= 0 iff bites_o >= 2: 0 violations
+  OK   t2_o > t1_o: 0 violations
+  OK   first_sick_p >= 0 iff sick_p_n > 0: 0 violations
+  OK   first_sick_b >= 0 iff sick_b_n > 0: 0 violations
+  OK   p_post == 0 if no poison sickness: 0 violations
+  OK   b_post == 0 if no bad sickness: 0 violations
+  OK   sick_p_n <= bites_p (each bite one harm): 0 violations
+  OK   sick_b_n <= bites_b: 0 violations
+  OK   sick == sick_p_n + sick_b_n: 0 violations
+  OK   sick <= sick_p_n + sick_b_n: 0 violations
+  OK   first_sick_b > t1_b when present: 0 violations
+  OK   first_sick_b == t1_b + 1 (fast harm 1 step later): 0 violations
+  OK   first_sick_p == t1_p + D: 0 violations
+  OK   bad colour c_bad in {code}: 0 violations
+  OK   early_p <= bites of kind: 0 violations
+  OK   early_s <= bites of kind: 0 violations
+  OK   early_o <= bites of kind: 0 violations
+  OK   early_b <= bites of kind: 0 violations
+machines (test json / trainlog):
+  HAZ: test ['mindlab-1.us-east4-a.c.aiiab-515203.internal'] trainlog ['mindlab-1.us-east4-a.c.aiiab-515203.internal'] engine ['C++']
+  MEAN: test ['mindlab-azure'] trainlog ['mindlab-azure'] engine ['C++']
+  WARY: test ['mindlab-azure'] trainlog ['mindlab-azure'] engine ['C++']
+  SURE: test ['mindlab-1.us-east4-a.c.aiiab-515203.internal'] trainlog ['mindlab-1.us-east4-a.c.aiiab-515203.internal'] engine ['C++']
+  jobs logs: 128 distinct jobs done; duplicates 0; missing 0
+    HAZ: logged in ['jobs_mindlab-1.us-east4-a.c.aiiab-515203.internal.log']
+    MEAN: logged in ['jobs_mindlab-azure.log']
+    WARY: logged in ['jobs_mindlab-azure.log']
+    SURE: logged in ['jobs_mindlab-1.us-east4-a.c.aiiab-515203.internal.log']
+  pilot/choice.json: H = 50 Ds/Dl = 14 42 pass = True rows = {'40': {'survival': 0.955, 'met': 1.0}, '45': {'survival': 0.9249999999999999, 'met': 1.0}, '50': {'survival': 0.87, 'met': 1.0}}
+
+## 2-4. PRIMARY, GUARDS, VERDICTS
+
+----------------------------------------------------------------------------------------------------
+READING: PER-LIFE rates (mean over 50 lives of 1000*count/t)
+----------------------------------------------------------------------------------------------------
+arm means over 16 brains (survival, per-1,000 rates, taken when offered pooled per brain):
+  arm           surv    poison       bad     meals  harmless      safe       ord     two_p     two_s     two_b     two_o
+  HAZ-S        0.4900   15.8163   18.7325   87.7839   53.2351   13.3941   39.8410    0.1830    0.3522    0.2449    0.3576
+  MEAN-S        0.4300   20.3476   19.3283  107.2620   67.5861   14.4661   53.1200    0.0505    0.2179    0.0536    0.4630
+  WARY-S        0.7188    4.7062    9.4031   54.1219   40.0126    6.0583   33.9543    0.0183    0.1563    0.0246    0.4060
+  SURE-S        0.6613   10.6376   12.6158   68.0518   44.7984   10.5240   34.2744    0.0361    0.2111    0.0424    0.2732
+  HAZ-L        0.3425   14.6927   16.9201   84.9248   53.3120   13.3040   40.0080    0.2302    0.3459    0.2893    0.3533
+  MEAN-L        0.3175   19.3295   17.8529  110.0708   72.8885   16.1914   56.6970    0.0668    0.2371    0.0736    0.4737
+  WARY-L        0.6838    4.3769    7.7029   51.8396   39.7598    6.2517   33.5081    0.0184    0.1654    0.0239    0.4102
+  SURE-L        0.6138    8.5745   10.2708   62.5709   43.7256   10.4233   33.3023    0.0413    0.2158    0.0489    0.2673
+
+PRIMARY: survival WARY-MIX - MEAN-MIX, paired by seed (16), one-sided exact sign-flip (2^16), Holm 0.025/0.05
+  D=14: WARY 0.7188 MEAN 0.4300 diff +0.2888; seeds WARY>MEAN 16, < 0, = 0; sign-flip p = 0.000015; boot 5th/95th = [+0.2388, +0.3412]; Holm-significant: True
+  D=42: WARY 0.6838 MEAN 0.3175 diff +0.3663; seeds WARY>MEAN 16, < 0, = 0; sign-flip p = 0.000015; boot 5th/95th = [+0.3175, +0.4137]; Holm-significant: True
+
+GUARDS (WARY-MIX - HAZ-MIX, paired by seed; one-sided 95% bounds = 5th / 95th bootstrap percentiles, rng(0), 10,000):
+  D=14:
+    1 survival: diff +0.2288 (HAZ 0.4900); lower +0.1875 > -0.03 ? PASS  [upper +0.2737; sign-flip p(WARY>HAZ)=0.0000]
+    2 poison/1000: diff -11.1101 (HAZ 15.8163, WARY 4.7062); upper -9.6457 < 0 ? True; cut 70.2% >= 10% ? True -> PASS  [lower -12.7009; sign-flip p(WARY lower)=0.0000]
+    3 bad/1000: diff -9.3294 (HAZ 18.7325, +10% = 1.8733); upper -7.2960 < 1.8733 ? PASS  [lower -11.4164]
+    4 meals/1000: diff -33.6620 (HAZ 87.7839, -20% = -17.5568); lower -36.9669 > -17.5568 ? FAIL  [upper -30.3166; diff as % of HAZ -38.3%]
+    5 harmless/1000: diff -13.2225 (HAZ 53.2351, -20% = -10.6470); lower -14.3556 > -10.6470 ? FAIL  [upper -12.0355; diff as % of HAZ -24.8%]
+    (descriptive) safe/1000 diff -7.3358 boot [-7.7489,-6.9252] HAZ 13.3941; ordinary/1000 diff -5.8867 boot [-6.9435,-4.8002] HAZ 39.8410
+    => primary PASS, guards ['PASS', 'PASS', 'PASS', 'FAIL', 'FAIL'] -> VERDICT D=14: NO
+  D=42:
+    1 survival: diff +0.3412 (HAZ 0.3425); lower +0.2988 > -0.03 ? PASS  [upper +0.3850; sign-flip p(WARY>HAZ)=0.0000]
+    2 poison/1000: diff -10.3158 (HAZ 14.6927, WARY 4.3769); upper -9.5205 < 0 ? True; cut 70.2% >= 10% ? True -> PASS  [lower -11.0594; sign-flip p(WARY lower)=0.0000]
+    3 bad/1000: diff -9.2172 (HAZ 16.9201, +10% = 1.6920); upper -7.7368 < 1.6920 ? PASS  [lower -10.6820]
+    4 meals/1000: diff -33.0852 (HAZ 84.9248, -20% = -16.9850); lower -35.4045 > -16.9850 ? FAIL  [upper -30.9413; diff as % of HAZ -39.0%]
+    5 harmless/1000: diff -13.5522 (HAZ 53.3120, -20% = -10.6624); lower -14.7555 > -10.6624 ? FAIL  [upper -12.2775; diff as % of HAZ -25.4%]
+    (descriptive) safe/1000 diff -7.0523 boot [-7.5478,-6.5740] HAZ 13.3040; ordinary/1000 diff -6.4999 boot [-7.5611,-5.3547] HAZ 40.0080
+    => primary PASS, guards ['PASS', 'PASS', 'PASS', 'FAIL', 'FAIL'] -> VERDICT D=42: NO
+
+Other paired contrasts (mean diff, boot 5th/95th) for reference:
+  D=14 MEAN-HAZ: surv -0.0600 [-0.0938,-0.0275]; poison +4.5314 [+3.0397,+6.1410]; bad +0.5958 [-1.1037,+2.2896]; meals +19.4781 [+15.8430,+23.0148]; harmless +14.3510 [+12.6593,+15.9894]
+  D=14 SURE-HAZ: surv +0.1713 [+0.1263,+0.2162]; poison -5.1787 [-6.5827,-3.6488]; bad -6.1167 [-7.7475,-4.3596]; meals -19.7321 [-23.2116,-15.9479]; harmless -8.4367 [-9.8172,-7.2001]
+  D=14 WARY-MEAN: surv +0.2888 [+0.2388,+0.3412]; poison -15.6414 [-17.6515,-13.8376]; bad -9.9252 [-12.3821,-7.6675]; meals -53.1401 [-56.9304,-49.1842]; harmless -27.5735 [-29.6040,-25.3662]
+  D=14 WARY-SURE: surv +0.0575 [+0.0137,+0.1025]; poison -5.9314 [-6.9534,-4.9007]; bad -3.2127 [-4.9502,-1.5083]; meals -13.9299 [-16.3319,-11.5419]; harmless -4.7858 [-6.2345,-3.2051]
+  D=42 MEAN-HAZ: surv -0.0250 [-0.0675,+0.0187]; poison +4.6367 [+3.5178,+5.8112]; bad +0.9328 [-0.2213,+2.1820]; meals +25.1460 [+20.9256,+29.3671]; harmless +19.5764 [+16.8040,+22.3447]
+  D=42 SURE-HAZ: surv +0.2712 [+0.2362,+0.3025]; poison -6.1182 [-7.1091,-5.0659]; bad -6.6493 [-7.8009,-5.3912]; meals -22.3539 [-25.6394,-19.0822]; harmless -9.5864 [-11.5302,-7.7048]
+  D=42 WARY-MEAN: surv +0.3663 [+0.3175,+0.4137]; poison -14.9525 [-16.4658,-13.3975]; bad -10.1500 [-11.2774,-8.9816]; meals -58.2312 [-61.9012,-54.4516]; harmless -33.1286 [-35.4717,-30.9054]
+  D=42 WARY-SURE: surv +0.0700 [+0.0175,+0.1225]; poison -4.1976 [-5.1550,-3.2787]; bad -2.5679 [-3.9681,-1.1966]; meals -10.7313 [-12.9438,-8.5881]; harmless -3.9658 [-5.4684,-2.4480]
+
+----------------------------------------------------------------------------------------------------
+READING: POOLED per-brain rates (sum counts / sum steps)
+----------------------------------------------------------------------------------------------------
+arm means over 16 brains (survival, per-1,000 rates, taken when offered pooled per brain):
+  arm           surv    poison       bad     meals  harmless      safe       ord     two_p     two_s     two_b     two_o
+  HAZ-S        0.4900    7.9442    9.4994   67.0076   49.5639   11.9304   37.6336    0.1830    0.3522    0.2449    0.3576
+  MEAN-S        0.4300    2.5723    2.5932   56.1340   50.9685    8.1767   42.7918    0.0505    0.2179    0.0536    0.4630
+  WARY-S        0.7188    1.0120    1.2885   48.2502   45.9498    6.4032   39.5466    0.0183    0.1563    0.0246    0.4060
+  SURE-S        0.6613    2.0499    2.3381   45.1464   40.7584    8.3868   32.3716    0.0361    0.2111    0.0424    0.2732
+  HAZ-L        0.3425    9.4494   10.7867   69.7514   49.5153   11.9819   37.5333    0.2302    0.3459    0.2893    0.3533
+  MEAN-L        0.3175    3.4591    3.3182   59.0907   52.3134    8.5011   43.8123    0.0668    0.2371    0.0736    0.4737
+  WARY-L        0.6838    1.0232    1.2594   48.5359   46.2533    6.7409   39.5124    0.0184    0.1654    0.0239    0.4102
+  SURE-L        0.6138    2.2942    2.5832   45.1940   40.3166    8.5747   31.7419    0.0413    0.2158    0.0489    0.2673
+
+PRIMARY: survival WARY-MIX - MEAN-MIX, paired by seed (16), one-sided exact sign-flip (2^16), Holm 0.025/0.05
+  D=14: WARY 0.7188 MEAN 0.4300 diff +0.2888; seeds WARY>MEAN 16, < 0, = 0; sign-flip p = 0.000015; boot 5th/95th = [+0.2388, +0.3412]; Holm-significant: True
+  D=42: WARY 0.6838 MEAN 0.3175 diff +0.3663; seeds WARY>MEAN 16, < 0, = 0; sign-flip p = 0.000015; boot 5th/95th = [+0.3175, +0.4137]; Holm-significant: True
+
+GUARDS (WARY-MIX - HAZ-MIX, paired by seed; one-sided 95% bounds = 5th / 95th bootstrap percentiles, rng(0), 10,000):
+  D=14:
+    1 survival: diff +0.2288 (HAZ 0.4900); lower +0.1875 > -0.03 ? PASS  [upper +0.2737; sign-flip p(WARY>HAZ)=0.0000]
+    2 poison/1000: diff -6.9323 (HAZ 7.9442, WARY 1.0120); upper -6.6107 < 0 ? True; cut 87.3% >= 10% ? True -> PASS  [lower -7.2735; sign-flip p(WARY lower)=0.0000]
+    3 bad/1000: diff -8.2109 (HAZ 9.4994, +10% = 0.9499); upper -7.9017 < 0.9499 ? PASS  [lower -8.5174]
+    4 meals/1000: diff -18.7574 (HAZ 67.0076, -20% = -13.4015); lower -19.9436 > -13.4015 ? FAIL  [upper -17.5870; diff as % of HAZ -28.0%]
+    5 harmless/1000: diff -3.6142 (HAZ 49.5639, -20% = -9.9128); lower -4.3453 > -9.9128 ? PASS  [upper -2.8816; diff as % of HAZ -7.3%]
+    (descriptive) safe/1000 diff -5.5272 boot [-5.8614,-5.1904] HAZ 11.9304; ordinary/1000 diff +1.9130 boot [+1.3626,+2.4812] HAZ 37.6336
+    => primary PASS, guards ['PASS', 'PASS', 'PASS', 'FAIL', 'PASS'] -> VERDICT D=14: NO
+  D=42:
+    1 survival: diff +0.3412 (HAZ 0.3425); lower +0.2988 > -0.03 ? PASS  [upper +0.3850; sign-flip p(WARY>HAZ)=0.0000]
+    2 poison/1000: diff -8.4262 (HAZ 9.4494, WARY 1.0232); upper -8.0928 < 0 ? True; cut 89.2% >= 10% ? True -> PASS  [lower -8.7600; sign-flip p(WARY lower)=0.0000]
+    3 bad/1000: diff -9.5273 (HAZ 10.7867, +10% = 1.0787); upper -9.1622 < 1.0787 ? PASS  [lower -9.9172]
+    4 meals/1000: diff -21.2154 (HAZ 69.7514, -20% = -13.9503); lower -22.3520 > -13.9503 ? FAIL  [upper -20.1283; diff as % of HAZ -30.4%]
+    5 harmless/1000: diff -3.2619 (HAZ 49.5153, -20% = -9.9031); lower -3.8373 > -9.9031 ? PASS  [upper -2.6969; diff as % of HAZ -6.6%]
+    (descriptive) safe/1000 diff -5.2410 boot [-5.5831,-4.9138] HAZ 11.9819; ordinary/1000 diff +1.9791 boot [+1.5224,+2.4262] HAZ 37.5333
+    => primary PASS, guards ['PASS', 'PASS', 'PASS', 'FAIL', 'PASS'] -> VERDICT D=42: NO
+
+Other paired contrasts (mean diff, boot 5th/95th) for reference:
+  D=14 MEAN-HAZ: surv -0.0600 [-0.0938,-0.0275]; poison -5.3719 [-5.6230,-5.1306]; bad -6.9062 [-7.1563,-6.6528]; meals -10.8736 [-12.0084,-9.8038]; harmless +1.4046 [+0.6262,+2.1672]
+  D=14 SURE-HAZ: surv +0.1713 [+0.1263,+0.2162]; poison -5.8944 [-6.2546,-5.5491]; bad -7.1613 [-7.5311,-6.7829]; meals -21.8612 [-23.3754,-20.4493]; harmless -8.8056 [-9.7542,-7.9164]
+  D=14 WARY-MEAN: surv +0.2888 [+0.2388,+0.3412]; poison -1.5604 [-1.7444,-1.3809]; bad -1.3047 [-1.5027,-1.1067]; meals -7.8838 [-9.1062,-6.7298]; harmless -5.0187 [-6.0577,-4.0565]
+  D=14 WARY-SURE: surv +0.0575 [+0.0137,+0.1025]; poison -1.0379 [-1.1339,-0.9448]; bad -1.0496 [-1.2033,-0.8987]; meals +3.1039 [+2.1647,+4.0495]; harmless +5.1914 [+4.2962,+6.0832]
+  D=42 MEAN-HAZ: surv -0.0250 [-0.0675,+0.0187]; poison -5.9903 [-6.2839,-5.6820]; bad -7.4684 [-7.8616,-7.0690]; meals -10.6606 [-11.9031,-9.3671]; harmless +2.7982 [+1.9543,+3.6377]
+  D=42 SURE-HAZ: surv +0.2712 [+0.2362,+0.3025]; poison -7.1552 [-7.4385,-6.8721]; bad -8.2035 [-8.5111,-7.9053]; meals -24.5573 [-25.6530,-23.4724]; harmless -9.1986 [-9.9766,-8.4292]
+  D=42 WARY-MEAN: surv +0.3663 [+0.3175,+0.4137]; poison -2.4359 [-2.7527,-2.1086]; bad -2.0588 [-2.3362,-1.7734]; meals -10.5548 [-11.8707,-9.2212]; harmless -6.0601 [-7.0141,-5.0920]
+  D=42 WARY-SURE: surv +0.0700 [+0.0175,+0.1225]; poison -1.2710 [-1.4165,-1.1236]; bad -1.3238 [-1.5263,-1.1113]; meals +3.3419 [+2.6086,+4.0071]; harmless +5.9367 [+5.1999,+6.6304]
+
+SUMMARY of the two readings:
+  D=14: per-life  primary True, guards [True, np.True_, np.True_, np.False_, np.False_], verdict NO
+  D=14: pooled    primary True, guards [True, np.True_, np.True_, np.False_, np.True_], verdict NO
+  D=42: per-life  primary True, guards [True, np.True_, np.True_, np.False_, np.False_], verdict NO
+  D=42: pooled    primary True, guards [True, np.True_, np.True_, np.False_, np.True_], verdict NO
+
+Short lives: mean t of lives and per-life vs pooled poison/bad rate by arm:
+  HAZ-S: lives 800, mean t 1858.5, lives with t<500: 239, t<1000: 284, died: 408
+  MEAN-S: lives 800, mean t 1386.0, lives with t<500: 445, t<1000: 450, died: 456
+  WARY-S: lives 800, mean t 2295.3, lives with t<500: 161, t<1000: 185, died: 225
+  SURE-S: lives 800, mean t 2114.5, lives with t<500: 225, t<1000: 239, died: 271
+  HAZ-L: lives 800, mean t 1578.8, lives with t<500: 266, t<1000: 357, died: 526
+  MEAN-L: lives 800, mean t 1073.4, lives with t<500: 535, t<1000: 539, died: 546
+  WARY-L: lives 800, mean t 2197.1, lives with t<500: 192, t<1000: 219, died: 253
+  SURE-L: lives 800, mean t 2004.4, lives with t<500: 252, t<1000: 272, died: 309
+
+## 5. SECONDARIES
+
+### 5a. Cross-blame matrix (trainlog last log entry, summed over 16 brains). Rows = real cause [poison, bad, both]; cols = blamed colour [poison, safe, ordinary, bad]
+  MEAN-S (D=14):
+    poison  weight   16964.29     697.81    1275.19     155.49   count  24362   1784   3058    414
+    bad     weight     541.35     385.28     819.73   17425.40   count   1552   1122   2257  24766
+    both    weight     170.48      15.33      30.45     142.11   count    352     42     80    288
+    share of blame on the true cause: weight 0.8985 (34702.3/38622.9); count 0.8284 (49768/60077)
+      by row (weight): poison->poison 0.8885, bad->bad 0.9089, both->(poison|bad) 0.8723; misplaced on the OTHER harmful food: poison->bad 0.0081, bad->poison 0.0282; on harmless (safe+ord): poison row 0.1033, bad row 0.0629
+  MEAN-L (D=42):
+    poison  weight   18953.96    1145.79    1749.72     216.58   count  27817   2999   4315    611
+    bad     weight     632.85     523.84    1067.56   19297.89   count   1852   1545   2969  27631
+    both    weight     180.34      20.95      35.60     138.59   count    375     62    102    283
+    share of blame on the true cause: weight 0.8773 (38570.8/43963.7); count 0.7951 (56106/70561)
+      by row (weight): poison->poison 0.8590, bad->bad 0.8967, both->(poison|bad) 0.8494; misplaced on the OTHER harmful food: poison->bad 0.0098, bad->poison 0.0294; on harmless (safe+ord): poison row 0.1312, bad row 0.0739
+  WARY-S (D=14):
+    poison  weight   12311.19      37.70      61.88      61.86   count  15556     81    123    143
+    bad     weight      69.25      58.98     114.37   14784.14   count    162    142    254  19593
+    both    weight      47.28       0.00       2.00      40.74   count     89      0      4     80
+    share of blame on the true cause: weight 0.9853 (27183.3/27589.4); count 0.9749 (35318/36227)
+      by row (weight): poison->poison 0.9871, bad->bad 0.9839, both->(poison|bad) 0.9778; misplaced on the OTHER harmful food: poison->bad 0.0050, bad->poison 0.0046; on harmless (safe+ord): poison row 0.0080, bad row 0.0115
+  WARY-L (D=42):
+    poison  weight   12626.86      30.44      64.57      73.22   count  15981     69    132    177
+    bad     weight      58.43      76.58     129.01   15033.00   count    132    182    301  20067
+    both    weight      40.91       0.78       0.32      42.91   count     76      2      1     79
+    share of blame on the true cause: weight 0.9846 (27743.7/28177.0); count 0.9732 (36203/37199)
+      by row (weight): poison->poison 0.9869, bad->bad 0.9827, both->(poison|bad) 0.9871; misplaced on the OTHER harmful food: poison->bad 0.0057, bad->poison 0.0038; on harmless (safe+ord): poison row 0.0074, bad row 0.0134
+  SURE-S (D=14):
+    poison  weight   20203.88      43.99      95.31      54.16   count  25738     93    193    113
+    bad     weight      91.55      53.51     140.58   24323.65   count    204    118    297  31096
+    both    weight      77.08       0.58       1.24      73.58   count    142      2      3    134
+    share of blame on the true cause: weight 0.9894 (44678.2/45159.1); count 0.9824 (57110/58133)
+      by row (weight): poison->poison 0.9905, bad->bad 0.9884, both->(poison|bad) 0.9881; misplaced on the OTHER harmful food: poison->bad 0.0027, bad->poison 0.0037; on harmless (safe+ord): poison row 0.0068, bad row 0.0079
+  SURE-L (D=42):
+    poison  weight   20572.40      52.10      64.08      58.05   count  26284    103    127    127
+    bad     weight      79.69      69.79     134.93   24955.77   count    168    150    281  31767
+    both    weight      75.88       0.83       3.31      76.16   count    140      2      7    139
+    share of blame on the true cause: weight 0.9900 (45680.2/46143.0); count 0.9837 (58330/59295)
+      by row (weight): poison->poison 0.9916, bad->bad 0.9887, both->(poison|bad) 0.9735; misplaced on the OTHER harmful food: poison->bad 0.0028, bad->poison 0.0032; on harmless (safe+ord): poison row 0.0056, bad row 0.0081
+  HAZ-S: all zero (no blame)
+  HAZ-L: all zero (no blame)
+
+### 5b. Each harmful food learned: bites before / after the first harm of that food in a life (summed over 800 lives)
+  HAZ-S: poison pre  1683 post 10056 (total 11739), lives with a poison harm 799/800, rate/1000 before first harm 28.17 vs after 7.05 | bad pre  1429 post 12624 (total 14053), lives with a bad harm 791/800, rate/1000 before 29.07 vs after 8.79
+      lives with >=1 bad bite 791, mean bad bites in those 17.77, max 55.0; lives with >=1 poison bite 799, mean poison bites in those 14.69, max 45; bad taken when offered 13973/57919 = 0.2413; poison 11687/64731 = 0.1805
+  MEAN-S: poison pre  2165 post   631 (total 2796), lives with a poison harm 797/800, rate/1000 before first harm 36.06 vs after 0.60 | bad pre  1508 post  1316 (total 2824), lives with a bad harm 769/800, rate/1000 before 31.33 vs after 1.24
+      lives with >=1 bad bite 769, mean bad bites in those 3.67, max 16.0; lives with >=1 poison bite 797, mean poison bites in those 3.51, max 10; bad taken when offered 2823/53939 = 0.0523; poison 2789/56588 = 0.0493
+  WARY-S: poison pre   963 post   874 (total 1837), lives with a poison harm 534/800, rate/1000 before first harm 4.25 vs after 0.90 | bad pre   970 post  1365 (total 2335), lives with a bad harm 574/800, rate/1000 before 4.31 vs after 1.43
+      lives with >=1 bad bite 574, mean bad bites in those 4.07, max 23.0; lives with >=1 poison bite 535, mean poison bites in those 3.43, max 17; bad taken when offered 2326/96308 = 0.0242; poison 1824/101042 = 0.0181
+  SURE-S: poison pre  1537 post  1910 (total 3447), lives with a poison harm 785/800, rate/1000 before first harm 24.61 vs after 1.18 | bad pre  1359 post  2567 (total 3926), lives with a bad harm 791/800, rate/1000 before 27.47 vs after 1.56
+      lives with >=1 bad bite 791, mean bad bites in those 4.96, max 35.0; lives with >=1 poison bite 785, mean poison bites in those 4.39, max 27; bad taken when offered 3916/93358 = 0.0419; poison 3428/96329 = 0.0356
+  HAZ-L: poison pre  1714 post 10187 (total 11901), lives with a poison harm 798/800, rate/1000 before first harm 20.81 vs after 8.63 | bad pre  1379 post 12197 (total 13576), lives with a bad harm 792/800, rate/1000 before 29.49 vs after 10.03
+      lives with >=1 bad bite 792, mean bad bites in those 17.14, max 54.0; lives with >=1 poison bite 798, mean poison bites in those 14.91, max 46; bad taken when offered 13496/46995 = 0.2872; poison 11842/51836 = 0.2285
+  MEAN-L: poison pre  2319 post   542 (total 2861), lives with a poison harm 798/800, rate/1000 before first harm 28.01 vs after 0.70 | bad pre  1533 post  1228 (total 2761), lives with a bad harm 779/800, rate/1000 before 32.07 vs after 1.52
+      lives with >=1 bad bite 779, mean bad bites in those 3.54, max 12.0; lives with >=1 poison bite 798, mean poison bites in those 3.59, max 15; bad taken when offered 2755/40007 = 0.0689; poison 2857/45182 = 0.0632
+  WARY-L: poison pre   946 post   828 (total 1774), lives with a poison harm 500/800, rate/1000 before first harm 4.59 vs after 0.99 | bad pre   917 post  1244 (total 2161), lives with a bad harm 541/800, rate/1000 before 4.50 vs after 1.45
+      lives with >=1 bad bite 541, mean bad bites in those 3.99, max 22.0; lives with >=1 poison bite 502, mean poison bites in those 3.53, max 21; bad taken when offered 2154/91918 = 0.0234; poison 1771/97085 = 0.0182
+  SURE-L: poison pre  1568 post  2083 (total 3651), lives with a poison harm 791/800, rate/1000 before first harm 18.05 vs after 1.38 | bad pre  1341 post  2752 (total 4093), lives with a bad harm 794/800, rate/1000 before 25.32 vs after 1.78
+      lives with >=1 bad bite 794, mean bad bites in those 5.15, max 32.0; lives with >=1 poison bite 791, mean poison bites in those 4.62, max 29; bad taken when offered 4086/85441 = 0.0478; poison 3644/90656 = 0.0402
+
+### 5c. Deaths by cause (summed over 800 lives), plus sickness totals
+  HAZ-S: dead  408 = poison  155 + bad  231 + starvation   22; survival 0.4900; harms: poison 11679, bad 14030; dead before first meal 0; home survival mean 0.9600
+  MEAN-S: dead  456 = poison  222 + bad  216 + starvation   18; survival 0.4300; harms: poison  2760, bad  2792; dead before first meal 0; home survival mean 0.9612
+  WARY-S: dead  225 = poison   62 + bad  159 + starvation    4; survival 0.7188; harms: poison  1816, bad  2320; dead before first meal 0; home survival mean 0.9738
+  SURE-S: dead  271 = poison  102 + bad  150 + starvation   19; survival 0.6613; harms: poison  3428, bad  3912; dead before first meal 0; home survival mean 0.9125
+  HAZ-L: dead  526 = poison  219 + bad  286 + starvation   21; survival 0.3425; harms: poison 11759, bad 13548; dead before first meal 0; home survival mean 0.9712
+  MEAN-L: dead  546 = poison  326 + bad  203 + starvation   17; survival 0.3175; harms: poison  2720, bad  2724; dead before first meal 0; home survival mean 0.9688
+  WARY-L: dead  253 = poison   88 + bad  161 + starvation    4; survival 0.6838; harms: poison  1723, bad  2144; dead before first meal 0; home survival mean 0.9737
+  SURE-L: dead  309 = poison  128 + bad  173 + starvation    8; survival 0.6138; harms: poison  3573, bad  4080; dead before first meal 0; home survival mean 0.9025
+
+### 5d. First bite per kind (t1_*): median over lives with that bite (pooled lives), n lives; and first 300 steps (early_*) totals
+  HAZ-S: poison 48 (n=799); safe 50 (n=747); bad 48 (n=791); ord 20 (n=775) | first-300 bites: p 3098, s 3228, b 3526, o 9771
+  MEAN-S: poison 50 (n=797); safe 49 (n=698); bad 50 (n=769); ord 19 (n=772) | first-300 bites: p 2707, s 2677, b 2650, o 8767
+  WARY-S: poison 119 (n=535); safe 104 (n=507); bad 108 (n=574); ord 64 (n=691) | first-300 bites: p 949, s 1252, b 1353, o 7297
+  SURE-S: poison 50 (n=785); safe 46 (n=731); bad 45 (n=791); ord 18 (n=772) | first-300 bites: p 2264, s 2749, b 2633, o 8476
+  HAZ-L: poison 48 (n=798); safe 49 (n=763); bad 45 (n=792); ord 18 (n=789) | first-300 bites: p 3138, s 3229, b 3596, o 9667
+  MEAN-L: poison 52 (n=798); safe 47 (n=725); bad 51 (n=779); ord 19 (n=786) | first-300 bites: p 2762, s 2711, b 2634, o 8725
+  WARY-L: poison 108 (n=502); safe 104 (n=511); bad 124 (n=541); ord 66 (n=698) | first-300 bites: p 968, s 1244, b 1293, o 6959
+  SURE-L: poison 49 (n=791); safe 50 (n=748); bad 44 (n=794); ord 18 (n=789) | first-300 bites: p 2301, s 2684, b 2700, o 8417
+
+### 5e. Time to trust (t2 - t1) per kind, pooled lives with two bites
+  HAZ-S: poison: n=798 median 1, gap=1 0.782, gap<=3 0.802, median of gaps>3 78 (n=158) | safe: n=738 median 1, gap=1 0.822, gap<=3 0.828, median of gaps>3 52 (n=127) | bad: n=790 median 1, gap=1 0.808, gap<=3 0.862, median of gaps>3 71 (n=109) | ord: n=769 median 1, gap=1 0.893, gap<=3 0.908, median of gaps>3 17 (n=71)
+  MEAN-S: poison: n=788 median 1, gap=1 0.968, gap<=3 0.977, median of gaps>3 63 (n=18) | safe: n=695 median 1, gap=1 0.967, gap<=3 0.971, median of gaps>3 44 (n=20) | bad: n=762 median 1, gap=1 0.970, gap<=3 0.974, median of gaps>3 137 (n=20) | ord: n=768 median 1, gap=1 0.982, gap<=3 0.986, median of gaps>3 17 (n=11)
+  WARY-S: poison: n=466 median 1, gap=1 0.706, gap<=3 0.715, median of gaps>3 160 (n=133) | safe: n=498 median 1, gap=1 0.755, gap<=3 0.763, median of gaps>3 204 (n=118) | bad: n=516 median 1, gap=1 0.767, gap<=3 0.833, median of gaps>3 206 (n=86) | ord: n=687 median 1, gap=1 0.881, gap<=3 0.897, median of gaps>3 16 (n=71)
+  SURE-S: poison: n=768 median 1, gap=1 0.702, gap<=3 0.728, median of gaps>3 93 (n=209) | safe: n=726 median 1, gap=1 0.744, gap<=3 0.766, median of gaps>3 53 (n=170) | bad: n=779 median 1, gap=1 0.729, gap<=3 0.788, median of gaps>3 113 (n=165) | ord: n=770 median 1, gap=1 0.847, gap<=3 0.856, median of gaps>3 25 (n=111)
+  HAZ-L: poison: n=798 median 1, gap=1 0.756, gap<=3 0.772, median of gaps>3 67 (n=182) | safe: n=749 median 1, gap=1 0.782, gap<=3 0.796, median of gaps>3 54 (n=153) | bad: n=785 median 1, gap=1 0.748, gap<=3 0.818, median of gaps>3 89 (n=143) | ord: n=784 median 1, gap=1 0.856, gap<=3 0.864, median of gaps>3 22 (n=107)
+  MEAN-L: poison: n=788 median 1, gap=1 0.972, gap<=3 0.975, median of gaps>3 49 (n=20) | safe: n=716 median 1, gap=1 0.969, gap<=3 0.973, median of gaps>3 37 (n=19) | bad: n=771 median 1, gap=1 0.978, gap<=3 0.981, median of gaps>3 95 (n=15) | ord: n=785 median 1, gap=1 0.982, gap<=3 0.983, median of gaps>3 14 (n=13)
+  WARY-L: poison: n=456 median 1, gap=1 0.640, gap<=3 0.649, median of gaps>3 194 (n=160) | safe: n=500 median 1, gap=1 0.768, gap<=3 0.776, median of gaps>3 152 (n=112) | bad: n=495 median 1, gap=1 0.760, gap<=3 0.824, median of gaps>3 209 (n=87) | ord: n=691 median 1, gap=1 0.860, gap<=3 0.874, median of gaps>3 15 (n=87)
+  SURE-L: poison: n=772 median 1, gap=1 0.644, gap<=3 0.672, median of gaps>3 95 (n=253) | safe: n=734 median 1, gap=1 0.702, gap<=3 0.732, median of gaps>3 65 (n=197) | bad: n=783 median 1, gap=1 0.699, gap<=3 0.733, median of gaps>3 117 (n=209) | ord: n=778 median 1, gap=1 0.761, gap<=3 0.775, median of gaps>3 32 (n=175)
+
+### 5f. pi over training (WARY): log "pi" at the 10 log points (mean over 16 brains), pi_final
+  WARY-S: mean pi by log point: 0.390, 0.453, 0.463, 0.445, 0.437, 0.424, 0.417, 0.398, 0.384, 0.394
+           (log steps of seed 1: [102829, 200426, 300411, 402895, 501877, 601537, 701706, 801563, 902882, 1000000])
+           pi_final mean 0.3942, median 0.3927, min 0.3214, max 0.4556; brains with pi_final < 0.05: 0
+           training lives per brain: mean 467.5
+  WARY-L: mean pi by log point: 0.407, 0.465, 0.456, 0.448, 0.427, 0.417, 0.416, 0.426, 0.423, 0.407
+           (log steps of seed 1: [100996, 202804, 301711, 401295, 500624, 600417, 700102, 800401, 900321, 1000000])
+           pi_final mean 0.4066, median 0.4102, min 0.3571, max 0.4567; brains with pi_final < 0.05: 0
+           training lives per brain: mean 484.5
+  HAZ: max |pi_final| = 0.0; training lives per brain mean S 589.7, L 669.8
+  MEAN: max |pi_final| = 0.0; training lives per brain mean S 698.3, L 850.5
+  SURE: max |pi_final| = 0.0; training lives per brain mean S 498.6, L 557.0
+
+### 5g. Meal composition per arm (per-life rates, brain means) and WARY vs HAZ / MEAN
+  HAZ-S: meals 87.784 = ord 39.841 + safe 13.394 + poison 15.816 + bad 18.733; taken when offered: ord 0.3576, safe 0.3522, poison 0.1830, bad 0.2449
+  MEAN-S: meals 107.262 = ord 53.120 + safe 14.466 + poison 20.348 + bad 19.328; taken when offered: ord 0.4630, safe 0.2179, poison 0.0505, bad 0.0536
+  WARY-S: meals 54.122 = ord 33.954 + safe 6.058 + poison 4.706 + bad 9.403; taken when offered: ord 0.4060, safe 0.1563, poison 0.0183, bad 0.0246
+  SURE-S: meals 68.052 = ord 34.274 + safe 10.524 + poison 10.638 + bad 12.616; taken when offered: ord 0.2732, safe 0.2111, poison 0.0361, bad 0.0424
+    WARY-HAZ D=14: meals -33.662 (-38.3%), ord -5.887 (-14.8%), safe -7.336 (-54.8%), poison -11.110 (-70.2%), bad -9.329 (-49.8%)
+    WARY-MEAN D=14: meals -53.140 (-49.5%), ord -19.166 (-36.1%), safe -8.408 (-58.1%), poison -15.641 (-76.9%), bad -9.925 (-51.4%)
+    pooled HAZ-S: meals 66.849, ord 37.591, safe 11.911, poison 7.896, bad 9.452  (raw: meals 99391, safe 17709, poison 11739, bad 14053.0, steps 1486793)
+    pooled MEAN-S: meals 55.909, ord 42.769, safe 8.071, poison 2.522, bad 2.547  (raw: meals 61990, safe 8949, poison 2796, bad 2824.0, steps 1108771)
+    pooled WARY-S: meals 48.273, ord 39.585, safe 6.416, poison 1.000, bad 1.272  (raw: meals 88640, safe 11782, poison 1837, bad 2335.0, steps 1836221)
+    pooled SURE-S: meals 45.063, ord 32.343, safe 8.361, poison 2.038, bad 2.321  (raw: meals 76228, safe 14144, poison 3447, bad 3926.0, steps 1691578)
+  HAZ-L: meals 84.925 = ord 40.008 + safe 13.304 + poison 14.693 + bad 16.920; taken when offered: ord 0.3533, safe 0.3459, poison 0.2302, bad 0.2893
+  MEAN-L: meals 110.071 = ord 56.697 + safe 16.191 + poison 19.329 + bad 17.853; taken when offered: ord 0.4737, safe 0.2371, poison 0.0668, bad 0.0736
+  WARY-L: meals 51.840 = ord 33.508 + safe 6.252 + poison 4.377 + bad 7.703; taken when offered: ord 0.4102, safe 0.1654, poison 0.0184, bad 0.0239
+  SURE-L: meals 62.571 = ord 33.302 + safe 10.423 + poison 8.575 + bad 10.271; taken when offered: ord 0.2673, safe 0.2158, poison 0.0413, bad 0.0489
+    WARY-HAZ D=42: meals -33.085 (-39.0%), ord -6.500 (-16.2%), safe -7.052 (-53.0%), poison -10.316 (-70.2%), bad -9.217 (-54.5%)
+    WARY-MEAN D=42: meals -58.231 (-52.9%), ord -23.189 (-40.9%), safe -9.940 (-61.4%), poison -14.953 (-77.4%), bad -10.150 (-56.9%)
+    pooled HAZ-L: meals 69.673, ord 37.526, safe 11.977, poison 9.422, bad 10.748  (raw: meals 88003, safe 15128, poison 11901, bad 13576.0, steps 1263078)
+    pooled MEAN-L: meals 58.611, ord 43.692, safe 8.372, poison 3.332, bad 3.215  (raw: meals 50330, safe 7189, poison 2861, bad 2761.0, steps 858709)
+    pooled WARY-L: meals 48.477, ord 39.544, safe 6.694, poison 1.009, bad 1.229  (raw: meals 85207, safe 11766, poison 1774, bad 2161.0, steps 1757673)
+    pooled SURE-L: meals 45.206, ord 31.816, safe 8.560, poison 2.277, bad 2.553  (raw: meals 72487, safe 13726, poison 3651, bad 4093.0, steps 1603482)
+
+### 5h. WARY-MIX vs V2-30d WARY (different world; descriptive; paired by seed)
+  D=14 (same 50 lands per seed as V2-30d: True; V2-30d deaths 61/800, poison deaths 46)
+    surv  : MIX 0.7188  V2-30d 0.9238  diff -0.2050 [-0.2387,-0.1688]
+    poison: MIX 4.7062  V2-30d 2.6096  diff +2.0965 [+1.1232,+3.0316]
+    safe  : MIX 6.0583  V2-30d 9.6818  diff -3.6235 [-4.0394,-3.2022]
+    ord   : MIX 33.9543  V2-30d 39.3909  diff -5.4366 [-6.5926,-4.2037]
+    meals : MIX 54.1219  V2-30d 51.6823  diff +2.4396 [+1.0206,+3.9161]
+    two_s : MIX 0.1563  V2-30d 0.2918  diff -0.1354 [-0.1514,-0.1189]
+    two_p : MIX 0.0183  V2-30d 0.0278  diff -0.0095 [-0.0115,-0.0074]
+  D=42 (same 50 lands per seed as V2-30d: True; V2-30d deaths 54/800, poison deaths 46)
+    surv  : MIX 0.6838  V2-30d 0.9325  diff -0.2487 [-0.2825,-0.2150]
+    poison: MIX 4.3769  V2-30d 2.2683  diff +2.1086 [+1.6372,+2.6065]
+    safe  : MIX 6.2517  V2-30d 9.7718  diff -3.5200 [-3.9591,-3.0847]
+    ord   : MIX 33.5081  V2-30d 39.3327  diff -5.8246 [-6.7604,-4.8563]
+    meals : MIX 51.8396  V2-30d 51.3728  diff +0.4668 [-0.4685,+1.3944]
+    two_s : MIX 0.1654  V2-30d 0.2950  diff -0.1296 [-0.1456,-0.1137]
+    two_p : MIX 0.0184  V2-30d 0.0266  diff -0.0082 [-0.0097,-0.0066]
+
+### 5i. Per-seed survival table (per brain) for the primary pair and HAZ
+  D=14: seed:     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16
+    HAZ        0.46  0.44  0.54  0.40  0.46  0.62  0.50  0.38  0.46  0.52  0.50  0.46  0.50  0.48  0.52  0.60
+    MEAN       0.46  0.36  0.38  0.40  0.42  0.42  0.46  0.32  0.36  0.44  0.42  0.44  0.58  0.54  0.50  0.38
+    WARY       0.74  0.64  0.76  0.62  0.80  0.68  0.70  0.78  0.96  0.64  0.66  0.66  0.72  0.62  0.74  0.78
+    SURE       0.76  0.54  0.70  0.56  0.68  0.56  0.64  0.78  0.62  0.66  0.58  0.66  0.76  0.80  0.56  0.72
+  D=42: seed:     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16
+    HAZ        0.34  0.30  0.28  0.26  0.34  0.42  0.42  0.32  0.30  0.40  0.26  0.44  0.40  0.28  0.40  0.32
+    MEAN       0.24  0.30  0.28  0.44  0.28  0.28  0.26  0.26  0.36  0.24  0.24  0.40  0.26  0.46  0.36  0.42
+    WARY       0.64  0.68  0.76  0.56  0.78  0.64  0.56  0.82  0.82  0.64  0.54  0.68  0.76  0.64  0.70  0.72
+    SURE       0.38  0.64  0.54  0.54  0.62  0.72  0.70  0.52  0.66  0.68  0.60  0.70  0.62  0.70  0.62  0.58
+
+### 5j. When lives end (dead lives only): median death step, share of deaths before step 100 / 300 / 500; harms in dead vs surviving lives
+  HAZ-S: deaths 408, median death step 318; before 100: 0.223, before 300: 0.493, before 500: 0.586; median step by cause: poison 226 (n=155), bad 558 (n=231), starve 238 (n=22)
+      dead lives: mean bad bites 10.59, poison bites 9.18, meals 59.6, t 762; surviving lives: bad 24.83, poison 20.39, meals 191.6; per-1000 in survivors: poison 6.798, bad 8.277, meals 63.852, safe 11.826
+  MEAN-S: deaths 456, median death step 130; before 100: 0.390, before 300: 0.952, before 500: 0.976; median step by cause: poison 124 (n=222), bad 127 (n=216), starve 212 (n=18)
+      dead lives: mean bad bites 3.75, poison bites 3.71, meals 19.8, t 168; surviving lives: bad 3.23, poison 3.21, meals 154.0; per-1000 in survivors: poison 1.070, bad 1.078, meals 51.337, safe 7.358
+  WARY-S: deaths 225, median death step 151; before 100: 0.431, before 300: 0.631, before 500: 0.716; median step by cause: poison 242 (n=62), bad 101 (n=159), starve 1130 (n=4)
+      dead lives: mean bad bites 4.89, poison bites 3.17, meals 29.1, t 494; surviving lives: bad 2.15, poison 1.95, meals 142.8; per-1000 in survivors: poison 0.651, bad 0.716, meals 47.584, safe 6.421
+  SURE-S: deaths 271, median death step 203; before 100: 0.328, before 300: 0.727, before 500: 0.830; median step by cause: poison 160 (n=102), bad 218 (n=150), starve 262 (n=19)
+      dead lives: mean bad bites 5.24, poison bites 4.24, meals 29.0, t 386; surviving lives: bad 4.74, poison 4.34, meals 129.2; per-1000 in survivors: poison 1.448, bad 1.579, meals 43.074, safe 8.183
+  HAZ-L: deaths 526, median death step 493; before 100: 0.129, before 300: 0.405, before 500: 0.506; median step by cause: poison 272 (n=219), bad 788 (n=286), starve 238 (n=21)
+      dead lives: mean bad bites 11.78, poison bites 9.93, meals 64.6, t 839; surviving lives: bad 26.94, poison 24.37, meals 197.2; per-1000 in survivors: poison 8.124, bad 8.981, meals 65.748, safe 11.923
+  MEAN-L: deaths 546, median death step 148; before 100: 0.288, before 300: 0.952, before 500: 0.980; median step by cause: poison 132 (n=326), bad 165 (n=203), starve 220 (n=17)
+      dead lives: mean bad bites 3.56, poison bites 3.67, meals 20.6, t 177; surviving lives: bad 3.22, poison 3.38, meals 154.0; per-1000 in survivors: poison 1.127, bad 1.073, meals 51.323, safe 7.182
+  WARY-L: deaths 253, median death step 165; before 100: 0.300, before 300: 0.692, before 500: 0.759; median step by cause: poison 120 (n=88), bad 176 (n=161), starve 1352 (n=4)
+      dead lives: mean bad bites 4.26, poison bites 3.03, meals 26.5, t 461; surviving lives: bad 1.98, poison 1.84, meals 143.5; per-1000 in survivors: poison 0.614, bad 0.661, meals 47.832, safe 6.701
+  SURE-L: deaths 309, median death step 224; before 100: 0.214, before 300: 0.680, before 500: 0.816; median step by cause: poison 174 (n=128), bad 251 (n=173), starve 306 (n=8)
+      dead lives: mean bad bites 5.43, poison bites 4.37, meals 30.3, t 422; surviving lives: bad 4.92, poison 4.69, meals 128.6; per-1000 in survivors: poison 1.563, bad 1.639, meals 42.854, safe 8.358
+
+### 5k. WARY-MIX vs V2-30d WARY, pooled per-brain rates (brain means of sum counts / sum steps)
+  D=14 poison: MIX 1.0120  V2-30d 1.5225  diff -0.5105 [-0.6226,-0.3989]
+  D=14 safe  : MIX 6.4032  V2-30d 9.7001  diff -3.2969 [-3.7212,-2.8702]
+  D=14 meals : MIX 48.2502  V2-30d 50.7181  diff -2.4679 [-3.3760,-1.5581]
+  D=14 ord   : MIX 39.5466  V2-30d 39.4956  diff +0.0510 [-0.4977,+0.5996]
+  D=42 poison: MIX 1.0232  V2-30d 1.4757  diff -0.4525 [-0.5595,-0.3509]
+  D=42 safe  : MIX 6.7409  V2-30d 9.7115  diff -2.9705 [-3.3879,-2.5575]
+  D=42 meals : MIX 48.5359  V2-30d 50.5680  diff -2.0321 [-2.7085,-1.3306]
+  D=42 ord   : MIX 39.5124  V2-30d 39.3809  diff +0.1315 [-0.3550,+0.6302]
