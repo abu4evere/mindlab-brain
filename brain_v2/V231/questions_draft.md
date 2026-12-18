@@ -1,81 +1,99 @@
-# V2-31: learning fear from another Bob (a small two-Bob world), DRAFT v2
+# V2-31: learning from another Bob's experience (a companion Bob), DRAFT v3
 
-**Draft v2, 17 Dec 2026** (v1 kept as `questions_draft_v1.md`; v2 after the creator's point that pain cries are
-automatic and honest: the "sick" sign becomes a pain cry). v1 after the creator's "yes i think you can draft it. It would be simpler faster smaller version of
-ACL where 2 agents can get in contact".** Not frozen. Waits for the delay-wall line (V2-30c) to settle; then the
-advisers' round 1, the creator's yes, freeze (tag `V231-frozen`).
+**Draft v3, 18 Dec 2026, after the creator's "All right, let's go with your recommendation"** (v1 and v2 kept as
+`questions_draft_v1.md`, `questions_draft_v2.md`). Not frozen. Next: the advisers' round 1, then the creator's yes,
+then freeze (tag `V231-frozen`).
+
+What changed from v2, and why (V2-30f's lesson): the cautious Bob of V2-30d (WARY) is the base brain (the one clear YES
+of the poison line). V2-30f showed his real limit is the **first bite** of a new food, not the wait after it (he takes
+untried safe food when offered only ~3.5% of the time in the mixed world). So the study now asks for both halves of
+learning from another: **"that made it sick" (avoid)** and **"that was fine for it" (trust)**. The other Bob becomes a
+**companion** that forages near Bob, and Bob's planner does not see it at all, so Bob cannot gain by following it.
 
 ## Why
-Two pieces now exist that no single study has joined:
-- **Eyes for others** (V2-26): a map channel showing another Bob inside Bob's 3 x 3 view. With teaching, Bob followed an
-  informed Bob to moved food twice as fast (11 vs 24 steps), and came to rely on it (he ate less after it left).
-- **A memory of what made him sick, and a blame that turns it into avoidance** (V2-29b's HAZ, V2-30's blame line): Bob
-  finds which colour made him sick and at what delay, and the blame cuts his poison eating by 64-76%.
-Animals join them: a rat that smells a food on a sick companion's breath, or a monkey that sees another react to a
-snake, avoids it without ever being harmed itself (social learning of food aversion and fear). In people this is a root
-of empathy: learning from someone else's pain. It is the first emotion-like behaviour that needs **another being**, the
-bridge from Bob's body emotions to the social ones (roadmap, "Emotions: a research line"), and the smallest version of
-ACL's question: does experience pass from one individual to another?
+- **Eyes for others** (V2-26): with teaching, Bob found moved food twice as fast by going where an informed Bob was.
+- **Memory of harm** (HAZ, V2-29b) and **caution with new food that fades** (WARY, V2-30d): survival back to normal,
+  poison cut 76-81%; but the caution costs safe food (V2-30e, V2-30f).
+- Animals get past both problems by watching others: a rat avoids a food after a companion fell ill from it, and young
+  rats eat what they smelled on the breath of a healthy companion (Galef's social transmission of food preference; to
+  be read and cited properly before the freeze). Children try a new food more readily after seeing an adult eat it.
+- This is the first time one Bob's experience would pass to another: the smallest version of a **cumulative** mind.
 
 ## Question
-If Bob can see another Bob eat and see it get sick, does he avoid the food that made the other sick, **before he has ever
-been sick from it himself**?
+When Bob lives beside a companion Bob that eats foods and cries out when they make it sick, does he (1) eat less poison
+**before he has ever been sick himself**, and (2) eat more safe new food, compared with a Bob whose memory ignores the
+companion?
 
-## The world (one learning Bob, one other)
-V2-28b's world (poison +30 now and -50 after D steps; safe and ordinary foods; colours new on every land), delay
-**D = 14** only (the clearer delay; 42 later if this works). Plus **the other Bob**: scripted, not learning (stage 1,
-simple and fast). It walks to the nearest visible food it has not eaten in the last 30 steps and eats it, choosing
-among poison, safe and ordinary food at random (so its sicknesses carry information), never blocks Bob, and **gets sick
-D steps after each poison bite** like Bob. A second stage, later, makes both Bobs learners (a true two-Bob world).
+## The world
+V2-30d's world (ordinary food, a safe new food, the poison: +30 at the bite, -50 sickness D steps later; colours new on
+every land), delays **D = 14 and 42**. Plus **the companion** (scripted, not learning; stage 1):
+- It stays near Bob: if it is more than 2 cells from Bob it steps towards him; otherwise it walks to a food cell within
+  2 cells of Bob and eats it the way Bob eats, choosing among the food kinds it can reach **at random** (so its
+  sicknesses carry information), at most one bite every 10 steps. It never blocks Bob and never dies.
+- It **gets sick D steps after each poison bite**, exactly as Bob does.
+- **Bob's planner does not see the companion** (no new map channel): it can only change Bob's behaviour through
+  Bob's memory of foods. Its bites do use up food, the same in every arm that has it.
 
-## The first sound in Bob's world: an automatic pain cry (the creator, 17 Dec 2026)
-People scream in pain and cry without choosing to, and the scream is honest: the louder, the worse. Babies cry long
-before they speak; automatic, honest signals come before chosen ones, in evolution and in every child. An automatic cry
-also removes the oldest puzzle of signalling ("why would I help you?"): nobody decides to warn; the cry is a reflex,
-like Bob's written hunger reflex, and listeners learn what it means.
-- **The cry:** when a sickness strikes a Bob, that Bob cries automatically, with a loudness equal to the energy it lost
-  divided by the largest possible loss (in this world every sickness is 50, so every cry is 1.0; graded cries come with
-  graded harms later).
-- **Hearing:** Bob hears a cry within 5 cells (out of sight too), as a number his memory can read; no direction, no map
-  channel.
-- **Seeing:** where the other is and what it eats, only inside Bob's 3 x 3 view (V2-26's channel 6).
+## The automatic pain cry (the creator, 17 Dec 2026)
+When a sickness strikes any Bob, that Bob cries out automatically, loudness = energy lost / the largest possible loss
+(every sickness here is 50, so every cry is 1.0). Nobody chooses to warn; listeners learn what it means.
+- **Hearing:** within 5 cells, no direction (the companion is always within 2-3 cells, so Bob hears all its cries).
+- **Seeing a bite:** only when the companion is inside Bob's 3 x 3 view (which colour, at which step).
 
 ## The memory change (no new learned numbers)
-**Watching and hearing:** HAZ also counts the other's life as Bob perceives it: each bite by the other that Bob *sees*
-(its colour and step) enters a second exposure table, and each cry Bob *hears* (weighted by its loudness) a second
-sickness table, with the same rule as Bob's own (per colour and gap, the base rate, the excess hazard). Bob's hurt for a colour = the larger of his own and his
-watched excess hazard. The rest of Bob (planner, blame, learning) is V2-30c's brain if V2-30c passes, else V2-30b's.
+WARY (V2-30d) unchanged for Bob's own experience, plus a second, **watched** copy of HAZ's tables:
+- each companion bite Bob *sees* enters the watched exposure table (colour, step); each cry Bob *hears* enters the
+  watched sickness table (weighted by loudness); the watched excess hazard per colour and gap uses HAZ's rule;
+- **watched harm:** hurt(c) = max(own HAZ hurt, watched hurt, the caution term below);
+- **watched trust:** the caution term becomes pi / (1 + n_c + m_c / 2), where n_c is Bob's own bites of c with outcome
+  seen (as in V2-30d) and m_c the companion's seen bites of c whose outcome Bob has seen (200 steps passed with no cry
+  linked to it, or the cry that HAZ's rule links to it); a watched bite counts **half** an own bite (second-hand).
+- The blame (MEAN's rule on Bob's own bites) and pi's learning use Bob's own experience only, as in V2-30d.
 
-## Arms (16 seeds; tests on fresh lands with the other present)
-- **CRY:** sees the other and its bites, hears its pain cries (the full change).
-- **SILENT:** sees the other and its bites; the other never cries (the heard-sickness table stays empty).
-- **SHAM:** sees the other's bites and hears cries at random steps, as often as CRY's (the cries carry no information
-  about what was eaten).
-- **ALONE:** no other Bob (today's Bob in the same world).
+## Arms (16 seeds x 2 delays; all trained from the same home brains with the companion present)
+- **WATCH:** watched harm + watched trust (the full change).
+- **NOWATCH (the control):** the companion is there (same food use, same cries) but Bob's memory ignores it (= WARY).
+- **SHAM:** WATCH, but the companion's cries come at random steps, as often as WATCH's (cries carry no information).
+- **HARM-ONLY** (diagnostic, not in the verdict): watched harm without watched trust (does the trust half add food?).
+- Reference only: V2-30d's WARY tests (Bob alone).
 
-## Primary
-**Poison bites before Bob's own first sickness of the life**, per life, mean over lives, **CRY - ALONE** (fewer is
-better), paired by seed, one-sided exact sign-flip, bootstrap, plus **CRY - SHAM** (the information, not a social
-mark). YES only if both are lower (Holm), safe and ordinary meals per 1,000 do not fall by more than 20% (CRY - ALONE),
-and survival does not fall (lower bound above -0.03).
+## Primaries (per delay; paired by seed; exact one-sided sign-flip; bootstrap; Holm over the 4 tests)
+- **P1 avoid:** poison bites before Bob's own first sickness of the life (per life, mean over the brain's 50 lives;
+  a life with no sickness counts all its poison bites), **WATCH - NOWATCH** (lower).
+- **P2 trust:** safe food per 1,000 living steps (pooled per brain), **WATCH - NOWATCH** (higher).
+
+**YES (avoid)** at a delay if P1 passes Holm and: WATCH - SHAM on P1 upper bound below 0 (the information, not the
+noise), and guards 1-2. **YES (trust)** at a delay if P2 passes Holm and guards 1-3. Both at a delay = experience passed
+both ways.
+
+Guards (one-sided 95% bootstrap bounds, paired by seed):
+1. survival, WATCH - NOWATCH: lower bound above -0.03;
+2. poison per 1,000 over the whole life, WATCH - 1.25 x NOWATCH: upper bound below 0 (watched trust must not raise
+   poison);
+3. all meals per 1,000, WATCH - NOWATCH: lower bound above -10% of NOWATCH's mean.
+
+**NOT TESTABLE** at a delay if fewer than half of WATCH's test lives have at least one seen companion poison bite
+before Bob's own first sickness (the companion gave too little to learn from).
 
 ## Secondaries
-The watched hurt of the poison vs the safe food at Bob's first poison chance; how often Bob is in view of the other's
-bites and sicknesses; poison eaten after his own first sickness (does watching add to his own learning?); following the
-other (time spent near it); smart or rigid by energy band; SILENT vs ALONE (does seeing bites alone change anything?).
+Seen companion bites and heard cries per life (before Bob's first sickness; all life); watched vs own hurt of poison
+and safe food at Bob's first chance at each; safe taken when offered at n_c = 0 (V2-30f's measure); poison after Bob's
+own first sickness; HARM-ONLY vs WATCH on safe food; deaths by cause; home survival.
 
 ## Expected before data (the creator fills in; Claude's guesses)
-CRY eats less poison before its own first sickness than ALONE: 60%; than SHAM: 55%. Hearing the cry is needed (CRY
-beats SILENT): 70%.
+P1 avoid YES at D 14: 60%, at D 42: 50%. P2 trust YES at D 14: 50%, at D 42: 45%.
 
 ## Build and compute
-New in the C++ engine: the scripted other (moves, eats, gets sick, cries), seeing its bites, hearing cries within 5
-cells, the second tables. Checks before data (the other's rules, the tables replayed in Python, zero check: with no other Bob, ALONE equals
-today's Bob step for step). Size like V2-30c: about 64 jobs plus tests; Azure and the PCs after the clouds stop.
+New in the C++ engine (`fast/adult.cpp`): the companion (moves, eats, gets sick, cries), seeing bites in view,
+hearing cries, the watched tables and m_c. A pilot before the freeze (seed 17, not a study seed) reports only how often
+Bob sees companion bites and hears cries. Checks before data: the companion's rules; the watched tables replayed in
+Python; **zero check:** NOWATCH with the companion removed equals V2-30d's WARY step for step; SHAM's cry count equals
+WATCH's. About 128 adult jobs + tests on the Azure VM.
 
 ## Questions for the advisers (round 1)
-1. Scripted other first, or two learning Bobs from the start?
-2. Is "the larger of own and watched hazard" right, or should watched evidence count less (it is second-hand)?
-3. Is the primary (poison before his own first sickness) the cleanest test of learning from another's harm?
-4. Is a 5-cell hearing range sensible, and should the listener also hear the direction?
-5. What could make CRY win for the wrong reason (e.g. simply following the other away from food)?
+1. Is a companion the planner cannot see the cleanest design, or should Bob also see it (and then may learn to follow)?
+2. Should a watched bite count half an own bite, the same, or less? And watched harm in full?
+3. Are the two primaries (poison before his own first sickness; safe food per 1,000) right, and is NOWATCH the right
+   control (rather than Bob alone)?
+4. What could make WATCH win for the wrong reason?
+5. Anything that makes the companion's choices or nearness unrealistic or unfair?
