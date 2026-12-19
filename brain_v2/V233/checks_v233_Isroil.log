@@ -1,0 +1,7 @@
+PASS 1 the old view unchanged: childhood and adult tests equal the build before V2-33  (30,000-step childhood equal: True; 10 test lives equal: True)
+PASS 2 the rays equal the Python reference (fog 5, 1.5, none; 5 lands, every open cell)  ({'rays': 74208, 'bad': 0, 'beyond_fog': 0, 'own_hit': 0, 'corners': 760})
+PASS 3 the map-builder marks only Bob's cell, the cells light passed and the hits  ({'looks': 460, 'extra': 0, 'missing': 0, 'clear_wrong': 0, 'hit_wrong': 0})
+PASS 4 while living, every cell just seen agrees with the land (eaten food cleared)  ({'steps': 6302, 'wrong': 0, 'eaten_cleared': 666163})
+PASS 5 blind: a look changes only Bob's own cell  (changed cells [], own 202)
+PASS 6 determinism: a childhood with the eye, twice  (30,000 steps)
+6/6 pass

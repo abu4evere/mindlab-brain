@@ -14,6 +14,7 @@
 #include <deque>
 #include <vector>
 #include "rng.hpp"
+#include "eye.hpp"
 
 extern "C" {
 void bob_plan_c(int nc, int T, int nlev, const double* maps, const double* levels, const double* W, double br,
@@ -198,7 +199,14 @@ struct World {
     // heard before this Bob's own first sickness), 4 steps within 1 cell, 5 of them at the shelter, 6 test steps with a
     // full poison cell in view before the own first sickness, 7-12 cries heard per 500-step block, 13 (unused), 14-15
     // poison offered / taken in the 500 test steps after the first informative cry, 16 own poison bites at step >= 1500
-    int pair = 0, first_inf = -1;
+    // V2-33: the eye (0 the 3 x 3 view from above, 1 the 1D ring of eye.hpp, 2 blind: touch of the own cell only) and
+    // its test measures: map samples every 100 steps (seen cells, seen cells remembered right, ghost food: remembered as
+    // full food but not), the first step on the shelter
+    int eye_mode = 0, eye_nr = 32;
+    double eye_fog = 5.0;
+    double eacc[4] = {};
+    int first_shel = -1;
+    int pair = 0, first_inf = -1, see = 1;     // see: how far (cells) this Bob sees the other's bites (amendment A1: 2)
     std::vector<int> seen_p, pcols;
     double pst[17] = {};
 
@@ -208,6 +216,7 @@ struct World {
     bool is_new(int c) const { return is_safe[c] || is_poison[c] || is_bad[c]; }
 
     void write_view() {
+        if (eye_mode) { eye_view(); return; }
         int x = cx(pos), y = cy(pos);
         for (int dy = -1; dy <= 1; ++dy)
             for (int dx = -1; dx <= 1; ++dx) {
@@ -224,6 +233,48 @@ struct World {
                 if (is_bad[c]) m_bad[c] = 1;
             }
     }
+    int eye_colour(int c) const {                // the colour of an opaque cell, as Bob would see it (V2-33)
+        if (walls[c]) return code[0];
+        if (c == shelter) return code[2];
+        if (is_safe[c]) return c_safe;
+        if (is_poison[c]) return c_poison;
+        if (is_bad[c]) return c_bad;
+        return code[1];
+    }
+    void eye_view() {                             // V2-33: the own cell by touch, then the ring and the map-builder
+        m_seen[pos] = 1; m_last[pos] = t;
+        m_wall[pos] = walls[pos]; m_food[pos] = food_full(pos); m_shelter[pos] = pos == shelter;
+        if (is_safe[pos]) m_safe[pos] = 1;
+        if (is_poison[pos]) m_poison[pos] = 1;
+        if (is_bad[pos]) m_bad[pos] = 1;
+        if (eye_mode != 1) return;
+        eye::Receptor rs[64];
+        eye::look(N, pos, eye_nr, eye_fog, [this](int c) { return walls[c] || food_full(c) || c == shelter; },
+                  [this](int c) { return eye_colour(c); }, rs);
+        eye::build(N, pos, eye_nr, eye_fog, rs,
+                   [this](int c) { m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0; },
+                   [this](int c, int col) {
+                       m_seen[c] = 1; m_last[c] = t;
+                       m_wall[c] = col == code[0]; m_shelter[c] = col == code[2];
+                       bool f = col == code[1] || col == c_safe || col == c_poison || (c_bad >= 0 && col == c_bad);
+                       m_food[c] = f;
+                       if (col == c_safe) m_safe[c] = 1;
+                       if (col == c_poison) m_poison[c] = 1;
+                       if (c_bad >= 0 && col == c_bad) m_bad[c] = 1;
+                   });
+    }
+    void eye_sample() {                           // V2-33: the map against the land, now
+        double seen = 0, right = 0, ghost = 0;
+        for (int c = 0; c < NN; ++c) {
+            if (!m_seen[c]) continue;
+            seen += 1;
+            bool f = food_full(c);
+            right += (m_wall[c] == walls[c]) && (m_food[c] == f) && (m_shelter[c] == (c == shelter));
+            ghost += m_food[c] && !f;
+        }
+        eacc[0] += 1; eacc[1] += seen; eacc[2] += right; eacc[3] += ghost;
+    }
+
     void uncertainty(double* u) const {
         for (int c = 0; c < NN; ++c) {
             u[c] = m_seen[c] ? 1.0 - std::exp((double)(-(t - m_last[c])) / TAU) : 1.0;
@@ -374,7 +425,7 @@ struct World {
     // osick / oharm: its sickness this tick; oalive: it took this tick's step (a dead or finished Bob cries no more, and
     // its bites' outcomes can no longer be heard)
     void pair_tick(int ocell, int opos, bool osick, double oharm, bool oalive) {
-        if (ocell >= 0 && cheb(ocell, pos) <= 1) {
+        if (ocell >= 0 && cheb(ocell, pos) <= see) {
             int k = kind4(ocell);
             int col = k == 0 ? c_poison : (k == 1 ? c_safe : (k == 3 ? c_bad : code[1]));
             pcols.push_back(col);
@@ -1210,6 +1261,7 @@ struct Adult {
     // hurt_safe, passup_opp, passup. V2-32: one step at a time (test_begin, test_step1, test_end), the same loop
     int meals = 0, opp = 0, passed = 0;
     bool safe_mode = false;
+    bool eye_meas = false;                        // V2-33: take the eye's measures with the 3 x 3 view too (OLD)
     void test_life(bool sm_, double* out) {
         int c;
         test_begin(sm_);
@@ -1290,6 +1342,10 @@ struct Adult {
             w.opp_o += adj_o; w.took_o += adj_o && ate && !w.is_new(w.pos);
             w.opp_b += adj_b; w.took_b += adj_b && ate && w.is_bad[w.pos];
             if (s0) { w.opp_s0 += adj_s; w.took_s0 += adj_s && ate && w.is_safe[w.pos]; }
+            if (w.eye_mode || eye_meas) {      // V2-33: the map every 100 steps; the first step on the shelter
+                if (w.t % 100 == 0) w.eye_sample();
+                if (w.first_shel < 0 && w.pos == w.shelter) w.first_shel = w.t;
+            }
             if (w.pair && w.first_inf >= 0 && tpre >= w.first_inf && tpre < w.first_inf + 500) {   // V2-32
                 w.pst[14] += adj_p; w.pst[15] += took_p;
             }
@@ -1336,10 +1392,13 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     Adult* A = (Adult*)h;
     World& w = A->w;
     int rule = w.rule, D = w.D, felt = w.felt, blame_mode = w.blame_mode, wary = w.wary, trust = w.trust, wwin = w.wwin;
+    int eye_mode = w.eye_mode, eye_nr = w.eye_nr;
+    double eye_fog = w.eye_fog;
     double H = w.H, wpi = w.wpi;
     w = World();
     w.wary = wary; w.wpi = wpi;                   // V2-30d: kept across lives
     w.trust = trust; w.wwin = wwin;               // V2-30f: kept across lives
+    w.eye_mode = eye_mode; w.eye_nr = eye_nr; w.eye_fog = eye_fog;   // V2-33: kept across lives
     w.rule = rule; w.D = D; w.H = H; w.felt = felt; w.sick_on = sick_on; w.shuf = &A->shuf;
     w.blame_mode = blame_mode;                    // V2-30
     A->bb.clear();
@@ -1548,9 +1607,9 @@ void ad_watch_counts(void* h, double* E, double* S, double* wmc) {
 }
 // V2-32: a pair of Bobs. ad_pair_set after ad_start_life on the same land for both: pair on, the watch mode, SHAM's
 // stream; second = 1 moves this Bob to the first free cell next to its start (up, down, right, left)
-void ad_pair_set(void* h, int on, int watch, const uint64_t* srng_state, int second) {
+void ad_pair_set(void* h, int on, int watch, const uint64_t* srng_state, int second, int see) {
     World& w = ((Adult*)h)->w;
-    w.pair = on; w.watch = watch;
+    w.pair = on; w.watch = watch; w.see = see;
     w.srng.set(srng_state);
     if (second)
         for (int a = 0; a < 4; ++a) {
@@ -1629,6 +1688,43 @@ void ad_pair_stats(void* h, double* out) {        // the life's 24 V2-32 measure
 void ad_world_food(void* h, double* out) {        // checks: food_t and food_has of this Bob's World
     World& w = ((Adult*)h)->w;
     for (int c = 0; c < NN; ++c) { out[c] = (double)w.food_t[c]; out[NN + c] = w.food_has[c]; }
+}
+// V2-33: the eye (kept across lives): mode 0 the 3 x 3 view, 1 the ring, 2 blind; receptors; fog; measure (the eye's
+// measures also with the 3 x 3 view)
+void ad_set_eye(void* h, int mode, int nr, double fog, int measure) {
+    Adult* A = (Adult*)h;
+    A->w.eye_mode = mode; A->w.eye_nr = nr; A->w.eye_fog = fog;
+    A->eye_meas = measure;
+}
+// checks: the receptors at Bob's current cell (hit, dist, colour, corner per receptor)
+void ad_eye_look(void* h, double* out) {
+    World& w = ((Adult*)h)->w;
+    eye::Receptor rs[64];
+    eye::look(N, w.pos, w.eye_nr, w.eye_fog, [&w](int c) { return w.walls[c] || w.food_full(c) || c == w.shelter; },
+              [&w](int c) { return w.eye_colour(c); }, rs);
+    for (int k = 0; k < w.eye_nr; ++k) {
+        out[4 * k] = rs[k].hit; out[4 * k + 1] = rs[k].dist; out[4 * k + 2] = rs[k].colour; out[4 * k + 3] = rs[k].corner;
+    }
+}
+void ad_set_pos(void* h, int pos) { World& w = ((Adult*)h)->w; w.pos = pos; }   // checks only
+void ad_mem(void* h, double* out) {               // checks: seen, wall, food, shelter, last per cell
+    World& w = ((Adult*)h)->w;
+    for (int c = 0; c < NN; ++c) {
+        out[5 * c] = w.m_seen[c]; out[5 * c + 1] = w.m_wall[c]; out[5 * c + 2] = w.m_food[c];
+        out[5 * c + 3] = w.m_shelter[c]; out[5 * c + 4] = w.m_last[c];
+    }
+}
+void ad_clear_mem(void* h) {                      // checks: forget the map
+    World& w = ((Adult*)h)->w;
+    std::memset(w.m_seen, 0, NN); std::memset(w.m_wall, 0, NN); std::memset(w.m_food, 0, NN);
+    std::memset(w.m_shelter, 0, NN);
+    for (int c = 0; c < NN; ++c) w.m_last[c] = -1;
+}
+void ad_write_view(void* h) { ((Adult*)h)->w.write_view(); }
+void ad_eye_stats(void* h, double* out) {         // samples, mean seen cells, mean right, mean ghost food, first shelter
+    World& w = ((Adult*)h)->w;
+    double n = w.eacc[0] > 0 ? w.eacc[0] : 1.0;
+    out[0] = w.eacc[0]; out[1] = w.eacc[1] / n; out[2] = w.eacc[2] / n; out[3] = w.eacc[3] / n; out[4] = w.first_shel;
 }
 int ad_blame_delta(void* h, double* out) {       // the last blame step's change to each of the P_TOTAL numbers
     Adult* A = (Adult*)h;

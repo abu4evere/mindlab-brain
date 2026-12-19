@@ -47,6 +47,7 @@ _LL = ctypes.c_longlong
 lib.tr_new.argtypes = [_I, _P, _D, _I, _I, _I, _P, _P, _D, _P, _LL, _I, _P]
 lib.tr_new.restype = _P
 lib.tr_free.argtypes = [_P]
+lib.tr_set_eye.argtypes = [_P, ctypes.c_int, ctypes.c_int, _D]  # V2-33: mode, receptors, fog
 lib.tr_start_life.argtypes = [_P, _P, _I, _P, _I, _I, _P, _P, _I, _P, _I, _I, _I, _P, _I, _P]
 lib.tr_set_rng.argtypes = [_P, _P]
 lib.tr_set_mem.argtypes = [_P, _P, _D, _I]

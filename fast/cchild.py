@@ -49,7 +49,7 @@ def params_dict(flat, shapes):
     return out
 
 
-def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=True, log_every=20):
+def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=True, log_every=20, eye=None):
     """BEST's childhood for one seed. Returns the final numbers (MoveVIN's dict)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -68,6 +68,8 @@ def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=
     rrng = lifecore.state_in(np.random.default_rng([seed, 21]))
     tr = lifecore.Trainer(netA, np.zeros(11), 0.0, (100.0,), 1.0, rng, steps, mem_learn=False, hurts=False, bumps=True)
     lib.tr_child_setup(tr.h, int(fade), 1, 1, rrng.ctypes.data)
+    if eye is not None:                          # V2-33: (mode 1 the ring / 2 blind, receptors, fog)
+        lib.tr_set_eye(tr.h, int(eye[0]), int(eye[1]), float(eye[2]))
     R = R3.regrowth()
     state = {"lives_log": []}
     life = lives = survived = 0

@@ -74,12 +74,19 @@ lib.ad_comp_state.argtypes = [_P, _P]
 lib.ad_whist.argtypes = [_P, _P, _I]
 lib.ad_whist.restype = _I
 lib.ad_watch_counts.argtypes = [_P, _P, _P, _P]
-lib.ad_pair_set.argtypes = [_P, _I, _I, _P, _I]          # V2-32
+lib.ad_pair_set.argtypes = [_P, _I, _I, _P, _I, _I]          # V2-32
 lib.ad_pair_run.argtypes = [_P, _P]
 lib.ad_pair_test_life.argtypes = [_P, _P, _I, _P, _P]
 lib.ad_pair_world_step.argtypes = [_P, _P, _I, _I, _P]
 lib.ad_pair_stats.argtypes = [_P, _P]
 lib.ad_world_food.argtypes = [_P, _P]
+lib.ad_set_eye.argtypes = [_P, _I, _I, _D, _I]           # V2-33
+lib.ad_eye_stats.argtypes = [_P, _P]
+for _f in (lib.ad_eye_look, lib.ad_mem):
+    _f.argtypes = [_P, _P]
+lib.ad_set_pos.argtypes = [_P, _I]
+lib.ad_clear_mem.argtypes = [_P]
+lib.ad_write_view.argtypes = [_P]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -318,14 +325,33 @@ class Adult:
         return E, S, m
 
     # V2-32
-    def pair_set(self, watch, srng, second):
+    def pair_set(self, watch, srng, second, see=1):
         r = state_in(srng)
-        lib.ad_pair_set(self.h, 1, WATCHES[watch], r.ctypes.data, int(second))
+        lib.ad_pair_set(self.h, 1, WATCHES[watch], r.ctypes.data, int(second), int(see))
 
     def pair_stats(self):
         o = np.empty(len(V232_KEYS))
         lib.ad_pair_stats(self.h, o.ctypes.data)
         return dict(zip(V232_KEYS, o.tolist()))
+
+    # V2-33
+    def set_eye(self, mode, nr=32, fog=5.0, measure=False):
+        lib.ad_set_eye(self.h, {"VIEW": 0, "RING": 1, "BLIND": 2}[mode], int(nr), float(fog), int(bool(measure)))
+
+    def eye_stats(self):
+        o = np.empty(5)
+        lib.ad_eye_stats(self.h, o.ctypes.data)
+        return {"map_samples": o[0], "map_seen": o[1], "map_right": o[2], "map_ghost_food": o[3], "first_shelter": o[4]}
+
+    def eye_look(self, nr=32):                  # checks: (hit, dist, colour, corner) per receptor
+        o = np.empty(4 * 64)
+        lib.ad_eye_look(self.h, o.ctypes.data)
+        return o[:4 * nr].reshape(nr, 4)
+
+    def mem(self):                              # checks: seen, wall, food, shelter, last per cell
+        o = np.empty(5 * N * N)
+        lib.ad_mem(self.h, o.ctypes.data)
+        return o.reshape(N * N, 5)
 
     def world_food(self):
         o = np.empty(2 * N * N)

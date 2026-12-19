@@ -1,0 +1,16 @@
+{
+ "EYE": {
+  "survival": 1.0,
+  "map_seen": 218.045,
+  "map_right": 217.23666666666668,
+  "first_shelter": 55.8
+ },
+ "OLD": {
+  "survival": 1.0,
+  "map_seen": 222.4633333333333,
+  "map_right": 221.07666666666665,
+  "first_shelter": 58.8
+ },
+ "steps": 400000,
+ "machine": "Isroil"
+}

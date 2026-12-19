@@ -13,6 +13,7 @@
 #include <deque>
 #include <vector>
 #include "rng.hpp"
+#include "eye.hpp"
 
 extern "C" {
 void bob_plan(int T, int nlev, const double* maps, const double* levels, const double* W, double br,
@@ -87,6 +88,10 @@ struct World {
     double tpos[8][3], tneg[8][3];                // the meaning table
     int L, aut, nauts, nwins, auts[4], wins[4];      // aut: autumn length (v215.AUT; SHORT: 100)
     bool has_tr;                                  // V2-23's traces (the memory's slow inputs), kept on the world
+    // V2-33: the eye. 0 the 3 x 3 view from above (as before), 1 the 1D ring (eye.hpp), 2 blind (touch of the own cell
+    // only; a test probe)
+    int eye_mode = 0, eye_nr = 32;
+    double eye_fog = 5.0;
     int tr_t;
     double tr[4][5];
 
@@ -123,6 +128,7 @@ struct World {
     }
 
     void write_view() {
+        if (eye_mode) { eye_view(); return; }
         int x = cx(pos), y = cy(pos);
         for (int dy = -1; dy <= 1; ++dy)
             for (int dx = -1; dx <= 1; ++dx) {
@@ -135,6 +141,23 @@ struct World {
                 m_shelter[c] = c == shelter;
                 m_last[c] = t;
             }
+    }
+
+    // V2-33: the own cell by touch; then (mode 1) the ring of receptors and the map-builder fed only by their outputs
+    void eye_view() {
+        m_seen[pos] = 1; m_last[pos] = t;
+        m_wall[pos] = walls[pos]; m_food[pos] = food_full(pos); m_shelter[pos] = pos == shelter;
+        if (eye_mode != 1) return;
+        eye::Receptor rs[64];
+        eye::look(N, pos, eye_nr, eye_fog,
+                  [this](int c) { return walls[c] || food_full(c) || c == shelter; },
+                  [this](int c) { return walls[c] ? code[0] : (c == shelter ? code[2] : code[1]); }, rs);
+        eye::build(N, pos, eye_nr, eye_fog, rs,
+                   [this](int c) { m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0; },
+                   [this](int c, int col) {
+                       m_seen[c] = 1; m_last[c] = t;
+                       m_wall[c] = col == code[0]; m_food[c] = col == code[1]; m_shelter[c] = col == code[2];
+                   });
     }
 
     void uncertainty(double* u) const {
@@ -386,6 +409,8 @@ void softmax(const double* z, double* pi) {
 // ------------------------------------------------------------------------------------------------ the trainer
 struct Trainer {
     Net net;
+    int eye_mode = 0, eye_nr = 32;                // V2-33: the eye, copied into each life's World
+    double eye_fog = 5.0;
     int ntau;                                     // the memory (v217.Mem with V2-23's features)
     double taus[4], scale;
     int swap_from = -1;                           // V2-23's swap clamp: the fastest trace reads this one
@@ -925,6 +950,12 @@ void* tr_new(int ntau, const double* taus, double scale, int mem_learn, int hurt
 }
 
 void tr_free(void* h) { delete (Trainer*)h; }
+// V2-33: the eye (kept across lives; 0 the 3 x 3 view, 1 the ring, 2 blind), receptors, fog
+void tr_set_eye(void* h, int mode, int nr, double fog) {
+    Trainer* T = (Trainer*)h;
+    T->eye_mode = mode; T->eye_nr = nr; T->eye_fog = fog;
+    T->w.eye_mode = mode; T->w.eye_nr = nr; T->w.eye_fog = fog;
+}
 
 // one life's land and calendar, from Python (make_land, schedule, codes_for, default_rng(reloc_seed))
 void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* patches, int start,
@@ -933,6 +964,7 @@ void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     Trainer* T = (Trainer*)h;
     World& w = T->w;
     w = World();
+    w.eye_mode = T->eye_mode; w.eye_nr = T->eye_nr; w.eye_fog = T->eye_fog;   // V2-33
     std::memcpy(w.walls, walls, NN);
     w.shelter = shelter;
     std::memset(w.food_has, 0, NN);

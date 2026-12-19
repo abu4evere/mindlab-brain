@@ -1,0 +1,25 @@
+# V2-33 amendment (before any study data)
+
+A1 (19 Dec 2026, after the build, the checks and the pilot; before any study job).
+1. **Build details.** The eye is `fast/eye.hpp` (one code for the childhood engine `life.cpp` and the test engine
+   `adult.cpp`). Receptor k looks along angle 2 pi k / 32 (x to the right, y down the grid). Each receptor also reports
+   whether it stopped at a closed corner gap (it saw the edge where two opaque cells meet); the map-builder needs it to
+   re-trace that ray from the outputs alone. The own cell is read by touch (its kind under Bob). In this study the
+   memory still stores kinds (wall, food, shelter) decoded from the seen colour, as BEST's memory does: the clean
+   memory of colours only is V2-34.
+2. **The swap check** named in the plan ("the swap of hidden kinds, keeping colours, opacity and consequences, changes
+   nothing") is, for the eye, met by construction and checked: the receptors are computed only from opacity and colour
+   (`eye::look` takes nothing else), the map-builder only from the receptors' outputs (`eye::build` takes nothing else),
+   and checks 2-4 compare both with an independent Python reference. In this world each kind has its own colour, so a
+   kind cannot be swapped while keeping the colours; the full swap check belongs to V2-34 (memory of colours only).
+3. **Tests** run in the C++ adult engine on lands without new foods (V2-28's chain with no sickness and no new foods),
+   the same engine for every arm (OLD too, with the old view); the eye's measures (map samples every 100 steps, first
+   step on the shelter) are also taken for OLD. EYE-BLIND: sight off, touch of the own cell only.
+4. **Checks** (`check_v233.py`, `checks_v233_Isroil.log`): 6/6 on the PC (the old view equals the build before V2-33 bit
+   for bit, 74,208 rays equal the Python reference with 760 corner cases, the map-builder marks exactly what was seen,
+   6,302 living steps with every seen cell right, blind changes nothing but the own cell, determinism).
+5. **Pilot** (seed 17, not a study seed; a short childhood of 400,000 steps with the eye; 20 lands 970001-020; reports
+   only): EYE survival 1.00, cells seen 218 (right 217), first step on the shelter 56 on average; OLD (step 5's seed-1
+   kept copy, old view) 1.00, 222 (221), 59. Smoke test: OLD's brain blind survived 0 of 10 lives.
+6. **Jobs:** 48 childhoods (EYE, EYENEAR, EYECLEAR x 16 seeds), each followed by its tests; OLD's tests (16). On the
+   Azure VM, 4 at once, after the 6 checks pass there. Analysis `analyse_v233.py`, committed before data.
