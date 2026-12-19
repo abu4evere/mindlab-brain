@@ -21,3 +21,9 @@ on a step whose tiredness fell (the body's rest at the shelter) instead of on th
 factor multiplies the step's energy cost and tiredness gain in childhood steps before 2.4M. Tests: `A.set_clean`
 (memory, reflexes) and `A.set_pshuf` (the shuffle: one derangement per life, drawn from default_rng([land, 34]), over
 "no colour" and the land's three colours).
+
+A3 (19 Dec 2026 14:20 EST; no analysis). **Machines.** The creator signed in to Azure at 14:16. Seeds 11-16 (54 jobs,
+`jobs_azure.txt`) move to the Azure VM (mindlab-azure, Linux, Arm64, 4 vCPUs), after 9/9 checks there (`go.sh`). The
+creator's PC keeps only seed 9, seed 10 and their tests (`jobs_pc2.txt`, 1 at a time, Idle, since the creator is back
+at the PC); its runner was stopped with BOTH 10 and NOPARENT 10 still running (they finish as their own processes).
+Seeds 1-8 stay on the Uzbekistan PC. Every file records its machine; nothing else changes.
