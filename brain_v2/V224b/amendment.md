@@ -59,3 +59,11 @@ after their first copy at 100,096 steps) and resumed from that copy on the creat
 1 thread each, below-normal priority so the creator's own work comes first; recorded as resumes). The Uzbekistan PC now
 runs seeds 1-2 only (its restart file too). Placement: seeds 1-2 Uzbekistan PC, 3-4 the creator's PC, 5-7 Oracle,
 8 Google; when the clouds stop, 5-8 resume from their fetched copies.
+
+A-STOP (19 Dec 2026 16:35 EST). **Stopped early, at the creator's word, before any analysis.** The creator, 19 Dec
+2026, after the meaning audit: Paper 1 will be written only from runs on the clean base, so this run (on the old base:
+the 3 x 3 view, the kind memory, the walking reflexes, the same as the Bob it was compared with) cannot be used there,
+and V2-24b is to be re-run on the clean base ("if yes we gotta stop it"). State at the stop (home phase, at the 1M
+checks the home survival was 0.00-0.28 throughout, gate 0.9): seeds 1 7.7M, 2 4.1M, 5 4.2M, 6 6.5M, 7 7.0M, 8 9.2M (the
+Uzbekistan PC), 3 3.1M, 4 4.2M (the creator's PC). Every file is kept: the Uzbekistan PC's output copied to
+`output_uz/` (38 files, 575,377,969 bytes, equal on both sides), the PC's in `output/`. Not analysed; no findings.
