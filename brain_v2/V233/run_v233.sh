@@ -1,6 +1,6 @@
 #!/bin/bash
 # V2-33 runner: P jobs at once from a job file (one per line: "job ARM SEED").
-#   nohup bash run_v233.sh 8 jobs_google.txt > runner.out 2>&1 &
+#   nohup bash run_v233.sh 4 jobs_azure.txt > runner.out 2>&1 &
 # Each job's output goes to output/logs/<job>.out; a line per finished job in output/jobs_<host>.log.
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
