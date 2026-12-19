@@ -23,3 +23,10 @@ A1 (19 Dec 2026, after the build, the checks and the pilot; before any study job
    kept copy, old view) 1.00, 222 (221), 59. Smoke test: OLD's brain blind survived 0 of 10 lives.
 6. **Jobs:** 48 childhoods (EYE, EYENEAR, EYECLEAR x 16 seeds), each followed by its tests; OLD's tests (16). On the
    Azure VM, 4 at once, after the 6 checks pass there. Analysis `analyse_v233.py`, committed before data.
+
+A2 (19 Dec 2026 02:50 EST, before any data from seeds 1-12; seeds 13-16 started on the PC at 02:00 have no
+results yet). **Machines.** The Azure sign-in asked for the creator's phone (two-step code) at 02:00 and the creator
+went to sleep, so Azure is not used: seeds 13-16 (16 jobs) run on the creator's PC (Isroil, Intel i3-1315U, Windows) and
+seeds 1-12 (48 jobs, `jobs_uz.txt` = the former `jobs_azure.txt`) on the Uzbekistan PC (Ryzen 5 5600, Windows), each
+built there with the same g++ flags and started only after the 6 checks pass on that machine (`checks_v233_<host>.log`).
+All jobs at Idle priority (`run_pc.py`); every result file records its machine. Nothing else changes.
