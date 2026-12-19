@@ -1,0 +1,1 @@
+{"cs_step": 4000000, "cs_best": 2468.317073170732, "cy_at": 3886812, "cy_step": 3885738, "updates": {"ac": 62827, "copy": 600000, "y": 56848, "replay": 83954}, "engine": "C++ (fast/life.cpp, step 5)"}

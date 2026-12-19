@@ -1,0 +1,1 @@
+{"arm": "BOTH", "seed": 12, "clean": {"parent": 1, "cmem": 1, "reflexes": 1, "fr_rest": 1, "nursery": 2400000, "kind_noise": 0}, "seconds": 3262, "machine": "mindlab-azure"}

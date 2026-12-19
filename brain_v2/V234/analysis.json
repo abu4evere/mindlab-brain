@@ -1,0 +1,517 @@
+{
+ "primary": {
+  "mean": 0.7675000000000001,
+  "ci95": [
+   0.715,
+   0.82125
+  ],
+  "n": 16
+ },
+ "checks": {
+  "CLEAN - RANDOM": {
+   "mean": 0.7675000000000001,
+   "ci95": [
+    0.715,
+    0.82125
+   ],
+   "n": 16
+  },
+  "CLEAN - CLEAN_SHUF": {
+   "mean": 0.7675000000000001,
+   "ci95": [
+    0.715,
+    0.82125
+   ],
+   "n": 16
+  }
+ },
+ "verdict": "WEAKER BUT USED",
+ "contrasts": {
+  "CLEAN - EYE (the price, eye fixed)": {
+   "mean": -0.07250000000000001,
+   "ci95": [
+    -0.1425,
+    -0.007500000000000014
+   ],
+   "n": 16
+  },
+  "CLEAN - OLD": {
+   "mean": -0.21,
+   "ci95": [
+    -0.26125,
+    -0.1575
+   ],
+   "n": 16
+  },
+  "parent's part (NOREFLEX - CLEAN)": {
+   "mean": -0.22499999999999998,
+   "ci95": [
+    -0.33375,
+    -0.11874999999999997
+   ],
+   "n": 16
+  },
+  "reflexes' part (NOPARENT - CLEAN)": {
+   "mean": 0.20249999999999999,
+   "ci95": [
+    0.14874999999999997,
+    0.25625
+   ],
+   "n": 16
+  },
+  "interaction (BOTH - NOPARENT - NOREFLEX + CLEAN)": {
+   "mean": 0.05875000000000001,
+   "ci95": [
+    -0.07500000000000001,
+    0.18750000000000003
+   ],
+   "n": 16
+  },
+  "BOTH - EYE (colour memory + nursery)": {
+   "mean": -0.03624999999999999,
+   "ci95": [
+    -0.10375,
+    0.023750000000000014
+   ],
+   "n": 16
+  },
+  "BOTH_HARD - EYE (colour memory alone)": {
+   "mean": -0.04000000000000002,
+   "ci95": [
+    -0.11128125,
+    0.01999999999999997
+   ],
+   "n": 16
+  },
+  "BOTH - BOTH_HARD (the nursery, with parent and reflexes)": {
+   "mean": 0.003750000000000031,
+   "ci95": [
+    -0.08749999999999997,
+    0.08625000000000002
+   ],
+   "n": 16
+  },
+  "CLEAN - CLEAN_HARD (the nursery, clean)": {
+   "mean": -0.051250000000000004,
+   "ci95": [
+    -0.1175,
+    0.022500000000000006
+   ],
+   "n": 16
+  },
+  "EYE reflexes off - on": {
+   "mean": -0.19125,
+   "ci95": [
+    -0.23375,
+    -0.14875
+   ],
+   "n": 16
+  },
+  "BOTH reflexes off - on": {
+   "mean": -0.20375,
+   "ci95": [
+    -0.25250000000000006,
+    -0.15625
+   ],
+   "n": 16
+  },
+  "NOPARENT reflexes off - on": {
+   "mean": -0.16124999999999995,
+   "ci95": [
+    -0.205,
+    -0.12249999999999997
+   ],
+   "n": 16
+  },
+  "CLEAN kept - final": {
+   "mean": 0.007499999999999972,
+   "ci95": [
+    -0.05750000000000002,
+    0.09
+   ],
+   "n": 16
+  }
+ },
+ "means": {
+  "CLEAN_CS fresh": {
+   "survival": 0.7675000000000001,
+   "life": 2504.84875,
+   "meals": 42.08741286989682,
+   "starved": 0.23249999999999998,
+   "never_shelter": 0.21375,
+   "first_shelter": 216.59375,
+   "first_meal": 39.1875,
+   "map_seen": 200.68895008562458
+  },
+  "CLEAN_CS test": {
+   "survival": 0.75125,
+   "life": 2456.89375,
+   "meals": 42.64727295138013,
+   "starved": 0.24875,
+   "never_shelter": 0.30000000000000004,
+   "first_shelter": 217.3125,
+   "first_meal": 37.125,
+   "map_seen": 198.61713352448777
+  },
+  "RANDOM fresh": {
+   "survival": 0.0,
+   "life": 184.585,
+   "meals": 15.944645684997326,
+   "starved": 1.0,
+   "never_shelter": 0.73875,
+   "first_shelter": 49.59375,
+   "first_meal": 20.21875,
+   "map_seen": 124.33283333333333
+  },
+  "RANDOM test": {
+   "survival": 0.0,
+   "life": 181.19625,
+   "meals": 15.906818374674785,
+   "starved": 1.0,
+   "never_shelter": 0.7987500000000001,
+   "first_shelter": 52.40625,
+   "first_meal": 16.6875,
+   "map_seen": 120.15260416666666
+  },
+  "CLEAN_SHUF_CS fresh": {
+   "survival": 0.0,
+   "life": 171.03625,
+   "meals": 6.918608952124478,
+   "starved": 1.0,
+   "never_shelter": 0.8475,
+   "first_shelter": 29.25,
+   "first_meal": 15.53125,
+   "map_seen": 93.08729166666666
+  },
+  "CLEAN_SHUF_CS test": {
+   "survival": 0.0,
+   "life": 174.10999999999999,
+   "meals": 7.705542816451214,
+   "starved": 1.0,
+   "never_shelter": 0.89,
+   "first_shelter": 27.09375,
+   "first_meal": 16.03125,
+   "map_seen": 97.16187500000001
+  },
+  "EYE_CS fresh": {
+   "survival": 0.84,
+   "life": 2722.84375,
+   "meals": 33.485514670241315,
+   "starved": 0.16,
+   "never_shelter": 0.00875,
+   "first_shelter": 82.9375,
+   "first_meal": 11.3125,
+   "map_seen": 210.49397654571152
+  },
+  "EYE_CS test": {
+   "survival": 0.84,
+   "life": 2747.215,
+   "meals": 33.440616572337355,
+   "starved": 0.16,
+   "never_shelter": 0.01625,
+   "first_shelter": 85.4375,
+   "first_meal": 17.15625,
+   "map_seen": 210.75331766295477
+  },
+  "OLD_CS fresh": {
+   "survival": 0.9774999999999999,
+   "life": 2943.85375,
+   "meals": 37.41792563761696,
+   "starved": 0.0225,
+   "never_shelter": 0.02,
+   "first_shelter": 77.34375,
+   "first_meal": 18.1875,
+   "map_seen": 221.22046105072465
+  },
+  "OLD_CS test": {
+   "survival": 0.97375,
+   "life": 2933.94875,
+   "meals": 37.76839644119103,
+   "starved": 0.026250000000000002,
+   "never_shelter": 0.0225,
+   "first_shelter": 79.625,
+   "first_meal": 17.71875,
+   "map_seen": 220.84969362745096
+  },
+  "BOTH_CS fresh": {
+   "survival": 0.8037500000000001,
+   "life": 2655.5525,
+   "meals": 33.432021633587766,
+   "starved": 0.19625000000000004,
+   "never_shelter": 0.02,
+   "first_shelter": 88.1875,
+   "first_meal": 11.71875,
+   "map_seen": 207.6660865221567
+  },
+  "BOTH_CS test": {
+   "survival": 0.825,
+   "life": 2695.18875,
+   "meals": 33.465824230682685,
+   "starved": 0.175,
+   "never_shelter": 0.022500000000000003,
+   "first_shelter": 93.34375,
+   "first_meal": 12.875,
+   "map_seen": 208.10495672881353
+  },
+  "NOPARENT_CS fresh": {
+   "survival": 0.97,
+   "life": 2923.6087500000003,
+   "meals": 37.77597516932532,
+   "starved": 0.03,
+   "never_shelter": 0.0125,
+   "first_shelter": 94.9375,
+   "first_meal": 23.59375,
+   "map_seen": 211.17830486853833
+  },
+  "NOPARENT_CS test": {
+   "survival": 0.9824999999999999,
+   "life": 2962.3737499999997,
+   "meals": 37.77888137619124,
+   "starved": 0.0175,
+   "never_shelter": 0.0075,
+   "first_shelter": 98.03125,
+   "first_meal": 20.625,
+   "map_seen": 210.67134015594542
+  },
+  "NOREFLEX_CS fresh": {
+   "survival": 0.5425,
+   "life": 1958.2775,
+   "meals": 37.693392102176986,
+   "starved": 0.4575,
+   "never_shelter": 0.30625,
+   "first_shelter": 91.59375,
+   "first_meal": 11.6875,
+   "map_seen": 190.4292618641292
+  },
+  "NOREFLEX_CS test": {
+   "survival": 0.48250000000000004,
+   "life": 1820.6725000000001,
+   "meals": 38.32375404413334,
+   "starved": 0.5175,
+   "never_shelter": 0.41250000000000003,
+   "first_shelter": 128.03125,
+   "first_meal": 8.1875,
+   "map_seen": 183.83637078790306
+  },
+  "CLEAN-HARD_CS fresh": {
+   "survival": 0.81875,
+   "life": 2567.0699999999997,
+   "meals": 39.36423136862467,
+   "starved": 0.18125000000000002,
+   "never_shelter": 0.17125,
+   "first_shelter": 165.125,
+   "first_meal": 29.0625,
+   "map_seen": 201.58959276322759
+  },
+  "CLEAN-HARD_CS test": {
+   "survival": 0.8025,
+   "life": 2561.33875,
+   "meals": 40.238152450803526,
+   "starved": 0.1975,
+   "never_shelter": 0.23375,
+   "first_shelter": 178.21875,
+   "first_meal": 30.75,
+   "map_seen": 203.310285878948
+  },
+  "BOTH-HARD_CS fresh": {
+   "survival": 0.8,
+   "life": 2680.7625,
+   "meals": 33.57713992975006,
+   "starved": 0.2,
+   "never_shelter": 0.00875,
+   "first_shelter": 92.78125,
+   "first_meal": 11.78125,
+   "map_seen": 210.24310694272575
+  },
+  "BOTH-HARD_CS test": {
+   "survival": 0.84375,
+   "life": 2751.2775,
+   "meals": 33.546520361027554,
+   "starved": 0.15625,
+   "never_shelter": 0.01,
+   "first_shelter": 93.25,
+   "first_meal": 15.96875,
+   "map_seen": 210.66723002805804
+  },
+  "EYE_NOREFLEX_CS fresh": {
+   "survival": 0.6487499999999999,
+   "life": 2238.44,
+   "meals": 34.06724810089766,
+   "starved": 0.35125,
+   "never_shelter": 0.13375,
+   "first_shelter": 80.875,
+   "first_meal": 10.25,
+   "map_seen": 204.11861264912147
+  },
+  "EYE_NOREFLEX_CS test": {
+   "survival": 0.5775,
+   "life": 2067.325,
+   "meals": 34.29690422569145,
+   "starved": 0.4225,
+   "never_shelter": 0.21250000000000002,
+   "first_shelter": 81.59375,
+   "first_meal": 13.6875,
+   "map_seen": 203.16399717413373
+  },
+  "BOTH_NOREFLEX_CS fresh": {
+   "survival": 0.6000000000000001,
+   "life": 2064.13625,
+   "meals": 34.031246000272255,
+   "starved": 0.4,
+   "never_shelter": 0.18125000000000002,
+   "first_shelter": 88.6875,
+   "first_meal": 10.5625,
+   "map_seen": 201.22552567965795
+  },
+  "BOTH_NOREFLEX_CS test": {
+   "survival": 0.5487500000000001,
+   "life": 1943.8025,
+   "meals": 34.3387378478202,
+   "starved": 0.45125000000000004,
+   "never_shelter": 0.24125000000000002,
+   "first_shelter": 90.03125,
+   "first_meal": 9.5625,
+   "map_seen": 200.08201267965907
+  },
+  "NOPARENT_NOREFLEX_CS fresh": {
+   "survival": 0.8087500000000001,
+   "life": 2570.63375,
+   "meals": 38.33284691095827,
+   "starved": 0.19125,
+   "never_shelter": 0.11125000000000002,
+   "first_shelter": 120.71875,
+   "first_meal": 21.34375,
+   "map_seen": 207.4885456112839
+  },
+  "NOPARENT_NOREFLEX_CS test": {
+   "survival": 0.7562500000000001,
+   "life": 2490.1675,
+   "meals": 38.62607059688021,
+   "starved": 0.24375000000000002,
+   "never_shelter": 0.1375,
+   "first_shelter": 140.96875,
+   "first_meal": 20.0,
+   "map_seen": 207.37552005161712
+  },
+  "CLEAN_final fresh": {
+   "survival": 0.76,
+   "life": 2455.7250000000004,
+   "meals": 41.42584960823178,
+   "starved": 0.24,
+   "never_shelter": 0.22875,
+   "first_shelter": 202.34375,
+   "first_meal": 41.03125,
+   "map_seen": 196.14005644643922
+  },
+  "CLEAN_final test": {
+   "survival": 0.75625,
+   "life": 2466.665,
+   "meals": 41.95762851840553,
+   "starved": 0.24375,
+   "never_shelter": 0.2875,
+   "first_shelter": 256.4375,
+   "first_meal": 37.125,
+   "map_seen": 196.85643831437397
+  },
+  "BOTH_final fresh": {
+   "survival": 0.745,
+   "life": 2575.3025,
+   "meals": 33.03946382846767,
+   "starved": 0.255,
+   "never_shelter": 0.0125,
+   "first_shelter": 95.34375,
+   "first_meal": 14.09375,
+   "map_seen": 207.01451078459368
+  },
+  "BOTH_final test": {
+   "survival": 0.7987500000000001,
+   "life": 2659.93875,
+   "meals": 33.068954078864834,
+   "starved": 0.20125,
+   "never_shelter": 0.02375,
+   "first_shelter": 97.84375,
+   "first_meal": 16.46875,
+   "map_seen": 207.7139904469322
+  },
+  "NOPARENT_final fresh": {
+   "survival": 0.96,
+   "life": 2899.125,
+   "meals": 36.90667766168549,
+   "starved": 0.04,
+   "never_shelter": 0.00875,
+   "first_shelter": 95.3125,
+   "first_meal": 25.0,
+   "map_seen": 210.40488017598344
+  },
+  "NOPARENT_final test": {
+   "survival": 0.9725,
+   "life": 2935.085,
+   "meals": 36.816077709164915,
+   "starved": 0.0275,
+   "never_shelter": 0.005,
+   "first_shelter": 99.1875,
+   "first_meal": 22.65625,
+   "map_seen": 209.5688546557609
+  },
+  "NOREFLEX_final fresh": {
+   "survival": 0.47875,
+   "life": 1789.2625,
+   "meals": 37.163592669687986,
+   "starved": 0.52125,
+   "never_shelter": 0.38,
+   "first_shelter": 83.9375,
+   "first_meal": 13.15625,
+   "map_seen": 185.00799469239465
+  },
+  "NOREFLEX_final test": {
+   "survival": 0.4225,
+   "life": 1698.92,
+   "meals": 38.652453773987204,
+   "starved": 0.5775,
+   "never_shelter": 0.47375,
+   "first_shelter": 106.65625,
+   "first_meal": 10.90625,
+   "map_seen": 181.42263326899592
+  },
+  "CLEAN-HARD_final fresh": {
+   "survival": 0.76625,
+   "life": 2422.6825,
+   "meals": 38.92508925700275,
+   "starved": 0.23375,
+   "never_shelter": 0.21500000000000002,
+   "first_shelter": 175.0625,
+   "first_meal": 39.75,
+   "map_seen": 199.3595255795378
+  },
+  "CLEAN-HARD_final test": {
+   "survival": 0.71375,
+   "life": 2289.91125,
+   "meals": 39.55220979675019,
+   "starved": 0.28625,
+   "never_shelter": 0.29,
+   "first_shelter": 185.96875,
+   "first_meal": 35.59375,
+   "map_seen": 198.2039435402079
+  },
+  "BOTH-HARD_final fresh": {
+   "survival": 0.7575000000000001,
+   "life": 2589.93,
+   "meals": 33.23804697296082,
+   "starved": 0.24250000000000002,
+   "never_shelter": 0.022500000000000003,
+   "first_shelter": 94.6875,
+   "first_meal": 12.71875,
+   "map_seen": 207.08580926459044
+  },
+  "BOTH-HARD_final test": {
+   "survival": 0.80125,
+   "life": 2683.275,
+   "meals": 33.23574755734754,
+   "starved": 0.19874999999999998,
+   "never_shelter": 0.022500000000000003,
+   "first_shelter": 97.0,
+   "first_meal": 11.40625,
+   "map_seen": 208.46086644938765
+  }
+ }
+}

@@ -1,0 +1,4 @@
+test CLEAN_CS 10
+test CLEAN_final 10
+test CLEAN_SHUF_CS 10
+job done CLEAN 10
