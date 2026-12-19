@@ -1,7 +1,7 @@
 # V2-33 findings: a 1D eye for a 2D world
 
 **Status: FINAL (19 Dec 2026). The blind recompute matches every number (`recompute_v233_blind.md`).** Numbers from the
-recompute matches (`recompute_v233_blind.md`).** 64 jobs on 19 Dec 2026: seeds 1-11 on the Uzbekistan PC
+frozen analysis (`analyse_v233.py`, `findings_numbers.md`). 64 jobs on 19 Dec 2026: seeds 1-11 on the Uzbekistan PC
 (DESKTOP-B9PA260) and seeds 12-16 on the creator's PC (Isroil), both Windows, each after 6/6 checks on that machine
 (amendments A2, A4). 16 brains per arm, 50 lives each on Bob's fresh lands (910001-050) and 50 on W3's test lands.
 
