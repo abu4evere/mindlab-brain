@@ -1,94 +1,80 @@
-# V2-33: a clean foundation (Bob grown without written meanings), DRAFT v2
+# V2-33: a 1D eye for a 2D world, DRAFT v1
 
-**Draft v2, 19 Dec 2026.** v1 after the creator's "yes" to step 1 of the order of fixes (`AUDIT_meanings_2026-12-18.md`;
-kept as `questions_draft_v1.md`); round 1 with ChatGPT, Gemini, DeepSeek and Grok (`roundtable_v233_2026-12-19.md`);
-v2 (this). Not frozen: the creator's yes, then freeze (tag `V233-frozen`). All other studies are paused.
-
-v2 changes after round 1: the nursery in **every** new arm (v1 mixed it into the parent's part); a new arm BOTH (the
-clean memory with the parent and the reflexes) so the memory fix and the interaction can be seen; the kept copy only
-from normal-cost life (after the nursery) and the final brain reported too; two learning checks (an untrained brain and
-CLEAN with its meaning table shuffled between colours); OLD and NOPARENT also tested with the walking reflexes off;
-more diagnostics (first food and first rest found, replay counts).
+**Draft v1, 19 Dec 2026**, after the creator: "i think Bob's eye should see in 1D dimension since he is living in 2D
+dimension. Our eyes see in 2D in 3D world just our brain convert that into 3D" (18 Dec) and "i think you gotta fix its
+eye converting it to 1D view cuz if we do it at the end of the day our past results can change so lets go with just 1D
+dimension view eye then the rest" (19 Dec). Not frozen: the advisers' round 1, the creator's yes, then freeze (tag
+`V233-frozen`). All other studies are paused. The clean foundation (no parent, no walking reflexes, memory of colours
+only) follows as V2-34 (`../V234/`), on the 1D-eyed Bob.
 
 ## Why
-The audit found that every Bob so far was given things he never earned: a hand-written parent he copied in childhood
-(A2), reflexes that walk him to the cells the world knows are food or shelter (B1, E4), a memory that stores what each
-cell *is* (wall, food, shelter) instead of what he *saw* (E5), a staleness map and curiosity reward that treat walls
-specially before he has bumped one (E1), and a replay that starts on the true shelter cell (E6). This study removes
-them all and asks the plain question: **can a Bob grown this honestly survive?** ChatGPT's warning, kept as a guide:
-if survival collapses, that itself measures how much of Bob's skill was ours.
+Audit item D1 (`AUDIT_meanings_2026-12-18.md`): Bob sees the 3 x 3 square around him **from above**, written straight
+into a perfect map. A creature living inside a flat world could never see that way: it would see a **line**, things
+hiding what is behind them, far things fainter; any map would be built by its brain from those lines and its own
+movement. Changing the eye changes what every later Bob learns, so it comes first.
 
-## The clean foundation (the same in every new arm)
-- **Memory of what was seen:** Bob's map memory keeps, per cell, only the colour he saw there and when (the colours are
-  dealt anew on every land). The map's channels stay his meaning table's own learned predictions per colour (blocked,
-  fed, rested, hurt), as now. No part of Bob reads the world's kinds.
-- **Staleness and curiosity without the wall exception:** every seen cell grows stale with time, walls included; the
-  curiosity level and reward average over all cells.
-- **Replay on rest:** the childhood replay (FR) starts when Bob's tiredness falls (his body rests), not when he stands
-  on the true shelter cell.
-- Everything else as BEST (V2-8; the C++ childhood of step 5): 4M steps, MoveVIN, A2C, bump lessons, Y, FR, the kept
-  copy CS, the lands, the seasons, the random streams.
+## The eye (body: a sense organ)
+- **A ring of 32 light receptors** around Bob, looking out in 32 evenly spaced directions (360 degrees; Bob has no
+  facing direction, since his moves are up, down, left, right). Each receptor's ray starts at the centre of Bob's cell
+  and travels until it meets **the first thing** in the plane: a wall, a full food cell, the shelter (later, another
+  Bob). Empty floor, and an eaten food cell, let light pass.
+- **Each receptor reports two numbers:** the **colour** of what it meets (the colour dealt for that kind on this land)
+  and its **brightness**, which falls with distance (1 / distance); nothing beyond **the fog, 5 cells**, is seen
+  (brightness 0). Walls and things hide what is behind them.
+- So Bob's eye is a strip of 32 coloured, more or less bright points: a 1D picture.
 
-## Arms (16 seeds each; childhood in the C++ engine)
-- **OLD:** BEST as grown in step 5 (`fast/S5/output/C/C_CS_{seed}`), reused: the parent, the walking reflexes, the old
-  memory, no nursery (a fixed historical anchor, not a paired contrast).
-- **BOTH:** the clean memory, the parent and the walking reflexes kept, the nursery.
-- **NOPARENT:** the clean memory, no parent, the walking reflexes kept, the nursery.
-- **NOREFLEX:** the clean memory, the parent kept, no walking reflexes, the nursery.
-- **CLEAN:** the clean memory, no parent, no walking reflexes, the nursery. **The main arm.**
-- **CLEAN-HARD** (diagnostic): CLEAN without the nursery.
-- **RANDOM** (a learning check, no childhood): the untrained starting brain of each seed with CLEAN's body.
-BOTH, NOPARENT, NOREFLEX and CLEAN form a 2 x 2 (parent x walking reflexes) at the same nursery and memory. In the arms
-that keep the parent or the reflexes, those still read the world's kinds as before: they are ablations that put a
-violation back on purpose, not clean arms.
+## The map-builder (body: built-in geometry, like a visual system that evolved)
+Bob's planner still works on a map, so a built-in part of his brain turns each strip into map memory, using only
+geometry and his own movement:
+- **Where he is:** path integration from his own moves (a move that bumps leaves him in place); the map's frame is the
+  land's grid (an approximation, noted: the start cell's place in that frame is given, as in BEST).
+- **What each ray says:** the cells a ray crosses before its hit are recorded as **seen empty** (floor), the cell it hits
+  as **seen with that colour**, each with the time; Bob's own cell too (he stands on it). Cells no ray reaches are not
+  updated. It knows nothing about food, walls or shelter: only "a colour was seen there" and "light passed there".
+- From there on, everything is as BEST: the meaning table learns per colour what it does (blocked, fed, rested, hurt),
+  the map's channels are its predictions, the planner plans.
+This replaces the 3 x 3 square seen from above. The rest of BEST is **unchanged on purpose** (the parent, the walking
+reflexes and the memory's stored kinds are fixed one step later, in V2-34), so this study measures the eye alone.
 
-"No walking reflexes": the hunger reflex (walk to the nearest food) and the sleep reflex (walk to the shelter) are
-removed. Eating when stepping onto full food stays (physics; a later study on choosing what to eat will need an eat
-action), and tiredness still falls only at the shelter (physics).
-**The nursery** replaces the parent's protection with physical protection, fixed now, before any data: during the first
-2.4M of 4M steps (when the parent used to be present) each step's energy cost and tiredness gain are multiplied by
-0.5 + 0.5 x (step / 2.4M), so the child starts with half the hunger and tiredness and reaches the normal world exactly
-when the parent used to leave. It depends only on age; nothing about food, walls or the shelter is told. Every test is
-at normal physics.
-**The kept copy:** chosen, as in BEST, among the snapshots after the nursery has ended (from 2.4M plus BEST's start
-offset), by the longest recent lives at normal cost; the final brain at 4M is tested too and reported beside it.
+## Arms (16 seeds each; childhood in the C++ engine, BEST's recipe)
+- **OLD:** BEST as grown in step 5 (`fast/S5/output/C/C_CS_{seed}`), reused: the 3 x 3 view from above.
+- **EYE:** BEST's whole childhood with the 1D eye (fog 5 cells) instead of the 3 x 3 view.
+- **EYE-CLEAR** (diagnostic): the 1D eye without fog (light travels to the first thing however far).
 
-## Tests (each kept copy, 50 lives each, nothing learns; normal physics)
-Fresh-land survival (Bob's fresh lands 910001-050, W3r's and V2-8's primary) and test-land survival (W3's lands
-900001-050), each arm **with its own body** (OLD, BOTH and NOPARENT with the walking reflexes; the others without), in
-the C++ adult engine. Also, without retraining: OLD and NOPARENT **with the walking reflexes off** (what their brains
-kept), and CLEAN **with its meaning table's predictions shuffled between colours** at test (does what he learned about
-colours keep him alive, or does wandering and eating on contact suffice?).
+## Tests (each kept copy, 50 lives each, nothing learns)
+Fresh-land survival (Bob's fresh lands 910001-050) and test-land survival (W3's lands 900001-050), each arm with its own
+eye, in the C++ adult engine.
 
-## Primary (decision rule, not a hypothesis test)
-**CLEAN's fresh-land survival** (mean over the 16 brains; 95% bootstrap interval resampling brains, not lives; 10,000
-resamples, generator 0), **counted only if CLEAN clearly beats both learning checks** (CLEAN - RANDOM and CLEAN -
-CLEAN-shuffled, paired by seed, lower bounds above 0):
-- **Viable** if the lower bound is at least 0.80: the clean foundation replaces BEST for every later study (viability,
-  not equality with BEST's 0.99).
-- **Weaker but used** if the mean is at least 0.50: it replaces BEST, and the gap is reported in every later study.
-- **Not viable** if the mean is below 0.50 (or the learning checks fail): the general learning is improved (never by
-  adding written rules) before step 2.
-Reported beside it, with intervals: CLEAN - OLD ("the price of removing what we wrote"), the parent's part
-(NOREFLEX - CLEAN), the reflexes' part (NOPARENT - CLEAN), their interaction (BOTH - NOPARENT - NOREFLEX + CLEAN), the
-memory fix (OLD's reflexes-on survival vs BOTH's), and CLEAN-HARD vs CLEAN (does the nursery matter?).
+## Primary (decision rule)
+**EYE's fresh-land survival** (mean over the 16 brains; 95% bootstrap interval resampling brains; 10,000 resamples,
+generator 0):
+- **Adopted** if the lower bound is at least 0.80: the 1D eye replaces the 3 x 3 view for every later study (V2-34 on).
+- **Adopted, weaker** if the mean is at least 0.50: it replaces the view, and the gap is reported.
+- **Not yet** if the mean is below 0.50: the eye stays (the law asks for it), and V2-34 first finds out why (the fog,
+  the map-builder, or learning), never by giving the view back.
+Reported beside it: EYE - OLD (paired by seed), EYE-CLEAR - EYE (what the fog costs).
 
 ## Secondaries
-Test-land survival; life length; meals per 1,000 steps; share of steps hungry; deaths by starvation; **when Bob first
-gained energy and first rested by himself, and how often he returned** (discovery against use); what Bob learned (the
-meaning table's fed / rested / blocked predictions for the food, shelter and wall colours); unique cells visited and
-wall bumps per life; how often Y and FR ran in childhood; learning curves around the end of the nursery; the final
-brain vs the kept copy; speed.
+Test-land survival; life length; meals per 1,000; share of steps hungry; how much of the map is known over a life (cells
+seen at least once; at each step); how long until he first finds food and the shelter; wall bumps; what the meaning
+table learned; the planner's map compared with the true land (cells right / wrong / unknown); speed per childhood.
 
 ## Expected before data (the creator fills in; Claude's guesses)
-CLEAN viable (lower bound >= 0.80): 30%; at least 0.50: 60%. The walking reflexes matter more than the parent.
+EYE adopted (lower bound >= 0.80): 65% (the parent and the reflexes still help); EYE-CLEAR at least as good as EYE: 70%.
 
 ## Build and compute
-In `fast/life.cpp` (childhood) and `fast/adult.cpp` (tests): the memory of colours, the staleness without the wall
-exception, replay on rest, switches for the parent, the walking reflexes and the nursery; the colour-shuffled test. Checks before data: with
-every switch in the old position, the engine equals step 5's childhood and the adult engine's tests bit for bit; the
-memory holds no kind (a test that swaps the world's hidden kinds while keeping every colour and consequence: Bob's
-actions and learning must not change, ChatGPT's test; it must also catch random draws or loop orders that follow the
-hidden kinds, Gemini); the meaning table starts empty on every land; the nursery factor; replay only on rest; determinism. A pilot
-(seed 17, not a study seed) reports survival only. 80 new childhoods (about 26-35 minutes each) + tests on the Azure VM
-(started for the run, stopped after; about 12 hours).
+In `fast/life.cpp` (childhood) and `fast/adult.cpp` (tests): the ring of receptors (rays through the grid), the
+map-builder, a switch between the 3 x 3 view and the eye. Checks before data: with the switch on the 3 x 3 view, the
+engine equals step 5 bit for bit; the rays (a Python reference casts the same rays on test lands: the same hits,
+colours, distances; walls hide what is behind them; nothing is seen beyond the fog); the map-builder writes only what
+the rays crossed or hit; determinism. A pilot (seed 17, not a study seed) reports survival and map knowledge only. 32 new
+childhoods (about 26-35 minutes each) + tests on the Azure VM (started for the run, stopped after; about 5 hours).
+
+## Questions for the advisers (round 1)
+1. Is a 360-degree ring of 32 receptors right, or should Bob have a facing direction and a narrower eye?
+2. Should food and the shelter hide what is behind them (as walls do), and is "brightness = 1 / distance" a fair
+   depth cue, or does it give away exact distances?
+3. Is the fog (5 cells) needed, and is 5 fair? (The world is a 15 x 15 room with a few short inside walls.)
+4. Is a built-in map-builder (geometry only) honest, or does it already give Bob too much (the grid frame, path
+   integration, "light passed here = empty")?
+5. What could make EYE look good or bad for the wrong reason?

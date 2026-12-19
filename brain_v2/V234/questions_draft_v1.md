@@ -1,7 +1,7 @@
-# V2-33: a clean foundation (Bob grown without written meanings), DRAFT v1
+# V2-34: a clean foundation (Bob grown without written meanings), DRAFT v1
 
 **Draft v1, 19 Dec 2026, after the creator's "yes" to step 1 of the order of fixes** (`AUDIT_meanings_2026-12-18.md`).
-Not frozen: the advisers' round 1, then the creator's yes, then freeze (tag `V233-frozen`). All other studies are paused.
+Not frozen: the advisers' round 1, then the creator's yes, then freeze (tag `V234-frozen`). All other studies are paused.
 
 ## Why
 The audit found that every Bob so far was given things he never earned: a hand-written parent he copied in childhood
