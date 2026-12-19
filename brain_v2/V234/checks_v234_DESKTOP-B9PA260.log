@@ -1,0 +1,10 @@
+PASS 1 every new switch off equals V2-33's build (childhood with the eye; EYE's tests)  (30,000-step childhood: no clean arg True, all switches off True; 10 test lives True)
+PASS 2 the swap check: noise in the kind memory changes nothing for CLEAN; it does change BOTH's tests  (childhood equal True; CLEAN's 10 tests equal True; BOTH's differ True)
+PASS 3 the colour memory holds only colours, and every cell sensed this step holds the land's colour now  ({'steps': 384, 'sensed': 17498, 'wrong': 0, 'bad_value': 0})
+PASS 4 the meaning table starts empty on every land  (3 lands, learned channels all 0 at the start)
+PASS 5 the nursery factor: cost and tiredness x nf  ({0.5: [(0.5, 0.5), (0.5, 0.5), (0.5, 0.5)], 1.0: [(1.0, 1.0), (1.0, 1.0), (1.0, 1.0)]})
+PASS 6 the parent: no copy step without it, copy steps with it; replay on rest runs  (CLEAN {'ac': 477, 'copy': 0, 'y': 268, 'replay': 287}; BOTH {'ac': 470, 'copy': 7500, 'y': 176, 'replay': 640})
+PASS 7 the walking reflexes off: the brain's own actions (the test differs from the same brain with them)  (10 lives: off 0.0 survived, on 6.0)
+PASS 8 the shuffle: the identity changes nothing; a derangement changes the test  (identity equal True; deranged differs True)
+PASS 9 determinism: a CLEAN childhood twice  (30,000 steps)
+9/9 pass
