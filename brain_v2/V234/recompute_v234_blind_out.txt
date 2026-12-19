@@ -1,0 +1,59 @@
+=== Data checks ===
+files expected 304, present 304, missing 0
+distinct land lists: fresh 1, test 1
+problems: 0
+machines (files): {'DESKTOP-B9PA260': 228, 'Isroil': 38, 'mindlab-azure': 38}
+name field matches file name in all files: True
+shuffle flag per name: {'CLEAN_SHUF_CS': [True]} | CLEAN_SHUF_CS: [True]
+body per name: {'CLEAN_CS': ['["CMEM", 0]'], 'RANDOM': ['["CMEM", 0]'], 'CLEAN_SHUF_CS': ['["CMEM", 0]'], 'EYE_CS': ['"EYE"'], 'OLD_CS': ['"OLD"'], 'BOTH_CS': ['["CMEM", 1]'], 'NOPARENT_CS': ['["CMEM", 1]'], 'NOREFLEX_CS': ['["CMEM", 0]'], 'CLEAN-HARD_CS': ['["CMEM", 0]'], 'BOTH-HARD_CS': ['["CMEM", 1]'], 'EYE_NOREFLEX_CS': ['"EYE-NOREFLEX"'], 'BOTH_NOREFLEX_CS': ['["CMEM", 0]'], 'NOPARENT_NOREFLEX_CS': ['["CMEM", 0]'], 'CLEAN_final': ['["CMEM", 0]'], 'BOTH_final': ['["CMEM", 1]'], 'NOPARENT_final': ['["CMEM", 1]'], 'NOREFLEX_final': ['["CMEM", 0]'], 'CLEAN-HARD_final': ['["CMEM", 0]'], 'BOTH-HARD_final': ['["CMEM", 1]']}
+
+=== Primary ===
+CLEAN_CS fresh survival                    mean 0.768  95% [0.715, 0.821]
+per-brain CLEAN_CS: 0.84 0.74 0.70 0.70 0.70 0.90 0.62 0.70 0.84 0.78 0.80 0.88 0.92 0.56 0.66 0.94
+
+=== Learning checks ===
+CLEAN - RANDOM                             mean 0.768  95% [0.715, 0.821]
+CLEAN - CLEAN_SHUF                         mean 0.768  95% [0.715, 0.821]
+both lower bounds > 0: True
+
+=== Verdict ===
+primary mean 0.768, lower bound 0.715, learning checks pass True -> WEAKER BUT USED
+
+=== Paired contrasts (fresh survival, _CS) ===
+CLEAN - EYE                                mean -0.073  95% [-0.142, -0.008]
+CLEAN - OLD                                mean -0.210  95% [-0.261, -0.158]
+NOREFLEX - CLEAN (parent's part)           mean -0.225  95% [-0.334, -0.119]
+NOPARENT - CLEAN (reflexes' part)          mean 0.202  95% [0.149, 0.256]
+BOTH - NOPARENT - NOREFLEX + CLEAN         mean 0.059  95% [-0.075, 0.188]
+BOTH - EYE (bundle)                        mean -0.036  95% [-0.104, 0.024]
+BOTH-HARD - EYE (memory alone)             mean -0.040  95% [-0.111, 0.020]
+BOTH - BOTH-HARD (nursery's part)          mean 0.004  95% [-0.087, 0.086]
+CLEAN - CLEAN-HARD (nursery in CLEAN)      mean -0.051  95% [-0.117, 0.023]
+
+=== Manipulation checks (fresh lands; mean over brains) ===
+CLEAN_CS       never reached shelter 0.214   mean map_seen 200.689
+EYE_CS         never reached shelter 0.009   mean map_seen 210.494
+BOTH_CS        never reached shelter 0.020   mean map_seen 207.666
+NOPARENT_CS    never reached shelter 0.013   mean map_seen 211.178
+NOREFLEX_CS    never reached shelter 0.306   mean map_seen 190.429
+
+=== Context: every arm's fresh survival (mean, bootstrap 95%) ===
+CLEAN_CS                                   mean 0.768  95% [0.715, 0.821]
+RANDOM                                     mean 0.000  95% [0.000, 0.000]
+CLEAN_SHUF_CS                              mean 0.000  95% [0.000, 0.000]
+EYE_CS                                     mean 0.840  95% [0.791, 0.886]
+OLD_CS                                     mean 0.977  95% [0.964, 0.989]
+BOTH_CS                                    mean 0.804  95% [0.735, 0.854]
+NOPARENT_CS                                mean 0.970  95% [0.959, 0.981]
+NOREFLEX_CS                                mean 0.542  95% [0.465, 0.623]
+CLEAN-HARD_CS                              mean 0.819  95% [0.744, 0.878]
+BOTH-HARD_CS                               mean 0.800  95% [0.745, 0.851]
+EYE_NOREFLEX_CS                            mean 0.649  95% [0.588, 0.713]
+BOTH_NOREFLEX_CS                           mean 0.600  95% [0.529, 0.660]
+NOPARENT_NOREFLEX_CS                       mean 0.809  95% [0.759, 0.854]
+CLEAN_final                                mean 0.760  95% [0.679, 0.824]
+BOTH_final                                 mean 0.745  95% [0.694, 0.795]
+NOPARENT_final                             mean 0.960  95% [0.945, 0.974]
+NOREFLEX_final                             mean 0.479  95% [0.334, 0.617]
+CLEAN-HARD_final                           mean 0.766  95% [0.703, 0.826]
+BOTH-HARD_final                            mean 0.758  95% [0.716, 0.800]
