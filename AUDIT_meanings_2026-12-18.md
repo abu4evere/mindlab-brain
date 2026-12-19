@@ -66,3 +66,24 @@ imitate), but the arm also chose who to copy. Not used after V2-26; noted.
 1. The council (ChatGPT, Gemini, DeepSeek, Grok) checks this list and looks for anything missed.
 2. Antigravity checks the code independently (request: `AUDIT_REQUEST_antigravity.md`).
 3. The creator decides what to fix and in what order; V2-32 stays paused (its fix of A1 is already agreed in principle).
+
+## D. Found after the council (the creator, 18 Dec 2026: "Bob's eye should see in 1D dimension since he is living in 2D")
+**D1. Bob's eyes are a god's-eye view.** `fast/adult.cpp` and `fast/life.cpp` `write_view`: Bob sees the 3 x 3 square
+around him from above, written straight into a perfect map memory, and he always knows his exact cell. A creature inside
+a flat world would see a 1D strip (walls hiding what is behind them, far things fainter) and would have to build any
+map himself from what he sees and how he moves. The map and his position are handed to him.
+
+## The order of the fixes (the creator, 18 Dec 2026: "we will go back and fix all these mistakes one by one in order")
+Each step is a frozen study with the creator's yes, the council, checks and a blind recompute, as always.
+1. **Childhood without a teacher, reflexes only on the spot (A2, B1).** Remove the scripted parent and the walking
+   reflexes (eating on contact stays: it is physics); a nursery world instead (plenty of safe food, slow hunger, the
+   shelter near), made harder step by step. A 2 x 2 test: the old Bob, no parent, no walking reflexes, neither.
+2. **Caution for anything never met (C1).** The wariness applies to every colour Bob has not yet met, not only to the
+   colours the world knows are food.
+3. **Sounds with no built-in meaning; trust in others learned (A1, B2).** Bob hears his own cry when he is sick and
+   learns what the sound goes with; how much the other's experience predicts his own starts at 0 and is learned.
+4. **1D eyes (D1).** Bob sees a strip; a built-in map-builder (geometry only) turns strips and his own movement into his
+   map. Later, perhaps, a learned map-builder.
+5. **Then V2-32 (two learning Bobs) again**, with the fixed Bob.
+Open for the creator: C3 (Bob sees per-land colours, i.e. appearances; the council judged it from unclear wording).
+Antigravity's independent audit (`agents/tasks/T004.md`) is still to come and may add items.
