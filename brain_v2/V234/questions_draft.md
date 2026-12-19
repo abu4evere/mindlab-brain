@@ -1,4 +1,4 @@
-# V2-34: a clean foundation (Bob grown without written meanings), DRAFT v3
+# V2-34: a clean foundation (Bob grown without written meanings), DRAFT v4
 
 **Draft v2, 19 Dec 2026.** v1 after the creator's "yes" to step 1 of the order of fixes (`AUDIT_meanings_2026-12-18.md`;
 kept as `questions_draft_v1.md`); round 1 with ChatGPT, Gemini, DeepSeek and Grok (`roundtable_v234_2026-12-19.md`);
@@ -13,6 +13,12 @@ receptors, fog 5 cells); its memory is fed only by what the receptors report (V2
 the 1D eye, the parent, the walking reflexes and the kind memory) makes the price of removing what we wrote a paired
 contrast with the eye held fixed. **Condition:** V2-34 uses V2-33's EYE only if V2-33 finds it at least "weaker but
 used" (mean fresh-land survival >= 0.50); otherwise V2-34 waits and is redrafted. v2 is kept as `questions_draft_v2.md`.
+
+**v4 (19 Dec 2026, after round 2 on v3; `roundtable_v234_2026-12-19.md`):** the three senses spelled out (eye, contact,
+bump), "light passed" a purely perceptual state with no prediction, BOTH-HARD added, EYE also tested with its walking
+reflexes off, new test lands for every arm, the shuffle and swap checks made exact, the eye's gifts listed. **Freezing
+waits for V2-33's result** (Gemini and DeepSeek; the hard rule: no code before the freeze); if V2-33 changes the eye,
+v4 is redrafted on the changed eye. v3 is kept as `questions_draft_v3.md`.
 
 v2 changes after round 1: the nursery in **every** new arm (v1 mixed it into the parent's part); a new arm BOTH (the
 clean memory with the parent and the reflexes) so the memory fix and the interaction can be seen; the kept copy only
@@ -31,10 +37,18 @@ if survival collapses, that itself measures how much of Bob's skill was ours.
 ## The clean foundation (the same in every new arm)
 - **The 1D eye (V2-33):** a ring of 32 receptors around Bob, each reporting the colour and distance of the first
   opaque cell along its line within 5 cells; Bob's own cell by touch.
-- **Memory of what was seen:** Bob's map memory keeps, per cell, only what the receptors reported there and when: the
-  colour of a cell a receptor stopped at, or "light passed" for a cell a line crossed (the colours are dealt anew on
-  every land). The map's channels stay his meaning table's own learned predictions per colour (blocked, fed, rested,
-  hurt), as now. No part of Bob reads the world's kinds.
+- **Contact:** Bob feels the colour of the cell he stands on (a touch sense; this is how he knows what he is eating
+  when he steps onto food he had not seen). **Bump:** a move that does not change his position is felt; the bump
+  lesson reads his own map around the target cell, as now (so it learns from what he perceived there).
+- **Memory of what was sensed:** Bob's map memory keeps, per cell, one of three states and when: **unseen**; **light
+  passed** (a receptor's line crossed the cell without stopping); **colour seen** (a receptor stopped there, or touch).
+  Eaten food and empty floor give the same "light passed". The colours are dealt anew on every land. The map's
+  channels stay his meaning table's own learned predictions per colour (blocked, fed, rested, hurt), as now; a
+  light-passed cell has no colour, so its channels are empty, the same as an unseen cell's (it is not told to be
+  walkable, safe or bare); "light passed" differs from "unseen" only in staleness and curiosity (it has been looked
+  at). No part of Bob reads the world's kinds.
+- **The eye's own gifts, named:** exact distance (1/d), a fixed compass, the land's grid as the map frame, and
+  path integration from his true position (0 on a bump). These are a built body, kept from V2-33, not meanings.
 - **Staleness and curiosity without the wall exception:** every seen cell grows stale with time, walls included; the
   curiosity level and reward average over all cells.
 - **Replay on rest:** the childhood replay (FR) starts when Bob's tiredness falls (his body rests), not when he stands
@@ -52,6 +66,8 @@ if survival collapses, that itself measures how much of Bob's skill was ours.
 - **NOREFLEX:** the clean memory, the parent kept, no walking reflexes, the nursery.
 - **CLEAN:** the clean memory, no parent, no walking reflexes, the nursery. **The main arm.**
 - **CLEAN-HARD** (diagnostic): CLEAN without the nursery.
+- **BOTH-HARD** (diagnostic): BOTH without the nursery, so EYE vs BOTH-HARD is the colour memory alone (with the eye,
+  the parent and the reflexes kept) and BOTH vs BOTH-HARD the nursery alone.
 - **RANDOM** (a learning check, no childhood): the untrained starting brain of each seed with CLEAN's body.
 BOTH, NOPARENT, NOREFLEX and CLEAN form a 2 x 2 (parent x walking reflexes) at the same nursery and memory. In the arms
 that keep the parent or the reflexes, those still read the world's kinds as before: they are ablations that put a
@@ -69,12 +85,14 @@ at normal physics.
 offset), by the longest recent lives at normal cost; the final brain at 4M is tested too and reported beside it.
 
 ## Tests (each kept copy, 50 lives each, nothing learns; normal physics)
-Fresh-land survival (Bob's fresh lands 910001-050, W3r's and V2-8's primary) and test-land survival (W3's lands
+Fresh-land survival on **new lands 920001-050** (none used before, so the reused EYE brains are not judged on the
+lands that let V2-33 pass them) and test-land survival (W3's lands
 900001-050), each arm **with its own body** (OLD, EYE, BOTH and NOPARENT with the walking reflexes; the others without),
-in the C++ adult engine on lands without new foods (as V2-33). Also, without retraining: EYE and NOPARENT **with the
-walking reflexes off** (what their brains
-kept), and CLEAN **with its meaning table's predictions shuffled between colours** at test (does what he learned about
-colours keep him alive, or does wandering and eating on contact suffice?).
+in the C++ adult engine on lands without new foods (as V2-33). Also, without retraining: EYE, BOTH and NOPARENT
+**with the walking reflexes off** (what their brains kept), and CLEAN **with its learned colour profiles shuffled**:
+at the planner's readout only, each colour's whole learned profile (blocked, fed, rested, hurt) is read as another
+colour's, by one fixed permutation per life with no colour left in place; sight, memory and learning updates are
+untouched (does what he learned about colours keep him alive, or do wandering and eating on contact suffice?).
 
 ## Primary (decision rule, not a hypothesis test)
 **CLEAN's fresh-land survival** (mean over the 16 brains; 95% bootstrap interval resampling brains, not lives; 10,000
@@ -87,7 +105,8 @@ CLEAN-shuffled, paired by seed, lower bounds above 0):
   adding written rules) before step 2.
 Reported beside it, with intervals: CLEAN - EYE ("the price of removing what we wrote", the eye held fixed), CLEAN - OLD, the parent's part
 (NOREFLEX - CLEAN), the reflexes' part (NOPARENT - CLEAN), their interaction (BOTH - NOPARENT - NOREFLEX + CLEAN), the
-memory fix (EYE vs BOTH: the colour memory and the nursery together), and CLEAN-HARD vs CLEAN (does the nursery matter?).
+bundle EYE vs BOTH (colour memory and nursery together, labelled so), the memory alone (EYE vs BOTH-HARD), the
+nursery's part (BOTH vs BOTH-HARD), and CLEAN-HARD vs CLEAN (does the nursery matter?).
 
 ## Secondaries
 Test-land survival; life length; meals per 1,000 steps; share of steps hungry; deaths by starvation; **when Bob first
@@ -104,8 +123,8 @@ In `fast/life.cpp` (childhood) and `fast/adult.cpp` (tests), on V2-33's eye: the
 `eye::build`'s receptor outputs only), the staleness without the wall
 exception, replay on rest, switches for the parent, the walking reflexes and the nursery; the colour-shuffled test. Checks before data: with
 every switch in the old position, the engine equals V2-33's build (EYE's childhood and tests) bit for bit; the
-memory holds no kind (a test that swaps the world's hidden kinds while keeping every colour and consequence: Bob's
+memory holds no kind (a test that swaps the world's hidden kinds while keeping every colour, opacity and consequence: Bob's
 actions and learning must not change, ChatGPT's test; it must also catch random draws or loop orders that follow the
 hidden kinds, Gemini); the meaning table starts empty on every land; the nursery factor; replay only on rest; determinism. A pilot
-(seed 17, not a study seed) reports survival only. 80 new childhoods (about an hour each on the PCs) + tests, on the
-Uzbekistan PC and the creator's PC at Idle priority (or Azure if the creator signs in), about 15 hours.
+(seed 17, not a study seed) reports survival only. 96 new childhoods (about an hour each on the PCs) + tests, on the
+Uzbekistan PC and the creator's PC at Idle priority (or Azure if the creator signs in), about 18 hours.
