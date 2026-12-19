@@ -21,7 +21,8 @@ Last updated: 18 Dec 2026, 12:30
   18 Dec, resumed from their safety copies), seeds 3, 4 on your PC. Keep both PCs on.
 
 ## Coming up
-- **OSPool replied (18 Dec, ticket #86147): book the consultation** at osgfacilitation.setmore.com ('Researcher
+- **OSPool consultation BOOKED: Wed 6 Jan 2027, 1:00-1:45 PM (New York time)**, booking ID J3NAAUPT (confirmation
+  emailed). Notes for the call: ACL `docs/research/compute/ospool_call_notes_2026-12-18.md`. (Was: OSPool replied (18 Dec, ticket #86147): book the consultation** at osgfacilitation.setmore.com ('Researcher
   Consultation for OSG Access Point') or join their Office Hours. Talking points and questions: Claude's message of 18 Dec
   (independent single-core jobs, 1-3 h, Python + a small C++ library, checkpoints; ask time limit, containers, C++,
   file transfer, parallel jobs, acknowledgement). Tell Claude when the account is active.
