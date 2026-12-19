@@ -88,6 +88,7 @@ In `fast/life.cpp` (childhood) and `fast/adult.cpp` (tests): the memory of colou
 exception, replay on rest, switches for the parent, the walking reflexes and the nursery; the colour-shuffled test. Checks before data: with
 every switch in the old position, the engine equals step 5's childhood and the adult engine's tests bit for bit; the
 memory holds no kind (a test that swaps the world's hidden kinds while keeping every colour and consequence: Bob's
-actions and learning must not change, ChatGPT's test); the nursery factor; replay only on rest; determinism. A pilot
+actions and learning must not change, ChatGPT's test; it must also catch random draws or loop orders that follow the
+hidden kinds, Gemini); the meaning table starts empty on every land; the nursery factor; replay only on rest; determinism. A pilot
 (seed 17, not a study seed) reports survival only. 80 new childhoods (about 26-35 minutes each) + tests on the Azure VM
 (started for the run, stopped after; about 12 hours).
