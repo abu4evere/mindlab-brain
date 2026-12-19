@@ -49,8 +49,8 @@ the clean one as grown; NOREFLEX, CLEAN and CLEAN-HARD without walking reflexes)
 - **Weaker but used** if the mean is at least 0.50: it replaces BEST, and the gap is reported in every later study.
 - **Not viable** if the mean is below 0.50: the general learning is improved (never by adding written rules) before
   step 2.
-Reported beside it: CLEAN - OLD (paired by seed), and the 2 x 2 split (the parent's part: NOREFLEX - CLEAN... and the
-reflexes' part: NOPARENT - CLEAN), with intervals.
+Reported beside it: CLEAN - OLD (paired by seed), and the split, with intervals: the parent's part (the parent against
+the nursery: NOREFLEX - CLEAN) and the reflexes' part (NOPARENT - CLEAN).
 
 ## Secondaries
 Test-land survival; life length; meals per 1,000 steps; share of steps hungry; deaths by starvation; what Bob learned
