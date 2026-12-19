@@ -87,3 +87,38 @@ Each step is a frozen study with the creator's yes, the council, checks and a bl
 5. **Then V2-32 (two learning Bobs) again**, with the fixed Bob.
 Open for the creator: C3 (Bob sees per-land colours, i.e. appearances; the council judged it from unclear wording).
 Antigravity's independent audit (`agents/tasks/T004.md`) is still to come and may add items.
+
+## E. Antigravity's independent audit (`agents/results/T004.md`, 18 Dec 2026), checked in the code by Claude
+Antigravity agreed with A1, A2, B1, B2, B3 (upgrading B1 and B2 to clear violations) and found more. Each claim below
+was checked in the code and is **confirmed**:
+- **E1. Walls are given away by the staleness channel and the curiosity reward.** `fast/adult.cpp:230`,
+  `fast/life.cpp:143`: `if (m_wall[c]) u[c] = 0.0`: a seen wall never becomes "stale" while every other cell does,
+  so the map and the curiosity reward know which cells are walls before Bob has bumped any.
+- **E2. The MEAN blame rule (V2-30c to V2-32) routes sickness only to the hurt channel.** `fast/adult.cpp:1132`: the
+  blame step zeroes the change on 245 of 281 numbers and keeps only the hurt channel's 36: "sickness must only change
+  how you value the hurt channel" is written.
+- **E3. More oracle knowledge in V2-31 / V2-32's watched memory:** the other's bites are handed over as ready events
+  (Bob has no eyes for the other); `pair_tick` reads the true food kind up to 2 cells away through walls; cry loudness
+  is divided by the world's hidden harm size H; `last_unheard` tells Bob whether a silent, unseen other is alive and
+  near.
+- **E4. The reflexes also read the true walls and run a global shortest-path planner** (not a local body reflex).
+- **E5. The root cause:** Bob's memory stores the world's kinds (`m_wall`, `m_food`, `m_shelter`, `m_safe`,
+  `m_poison`, `m_bad`) instead of only what he saw (the colour of each cell and when). Every leak above reads them.
+- **E6. Smaller:** the FR replay in childhood starts when Bob is on the true shelter cell (`fast/life.cpp:768`), not when
+  his body rests; V2-29's FELT ledger (not used since V2-29b) used the hidden D and H; V2-26's COPY walked a shortest
+  path to the other Bob (retired); the colour pools for the old kinds and the new foods do not overlap
+  (`workbench/W3o/w3o.py:29`, `brain_v2/V228/v228.py:38`; not exploitable by today's brain, but worth fixing).
+- Noted as physics, not leaks: food patches are 2 x 2 and the shelter 1 x 1 (shapes differ), eating happens on stepping
+  onto full food, an eaten food cell looks like floor.
+
+## The order of the fixes, revised after Antigravity (replaces the list above)
+1. **A clean foundation (E5, E1, E4, B1, A2, E6):** Bob's memory keeps only what he saw (colours, when); no wall
+   exception in staleness or curiosity; no walking reflexes (eating on contact stays); replay starts when the body
+   rests; no scripted parent, a nursery world instead. Test: can a Bob grown this way survive? (2 x 2: the parent and
+   the reflexes removed alone and together, the memory fix in every arm.)
+2. **Caution and blame made general (C1, E2):** the wariness applies to every colour not yet met; the blame works on
+   all of Bob's numbers, not only the hurt channel.
+3. **Real social senses (A1, B2, E3):** eyes for the other Bob inside his 3 x 3 view; a sound with no built-in meaning,
+   his own cry heard when he is sick; trust in others learned from 0; nothing about a silent, unseen other.
+4. **1D eyes (D1).**
+5. **Then V2-32 (two learning Bobs) again.**
