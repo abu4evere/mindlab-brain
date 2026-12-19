@@ -27,3 +27,9 @@ A3 (19 Dec 2026 14:20 EST; no analysis). **Machines.** The creator signed in to 
 creator's PC keeps only seed 9, seed 10 and their tests (`jobs_pc2.txt`, 1 at a time, Idle, since the creator is back
 at the PC); its runner was stopped with BOTH 10 and NOPARENT 10 still running (they finish as their own processes).
 Seeds 1-8 stay on the Uzbekistan PC. Every file records its machine; nothing else changes.
+
+A4 (19 Dec 2026 16:39 EST; no analysis). **Seeds 13-16 move from Azure to the Uzbekistan PC**, which finished its 72
+jobs (seeds 1-8) at 16:38 EST; Azure keeps seed 12's four running childhoods and the EYE / OLD / RANDOM tests of seeds 11
+and 12 (`jobs_azure2.txt`, 2 at a time); the Uzbekistan PC runs seeds 13-16 (`jobs_uz2.txt`, 36 jobs, 6 at a time, Idle;
+its checks were 9/9). Azure's first runner was stopped between jobs (its running jobs finish as their own processes);
+no job ran twice. Every file records its machine.
