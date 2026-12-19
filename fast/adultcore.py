@@ -74,6 +74,12 @@ lib.ad_comp_state.argtypes = [_P, _P]
 lib.ad_whist.argtypes = [_P, _P, _I]
 lib.ad_whist.restype = _I
 lib.ad_watch_counts.argtypes = [_P, _P, _P, _P]
+lib.ad_pair_set.argtypes = [_P, _I, _I, _P, _I]          # V2-32
+lib.ad_pair_run.argtypes = [_P, _P]
+lib.ad_pair_test_life.argtypes = [_P, _P, _I, _P, _P]
+lib.ad_pair_world_step.argtypes = [_P, _P, _I, _I, _P]
+lib.ad_pair_stats.argtypes = [_P, _P]
+lib.ad_world_food.argtypes = [_P, _P]
 N, NC = 15, 6
 RULES = {"NOW": 0, "MEM": 1, "SHUF": 2, "HAZ": 3}
 FELTS = {"NONE": 0, "FELT": 1, "BLIND": 2, "WRONG": 3}     # V2-29
@@ -100,6 +106,10 @@ V231_KEYS = ("c_tastes", "c_cries", "c_cries_before", "c_far_steps", "c_unheard_
              "c_taste_o", "c_taste_b", "c_first_p", "c_first_s", "c_first_o", "c_first_b", "c_first_cry", "opp_sm",
              "took_sm", "opp_pw", "took_pw", "m_safe", "m_poison", "whurt_p", "whurt_s", "wgap_p", "fa_hurt_s",
              "fa_hurt_p", "first_sick")
+V232_KEYS = ("p_seen", "p_seen_poison", "p_cries", "p_informative", "p_near", "p_near_shelter", "p_poison_in_view",
+             "p_cries_0", "p_cries_1", "p_cries_2", "p_cries_3", "p_cries_4", "p_cries_5", "p_unused", "p_opp_after",
+             "p_took_after", "p_late_poison", "p_first_inf", "p_m_safe", "p_m_poison", "p_whurt_p", "p_opp_sm",
+             "p_took_sm", "p_pos")                                                                        # V2-32
 P_KEYS = ("W0", "br", "Ws", "Wf", "Wc", "Wp", "bp", "g", "lb", "bo", "wv", "bv")      # MoveVIN6's order
 
 
@@ -307,6 +317,21 @@ class Adult:
         lib.ad_watch_counts(self.h, E.ctypes.data, S.ctypes.data, m.ctypes.data)
         return E, S, m
 
+    # V2-32
+    def pair_set(self, watch, srng, second):
+        r = state_in(srng)
+        lib.ad_pair_set(self.h, 1, WATCHES[watch], r.ctypes.data, int(second))
+
+    def pair_stats(self):
+        o = np.empty(len(V232_KEYS))
+        lib.ad_pair_stats(self.h, o.ctypes.data)
+        return dict(zip(V232_KEYS, o.tolist()))
+
+    def world_food(self):
+        o = np.empty(2 * N * N)
+        lib.ad_world_food(self.h, o.ctypes.data)
+        return o[:N * N], o[N * N:]
+
     def bites_stored(self):
         return self._pairs(lib.ad_bites_stored, 2)
 
@@ -367,3 +392,21 @@ class Adult:
         if getattr(self, "h", None):
             lib.ad_free(self.h)
             self.h = None
+
+
+# V2-32: two Bobs in one world (each Adult started on the same land, then pair_set)
+def pair_run(A, B):
+    lib.ad_pair_run(A.h, B.h)
+
+
+def pair_test_life(A, B, safe_mode=False):
+    oa, ob = np.empty(10), np.empty(10)
+    lib.ad_pair_test_life(A.h, B.h, int(bool(safe_mode)), oa.ctypes.data, ob.ctypes.data)
+    keys = ("survived", "t", "bites_p", "bites_s", "meals", "sick", "hurt_poison", "hurt_safe", "passup_opp", "passup")
+    return dict(zip(keys, oa.tolist())), dict(zip(keys, ob.tolist()))
+
+
+def pair_world_step(A, B, aa, ab):
+    o = np.empty(2, np.int32)
+    lib.ad_pair_world_step(A.h, B.h, int(aa), int(ab), o.ctypes.data)
+    return int(o[0]), int(o[1])

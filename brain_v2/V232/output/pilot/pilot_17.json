@@ -1,0 +1,29 @@
+{
+ "S": {
+  "pi": 0.18597547406309012,
+  "pair_lives": 20,
+  "informative_pair_share": 0.1,
+  "seen_bites_mean": 2.2,
+  "seen_poison_mean": 0.375,
+  "cries_heard_mean": 1.95,
+  "near_steps_mean": 65.25,
+  "near_at_shelter_mean": 15.1,
+  "survival": 0.475,
+  "meals_mean": 74.475,
+  "poison_mean": 4.9
+ },
+ "L": {
+  "pi": 0.21212970654140892,
+  "pair_lives": 20,
+  "informative_pair_share": 0.25,
+  "seen_bites_mean": 2.8,
+  "seen_poison_mean": 0.425,
+  "cries_heard_mean": 2.3,
+  "near_steps_mean": 75.95,
+  "near_at_shelter_mean": 15.025,
+  "survival": 0.475,
+  "meals_mean": 77.525,
+  "poison_mean": 6.725
+ },
+ "machine": "Isroil"
+}

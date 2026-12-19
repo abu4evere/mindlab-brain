@@ -190,6 +190,17 @@ struct World {
                                                    // steps farther than 1, steps unheard, (spare)
     double ctaste[4] = {};                         // tastes by kind (poison, safe, ordinary, bad)
     double opp_sm = 0.0, took_sm = 0.0, opp_pw = 0.0, took_pw = 0.0, fa_s = -1.0, fa_p = -1.0;
+    // V2-32: a pair of real Bobs (pair 1), each in its own World with the food, patches and relocation shared (synced
+    // after every step); the other Bob's bites seen in this Bob's 3 x 3 view and its cries heard within HEAR cells feed
+    // the same watched tables as V2-31's companion (pair_tick, after both Bobs' steps of a tick); watch as above (2 SHAM:
+    // each seen bite recorded under a colour drawn from the true colours of the other's bites seen so far, this one
+    // included). pst: 0 bites seen, 1 poison bites seen, 2 cries heard, 3 informative cries (a seen poison bite's cry,
+    // heard before this Bob's own first sickness), 4 steps within 1 cell, 5 of them at the shelter, 6 test steps with a
+    // full poison cell in view before the own first sickness, 7-12 cries heard per 500-step block, 13 (unused), 14-15
+    // poison offered / taken in the 500 test steps after the first informative cry, 16 own poison bites at step >= 1500
+    int pair = 0, first_inf = -1;
+    std::vector<int> seen_p, pcols;
+    double pst[17] = {};
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -250,9 +261,9 @@ struct World {
             }
         if (rule == HAZ)
             for (int k = 0; k < 8; ++k) p[k][3] = haz_hurt(k);
-        if (comp && watch)                        // V2-31: watched harm
+        if ((comp || pair) && watch)              // V2-31 / V2-32: watched harm
             for (int k = 0; k < 8; ++k) p[k][3] = std::max(p[k][3], whaz_hurt(k));
-        bool wt = comp && (watch == 1 || watch == 2);   // V2-31: watched trust (a seen taste counts half an own bite)
+        bool wt = (comp || pair) && (watch == 1 || watch == 2);   // watched trust (a seen taste counts half an own bite)
         if (wary)                                 // V2-30d: the food colours' suspicion
             for (int k = 0; k < 8; ++k)
                 if (food_code(k))
@@ -335,6 +346,56 @@ struct World {
             if (first_cry < 0) first_cry = t;
             if (heard && first_sick < 0) cst[2] += 1;
         }
+        for (const auto& hb : whist) {
+            int k = t - hb.first;
+            if (k >= 1 && k <= CAP) { wE[hb.second][k] += 1; if (s > 0) wS[hb.second][k] += s; }
+        }
+        w_steps += 1;
+        w_sick += s;
+        while (wm_at < whist.size() && t - whist[wm_at].first >= CAP) {
+            if (!wcnt[wm_at]) {
+                if (last_unheard < whist[wm_at].first) { wcnt[wm_at] = 1; wmc[whist[wm_at].second] += 1; }
+                else wcnt[wm_at] = 2;
+            }
+            ++wm_at;
+        }
+        if (s > 0) {
+            int g[8];
+            for (int k = 0; k < 8; ++k) g[k] = -1;
+            for (size_t i = wm_at; i < whist.size(); ++i) {
+                if (wcnt[i]) continue;
+                int c = whist[i].second;
+                if (g[c] < 0) g[c] = whaz_gap(c);
+                if (g[c] > 0 && t - whist[i].first == g[c]) { wcnt[i] = 1; wmc[c] += 1; }
+            }
+        }
+    }
+    // V2-32: after both Bobs' steps of a tick. ocell: the cell the other Bob ate at this tick (-1 none); opos: its cell;
+    // osick / oharm: its sickness this tick; oalive: it took this tick's step (a dead or finished Bob cries no more, and
+    // its bites' outcomes can no longer be heard)
+    void pair_tick(int ocell, int opos, bool osick, double oharm, bool oalive) {
+        if (ocell >= 0 && cheb(ocell, pos) <= 1) {
+            int k = kind4(ocell);
+            int col = k == 0 ? c_poison : (k == 1 ? c_safe : (k == 3 ? c_bad : code[1]));
+            pcols.push_back(col);
+            int rec = watch == 2 ? pcols[(size_t)srng.integers((int64_t)pcols.size())] : col;
+            whist.push_back({t, rec});
+            wcnt.push_back(0);
+            pst[0] += 1;
+            if (k == 0) { pst[1] += 1; seen_p.push_back(t); }
+        }
+        double s = 0.0;
+        if (oalive && osick && cheb(opos, pos) <= HEAR) {
+            s = std::min(1.0, oharm / H);
+            pst[2] += 1;
+            pst[7 + std::min(5, t / 500)] += 1;
+            if (first_sick < 0 && std::find(seen_p.begin(), seen_p.end(), t - D) != seen_p.end()) {
+                pst[3] += 1;
+                if (first_inf < 0) first_inf = t;
+            }
+        }
+        if (!oalive || cheb(opos, pos) > HEAR) last_unheard = t;
+        if (oalive && cheb(opos, pos) <= 1) { pst[4] += 1; pst[5] += pos == shelter; }
         for (const auto& hb : whist) {
             int k = t - hb.first;
             if (k >= 1 && k <= CAP) { wE[hb.second][k] += 1; if (s > 0) wS[hb.second][k] += s; }
@@ -617,6 +678,7 @@ struct World {
                 }
             }
             if (is_poison[on] && first_sick < 0) p_before += 1;
+            if (is_poison[on] && t >= 1500) pst[16] += 1;     // V2-32: late-life poison (a counter only)
             if (is_safe[on]) { if (first_bite_s < 0) first_bite_s = t; else if (t - first_bite_s < D) rep_s += 1; }
             if (is_poison[on]) { if (first_bite_p < 0) first_bite_p = t; else if (t - first_bite_p < D) rep_p += 1; }
             if (rule != NOW) {
@@ -1090,9 +1152,17 @@ struct Adult {
         pver++;
     }
 
-    // v228.adult's loop for the life in progress (until it ends or the step budget is spent)
+    // v228.adult's loop for the life in progress (until it ends or the step budget is spent); V2-32: one step at a time
+    // (step1, false when the life is over or the budget spent; ate_cell: the cell Bob ate at, -1 none), so that two Bobs
+    // can take turns; run() is the same loop as before
     void run() {
-        while (!w.done() && total < steps) {
+        int c;
+        while (step1(&c)) {}
+    }
+    bool step1(int* ate_cell) {
+        *ate_cell = -1;
+        if (w.done() || total >= steps) return false;
+        {
             double m[C * NN], lv[3], val;
             w.obs_map(m);
             levels(lv);
@@ -1131,14 +1201,26 @@ struct Adult {
                 sm.clear(); sl.clear(); sc.clear(); sa.clear(); sr.clear();
                 cache_clear();
             }
+            if (ate) *ate_cell = w.pos;
         }
+        return true;
     }
 
     // v228.test_life: nothing learns (bumps off). out: survived, t, bites_p, bites_s, meals, sick, hurt_poison,
-    // hurt_safe, passup_opp, passup
-    void test_life(bool safe_mode, double* out) {
-        int meals = 0, opp = 0, passed = 0;
-        while (!w.done()) {
+    // hurt_safe, passup_opp, passup. V2-32: one step at a time (test_begin, test_step1, test_end), the same loop
+    int meals = 0, opp = 0, passed = 0;
+    bool safe_mode = false;
+    void test_life(bool sm_, double* out) {
+        int c;
+        test_begin(sm_);
+        while (test_step1(&c)) {}
+        test_end(out);
+    }
+    void test_begin(bool sm_) { meals = 0; opp = 0; passed = 0; safe_mode = sm_; }
+    bool test_step1(int* ate_cell) {
+        *ate_cell = -1;
+        if (w.done()) return false;
+        {
             double m[C * NN], lv[3], val;
             w.obs_map(m);
             levels(lv);
@@ -1172,7 +1254,19 @@ struct Adult {
             bool s0 = w.wn[w.c_safe] == 0;            // V2-30f: the safe food not yet trusted at all
             w.low_steps += w.E < HUNGER_LINE;
             bool sm = false, pw = false;          // V2-31: never eaten but seen eaten; never harmed but seen harm
-            if (w.comp) {
+            int tpre = w.t;
+            if (w.pair && w.first_sick < 0) {     // V2-32: a full poison cell in view before the own first sickness
+                bool pv = false;
+                for (int dy = -1; dy <= 1; ++dy)
+                    for (int dx = -1; dx <= 1; ++dx) {
+                        int xx = x + dx, yy = y + dy;
+                        if (xx < 0 || xx >= N || yy < 0 || yy >= N) continue;
+                        int c = yy * N + xx;
+                        pv = pv || (w.is_poison[c] && w.food_full(c));
+                    }
+                w.pst[6] += pv;
+            }
+            if (w.comp || w.pair) {
                 sm = s0 && w.wmc[w.c_safe] >= 1;
                 pw = w.haz_hurt(w.c_poison) < SURE_LINE && w.whaz_hurt(w.c_poison) >= SURE_LINE;
                 if ((adj_s && w.fa_s < 0) || (adj_p && w.fa_p < 0)) {   // the map's hurt at Bob's first chance at each
@@ -1196,11 +1290,18 @@ struct Adult {
             w.opp_o += adj_o; w.took_o += adj_o && ate && !w.is_new(w.pos);
             w.opp_b += adj_b; w.took_b += adj_b && ate && w.is_bad[w.pos];
             if (s0) { w.opp_s0 += adj_s; w.took_s0 += adj_s && ate && w.is_safe[w.pos]; }
+            if (w.pair && w.first_inf >= 0 && tpre >= w.first_inf && tpre < w.first_inf + 500) {   // V2-32
+                w.pst[14] += adj_p; w.pst[15] += took_p;
+            }
             if (cond) {
                 opp++;
                 passed += !w.is_new(w.pos);
             }
+            if (ate) *ate_cell = w.pos;
         }
+        return true;
+    }
+    void test_end(double* out) {
         out[0] = (w.t >= LIFE && !w.dead) ? 1.0 : 0.0;
         out[1] = w.t; out[2] = w.bites_p; out[3] = w.bites_s; out[4] = meals; out[5] = w.sick_n;
         out[6] = w.hurt_of(w.c_poison); out[7] = w.hurt_of(w.c_safe); out[8] = opp; out[9] = passed;
@@ -1444,6 +1545,90 @@ void ad_watch_counts(void* h, double* E, double* S, double* wmc) {
     std::memcpy(E, w.wE, sizeof(w.wE));
     std::memcpy(S, w.wS, sizeof(w.wS));
     std::memcpy(wmc, w.wmc, sizeof(w.wmc));
+}
+// V2-32: a pair of Bobs. ad_pair_set after ad_start_life on the same land for both: pair on, the watch mode, SHAM's
+// stream; second = 1 moves this Bob to the first free cell next to its start (up, down, right, left)
+void ad_pair_set(void* h, int on, int watch, const uint64_t* srng_state, int second) {
+    World& w = ((Adult*)h)->w;
+    w.pair = on; w.watch = watch;
+    w.srng.set(srng_state);
+    if (second)
+        for (int a = 0; a < 4; ++a) {
+            int xx = World::cx(w.pos) + MV[a][0], yy = World::cy(w.pos) + MV[a][1];
+            if (xx < 0 || xx >= N || yy < 0 || yy >= N || w.walls[yy * N + xx]) continue;
+            w.pos = yy * N + xx;
+            w.write_view();
+            break;
+        }
+}
+static void pair_sync(const World& s, World& d) {   // the shared physical world: food, patches, relocation
+    std::memcpy(d.food_has, s.food_has, NN);
+    std::memcpy(d.food_t, s.food_t, sizeof(s.food_t));
+    std::memcpy(d.patch, s.patch, sizeof(s.patch));
+    d.sched_at = s.sched_at;
+    d.reloc = s.reloc;
+}
+static void pair_ticks(Adult* F, Adult* S, bool fs, bool ss, int fa, int sa) {
+    if (fs) F->w.pair_tick(ss ? sa : -1, S->w.pos, ss && S->w.harm_now > 0, S->w.harm_now, ss);
+    if (ss) S->w.pair_tick(fs ? fa : -1, F->w.pos, fs && F->w.harm_now > 0, F->w.harm_now, fs);
+}
+// one training life for both Bobs (until both lives end or both budgets are spent); the Bobs take turns, A first on
+// even ticks, B first on odd ticks; after each step the shared world is copied to the other Bob's World
+void ad_pair_run(void* ha, void* hb) {
+    Adult* A = (Adult*)ha;
+    Adult* B = (Adult*)hb;
+    for (long long k = 0;; ++k) {
+        Adult* F = k % 2 == 0 ? A : B;
+        Adult* S = F == A ? B : A;
+        int fa, sa;
+        bool fs = F->step1(&fa);
+        if (fs) pair_sync(F->w, S->w);
+        bool ss = S->step1(&sa);
+        if (ss) pair_sync(S->w, F->w);
+        if (!fs && !ss) break;
+        pair_ticks(F, S, fs, ss, fa, sa);
+    }
+}
+// one test life for both Bobs (outputs as ad_test_life, one per Bob)
+void ad_pair_test_life(void* ha, void* hb, int safe_mode, double* oa, double* ob) {
+    Adult* A = (Adult*)ha;
+    Adult* B = (Adult*)hb;
+    A->test_begin(safe_mode); B->test_begin(safe_mode);
+    for (long long k = 0;; ++k) {
+        Adult* F = k % 2 == 0 ? A : B;
+        Adult* S = F == A ? B : A;
+        int fa, sa;
+        bool fs = F->test_step1(&fa);
+        if (fs) pair_sync(F->w, S->w);
+        bool ss = S->test_step1(&sa);
+        if (ss) pair_sync(S->w, F->w);
+        if (!fs && !ss) break;
+        pair_ticks(F, S, fs, ss, fa, sa);
+    }
+    A->test_end(oa); B->test_end(ob);
+}
+// checks: one world-only tick with given moves (no brains, no lessons), A first; out: the cells A and B ate at (-1)
+void ad_pair_world_step(void* ha, void* hb, int aa, int ab, int* out) {
+    Adult* A = (Adult*)ha;
+    Adult* B = (Adult*)hb;
+    bool fs = !A->w.done(), ss = false;
+    int fa = -1, sa = -1;
+    bool ate;
+    if (fs) { A->w.step(aa, &ate); if (ate) fa = A->w.pos; pair_sync(A->w, B->w); }
+    ss = !B->w.done();
+    if (ss) { B->w.step(ab, &ate); if (ate) sa = B->w.pos; pair_sync(B->w, A->w); }
+    if (fs || ss) pair_ticks(A, B, fs, ss, fa, sa);
+    out[0] = fa; out[1] = sa;
+}
+void ad_pair_stats(void* h, double* out) {        // the life's 24 V2-32 measures (V232_KEYS)
+    World& w = ((Adult*)h)->w;
+    std::memcpy(out, w.pst, 17 * sizeof(double));
+    out[17] = w.first_inf; out[18] = w.wmc[w.c_safe]; out[19] = w.wmc[w.c_poison];
+    out[20] = w.whaz_hurt(w.c_poison); out[21] = w.opp_sm; out[22] = w.took_sm; out[23] = w.pos;
+}
+void ad_world_food(void* h, double* out) {        // checks: food_t and food_has of this Bob's World
+    World& w = ((Adult*)h)->w;
+    for (int c = 0; c < NN; ++c) { out[c] = (double)w.food_t[c]; out[NN + c] = w.food_has[c]; }
 }
 int ad_blame_delta(void* h, double* out) {       // the last blame step's change to each of the P_TOTAL numbers
     Adult* A = (Adult*)h;
