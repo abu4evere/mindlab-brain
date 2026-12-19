@@ -92,6 +92,15 @@ struct World {
     // only; a test probe)
     int eye_mode = 0, eye_nr = 32;
     double eye_fog = 5.0;
+    // V2-34: the clean foundation (all off = as before, bit for bit). cmem 1: Bob's side reads only the colour memory
+    // m_col (the colour a receptor or touch reported, 0 for "light passed" or unseen), staleness and curiosity over every
+    // cell (no wall exception); the kind memory m_wall / m_food / m_shelter is kept only for the parent and the walking
+    // reflexes of the ablation arms. nf: the nursery's factor on a step's energy cost and tiredness gain. rested: the
+    // tiredness fell this step (the body rests). kind_noise: the swap check (the kind memory overwritten with noise).
+    int cmem = 0, kind_noise = 0;
+    double nf = 1.0;
+    bool rested = false;
+    unsigned char m_col[NN];
     int tr_t;
     double tr[4][5];
 
@@ -144,26 +153,42 @@ struct World {
     }
 
     // V2-33: the own cell by touch; then (mode 1) the ring of receptors and the map-builder fed only by their outputs
+    int touch_colour(int c) const {               // V2-34: the colour felt under Bob (0: bare floor)
+        return walls[c] ? code[0] : (c == shelter ? code[2] : (food_full(c) ? code[1] : 0));
+    }
+    void noise_kinds() {                          // V2-34's swap check: the kind memory becomes noise
+        uint64_t x = 0x9E3779B97F4A7C15ULL * (uint64_t)(t + 1);
+        for (int c = 0; c < NN; ++c) {
+            x ^= x >> 30; x *= 0xBF58476D1CE4E5B9ULL; x ^= x >> 27; x *= 0x94D049BB133111EBULL; x ^= x >> 31;
+            m_wall[c] = x & 1; m_food[c] = (x >> 1) & 1; m_shelter[c] = (x >> 2) & 1;
+        }
+    }
     void eye_view() {
         m_seen[pos] = 1; m_last[pos] = t;
         m_wall[pos] = walls[pos]; m_food[pos] = food_full(pos); m_shelter[pos] = pos == shelter;
-        if (eye_mode != 1) return;
+        if (cmem) m_col[pos] = (unsigned char)touch_colour(pos);
+        if (eye_mode != 1) { if (kind_noise) noise_kinds(); return; }
         eye::Receptor rs[64];
         eye::look(N, pos, eye_nr, eye_fog,
                   [this](int c) { return walls[c] || food_full(c) || c == shelter; },
                   [this](int c) { return walls[c] ? code[0] : (c == shelter ? code[2] : code[1]); }, rs);
         eye::build(N, pos, eye_nr, eye_fog, rs,
-                   [this](int c) { m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0; },
+                   [this](int c) {
+                       m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0;
+                       if (cmem) m_col[c] = 0;
+                   },
                    [this](int c, int col) {
                        m_seen[c] = 1; m_last[c] = t;
                        m_wall[c] = col == code[0]; m_food[c] = col == code[1]; m_shelter[c] = col == code[2];
+                       if (cmem) m_col[c] = (unsigned char)col;
                    });
+        if (kind_noise) noise_kinds();
     }
 
     void uncertainty(double* u) const {
         for (int c = 0; c < NN; ++c) {
             u[c] = m_seen[c] ? 1.0 - std::exp((double)(-(t - m_last[c])) / TAU) : 1.0;
-            if (m_wall[c]) u[c] = 0.0;
+            if (m_wall[c] && !cmem) u[c] = 0.0;
         }
     }
     double curiosity_level() const {
@@ -171,7 +196,7 @@ struct World {
         uncertainty(u);
         int n = 0;
         for (int c = 0; c < NN; ++c)
-            if (!m_wall[c]) open[n++] = u[c];
+            if (cmem || !m_wall[c]) open[n++] = u[c];
         return pairwise(open, n) / n;
     }
     double s_def() const { return std::max(0.0, E_SET - E) / E_SET; }
@@ -187,6 +212,7 @@ struct World {
             }
     }
     int code_at(int c) const {                    // code_map: later layers win (wall, then food, then shelter)
+        if (cmem) return m_col[c];                // V2-34: the colour sensed there
         int v = 0;
         if (m_wall[c]) v = code[0];
         if (m_food[c]) v = code[1];
@@ -250,9 +276,11 @@ struct World {
         int nx = cx(pos) + MV[a][0], ny = cy(pos) + MV[a][1];
         bool moved = false;
         if (a != 4 && !walls[ny * N + nx]) { pos = ny * N + nx; moved = true; }
-        E -= (moved && F > F_TIRED) ? 2.0 : 1.0;
+        double Fb = F;
+        E -= ((moved && F > F_TIRED) ? 2.0 : 1.0) * nf;          // nf = 1 outside the nursery (exact)
         if (pos == shelter) F = std::max(0.0, F - F_SHELTER);
-        else F += 1.0;
+        else F += 1.0 * nf;
+        rested = F < Fb;
         t += 1;
         while (sched_at < sched.size() && sched[sched_at].first == t) relocate(sched[sched_at++].second);
         *ate = false;
@@ -411,6 +439,11 @@ struct Trainer {
     Net net;
     int eye_mode = 0, eye_nr = 32;                // V2-33: the eye, copied into each life's World
     double eye_fog = 5.0;
+    // V2-34 (the world's two copied into each life's World): the colour memory, the swap check's noise, the walking
+    // reflexes (0 off: the brain's own action), replay on rest (FR when the body rests, not on the true shelter cell),
+    // the nursery (the first `nursery` childhood steps: cost and tiredness x (0.5 + 0.5 total / nursery))
+    int cmem = 0, kind_noise = 0, reflexes = 1, fr_rest = 0;
+    long long nursery = 0;
     int ntau;                                     // the memory (v217.Mem with V2-23's features)
     double taus[4], scale;
     int swap_from = -1;                           // V2-23's swap clamp: the fastest trace reads this one
@@ -718,7 +751,8 @@ struct Trainer {
             double lv[4] = {w.s_def(), w.f_def(), w.curiosity_level(), w.season()};
             int cell = w.pos;
             double val;
-            int a = rfx.act(w, act(m, lv, cell, &val));
+            int ab = act(m, lv, cell, &val);
+            int a = reflexes ? rfx.act(w, ab) : ab;
             if (total < fade) {                                     // the parent is present
                 int pa = script();
                 double wc = 0.5 * (1.0 - (double)total / (double)fade);
@@ -730,7 +764,9 @@ struct Trainer {
             }
             double d0 = w.drive(), nb[2] = {w.s_def(), w.f_def()};
             bool ate;
+            w.nf = (nursery > 0 && total < nursery) ? 0.5 + 0.5 * (double)total / (double)nursery : 1.0;
             double cur = world_step(a, &ate);
+            w.nf = 1.0;
             double na[2] = {w.s_def(), w.f_def()};
             double d1 = w.dead ? D_MAX : w.drive();
             double r = 1.0 * 10.0 * (d0 - d1) + 1.0 * 0.05 * cur;
@@ -790,7 +826,7 @@ struct Trainer {
                     }
                 }
             }
-            if (partFR && w.pos == w.shelter && replays < 64 && !store.empty()) {
+            if (partFR && (fr_rest ? w.rested : w.pos == w.shelter) && replays < 64 && !store.empty()) {
                 auto& s = store[(size_t)rrng.integers((int64_t)store.size())];
                 std::vector<const Rec*> rp(s.first.size());
                 for (size_t i = 0; i < rp.size(); ++i) rp[i] = &s.first[i];
@@ -956,6 +992,12 @@ void tr_set_eye(void* h, int mode, int nr, double fog) {
     T->eye_mode = mode; T->eye_nr = nr; T->eye_fog = fog;
     T->w.eye_mode = mode; T->w.eye_nr = nr; T->w.eye_fog = fog;
 }
+// V2-34: the clean foundation's switches (cmem 1 needs the eye, mode 1)
+void tr_set_clean(void* h, int cmem, int reflexes, int fr_rest, long long nursery, int kind_noise) {
+    Trainer* T = (Trainer*)h;
+    T->cmem = cmem; T->reflexes = reflexes; T->fr_rest = fr_rest; T->nursery = nursery; T->kind_noise = kind_noise;
+    T->w.cmem = cmem; T->w.kind_noise = kind_noise;
+}
 
 // one life's land and calendar, from Python (make_land, schedule, codes_for, default_rng(reloc_seed))
 void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* patches, int start,
@@ -965,6 +1007,8 @@ void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     World& w = T->w;
     w = World();
     w.eye_mode = T->eye_mode; w.eye_nr = T->eye_nr; w.eye_fog = T->eye_fog;   // V2-33
+    w.cmem = T->cmem; w.kind_noise = T->kind_noise;                           // V2-34
+    std::memset(w.m_col, 0, NN);
     std::memcpy(w.walls, walls, NN);
     w.shelter = shelter;
     std::memset(w.food_has, 0, NN);
@@ -1035,6 +1079,24 @@ double tr_world_step(void* h, int a, int* ate) {
     return cur;
 }
 int tr_reflex(void* h, int a) { Trainer* T = (Trainer*)h; return T->rfx.act(T->w, a); }
+void tr_set_nf(void* h, double nf) { ((Trainer*)h)->w.nf = nf; }      // V2-34's checks: the nursery factor now
+void tr_check_cmem(void* h, int* out) {             // V2-34's checks: cells sensed this step, wrong colours, bad values
+    World& w = ((Trainer*)h)->w;
+    int sensed = 0, wrong = 0, bad = 0;
+    for (int c = 0; c < NN; ++c) {
+        int v = w.m_col[c];
+        if (v != 0 && v != w.code[0] && v != w.code[1] && v != w.code[2]) bad++;
+        if (w.m_last[c] == w.t) { sensed++; wrong += v != w.touch_colour(c); }
+    }
+    out[0] = sensed; out[1] = wrong; out[2] = bad;
+}
+void tr_world_mem(void* h, unsigned char* out) {     // V2-34's checks: per cell seen, colour memory, wall, food, shelter
+    World& w = ((Trainer*)h)->w;
+    for (int c = 0; c < NN; ++c) {
+        out[5 * c] = w.m_seen[c]; out[5 * c + 1] = w.m_col[c]; out[5 * c + 2] = w.m_wall[c];
+        out[5 * c + 3] = w.m_food[c]; out[5 * c + 4] = w.m_shelter[c];
+    }
+}
 void tr_world_state(void* h, double* s) {            // t, E, F, pos, dead, curiosity, season, in_winter
     World& w = ((Trainer*)h)->w;
     s[0] = w.t; s[1] = w.E; s[2] = w.F; s[3] = w.pos; s[4] = w.dead; s[5] = w.curiosity_level(); s[6] = w.season();

@@ -49,7 +49,8 @@ def params_dict(flat, shapes):
     return out
 
 
-def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=True, log_every=20, eye=None):
+def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=True, log_every=20, eye=None,
+          clean=None):
     """BEST's childhood for one seed. Returns the final numbers (MoveVIN's dict)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -67,7 +68,13 @@ def train(seed, out, name="BEST", steps=None, fade=None, snaps=None, test_snaps=
     rng = np.random.default_rng(10_000 + seed)
     rrng = lifecore.state_in(np.random.default_rng([seed, 21]))
     tr = lifecore.Trainer(netA, np.zeros(11), 0.0, (100.0,), 1.0, rng, steps, mem_learn=False, hurts=False, bumps=True)
-    lib.tr_child_setup(tr.h, int(fade), 1, 1, rrng.ctypes.data)
+    # V2-34: clean = dict(parent, cmem, reflexes, fr_rest, nursery, kind_noise); without the parent the C++ fade is 0
+    # (no copy steps) while the kept copy's window still opens at the old fade (w3k.CFG["fade"] + CS_START)
+    parent = True if clean is None else bool(clean.get("parent", True))
+    lib.tr_child_setup(tr.h, int(fade) if parent else 0, 1, 1, rrng.ctypes.data)
+    if clean is not None:
+        lib.tr_set_clean(tr.h, int(clean.get("cmem", 0)), int(clean.get("reflexes", 1)), int(clean.get("fr_rest", 0)),
+                         int(clean.get("nursery", 0)), int(clean.get("kind_noise", 0)))
     if eye is not None:                          # V2-33: (mode 1 the ring / 2 blind, receptors, fog)
         lib.tr_set_eye(tr.h, int(eye[0]), int(eye[1]), float(eye[2]))
     R = R3.regrowth()

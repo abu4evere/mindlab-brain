@@ -204,6 +204,11 @@ struct World {
     // full food but not), the first step on the shelter
     int eye_mode = 0, eye_nr = 32;
     double eye_fog = 5.0;
+    // V2-34 (as in life.cpp): cmem 1 = Bob's side reads only the colour memory m_col (no wall exception); kind_noise =
+    // the swap check; pshuf_on = the shuffle test (the planner reads colour k's learned profile from colour pshuf[k])
+    int cmem = 0, kind_noise = 0, pshuf_on = 0;
+    int pshuf[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    unsigned char m_col[NN];
     double eacc[4] = {};
     int first_shel = -1;
     int pair = 0, first_inf = -1, see = 1;     // see: how far (cells) this Bob sees the other's bites (amendment A1: 2)
@@ -241,20 +246,32 @@ struct World {
         if (is_bad[c]) return c_bad;
         return code[1];
     }
+    void noise_kinds() {                          // V2-34's swap check: the kind memory becomes noise
+        uint64_t x = 0x9E3779B97F4A7C15ULL * (uint64_t)(t + 1);
+        for (int c = 0; c < NN; ++c) {
+            x ^= x >> 30; x *= 0xBF58476D1CE4E5B9ULL; x ^= x >> 27; x *= 0x94D049BB133111EBULL; x ^= x >> 31;
+            m_wall[c] = x & 1; m_food[c] = (x >> 1) & 1; m_shelter[c] = (x >> 2) & 1;
+        }
+    }
     void eye_view() {                             // V2-33: the own cell by touch, then the ring and the map-builder
         m_seen[pos] = 1; m_last[pos] = t;
         m_wall[pos] = walls[pos]; m_food[pos] = food_full(pos); m_shelter[pos] = pos == shelter;
         if (is_safe[pos]) m_safe[pos] = 1;
         if (is_poison[pos]) m_poison[pos] = 1;
         if (is_bad[pos]) m_bad[pos] = 1;
-        if (eye_mode != 1) return;
+        if (cmem) m_col[pos] = (unsigned char)((walls[pos] || pos == shelter || food_full(pos)) ? eye_colour(pos) : 0);
+        if (eye_mode != 1) { if (kind_noise) noise_kinds(); return; }
         eye::Receptor rs[64];
         eye::look(N, pos, eye_nr, eye_fog, [this](int c) { return walls[c] || food_full(c) || c == shelter; },
                   [this](int c) { return eye_colour(c); }, rs);
         eye::build(N, pos, eye_nr, eye_fog, rs,
-                   [this](int c) { m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0; },
+                   [this](int c) {
+                       m_seen[c] = 1; m_last[c] = t; m_wall[c] = 0; m_food[c] = 0; m_shelter[c] = 0;
+                       if (cmem) m_col[c] = 0;
+                   },
                    [this](int c, int col) {
                        m_seen[c] = 1; m_last[c] = t;
+                       if (cmem) m_col[c] = (unsigned char)col;
                        m_wall[c] = col == code[0]; m_shelter[c] = col == code[2];
                        bool f = col == code[1] || col == c_safe || col == c_poison || (c_bad >= 0 && col == c_bad);
                        m_food[c] = f;
@@ -262,6 +279,7 @@ struct World {
                        if (col == c_poison) m_poison[c] = 1;
                        if (c_bad >= 0 && col == c_bad) m_bad[c] = 1;
                    });
+        if (kind_noise) noise_kinds();
     }
     void eye_sample() {                           // V2-33: the map against the land, now
         double seen = 0, right = 0, ghost = 0;
@@ -278,7 +296,7 @@ struct World {
     void uncertainty(double* u) const {
         for (int c = 0; c < NN; ++c) {
             u[c] = m_seen[c] ? 1.0 - std::exp((double)(-(t - m_last[c])) / TAU) : 1.0;
-            if (m_wall[c]) u[c] = 0.0;
+            if (m_wall[c] && !cmem) u[c] = 0.0;
         }
     }
     double curiosity_level() const {
@@ -286,7 +304,7 @@ struct World {
         uncertainty(u);
         int n = 0;
         for (int c = 0; c < NN; ++c)
-            if (!m_wall[c]) open[n++] = u[c];
+            if (cmem || !m_wall[c]) open[n++] = u[c];
         return pairwise(open, n) / n;
     }
     double s_def() const { return std::max(0.0, E_SET - E) / E_SET; }
@@ -525,6 +543,7 @@ struct World {
         return n > 0 ? tpos[k][3] / std::max(n, 1.0) : 0.0;
     }
     int code_at(int c) const {                    // w3r's code_map (wall, food, shelter), then v228's new colours
+        if (cmem) return m_col[c];                // V2-34: the colour sensed there
         int v = 0;
         if (m_wall[c]) v = code[0];
         if (m_food[c]) v = code[1];
@@ -540,6 +559,7 @@ struct World {
         uncertainty(u);
         for (int c = 0; c < NN; ++c) {
             int k = code_at(c);
+            if (pshuf_on) k = pshuf[k];           // V2-34's shuffle test: another colour's learned profile
             m[0 * NN + c] = m_seen[c] ? p[k][0] : 0.0;
             m[1 * NN + c] = m_seen[c] ? 0.0 : 1.0;
             m[2 * NN + c] = m_seen[c] ? p[k][1] : 0.0;
@@ -1220,7 +1240,7 @@ struct Adult {
             int cell = w.pos;
             int ab = act(m, lv, cell, &val);
             long long ver = pver;                 // the weights this step's plan was made with
-            int a = rfx.act(w, ab);
+            int a = reflexes ? rfx.act(w, ab) : ab;
             double d0 = drv();
             bool ate;
             double cur = world_step(a, &ate);
@@ -1262,6 +1282,7 @@ struct Adult {
     int meals = 0, opp = 0, passed = 0;
     bool safe_mode = false;
     bool eye_meas = false;                        // V2-33: take the eye's measures with the 3 x 3 view too (OLD)
+    int reflexes = 1;                             // V2-34: 0 = the walking reflexes off (the brain's own action)
     void test_life(bool sm_, double* out) {
         int c;
         test_begin(sm_);
@@ -1277,7 +1298,7 @@ struct Adult {
             w.obs_map(m);
             levels(lv);
             int ab = act(m, lv, w.pos, &val);
-            int a = rfx.act(w, ab);
+            int a = reflexes ? rfx.act(w, ab) : ab;
             bool own = a == ab;                   // V2-30: Bob's brain chose this move
             int band = w.E >= 150 ? 0 : (w.E >= 125 ? 1 : (w.E >= 100 ? 2 : (w.E >= 80 ? 3 : 4)));
             int x = World::cx(w.pos), y = World::cy(w.pos);
@@ -1394,11 +1415,14 @@ void ad_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     int rule = w.rule, D = w.D, felt = w.felt, blame_mode = w.blame_mode, wary = w.wary, trust = w.trust, wwin = w.wwin;
     int eye_mode = w.eye_mode, eye_nr = w.eye_nr;
     double eye_fog = w.eye_fog;
+    int cmem = w.cmem, kind_noise = w.kind_noise;
     double H = w.H, wpi = w.wpi;
     w = World();
     w.wary = wary; w.wpi = wpi;                   // V2-30d: kept across lives
     w.trust = trust; w.wwin = wwin;               // V2-30f: kept across lives
     w.eye_mode = eye_mode; w.eye_nr = eye_nr; w.eye_fog = eye_fog;   // V2-33: kept across lives
+    w.cmem = cmem; w.kind_noise = kind_noise;     // V2-34: kept across lives (the shuffle is set per life)
+    std::memset(w.m_col, 0, NN);
     w.rule = rule; w.D = D; w.H = H; w.felt = felt; w.sick_on = sick_on; w.shuf = &A->shuf;
     w.blame_mode = blame_mode;                    // V2-30
     A->bb.clear();
@@ -1695,6 +1719,17 @@ void ad_set_eye(void* h, int mode, int nr, double fog, int measure) {
     Adult* A = (Adult*)h;
     A->w.eye_mode = mode; A->w.eye_nr = nr; A->w.eye_fog = fog;
     A->eye_meas = measure;
+}
+// V2-34: the colour memory, the walking reflexes, the swap check's noise (kept across lives)
+void ad_set_clean(void* h, int cmem, int reflexes, int kind_noise) {
+    Adult* A = (Adult*)h;
+    A->w.cmem = cmem; A->reflexes = reflexes; A->w.kind_noise = kind_noise;
+}
+// V2-34: the shuffle test for this life (call after ad_start_life): on, and colour k reads colour perm[k]'s profile
+void ad_set_pshuf(void* h, int on, const int* perm) {
+    World& w = ((Adult*)h)->w;
+    w.pshuf_on = on;
+    for (int k = 0; k < 8; ++k) w.pshuf[k] = on ? perm[k] : k;
 }
 // checks: the receptors at Bob's current cell (hit, dist, colour, corner per receptor)
 void ad_eye_look(void* h, double* out) {

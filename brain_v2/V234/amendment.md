@@ -1,0 +1,23 @@
+# V2-34 amendments (before any study data)
+
+A1 (19 Dec 2026 10:34 EST, during the build; no childhood of the study has run). **"Light passed" reads the
+learned profile of "no colour".** The frozen text says a light-passed cell "has no colour, so its channels are empty,
+the same as an unseen cell's". The engine (BEST's, unchanged since W3r) treats "no colour" (code 0: bare floor, eaten
+food) as one more entry of the meaning table: Bob learns its consequences by stepping on such cells (not blocked, not
+fed, not rested), exactly as he learns every colour's, and a seen cell with no colour shows that learned profile. That
+is earned, not given (nothing tells Bob the cell is walkable before he has walked such cells), it is what EYE and BEST
+do, and making those channels empty would add a change to CLEAN that CLEAN - EYE would then mix in. So the build keeps
+it: a light-passed cell shows the learned profile of "no colour"; an unseen cell shows nothing (and the "unseen"
+channel). The frozen sentence was written in error, before reading this part of the engine. The shuffle test includes
+"no colour" among the colours it deranges.
+
+A2 (the same time). **How the build realises the plan** (fast/life.cpp, fast/adult.cpp; every switch off = V2-33's build
+bit for bit, check 1): the colour memory `m_col` (written only by the eye's map-builder and by touch of the own cell);
+`cmem` makes the map, the staleness and the curiosity read it (no wall exception); the kind memory is still written
+(from the seen colour, as in V2-33) and read only by the parent and the walking reflexes, so in the clean arms it is
+read by nothing (check 2 overwrites it with noise: CLEAN unchanged bit for bit). Without the parent the C++ copy steps
+never run (fade 0) while the kept copy's window still opens at 2.4M + BEST's offset. Replay on rest: FR's replay runs
+on a step whose tiredness fell (the body's rest at the shelter) instead of on the true shelter cell. The nursery: the
+factor multiplies the step's energy cost and tiredness gain in childhood steps before 2.4M. Tests: `A.set_clean`
+(memory, reflexes) and `A.set_pshuf` (the shuffle: one derangement per life, drawn from default_rng([land, 34]), over
+"no colour" and the land's three colours).

@@ -81,6 +81,8 @@ lib.ad_pair_world_step.argtypes = [_P, _P, _I, _I, _P]
 lib.ad_pair_stats.argtypes = [_P, _P]
 lib.ad_world_food.argtypes = [_P, _P]
 lib.ad_set_eye.argtypes = [_P, _I, _I, _D, _I]           # V2-33
+lib.ad_set_clean.argtypes = [_P, _I, _I, _I]              # V2-34
+lib.ad_set_pshuf.argtypes = [_P, _I, _P]
 lib.ad_eye_stats.argtypes = [_P, _P]
 for _f in (lib.ad_eye_look, lib.ad_mem):
     _f.argtypes = [_P, _P]
@@ -337,6 +339,13 @@ class Adult:
     # V2-33
     def set_eye(self, mode, nr=32, fog=5.0, measure=False):
         lib.ad_set_eye(self.h, {"VIEW": 0, "RING": 1, "BLIND": 2}[mode], int(nr), float(fog), int(bool(measure)))
+
+    def set_clean(self, cmem, reflexes=True, kind_noise=False):          # V2-34 (kept across lives)
+        lib.ad_set_clean(self.h, int(cmem), int(bool(reflexes)), int(bool(kind_noise)))
+
+    def set_pshuf(self, perm=None):             # V2-34's shuffle test for this life (after start); None = off
+        a = np.arange(8, dtype=np.int32) if perm is None else np.asarray(perm, dtype=np.int32)
+        lib.ad_set_pshuf(self.h, int(perm is not None), a.ctypes.data)
 
     def eye_stats(self):
         o = np.empty(5)
