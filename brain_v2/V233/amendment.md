@@ -35,3 +35,10 @@ A3 (19 Dec 2026 08:21 EST; the analysis has not been run and no result has been 
 bound.** The plan says "95% bootstrap interval ... adopted if the lower bound is at least 0.80", i.e. the 2.5th
 percentile of the bootstrap means. `analyse_v233.py` as committed before data used the 5th percentile (a one-sided
 bound); it now uses the plan's 2.5th percentile. The stricter of the two, so this cannot make adoption easier.
+
+A4 (19 Dec 2026 09:22 EST; no analysis run). **Two jobs re-run on the PC.** On the Uzbekistan PC at 18:52 local
+time six processes were ended at once with no error (V2-24b seeds 1, 2, 6, 7 and V2-33 `job EYE 12`, `job EYECLEAR 12`,
+both in their childhoods at about 1.1M and 0.9M steps; no results written). Those two jobs run again from the start
+on the creator's PC (`jobs_pc2.txt`, Idle). The Uzbekistan PC's partial logs `child/EYE_12.log` and
+`child/EYECLEAR_12.log` are not brought over. The same code and seed, so the jobs are the same jobs; only the machine
+(recorded in each file) differs.
