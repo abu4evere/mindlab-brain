@@ -30,3 +30,8 @@ went to sleep, so Azure is not used: seeds 13-16 (16 jobs) run on the creator's 
 seeds 1-12 (48 jobs, `jobs_uz.txt` = the former `jobs_azure.txt`) on the Uzbekistan PC (Ryzen 5 5600, Windows), each
 built there with the same g++ flags and started only after the 6 checks pass on that machine (`checks_v233_<host>.log`).
 All jobs at Idle priority (`run_pc.py`); every result file records its machine. Nothing else changes.
+
+A3 (19 Dec 2026 08:21 EST; the analysis has not been run and no result has been looked at). **The primary's lower
+bound.** The plan says "95% bootstrap interval ... adopted if the lower bound is at least 0.80", i.e. the 2.5th
+percentile of the bootstrap means. `analyse_v233.py` as committed before data used the 5th percentile (a one-sided
+bound); it now uses the plan's 2.5th percentile. The stricter of the two, so this cannot make adoption easier.

@@ -2,8 +2,9 @@
     python analyse_v233.py [DIR]      -> analysis.json, findings_numbers.md
 
 Per brain (16 seeds): survival = share of its 50 lives survived. Bootstrap over brains (10,000 resamples of the 16,
-default_rng(0)); one-sided bounds: the 5th / 95th percentile; two-sided 95% intervals reported beside.
-PRIMARY: EYE's fresh-land survival (kept copy): adopted if the lower bound (5th percentile) >= 0.80; adopted-weaker if
+default_rng(0)); the 95% interval = the 2.5th and 97.5th percentiles (amendment A3: the plan's "95% bootstrap
+interval", so its lower bound is the 2.5th percentile; the first version used the 5th, fixed before any analysis ran).
+PRIMARY: EYE's fresh-land survival (kept copy): adopted if the interval's lower bound >= 0.80; adopted-weaker if
 the mean >= 0.50; otherwise not yet.
 Beside it (paired by seed): EYE - OLD, EYE - EYENEAR, EYECLEAR - EYE, EYE - EYE_BLIND (and OLD - OLD_BLIND).
 Secondaries: test-land survival; meals per 1,000 steps (pooled per brain); the map (mean cells seen, right, ghost food
@@ -53,7 +54,7 @@ def main():
              "EYENEAR_final", "EYECLEAR_final")
     res = {"primary": boot(col("EYE_CS", "survival"))}
     p = res["primary"]
-    res["verdict"] = ("ADOPTED" if p["lo95_one"] >= 0.80 else ("ADOPTED-WEAKER" if p["mean"] >= 0.50 else "NOT YET"))
+    res["verdict"] = ("ADOPTED" if p["ci95"][0] >= 0.80 else ("ADOPTED-WEAKER" if p["mean"] >= 0.50 else "NOT YET"))
     res["contrasts"] = {
         "EYE - OLD": boot(col("EYE_CS", "survival") - col("OLD_CS", "survival")),
         "EYE - EYENEAR": boot(col("EYE_CS", "survival") - col("EYENEAR_CS", "survival")),
@@ -70,8 +71,8 @@ def main():
                                             "life")}
     (HERE / "analysis.json").write_text(json.dumps(res, indent=1))
     L = ["# V2-33 analysis (frozen script)", "",
-         f"**Primary: EYE's fresh-land survival {p['mean']:.3f} (one-sided 95% lower bound {p['lo95_one']:.3f}; "
-         f"95% interval [{p['ci95'][0]:.3f}, {p['ci95'][1]:.3f}]) -> {res['verdict']}**", ""]
+         f"**Primary: EYE's fresh-land survival {p['mean']:.3f} (95% interval [{p['ci95'][0]:.3f}, "
+         f"{p['ci95'][1]:.3f}]) -> {res['verdict']}**", ""]
     for k, v in res["contrasts"].items():
         L.append(f"- {k}: {v['mean']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]")
     L += ["", "| brain, lands | survival | meals /1,000 | cells seen | cells right | ghost food | first shelter | life |",
