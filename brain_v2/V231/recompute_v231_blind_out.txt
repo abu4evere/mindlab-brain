@@ -1,0 +1,107 @@
+==============================================================================
+DATA CHECKS
+files expected 128, present 128, missing 0
+same lands across the 4 arms within (delay, seed): yes
+  (info) seed1 S lands 910001..910050; seed2 S same as seed1: True; L same as S: True
+lives checked: 6400
+  took>opp                                 0
+  c_cries>c_taste_p                        0
+  c_cries_before>c_cries                   0
+  tastes_sum                               0
+  pbs>bites_p                              0
+  pbs!=bites_p_when_never_sick             0
+  cries_before!=cries_when_never_sick      0
+  t_out_of_range                           0
+  survived_vs_t                            0
+  gate_field_mismatch                      0
+==============================================================================
+PRIMARIES (WATCH - NOWATCH, paired by seed, n = 16 seeds)
+test       D    WATCH  NOWATCH     diff               95% CI   1-sided    -/+/0   p exact Holm thr    adj p pass
+P1        14   1.4425   1.9275  -0.4850 [ -0.5725, -0.3938] ub-0.4100 16/ 0/0  0.000015   0.0125  0.00006 True
+P1        42   1.5150   1.9250  -0.4100 [ -0.5038, -0.3163] ub-0.3312 16/ 0/0  0.000015   0.0167  0.00006 True
+P2        14   9.7084   9.7001  +0.0083 [ -0.3959, +0.4075] lb-0.3352  9/ 7/0  0.484726   0.0250  0.96945 False
+P2        42   9.6410   9.7115  -0.0705 [ -0.3661, +0.2470] lb-0.3258 10/ 6/0  0.664673   0.0500  0.96945 False
+  per-seed diff P1 D14: -0.720 -0.340 -0.260 -0.780 -0.540 -0.560 -0.420 -0.500 -0.320 -0.420 -0.600 -0.100 -0.500 -0.340 -0.740 -0.620
+  per-seed diff P1 D42: -0.540 -0.180 -0.440 -0.500 -0.440 -0.860 -0.240 -0.380 -0.200 -0.260 -0.060 -0.440 -0.640 -0.340 -0.500 -0.540
+  per-seed diff P2 D14: +1.016 -0.360 -0.373 -0.829 -1.670 +0.613 -1.048 +0.418 +1.139 -0.879 -0.113 -0.094 +0.967 +1.227 +0.141 -0.024
+  per-seed diff P2 D42: +0.271 -0.163 -0.908 -0.443 +0.704 -1.045 +0.076 +0.453 -0.004 +1.413 +0.547 -0.248 -0.340 -0.797 -0.537 -0.105
+==============================================================================
+SHAM CONDITION on P1: WATCH - SHAM, upper one-sided bound (95th pct) must be < 0
+D14: WATCH 1.4425 SHAM 2.0688 diff -0.6262 95%CI [-0.7412,-0.5063] ub95 -0.5263 -/+ 16/0 (sign-flip p 0.00002, info only) -> holds
+     (secondary) WATCH - SHAM on P2: -0.4965 [-0.7906,-0.1730]
+D42: WATCH 1.5150 SHAM 2.1125 diff -0.5975 95%CI [-0.7175,-0.4763] ub95 -0.4963 -/+ 16/0 (sign-flip p 0.00002, info only) -> holds
+     (secondary) WATCH - SHAM on P2: -0.3229 [-0.7355,+0.1014]
+==============================================================================
+GUARDS (one-sided 95% bootstrap bounds over seeds, paired)
+D14:
+  G1 survival W-N            mean +0.0150  lb5 +0.0012  (> -0.03) True
+  G2 poison/1000 W-1.25N     mean -0.7004  ub95 -0.5601 (< 0)    True   [pooled per brain]
+     alt per-life-mean rate  mean -0.6027  ub95 -0.0404 (< 0)    True
+  G3 meals/1000 W-N          mean -0.7748  lb5 -1.6488  (> -5.0718) True   [pooled]
+     alt per-life-mean rate  mean +0.0159  lb5 -1.0563  (> -5.1682) True
+  (info) G1 on home_survival mean +0.0038  lb5 -0.0038  True
+D42:
+  G1 survival W-N            mean +0.0050  lb5 -0.0100  (> -0.03) True
+  G2 poison/1000 W-1.25N     mean -0.5351  ub95 -0.4139 (< 0)    True   [pooled per brain]
+     alt per-life-mean rate  mean -0.6109  ub95 -0.1928 (< 0)    True
+  G3 meals/1000 W-N          mean -0.6841  lb5 -1.2908  (> -5.0568) True   [pooled]
+     alt per-life-mean rate  mean -0.0742  lb5 -0.8327  (> -5.1373) True
+  (info) G1 on home_survival mean +0.0075  lb5 -0.0013  True
+==============================================================================
+NOT-TESTABLE GATE: share of WATCH test lives with >=1 companion cry heard before Bob's first sickness
+  D14 WATCH    cry-gate  469/800 = 0.5863   (poison bite seen before 1st sickness, cry or not: 0.8387)   <- gate passes (testable)
+  D14 SHAM     cry-gate  596/800 = 0.7450   (poison bite seen before 1st sickness, cry or not: 0.9113)
+  D14 HARM     cry-gate  442/800 = 0.5525   (poison bite seen before 1st sickness, cry or not: 0.8562)
+  D14 NOWATCH  cry-gate  530/800 = 0.6625   (poison bite seen before 1st sickness, cry or not: 0.8875)
+  D42 WATCH    cry-gate  486/800 = 0.6075   (poison bite seen before 1st sickness, cry or not: 0.8688)   <- gate passes (testable)
+  D42 SHAM     cry-gate  602/800 = 0.7525   (poison bite seen before 1st sickness, cry or not: 0.9313)
+  D42 HARM     cry-gate  432/800 = 0.5400   (poison bite seen before 1st sickness, cry or not: 0.8588)
+  D42 NOWATCH  cry-gate  524/800 = 0.6550   (poison bite seen before 1st sickness, cry or not: 0.8962)
+==============================================================================
+VERDICTS
+D14: avoid = YES  [P1 Holm True, SHAM True, G1 True, G2 True]
+      trust = NO  [P2 Holm False, G1 True, G2 True, G3 True]  (if the gate applied to avoid only: trust = NO)
+D42: avoid = YES  [P1 Holm True, SHAM True, G1 True, G2 True]
+      trust = NO  [P2 Holm False, G1 True, G2 True, G3 True]  (if the gate applied to avoid only: trust = NO)
+==============================================================================
+PER-ARM MEANS over 16 brains (rates pooled per brain; survival = test lives)
+  D arm           P1  safe/k   surv   home  pois/k  meals/k  c_tst c_tstP  cries cr_bef sick lives med 1st sick early_p
+ 14 WATCH     1.4425   9.708 0.9387 0.9862  1.2028   49.943  125.1   36.2   36.0  15.10        547         70.0  1.9387
+ 14 SHAM      2.0688  10.205 0.8462 0.9525  1.9049   51.045  112.6   32.9   32.7   9.73        732        146.0  1.7962
+ 14 HARM      1.5262   9.787 0.9337 0.9900  1.2259   50.206  123.3   35.2   35.1  13.95        560         67.0  2.0625
+ 14 NOWATCH   1.9275   9.700 0.9238 0.9825  1.5225   50.718  121.2   35.1   34.9   3.89        790        115.0  2.0850
+ 42 WATCH     1.5150   9.641 0.9375 0.9938  1.3094   49.884  124.3   35.1   34.6  13.82        556        101.0  2.1500
+ 42 SHAM      2.1125   9.964 0.8675 0.9450  1.7406   50.309  117.6   35.0   34.5  11.14        716        179.0  1.6513
+ 42 HARM      1.5662   9.649 0.9150 0.9850  1.3615   50.574  120.5   34.6   34.1  13.02        556         97.5  2.1900
+ 42 NOWATCH   1.9250   9.711 0.9325 0.9863  1.4757   50.568  121.3   35.5   34.9   3.61        796        140.5  2.0575
+
+Clearest-sign secondaries (pooled over all lives of the arm): took/opp
+  D14 WATCH    safe never-eaten-but-seen-safe 774/6502 = 0.1190; poison watched-sick-not-own 69/56287 = 0.0012; untried safe 2279/11328 = 0.2012
+  D14 SHAM     safe never-eaten-but-seen-safe 1449/17947 = 0.0807; poison watched-sick-not-own 2/5711 = 0.0004; untried safe 2398/22145 = 0.1083
+  D14 HARM     safe never-eaten-but-seen-safe 705/5774 = 0.1221; poison watched-sick-not-own 56/51827 = 0.0011; untried safe 2211/10561 = 0.2094
+  D14 NOWATCH  safe never-eaten-but-seen-safe 892/7633 = 0.1169; poison watched-sick-not-own 541/22068 = 0.0245; untried safe 2084/12703 = 0.1641
+  D42 WATCH    safe never-eaten-but-seen-safe 749/6219 = 0.1204; poison watched-sick-not-own 67/48281 = 0.0014; untried safe 2232/10870 = 0.2053
+  D42 SHAM     safe never-eaten-but-seen-safe 1520/16630 = 0.0914; poison watched-sick-not-own 8/6997 = 0.0011; untried safe 2418/21231 = 0.1139
+  D42 HARM     safe never-eaten-but-seen-safe 680/7154 = 0.0951; poison watched-sick-not-own 57/46501 = 0.0012; untried safe 2153/12083 = 0.1782
+  D42 NOWATCH  safe never-eaten-but-seen-safe 873/8313 = 0.1050; poison watched-sick-not-own 520/19487 = 0.0267; untried safe 2116/13417 = 0.1577
+
+pi (final, from trainlogs) per arm
+  D14 WATCH    n=16 mean pi 0.1981  min 0.1769 max 0.2235
+  D14 SHAM     n=16 mean pi 0.2829  min 0.2575 max 0.3164
+  D14 HARM     n=16 mean pi 0.1886  min 0.1494 max 0.2123
+  D14 NOWATCH  n=16 mean pi 0.2327  min 0.1860 max 0.2663
+  D42 WATCH    n=16 mean pi 0.1993  min 0.1850 max 0.2292
+  D42 SHAM     n=16 mean pi 0.2883  min 0.2602 max 0.3253
+  D42 HARM     n=16 mean pi 0.2022  min 0.1692 max 0.2553
+  D42 NOWATCH  n=16 mean pi 0.2378  min 0.1883 max 0.2852
+==============================================================================
+REUSE CHECK: output/repro/WARY-{S,L}_{1,2}.npz vs V2-30d's WARY brains
+  WARY-S_1: arrays 12 keys, bit-identical True, max |diff| 0; pi_final equal True (0.1859754741 vs 0.1859754741); train lives equal True
+  WARY-S_2: arrays 12 keys, bit-identical True, max |diff| 0; pi_final equal True (0.2157117654 vs 0.2157117654); train lives equal True
+  WARY-L_1: arrays 12 keys, bit-identical True, max |diff| 0; pi_final equal True (0.2121297065 vs 0.2121297065); train lives equal True
+  WARY-L_2: arrays 12 keys, bit-identical True, max |diff| 0; pi_final equal True (0.2482881244 vs 0.2482881244); train lives equal True
+==============================================================================
+Bootstrap-seed sensitivity (decisive bounds with 3 other resample seeds)
+  seed 1: D14: sham ub -0.5275 G1 lb +0.0012 G2 ub -0.5603 G3 lb -1.6616 | D42: sham ub -0.4988 G1 lb -0.0100 G2 ub -0.4133 G3 lb -1.3177
+  seed 2: D14: sham ub -0.5262 G1 lb +0.0012 G2 ub -0.5595 G3 lb -1.6555 | D42: sham ub -0.5000 G1 lb -0.0100 G2 ub -0.4157 G3 lb -1.3033
+  seed 3: D14: sham ub -0.5263 G1 lb +0.0012 G2 ub -0.5572 G3 lb -1.6513 | D42: sham ub -0.4975 G1 lb -0.0100 G2 ub -0.4159 G3 lb -1.3063

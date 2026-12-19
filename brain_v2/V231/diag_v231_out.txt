@@ -1,0 +1,10 @@
+== delay 14
+WATCH    lives 800; any own sickness 0.684; first sickness median 70; first poison bite median 56; no poison at all 0.316; poison per life 3.44; P1 1.442
+NOWATCH  lives 800; any own sickness 0.988; first sickness median 115; first poison bite median 101; no poison at all 0.013; poison per life 4.34; P1 1.927
+SHAM     lives 800; any own sickness 0.915; first sickness median 146; first poison bite median 132; no poison at all 0.085; poison per life 5.10; P1 2.069
+HARM     lives 800; any own sickness 0.700; first sickness median 67; first poison bite median 53; no poison at all 0.300; poison per life 3.50; P1 1.526
+== delay 42
+WATCH    lives 800; any own sickness 0.695; first sickness median 101; first poison bite median 59; no poison at all 0.305; poison per life 3.76; P1 1.515
+NOWATCH  lives 800; any own sickness 0.995; first sickness median 140; first poison bite median 98; no poison at all 0.005; poison per life 4.23; P1 1.925
+SHAM     lives 800; any own sickness 0.895; first sickness median 179; first poison bite median 137; no poison at all 0.105; poison per life 4.71; P1 2.112
+HARM     lives 800; any own sickness 0.695; first sickness median 98; first poison bite median 56; no poison at all 0.305; poison per life 3.82; P1 1.566
