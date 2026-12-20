@@ -159,6 +159,14 @@ def test_shapes_validated():
         bad_target = np.zeros(n_out)
         bad_target[0] = np.inf
         heads.learn(z, a_emb, bad_target)
+    with pytest.raises(ValueError):
+        bad_z = np.zeros(cfg.d_z)
+        bad_z[0] = np.nan
+        heads.score(bad_z, a_emb, target)
+    with pytest.raises(ValueError):
+        bad_a = np.zeros(cfg.d_a)
+        bad_a[0] = np.inf
+        heads.learn(z, bad_a, target)
 
     # valid shapes do not raise
     heads.score(z, a_emb, target)

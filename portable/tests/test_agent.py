@@ -506,6 +506,11 @@ def test_agent_determinism_with_body_switch():
     bundle_b = agent_b._bundles[agent_b._attached_id]
     for k in bundle_a.adapter.params:
         assert np.array_equal(bundle_a.adapter.params[k], bundle_b.adapter.params[k])
+    for k in bundle_a.heads.action.params:
+        assert np.array_equal(bundle_a.heads.action.params[k], bundle_b.heads.action.params[k])
+    for k in bundle_a.heads.blind.params:
+        assert np.array_equal(bundle_a.heads.blind.params[k], bundle_b.heads.blind.params[k])
+    assert bundle_a.lp.max_felt == bundle_b.lp.max_felt
 
 
 def test_learn_z_after_matches_next_act_h():
@@ -769,6 +774,7 @@ def test_switch_bodies_keeps_separate_progress():
     assert id2 != id1
     assert bundle2.heads is not bundle1.heads
     assert bundle2.lp is not bundle1.lp
+    assert bundle1.lp.max_felt > 0.0
     assert bundle2.lp.max_felt == 0.0
 
     # Drive the second body a little; its own max_felt may rise, but

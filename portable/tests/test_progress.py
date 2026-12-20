@@ -580,6 +580,18 @@ def test_lp_protos_below_one_raises():
     LearningProgress(Config(), n_actions=1, rng=rng)  # a valid cfg still constructs fine
 
 
+def test_lp_window_below_two_raises():
+    """`LearningProgress.__init__` raises `ValueError` for
+    `cfg.lp_window < 2`: sample variance (`ddof=1`) is undefined for
+    blocks of length 1."""
+
+    cfg = dataclasses.replace(Config(), lp_window=1)
+    rng = np.random.default_rng(0)
+
+    with pytest.raises(ValueError):
+        LearningProgress(cfg, n_actions=1, rng=rng)
+
+
 def test_two_keys_stay_independent():
     """Two different `(region, action)` keys must never share state:
     feeding key A a learnable stream interleaved with key B getting an

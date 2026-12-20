@@ -166,6 +166,8 @@ class LearningProgress:
     def __init__(self, cfg: Config, n_actions: int, rng: np.random.Generator):
         if cfg.lp_protos < 1:
             raise ValueError(f"cfg.lp_protos must be >= 1, got {cfg.lp_protos}")
+        if cfg.lp_window < 2:
+            raise ValueError(f"cfg.lp_window must be >= 2, got {cfg.lp_window}")
         if n_actions < 1:
             raise ValueError(f"n_actions must be >= 1, got {n_actions}")
 

@@ -166,8 +166,8 @@ class ProgressHeads:
     def _validate(
         self, z: np.ndarray, a_emb: np.ndarray, target: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        z = self._checked("z", z, self.d_z)
-        a_emb = self._checked("a_emb", a_emb, self.d_a)
+        z = self._checked("z", z, self.d_z, check_finite=True)
+        a_emb = self._checked("a_emb", a_emb, self.d_a, check_finite=True)
         target = self._checked("target", target, self.n_out, check_finite=True)
         return z, a_emb, target
 
