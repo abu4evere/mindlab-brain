@@ -143,3 +143,15 @@ any world can implement (a small Python class: `reset()` -> senses, needs; `step
 the numbers of senses, needs and actions), documented so the creator can connect new worlds himself. First extra test
 world: **Snake** (rays that report what they hit and how far, hunger eased by apples, turn left / right / straight; no
 direction-to-apple gift), after the button world.
+
+## 13. Build findings (appended during the build; the design above is unchanged except where stated)
+- **20 Dec 2026, Task 4: the encoder.** A gradient check on the shipped training pass found that the window's
+  gradient was not divided by the number of steps it averages over (updates ~15x too large); fixed before any use.
+- **20 Dec 2026, Task 5: the action model must multiply, not add.** The plan's form (situation code and action
+  embedding concatenated into a small tanh network) ignored the action entirely on the test toy: its error equalled an
+  identical model that could not see the action (ratio 1.00, even after 100,000 updates). With inputs simply joined,
+  the network has no "situation times action" term, so it cannot learn an effect that depends on both (a button that
+  helps only when you are next to it). The action model is now multiplicative (action-conditional factors, as in
+  Oh et al. 2015): f = (W_z z + b_z) * (W_a a + b_a), out = W_o f + W_s [z; a] + b; 2,624 numbers at the defaults;
+  on the same toy its error is 0.067 of the action-blind control's. §2.3 fixes what the model predicts, not its form,
+  so this is a build choice, recorded here (ledger ruling R11).
