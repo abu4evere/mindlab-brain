@@ -43,9 +43,31 @@ Plus, per the Task 10 fix round 1 controller message:
 - `test_act_before_attach_raises` / `test_learn_while_not_learning_raises`
   -- the two new clear-error guards (minors 1 and 6).
 
+Plus, per the portable-brain v1.1 plan, Task 3 (curiosity wiring; design
+section 14): `agent.baseline` (the action-blind `ActionModel` that existed
+only for v1's curiosity) and each bundle's `baseline_head` are gone,
+replaced by a per-body `ProgressHeads` pair and the rewritten
+`LearningProgress`:
+- `test_bundle_has_heads_no_baseline` -- the agent has no `baseline`
+  attribute and a fresh bundle has `heads` (a `ProgressHeads`), not
+  `baseline_head`.
+- `test_curiosity_fires_in_button_world` -- the integration check the
+  final review asked for: over 3,000 learning steps of one ButtonWorld,
+  for two fixed seeds, at least one step's learning-progress signal
+  (`agent.last_lp_sig`) is `> 0`. Per controller ruling R2, a failure here
+  after an honest implementation is reported as a design finding
+  (`DONE_WITH_CONCERNS`), never tuned away.
+- `test_untried_bonus_reaches_planner` -- with a stub `LearningProgress`
+  whose `bonus` is huge for one action, `act` picks that action; with
+  `learning` off, the stub's `bonus`/`region` are never even called.
+- `test_switch_bodies_keeps_separate_progress` -- two bodies: each bundle
+  has its own `heads` and `lp`, and the second body's `lp.max_felt`
+  starts at 0 regardless of what the first body felt.
+
 All tests use `max_steps` to keep this file's own run time well under
 the ~60s budget (ruling R18); the measured time per step is reported
-separately (not asserted here), in the Task 10 report.
+separately (not asserted here), in the Task 10 report (and, for Task
+3's wiring, the Task 3 report).
 """
 
 from __future__ import annotations
@@ -60,6 +82,8 @@ from portable.agent import Agent
 from portable.body import Obs
 from portable.config import Config
 from portable.core import nn as nn_mod
+from portable.core.heads import ProgressHeads
+from portable.core.progress import LearningProgress
 from portable.run import run_life
 from portable.worlds.buttons import ButtonWorld
 
@@ -171,7 +195,7 @@ def test_second_body_keeps_core():
     id1 = agent.attach(body1)
     run_life(agent, body1, seed=1, learn=True, max_steps=100)
 
-    core_modules = [agent.encoder.gru, agent.model, agent.baseline, agent.value]
+    core_modules = [agent.encoder.gru, agent.model, agent.value]
     before_core = _snapshot(core_modules)
     h_before = agent.h.copy()
     h_slow_before = agent.h_slow.copy()
@@ -214,15 +238,17 @@ def test_param_count():
 def test_core_param_count():
     """The shared core's own parameter count, pinned at the `Config()`
     defaults, separate from any body's bundle (Task 10 fix round 1,
-    minor 5). Matches the Task 10 report's measured breakdown: gru 3,384
-    + model 2,560 + baseline 2,560 + value 833 = 9,337.
+    minor 5). Portable-brain v1.1, Task 3: `agent.baseline` (the
+    action-blind `ActionModel` that existed only for v1's curiosity) is
+    gone, so the core is just gru 3,384 + model 2,560 + value 833 = 6,777
+    (was 9,337 with the baseline's own 2,560 included).
     """
 
     cfg = Config()
     agent = Agent(cfg, np.random.default_rng(42))
 
-    core_n = nn_mod.n_params([agent.encoder.gru, agent.model, agent.baseline, agent.value])
-    assert core_n == 9337
+    core_n = nn_mod.n_params([agent.encoder.gru, agent.model, agent.value])
+    assert core_n == 6777
 
 
 def _imports_portable_worlds(file_path: Path, containing_package: str) -> bool:
@@ -384,11 +410,14 @@ def test_switch_bodies_both_directions():
 def test_learn_false_changes_no_params():
     """Fix round 1 (minor 3): strengthened to also snapshot
     `encoder.slow`, every adapter's `slow_inp`, the learning-progress
-    prototypes and both heads' reliability tables, and to run the
+    prototypes and the need head's reliability table, and to run the
     non-learning life right after a learning one on the same agent and
     body, not from a freshly-constructed agent -- so this is a genuine
     "learning turned off" check, not just "an untouched agent stays
-    untouched".
+    untouched". Portable-brain v1.1, Task 3: `bundle.baseline_head` is
+    gone; `bundle.heads` (the two `ProgressHeads` predictors) is snapshotted
+    in its place, and `lp.max_felt` is checked alongside the prototypes
+    since curiosity now also lives on `lp`.
     """
 
     cfg = Config()
@@ -398,15 +427,15 @@ def test_learn_false_changes_no_params():
     run_life(agent, body, seed=1, learn=True, max_steps=150)
 
     bundle = agent._bundles[agent._attached_id]
-    core_modules = [agent.encoder.gru, agent.model, agent.baseline, agent.value]
-    body_modules = [bundle.adapter, bundle.head, bundle.baseline_head]
+    core_modules = [agent.encoder.gru, agent.model, agent.value]
+    body_modules = [bundle.adapter, bundle.head, bundle.heads.action, bundle.heads.blind]
 
     before_params = _snapshot(core_modules + body_modules)
     before_slow_gru = {k: v.copy() for k, v in agent.encoder.slow["gru"].items()}
     before_slow_inp = {k: v.copy() for k, v in bundle.adapter.slow_inp.items()}
     before_protos = [None if p is None else p.copy() for p in bundle.lp._protos]
     before_reliability = dict(bundle.head._reliability)
-    before_baseline_reliability = dict(bundle.baseline_head._reliability)
+    before_max_felt = bundle.lp.max_felt
     replay_len_before = len(agent.replay)
 
     m = run_life(agent, body, seed=2, learn=False, max_steps=300)
@@ -416,7 +445,7 @@ def test_learn_false_changes_no_params():
     after_slow_inp = bundle.adapter.slow_inp
     after_protos = bundle.lp._protos
     after_reliability = bundle.head._reliability
-    after_baseline_reliability = bundle.baseline_head._reliability
+    after_max_felt = bundle.lp.max_felt
 
     assert _all_unchanged(before_params, after_params), "learn=False must change no parameter"
     for k in before_slow_gru:
@@ -430,7 +459,7 @@ def test_learn_false_changes_no_params():
         else:
             assert np.array_equal(bp, ap)
     assert before_reliability == after_reliability
-    assert before_baseline_reliability == after_baseline_reliability
+    assert before_max_felt == after_max_felt
     assert len(agent.replay) == replay_len_before
 
     assert len(agent.encoder._window) == 0
@@ -465,8 +494,8 @@ def test_agent_determinism_with_body_switch():
 
     assert metrics_a == metrics_b, "identical runs must give bit-identical run_life metrics"
 
-    core_a = [agent_a.encoder.gru, agent_a.model, agent_a.baseline, agent_a.value]
-    core_b = [agent_b.encoder.gru, agent_b.model, agent_b.baseline, agent_b.value]
+    core_a = [agent_a.encoder.gru, agent_a.model, agent_a.value]
+    core_b = [agent_b.encoder.gru, agent_b.model, agent_b.value]
     for mod_a, mod_b in zip(core_a, core_b):
         for k in mod_a.params:
             assert np.array_equal(mod_a.params[k], mod_b.params[k]), (
@@ -582,3 +611,169 @@ def test_learn_while_not_learning_raises():
 
     with pytest.raises(RuntimeError):
         agent.learn(obs, a, obs2)
+
+
+# ----------------------------------------------------------------------
+# Portable-brain v1.1, Task 3: curiosity wiring (progress heads, felt pull)
+# ----------------------------------------------------------------------
+
+
+def test_bundle_has_heads_no_baseline():
+    """`Agent` no longer has a `baseline` (the action-blind `ActionModel`
+    that existed only for v1's curiosity), and a fresh body bundle has
+    `heads` (a `ProgressHeads`), not `baseline_head`."""
+
+    cfg = Config()
+    agent = Agent(cfg, np.random.default_rng(20))
+    body = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+    agent.attach(body)
+
+    assert not hasattr(agent, "baseline")
+
+    bundle = agent._bundles[agent._attached_id]
+    assert not hasattr(bundle, "baseline_head")
+    assert isinstance(bundle.heads, ProgressHeads)
+    assert isinstance(bundle.lp, LearningProgress)
+    # n_out = n_senses + n_needs for this body (6 + 1).
+    assert bundle.heads.n_out == body.n_senses + body.n_needs
+
+
+def test_curiosity_fires_in_button_world():
+    """The integration check the final review asked for: over 3,000
+    learning steps of one ButtonWorld, for two fixed seeds, at least one
+    step's learning-progress signal (`agent.last_lp_sig`) must be > 0.
+
+    Controller ruling R2: if this fails after an honest implementation,
+    report `DONE_WITH_CONCERNS` with the measured numbers (steps with
+    lp_sig > 0, visits per (region, action), and how many keys reached
+    40 visits) -- a design finding, never something to tune away.
+    """
+
+    for seed in (0, 1):
+        cfg = Config()
+        agent = Agent(cfg, np.random.default_rng(seed))
+        body = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+        agent.attach(body)
+
+        obs = body.reset(seed=seed)
+        steps_with_signal = 0
+        max_signal = 0.0
+        signal_keys: set[tuple[int, int]] = set()
+        visit_counts: dict[tuple[int, int], int] = {}
+
+        for i in range(3000):
+            a = agent.act(obs)
+            region = agent.region
+            obs2 = body.step(a)
+            agent.learn(obs, a, obs2)
+            lp_sig = agent.last_lp_sig
+
+            if region is not None:
+                key = (region, a)
+                visit_counts[key] = visit_counts.get(key, 0) + 1
+                if lp_sig > 0.0:
+                    steps_with_signal += 1
+                    max_signal = max(max_signal, lp_sig)
+                    signal_keys.add(key)
+
+            obs = obs2
+            if obs2.done:
+                obs = body.reset(seed=seed + 1000 + i)
+
+        keys_at_40 = sum(1 for v in visit_counts.values() if v >= 40)
+        assert steps_with_signal > 0, (
+            f"seed {seed}: no step had lp_sig > 0 over 3000 steps "
+            f"(keys reaching >= 40 visits: {keys_at_40}/{len(visit_counts)}, "
+            f"max visit count: {max(visit_counts.values()) if visit_counts else 0})"
+        )
+        assert max_signal > 0.0
+        assert len(signal_keys) >= 1
+
+
+class _StubLP:
+    """A minimal stand-in for `LearningProgress` with the same two
+    methods `act` calls (`region`, `bonus`): a fixed region and a bonus
+    that is huge for one chosen action, zero otherwise. Records every
+    `bonus` call so a test can check whether the planner ever asked for
+    one at all (never, when the agent is not learning)."""
+
+    def __init__(self, favored_action: int, bonus_value: float):
+        self.favored_action = favored_action
+        self.bonus_value = bonus_value
+        self.region_calls = 0
+        self.bonus_calls: list[tuple[int, int]] = []
+
+    def region(self, z_slow: np.ndarray) -> int:
+        self.region_calls += 1
+        return 0
+
+    def bonus(self, region: int, a: int) -> float:
+        self.bonus_calls.append((region, a))
+        return self.bonus_value if a == self.favored_action else 0.0
+
+
+def test_untried_bonus_reaches_planner():
+    """With a stub `LearningProgress` whose `bonus` is huge for one
+    action, `act` picks that action (the bonus reaches the planner
+    through `lp_bonus`, exactly as ruling R18/the Task 3 brief specify).
+    With `learning` off, the stub's `region`/`bonus` are never even
+    called -- curiosity is skipped outright, not merely zeroed."""
+
+    cfg = Config()
+    body = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+    favored = 3
+
+    agent = Agent(cfg, np.random.default_rng(21))
+    agent.attach(body)
+    bundle = agent._bundles[agent._attached_id]
+    stub = _StubLP(favored_action=favored, bonus_value=1e6)
+    bundle.lp = stub
+
+    obs = body.reset(seed=0)
+    a = agent.act(obs)
+    assert a == favored
+    assert stub.region_calls >= 1
+    assert stub.bonus_calls, "the planner never asked the stub for a bonus"
+
+    agent2 = Agent(cfg, np.random.default_rng(22))
+    agent2.attach(body)
+    bundle2 = agent2._bundles[agent2._attached_id]
+    stub2 = _StubLP(favored_action=favored, bonus_value=1e6)
+    bundle2.lp = stub2
+    agent2.learning = False
+
+    obs2 = body.reset(seed=1)
+    agent2.act(obs2)
+    assert stub2.region_calls == 0
+    assert stub2.bonus_calls == []
+
+
+def test_switch_bodies_keeps_separate_progress():
+    """Each body bundle has its own `heads` and `lp`, never shared with
+    another body (Review Focus 4): switching to a second body gets a
+    fresh `ProgressHeads`/`LearningProgress` pair, and the new body's
+    `lp.max_felt` starts at 0 regardless of what the first body felt."""
+
+    cfg = Config()
+    agent = Agent(cfg, np.random.default_rng(23))
+    body1 = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+    body2 = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+
+    id1 = agent.attach(body1)
+    run_life(agent, body1, seed=1, learn=True, max_steps=400)
+    bundle1 = agent._bundles[id1]
+
+    id2 = agent.attach(body2)
+    bundle2 = agent._bundles[id2]
+
+    assert id2 != id1
+    assert bundle2.heads is not bundle1.heads
+    assert bundle2.lp is not bundle1.lp
+    assert bundle2.lp.max_felt == 0.0
+
+    # Drive the second body a little; its own max_felt may rise, but
+    # the first body's bundle (and its max_felt) must stay untouched.
+    first_max_felt = bundle1.lp.max_felt
+    run_life(agent, body2, seed=2, learn=True, max_steps=200)
+    assert bundle1.lp.max_felt == first_max_felt
+    assert agent._bundles[id1] is bundle1

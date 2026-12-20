@@ -1,16 +1,29 @@
 """The agent that joins every portable-brain piece into one object (plan
 v1, Task 10; controller ruling R18, the final word wherever it and the
-plan's prose differ).
+plan's prose differ; portable-brain v1.1, Task 3, for the curiosity
+wiring below -- design `D:/mindlab/design/portable_brain/design.md`
+section 14).
 
 One `Agent` persists across every life and every body it is ever
 attached to (design v2, section 3.5; global constraint: "the agent has
-no reset"). It owns the shared core -- `Encoder`, the action model, a
-second, action-blind baseline action model, `Value`, and `Replay` -- and
-keeps one small per-body bundle (`Adapter`, that body's own `NeedHead`
-for the real model, its own `NeedHead` for the baseline, and its own
-`LearningProgress`) for every body it has ever seen, keyed by object
-identity so two different `Body` instances are never confused even if a
-world reuses the same sizes (ruling R18).
+no reset"). It owns the shared core -- `Encoder`, the action model,
+`Value`, and `Replay` -- and keeps one small per-body bundle (`Adapter`,
+that body's own `NeedHead`, its own pair of curiosity predictors
+(`ProgressHeads`), and its own `LearningProgress`) for every body it has
+ever seen, keyed by object identity so two different `Body` instances
+are never confused even if a world reuses the same sizes (ruling R18).
+
+What v1.1 removed, and why (plan header; design section 14): v1's
+curiosity scored an action-blind `ActionModel` (`self.baseline`, shared
+across bodies) and a matching per-body `NeedHead` (`baseline_head`)
+against the core's own drifting code `z_next` -- a target that keeps
+moving as the encoder itself learns, so the "progress" it measured was
+partly just the encoder's own drift, not anything Bob's senses or needs
+actually show. Both are gone. Curiosity now runs entirely through each
+body's own `heads` (`ProgressHeads`, Task 1): a pair of predictors aimed
+at the body's *raw* next senses and need changes, never the code. There
+is exactly one `ActionModel` left (`self.model`), used only to predict
+`z_next`/`dneeds` for planning and `Value`, same as always.
 
 Agent-level state that is never reset by `attach` or by a new life (R18):
 `h` (the fast code), `h_slow` (the slow reference code), `prev_action`,
@@ -30,6 +43,7 @@ from portable.body import Body, Obs, felt
 from portable.config import Config
 from portable.core import nn as nn_mod
 from portable.core.encoder import Adapter, Encoder
+from portable.core.heads import ProgressHeads
 from portable.core.imagine import plan
 from portable.core.model import ActionModel, NeedHead
 from portable.core.progress import LearningProgress
@@ -39,35 +53,40 @@ from portable.core.value import Value
 
 class _BodyBundle:
     """Everything that is per-body, never shared with another body even
-    when both are driven by the same shared core (ruling R18): a fresh
-    `Adapter`; a `NeedHead` for the real action model and a separate one
-    for the action-blind baseline (R18's "the action-blind control, as
-    R10/R13"); that body's own `LearningProgress` (its region index space
-    is this body's alone, since `LearningProgress` validates action
-    indices against one body's `n_actions`); and `lp_last`, the agent-side
-    table of the most recent learning-progress signal seen for each
-    `(region, action)` pair this body has produced -- bounded by
-    `cfg.lp_protos * n_actions` entries, exactly like `LearningProgress`
-    itself (R18: "an agent-side table, bounded by lp_protos x n_actions
-    per body").
+    when both are driven by the same shared core (ruling R18, extended by
+    the v1.1 Task 3 brief): a fresh `Adapter`; a `NeedHead` for the real
+    action model; `heads`, that body's own pair of curiosity predictors
+    (`ProgressHeads`, Task 1 -- replaces v1's `baseline_head`, the
+    action-blind `NeedHead` that scored the removed `agent.baseline`
+    against the drifting code `z_next` instead of the body's own raw
+    senses and need changes); and that body's own `LearningProgress`
+    (its region index space is this body's alone, since `LearningProgress`
+    validates action indices against one body's `n_actions`).
+
+    v1's `lp_last` (an agent-side table of the most recent
+    learning-progress signal per `(region, action)`) is gone too: `lp`
+    itself now keeps exactly that last-signal table (and the body's
+    felt maximum) internally, and answers the planner's "how interesting
+    is this untried action" question directly through `lp.bonus`
+    (Task 2's `LearningProgress.bonus`), so there is no second copy of
+    the same bookkeeping to keep in sync here.
     """
 
-    __slots__ = ("adapter", "head", "baseline_head", "lp", "n_actions", "lp_last")
+    __slots__ = ("adapter", "head", "heads", "lp", "n_actions")
 
     def __init__(
         self,
         adapter: Adapter,
         head: NeedHead,
-        baseline_head: NeedHead,
+        heads: ProgressHeads,
         lp: LearningProgress,
         n_actions: int,
     ) -> None:
         self.adapter = adapter
         self.head = head
-        self.baseline_head = baseline_head
+        self.heads = heads
         self.lp = lp
         self.n_actions = n_actions
-        self.lp_last: dict[tuple[int, int], float] = {}
 
 
 class _ModelView:
@@ -99,10 +118,13 @@ class Agent:
         self.rng = rng
 
         # The shared core (ruling R18): never touched by attach(), never
-        # sized by any one body.
+        # sized by any one body. v1.1, Task 3: the action-blind
+        # `self.baseline` ActionModel that used to live here is gone --
+        # curiosity's action-blind predictor now lives per-body, on each
+        # bundle's own `heads.blind` (Task 1), aimed at raw senses/needs
+        # instead of the shared core's own drifting code.
         self.encoder = Encoder(cfg, rng)
         self.model = ActionModel(cfg, rng)
-        self.baseline = ActionModel(cfg, rng)  # the action-blind control
         self.value = Value(cfg, rng)
         self.replay = Replay(cfg, rng)
 
@@ -158,11 +180,11 @@ class Agent:
 
     def attach(self, body: Body) -> int:
         """Attach `body`, returning its id. A body never seen before (by
-        object identity) gets a fresh `Adapter`, a fresh pair of
-        `NeedHead`s, and a fresh `LearningProgress`; a body seen before
-        gets its own bundle back, unchanged. The shared core is never
-        touched here (ruling R18); neither is any of the agent-level
-        state listed in the class docstring.
+        object identity) gets a fresh `Adapter`, a fresh `NeedHead`, a
+        fresh `ProgressHeads` pair, and a fresh `LearningProgress`; a
+        body seen before gets its own bundle back, unchanged. The shared
+        core is never touched here (ruling R18); neither is any of the
+        agent-level state listed in the class docstring.
 
         One piece of the shared `Encoder`'s own bookkeeping does have to
         be flushed on an actual switch, though: its truncated-BPTT window
@@ -189,7 +211,7 @@ class Agent:
             self._bundles[body_id] = _BodyBundle(
                 adapter=Adapter(body.n_senses, body.n_needs, body.n_actions, self.cfg, self.rng),
                 head=NeedHead(body.n_needs, self.cfg, self.rng),
-                baseline_head=NeedHead(body.n_needs, self.cfg, self.rng),
+                heads=ProgressHeads(body.n_senses + body.n_needs, self.cfg, self.rng),
                 lp=LearningProgress(self.cfg, body.n_actions, self.rng),
                 n_actions=body.n_actions,
             )
@@ -292,10 +314,10 @@ class Agent:
             region = bundle.lp.region(h_slow_new)
 
         if region is not None:
-            lp_last = bundle.lp_last
+            lp = bundle.lp
 
             def lp_bonus(a: int) -> float:
-                return lp_last.get((region, a), 0.0)
+                return lp.bonus(region, a)
         else:
 
             def lp_bonus(a: int) -> float:
@@ -344,17 +366,20 @@ class Agent:
     # ------------------------------------------------------------------
 
     def learn(self, obs_before: Obs, a: int, obs_after: Obs) -> None:
-        """Learn from one real transition (ruling R18, `learn`'s seven
-        steps): re-encode `obs_after` from the code `act()` stashed for
-        `obs_before`; train the shared model and the action-blind
-        baseline against the real outcome; feed both errors to this
-        body's `LearningProgress`; TD-update `Value` with the body-feeling
-        reward plus the learning-progress signal; store the raw step in
-        `Replay`; run `cfg.replay_batch` replay updates (each through that
-        sampled step's *own* body bundle, R18's "even when another body
-        is attached"); and blend the slow reference copy toward the fast
-        weights. Must be called exactly once per `act()` call, with that
-        same call's `obs_before`.
+        """Learn from one real transition (ruling R18's seven steps, with
+        the curiosity step replaced per the v1.1 Task 3 brief): re-encode
+        `obs_after` from the code `act()` stashed for `obs_before`; train
+        the shared model against the real outcome; train this body's own
+        `heads` (the action-aware/action-blind curiosity predictors,
+        Task 1) on the same transition's *raw* target -- the next senses
+        concatenated with the true need change, never the code -- and feed
+        both heads' errors to this body's `LearningProgress`; TD-update
+        `Value` with the body-feeling reward plus the learning-progress
+        signal; store the raw step in `Replay`; run `cfg.replay_batch`
+        replay updates (each through that sampled step's *own* body
+        bundle, R18's "even when another body is attached"); and blend
+        the slow reference copy toward the fast weights. Must be called
+        exactly once per `act()` call, with that same call's `obs_before`.
         """
 
         if not self.learning:
@@ -373,7 +398,6 @@ class Agent:
         bundle = self._bundles[pending["body_id"]]
         adapter = bundle.adapter
         head = bundle.head
-        baseline_head = bundle.baseline_head
 
         z = pending["z"]
         region = pending["region"]
@@ -388,15 +412,22 @@ class Agent:
         self.last_z_after = z_after  # test hook, finding I5b -- see __init__'s docstring
 
         a_emb = adapter.act_emb[a]
-        zero_a_emb = np.zeros_like(a_emb)
 
         err_m = self.model.learn(z, a_emb, z_after, dneeds_true, a, head)
-        err_b = self.baseline.learn(z, zero_a_emb, z_after, dneeds_true, a, baseline_head)
+
+        # Curiosity (Task 3 brief): the raw target both progress heads
+        # chase is the body's own next senses plus its true need change --
+        # never the core's own code (`z_after`), which keeps moving as the
+        # encoder itself learns. `z` here is the same pre-action code
+        # `self.model.learn` just used above (R18's "z = the pre-action
+        # code from act"), not `z_after`.
+        senses_after = np.asarray(obs_after.senses, dtype=np.float64)
+        target = np.concatenate([senses_after, dneeds_true])
+        e_a, e_b = bundle.heads.learn(z, a_emb, target)
 
         lp_sig = 0.0
         if self.learning and region is not None:
-            lp_sig = bundle.lp.observe(region, a, err_m, err_b)
-            bundle.lp_last[(region, a)] = lp_sig
+            lp_sig = bundle.lp.observe(region, a, e_a, e_b)
 
         felt_before = felt(needs_before)
         felt_after = felt(needs_after)
@@ -433,8 +464,14 @@ class Agent:
         """One replay update from a sampled raw step, through *that
         step's own* body bundle (ruling R18): re-encode both ends of the
         transition with `Encoder.peek` (never `step` -- "Replay never
-        trains the encoder"), then one `model.learn`/`baseline.learn`/
-        `value.td_update` with the body-only reward (no curiosity).
+        trains the encoder"), then one `model.learn`/`value.td_update`
+        with the body-only reward (no curiosity). Per the v1.1 Task 3
+        brief, replay updates no longer train any curiosity predictor
+        either (there was no action-blind baseline to train here even in
+        v1; now there is also no `heads` call) -- `bundle.heads` learns
+        only from real steps, in `learn()` above, so its errors stay
+        comparable moment to moment on the actual trajectory `lp` scores,
+        never diluted by replayed transitions out of their original order.
         """
 
         bundle = self._bundles.get(step["body"])
@@ -455,7 +492,6 @@ class Agent:
 
         adapter_b = bundle.adapter
         head_b = bundle.head
-        baseline_head_b = bundle.baseline_head
 
         senses = step["senses"]
         prev_action = step["prev_action"]
@@ -471,10 +507,8 @@ class Agent:
         z_t1 = self.encoder.peek(adapter_b, next_senses, action, dneeds_step, z_t)
 
         a_emb = adapter_b.act_emb[action]
-        zero_a_emb = np.zeros_like(a_emb)
 
         self.model.learn(z_t, a_emb, z_t1, dneeds_step, action, head_b)
-        self.baseline.learn(z_t, zero_a_emb, z_t1, dneeds_step, action, baseline_head_b)
 
         r = self.cfg.reward_scale * (felt(needs) - felt(next_needs))
         self.value.td_update(z_t, r, z_t1)
@@ -490,11 +524,19 @@ class Agent:
         attached yet -- there is then no "currently attached bundle" to
         include, which is itself the sign of a caller's bug, not a case
         to paper over with a silent core-only count.
+
+        v1.1, Task 3: `self.baseline` is gone from the core; `bundle.heads`
+        (the two curiosity predictors) replaces `bundle.baseline_head` in
+        the body's own count. `ProgressHeads` itself holds no unified
+        `params` dict (its two predictors, `heads.action` and
+        `heads.blind`, are fully separate networks, each with its own --
+        see `heads.py`'s module docstring for why), so both are listed
+        here individually, exactly as `nn_mod.n_params` expects.
         """
 
-        modules = [self.encoder.gru, self.model, self.baseline, self.value]
+        modules = [self.encoder.gru, self.model, self.value]
         if self._attached_id is None:
             raise RuntimeError("Agent.n_params() called before Agent.attach(body)")
         bundle = self._bundles[self._attached_id]
-        modules += [bundle.adapter, bundle.head, bundle.baseline_head]
+        modules += [bundle.adapter, bundle.head, bundle.heads.action, bundle.heads.blind]
         return nn_mod.n_params(modules)
