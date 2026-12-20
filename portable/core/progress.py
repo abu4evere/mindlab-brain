@@ -1,178 +1,118 @@
 """Learning progress: Bob's one built-in drive besides body feelings
-(plan v1, Task 7; design v2, section 10: "felt badness ... reward = 10 *
-(D_t - D_{t+1}), as today's Bob, plus learning progress").
+(plan v1.1, Task 2; design `D:/mindlab/design/portable_brain/design.md`
+section 14, "Curiosity v1.1").
 
 `LearningProgress` rewards the brain for getting *better* at predicting
-its own actions' effects -- not for a world that happens to be easy, not
-for a world that happens to be random, and not for falling back to
-something it already knew. Three failure modes it is built to resist, and
-how:
+what its own action does to the body's next raw senses and need changes
+-- not for a world that happens to be easy, not for a world that happens
+to be random, and not for falling back to something it already knew.
 
-- **An unpredictable TV.** A pure-noise error stream has no persistent
-  downward trend: its fast and slow EMAs track the same long-run mean, so
-  `term = max(0, min(slow, best_slow) - fast)` hovers at/near zero on
-  average (it is never systematically positive) -- and, since fix round 1
-  (ruling R14), whatever small positive drift chance alone produces is
-  itself measured and subtracted out (`adj = raw - 2*se` below) rather
-  than trusted at face value. `test_noise_gives_none` checks this.
-- **A change Bob did not cause.** `observe` is handed the *action
-  model's* error and an *action-blind baseline's* error, both for the
-  same transition; `raw = term_model - term_baseline`. If the world gets
-  more predictable for every predictor alike (nothing Bob's action
-  explains), the two terms track each other and cancel. `a` is only a
-  lookup key here, exactly as `model.py`'s `reliability` treats it
-  (controller ruling R8) -- this module never looks at what the action
-  *is*. `test_uncontrollable_change_gives_none` checks this.
-- **Relearning what Bob already knew.** `best_slow` only ever falls
-  (`best_slow = min(best_slow, slow)`), so once the slow EMA has reached
-  some low point, a later rise-and-fall-again back to that same point
-  cannot push `term` (and so `raw`) as high the second time: `term`'s
-  first argument is `min(slow, best_slow)`, which is capped at the old
-  best regardless of how large the current `slow` climbs back to before
-  falling again. `test_no_credit_for_relearning` checks this.
+What changed from v1, and why. v1's `observe` compared a fast and a slow
+EMA of two code-space prediction errors (`_EmaState`, controller rulings
+R13/R14); that machinery is gone, replaced below by Oudeyer-style
+20-visit blocks over the *explained share*
+`g = (e_blind - e_action) / e_blind` (`portable.core.heads.explained`,
+Task 1) -- the share of the next raw outcome's surprise that this action
+explains, scored by two small predictors (one action-aware, one
+action-blind) on the shared raw target, not on the core's own drifting
+code. The plan header for this round names the reason: "v1's comparison
+of slow and fast averages ... never fired in the assembled agent" --
+R14's bias-corrected EMAs and 60%-sustained-window gate were tuned
+against synthetic streams that do not resemble what an assembled agent's
+own two predictors actually produce (shared code drift, correlated
+targets, no clean separation between a fast and a slow timescale), so
+the gate essentially never opened. Design section 14 replaces it outright
+("No 500-step average and no 60% gate -- they starved the signal") with
+a window short enough (20 visits) and a comparison simple enough (this
+block's mean `g` against the best *earlier* block's mean `g`, a fixed
+2-standard-error floor, and a check that the action head's own error
+actually fell) to resolve on the timescales a real body produces.
 
-Controller ruling R13 fixed the state layout and the sustained-window
-gate (state kept per `(region, action)`, separately for the model's and
-the baseline's errors; `best_slow`; the window, the 60% and 20-entry
-rules; the prototypes) -- all of that still stands. Fix round 1's review
-found that R13's seeding (both EMAs started at the first error seen)
-left a key's *first* few hundred steps -- exactly the situation a newly
-created key is in for real, every time the agent meets a new
-`(region, action)` pair -- able to earn sustained spurious credit from
-nothing but which way that first draw happened to land (see
-`_EmaState`'s docstring for the mechanism). Controller ruling R14
-replaces the seeding with bias-corrected EMAs started at zero (the same
-device Adam uses for its own moment estimates) and adds an explicit
-noise floor, `se`, subtracted from `raw` before anything is credited;
-see `_EmaState.update` and `LearningProgress.observe` for the ruling's
-formulas next to the lines of code that implement them.
+Three failure modes this is still built to resist, now by the new
+machinery:
+
+- **An unpredictable TV.** A pure-noise `(e_action, e_blind)` stream has
+  no persistent block-to-block rise in `g`: `recent`'s mean tracks the
+  same long-run level every earlier block already reached, so `progress`
+  (`mean(recent g) - reference mean g`) hovers at/below zero, and
+  whatever small positive drift chance alone produces must still clear
+  `2 * standard error of the two sampled means` before anything is
+  credited. `test_noise_gives_none` checks this.
+- **A change Bob did not cause.** `observe` is handed the *action head's*
+  error and the *action-blind head's* error for the same transition
+  (Task 1's `ProgressHeads.score`/`learn`); if both fall together because
+  the world got more predictable for every predictor alike, `g`'s level
+  does not rise (there is nothing newly explained), so no block beats an
+  earlier one. `a` is only ever a lookup key here, exactly as `model.py`'s
+  `reliability` and v1's own `observe` treated it -- this module never
+  looks at what the action *is*. `test_uncontrollable_gives_none` checks
+  this.
+- **Relearning what Bob already knew.** The reference block is the *best*
+  (highest mean `g`) closed block ever seen for this key, which, unlike a
+  single most-recent value, never resets when `g` dips and climbs back:
+  a second climb back to the same ceiling a first climb already reached
+  cannot beat that ceiling, so it earns far less credit the second time.
+  `test_no_credit_for_relearning` checks this.
+- **A baseline getting worse is not progress.** `g` can rise because
+  `e_blind` got worse rather than because `e_action` got better; credit
+  requires *both* a `g`-rise past the noise floor *and* that the action
+  head's own error (`e_action`) actually fell relative to the block just
+  before `recent`. `test_regression_of_blind_earns_nothing` checks this.
+
+`bonus` is the felt pull toward an action never tried in a region (design
+section 14, item 4): "as interesting as the strongest progress he has
+felt in this body so far" -- `max_felt`, the largest signal `observe` has
+ever returned for *any* key in this body, nothing before any signal. This
+is a feeling the planner may weigh, never a forced action (the gift audit,
+design section 14 item 6): `LearningProgress` never chooses or performs
+anything, it only ever reports two numbers.
 """
 
 from __future__ import annotations
 
 import math
 from collections import deque
+from dataclasses import dataclass
 
 import numpy as np
 
 from portable.config import Config
-
-# Controller ruling R13 (unchanged by R14): "require at least 20 entries
-# before anything is credited" -- below this, a fraction computed from a
-# handful of observations (e.g. 1/1 = 100%) would be noise dressed up as
-# certainty, so no signal is credited at all until there is enough of a
-# window to judge "sustained" by.
-_MIN_WINDOW = 20
+from portable.core.heads import explained
 
 
-class _EmaState:
-    """One stream's (the model's, or the baseline's) running state for a
-    single `(region, action)` key: a fast EMA and a slow EMA of the
-    error, a running estimate of that error's local variance, and the
-    lowest (bias-corrected) slow EMA ever seen for this key.
+@dataclass
+class _Block:
+    """One closed 20-visit block's summary for a `(region, action)` key:
+    the mean and sample variance (ddof=1) of `g` over its 20 visits, the
+    mean `e_action` over the same 20 visits, and the visit count at
+    which it closed (`end_index`)."""
 
-    Ruling R14 (fix round 1): both EMAs now start at 0 and are
-    bias-corrected on every call, exactly as Adam corrects its own first
-    and second moment estimates -- `fast_c = fast / (1 - (1-rate)**n)`,
-    `slow_c` likewise, where `n` is this stream's own observation count.
-    This replaces R13's seeding (both EMAs started at the first error
-    seen). The review that forced the change: seeding at the first draw
-    makes a *high* first draw hold the slow EMA up for roughly
-    `1/lp_slow` (~500) steps while the fast EMA has already relaxed
-    toward the stream's true level, so `slow - fast` (and so `term`,
-    and so the final signal) stays spuriously positive for hundreds of
-    steps on pure noise, purely from which way one coin flip landed --
-    and every new `(region, action)` key starts in exactly that cold
-    state in the live agent, not just in a test's opening transient.
-
-    Bias correction removes that: at `n=1`, `fast_c == slow_c == err`
-    for *any* rate (`rate*err / (1-(1-rate)) == rate*err/rate == err`),
-    so the first observation gives `term == 0.0` regardless of the
-    draw's value -- the same "no fake progress at the start" property
-    R13's seeding aimed for, but one that holds on every subsequent step
-    too, not just the first, because there is no arbitrary seed value
-    left to relax away from.
-
-    `var` (new in R14) is the bias-corrected, `lp_slow`-rate EMA of
-    `(err - fast_c)**2` -- a running estimate of how noisy this stream's
-    own error is around its current fast-EMA estimate, used by
-    `LearningProgress.observe` to size the noise floor `se` that `raw`
-    must clear before being credited.
-    """
-
-    __slots__ = ("fast", "slow", "var_raw", "n", "best_slow_c")
-
-    def __init__(self) -> None:
-        self.fast = 0.0
-        self.slow = 0.0
-        self.var_raw = 0.0
-        self.n = 0
-        # The lowest bias-corrected slow EMA seen so far. +inf until the
-        # first `update` call, so that call's `min(slow_c, best_before)`
-        # is `slow_c` itself (nothing to cap it against yet) -- the R14
-        # analogue of R13's "seeded with the first error" for this field.
-        self.best_slow_c = math.inf
-
-    def update(self, err: float, fast_rate: float, slow_rate: float) -> tuple[float, float]:
-        """One step of ruling R14: advance both raw EMAs and the raw
-        variance accumulator, bias-correct all three using this stream's
-        own observation count `n`, then compute `term` from the
-        corrected values exactly as R13 specified (`best_slow_c` read
-        *before* this call updates it -- see the note below on why that
-        ordering, despite being specified, cannot actually be observed
-        by any test).
-
-        Returns `(term, var_c)`: `term` feeds `raw = term_model -
-        term_baseline` in `observe`; `var_c` feeds that call's noise
-        floor `se`.
-
-        Note on the before/after ordering the docstring above (and R13)
-        calls out: algebraically, `min(slow_c, min(best_before,
-        slow_c)) == min(best_before, slow_c)` -- updating `best_slow_c`
-        to include `slow_c` *before* taking the min with `slow_c` again
-        changes nothing, because `slow_c` was already one of the two
-        values being minimised. So whether `best_slow_c` is updated
-        before or after computing `term`, `term` comes out identical;
-        the ordering below matches R13's specified order for clarity
-        (and because a future change to the formula might make the
-        order matter again), not because any test could tell the two
-        orders apart.
-        """
-
-        self.n += 1
-        self.fast += fast_rate * (err - self.fast)
-        self.slow += slow_rate * (err - self.slow)
-
-        fast_c = self.fast / (1.0 - (1.0 - fast_rate) ** self.n)
-        slow_c = self.slow / (1.0 - (1.0 - slow_rate) ** self.n)
-
-        resid = err - fast_c
-        self.var_raw += slow_rate * (resid * resid - self.var_raw)
-        var_c = self.var_raw / (1.0 - (1.0 - slow_rate) ** self.n)
-
-        best_before = self.best_slow_c
-        term = max(0.0, min(slow_c, best_before) - fast_c)
-
-        self.best_slow_c = min(self.best_slow_c, slow_c)
-        return term, var_c
+    mean_g: float
+    var_g: float
+    mean_e_action: float
+    end_index: int
 
 
 class LearningProgress:
     """Learning progress over a stable-code region and an action.
 
     `region(z_slow) -> int` buckets the encoder's slow-reference code
-    into one of `cfg.lp_protos` online-learned prototypes (never told
-    which bucket is "right" -- there is no such thing here, only nearest
-    neighbour among what has been seen). `observe(region, a, err_model,
-    err_baseline) -> float` is the reward Task 10's agent adds to its
-    body-feeling reward each real step.
+    into one of `cfg.lp_protos` online-learned prototypes, unchanged from
+    v1 (never told which bucket is "right" -- there is no such thing
+    here, only nearest neighbour among what has been seen).
+
+    `observe(region, a, e_action, e_blind) -> float` is the reward the
+    agent adds to its body-feeling reward each real step; `bonus(region,
+    a) -> float` is the separate felt pull toward an untried action
+    (never added automatically -- the planner, not this module, decides
+    whether to weigh it).
 
     Memory is bounded by construction: at most `cfg.lp_protos *
-    n_actions` keys, each holding two `_EmaState`s (four floats and an
-    int each) and one fixed-size `deque` (Global Constraints: "the
-    core's learned numbers total a few thousand" -- this module's state
-    is the same order of magnitude smaller still, and never grows with
-    the length of a life).
+    n_actions` keys, each holding one fixed-size history `deque` (at most
+    `2 * cfg.lp_window` `(g, e_action)` pairs), at most three `_Block`
+    records (the best closed block plus the last two -- nothing earlier
+    is ever looked up again, see `observe`'s docstring), a visit counter
+    and a last-signal float.
     """
 
     def __init__(self, cfg: Config, n_actions: int, rng: np.random.Generator):
@@ -191,24 +131,40 @@ class LearningProgress:
         # generator rather than a module-level one.
         self.rng = rng
         self.d_z = cfg.d_z
+        self.window = cfg.lp_window
 
         self._protos: list[np.ndarray | None] = [None] * cfg.lp_protos
 
-        # Two independent EMA states per (region, action) key -- one for
-        # the action model's error stream, one for the action-blind
-        # baseline's (ruling R13: "State is kept per (region, action),
-        # separately for the model's errors and the baseline's errors").
-        self._model_state: dict[tuple[int, int], _EmaState] = {}
-        self._baseline_state: dict[tuple[int, int], _EmaState] = {}
+        # Per-(region, action) key state. `_history` bounds Review Focus
+        # 5 directly: a fixed-size deque regardless of how long a life
+        # runs. `_visits` is the only place the *total* visit count for a
+        # key lives, since `_history`'s length stops growing once it hits
+        # its cap and can no longer be used to tell visit 2W from visit
+        # 200,000.
+        self._history: dict[tuple[int, int], deque] = {}
+        self._visits: dict[tuple[int, int], int] = {}
 
-        # The sustained-progress window: the last cfg.lp_window booleans
-        # (adj > 0, ruling R14 -- was raw > 0 under R13) seen for this
-        # key. `maxlen` bounds memory regardless of how long a life runs
-        # (Review Focus 4).
-        self._windows: dict[tuple[int, int], deque] = {}
+        # (best, prev, latest): the best closed block ever seen for this
+        # key, the block closed immediately before the current one, and
+        # the most recently closed block. See `observe`'s docstring for
+        # why these three are all that is ever needed.
+        self._blocks: dict[tuple[int, int], tuple[_Block | None, _Block | None, _Block | None]] = {}
+
+        # The key's last returned signal (0.0 until credited, and 0.0
+        # again whenever a later visit is not credited) -- `bonus`'s
+        # answer for a key that has been visited at least once.
+        self._last_signal: dict[tuple[int, int], float] = {}
+
+        # The largest signal `observe` has ever returned for any key in
+        # this body (0.0 before any signal) -- `bonus`'s answer for a
+        # key that has never been visited. One per `LearningProgress`
+        # instance, i.e. one per body (design section 14, item 4): a new
+        # body's untried pull starts at 0, regardless of what another
+        # body ever felt (Review Focus 4).
+        self.max_felt: float = 0.0
 
     # ------------------------------------------------------------------
-    # region assignment
+    # region assignment (unchanged from v1)
     # ------------------------------------------------------------------
 
     def region(self, z_slow: np.ndarray) -> int:
@@ -220,11 +176,10 @@ class LearningProgress:
         1% toward `z_slow` (`p += 0.01 * (z_slow - p)`).
 
         Validates both `z_slow`'s length against `cfg.d_z` and that
-        every entry is finite (fix round 1, Important finding 3: a
-        NaN/Inf code would otherwise be accepted, claim or win a
-        prototype slot, and permanently corrupt it -- `np.argmin` on
-        distances involving NaN is undefined, and every later lookup
-        against that slot would be poisoned too).
+        every entry is finite: a NaN/Inf code would otherwise be
+        accepted, claim or win a prototype slot, and permanently
+        corrupt it (`np.argmin` on distances involving NaN is undefined,
+        and every later lookup against that slot would be poisoned too).
 
         Not pure: every call after the prototypes are full updates the
         winning prototype in place, exactly as the brief specifies
@@ -260,88 +215,141 @@ class LearningProgress:
             raise ValueError(f"{name} must be finite and >= 0, got {err}")
         return err
 
-    def observe(self, region: int, a: int, err_model: float, err_baseline: float) -> float:
-        """One real step's learning-progress signal for `(region, a)`.
-
-        `err_model` and `err_baseline` must be the action model's and the
-        action-blind baseline's prediction errors for this same
-        transition, **measured before their own update** (so what is
-        rewarded is the gap being closed, not the closing of it counted
-        twice) -- this module only consumes the two numbers and trusts
-        the caller (Task 10's agent) for that ordering.
-
-        `a` is used only as half of the dict key `(region, a)`; its value
-        is never inspected otherwise (never given meaning, matching
-        `model.py`'s treatment of an action index, ruling R8).
-
-        Steps (ruling R14; replaces R13's step 2 and the window's
-        `raw > 0` with a noise floor subtracted first):
-        1. Update each stream's fast/slow EMAs and variance (via
-           `_EmaState.update`, bias-corrected, which also returns that
-           stream's `term` and `var`).
-        2. `raw = term_model - term_baseline`.
-        3. `se = sqrt((var_model + var_baseline) * lp_fast / (2 -
-           lp_fast))` -- the standard error of the difference of the two
-           streams' fast EMAs, from the standard stationary-variance
-           formula for an EMA of i.i.d. noise of variance `var` at rate
-           `rate`: `var * rate / (2 - rate)`; the two streams are
-           independent, so their variances of that difference add.
-        4. `adj = raw - 2*se` -- a fixed two-standard-error margin (the
-           ruling: "not tuned"), so a `raw` that is within noise of zero
-           is pulled to zero or below before anything downstream sees
-           it.
-        5. Append `adj > 0` to this key's sustained-progress window (was
-           `raw > 0` under R13).
-        6. While the window holds fewer than `cfg.lp_window` entries, the
-           fraction is taken over the entries present (not the window's
-           full capacity) -- but no signal is credited at all
-           (`return 0.0`) until the window holds at least `_MIN_WINDOW`
-           (20) entries: a fraction computed from a handful of steps
-           would overstate how "sustained" a few lucky draws are.
-        7. Return `max(0.0, adj)` if that fraction is >= 60%, else
-           `0.0`.
-        """
-
+    def _check_key(self, region: int, a: int) -> None:
         if not (0 <= region < self.cfg.lp_protos):
             raise ValueError(f"region must be in [0, {self.cfg.lp_protos}), got {region}")
         if not (0 <= a < self.n_actions):
             raise ValueError(f"a must be in [0, {self.n_actions}), got {a}")
 
-        err_model = self._checked_error("err_model", err_model)
-        err_baseline = self._checked_error("err_baseline", err_baseline)
+    def observe(self, region: int, a: int, e_action: float, e_blind: float) -> float:
+        """One real step's learning-progress signal for `(region, a)`.
+
+        `e_action` and `e_blind` must be the action head's and the
+        action-blind head's prediction errors for this same transition
+        (Task 1's `ProgressHeads.score`/`learn`, called before either
+        head learns from it -- this module only consumes the two numbers
+        and trusts the caller for that ordering, as v1 did).
+
+        `a` is used only as half of the dict key `(region, a)`; its value
+        is never inspected otherwise.
+
+        Steps (design section 14, items 1-3):
+        1. `g = explained(e_action, e_blind)` (Task 1; `0.0` when
+           `e_blind` is at or below the noise floor, never `NaN` --
+           Review Focus 2). Append `(g, e_action)` to this key's history,
+           a deque bounded at `2 * cfg.lp_window` pairs (Review Focus 5).
+        2. On every `cfg.lp_window`-th visit of this key (visit `W`,
+           `2W`, `3W`, ...), close a block from the `W` just-finished
+           `(g, e_action)` pairs: its mean and sample variance (ddof=1)
+           of `g`, its mean `e_action`, and its visit index. Fold the
+           *previous* `latest` block (now no longer the most recent) into
+           `best` if its mean `g` beats `best`'s (or `best` is still
+           unset), set `prev` to that same previous `latest`, and set
+           `latest` to the newly closed block. Only `best`, `prev` and
+           `latest` are ever kept -- see the note below on why nothing
+           earlier is needed.
+        3. Once this key has at least `2 * cfg.lp_window` visits: let
+           `recent` be the last `cfg.lp_window` `(g, e_action)` pairs
+           (a sliding window, re-evaluated every visit, not only when a
+           block closes -- Oudeyer-style). `progress = mean(recent g) -
+           best.mean_g`. It counts only if `mean(recent e_action) <
+           prev.mean_e_action` (the action head's own error fell
+           relative to the block immediately before `recent` -- a `g`
+           rise caused only by the *blind* head getting worse earns
+           nothing, Review Focus and `test_regression_of_blind_earns_
+           nothing`) and `progress` clears a fixed two-standard-error
+           floor, `2 * sqrt(var(recent g)/W + best.var_g/W)` (sample
+           variances; if both are exactly 0 and `progress > 0`, the floor
+           is 0 and a truly deterministic improvement counts).
+        4. Return `cfg.reward_scale * progress` when it counts, else
+           `0.0`. Store it as this key's last signal (for `bonus`) and
+           raise `max_felt` if it is the largest signal felt so far in
+           this body.
+
+        Why `best`/`prev`/`latest` are enough, and nothing earlier is
+        ever kept: "the best closed block that ended at or before the
+        start of `recent`" must exclude whichever block is still
+        *inside* `recent`'s span -- and since blocks close every `W`
+        visits and `recent` is always the last `W` pairs, at any time
+        exactly one closed block (the current `latest`) overlaps
+        `recent`; every older closed block is eligible. `best` is
+        maintained to already exclude the current `latest` (it only ever
+        folds in a block once a *newer* one has closed, at which point
+        that block has become eligible), so `best` directly answers "the
+        best *eligible* closed block" without re-scanning history.
+        `prev` -- the block closed immediately before `latest` -- is kept
+        separately because the step-3 e_action check needs specifically
+        "the block just before `recent`", which need not be `best` (the
+        best-ever block can be much older than the one right before the
+        current window).
+        """
+
+        self._check_key(region, a)
+        e_action = self._checked_error("e_action", e_action)
+        e_blind = self._checked_error("e_blind", e_blind)
 
         key = (region, a)
+        g = explained(e_action, e_blind)
 
-        model_state = self._model_state.get(key)
-        if model_state is None:
-            model_state = _EmaState()
-            self._model_state[key] = model_state
+        W = self.window
+        hist = self._history.get(key)
+        if hist is None:
+            hist = deque(maxlen=2 * W)
+            self._history[key] = hist
+        hist.append((g, e_action))
 
-        baseline_state = self._baseline_state.get(key)
-        if baseline_state is None:
-            baseline_state = _EmaState()
-            self._baseline_state[key] = baseline_state
+        n = self._visits.get(key, 0) + 1
+        self._visits[key] = n
 
-        fast_rate = self.cfg.lp_fast
-        slow_rate = self.cfg.lp_slow
+        if n % W == 0:
+            block_pairs = list(hist)[-W:]
+            gs = np.array([p[0] for p in block_pairs], dtype=np.float64)
+            eas = np.array([p[1] for p in block_pairs], dtype=np.float64)
+            new_block = _Block(
+                mean_g=float(gs.mean()),
+                var_g=float(gs.var(ddof=1)),
+                mean_e_action=float(eas.mean()),
+                end_index=n,
+            )
 
-        term_model, var_model = model_state.update(err_model, fast_rate, slow_rate)
-        term_baseline, var_baseline = baseline_state.update(err_baseline, fast_rate, slow_rate)
-        raw = term_model - term_baseline
+            best, prev, latest = self._blocks.get(key, (None, None, None))
+            if latest is not None:
+                if best is None or latest.mean_g > best.mean_g:
+                    best = latest
+                prev = latest
+            latest = new_block
+            self._blocks[key] = (best, prev, latest)
 
-        se = math.sqrt((var_model + var_baseline) * fast_rate / (2.0 - fast_rate))
-        adj = raw - 2.0 * se
+        signal = 0.0
+        if n >= 2 * W:
+            best, prev, _latest = self._blocks[key]
+            recent_pairs = list(hist)[-W:]
+            recent_g = np.array([p[0] for p in recent_pairs], dtype=np.float64)
+            recent_e = np.array([p[1] for p in recent_pairs], dtype=np.float64)
 
-        window = self._windows.get(key)
-        if window is None:
-            window = deque(maxlen=self.cfg.lp_window)
-            self._windows[key] = window
-        window.append(adj > 0)
+            progress = float(recent_g.mean()) - best.mean_g
+            floor = 2.0 * math.sqrt(float(recent_g.var(ddof=1)) / W + best.var_g / W)
 
-        if len(window) < _MIN_WINDOW:
-            return 0.0
+            if float(recent_e.mean()) < prev.mean_e_action and progress > floor:
+                signal = self.cfg.reward_scale * progress
 
-        frac_positive = sum(window) / len(window)
-        if frac_positive >= 0.6:
-            return max(0.0, adj)
-        return 0.0
+        self._last_signal[key] = signal
+        if signal > self.max_felt:
+            self.max_felt = signal
+        return signal
+
+    def bonus(self, region: int, a: int) -> float:
+        """The felt pull toward trying `a` in `region` (design section
+        14, item 4): this key's last signal if it has ever been visited,
+        else `self.max_felt` -- the strongest progress felt anywhere in
+        this body so far (0.0 before any signal anywhere). Never forces
+        anything: this is one more number the planner may weigh, exactly
+        like `observe`'s return value.
+        """
+
+        self._check_key(region, a)
+        key = (region, a)
+        last = self._last_signal.get(key)
+        if last is not None:
+            return last
+        return self.max_felt

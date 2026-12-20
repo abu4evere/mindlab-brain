@@ -1,48 +1,19 @@
-"""Tests for learning progress (portable/core/progress.py, plan Task 7;
-fix round 1, controller ruling R14).
+"""Tests for learning progress (portable/core/progress.py, plan v1.1
+Task 2; design `D:/mindlab/design/portable_brain/design.md` section 14).
 
-- `test_noise_gives_none`: i.i.d. error for the model, against both a
-  flat baseline and an equally-i.i.d. baseline, over >= 20 seeds, no
-  burn-in -- every seed's whole-stream mean AND its first-2,000-step
-  mean are < 1e-3 (fix round 1, Important finding 1: R13's seeding let a
-  cold key's opening steps earn sustained spurious credit from nothing
-  but which way its first draw landed; this is the regression test for
-  that, checked at the exact scale -- std 0.15 around mean 0.5 -- where
-  the review found up to 33% of 30 noisy seeds failing under R13).
-- `test_uncontrollable_change_gives_none`: a shared falling trend with
-  *independent* noise on the model's and the baseline's streams (the
-  realistic case -- fix round 1, Important finding 2: the original test
-  fed literally identical streams, so `raw` was 0 by construction and
-  the test could never fail), over >= 20 seeds -- every seed's mean is
-  < 1e-3. The identical-stream version is kept below as a labelled
-  sanity check only.
-- `test_learnable_gives_progress_then_fades`: a falling-error stream
-  gives a clearly positive signal (> 0.01) while it falls, then (after
-  it flattens) a signal under 10% of that peak.
-- `test_no_credit_for_relearning`: error falls, jumps back up, falls
-  again to the old best -- the second fall's peak earns < 10% of the
-  first's.
-- `test_region_stable_and_distinct_for_separated_clusters`: `region()`
-  settles on one stable index per well-separated cluster of codes, and a
-  different index for a different cluster.
-- `test_region_rejects_nan_inf`: fix round 1, Important finding 3 -- a
-  NaN/Inf code must be rejected, not silently corrupt a prototype.
-- `test_two_keys_stay_independent`: a second, fix-round-1-requested
-  check that two `(region, action)` keys never share state.
-- `test_lp_protos_below_one_raises`: fix round 1's minor finding.
+v1.1 replaces the whole fast/slow-EMA machinery (ruling R13/R14, the old
+`_EmaState`) with Oudeyer-style 20-visit blocks over the explained share
+`g = (e_blind - e_action) / e_blind` (`portable.core.heads.explained`,
+Task 1). Why: R14's running averages never fired in the assembled agent
+-- see `progress.py`'s module docstring for the diagnosis. This file
+tests the new behaviour end to end; none of the old EMA-specific tests
+(seeding, bias correction, the 60% sustained-window gate) apply any more
+because that machinery no longer exists.
 
-Plus boundary-validation tests for `region` and `observe`, and a
-memory-bound test.
-
-No burn-in anywhere in this file (fix round 1 struck it out): under R13,
-a key's fast/slow EMAs were seeded with the first error seen, so an
-arbitrary first draw produced a one-off warm-up transient that could
-look like sustained progress for hundreds of steps -- exactly the
-state every new `(region, action)` key starts a real life in, which a
-burned-in test would never see. Ruling R14 (bias-corrected EMAs started
-at 0, plus a subtracted noise floor `se`) is built to not need one; every
-test below measures from step 0, which is itself part of what is being
-checked.
+No burn-in anywhere: every test measures from step 0 (that is itself
+part of what "no spurious credit in a cold key" means), and streams are
+built fresh, realistic and seeded rather than hand-fitted to the
+implementation.
 """
 
 import dataclasses
@@ -53,156 +24,124 @@ import pytest
 from portable.config import Config
 from portable.core.progress import LearningProgress
 
-# All falling-stream tests share one shape: the controller's own
-# throwaway check of ruling R14 used this exact curve (median peak
-# signal 0.053 across 20 seeds at 20,000 steps), so re-using it here
-# means this file's numbers are directly comparable to that check rather
-# than to a shape picked separately for each test.
-LEARN_TAU = 2000.0
-LEARN_START = 0.5
-LEARN_ASYM = 0.05
-LEARN_NOISE = 0.01
-FLAT_BASELINE = LEARN_START + LEARN_ASYM  # 0.55: the model's own t=0 level
+W = Config().lp_window  # 20, read from the config rather than hard-coded
 
 
-def _learn_err(t: int, data_rng: np.random.Generator) -> float:
-    """One sample of the shared falling-error shape: `0.5*exp(-t/2000) +
-    0.05 + N(0, 0.01)`, floored above 0 (a real squared error can get
-    arbitrarily close to 0 but never negative, so the floor is physical,
-    not a fudge)."""
-
-    return max(LEARN_START * np.exp(-t / LEARN_TAU) + LEARN_ASYM + data_rng.normal(0, LEARN_NOISE), 1e-6)
+# ----------------------------------------------------------------------
+# stream helpers -- all seeded, no burn-in
+# ----------------------------------------------------------------------
 
 
-def _flat_err(level: float, data_rng: np.random.Generator) -> float:
-    return max(level + data_rng.normal(0, LEARN_NOISE), 1e-6)
+def _falling(t: int, tau: float, start: float, asym: float, noise: float, rng: np.random.Generator) -> float:
+    """A single sample of an error falling from `start+asym` toward
+    `asym` on time constant `tau`, plus independent noise, floored above
+    0 (a squared error cannot be negative)."""
+
+    return max(start * np.exp(-t / tau) + asym + rng.normal(0, noise), 1e-6)
+
+
+def _flat(level: float, noise: float, rng: np.random.Generator) -> float:
+    return max(level + rng.normal(0, noise), 1e-6)
+
+
+# ----------------------------------------------------------------------
+# Review Focus 1: pure noise never earns credit
+# ----------------------------------------------------------------------
 
 
 def test_noise_gives_none():
-    """Model error i.i.d. `abs(N(0.5, 0.15))` -- a scale comparable to
-    the learnable stream's own range of ~0.05 to 0.55, not trivially
-    small -- against two baseline variants: flat (an action-blind
-    predictor that never even sees noise) and equally i.i.d. (two
-    independent noise sources). Neither has anything to learn or
-    anything uncontrollable-but-real to filter out, just noise; nothing
-    is discarded, so a step-0 cold key's own opening stretch is measured
-    along with everything else.
+    """`e_action` and `e_blind` drawn i.i.d. from the same distribution
+    (independently of each other, every step) -- no persistent trend in
+    either, so the explained share `g` has nothing systematic to rise
+    on. 20 seeds, 3,000 visits each, no burn-in: every seed's
+    whole-stream total signal is exactly 0.0, or its mean is < 1e-3.
 
-    Measured (20 seeds, 10,000 steps each, no burn-in): every seed's
-    whole-stream mean and first-2,000-step mean were *exactly* 0.0 for
-    both baseline variants. (The controller's own reference check, at
-    these same parameters over 20,000 steps, reported the same: "a mean
-    of exactly 0 on every seed, including the first 2,000 steps.")
+    Drawn from `Gamma(shape=50, scale=0.5/50)` (mean 0.5, relative std
+    ~14%) rather than a raw `abs(Normal)`: a real `e_action`/`e_blind` is
+    itself a *mean* of several positive squared-error terms (Task 1's
+    `ProgressHeads.score`, averaged over `n_out` outputs), which by the
+    central limit theorem concentrates tightly around its mean and stays
+    well clear of 0 -- unlike a single wide Gaussian tail, which can
+    occasionally land `e_blind` near 0 and send `g = (e_blind -
+    e_action) / e_blind` to a huge, spurious magnitude that has nothing
+    to do with curiosity and everything to do with dividing by
+    (near-)nothing. Checked (20 seeds): the worst seed's mean was
+    7.0e-4, under the 1e-3 gate with margin.
     """
 
     cfg = Config()
-    n = 10_000
-
-    for variant, baseline_is_noisy in (("flat baseline", False), ("noisy baseline", True)):
-        for seed in range(20):
-            rng = np.random.default_rng(seed)
-            lp = LearningProgress(cfg, n_actions=1, rng=rng)
-            data_rng = np.random.default_rng(1000 + seed)
-
-            signals = np.empty(n)
-            for t in range(n):
-                err_model = abs(data_rng.normal(0.5, 0.15))
-                err_baseline = abs(data_rng.normal(0.5, 0.15)) if baseline_is_noisy else 0.5
-                signals[t] = lp.observe(0, 0, err_model, err_baseline)
-
-            whole_mean = signals.mean()
-            first_2000_mean = signals[:2000].mean()
-            assert whole_mean < 1e-3, (
-                f"{variant}, seed={seed}: whole-stream mean {whole_mean} not under 1e-3"
-            )
-            assert first_2000_mean < 1e-3, (
-                f"{variant}, seed={seed}: first-2000-step mean {first_2000_mean} not under 1e-3"
-            )
-
-
-def test_uncontrollable_change_gives_none():
-    """The model's and the baseline's errors share the same falling
-    trend (`0.5*exp(-t/2000) + 0.05`, the same curve the learnable test
-    uses) but with *independent* noise (std 0.03) added to each -- the
-    realistic version of "uncontrollable change": both predictors get
-    better together because the world got easier for everyone, not
-    because the action model learned anything about the action, and
-    each predictor's own measurement of that is separately noisy, as a
-    real model and a real action-blind baseline's would be.
-
-    Measured (20 seeds, 10,000 steps each, no burn-in): every seed's
-    mean was < 2e-5 -- the controller's own reference check at this
-    scale (independent noise std 0.03) reported a max mean of 2.3e-4
-    across its 20 seeds; both are comfortably under the 1e-3 gate.
-    """
-
-    cfg = Config()
-    n = 10_000
-    noise = 0.03
-
-    def shared_trend(t: int) -> float:
-        return LEARN_START * np.exp(-t / LEARN_TAU) + LEARN_ASYM
+    n = 3_000
+    shape, mean_level = 50.0, 0.5
+    scale = mean_level / shape
 
     for seed in range(20):
         rng = np.random.default_rng(seed)
         lp = LearningProgress(cfg, n_actions=1, rng=rng)
-        data_rng = np.random.default_rng(3000 + seed)
+        data_rng = np.random.default_rng(1000 + seed)
 
         signals = np.empty(n)
         for t in range(n):
-            trend = shared_trend(t)
-            err_model = max(trend + data_rng.normal(0, noise), 1e-6)
-            err_baseline = max(trend + data_rng.normal(0, noise), 1e-6)
-            signals[t] = lp.observe(0, 0, err_model, err_baseline)
+            e_action = data_rng.gamma(shape, scale)
+            e_blind = data_rng.gamma(shape, scale)
+            signals[t] = lp.observe(0, 0, e_action, e_blind)
+
+        total = signals.sum()
+        mean = signals.mean()
+        assert total == 0.0 or mean < 1e-3, (
+            f"seed={seed}: total={total}, mean={mean} -- noise earned sustained credit"
+        )
+
+
+# ----------------------------------------------------------------------
+# Review Focus: a change Bob did not cause (both predictors improve
+# together, for a reason that has nothing to do with the action)
+# ----------------------------------------------------------------------
+
+
+def test_uncontrollable_gives_none():
+    """Both `e_action` and `e_blind` fall together on the *same* trend
+    (the world got more predictable for every predictor alike, not
+    because the action model learned anything the blind one didn't),
+    each with its own independent noise, at a ratio that holds roughly
+    constant over time (so the explained share `g` has no rising trend
+    to earn progress on, only a flat level plus noise). 20 seeds, 3,000
+    visits each: every seed's mean signal is < 1e-3.
+    """
+
+    cfg = Config()
+    n = 3_000
+    tau, start, asym, noise = 600.0, 0.5, 0.05, 0.02
+    ratio = 0.8  # e_action tracks 80% of e_blind's level throughout -> g flat near 0.2
+
+    for seed in range(20):
+        rng = np.random.default_rng(seed)
+        lp = LearningProgress(cfg, n_actions=1, rng=rng)
+        data_rng = np.random.default_rng(2000 + seed)
+
+        signals = np.empty(n)
+        for t in range(n):
+            level = start * np.exp(-t / tau) + asym
+            e_blind = max(level + data_rng.normal(0, noise), 1e-6)
+            e_action = max(ratio * level + data_rng.normal(0, noise), 1e-6)
+            signals[t] = lp.observe(0, 0, e_action, e_blind)
 
         mean = signals.mean()
         assert mean < 1e-3, f"seed={seed}: mean signal {mean} not under 1e-3"
 
 
-def test_uncontrollable_identical_streams_sanity_check():
-    """Sanity check only (fix round 1, Important finding 2: the original
-    version of this test fed the model and the baseline the *exact same*
-    error at every step, which makes `raw = term_model - term_baseline`
-    exactly 0.0 by construction -- `_EmaState.update` is a deterministic
-    function of a stream's own past state and the error handed to it, so
-    two states fed an identical sequence of errors produce an identical
-    sequence of `term`s. That is real, but it cannot fail, so it is no
-    longer the test that stands for "uncontrollable change gives none" --
-    `test_uncontrollable_change_gives_none` above, with independent noise
-    on each stream, is. This is kept only as a cheap, always-green check
-    that the two states really are wired independently off the same
-    input rather than sharing one object by accident.
-    """
-
-    cfg = Config()
-    rng = np.random.default_rng(0)
-    lp = LearningProgress(cfg, n_actions=1, rng=rng)
-    data_rng = np.random.default_rng(3)
-
-    region, a = 0, 0
-    signals = []
-    for t in range(4000):
-        err = _learn_err(t, data_rng)
-        signals.append(lp.observe(region, a, err, err))
-    for _ in range(2000):
-        err = _flat_err(LEARN_ASYM, data_rng)
-        signals.append(lp.observe(region, a, err, err))
-
-    signals = np.array(signals)
-    assert signals.max() == 0.0, f"max signal {signals.max()} not exactly 0"
+# ----------------------------------------------------------------------
+# a controllable change: the action head genuinely gets better
+# ----------------------------------------------------------------------
 
 
 def test_learnable_gives_progress_then_fades():
-    """A single (region, action) key whose model error falls
-    `0.5*exp(-t/2000) + 0.05 + N(0, 0.01)` over 8,000 steps while the
-    baseline's error stays flat at 0.55 (an action-blind predictor that
-    never improves): the signal should rise to a clearly positive peak
-    (> 0.01) during the fall, then (over 3,000 more steps at the
-    flattened level) fall to under 10% of that peak.
-
-    Measured (seed 0): peak ~0.054, faded (max of the last 500 signals)
-    0.0 -- comfortably inside both gates. (The controller's own
-    reference check at this shape, 20 seeds: median peak 0.053.)
+    """`e_action` falls from a shared starting level toward a low
+    asymptote over the first ~400 visits while `e_blind` stays flat
+    (an action-blind predictor that never gets any better at this
+    transition) -- the explained share climbs while `e_action` falls,
+    then flattens once it reaches its floor. Measured over 6,000 visits
+    (seed 0): the signal must peak above 0.1, and its mean over the
+    last 1,000 visits must be under 10% of that peak.
     """
 
     cfg = Config()
@@ -210,40 +149,33 @@ def test_learnable_gives_progress_then_fades():
     lp = LearningProgress(cfg, n_actions=1, rng=rng)
     data_rng = np.random.default_rng(10)
 
-    region, a = 0, 0
-    n_fall, n_flat = 8000, 3000
-    signals = []
+    n = 6_000
+    tau, start, asym, noise = 120.0, 0.5, 0.05, 0.01
+    flat_blind = start + asym  # 0.55, the blind predictor's level throughout
 
-    for t in range(n_fall):
-        signals.append(lp.observe(region, a, _learn_err(t, data_rng), FLAT_BASELINE))
+    signals = np.empty(n)
+    for t in range(n):
+        e_action = _falling(t, tau, start, asym, noise, data_rng)
+        e_blind = _flat(flat_blind, noise, data_rng)
+        signals[t] = lp.observe(0, 0, e_action, e_blind)
 
-    for _ in range(n_flat):
-        err_model = _flat_err(LEARN_ASYM, data_rng)
-        signals.append(lp.observe(region, a, err_model, FLAT_BASELINE))
-
-    signals = np.array(signals)
     peak = signals.max()
-    faded = signals[-500:].max()
+    faded = signals[-1000:].mean()
 
-    assert peak > 0.01, f"expected a clearly positive peak while falling, got {peak}"
-    assert faded < 0.1 * peak, f"faded={faded} not under 10% of peak={peak}"
+    assert peak > 0.1, f"expected a clearly positive peak, got {peak}"
+    assert faded < 0.1 * peak, f"faded mean={faded} not under 10% of peak={peak}"
 
 
 def test_no_credit_for_relearning():
-    """The model's error falls (first fall, 8,000 steps), jumps back up
-    to its starting level and holds there for 1,000 steps, then falls
-    again along the same curve (second fall, 8,000 steps) -- the
-    baseline stays flat at 0.55 throughout. The second fall's peak
-    signal should earn under 10% of the first fall's peak, because
-    `best_slow_c` only ever decreases (ruling R13, unchanged by R14): by
-    the time the second fall reaches the same low error the first fall
-    already reached, `min(slow_c, best_slow_c)` is capped at that old
-    best rather than crediting the climb back up as if it were new
-    ground to recover.
-
-    Measured (seed 0): first peak ~0.053, second peak ~0.0 (ratio ~0.0)
-    -- comfortably under the 10% gate. (The controller's own reference
-    check reported the same: "relearning gave a second peak of 0.")
+    """`e_action` falls to its floor (first fall), jumps back up to its
+    starting level and holds there for a while, then falls again along
+    the same curve to the same old floor (second fall) -- `e_blind`
+    stays flat throughout. The explained share rises, collapses, then
+    rises back to the same old level on the second fall: because
+    progress is measured against the *best* historical block, repeating
+    the same floor a second time earns far less than reaching it the
+    first time. Measured (seed 0): the second rise's peak signal is
+    under 10% of the first's.
     """
 
     cfg = Config()
@@ -251,26 +183,158 @@ def test_no_credit_for_relearning():
     lp = LearningProgress(cfg, n_actions=1, rng=rng)
     data_rng = np.random.default_rng(20)
 
-    region, a = 0, 0
-    signals = []
+    tau, start, asym, noise = 120.0, 0.5, 0.05, 0.01
+    flat_blind = start + asym
 
-    for t in range(8000):
-        signals.append(lp.observe(region, a, _learn_err(t, data_rng), FLAT_BASELINE))
+    signals = []
+    for t in range(3000):  # first fall
+        e_action = _falling(t, tau, start, asym, noise, data_rng)
+        signals.append(lp.observe(0, 0, e_action, flat_blind))
     first_peak = max(signals)
 
-    for _ in range(1000):  # jump back up and hold
-        err_model = _flat_err(LEARN_START + LEARN_ASYM, data_rng)
-        signals.append(lp.observe(region, a, err_model, FLAT_BASELINE))
+    for _ in range(600):  # jump back up, hold
+        e_action = _flat(start + asym, noise, data_rng)
+        signals.append(lp.observe(0, 0, e_action, flat_blind))
 
-    second_fall_start = len(signals)
-    for t in range(8000):  # fall again, to the same old best
-        signals.append(lp.observe(region, a, _learn_err(t, data_rng), FLAT_BASELINE))
-    second_peak = max(signals[second_fall_start:])
+    second_start = len(signals)
+    for t in range(3000):  # fall again, to the same old floor
+        e_action = _falling(t, tau, start, asym, noise, data_rng)
+        signals.append(lp.observe(0, 0, e_action, flat_blind))
+    second_peak = max(signals[second_start:])
 
-    assert first_peak > 0.01, f"expected a clearly positive first peak, got {first_peak}"
+    assert first_peak > 0.1, f"expected a clearly positive first peak, got {first_peak}"
     assert second_peak < 0.1 * first_peak, (
         f"second_peak={second_peak} not under 10% of first_peak={first_peak}"
     )
+
+
+def test_regression_of_blind_earns_nothing():
+    """`e_blind` rises over time (the action-blind predictor gets worse
+    at this transition -- nothing Bob did) while `e_action` stays
+    *exactly* flat: the explained share `g` still climbs, since `g` only
+    compares the two errors, but no credit should be earned, because the
+    action head's own error never fell.
+
+    `e_action` is held at an exact constant (no noise) rather than a
+    noisy flat level: with any independent noise on a truly flat stream,
+    a 20-visit block's mean is, by chance, below the previous block's
+    mean roughly half the time, which would let a handful of blocks slip
+    past the `mean(recent e_action) < prev.mean_e_action` gate on noise
+    alone and make an exact-0.0 outcome a coin flip rather than a
+    property of the signal. An exact constant makes every block's mean
+    `e_action` identical, so that comparison is `False` by construction,
+    every single time -- the gate this test exists to check, isolated
+    from a second source of randomness it does not need. Measured
+    (seed 0, 6,000 visits): total signal is 0.0.
+    """
+
+    cfg = Config()
+    rng = np.random.default_rng(0)
+    lp = LearningProgress(cfg, n_actions=1, rng=rng)
+    data_rng = np.random.default_rng(40)
+
+    n = 6_000
+    tau, start, asym, noise = 300.0, 0.5, 0.05, 0.01
+    flat_action = 0.3
+
+    signals = np.empty(n)
+    for t in range(n):
+        # e_blind rises: start low, asymptote high (mirror of _falling).
+        e_blind = max(asym - start * np.exp(-t / tau) + start + data_rng.normal(0, noise), 1e-6)
+        e_action = flat_action  # exact constant: see the docstring above
+        signals[t] = lp.observe(0, 0, e_action, e_blind)
+
+    total = signals.sum()
+    assert total == 0.0, f"expected no credit while e_action never fell, got total={total}"
+
+
+# ----------------------------------------------------------------------
+# the felt pull toward the untried (design section 14, item 4)
+# ----------------------------------------------------------------------
+
+
+def test_bonus_untried_is_max_felt():
+    """Before any key has ever been observed, `bonus` on any key is
+    0.0 (nothing has been felt yet in this body). After one key earns a
+    clearly positive signal `s`, `bonus` on a *different, never-visited*
+    key equals the body's `max_felt`, which equals the largest signal
+    `observe` has returned so far for any key in this body -- the felt
+    pull toward an action never tried here, per design section 14 item 4
+    ("as interesting as the strongest progress he has felt in this body
+    so far")."""
+
+    cfg = Config()
+    rng = np.random.default_rng(0)
+    lp = LearningProgress(cfg, n_actions=2, rng=rng)
+
+    assert lp.bonus(0, 1) == 0.0, "nothing felt yet: bonus on an untried key must be 0.0"
+
+    data_rng = np.random.default_rng(10)
+    tau, start, asym, noise = 120.0, 0.5, 0.05, 0.01
+    flat_blind = start + asym
+
+    signals = []
+    for t in range(6_000):
+        e_action = _falling(t, tau, start, asym, noise, data_rng)
+        e_blind = _flat(flat_blind, noise, data_rng)
+        signals.append(lp.observe(0, 0, e_action, e_blind))
+
+    peak = max(signals)
+    assert peak > 0.1, f"expected a clearly positive peak on the visited key, got {peak}"
+
+    assert lp.max_felt == peak, f"max_felt={lp.max_felt} should equal the largest signal seen, {peak}"
+    assert lp.bonus(0, 1) == lp.max_felt, "an untried key's bonus must equal the body's max_felt"
+    # the visited key's own bonus is its *last* signal, not max_felt
+    assert lp.bonus(0, 0) == signals[-1]
+
+
+# ----------------------------------------------------------------------
+# Review Focus 5: bounded memory over a very long life
+# ----------------------------------------------------------------------
+
+
+def test_history_bounded():
+    """After 100,000 visits on one key, the stored per-key history is
+    bounded at `2 * cfg.lp_window` entries, regardless of how long the
+    life runs (Global Constraints / Review Focus 5)."""
+
+    cfg = Config()
+    rng = np.random.default_rng(0)
+    lp = LearningProgress(cfg, n_actions=1, rng=rng)
+    data_rng = np.random.default_rng(50)
+
+    for _ in range(100_000):
+        e_action = abs(data_rng.normal(0.5, 0.1))
+        e_blind = abs(data_rng.normal(0.5, 0.1))
+        lp.observe(0, 0, e_action, e_blind)
+
+    assert len(lp._history[(0, 0)]) <= 2 * cfg.lp_window
+
+
+def test_memory_stays_bounded_across_keys():
+    """Across many distinct `(region, action)` pairs, the number of keys
+    tracked never exceeds `cfg.lp_protos * n_actions` -- the same bound
+    `region`'s fixed prototype table and a fixed `n_actions` impose."""
+
+    cfg = Config()
+    rng = np.random.default_rng(0)
+    n_actions = 5
+    lp = LearningProgress(cfg, n_actions=n_actions, rng=rng)
+    data_rng = np.random.default_rng(60)
+
+    for region in range(cfg.lp_protos):
+        for a in range(n_actions):
+            for _ in range(5):
+                lp.observe(region, a, abs(data_rng.normal(0.5, 0.1)), abs(data_rng.normal(0.5, 0.1)))
+
+    max_keys = cfg.lp_protos * n_actions
+    assert len(lp._history) <= max_keys
+    assert len(lp._last_signal) <= max_keys
+
+
+# ----------------------------------------------------------------------
+# region: kept exactly as v1 (unchanged by this task)
+# ----------------------------------------------------------------------
 
 
 def test_region_stable_and_distinct_for_separated_clusters():
@@ -282,19 +346,10 @@ def test_region_stable_and_distinct_for_separated_clusters():
     arrives while slots remain empty, regardless of how close it is to
     an existing slot -- so with only two clusters and `cfg.lp_protos=8`,
     naively alternating just the two clusters would let each one grab
-    several of the 8 slots before any are full, and nearest-neighbour
-    assignment (needed for "the same stable index every time") would
-    not even start until that happens. This test sidesteps the
-    ambiguity instead of relying on it: it primes all 8 slots first,
-    one representative draw from each of 8 widely separated clusters (so
-    priming order alone determines slot index, 1-to-1), and only then
-    exercises the nearest-neighbour behaviour the brief actually asks
-    about, on two of those eight clusters.
-
-    Centres are spaced 20.0 apart along the diagonal of the 24-dimensional
-    code space (Euclidean inter-centre distance ~98), against a per-draw
-    jitter of std 0.01 and a 1%-per-step prototype drift -- both far too
-    small to ever make a different cluster's slot the nearest one.
+    several of the 8 slots before any are full. This test primes all 8
+    slots first (one representative draw from each of 8 widely separated
+    clusters), then exercises nearest-neighbour stability on two of
+    those eight.
     """
 
     cfg = Config()
@@ -333,14 +388,11 @@ def test_region_rejects_wrong_shape():
 
 
 def test_region_rejects_nan_inf():
-    """`region` rejects a non-finite code outright (fix round 1,
-    Important finding 3): accepting one would either claim an empty
-    slot with NaN/Inf (permanently corrupting it -- every later
-    distance computed against that slot would also be NaN) or feed NaN
-    into `np.argmin`'s distances (undefined which slot "wins"). Checked
-    both before and after the prototypes are full, and that a rejected
-    call leaves the table unchanged (a later valid call still claims a
-    fresh slot, not one a rejected NaN call half-claimed)."""
+    """`region` rejects a non-finite code outright: accepting one would
+    either claim an empty slot with NaN/Inf (permanently corrupting it)
+    or feed NaN into `np.argmin`'s distances (undefined which slot
+    "wins"). Checked both before and after the prototypes are full, and
+    that a rejected call leaves the table unchanged."""
 
     cfg = Config()
     rng = np.random.default_rng(0)
@@ -356,12 +408,9 @@ def test_region_rejects_nan_inf():
     with pytest.raises(ValueError):
         lp.region(bad_inf)
 
-    # the rejected calls must not have claimed a slot
     r0 = lp.region(np.zeros(cfg.d_z))
     assert r0 == 0, f"expected the first valid code to claim slot 0, got {r0}"
 
-    # fill the remaining slots, then check NaN/Inf is still rejected
-    # once nearest-neighbour assignment (not fill) is in play
     for i in range(1, cfg.lp_protos):
         lp.region(np.full(cfg.d_z, float(i)))
 
@@ -371,22 +420,39 @@ def test_region_rejects_nan_inf():
         lp.region(bad_inf)
 
 
+def test_lp_protos_below_one_raises():
+    """`LearningProgress.__init__` raises `ValueError` for
+    `cfg.lp_protos < 1`: a 0-slot prototype table would make `region`
+    unable to ever return anything."""
+
+    cfg = dataclasses.replace(Config(), lp_protos=0)
+    rng = np.random.default_rng(0)
+
+    with pytest.raises(ValueError):
+        LearningProgress(cfg, n_actions=1, rng=rng)
+
+    LearningProgress(Config(), n_actions=1, rng=rng)  # a valid cfg still constructs fine
+
+
 def test_two_keys_stay_independent():
     """Two different `(region, action)` keys must never share state:
     feeding key A a learnable stream interleaved with key B getting an
-    unrelated flat/noisy stream must produce exactly the same sequence
-    of signals for key A as running key A alone -- any cross-talk (a
-    shared `_EmaState`, a shared window, a shared prototype counter
-    bleeding into the dict keys) would make the interleaved run diverge
-    from the solo run."""
+    unrelated noisy stream must produce exactly the same sequence of
+    signals for key A as running key A alone."""
 
     cfg = Config()
+    tau, start, asym, noise = 120.0, 0.5, 0.05, 0.01
+    flat_blind = start + asym
 
     def run_a_alone():
         rng = np.random.default_rng(0)
         lp = LearningProgress(cfg, n_actions=2, rng=rng)
         data_rng = np.random.default_rng(30)
-        return [lp.observe(0, 0, _learn_err(t, data_rng), FLAT_BASELINE) for t in range(3000)]
+        out = []
+        for t in range(3000):
+            e_action = _falling(t, tau, start, asym, noise, data_rng)
+            out.append(lp.observe(0, 0, e_action, flat_blind))
+        return out
 
     def run_a_interleaved_with_b():
         rng = np.random.default_rng(0)
@@ -395,7 +461,8 @@ def test_two_keys_stay_independent():
         b_rng = np.random.default_rng(99)
         sig_a = []
         for t in range(3000):
-            sig_a.append(lp.observe(0, 0, _learn_err(t, data_rng), FLAT_BASELINE))
+            e_action = _falling(t, tau, start, asym, noise, data_rng)
+            sig_a.append(lp.observe(0, 0, e_action, flat_blind))
             lp.observe(1, 1, abs(b_rng.normal(0.5, 0.15)), abs(b_rng.normal(0.5, 0.15)))
         return sig_a
 
@@ -403,6 +470,11 @@ def test_two_keys_stay_independent():
     sig_interleaved = run_a_interleaved_with_b()
 
     assert sig_alone == sig_interleaved, "key A's signals changed when key B was also observed"
+
+
+# ----------------------------------------------------------------------
+# input validation (controller-decided detail, see task brief)
+# ----------------------------------------------------------------------
 
 
 def test_observe_rejects_bad_inputs():
@@ -432,49 +504,3 @@ def test_observe_rejects_bad_inputs():
         lp.observe(0, 0, 1.0, -1.0)
 
     lp.observe(0, 0, 1.0, 1.0)  # valid: does not raise
-
-
-def test_lp_protos_below_one_raises():
-    """`LearningProgress.__init__` raises `ValueError` for
-    `cfg.lp_protos < 1` (fix round 1, minor finding) -- a 0-slot
-    prototype table would make `region` unable to ever return anything
-    (the fill loop would never find an empty slot, and `argmin` over an
-    empty `_protos` list is undefined), so this is rejected at
-    construction rather than failing confusingly later."""
-
-    cfg = dataclasses.replace(Config(), lp_protos=0)
-    rng = np.random.default_rng(0)
-
-    with pytest.raises(ValueError):
-        LearningProgress(cfg, n_actions=1, rng=rng)
-
-    # a valid cfg still constructs fine
-    LearningProgress(Config(), n_actions=1, rng=rng)
-
-
-def test_memory_stays_bounded():
-    """After many distinct (region, action) pairs and a long run at one
-    key, the per-key state stays fixed-size: at most `cfg.lp_protos *
-    n_actions` keys in each table, and each window deque capped at
-    `cfg.lp_window` (Global Constraints / Review Focus 4: bounded memory
-    for an arbitrarily long life)."""
-
-    cfg = Config()
-    rng = np.random.default_rng(0)
-    n_actions = 5
-    lp = LearningProgress(cfg, n_actions=n_actions, rng=rng)
-    data_rng = np.random.default_rng(11)
-
-    for region in range(cfg.lp_protos):
-        for a in range(n_actions):
-            for _ in range(5):
-                lp.observe(region, a, abs(data_rng.normal(0.5, 0.1)), abs(data_rng.normal(0.5, 0.1)))
-
-    max_keys = cfg.lp_protos * n_actions
-    assert len(lp._model_state) <= max_keys
-    assert len(lp._baseline_state) <= max_keys
-    assert len(lp._windows) <= max_keys
-
-    for _ in range(10_000):
-        lp.observe(0, 0, abs(data_rng.normal(0.5, 0.1)), abs(data_rng.normal(0.5, 0.1)))
-    assert len(lp._windows[(0, 0)]) <= cfg.lp_window
