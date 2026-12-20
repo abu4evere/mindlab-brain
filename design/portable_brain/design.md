@@ -129,3 +129,10 @@ is tested (a window and a threshold fixed before data).
 - **Encoder training:** by predicting the next adapted senses and need changes (no self-referential target, so no
   collapse); learning-progress regions: a small set of prototypes of the stable code learned online; actions enter the
   core through a per-body learned embedding of the anonymous action index.
+
+## 11. The creator's answers to the builder's two open questions (19 Dec 2026: "I like your recommendations")
+- **A -> B -> A in v1:** run as a starting measurement (expected to fail); the next version adds context inference
+  (telling which understanding applies from small clues) and must pass it.
+- **A new body:** the core keeps learning through the new body's adapter; old skills are protected by replaying stored
+  raw experience from the old body through its old adapter while living in the new one; retention is measured by
+  putting Bob back in the old body with its old adapter.
