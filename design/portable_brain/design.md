@@ -1,0 +1,131 @@
+# The portable brain for Bob: design (v2, 19 Dec 2026)
+
+Agreed with the creator in the design talk of 19 Dec 2026; filtered by the council (four rounds plus a review round:
+`roundtable_{death,purpose,planner,learning,filter}_2026-12-19.md`). Supersedes `design_draft_v1.md`. Every study
+built from it still goes through Mind Lab's rules: a frozen plan, zero checks, a blind recompute.
+
+## 1. Intent
+Bob is to be a base mind like the human brain: put into any body or world (the Mind Lab grid, the Crafter game, the
+many-agent world ACL, even a bodiless data agent), it figures things out and survives. The creator: "Bob should survive
+anywhere"; "all skills ... should survive in different worlds and different bodies not only tied into one world"; "We
+are building base of brain". Today's Bob is not portable: his map is a fixed 15 x 15 grid in the world's coordinates,
+his meaning table is keyed on colour codes, his planner knows only four written grid moves; in Crafter he needed a
+translator that wrote meanings, and learning there erased his Mind Lab skills.
+
+## 2. Goals, non-goals, anti-goals
+- **Goals:** one brain, unchanged in code and settings, that (a) discovers what an unknown body's actions do, (b)
+  remembers what is no longer visible, (c) combines learned consequences into plans it never tried, (d) keeps an old
+  understanding while learning a conflicting new one and recovers it faster than it first learned it, (e) learns a new
+  world from zero (newborn) and (f) carries what it can into a new body (grown-up).
+- **Non-goals for the first version:** Crafter's raw pixels; other Bobs and social learning; habits and arbitration;
+  the long-reach situation graph; language; final death (Bob respawns while the base is built).
+- **Anti-goals (failure even if it "works"):** any written meaning, world physics or category inside the brain; any
+  signal telling Bob his world or body changed; a translator that labels things for him; a fear of death written in;
+  transfer claims the test cannot support.
+
+## 3. Principles (fixed)
+1. Program the body, not the decisions. Nothing in the brain belongs to one world.
+2. **The body-brain contract.** A body gives the brain, each step: a vector of unlabeled sense values (its length is a
+   runtime number), a few need values (each felt as worse the further from its set point; the body owns the set
+   points), and a set of anonymous actions (its size is a runtime number). Nothing else: no labels, no coordinates, no
+   "you moved", no "the world changed".
+3. **Built in:** the badness of body needs (innate, like crying) and one brain drive, **learning progress**. Everything
+   else is learned: what senses mean, what actions do, where things are, what to want next, fear, caution, interests.
+4. **Death belongs to the body, not the brain.** While the base is built, Bob respawns (a new land; the brain keeps its
+   learning; nothing tells him he respawned beyond what his senses show). Final death and collapses that cost lifetime
+   come later, set by each body, and only through body signals he can sense.
+5. Bob is never told when his body, world or action mapping changes; he must discover that his understanding stopped
+   working.
+
+## 4. Approaches considered
+- **A. A new portable core, built from the smallest tested piece up (chosen).** New code beside today's Bob, staged
+  by experiments; reuse Mind Lab's proven tools (the eye, the C++ engine, the study machinery) but none of the brain's
+  world-tied parts. Trade-off: slower to a first survival number, but every piece is portable by construction.
+- **B. Evolve today's Bob part by part** (replace the planner, then the map, ...). Keeps a working baseline, but the
+  grid assumptions run through every part (map, meaning table, planner, rewards), so each swap breaks the others;
+  rejected.
+- **C. Adopt a published world-model agent** (Dreamer-style). Too large for CPUs, not Bob's design, and its
+  convolutional vision gifts 2D space; rejected (kept as a reference for ideas only).
+Choice: A (the assistant's call; the creator handed the how).
+
+## 5. The first version (v1): parts
+1. **Per-body adapter (in and out).** A small learned map from the body's sense vector to a fixed-size input of the
+   core, and from the core's action scores to the body's anonymous actions. Each new body gets its own adapter; the
+   core stays the same. Adapters carry no labels.
+2. **Core encoder with working memory.** A small recurrent network: from the adapted senses, the previous action and
+   the need changes it keeps a compact code (tens of numbers) of "the situation now", including what is no longer
+   visible. A **slow reference copy** of the encoder (updated as a slow average) gives the stable code that memories
+   and learning progress are measured in, so they do not drift under fast learning.
+3. **Action model.** Predicts, from the code and an action, the next code and the need changes; learns after every
+   real step from its own error; keeps a running error per prediction (its reliability). Learning what each action does
+   and what things mean to the body both live here (no separate meaning memory in v1).
+4. **Value.** A small learned estimate of how good a situation is for the body's needs, learned by temporal-difference
+   from real steps (and, later, imagined ones, down-weighted).
+5. **Imagination.** From the code, try each action one step in the model, expand the best few to 2-3 steps, score by
+   predicted need relief plus learning progress plus the value at the end; act the first step; look again. A fixed
+   compute budget per step.
+6. **Episodic memory and replay.** A bounded store of raw past steps (senses, action, needs), filled with priority by
+   surprise and size of the felt change, so a single strong event is kept; replayed as a mix of recent and older steps
+   for the model and the value. Replay happens while Bob lives (and rests) and costs real steps in his world, never
+   paused time.
+7. **Learning progress.** Per action and per region of the stable code, a slow and a recent average of the model's
+   error measured before each update; progress = max(0, slow - recent), minus the same quantity for a predictor that
+   ignores the action (so uncontrollable change earns nothing), counted only when sustained; no credit for forgetting
+   and relearning (track the best error reached).
+
+Later versions add, each by its own study: habits with reliability-based arbitration; the situation graph and long
+reach; temporal abstraction (reusable multi-step skills); attention under a compute budget; context inference (knowing
+when an old understanding applies again); the separate meaning memory; neuron renewal for long lives; Crafter's
+pixels; collapses, final death and lifetime set by the body; social learning through Bob's own senses only.
+
+## 6. Tests (each its own frozen study)
+1. **Button world.** A body with N anonymous buttons whose effects on the senses and needs are dealt anew on every land;
+   no movement knowledge. Can Bob discover what each button does and use it, above a random and a no-learning control?
+2. **Hidden state.** A signal appears and disappears; the right button depends on it; later the rule changes with no
+   warning. Tests working memory and adaptation.
+3. **New combination.** A two-step problem solvable only by a sequence never executed before. Tests imagination.
+4. **Gates (run with every study):** scrambled action identities and sense channels give the same learning curves; an
+   unlearnable noise source is sampled then ignored (learning progress resists the noisy TV); physics changed mid-life
+   is noticed and relearned.
+5. **The decisive test, A -> B -> A.** Two worlds that look identical but whose actions have different consequences,
+   switched with no announcement. Success: he learns B, then relearns A substantially faster than he first learned it,
+   while keeping B.
+6. **Newborn in two worlds.** The same core learns Mind Lab (with the eye, as a flat sense vector) and a second world
+   from zero, each above random.
+7. **Grown-up transfer (ambition, not the bar).** Moved to a new body with a fresh adapter: retention of old skills is
+   the requirement; faster learning than a newborn is reported as positive transfer.
+
+## 7. Constraints
+Ordinary CPUs (no GPU); a core of a few thousand numbers; Python and NumPy for the first experiments, moved into the
+C++ engine where speed demands; every number from a script, every study frozen and blind-recomputed; nothing published
+without the creator.
+
+## 8. Decided by the creator (19 Dec 2026)
+Portability of every skill; both the newborn and the grown-up tests; respawn while the base is built, real death later
+(ChatGPT's way: "Death belongs to the body, not the brain"); learning progress as the one new built-in drive; purpose
+not built in; social comparison and imitation learned, never given; the planner decides two ways (imagining first,
+habits later); the council's filtered changes ("Yea go ahead").
+
+## 9. Left to the builder
+Network sizes and learning rates (by a pilot on separate seeds with a rule fixed in advance); the button world's exact
+physics; the number of imagined branches within the compute budget; replay mix and buffer size; how sustained progress
+is tested (a window and a threshold fixed before data).
+
+## 10. Settled after the builder check (the assistant's calls, marked; the creator may change any)
+- **Button world lives:** the effects are dealt anew on every land, so what Bob keeps across lives is how to learn fast
+  (learning to learn), not the buttons' meanings; a life ends when a need reaches its body's limit or at a fixed length
+  (3,000 steps, as Mind Lab).
+- **Settings:** one global set for every world and body, chosen by a pilot on the button world only (separate seeds, a
+  rule fixed in advance); Mind Lab, the second world and any new body are never seen by the pilot.
+- **Needs:** the body sends each need as a badness in [0, 1] (the body owns its scale and set point); the brain's
+  felt badness is the sum of squares, as today's drive (s^2 + f^2), with no brain-side weighting.
+- **The eye:** Mind Lab's 1D ring eye is body: it reaches the brain as a flat vector of its receptors' outputs; the
+  brain has no convolution and no 2D layout.
+- **Second world for v1:** a world with the same interface as the first (a button-world variant and a Mind Lab variant
+  with scrambled channels); Crafter comes after v1.
+- **Replay cost:** a fixed number of replay updates per real step; the world never pauses; no special rest action.
+- **Tools:** Python and NumPy only, hand-written gradients (including through time for the recurrent encoder), simple
+  operations so the hot loops can move to the C++ engine.
+- **Encoder training:** by predicting the next adapted senses and need changes (no self-referential target, so no
+  collapse); learning-progress regions: a small set of prototypes of the stable code learned online; actions enter the
+  core through a per-body learned embedding of the anonymous action index.
