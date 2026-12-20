@@ -136,3 +136,10 @@ is tested (a window and a threshold fixed before data).
 - **A new body:** the core keeps learning through the new body's adapter; old skills are protected by replaying stored
   raw experience from the old body through its old adapter while living in the new one; retention is measured by
   putting Bob back in the old body with its old adapter.
+
+## 12. Test worlds and the plug-in (the creator, 19 Dec 2026)
+"once we build that i will put into different worlds to test it". So the body-brain contract must be a simple plug-in
+any world can implement (a small Python class: `reset()` -> senses, needs; `step(action)` -> senses, needs, done; plus
+the numbers of senses, needs and actions), documented so the creator can connect new worlds himself. First extra test
+world: **Snake** (rays that report what they hit and how far, hunger eased by apples, turn left / right / straight; no
+direction-to-apple gift), after the button world.
