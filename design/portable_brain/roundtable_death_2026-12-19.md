@@ -63,3 +63,10 @@ by Claude (record only) unless marked.
   DeepSeek, Grok) and the lifetime (6-10M steps ChatGPT; 150k-450k Gemini; 10^4-10^5 DeepSeek, Grok).
 - **A real catch (ChatGPT):** with discount 0.97, Bob cannot feel a death far ahead; whatever death is, he will only
   learn from collapses close in time and from seeing others die.
+
+## The creator's decision (19 Dec 2026)
+"i think until we create that base brain it should keep spawning but after death should mean death like ending death
+should mean something later" ... "I love this sentence 'Death belongs to the body, not the brain'" ... "i like gpt's
+answers and i like their way". So: while the base brain is being built, Bob respawns as now; once the base exists, death
+becomes final, ChatGPT's way (one continuous finite life with recoverable failures that cost irreversible lifetime;
+mortality set by the body; no written fear of death; real generations in ACL).
