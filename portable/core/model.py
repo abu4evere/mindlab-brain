@@ -9,13 +9,25 @@ things mean to the body both live here"). A later planner (Task 9) uses
 `predict` to imagine, and `reliability` to know how far to trust each
 action's imagined outcome.
 
-The model itself (`MLP([d_z + d_a, hidden, d_z + n_needs])`) never sees an
-action index -- only `z` and `a_emb`, both continuous and of fixed,
-body-independent width (Global Constraints: never branch on an action
-index, a sense channel or a need by position). `reliability` is tracked
-per action index, but the index there is only a key into a lookup table,
-never a value the model's forward or backward computation touches
-(controller ruling R8).
+Fix round 2 (controller ruling R11): the model's form is multiplicative,
+not a plain concatenate-then-MLP. A `z`/`a_emb` concatenation fed through
+`tanh` layers has no `z`-times-`a_emb` term at all -- `tanh` is odd, so its
+Taylor expansion has no even-order (and so no cross) term, and a linear
+layer on the concatenation is linear in each input separately. Such a
+network cannot represent an effect that depends on *both* the situation
+and which action was taken (round 1's `xfail`'d trained/action-blind ratio
+of ~1.00 was exactly that: the model learned nothing `a_emb`-specific at
+all). `f = (W_z z + b_z) * (W_a a_emb + b_a)` (Oh et al. 2015's
+action-conditional factoring) makes that product the model's *first*
+operation, so every later layer sees a genuinely situation-by-action
+quantity, not two independent linear paths.
+
+The model still never sees an action index -- only the continuous `z` and
+`a_emb`, both of fixed, body-independent width (Global Constraints: never
+branch on an action index, a sense channel or a need by position).
+`reliability` is tracked per action index, but the index there is only a
+key into a lookup table, never a value the model's forward or backward
+computation touches (controller ruling R8).
 """
 
 from __future__ import annotations
@@ -23,13 +35,30 @@ from __future__ import annotations
 import numpy as np
 
 from portable.config import Config
-from portable.core.nn import MLP, Adam
+from portable.core.nn import Adam, Linear
 
 
 class ActionModel:
-    """Predicts `(z_next, dneeds)` from `(z, a_emb)` and tracks a running
-    prediction-error estimate ("reliability") separately for each action
-    index seen so far.
+    """Predicts `(z_next, dneeds)` from `(z, a_emb)` through a
+    multiplicative, action-conditional form:
+
+        f   = (W_z z + b_z) * (W_a a_emb + b_a)     # elementwise, F = cfg.hidden factors
+        out = W_o f + W_s [z; a_emb] + b_o          # out has length d_z + n_needs
+
+    built from four `Linear` pieces (`lin_z: d_z -> F`, `lin_a: d_a -> F`,
+    `lin_o: F -> d_z + n_needs`, `lin_s: d_z + d_a -> d_z + n_needs`); the
+    formula's single bias `b_o` is realised as the sum of `lin_o`'s and
+    `lin_s`'s own biases (each an ordinary `Linear`, Task 3's convention),
+    which is an equivalent reparameterisation of one bias vector, not an
+    extra behaviour. `z_next = out[:d_z]`, `dneeds = out[d_z:]`.
+
+    `params`/`grads` alias all four `Linear`s' own dicts (prefixed
+    `"lin_z."`, `"lin_a."`, `"lin_o."`, `"lin_s."`), the same aliasing
+    convention `encoder.py`'s `Adapter` uses, so a single `Adam([self],
+    lr=...)` optimises every parameter of this model.
+
+    Tracks a running error estimate ("reliability") separately for each
+    action index seen so far, as a plain lookup table.
     """
 
     def __init__(self, cfg: Config, n_needs: int, rng: np.random.Generator):
@@ -37,13 +66,34 @@ class ActionModel:
         self.n_needs = n_needs
         self.d_z = cfg.d_z
         self.d_a = cfg.d_a
+        self.n_factors = cfg.hidden
+        out_dim = cfg.d_z + n_needs
 
-        self.mlp = MLP([cfg.d_z + cfg.d_a, cfg.hidden, cfg.d_z + n_needs], rng)
-        self.opt = Adam([self.mlp], lr=cfg.lr)
+        self.lin_z = Linear(cfg.d_z, self.n_factors, rng)
+        self.lin_a = Linear(cfg.d_a, self.n_factors, rng)
+        self.lin_o = Linear(self.n_factors, out_dim, rng)
+        self.lin_s = Linear(cfg.d_z + cfg.d_a, out_dim, rng)
+        self._subs = [self.lin_z, self.lin_a, self.lin_o, self.lin_s]
+        self._sub_names = ["lin_z", "lin_a", "lin_o", "lin_s"]
+
+        self.params: dict[str, np.ndarray] = {}
+        self.grads: dict[str, np.ndarray] = {}
+        for name, sub in zip(self._sub_names, self._subs):
+            for pname, p in sub.params.items():
+                self.params[f"{name}.{pname}"] = p
+            for pname, g in sub.grads.items():
+                self.grads[f"{name}.{pname}"] = g
+
+        self.opt = Adam([self], lr=cfg.lr)
 
         # Per-action running error (controller ruling R9): keyed by the
         # action index handed to `learn`, used only as a table key.
         self._reliability: dict[int, float] = {}
+        self._cache: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None
+
+    def zero_grad(self) -> None:
+        for sub in self._subs:
+            sub.zero_grad()
 
     # ------------------------------------------------------------------
     # shape validation
@@ -57,8 +107,18 @@ class ActionModel:
         return arr
 
     # ------------------------------------------------------------------
-    # prediction
+    # forward
     # ------------------------------------------------------------------
+
+    def _forward(self, z: np.ndarray, a_emb: np.ndarray) -> np.ndarray:
+        z_lin = self.lin_z.forward(z)
+        a_lin = self.lin_a.forward(a_emb)
+        f = z_lin * a_lin  # the action-conditional factoring (R11)
+        self._cache = (z_lin, a_lin, f)
+
+        o1 = self.lin_o.forward(f)
+        o2 = self.lin_s.forward(np.concatenate([z, a_emb]))
+        return o1 + o2
 
     def predict(self, z: np.ndarray, a_emb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """The model's current belief about the next code and the change
@@ -71,7 +131,7 @@ class ActionModel:
         z = self._checked("z", z, self.d_z)
         a_emb = self._checked("a_emb", a_emb, self.d_a)
 
-        out = self.mlp.forward(np.concatenate([z, a_emb]))
+        out = self._forward(z, a_emb)
         z_next = out[: self.d_z]
         dneeds = out[self.d_z :]
         return z_next, dneeds
@@ -87,25 +147,38 @@ class ActionModel:
         z_next_true: np.ndarray,
         dneeds_true: np.ndarray,
     ) -> float:
-        """Zero the MLP's grads, forward this single example, backward the
-        mean-squared loss, and return the squared error -- the mean over
-        the `d_z + n_needs` outputs of `(pred - true)**2`, computed from
-        the forward pass just run (i.e. *before* any update). No optimiser
+        """Zero every sub-module's grads, forward this single example,
+        backward the mean-squared loss by hand through the product `f =
+        z_lin * a_lin`, and return the squared error -- the mean over the
+        `d_z + n_needs` outputs of `(pred - true)**2`, computed from the
+        forward pass just run (i.e. *before* any update). No optimiser
         step: `learn` adds that. Kept separate so a gradient check can call
         this repeatedly under a parameter perturbed between calls, exactly
         as `encoder.py`'s `_window_grads` does for the same reason.
         """
 
-        x = np.concatenate([z, a_emb])
+        self.zero_grad()
+        out = self._forward(z, a_emb)
         target = np.concatenate([z_next_true, dneeds_true])
-
-        self.mlp.zero_grad()
-        pred = self.mlp.forward(x)
-        diff = pred - target
+        diff = out - target
         err = float(np.dot(diff, diff)) / diff.size
 
-        d_pred = (2.0 / diff.size) * diff
-        self.mlp.backward(d_pred)
+        d_out = (2.0 / diff.size) * diff
+
+        # out = lin_o(f) + lin_s([z; a_emb]): both branches get d_out
+        # directly (d(a+b)/da = d(a+b)/db = 1).
+        d_f = self.lin_o.backward(d_out)
+        self.lin_s.backward(d_out)  # dx w.r.t. [z; a_emb] has no further use
+
+        # f = z_lin * a_lin (elementwise product): the hand-written
+        # product rule this fix round adds (R11) -- the gradient w.r.t.
+        # each factor is d_f times the *other* factor.
+        z_lin, a_lin, _f = self._cache
+        d_z_lin = d_f * a_lin
+        d_a_lin = d_f * z_lin
+
+        self.lin_z.backward(d_z_lin)  # dx w.r.t. z has no further use
+        self.lin_a.backward(d_a_lin)  # dx w.r.t. a_emb has no further use
 
         return err
 

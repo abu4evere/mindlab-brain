@@ -7,26 +7,33 @@ Two tests named in the brief (`test_learns_deterministic_map`,
   against its parameters (Global Constraints: "every gradient hand-written
   and gradient-checked"), using the shipped `ActionModel._grad_pass` as the
   loss function so what is checked is exactly what `learn` runs.
+- `test_param_count`: reports the model's total learned-number count
+  (controller ruling R11: "about 2,624 numbers at the defaults").
 - `test_rejects_wrong_shapes`: the boundary validation `predict` and
   `learn` must do on `z`, `a_emb`, `z_next_true`, `dneeds_true`.
 - `test_reliability_untried_action`: the fallback rule for an action index
   never passed to `learn` (controller ruling R9).
 
-`test_learns_deterministic_map` (controller ruling R10, fix round 1): a
-review found the original absolute `error < 0.01` gate was satisfied
-almost entirely by "training makes outputs small", not by the model
-actually using the action -- an untrained zero predictor already scored
-under 3x the gate's bound on that toy. R10 replaces the absolute number
-with two scale-free contrasts against an action-blind control (same seed,
-same data stream, `a_emb` replaced by zeros throughout) and a zero
-predictor, measured on a held-out batch, at the brief's 5,000 updates.
-Measured here (see the function's own docstring and the Task 5 report for
-the full numbers): neither contrast is met at either scale tried, and the
-gap barely narrows with 20x-100x more updates -- a real capacity finding
-for the later settings pilot, not a bug in this file or in `model.py`.
-The test is kept, marked `xfail(strict=True)`, carrying the measured
-numbers, per the controller's ruling that the full-roll toy must not be
-swapped for an easier one just to make this pass.
+History of `test_learns_deterministic_map`: fix round 1 (controller ruling
+R10) replaced the brief's absolute `error < 0.01` gate -- which turned out
+to be satisfied almost entirely by "training makes outputs small", not by
+the model using the action at all -- with two scale-free contrasts against
+an action-blind control and a zero predictor. With the plain
+concatenate-then-`MLP` form `ActionModel` had at the time, *neither*
+contrast was met at either scale tried (trained/action-blind ratio ~1.00:
+the model had learned nothing `a_emb`-specific), so the test was kept
+`xfail(strict=True)` carrying the measured numbers as a capacity finding.
+
+Fix round 2 (controller ruling R11) diagnosed *why*: a `tanh`-MLP over
+`[z; a_emb]` has no `z`-times-`a_emb` term at any layer (`tanh` is odd; a
+`Linear` is linear in each input separately), so it structurally cannot
+represent an effect depending on both the situation and the action.
+`model.py` now computes `f = (W_z z + b_z) * (W_a a_emb + b_a)` as its
+first operation (Oh et al. 2015's action-conditional factoring) before any
+output layer. With that change, the same R10 contrasts pass with real
+margins at the brief's `z ~ U(-1, 1)` and 5,000 updates (see the
+function's own docstring for the measured numbers) -- so the `xfail` is
+removed.
 """
 
 import numpy as np
@@ -34,6 +41,7 @@ import pytest
 
 from portable.config import Config
 from portable.core.model import ActionModel
+from portable.core.nn import n_params
 
 # Central-difference step for the parameter gradient check
 # (`test_action_model_gradcheck`). 1e-6 (nn.py's own single-primitive
@@ -50,128 +58,95 @@ def _rel_err(a: float, n: float) -> float:
     return abs(a - n) / max(1e-8, abs(a) + abs(n))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Controller ruling R10: the plan's toy (z_next = z rolled by a over "
-        "the FULL d_z=24 vector, 3 actions, dneeds -0.1 for action 0 else 0) "
-        "does not let ActionModel learn to use the action within hidden=32 "
-        "and the brief's 5,000 updates -- measured on a 500-example held-out "
-        "batch, against an action-blind control (identical seed and data "
-        "stream, a_emb replaced by zeros) and a zero predictor. Measured "
-        "(seed=0): scale=U(-1,1): trained=0.2197 blind=0.2193 zero=0.3171 "
-        "(gate a wants trained<0.5*blind=0.1097, ratio 1.00; gate b wants "
-        "trained<0.2*zero=0.0634, ratio 0.69). scale=U(-0.1,0.1): "
-        "trained=0.00234 blind=0.00235 zero=0.00330 (gate a wants "
-        "trained<0.00117, ratio 1.00; gate b wants trained<0.00066, ratio "
-        "0.71). Neither scale meets either gate. Separately measured (not "
-        "asserted here): even 100,000 updates (20x the budget) only moves "
-        "the trained/blind ratio from 0.996 to 0.966 -- a representational "
-        "or optimisation ceiling at hidden=32 for this full-width "
-        "conditional permutation, not a training-budget shortfall. A real "
-        "capacity finding for the later settings pilot (design v2 S10), "
-        "not a defect in ActionModel itself: `test_reliability_tracks_error` "
-        "below shows the same model DOES pick up a cruder action-conditioned "
-        "signal (deterministic vs. random outcome) inside the same budget."
-    ),
-)
 def test_learns_deterministic_map():
-    """Toy (kept exactly as the plan specifies, per R10 -- not swapped for
-    an easier one): 3 actions with fixed random embeddings; z drawn from a
+    """Toy (kept exactly as the plan specifies, unchanged across both fix
+    rounds): 3 actions with fixed random embeddings; z drawn from a
     bounded distribution; z_next = z rolled by the action's index, dneeds =
     -0.1 for action 0 else 0.
 
-    R10 replaces the original absolute `error < 0.01` gate (satisfied
-    almost entirely by "training makes outputs small": an *untrained*
-    zero predictor already scored under 3x that bound) with two
-    scale-free contrasts, measured on a held-out batch of 500 fresh
-    examples after the brief's 5,000 updates, at both `scale=U(-1, 1)`
-    and this file's chosen `scale=U(-0.1, 0.1)`:
+    R10's two scale-free contrasts, measured on a held-out batch of 500
+    fresh examples after the brief's 5,000 updates, at the brief's
+    `z ~ U(-1, 1)`:
     (a) the trained model's error < 0.5x an action-blind control's (same
         seed, same data stream, `a_emb` replaced by zeros throughout);
     (b) the trained model's error < 0.2x an untrained all-zero predictor's.
-    Both contrasts are checked at both scales; see the module docstring
-    and the Task 5 report for the measured numbers and why this is
-    expected to fail.
+
+    With round 2's multiplicative form (R11) both are met with real
+    margin (seed=0): trained=0.01458, action-blind=0.21819 (ratio 0.067,
+    gate (a) wants <0.5), zero-predictor=0.31711 (ratio 0.046, gate (b)
+    wants <0.2) -- a 15x and 22x margin respectively, not a near-miss.
     """
 
     cfg = Config()
     n_needs = 1
     n_actions = 3
     shifts = [0, 1, 2]
+    scale = 1.0  # the brief's z ~ U(-1, 1)
+    seed = 0
 
     def make_target(z: np.ndarray, a: int) -> tuple[np.ndarray, np.ndarray]:
         z_next_true = np.roll(z, shifts[a])
         dneeds_true = np.array([-0.1]) if a == 0 else np.array([0.0])
         return z_next_true, dneeds_true
 
-    def measure(scale: float, seed: int = 0, n_updates: int = 5000, n_eval: int = 500):
-        # One data rng drives both models' training stream and the
-        # held-out batch, so "same seed, same data stream" (R10's wording
-        # for the action-blind control) is exact, not approximate.
-        data_rng = np.random.default_rng(seed)
-        a_embs = data_rng.standard_normal((n_actions, cfg.d_a)) / np.sqrt(cfg.d_a)
-        train = [
-            (int(data_rng.integers(n_actions)), data_rng.uniform(-scale, scale, size=cfg.d_z))
-            for _ in range(n_updates)
-        ]
-        held_out = [
-            (int(data_rng.integers(n_actions)), data_rng.uniform(-scale, scale, size=cfg.d_z))
-            for _ in range(n_eval)
-        ]
-        zero_emb = np.zeros(cfg.d_a)
+    # One data rng drives both models' training stream and the held-out
+    # batch, so "same seed, same data stream" (R10's wording for the
+    # action-blind control) is exact, not approximate.
+    data_rng = np.random.default_rng(seed)
+    a_embs = data_rng.standard_normal((n_actions, cfg.d_a)) / np.sqrt(cfg.d_a)
+    train = [
+        (int(data_rng.integers(n_actions)), data_rng.uniform(-scale, scale, size=cfg.d_z))
+        for _ in range(5000)
+    ]
+    held_out = [
+        (int(data_rng.integers(n_actions)), data_rng.uniform(-scale, scale, size=cfg.d_z))
+        for _ in range(500)
+    ]
+    zero_emb = np.zeros(cfg.d_a)
 
-        # Same model-init seed for both, so the only difference between
-        # `model` and `blind` is whether `a_emb` or an all-zero vector of
-        # the same width is fed to `learn`/`predict`.
-        model = ActionModel(cfg, n_needs, np.random.default_rng(seed + 1000))
-        for a, z in train:
+    # Same model-init seed for both, so the only difference between
+    # `model` and `blind` is whether `a_emb` or an all-zero vector of the
+    # same width is fed to `learn`/`predict`.
+    model = ActionModel(cfg, n_needs, np.random.default_rng(seed + 1000))
+    for a, z in train:
+        z_next_true, dneeds_true = make_target(z, a)
+        model.learn(z, a_embs[a], z_next_true, dneeds_true, a)
+
+    blind = ActionModel(cfg, n_needs, np.random.default_rng(seed + 1000))
+    for a, z in train:
+        z_next_true, dneeds_true = make_target(z, a)
+        blind.learn(z, zero_emb, z_next_true, dneeds_true, a)
+
+    def eval_err(m: ActionModel, use_real_emb: bool) -> float:
+        errs = []
+        for a, z in held_out:
             z_next_true, dneeds_true = make_target(z, a)
-            model.learn(z, a_embs[a], z_next_true, dneeds_true, a)
+            emb = a_embs[a] if use_real_emb else zero_emb
+            z_pred, d_pred = m.predict(z, emb)
+            diff = np.concatenate([z_pred - z_next_true, d_pred - dneeds_true])
+            errs.append(float(np.dot(diff, diff)) / diff.size)
+        return float(np.mean(errs))
 
-        blind = ActionModel(cfg, n_needs, np.random.default_rng(seed + 1000))
-        for a, z in train:
-            z_next_true, dneeds_true = make_target(z, a)
-            blind.learn(z, zero_emb, z_next_true, dneeds_true, a)
-
-        def eval_err(m: ActionModel, use_real_emb: bool) -> float:
-            errs = []
-            for a, z in held_out:
-                z_next_true, dneeds_true = make_target(z, a)
-                emb = a_embs[a] if use_real_emb else zero_emb
-                z_pred, d_pred = m.predict(z, emb)
-                diff = np.concatenate([z_pred - z_next_true, d_pred - dneeds_true])
-                errs.append(float(np.dot(diff, diff)) / diff.size)
-            return float(np.mean(errs))
-
-        trained_err = eval_err(model, use_real_emb=True)
-        blind_err = eval_err(blind, use_real_emb=False)
-        zero_err = float(
-            np.mean(
-                [
-                    float(np.dot(t, t)) / t.size
-                    for a, z in held_out
-                    for t in [np.concatenate(make_target(z, a))]
-                ]
-            )
+    trained_err = eval_err(model, use_real_emb=True)
+    blind_err = eval_err(blind, use_real_emb=False)
+    zero_err = float(
+        np.mean(
+            [
+                float(np.dot(t, t)) / t.size
+                for a, z in held_out
+                for t in [np.concatenate(make_target(z, a))]
+            ]
         )
-        return trained_err, blind_err, zero_err
+    )
 
-    lines = []
-    all_ok = True
-    for scale in (1.0, 0.1):  # R10: report both U(-1, 1) and the chosen scale
-        trained_err, blind_err, zero_err = measure(scale)
-        a_ok = trained_err < 0.5 * blind_err
-        b_ok = trained_err < 0.2 * zero_err
-        all_ok = all_ok and a_ok and b_ok
-        lines.append(
-            f"scale={scale}: trained={trained_err:.5f} blind={blind_err:.5f} "
-            f"zero={zero_err:.5f} | (a) trained<0.5*blind: {a_ok} "
-            f"(ratio {trained_err / blind_err:.3f}) | (b) trained<0.2*zero: "
-            f"{b_ok} (ratio {trained_err / zero_err:.3f})"
-        )
-
-    assert all_ok, "contrasts (a)/(b) not met at one or both scales:\n" + "\n".join(lines)
+    assert trained_err < 0.5 * blind_err, (
+        f"trained {trained_err:.5f} not < 0.5x action-blind {blind_err:.5f} "
+        f"(ratio {trained_err / blind_err:.3f})"
+    )
+    assert trained_err < 0.2 * zero_err, (
+        f"trained {trained_err:.5f} not < 0.2x zero-predictor {zero_err:.5f} "
+        f"(ratio {trained_err / zero_err:.3f})"
+    )
 
 
 def test_reliability_tracks_error():
@@ -266,10 +241,26 @@ def test_rejects_wrong_shapes():
     model.learn(z, a_emb, z_next, dneeds, a=0)
 
 
+def test_param_count():
+    """The model's total learned numbers (controller ruling R11: "about
+    2,624 numbers at the defaults"). Matches exactly at `n_needs=1`:
+    `lin_z` (d_z*F+F=800) + `lin_a` (d_a*F+F=224) + `lin_o`
+    (F*(d_z+1)+(d_z+1)=825) + `lin_s` ((d_z+d_a)*(d_z+1)+(d_z+1)=775) =
+    2,624 (Global Constraints: "the core's learned numbers total a few
+    thousand, report the count in a test")."""
+
+    cfg = Config()
+    rng = np.random.default_rng(42)
+    model = ActionModel(cfg, n_needs=1, rng=rng)
+
+    assert n_params([model]) == 2624
+
+
 def test_action_model_gradcheck():
     """Gradient-checks the shipped `ActionModel._grad_pass` -- the exact
-    loss `learn` backpropagates -- against central differences, for every
-    parameter of the model's `MLP` (Global Constraints: "every gradient
+    loss `learn` backpropagates, through the hand-written product rule for
+    `f = z_lin * a_lin` (R11) -- against central differences, for every
+    parameter of all four `Linear`s (Global Constraints: "every gradient
     hand-written and gradient-checked, relative error < 1e-5")."""
 
     cfg = Config()
@@ -314,7 +305,7 @@ def test_action_model_gradcheck():
     # parameters as they are right now) before `numeric_grad` starts
     # mutating-and-restoring them one entry at a time.
     loss_now()
-    analytic = {k: v.copy() for k, v in model.mlp.grads.items()}
+    analytic = {k: v.copy() for k, v in model.grads.items()}
 
-    for name in model.mlp.params:
-        check(analytic[name], numeric_grad(model.mlp.params[name]), name)
+    for name in model.params:
+        check(analytic[name], numeric_grad(model.params[name]), name)
