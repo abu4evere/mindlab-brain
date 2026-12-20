@@ -15,3 +15,12 @@ on the remembered shelter; with no remembered target, the nearest unseen cell, e
 fast/life.cpp (`tr_script_act`); the detectability classifier is a plain logistic regression (standardised inputs,
 400 gradient steps, L2 0.001), 5 folds by land. The dark spells of U are drawn from their own random stream per land
 (default_rng([V215_SEED, land, 35])). The trained brain's tests use learning off and actions seeded by the land.
+
+G1 (19 Dec 2026 22:44 EST). **Gate 1 (winter length) FAILED; by the frozen rule the study stops here and is
+redrafted (the world is not made easier).** No L in {150..210} qualified: the eye-matched informed script survived both
+winters in at most 0.22 of the 50 pilot lives (L = 165: informed 0.22, hungry-only 0.00, FROZEN 0.005); its first-onset
+energy exceeded the hungry-only script's by 14.8 (< 15). Output: `output/gates/L.json`, `pilot_L*.json`. First look
+(read-only): at L = 165 the informed script died mostly between the winters (21 of 50) and in the first winter (11);
+some lives spent most steps tired (it finds the shelter late, and tired moves cost double); and the gate's survival
+measure (alive at the end of life after the last winter) is stricter than V2-15's "past the last winter". The next step
+is a diagnosis and a redraft (v4) with the creator, not a change to this frozen gate.

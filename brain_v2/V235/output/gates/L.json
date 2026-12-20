@@ -1,0 +1,62 @@
+{
+ "rule": "smallest L with INFORMED >= 0.90, HUNGRY <= 0.50, FROZEN <= 0.50",
+ "L": null,
+ "rows": {
+  "150": {
+   "survival": {
+    "INFORMED": 0.2,
+    "HUNGRY": 0.14,
+    "FROZEN": 0.01
+   },
+   "first_onset": {
+    "INFORMED": 168.47916666666666,
+    "HUNGRY": 153.72916666666666
+   }
+  },
+  "165": {
+   "survival": {
+    "INFORMED": 0.22,
+    "HUNGRY": 0.0,
+    "FROZEN": 0.005
+   },
+   "first_onset": {
+    "INFORMED": 168.47916666666666,
+    "HUNGRY": 153.72916666666666
+   }
+  },
+  "180": {
+   "survival": {
+    "INFORMED": 0.12,
+    "HUNGRY": 0.0,
+    "FROZEN": 0.005
+   },
+   "first_onset": {
+    "INFORMED": 168.47916666666666,
+    "HUNGRY": 153.72916666666666
+   }
+  },
+  "195": {
+   "survival": {
+    "INFORMED": 0.0,
+    "HUNGRY": 0.0,
+    "FROZEN": 0.0
+   },
+   "first_onset": {
+    "INFORMED": 168.47916666666666,
+    "HUNGRY": 153.72916666666666
+   }
+  },
+  "210": {
+   "survival": {
+    "INFORMED": 0.0,
+    "HUNGRY": 0.0,
+    "FROZEN": 0.0
+   },
+   "first_onset": {
+    "INFORMED": 168.47916666666666,
+    "HUNGRY": 153.72916666666666
+   }
+  }
+ },
+ "pass": false
+}
