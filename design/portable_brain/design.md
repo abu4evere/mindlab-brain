@@ -220,3 +220,11 @@ a payment traded against food.
    near zero, so noise could still earn curiosity; it is now (blind − action) / (blind + action), in [−1, 1], with the
    same meaning; (b) "the action head's error also fell" was a coin flip under noise, so the blind head getting
    worse could earn curiosity; now the fall must exceed 2 standard errors. Both make curiosity stricter, never easier.
+8. **Third amendment (ledger R5-R6 of plan v1.1, after a careful review).** Even with item 7, the blind head
+   getting worse (which happens whenever Bob's habits in a situation change) still paid curiosity in most
+   situations, about as much as slow real learning. Now curiosity pays only the part of the rise in the share that
+   the action head's own improvement explains, with the blind error held at its earlier level. Noise and the blind
+   head's decline keep small, documented residual leaks (in tests at life length: noise under 5% and blind decline
+   under 25% of a slow real learner's pay). Wording fix to item 2: the noise floor is 2 standard errors of the
+   difference between the recent block and the reference block (two independent block means), not of paired
+   differences.
