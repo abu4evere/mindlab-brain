@@ -1,0 +1,448 @@
+"""The agent that joins every portable-brain piece into one object (plan
+v1, Task 10; controller ruling R18, the final word wherever it and the
+plan's prose differ).
+
+One `Agent` persists across every life and every body it is ever
+attached to (design v2, section 3.5; global constraint: "the agent has
+no reset"). It owns the shared core -- `Encoder`, the action model, a
+second, action-blind baseline action model, `Value`, and `Replay` -- and
+keeps one small per-body bundle (`Adapter`, that body's own `NeedHead`
+for the real model, its own `NeedHead` for the baseline, and its own
+`LearningProgress`) for every body it has ever seen, keyed by object
+identity so two different `Body` instances are never confused even if a
+world reuses the same sizes (ruling R18).
+
+Agent-level state that is never reset by `attach` or by a new life (R18):
+`h` (the fast code), `h_slow` (the slow reference code), `prev_action`,
+`prev_needs`, `z` (the fast code of the latest observation) and `region`.
+A `learning` flag (default `True`) lets a caller run the agent -- choose
+actions, advance its recurrent state -- with no learning at all
+(`run_life(..., learn=False)`); this module is what makes that flag
+actually turn learning off everywhere it matters, not just in whether
+`learn()` gets called.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from portable.body import Body, Obs, felt
+from portable.config import Config
+from portable.core import nn as nn_mod
+from portable.core.encoder import Adapter, Encoder
+from portable.core.imagine import plan
+from portable.core.model import ActionModel, NeedHead
+from portable.core.progress import LearningProgress
+from portable.core.replay import Replay
+from portable.core.value import Value
+
+
+class _BodyBundle:
+    """Everything that is per-body, never shared with another body even
+    when both are driven by the same shared core (ruling R18): a fresh
+    `Adapter`; a `NeedHead` for the real action model and a separate one
+    for the action-blind baseline (R18's "the action-blind control, as
+    R10/R13"); that body's own `LearningProgress` (its region index space
+    is this body's alone, since `LearningProgress` validates action
+    indices against one body's `n_actions`); and `lp_last`, the agent-side
+    table of the most recent learning-progress signal seen for each
+    `(region, action)` pair this body has produced -- bounded by
+    `cfg.lp_protos * n_actions` entries, exactly like `LearningProgress`
+    itself (R18: "an agent-side table, bounded by lp_protos x n_actions
+    per body").
+    """
+
+    __slots__ = ("adapter", "head", "baseline_head", "lp", "n_actions", "lp_last")
+
+    def __init__(
+        self,
+        adapter: Adapter,
+        head: NeedHead,
+        baseline_head: NeedHead,
+        lp: LearningProgress,
+        n_actions: int,
+    ) -> None:
+        self.adapter = adapter
+        self.head = head
+        self.baseline_head = baseline_head
+        self.lp = lp
+        self.n_actions = n_actions
+        self.lp_last: dict[tuple[int, int], float] = {}
+
+
+class _ModelView:
+    """A 2-argument `predict(z, a_emb)` view of the shared `ActionModel`
+    bound to one body's own `NeedHead`, matching `imagine.py`'s
+    `_ModelLike` protocol (ruling R18: "model_view.predict(z, a_emb) calls
+    model.predict(z, a_emb, head)"). The planner never sees a `head` or a
+    body at all -- it only ever calls `.predict(z, a_emb)`.
+    """
+
+    __slots__ = ("_model", "_head")
+
+    def __init__(self, model: ActionModel, head: NeedHead) -> None:
+        self._model = model
+        self._head = head
+
+    def predict(self, z: np.ndarray, a_emb: np.ndarray):
+        return self._model.predict(z, a_emb, self._head)
+
+
+class Agent:
+    """Bob's one brain: a shared core plus one bundle per body it has been
+    attached to (ruling R18). See the module docstring for what persists
+    and what does not.
+    """
+
+    def __init__(self, cfg: Config, rng: np.random.Generator):
+        self.cfg = cfg
+        self.rng = rng
+
+        # The shared core (ruling R18): never touched by attach(), never
+        # sized by any one body.
+        self.encoder = Encoder(cfg, rng)
+        self.model = ActionModel(cfg, rng)
+        self.baseline = ActionModel(cfg, rng)  # the action-blind control
+        self.value = Value(cfg, rng)
+        self.replay = Replay(cfg, rng)
+
+        # Per-body bundles, keyed by a small int id assigned on first
+        # attach(), with the body object itself kept alive in
+        # `_body_refs` so Python can never reuse its `id()` for a
+        # different body while this Agent still remembers it (R18:
+        # "keep a reference so ids are never reused").
+        self._identity_to_id: dict[int, int] = {}
+        self._body_refs: dict[int, Body] = {}
+        self._bundles: dict[int, _BodyBundle] = {}
+        self._next_body_id = 0
+        self._attached_id: int | None = None
+
+        # Agent state that persists across every life and every body
+        # (global constraint: "the agent has no reset"; R18 lists exactly
+        # these six as what attach() must leave untouched).
+        self.h = np.zeros(cfg.d_z, dtype=np.float64)
+        self.h_slow = np.zeros(cfg.d_z, dtype=np.float64)
+        self.prev_action: int | None = None
+        self.prev_needs: np.ndarray | None = None
+        self.z = np.zeros(cfg.d_z, dtype=np.float64)
+        self.region: int | None = None
+
+        self.learning = True
+
+        # The most recent learn() call's model error and learning-progress
+        # signal, read by run_life to build its model_err/lp_mean metrics
+        # without learn() having to return anything itself.
+        self.last_err_m = float("nan")
+        self.last_lp_sig = 0.0
+
+        # Stashed by act() for the learn() call that must immediately
+        # follow it (never across a life's end, R18).
+        self._pending: dict | None = None
+
+    # ------------------------------------------------------------------
+    # bodies
+    # ------------------------------------------------------------------
+
+    def attach(self, body: Body) -> int:
+        """Attach `body`, returning its id. A body never seen before (by
+        object identity) gets a fresh `Adapter`, a fresh pair of
+        `NeedHead`s, and a fresh `LearningProgress`; a body seen before
+        gets its own bundle back, unchanged. The shared core is never
+        touched here (ruling R18); neither is any of the agent-level
+        state listed in the class docstring.
+
+        One piece of the shared `Encoder`'s own bookkeeping does have to
+        be flushed on an actual switch, though: its truncated-BPTT window
+        and the GRU's tape (Task 4) hold *raw per-step inputs*, sized by
+        whichever adapter was driving `encoder.step` when each entry was
+        appended. If fewer than `cfg.bptt` steps had accumulated before
+        switching to a body of different sizes (Review Focus 5), the next
+        `cfg.bptt`-th step would trigger `_learn_window` on a window that
+        mixes two different widths, and `adapter.adapted`'s concatenation
+        would raise a shape error. Clearing both here discards only an
+        unfinished, not-yet-trained partial window -- the same mechanism
+        `act()` already uses to keep the window bounded while not
+        learning, not a new one, and not a signal to the agent about
+        anything: the agent-level state above is left exactly alone.
+        """
+
+        key = id(body)
+        body_id = self._identity_to_id.get(key)
+        if body_id is None:
+            body_id = self._next_body_id
+            self._next_body_id += 1
+            self._identity_to_id[key] = body_id
+            self._body_refs[body_id] = body
+            self._bundles[body_id] = _BodyBundle(
+                adapter=Adapter(body.n_senses, body.n_needs, body.n_actions, self.cfg, self.rng),
+                head=NeedHead(body.n_needs, self.cfg, self.rng),
+                baseline_head=NeedHead(body.n_needs, self.cfg, self.rng),
+                lp=LearningProgress(self.cfg, body.n_actions, self.rng),
+                n_actions=body.n_actions,
+            )
+
+        if self._attached_id is not None and body_id != self._attached_id:
+            self.encoder._window = []
+            self.encoder._window_h0 = None
+            self.encoder.gru.clear_tape()
+
+        self._attached_id = body_id
+        return body_id
+
+    # ------------------------------------------------------------------
+    # act
+    # ------------------------------------------------------------------
+
+    def act(self, obs: Obs) -> int:
+        """Choose an action for `obs` (ruling R18, `act`'s five steps).
+
+        Advances the recurrent code (`h`) through `Encoder.step`, with
+        `_auto_train=self.learning` so no gradient step happens while not
+        learning; when not learning, `step` still appends to its
+        truncated-BPTT window and to the GRU's own tape (it has no
+        `_auto_train`-gated way not to), and only its own training pass
+        -- skipped here -- ever clears either, so this method clears both
+        itself right after, keeping memory bounded for a life of any
+        length while not learning (ruling R18's explicit instruction;
+        `encoder.py` is not changed to add a public "clear without
+        training" method, since reaching into these two attributes from
+        here is the only change this ruling asks for).
+
+        Advances the slow code (`h_slow`) unconditionally (it is a pure
+        forward, so always keeping it current costs nothing and keeps the
+        recurrent state continuous across learning/non-learning stretches
+        alike); only the *region* lookup -- which moves a prototype -- is
+        gated by `learning`. When not learning, curiosity is skipped
+        outright (ruling R18 permits either "a lookup without moving
+        prototypes" or "skip curiosity"; this picks the latter, simpler
+        option and documents it here): `region` stays `None` and
+        `lp_bonus` returns `0.0` for every action.
+        """
+
+        bundle = self._bundles[self._attached_id]
+        adapter = bundle.adapter
+        cfg = self.cfg
+
+        senses = np.asarray(obs.senses, dtype=np.float64)
+        needs = np.asarray(obs.needs, dtype=np.float64)
+
+        prev_needs = self.prev_needs
+        dneeds = np.zeros_like(needs) if prev_needs is None else (needs - prev_needs)
+
+        h_prev = self.h
+        prev_action_in = self.prev_action
+        if prev_action_in is not None and not (0 <= prev_action_in < adapter.n_actions):
+            # self.prev_action is never reset on a body switch (ruling
+            # R18), but a fresh adapter can have fewer actions than the
+            # body this index was chosen in (Review Focus 5: bodies of
+            # different sizes). An index the new adapter's act_emb has no
+            # row for is architecturally meaningless here, exactly like
+            # "no previous action yet" at the very start of a life -- so
+            # it is treated the same way (a zero embedding), not given
+            # any invented meaning. This is purely a bounds check against
+            # adapter.n_actions, never against what the action *was*.
+            prev_action_in = None
+
+        h_new = self.encoder.step(
+            adapter, senses, prev_action_in, dneeds, h_prev, _auto_train=self.learning
+        )
+
+        if not self.learning:
+            # See the docstring above: step() always appends to its
+            # window and to the GRU's tape; only _learn_window (skipped
+            # here since _auto_train=False) ever clears them.
+            self.encoder._window = []
+            self.encoder._window_h0 = None
+            self.encoder.gru.clear_tape()
+
+        h_slow_new = self.encoder.code_slow(adapter, senses, prev_action_in, dneeds, self.h_slow)
+
+        region: int | None = None
+        if self.learning:
+            region = bundle.lp.region(h_slow_new)
+
+        if region is not None:
+            lp_last = bundle.lp_last
+
+            def lp_bonus(a: int) -> float:
+                return lp_last.get((region, a), 0.0)
+        else:
+
+            def lp_bonus(a: int) -> float:
+                return 0.0
+
+        model_view = _ModelView(self.model, bundle.head)
+        chosen, _calls = plan(
+            h_new,
+            adapter.n_actions,
+            adapter.act_emb,
+            model_view,
+            self.value,
+            needs,
+            lp_bonus,
+            cfg,
+            self.rng,
+        )
+        chosen = int(chosen)
+
+        self._pending = {
+            "body_id": self._attached_id,
+            "h_prev": np.array(h_prev, copy=True),
+            "prev_action_in": prev_action_in,
+            "dneeds_in": np.array(dneeds, copy=True),
+            "z": h_new,
+            "region": region,
+        }
+
+        self.h = h_new
+        self.h_slow = h_slow_new
+        self.prev_action = chosen
+        self.prev_needs = needs
+        self.z = h_new
+        self.region = region
+
+        return chosen
+
+    # ------------------------------------------------------------------
+    # learn
+    # ------------------------------------------------------------------
+
+    def learn(self, obs_before: Obs, a: int, obs_after: Obs) -> None:
+        """Learn from one real transition (ruling R18, `learn`'s seven
+        steps): re-encode `obs_after` from the code `act()` stashed for
+        `obs_before`; train the shared model and the action-blind
+        baseline against the real outcome; feed both errors to this
+        body's `LearningProgress`; TD-update `Value` with the body-feeling
+        reward plus the learning-progress signal; store the raw step in
+        `Replay`; run `cfg.replay_batch` replay updates (each through that
+        sampled step's *own* body bundle, R18's "even when another body
+        is attached"); and blend the slow reference copy toward the fast
+        weights. Must be called exactly once per `act()` call, with that
+        same call's `obs_before`.
+        """
+
+        if self._pending is None:
+            raise RuntimeError("Agent.learn() called without a preceding Agent.act()")
+        pending = self._pending
+        self._pending = None
+
+        bundle = self._bundles[pending["body_id"]]
+        adapter = bundle.adapter
+        head = bundle.head
+        baseline_head = bundle.baseline_head
+
+        z = pending["z"]
+        region = pending["region"]
+
+        needs_before = np.asarray(obs_before.needs, dtype=np.float64)
+        needs_after = np.asarray(obs_after.needs, dtype=np.float64)
+        dneeds_true = needs_after - needs_before
+
+        z_after = self.encoder.peek(
+            adapter, np.asarray(obs_after.senses, dtype=np.float64), a, dneeds_true, z
+        )
+
+        a_emb = adapter.act_emb[a]
+        zero_a_emb = np.zeros_like(a_emb)
+
+        err_m = self.model.learn(z, a_emb, z_after, dneeds_true, a, head)
+        err_b = self.baseline.learn(z, zero_a_emb, z_after, dneeds_true, a, baseline_head)
+
+        lp_sig = 0.0
+        if self.learning and region is not None:
+            lp_sig = bundle.lp.observe(region, a, err_m, err_b)
+            bundle.lp_last[(region, a)] = lp_sig
+
+        felt_before = felt(needs_before)
+        felt_after = felt(needs_after)
+        r = self.cfg.reward_scale * (felt_before - felt_after) + lp_sig
+        self.value.td_update(z, r, z_after)
+
+        priority = 1e-3 + err_m + abs(self.cfg.reward_scale * (felt_before - felt_after))
+        step = {
+            "senses": np.asarray(obs_before.senses, dtype=np.float64),
+            "prev_action": pending["prev_action_in"],
+            "dneeds_in": pending["dneeds_in"],
+            "h_prev": pending["h_prev"],
+            "action": a,
+            "needs": needs_before,
+            "next_senses": np.asarray(obs_after.senses, dtype=np.float64),
+            "next_needs": needs_after,
+            "body": pending["body_id"],
+        }
+        self.replay.add(step, priority=priority)
+
+        # One sample() call drawing cfg.replay_batch steps at once, not
+        # cfg.replay_batch separate sample(1) calls: Replay.sample rebuilds
+        # its "whole store" list on every call, so batching the draw avoids
+        # rebuilding that list cfg.replay_batch times per real step.
+        for sampled in self.replay.sample(self.cfg.replay_batch):
+            self._replay_update(sampled)
+
+        self.encoder.update_slow(adapter, self.cfg.slow_rate)
+
+        self.last_err_m = err_m
+        self.last_lp_sig = lp_sig
+
+    def _replay_update(self, step: dict) -> None:
+        """One replay update from a sampled raw step, through *that
+        step's own* body bundle (ruling R18): re-encode both ends of the
+        transition with `Encoder.peek` (never `step` -- "Replay never
+        trains the encoder"), then one `model.learn`/`baseline.learn`/
+        `value.td_update` with the body-only reward (no curiosity).
+        """
+
+        bundle = self._bundles.get(step["body"])
+        if bundle is None:
+            # The body's bundle is kept for as long as this Agent is kept
+            # (R18: "keep a reference so ids are never reused"), so every
+            # id ever stored in a step reached this Agent through attach()
+            # and still has a bundle; this branch is unreachable in
+            # practice and only guards against a malformed step.
+            return
+
+        adapter_b = bundle.adapter
+        head_b = bundle.head
+        baseline_head_b = bundle.baseline_head
+
+        senses = step["senses"]
+        prev_action = step["prev_action"]
+        dneeds_in = step["dneeds_in"]
+        h_prev = step["h_prev"]
+        action = step["action"]
+        needs = step["needs"]
+        next_senses = step["next_senses"]
+        next_needs = step["next_needs"]
+
+        z_t = self.encoder.peek(adapter_b, senses, prev_action, dneeds_in, h_prev)
+        dneeds_step = next_needs - needs
+        z_t1 = self.encoder.peek(adapter_b, next_senses, action, dneeds_step, z_t)
+
+        a_emb = adapter_b.act_emb[action]
+        zero_a_emb = np.zeros_like(a_emb)
+
+        self.model.learn(z_t, a_emb, z_t1, dneeds_step, action, head_b)
+        self.baseline.learn(z_t, zero_a_emb, z_t1, dneeds_step, action, baseline_head_b)
+
+        r = self.cfg.reward_scale * (felt(needs) - felt(next_needs))
+        self.value.td_update(z_t, r, z_t1)
+
+    # ------------------------------------------------------------------
+    # size
+    # ------------------------------------------------------------------
+
+    def n_params(self) -> int:
+        """The shared core's learned numbers plus the currently attached
+        body's own bundle (ruling R18: "the core plus the currently
+        attached body's bundle (document it)"). Raises if no body is
+        attached yet -- there is then no "currently attached bundle" to
+        include, which is itself the sign of a caller's bug, not a case
+        to paper over with a silent core-only count.
+        """
+
+        modules = [self.encoder.gru, self.model, self.baseline, self.value]
+        if self._attached_id is None:
+            raise RuntimeError("n_params() needs an attached body; call attach() first")
+        bundle = self._bundles[self._attached_id]
+        modules += [bundle.adapter, bundle.head, bundle.baseline_head]
+        return nn_mod.n_params(modules)
