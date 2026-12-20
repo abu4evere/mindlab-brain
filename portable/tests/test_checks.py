@@ -22,6 +22,20 @@ Plus, per ruling R22's "Tests":
   and `pilot`'s ranking is a permutation of the grid.
 - `test_pilot_rejects_unknown_setting_key`
 
+Plus, final-review fixes:
+- finding I1 -- `test_check_noise_lp_share_handles_nonpositive_plain`,
+  `test_check_noise_lp_share_mean_none_when_all_seeds_nonpositive`:
+  `_run_lives` monkeypatched so a seed's plain-arm `lp_mean` is exactly
+  0 (or every seed's is), checking `lp_share_noise` reports `None`
+  rather than a vacuous 0 or an exploded ratio, and that
+  `plain_lp_positive` says so.
+- before-freeze minor 5a -- `test_pilot_requires_lives_keyword`: `pilot`
+  with no `lives` given raises (a required keyword argument now, no
+  default).
+- before-freeze minor 5b -- `test_mean_across_seeds_raises_on_mismatched_block_counts`,
+  `test_mean_across_seeds_matches_when_equal`: `_mean_across_seeds` on
+  seeds with differing block counts.
+
 All tests keep `max_steps` small (<= 50) and `lives` small (<= 2) to stay
 well under the ~60s file budget (ruling R22).
 """
@@ -34,8 +48,16 @@ import math
 import numpy as np
 import pytest
 
+import portable.checks as checks_mod
 from portable.body import check_obs
-from portable.checks import check_noise, check_scramble, noise_body, pilot, scramble_body
+from portable.checks import (
+    _mean_across_seeds,
+    check_noise,
+    check_scramble,
+    noise_body,
+    pilot,
+    scramble_body,
+)
 from portable.worlds.buttons import ButtonWorld
 
 
@@ -201,3 +223,95 @@ def test_check_scramble_writes_out(tmp_path):
 def test_pilot_rejects_unknown_setting_key():
     with pytest.raises(ValueError):
         pilot([{"not_a_real_field": 1}], seeds=(1,), lives=1, max_steps=10)
+
+
+# ----------------------------------------------------------------------
+# finding I1: the noise gate's lp_share_noise
+# ----------------------------------------------------------------------
+
+
+def test_check_noise_lp_share_handles_nonpositive_plain(monkeypatch):
+    """A seed whose plain-arm `lp_mean` is exactly 0 must get
+    `lp_share_noise["per_seed"]` = `None` for that seed (not the old
+    formula's vacuous 0), while a seed with a positive plain-arm
+    `lp_mean` still gets the ordinary ratio. `_run_lives` is monkeypatched
+    so the plain/noise `lp_mean` values are exact, known numbers rather
+    than whatever a few real lives happen to produce.
+    """
+
+    plain_lp = {1: 0.0, 2: 0.5}
+    noise_lp = {1: 0.3, 2: 0.6}
+
+    def fake_run_lives(agent, body, agent_seed, lives, max_steps):
+        lp = plain_lp[agent_seed] if isinstance(body, ButtonWorld) else noise_lp[agent_seed]
+        return [{"meals": 0, "lp_mean": lp} for _ in range(lives)]
+
+    monkeypatch.setattr(checks_mod, "_run_lives", fake_run_lives)
+
+    result = check_noise((1, 2), lives=4, max_steps=10)
+    json.dumps(result)  # None must survive JSON round-tripping as null
+
+    share = result["lp_share_noise"]
+    assert share["per_seed"]["1"] is None
+    assert share["per_seed"]["2"] == pytest.approx((0.6 - 0.5) / 0.5)
+    assert share["mean"] == pytest.approx((0.6 - 0.5) / 0.5)
+    assert share["plain_lp_positive"]["per_seed"]["1"] is False
+    assert share["plain_lp_positive"]["per_seed"]["2"] is True
+    assert share["plain_lp_positive"]["all"] is False
+
+
+def test_check_noise_lp_share_mean_none_when_all_seeds_nonpositive(monkeypatch):
+    """When every seed's plain-arm `lp_mean` is non-positive, there is no
+    seed left to average, so `lp_share_noise["mean"]` must be `None` too
+    (not `nan`, not a crash from `np.mean([])`).
+    """
+
+    plain_lp = {1: 0.0, 2: -0.1}
+    noise_lp = {1: 0.1, 2: 0.2}
+
+    def fake_run_lives(agent, body, agent_seed, lives, max_steps):
+        lp = plain_lp[agent_seed] if isinstance(body, ButtonWorld) else noise_lp[agent_seed]
+        return [{"meals": 0, "lp_mean": lp} for _ in range(lives)]
+
+    monkeypatch.setattr(checks_mod, "_run_lives", fake_run_lives)
+
+    result = check_noise((1, 2), lives=3, max_steps=10)
+    json.dumps(result)
+
+    share = result["lp_share_noise"]
+    assert share["per_seed"]["1"] is None
+    assert share["per_seed"]["2"] is None
+    assert share["mean"] is None
+    assert share["plain_lp_positive"]["all"] is False
+
+
+# ----------------------------------------------------------------------
+# before-freeze minor 5a: pilot's `lives` is required
+# ----------------------------------------------------------------------
+
+
+def test_pilot_requires_lives_keyword():
+    with pytest.raises(TypeError):
+        pilot([{}], seeds=(1,), max_steps=10)  # no `lives` at all
+
+
+def test_pilot_rejects_lives_as_positional():
+    with pytest.raises(TypeError):
+        pilot([{}], (1,), 2, 10)  # seeds/lives/max_steps are keyword-only now
+
+
+# ----------------------------------------------------------------------
+# before-freeze minor 5b: _mean_across_seeds' equal-block-count assertion
+# ----------------------------------------------------------------------
+
+
+def test_mean_across_seeds_matches_when_equal():
+    per_seed_blocks = {1: [1.0, 2.0], 2: [3.0, 4.0]}
+    result = _mean_across_seeds(per_seed_blocks, (1, 2))
+    assert result == [2.0, 3.0]
+
+
+def test_mean_across_seeds_raises_on_mismatched_block_counts():
+    per_seed_blocks = {1: [1.0, 2.0], 2: [1.0]}
+    with pytest.raises(ValueError):
+        _mean_across_seeds(per_seed_blocks, (1, 2))

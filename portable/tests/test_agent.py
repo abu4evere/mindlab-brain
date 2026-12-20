@@ -439,6 +439,96 @@ def test_learn_false_changes_no_params():
     assert m["lp_mean"] == 0.0
 
 
+def test_agent_determinism_with_body_switch():
+    """Finding I5a (final review): two fresh agents built and driven the
+    same way, including one switch to a second body object and back to
+    the first, must give identical `run_life` metric dicts and identical
+    core weights at the end -- the determinism the global constraint
+    promises ("every random draw comes from a `np.random.Generator`
+    passed in; same seed -> same numbers") at the whole-agent level, not
+    just inside one module.
+    """
+
+    def _build_and_run():
+        cfg = Config()
+        agent = Agent(cfg, np.random.default_rng(100))
+        body1 = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+        body2 = _SizedBody(n_senses=3, n_needs=2, n_actions=2, life=500)
+
+        m1 = run_life(agent, body1, seed=1, learn=True, max_steps=80)
+        m2 = run_life(agent, body2, seed=2, learn=True, max_steps=80)  # switch
+        m3 = run_life(agent, body1, seed=3, learn=True, max_steps=80)  # switch back
+        return agent, (m1, m2, m3)
+
+    agent_a, metrics_a = _build_and_run()
+    agent_b, metrics_b = _build_and_run()
+
+    assert metrics_a == metrics_b, "identical runs must give bit-identical run_life metrics"
+
+    core_a = [agent_a.encoder.gru, agent_a.model, agent_a.baseline, agent_a.value]
+    core_b = [agent_b.encoder.gru, agent_b.model, agent_b.baseline, agent_b.value]
+    for mod_a, mod_b in zip(core_a, core_b):
+        for k in mod_a.params:
+            assert np.array_equal(mod_a.params[k], mod_b.params[k]), (
+                f"core module parameter {k!r} diverged between identical runs"
+            )
+
+    bundle_a = agent_a._bundles[agent_a._attached_id]
+    bundle_b = agent_b._bundles[agent_b._attached_id]
+    for k in bundle_a.adapter.params:
+        assert np.array_equal(bundle_a.adapter.params[k], bundle_b.adapter.params[k])
+
+
+def test_learn_z_after_matches_next_act_h():
+    """Finding I5b (final review), the time-pairing property: after
+    `a = agent.act(obs)`, `obs2 = body.step(a)`, `agent.learn(obs, a,
+    obs2)`, the `z_after` that `learn` computed (exposed via the
+    `agent.last_z_after` test hook, see `Agent.__init__`'s docstring)
+    must equal the `h` that the very next `agent.act(obs2)` call
+    produces -- both are the same encoder equations over the same
+    inputs (`obs2.senses`, action `a`, the same `dneeds`, starting from
+    the same `h`) under the same fast weights, since nothing between
+    the two calls trains the encoder.
+
+    Checked at the top of each loop iteration (that iteration's own
+    `act(obs)` call *is* "the next act" for the previous iteration's
+    `learn`), never by calling `act` twice on the same observation,
+    which would double-step the encoder's window and recurrent state.
+    Skipped across a life boundary (a `body.reset` after `done`), since
+    the agent is never told a life ended (global constraint: "the agent
+    has no reset") and the next observation there is a fresh reset, not
+    the `obs2` `learn` just used -- the pairing only holds within one
+    continuous trajectory.
+    """
+
+    cfg = Config()
+    agent = Agent(cfg, np.random.default_rng(13))
+    body = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+    agent.attach(body)
+
+    obs = body.reset(seed=0)
+    pending_z_after = None
+    checks_done = 0
+    for _ in range(30):
+        a = agent.act(obs)
+        if pending_z_after is not None:
+            assert np.array_equal(pending_z_after, agent.h), (
+                "learn()'s z_after must equal the h the next act(obs2) call produces"
+            )
+            checks_done += 1
+
+        obs2 = body.step(a)
+        agent.learn(obs, a, obs2)
+        pending_z_after = agent.last_z_after
+
+        obs = obs2
+        if obs2.done:
+            obs = body.reset(seed=1)
+            pending_z_after = None  # a fresh reset's obs is not obs2
+
+    assert checks_done >= 20, f"only {checks_done} pairing checks actually ran"
+
+
 def test_act_before_attach_raises():
     cfg = Config()
     agent = Agent(cfg, np.random.default_rng(8))
@@ -447,6 +537,36 @@ def test_act_before_attach_raises():
 
     with pytest.raises(RuntimeError):
         agent.act(obs)
+
+
+def test_replay_update_missing_bundle_raises():
+    """Finding M5 (final review): `Agent._replay_update` used to return
+    silently when a sampled step's body id had no bundle; it must now
+    raise a clear `RuntimeError` instead, so a malformed or corrupted
+    replay step is never swallowed in silence.
+    """
+
+    cfg = Config()
+    agent = Agent(cfg, np.random.default_rng(12))
+    body = ButtonWorld(n_buttons=5, n_lamps=6, life=3000)
+    agent.attach(body)
+
+    obs = body.reset(seed=0)
+    needs = np.asarray(obs.needs, dtype=np.float64)
+    fake_step = {
+        "senses": np.asarray(obs.senses, dtype=np.float64),
+        "prev_action": None,
+        "dneeds_in": np.zeros_like(needs),
+        "h_prev": agent.h.copy(),
+        "action": 0,
+        "needs": needs,
+        "next_senses": np.asarray(obs.senses, dtype=np.float64),
+        "next_needs": needs,
+        "body": -999,  # no bundle was ever created for this id
+    }
+
+    with pytest.raises(RuntimeError):
+        agent._replay_update(fake_step)
 
 
 def test_learn_while_not_learning_raises():

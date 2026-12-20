@@ -370,3 +370,30 @@ def test_rejects_invalid_inputs():
         plan(z, 0, np.zeros((0, cfg.d_a)), model, value, needs, _zero_lp_bonus, cfg, rng)
     with pytest.raises(ValueError):
         plan(z, 2, np.zeros((3, cfg.d_a)), model, value, needs, _zero_lp_bonus, cfg, rng)
+
+
+def test_rejects_nonpositive_config_fields():
+    """Before-freeze minor 5c (final review): `cfg.budget == 0` used to
+    reach `max()` of an empty sequence deep inside `plan` (an opaque
+    `ValueError` pointing nowhere near the actual problem); `top_k < 1`
+    and `depth < 1` are just as nonsensical. All three must raise a
+    clear `ValueError` up front, before any model call.
+    """
+
+    cfg_ok = Config()
+    rng = np.random.default_rng(11)
+    act_emb = rng.standard_normal((2, cfg_ok.d_a))
+
+    class _TrivialModel:
+        def predict(self, z, a_emb):
+            return z.copy(), np.zeros(1)
+
+    model = _TrivialModel()
+    value = _DictValue()
+    needs = np.array([0.1])
+    z = np.zeros(cfg_ok.d_z)
+
+    for field, bad in (("budget", 0), ("top_k", 0), ("depth", 0)):
+        cfg_bad = dataclasses.replace(cfg_ok, **{field: bad})
+        with pytest.raises(ValueError):
+            plan(z, 2, act_emb, model, value, needs, _zero_lp_bonus, cfg_bad, rng)

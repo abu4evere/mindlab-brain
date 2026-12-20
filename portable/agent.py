@@ -135,6 +135,19 @@ class Agent:
         self.last_err_m = float("nan")
         self.last_lp_sig = 0.0
 
+        # Finding I5b (final review): a minimal, clearly named test hook.
+        # `learn()`'s own `z_after` (the re-encoded code of `obs_after`,
+        # computed by `Encoder.peek`) is otherwise a local variable with
+        # no other reason to be exposed; stashing it here is what lets a
+        # test check the time-pairing property the design relies on --
+        # that this `z_after` is exactly the `h` the *next* `act(obs2)`
+        # call produces, since both compute the same encoder equations
+        # over the same inputs with the same weights (`peek` in `learn`,
+        # then `step` in the next `act`, with nothing in between that
+        # trains the encoder's fast weights). `None` until the first
+        # `learn()` call.
+        self.last_z_after: np.ndarray | None = None
+
         # Stashed by act() for the learn() call that must immediately
         # follow it (never across a life's end, R18).
         self._pending: dict | None = None
@@ -372,6 +385,7 @@ class Agent:
         z_after = self.encoder.peek(
             adapter, np.asarray(obs_after.senses, dtype=np.float64), a, dneeds_true, z
         )
+        self.last_z_after = z_after  # test hook, finding I5b -- see __init__'s docstring
 
         a_emb = adapter.act_emb[a]
         zero_a_emb = np.zeros_like(a_emb)
@@ -428,9 +442,16 @@ class Agent:
             # The body's bundle is kept for as long as this Agent is kept
             # (R18: "keep a reference so ids are never reused"), so every
             # id ever stored in a step reached this Agent through attach()
-            # and still has a bundle; this branch is unreachable in
-            # practice and only guards against a malformed step.
-            return
+            # and still has a bundle in ordinary use; this branch should
+            # be unreachable. Finding M5 (final review): silently
+            # returning here used to let a malformed or corrupted replay
+            # step (a body id this Agent never attached) skip its update
+            # with no trace at all. Raise loudly instead, so a caller
+            # that somehow produces such a step finds out immediately.
+            raise RuntimeError(
+                f"Agent._replay_update: no bundle for body id {step['body']!r} "
+                "(this Agent never attached a body with that id)"
+            )
 
         adapter_b = bundle.adapter
         head_b = bundle.head

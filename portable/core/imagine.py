@@ -151,6 +151,19 @@ def plan(
         raise ValueError(
             f"act_emb has {act_emb.shape[0]} rows, expected n_actions={n_actions}"
         )
+    # Before-freeze minor 5c (final review): cfg.budget == 0 used to reach
+    # `max(best_score.values())` on an empty dict below and raise an
+    # opaque ValueError from deep inside `plan` with no indication the
+    # actual problem was the Config itself. depth/top_k < 1 are just as
+    # nonsensical (a plan that looks 0 steps ahead, or keeps 0 nodes in
+    # its beam, can never produce a chosen action either) so all three
+    # are checked together, with a clear message, before any model call.
+    if cfg.budget < 1:
+        raise ValueError(f"cfg.budget must be >= 1, got {cfg.budget}")
+    if cfg.top_k < 1:
+        raise ValueError(f"cfg.top_k must be >= 1, got {cfg.top_k}")
+    if cfg.depth < 1:
+        raise ValueError(f"cfg.depth must be >= 1, got {cfg.depth}")
 
     calls = 0
 

@@ -32,6 +32,16 @@ def run_life(
 ) -> dict:
     """Run one life of `body` with `agent`.
 
+    Body-identity rule (finding I4, see `Body`'s own docstring): `agent`
+    keys its per-body state by `body`'s object identity, so calling this
+    in a loop like `for k in range(n): run_life(agent, MyWorld(), k)`
+    silently hands the agent a fresh, newborn `Body` object -- and so a
+    fresh, newborn adapter -- every single life, instead of letting it
+    learn across lives, while also growing the agent's bundle table
+    without bound. Reuse one `Body` object per body across every life
+    you run it through; construct a new one only to mean an actually
+    different body.
+
     Returns a JSON-ready dict (ruling R18): `steps` (int), `survived`
     (bool: the body's loop ended by `done`, with every need below 1.0 on
     that final observation -- `max(needs) < 1.0 - 1e-9`, never true if

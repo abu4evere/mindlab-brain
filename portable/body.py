@@ -36,6 +36,19 @@ class Body(Protocol):
     """What any world must implement to plug into the portable brain
     (design v2, section 12): a small class with runtime sizes and two
     methods, nothing else.
+
+    Body-identity rule (finding I4): `Agent` keys its per-body bundles
+    (adapter, need heads, learning progress) by the Python object
+    identity of the `Body` instance it is attached to (`Agent.attach`),
+    never by anything about the body's content or sizes. A caller that
+    builds a fresh `Body` object for every life -- e.g. `for k in
+    range(n): run_life(agent, MyWorld(), k)` -- therefore gives the
+    agent a brand-new, newborn bundle on every single life instead of
+    letting it learn across lives, and grows the agent's bundle table
+    without bound (one entry per life, forever). Construct (or reuse)
+    one `Body` object per body and pass that *same* object into every
+    `run_life` call across that body's lives; build a second object only
+    when you actually mean a different body.
     """
 
     n_senses: int

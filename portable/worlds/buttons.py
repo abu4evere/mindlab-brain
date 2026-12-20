@@ -145,7 +145,13 @@ class ButtonWorld(Body):
         if role == "feeder":
             lamp = self.lamp_of[a]
             if self._lamps[lamp] == 1.0:
-                self._hunger -= self.meal
+                # Floored at 0 (finding C1): without this, internal hunger
+                # can run arbitrarily negative (observed as low as -440
+                # over many lands) while the *reported* need is still
+                # clipped to [0, 1] by `_obs` -- the world would then bank
+                # hidden, unlimited food that no later hunger rise could
+                # ever work off honestly.
+                self._hunger = max(0.0, self._hunger - self.meal)
                 self._lamps[lamp] = 0.0
         elif role == "switch":
             lamp = self.lamp_of[a]

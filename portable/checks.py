@@ -192,12 +192,23 @@ def _block_means(values: list[float], lives: int) -> list[float]:
 
 
 def _mean_across_seeds(per_seed_blocks: dict[int, list[float]], seeds) -> list[float]:
-    """The per-block mean across seeds, for as many blocks as every seed
-    has in common (all seeds run the same `lives`, so in practice every
-    seed has exactly the same number of blocks).
+    """The per-block mean across seeds. Every seed runs the same `lives`
+    through `_blocks`' deterministic split, so every seed must produce
+    exactly the same number of blocks; before-freeze minor 5b (final
+    review) turns that "must" into an assertion instead of silently
+    truncating to the shortest seed's count (`min(...)`) when it does
+    not hold, which would quietly mix in fewer than `lives` lives for
+    some seeds without any sign of it in the report.
     """
 
-    n_blocks = min(len(per_seed_blocks[s]) for s in seeds)
+    seeds = list(seeds)
+    counts = {s: len(per_seed_blocks[s]) for s in seeds}
+    if len(set(counts.values())) > 1:
+        raise ValueError(
+            f"_mean_across_seeds: seeds produced different numbers of "
+            f"blocks, expected all equal: {counts}"
+        )
+    n_blocks = counts[seeds[0]] if seeds else 0
     return [float(np.mean([per_seed_blocks[s][i] for s in seeds])) for i in range(n_blocks)]
 
 
@@ -268,10 +279,31 @@ def check_noise(seeds, lives: int, max_steps: int | None = None, out: Any = None
 
     Reports, per arm: the mean `lp_mean` (averaged over the arm's own
     lives, then across seeds), and the mean meals per block of lives (as
-    `check_scramble`). Also reports `lp_share_noise`, per seed and
-    averaged: `(lp_noise - lp_plain) / max(lp_plain, 1e-12)`, the excess
-    learning-progress signal the noise arm's agent earned over the plain
-    arm's.
+    `check_scramble`). These are the absolute `lp_plain`/`lp_noise`
+    numbers for both arms (`result["plain"]["lp_mean_per_seed"]` /
+    `["mean_lp_mean"]` and the matching keys under `result["noise"]`) --
+    always reported, never only the ratio below.
+
+    Also reports `lp_share_noise`, per seed and averaged:
+    `(lp_noise - lp_plain) / lp_plain`, the excess learning-progress
+    signal the noise arm's agent earned over the plain arm's, as a
+    fraction of the plain arm's own signal.
+
+    Finding I1 (final review): the old formula divided by
+    `max(lp_plain, 1e-12)` instead of `lp_plain` itself, which made the
+    check pass vacuously when `lp_plain` was at or below 0 (ratio 0, read
+    as "no excess") and exploded to a huge number for any non-zero
+    `lp_noise` in that same case -- neither reading is meaningful when
+    there is no positive plain-arm signal to compare against. Fixed: a
+    seed's `lp_share_noise` is `None` (JSON `null`) whenever that seed's
+    `lp_plain` is not above 0, and `result["lp_share_noise"]["mean"]` is
+    the mean of only the seeds that do have one (`None` if every seed
+    does). `result["lp_share_noise"]["plain_lp_positive"]` is the
+    manipulation check this fix adds: `{"per_seed": {seed: bool}, "all":
+    bool}`, `True` for a seed exactly when that seed's `lp_plain > 0`
+    (so the ratio for that seed is meaningful) -- a `check_noise` run
+    whose `"all"` is `False` has no trustworthy `lp_share_noise` reading
+    at all, and that must be investigated before trusting this check.
 
     Learning progress is kept per `(region, action)`, never per sense
     (`portable/core/progress.py`; the agent never sees a sense channel by
@@ -302,13 +334,18 @@ def check_noise(seeds, lives: int, max_steps: int | None = None, out: Any = None
         per_seed_meals["noise"][s] = _block_means([m["meals"] for m in lives_noise], lives)
         per_seed_lp["noise"][s] = float(np.mean([m["lp_mean"] for m in lives_noise]))
 
-    lp_share_per_seed = {
-        s: float(
-            (per_seed_lp["noise"][s] - per_seed_lp["plain"][s])
-            / max(per_seed_lp["plain"][s], 1e-12)
-        )
-        for s in seeds
-    }
+    plain_lp_positive = {s: bool(per_seed_lp["plain"][s] > 0.0) for s in seeds}
+    lp_share_per_seed: dict[int, float | None] = {}
+    for s in seeds:
+        if plain_lp_positive[s]:
+            lp_share_per_seed[s] = float(
+                (per_seed_lp["noise"][s] - per_seed_lp["plain"][s]) / per_seed_lp["plain"][s]
+            )
+        else:
+            lp_share_per_seed[s] = None
+
+    valid_shares = [v for v in lp_share_per_seed.values() if v is not None]
+    mean_share = float(np.mean(valid_shares)) if valid_shares else None
 
     result = {
         "seeds": seeds,
@@ -329,7 +366,11 @@ def check_noise(seeds, lives: int, max_steps: int | None = None, out: Any = None
         },
         "lp_share_noise": {
             "per_seed": {str(s): lp_share_per_seed[s] for s in seeds},
-            "mean": float(np.mean(list(lp_share_per_seed.values()))),
+            "mean": mean_share,
+            "plain_lp_positive": {
+                "per_seed": {str(s): plain_lp_positive[s] for s in seeds},
+                "all": bool(all(plain_lp_positive.values())),
+            },
         },
     }
     return _write_out(result, out)
@@ -337,8 +378,9 @@ def check_noise(seeds, lives: int, max_steps: int | None = None, out: Any = None
 
 def pilot(
     settings_grid: list[dict],
+    *,
     seeds=(901, 902, 903, 904),
-    lives: int = 200,
+    lives: int,
     max_steps: int | None = None,
     out: Any = None,
 ) -> dict:
@@ -347,6 +389,11 @@ def pilot(
     only"). `settings_grid` is a list of dicts of `Config` field
     overrides, each applied via `dataclasses.replace(Config(), **setting)`
     -- an unknown key raises `ValueError` before anything runs.
+
+    `lives` is a required keyword argument with no default (before-freeze
+    minor 5a, final review): a pilot's cost scales directly with it, and
+    a silent default could let a real pilot run at a toy size (or a toy
+    test run at a real pilot's size) without anyone asking for either.
 
     For each setting and seed, a fresh `Agent` (built with that setting's
     `Config`) lives `lives` lives in one `ButtonWorld` object. Score =
