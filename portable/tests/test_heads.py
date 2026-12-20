@@ -36,16 +36,32 @@ def _rel_err(a: float, n: float) -> float:
 # ----------------------------------------------------------------------
 
 
-def test_explained_zero_blind():
+def test_explained_zero_sum():
+    # Both errors (near-)zero: the sum is at or below the 1e-12 floor,
+    # so there is nothing to explain either way -- 0.0, not NaN.
     assert explained(0.0, 0.0) == 0.0
-    assert explained(0.0, 1e-13) == 0.0  # below the 1e-12 floor: treated as 0
+    assert explained(1e-13, 0.0) == 0.0
+
+
+def test_explained_bounds():
+    # Ruling R3: symmetric and bounded in [-1, 1].
+    assert explained(0.0, 0.0) == 0.0
+    assert explained(0.0, 2.0) == 1.0  # action head perfect, blind head not
+    assert explained(2.0, 0.0) == -1.0  # blind head perfect, action head not
 
 
 def test_explained_ratio():
-    # e_blind safely above the floor: the plain ratio.
-    assert explained(0.5, 1.0) == pytest.approx(0.5)
+    # Both errors safely above the floor: the symmetric ratio.
+    assert explained(0.5, 1.0) == pytest.approx(1.0 / 3.0)
     assert explained(1.0, 1.0) == pytest.approx(0.0)
     assert explained(0.0, 2.0) == pytest.approx(1.0)
+
+
+def test_explained_antisymmetric_under_swap():
+    # Swapping which head is "action" and which is "blind" flips the
+    # sign: explained(a, b) == -explained(b, a).
+    for a, b in [(0.3, 0.9), (1.0, 1.0), (0.0, 2.0), (2.0, 0.0), (0.7, 0.1)]:
+        assert explained(a, b) == pytest.approx(-explained(b, a))
 
 
 # ----------------------------------------------------------------------

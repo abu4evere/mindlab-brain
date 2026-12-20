@@ -10,26 +10,40 @@ to be random, and not for falling back to something it already knew.
 What changed from v1, and why. v1's `observe` compared a fast and a slow
 EMA of two code-space prediction errors (`_EmaState`, controller rulings
 R13/R14); that machinery is gone, replaced below by Oudeyer-style
-20-visit blocks over the *explained share*
-`g = (e_blind - e_action) / e_blind` (`portable.core.heads.explained`,
-Task 1) -- the share of the next raw outcome's surprise that this action
-explains, scored by two small predictors (one action-aware, one
-action-blind) on the shared raw target, not on the core's own drifting
-code. The plan header for this round names the reason: "v1's comparison
-of slow and fast averages ... never fired in the assembled agent" --
-R14's bias-corrected EMAs and 60%-sustained-window gate were tuned
-against synthetic streams that do not resemble what an assembled agent's
-own two predictors actually produce (shared code drift, correlated
-targets, no clean separation between a fast and a slow timescale), so
-the gate essentially never opened. Design section 14 replaces it outright
-("No 500-step average and no 60% gate -- they starved the signal") with
-a window short enough (20 visits) and a comparison simple enough (this
-block's mean `g` against the best *earlier* block's mean `g`, a fixed
-2-standard-error floor, and a check that the action head's own error
-actually fell) to resolve on the timescales a real body produces.
+20-visit blocks over the *explained share* `g = explained(e_action,
+e_blind)` (`portable.core.heads.explained`, Task 1) -- the share of the
+next raw outcome's surprise that this action explains, scored by two
+small predictors (one action-aware, one action-blind) on the shared raw
+target, not on the core's own drifting code. The plan header for this
+round names the reason: "v1's comparison of slow and fast averages ...
+never fired in the assembled agent" -- R14's bias-corrected EMAs and
+60%-sustained-window gate were tuned against synthetic streams that do
+not resemble what an assembled agent's own two predictors actually
+produce (shared code drift, correlated targets, no clean separation
+between a fast and a slow timescale), so the gate essentially never
+opened. Design section 14 replaces it outright ("No 500-step average and
+no 60% gate -- they starved the signal") with a window short enough (20
+visits) and a comparison simple enough (this block's mean `g` against the
+best *earlier* block's mean `g`, a fixed 2-standard-error floor, and a
+check that the action head's own error actually fell, by the same margin)
+to resolve on the timescales a real body produces.
 
-Three failure modes this is still built to resist, now by the new
-machinery:
+Round 2 (controller rulings R3, R4 -- the Task 2 review): the first cut
+of this module divided `explained`'s ratio by `e_blind` alone (unbounded
+whenever `e_blind` is small but `e_action` is not) and required only a
+bare, un-tested inequality between two noisy means for the "the action
+head's own error fell" check. Both leaked: a wide-tailed noise stream
+could send one `e_blind` near zero and spike a whole block's mean `g`
+from a single draw (R3's fix, in `heads.explained`: divide by the sum,
+not `e_blind` alone, bounding `g` to `[-1, 1]`); and a flat, noisy
+`e_action` satisfied "recent mean < reference mean" by chance roughly
+half the time regardless of how tight the noise was, so a baseline that
+merely got worse could still smuggle in credit on its lucky half (R4's
+fix, below: the same 2-standard-error significance test `g`'s own
+progress check uses, applied to `e_action` against the *same* reference
+block).
+
+Four failure modes this is built to resist, by the machinery below:
 
 - **An unpredictable TV.** A pure-noise `(e_action, e_blind)` stream has
   no persistent block-to-block rise in `g`: `recent`'s mean tracks the
@@ -53,11 +67,15 @@ machinery:
   a second climb back to the same ceiling a first climb already reached
   cannot beat that ceiling, so it earns far less credit the second time.
   `test_no_credit_for_relearning` checks this.
-- **A baseline getting worse is not progress.** `g` can rise because
-  `e_blind` got worse rather than because `e_action` got better; credit
-  requires *both* a `g`-rise past the noise floor *and* that the action
-  head's own error (`e_action`) actually fell relative to the block just
-  before `recent`. `test_regression_of_blind_earns_nothing` checks this.
+- **A baseline getting worse is not progress (ruling R4).** `g` can rise
+  because `e_blind` got worse rather than because `e_action` got better;
+  credit requires *both* a `g`-rise past its noise floor *and* that the
+  action head's own error (`e_action`) fell relative to the *same*
+  reference block `g` is measured against, by more than that
+  comparison's own 2-standard-error floor -- a bare inequality between
+  two noisy means is not enough (R4's diagnosis: it is a coin flip on a
+  truly flat stream, regardless of noise scale). `test_regression_of_
+  blind_earns_nothing` checks this.
 
 `bonus` is the felt pull toward an action never tried in a region (design
 section 14, item 4): "as interesting as the strongest progress he has
@@ -84,12 +102,15 @@ from portable.core.heads import explained
 class _Block:
     """One closed 20-visit block's summary for a `(region, action)` key:
     the mean and sample variance (ddof=1) of `g` over its 20 visits, the
-    mean `e_action` over the same 20 visits, and the visit count at
-    which it closed (`end_index`)."""
+    mean and sample variance (ddof=1) of `e_action` over the same 20
+    visits (ruling R4: the e_action significance check needs its own
+    variance, exactly like `g`'s does), and the visit count at which it
+    closed (`end_index`)."""
 
     mean_g: float
     var_g: float
     mean_e_action: float
+    var_e_action: float
     end_index: int
 
 
@@ -109,10 +130,10 @@ class LearningProgress:
 
     Memory is bounded by construction: at most `cfg.lp_protos *
     n_actions` keys, each holding one fixed-size history `deque` (at most
-    `2 * cfg.lp_window` `(g, e_action)` pairs), at most three `_Block`
-    records (the best closed block plus the last two -- nothing earlier
-    is ever looked up again, see `observe`'s docstring), a visit counter
-    and a last-signal float.
+    `2 * cfg.lp_window` `(g, e_action)` pairs), at most two `_Block`
+    records (the best closed block and the latest -- nothing earlier is
+    ever looked up again, see `observe`'s docstring), a visit counter and
+    a last-signal float.
     """
 
     def __init__(self, cfg: Config, n_actions: int, rng: np.random.Generator):
@@ -144,11 +165,12 @@ class LearningProgress:
         self._history: dict[tuple[int, int], deque] = {}
         self._visits: dict[tuple[int, int], int] = {}
 
-        # (best, prev, latest): the best closed block ever seen for this
-        # key, the block closed immediately before the current one, and
-        # the most recently closed block. See `observe`'s docstring for
-        # why these three are all that is ever needed.
-        self._blocks: dict[tuple[int, int], tuple[_Block | None, _Block | None, _Block | None]] = {}
+        # (best, latest): the best closed block ever seen for this key
+        # (excluding whichever block currently overlaps the sliding
+        # `recent` window -- see `observe`'s docstring), and the most
+        # recently closed block (kept only so the next close can tell
+        # whether it has become eligible to fold into `best`).
+        self._blocks: dict[tuple[int, int], tuple[_Block | None, _Block | None]] = {}
 
         # The key's last returned signal (0.0 until credited, and 0.0
         # again whenever a later visit is not credited) -- `bonus`'s
@@ -233,55 +255,59 @@ class LearningProgress:
         `a` is used only as half of the dict key `(region, a)`; its value
         is never inspected otherwise.
 
-        Steps (design section 14, items 1-3):
-        1. `g = explained(e_action, e_blind)` (Task 1; `0.0` when
-           `e_blind` is at or below the noise floor, never `NaN` --
+        Steps (design section 14, items 1-3; rulings R3 and R4):
+        1. `g = explained(e_action, e_blind)` (Task 1; symmetric and
+           bounded to `[-1, 1]` since ruling R3, `0.0` when both errors
+           are at or below the noise floor, never unbounded or `NaN` --
            Review Focus 2). Append `(g, e_action)` to this key's history,
            a deque bounded at `2 * cfg.lp_window` pairs (Review Focus 5).
         2. On every `cfg.lp_window`-th visit of this key (visit `W`,
            `2W`, `3W`, ...), close a block from the `W` just-finished
-           `(g, e_action)` pairs: its mean and sample variance (ddof=1)
-           of `g`, its mean `e_action`, and its visit index. Fold the
-           *previous* `latest` block (now no longer the most recent) into
-           `best` if its mean `g` beats `best`'s (or `best` is still
-           unset), set `prev` to that same previous `latest`, and set
-           `latest` to the newly closed block. Only `best`, `prev` and
-           `latest` are ever kept -- see the note below on why nothing
-           earlier is needed.
+           `(g, e_action)` pairs: the mean and sample variance (ddof=1)
+           of each of `g` and `e_action` over the block, and its visit
+           index. Fold the *previous* `latest` block (now no longer the
+           most recent) into `best` if its mean `g` beats `best`'s (or
+           `best` is still unset), and set `latest` to the newly closed
+           block. Only `best` and `latest` are ever kept -- see the note
+           below on why nothing earlier is needed.
         3. Once this key has at least `2 * cfg.lp_window` visits: let
-           `recent` be the last `cfg.lp_window` `(g, e_action)` pairs
-           (a sliding window, re-evaluated every visit, not only when a
-           block closes -- Oudeyer-style). `progress = mean(recent g) -
-           best.mean_g`. It counts only if `mean(recent e_action) <
-           prev.mean_e_action` (the action head's own error fell
-           relative to the block immediately before `recent` -- a `g`
-           rise caused only by the *blind* head getting worse earns
-           nothing, Review Focus and `test_regression_of_blind_earns_
-           nothing`) and `progress` clears a fixed two-standard-error
-           floor, `2 * sqrt(var(recent g)/W + best.var_g/W)` (sample
-           variances; if both are exactly 0 and `progress > 0`, the floor
-           is 0 and a truly deterministic improvement counts).
-        4. Return `cfg.reward_scale * progress` when it counts, else
-           `0.0`. Store it as this key's last signal (for `bonus`) and
-           raise `max_felt` if it is the largest signal felt so far in
-           this body.
+           `recent` be the last `cfg.lp_window` `(g, e_action)` pairs (a
+           sliding window, re-evaluated every visit, not only when a
+           block closes -- Oudeyer-style), and let `best` be the
+           reference block from step 2. `progress = mean(recent g) -
+           best.mean_g`, counted only if it clears a fixed
+           two-standard-error floor, `2 * sqrt(var(recent g)/W +
+           best.var_g/W)` (sample variances; if both are exactly 0 and
+           `progress > 0`, the floor is 0 and a truly deterministic
+           improvement counts). Ruling R4: it counts only if, in
+           addition, the action head's own error fell against that
+           *same* reference block by a floor of the same shape --
+           `best.mean_e_action - mean(recent e_action)` must clear
+           `2 * sqrt(var(recent e_action)/W + best.var_e_action/W)` --
+           not a bare inequality between two noisy means (which a flat,
+           merely-noisy `e_action` would satisfy by chance roughly half
+           the time, letting a baseline that only got *worse* smuggle in
+           credit through `g`'s rise alone; `test_regression_of_blind_
+           earns_nothing` is the regression test for exactly this leak).
+        4. Return `cfg.reward_scale * progress` when both conditions
+           hold, else `0.0`. Store it as this key's last signal (for
+           `bonus`) and raise `max_felt` if it is the largest signal felt
+           so far in this body.
 
-        Why `best`/`prev`/`latest` are enough, and nothing earlier is
-        ever kept: "the best closed block that ended at or before the
-        start of `recent`" must exclude whichever block is still
-        *inside* `recent`'s span -- and since blocks close every `W`
-        visits and `recent` is always the last `W` pairs, at any time
-        exactly one closed block (the current `latest`) overlaps
-        `recent`; every older closed block is eligible. `best` is
-        maintained to already exclude the current `latest` (it only ever
-        folds in a block once a *newer* one has closed, at which point
-        that block has become eligible), so `best` directly answers "the
-        best *eligible* closed block" without re-scanning history.
-        `prev` -- the block closed immediately before `latest` -- is kept
-        separately because the step-3 e_action check needs specifically
-        "the block just before `recent`", which need not be `best` (the
-        best-ever block can be much older than the one right before the
-        current window).
+        Why `best`/`latest` are enough, and nothing earlier is ever kept:
+        "the best closed block that ended at or before the start of
+        `recent`" must exclude whichever block is still *inside*
+        `recent`'s span -- and since blocks close every `W` visits and
+        `recent` is always the last `W` pairs, at any time exactly one
+        closed block (the current `latest`) overlaps `recent`; every
+        older closed block is eligible. `best` is maintained to already
+        exclude the current `latest` (it only ever folds in a block once
+        a *newer* one has closed, at which point that block has become
+        eligible), so `best` directly answers "the best *eligible*
+        closed block" without re-scanning history -- and, since ruling
+        R4 now measures the e_action condition against this same `best`
+        rather than against the block immediately before `recent`, no
+        second reference block is needed at all.
         """
 
         self._check_key(region, a)
@@ -309,29 +335,31 @@ class LearningProgress:
                 mean_g=float(gs.mean()),
                 var_g=float(gs.var(ddof=1)),
                 mean_e_action=float(eas.mean()),
+                var_e_action=float(eas.var(ddof=1)),
                 end_index=n,
             )
 
-            best, prev, latest = self._blocks.get(key, (None, None, None))
-            if latest is not None:
-                if best is None or latest.mean_g > best.mean_g:
-                    best = latest
-                prev = latest
+            best, latest = self._blocks.get(key, (None, None))
+            if latest is not None and (best is None or latest.mean_g > best.mean_g):
+                best = latest
             latest = new_block
-            self._blocks[key] = (best, prev, latest)
+            self._blocks[key] = (best, latest)
 
         signal = 0.0
         if n >= 2 * W:
-            best, prev, _latest = self._blocks[key]
+            best, _latest = self._blocks[key]
             recent_pairs = list(hist)[-W:]
             recent_g = np.array([p[0] for p in recent_pairs], dtype=np.float64)
             recent_e = np.array([p[1] for p in recent_pairs], dtype=np.float64)
 
-            progress = float(recent_g.mean()) - best.mean_g
-            floor = 2.0 * math.sqrt(float(recent_g.var(ddof=1)) / W + best.var_g / W)
+            g_progress = float(recent_g.mean()) - best.mean_g
+            g_floor = 2.0 * math.sqrt(float(recent_g.var(ddof=1)) / W + best.var_g / W)
 
-            if float(recent_e.mean()) < prev.mean_e_action and progress > floor:
-                signal = self.cfg.reward_scale * progress
+            e_progress = best.mean_e_action - float(recent_e.mean())
+            e_floor = 2.0 * math.sqrt(float(recent_e.var(ddof=1)) / W + best.var_e_action / W)
+
+            if g_progress > g_floor and e_progress > e_floor:
+                signal = self.cfg.reward_scale * g_progress
 
         self._last_signal[key] = signal
         if signal > self.max_felt:

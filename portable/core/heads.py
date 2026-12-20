@@ -241,16 +241,33 @@ class ProgressHeads:
 
 
 def explained(e_action: float, e_blind: float) -> float:
-    """The share of the action-blind error the action-aware head
-    explains away: `(e_blind - e_action) / e_blind` when `e_blind` is
-    safely above a noise floor (`> 1e-12`), else `0.0` -- a perfectly
-    predictable outcome (Review Focus 2: e_blind == 0, a body whose
-    senses never change) must give `g = 0`, never a division by
-    (near-)zero turning into `NaN` or an arbitrarily large number.
+    """The share of the surprise the action-aware head accounts for,
+    relative to the action-blind head, on the same transition:
+    `(e_blind - e_action) / (e_blind + e_action)` when the two errors'
+    sum is safely above a noise floor (`> 1e-12`), else `0.0`.
+
+    Controller ruling R3 (fix round 2, Task 2 review): v1.1's first cut
+    divided by `e_blind` alone, which is unbounded whenever `e_blind` is
+    small but nonzero and `e_action` is not -- a real artifact of
+    dividing by (near-)nothing, not a measure of progress, and one that
+    could dominate a whole 20-visit block's mean from a single draw (see
+    `progress.py`'s test-stream notes for the incident that surfaced
+    this). Dividing by the *sum* instead bounds the result to `[-1, 1]`
+    for any nonnegative `e_action`, `e_blind` (the sum is at least as
+    large as either term alone), keeps the same meaning at the ends --
+    `explained(0, x>0) == 1` (the action head is perfect, the blind head
+    is not: all of the surprise is explained), `explained(x>0, 0) == -1`
+    (the reverse: the blind head is perfect and the action head is
+    actively wrong -- still something, just explained the wrong way),
+    `explained(0, 0) == 0` (nothing to explain either way) -- and is
+    antisymmetric under swapping the two errors (`explained(a, b) ==
+    -explained(b, a)`), matching the ratio form it replaces (which was
+    antisymmetric around 0 too, just unbounded).
     """
 
-    e_blind = float(e_blind)
     e_action = float(e_action)
-    if e_blind > 1e-12:
-        return (e_blind - e_action) / e_blind
+    e_blind = float(e_blind)
+    denom = e_action + e_blind
+    if denom > 1e-12:
+        return (e_blind - e_action) / denom
     return 0.0
