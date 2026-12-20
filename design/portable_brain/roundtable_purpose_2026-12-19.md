@@ -63,3 +63,7 @@ cited studies were not read by Claude (record only). **Grok: "Free tier limit re
 - **Checked in the code:** today's curiosity is exactly "places not seen for a while" (the staleness average,
   `fast/life.cpp` `curiosity_level`), so it is tied to a map of places; learning progress would be portable (any
   prediction he makes).
+
+## The creator's decision (19 Dec 2026)
+"yes add learning progress". Learning progress becomes the one new built-in drive of the portable brain (generalising
+today's place-curiosity); purpose itself is not built in; social comparison and imitation are learned, never given.
