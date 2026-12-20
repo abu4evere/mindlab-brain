@@ -21,6 +21,20 @@ and can be shared, byte-identical, across bodies of different sizes:
 - `Encoder.gru`'s input is now only `d_in + d_a` wide (`adapter.inp`'s
   output plus the action embedding) -- no trailing `n_needs` slice.
 
+Ruling R19 (Task 10a, fix round 1) moves the slow copy of `inp` the same
+way: it is per-body state (its shape is `adapter.inp`'s shape), so a
+single un-partitioned slot on `Encoder` either silently blends a second
+adapter's fast weights into a first adapter's slow copy (when the two
+adapters happen to share `inp`'s width) or fully reseeds it on every
+switch between adapters of different widths (losing the lag entirely) --
+either way, state that must stay separate per body was living on the
+one object meant to hold no body-sized state at all. `Adapter.slow_inp`
+is now seeded at construction (zero distance from the fresh fast `inp`,
+exactly like the GRU's slow copy at `Encoder` construction) and lives on
+`Adapter`, never on `Encoder`; it is excluded from `Adapter.params`/
+`.grads` since it is a reference copy, not a learned parameter -- no
+`Adam` or `n_params` call should see it.
+
 Three rulings this file still follows (from the controller, not the plan
 text verbatim, and unchanged by R17):
 - The decoder predicts the body's RAW next senses and need changes, not
@@ -114,13 +128,21 @@ class Adapter:
     `dec`: `MLP([cfg.d_z, cfg.hidden, n_senses + n_needs])`, the decoder,
     moved here from `Encoder`; its target is unchanged by the move (R2):
     the body's raw `(senses_next, dneeds_next)`.
+    `slow_inp`: the slow reference copy of `inp`'s params (R19, Task 10a
+    fix round 1), seeded here at construction as a copy of the fresh fast
+    `inp` (zero distance), and blended toward the fast `inp` by
+    `Encoder.update_slow`. It is per-body state -- a second `Adapter`
+    sharing an `Encoder` must never blend into, or reseed, this one's
+    `slow_inp` -- so it lives here, not on `Encoder`, and it is **not** a
+    learned parameter: deliberately excluded from `params`/`grads` below,
+    so neither `Adam` nor `n_params` ever sees it.
 
     `params`/`grads` alias `inp`'s own dicts (under `"inp.W"`/`"inp.b"`),
     `"act_emb"`, and `dec`'s own dicts (under `"dec.<layer>.<name>"`), so
     an `Adam` can optimise an `Adapter` exactly like any other module in
     `nn.py` (same shape of API, Task 3's convention) -- this is what lets
     `Encoder`'s per-adapter `Adam` train `inp`, `act_emb` and `dec`
-    together.
+    together. `slow_inp` is deliberately not in either dict.
     """
 
     def __init__(
@@ -137,6 +159,14 @@ class Adapter:
         self.cfg = cfg
 
         self.inp = Linear(n_senses + n_needs, cfg.d_in, rng)
+
+        # The slow reference copy of `inp` (R19): seeded immediately as a
+        # copy of the fresh fast weights (zero distance), exactly like
+        # the GRU's slow copy at `Encoder` construction. Per-body state,
+        # so it lives here and nowhere else.
+        self.slow_inp: dict[str, np.ndarray] = {
+            k: v.copy() for k, v in self.inp.params.items()
+        }
 
         scale = 1.0 / np.sqrt(max(1, cfg.d_a))
         self.act_emb = (
@@ -185,10 +215,11 @@ class Adapter:
 class Encoder:
     """The core's recurrent encoder: a `GRU` over `[adapted senses-and-
     need-changes, action embedding]`, plus a slow reference copy of the
-    GRU and the adapter's `inp`. Holds no body-sized state at all (R17) --
-    `self.gru = GRU(cfg.d_in + cfg.d_a, cfg.d_z)` is sized purely from
-    `cfg`, so one `Encoder` instance is byte-identical across bodies of
-    any size; the decoder and all per-body sizes live on `Adapter`.
+    GRU. Holds no body-sized state at all (R17, and R19 for the slow
+    copy specifically) -- `self.gru = GRU(cfg.d_in + cfg.d_a, cfg.d_z)`
+    is sized purely from `cfg`, so one `Encoder` instance is byte-identical
+    across bodies of any size; the decoder, all per-body sizes, and now
+    the slow copy of `inp` (`adapter.slow_inp`, R19) live on `Adapter`.
     """
 
     def __init__(self, cfg: Config, rng: np.random.Generator):
@@ -196,14 +227,13 @@ class Encoder:
 
         self.gru = GRU(cfg.d_in + cfg.d_a, cfg.d_z, rng)
 
-        # The slow reference copy: GRU is owned by this Encoder, so it can
-        # be seeded immediately (zero distance from the fresh fast
-        # weights). The adapter's `inp` is a foreign, per-body object not
-        # held here, so its slow copy is seeded lazily on first contact in
-        # `update_slow`.
+        # The slow reference copy of the GRU: owned by this Encoder (the
+        # GRU is body-free, so there is exactly one of it), seeded
+        # immediately (zero distance from the fresh fast weights). The
+        # adapter's `inp` slow copy (R19) lives on `Adapter.slow_inp`
+        # instead -- per-body state never belongs here.
         self.slow: dict = {
             "gru": {k: v.copy() for k, v in self.gru.params.items()},
-            "inp": None,
         }
 
         # Truncated-BPTT window bookkeeping (Review Focus 4): bounded to
@@ -417,22 +447,18 @@ class Encoder:
         """Move every slow array exactly `rate` of the way to the matching
         fast array: `slow = (1 - rate) * slow + rate * fast`.
 
-        The adapter's `inp` slow copy is seeded (not blended) the first
-        time any adapter is seen, or whenever a differently-shaped adapter
-        arrives (a fresh adapter for a new body, Review Focus 5) -- in
-        both cases there is no meaningful "previous slow value" to blend
-        from yet, so the right starting point is the current fast value
-        (zero distance), exactly like the GRU's slow copy at construction.
+        Blends `adapter.slow_inp` toward `adapter.inp.params` (R19: that
+        slow copy is per-body state living on `adapter`, already seeded
+        at the adapter's construction, so there is always a meaningful
+        previous value to blend from here -- no lazy seeding, no reseed
+        branch, and no risk of one adapter's update touching another's
+        slow copy, however many adapters share this `Encoder`), plus the
+        GRU's own slow copy, which this `Encoder` owns directly.
         """
 
         fast_inp = adapter.inp.params
-        if self.slow["inp"] is None or set(self.slow["inp"]) != set(fast_inp) or any(
-            self.slow["inp"][k].shape != fast_inp[k].shape for k in fast_inp
-        ):
-            self.slow["inp"] = {k: v.copy() for k, v in fast_inp.items()}
-        else:
-            for k in self.slow["inp"]:
-                self.slow["inp"][k] = (1.0 - rate) * self.slow["inp"][k] + rate * fast_inp[k]
+        for k in adapter.slow_inp:
+            adapter.slow_inp[k] = (1.0 - rate) * adapter.slow_inp[k] + rate * fast_inp[k]
 
         for k in self.slow["gru"]:
             self.slow["gru"][k] = (1.0 - rate) * self.slow["gru"][k] + rate * self.gru.params[k]
@@ -450,19 +476,19 @@ class Encoder:
         gradients. `act_emb` has no slow copy (only the GRU and `inp` do,
         per the plan brief), so the action embedding here is the current
         fast one.
-        """
 
-        if self.slow["inp"] is None:
-            raise RuntimeError(
-                "code_slow called before any update_slow seeded the slow "
-                "copy of this adapter's inp"
-            )
+        Reads `adapter.slow_inp` (R19) -- always present, since it is
+        seeded at the adapter's own construction -- rather than any slow
+        state on `self`, so this works on a fresh adapter with no prior
+        `update_slow` call at all; there is no longer a "never seeded"
+        error case to raise.
+        """
 
         senses = np.asarray(senses, dtype=np.float64)
         dneeds = np.asarray(dneeds, dtype=np.float64)
 
         x_in = np.concatenate([senses, dneeds])
-        adapted = x_in @ self.slow["inp"]["W"] + self.slow["inp"]["b"]
+        adapted = x_in @ adapter.slow_inp["W"] + adapter.slow_inp["b"]
         act = adapter.action_embedding(prev_action)
         x = np.concatenate([adapted, act])
 

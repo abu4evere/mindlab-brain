@@ -67,7 +67,8 @@ def test_shapes():
 def test_slow_lags_fast():
     """After one `update_slow(0.005)` the slow weights moved exactly 0.5%
     of the way from their previous value toward the current fast value,
-    for both the GRU group and the adapter's `inp` group.
+    for both the GRU group (on `encoder.slow`) and the adapter's `inp`
+    group (on `adapter.slow_inp`, R19).
     """
 
     cfg = Config()
@@ -82,18 +83,17 @@ def test_slow_lags_fast():
         for k in params:
             params[k] = params[k] + rng.standard_normal(params[k].shape)
 
-    # The GRU slow copy is seeded at construction (equal to the fresh fast
-    # weights); the adapter's `inp` slow copy is seeded lazily on first
-    # contact with a concrete adapter. Do one "warm-up" call first so both
-    # groups have a settled, non-trivial slow value to blend from, then
-    # bracket exactly one more `update_slow` call -- the one under test --
-    # between "before" snapshots and perturbed fast weights.
+    # Both the GRU's slow copy and the adapter's `slow_inp` are seeded at
+    # construction (equal to their fresh fast weights, R19). Do one
+    # "warm-up" call first so both groups have a settled, non-trivial
+    # slow value to blend from, then bracket exactly one more
+    # `update_slow` call -- the one under test -- between "before"
+    # snapshots and perturbed fast weights.
     perturb(encoder.gru.params)
     encoder.update_slow(adapter, rate)
-    assert encoder.slow["inp"] is not None
 
     slow_gru_before = {k: v.copy() for k, v in encoder.slow["gru"].items()}
-    slow_inp_before = {k: v.copy() for k, v in encoder.slow["inp"].items()}
+    slow_inp_before = {k: v.copy() for k, v in adapter.slow_inp.items()}
 
     perturb(encoder.gru.params)
     perturb(adapter.inp.params)
@@ -106,7 +106,7 @@ def test_slow_lags_fast():
 
     for k in adapter.inp.params:
         expected = (1.0 - rate) * slow_inp_before[k] + rate * adapter.inp.params[k]
-        np.testing.assert_allclose(encoder.slow["inp"][k], expected, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(adapter.slow_inp[k], expected, rtol=0, atol=1e-12)
 
 
 def test_constant_sense_is_safe():
@@ -391,3 +391,145 @@ def test_two_adapters_share_encoder_core_unchanged():
 
     for k, v in adapter_a.params.items():
         np.testing.assert_array_equal(v, adapter_a_params_before[k])
+
+
+def test_update_slow_same_width_adapters_dont_leak():
+    """Two `Adapter`s with the *same* `inp` width (3 senses + 1 need, and
+    2 senses + 2 needs -- both width 4) share one `Encoder`. Before R19
+    this was exactly the silent-corruption case the reviewer found:
+    `update_slow(adapter_b, ...)` would blend `adapter_b`'s fast weights
+    into the single un-partitioned `encoder.slow["inp"]` slot, with no
+    shape mismatch to catch it, corrupting what was meant to be
+    `adapter_a`'s own lagging reference. Now that the slow copy lives on
+    each `Adapter` (`adapter.slow_inp`), updating through `adapter_b`
+    must leave `adapter_a.slow_inp` bit-identical.
+    """
+
+    cfg = Config()
+    rng = np.random.default_rng(23)
+    rate = 0.01
+
+    adapter_a = Adapter(3, 1, 2, cfg, np.random.default_rng(24))  # inp width 4
+    adapter_b = Adapter(2, 2, 3, cfg, np.random.default_rng(25))  # inp width 4 too
+    assert adapter_a.inp.params["W"].shape == adapter_b.inp.params["W"].shape
+
+    encoder = Encoder(cfg, rng)
+
+    # Move adapter_a's fast inp away from its freshly seeded slow_inp,
+    # then blend once, so adapter_a.slow_inp holds a real, non-trivial
+    # value (not just its construction-time seed) before the leak check.
+    for k in adapter_a.inp.params:
+        adapter_a.inp.params[k] = adapter_a.inp.params[k] + rng.standard_normal(
+            adapter_a.inp.params[k].shape
+        )
+    encoder.update_slow(adapter_a, rate)
+    adapter_a_slow_before = {k: v.copy() for k, v in adapter_a.slow_inp.items()}
+
+    # Now move adapter_b's fast inp far away and blend *through adapter_b*
+    # several times -- the same width as adapter_a, so pre-R19 this would
+    # have silently blended adapter_b's fast weights into what was meant
+    # to be adapter_a's own slow copy.
+    for _ in range(5):
+        for k in adapter_b.inp.params:
+            adapter_b.inp.params[k] = adapter_b.inp.params[k] + rng.standard_normal(
+                adapter_b.inp.params[k].shape
+            )
+        encoder.update_slow(adapter_b, rate)
+
+    for k in adapter_a.slow_inp:
+        np.testing.assert_array_equal(adapter_a.slow_inp[k], adapter_a_slow_before[k])
+
+
+def test_update_slow_round_trip_keeps_lag_across_widths():
+    """Two `Adapter`s of *different* `inp` widths (3 senses + 1 need =
+    width 4, and 5 senses + 2 needs = width 7) share one `Encoder`. Before
+    R19, switching from `adapter_a` to `adapter_b` and back would hit the
+    shape-mismatch branch and fully reseed `encoder.slow["inp"]` from
+    `adapter_a`'s *current* fast weights, discarding whatever lag
+    `adapter_a` had accumulated. Now that each adapter owns its own
+    `slow_inp`, a round trip A -> B -> A must leave `adapter_a.slow_inp`
+    exactly where A's own updates left it, and the next update on A must
+    blend from that accumulated value, not from a reseed.
+    """
+
+    cfg = Config()
+    rng = np.random.default_rng(26)
+    rate = 0.02
+
+    adapter_a = Adapter(3, 1, 2, cfg, np.random.default_rng(27))  # inp width 4
+    adapter_b = Adapter(5, 2, 4, cfg, np.random.default_rng(28))  # inp width 7
+    assert adapter_a.inp.params["W"].shape != adapter_b.inp.params["W"].shape
+
+    encoder = Encoder(cfg, rng)
+
+    # Give adapter_a some real accumulated lag: move its fast weights and
+    # blend a few times.
+    for _ in range(3):
+        for k in adapter_a.inp.params:
+            adapter_a.inp.params[k] = adapter_a.inp.params[k] + rng.standard_normal(
+                adapter_a.inp.params[k].shape
+            )
+        encoder.update_slow(adapter_a, rate)
+
+    adapter_a_slow_after_a = {k: v.copy() for k, v in adapter_a.slow_inp.items()}
+
+    # Switch to adapter_b (a different width) and blend it a few times --
+    # the round trip's "B" leg.
+    for _ in range(3):
+        for k in adapter_b.inp.params:
+            adapter_b.inp.params[k] = adapter_b.inp.params[k] + rng.standard_normal(
+                adapter_b.inp.params[k].shape
+            )
+        encoder.update_slow(adapter_b, rate)
+
+    # Back to adapter_a: its slow_inp must be exactly what A's own
+    # updates left it at, untouched by anything that happened to B.
+    for k in adapter_a.slow_inp:
+        np.testing.assert_array_equal(adapter_a.slow_inp[k], adapter_a_slow_after_a[k])
+
+    # And the next update on A blends from that accumulated value (not
+    # from a reseed to A's current fast weights).
+    for k in adapter_a.inp.params:
+        adapter_a.inp.params[k] = adapter_a.inp.params[k] + rng.standard_normal(
+            adapter_a.inp.params[k].shape
+        )
+    expected = {
+        k: (1.0 - rate) * adapter_a_slow_after_a[k] + rate * adapter_a.inp.params[k]
+        for k in adapter_a.slow_inp
+    }
+    encoder.update_slow(adapter_a, rate)
+    for k in adapter_a.slow_inp:
+        np.testing.assert_allclose(adapter_a.slow_inp[k], expected[k], rtol=0, atol=1e-12)
+
+
+def test_code_slow_works_without_prior_update_slow():
+    """`code_slow` must work on a fresh `Adapter` with no prior
+    `update_slow` call at all (R19: `slow_inp` is seeded at construction,
+    so there is no "never seeded" error case any more -- the old
+    `RuntimeError` path is gone)."""
+
+    cfg = Config()
+    rng = np.random.default_rng(29)
+    n_senses, n_needs, n_actions = 3, 1, 2
+
+    adapter = Adapter(n_senses, n_needs, n_actions, cfg, rng)
+    encoder = Encoder(cfg, rng)
+
+    senses = rng.standard_normal(n_senses)
+    dneeds = rng.standard_normal(n_needs) * 0.1
+    h_slow = np.zeros(cfg.d_z)
+
+    h_next = encoder.code_slow(adapter, senses, None, dneeds, h_slow)
+    assert h_next.shape == (cfg.d_z,)
+    assert np.all(np.isfinite(h_next))
+
+    # At construction, slow_inp equals the fast inp exactly, so this must
+    # match a direct computation through the current fast `inp` params
+    # and the GRU's (also freshly seeded, so still-matching) slow copy.
+    adapted = np.concatenate([senses, dneeds]) @ adapter.inp.params["W"] + adapter.inp.params["b"]
+    act = adapter.action_embedding(None)
+    x = np.concatenate([adapted, act])
+    from portable.core.encoder import _gru_cell
+
+    expected = _gru_cell(encoder.slow["gru"], x, h_slow)
+    np.testing.assert_allclose(h_next, expected, rtol=0, atol=1e-12)
