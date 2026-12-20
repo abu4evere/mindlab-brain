@@ -22,13 +22,18 @@ verbatim):
   to ordinary `Linear`/`MLP`/`GRU` modules.
 
 Truncated BPTT (Review Focus 4, pinned to this task): `Encoder` keeps a
-window of at most `cfg.bptt` steps' bookkeeping and the `GRU`'s own tape;
-every time the window fills, it runs one backward pass through the window
-and clears both, so a life of any length uses bounded memory. The very
-last step of a window has no target yet (its target is the first
-observation of the *next* window) and is dropped at the window boundary
-rather than carried over -- a small, intentional edge loss standard to
-windowed truncated BPTT.
+window of at most `cfg.bptt` steps' raw inputs (senses, action, dneeds)
+and the `GRU`'s own tape; every time the window fills, `_learn_window`
+runs `_window_grads` (a pure gradient pass: replay the window's forward
+pass from scratch under the current parameters, then backward once, no
+optimiser step) followed by one optimiser step, and clears both the
+window and the GRU's tape, so a life of any length uses bounded memory.
+`_window_grads` is also what the gradient-check test calls directly, so
+the checked routing is exactly the shipped one, at the production window
+length. The very last step of a window has no target yet (its target is
+the first observation of the *next* window) and is dropped at the window
+boundary rather than carried over -- a small, intentional edge loss
+standard to windowed truncated BPTT.
 
 No normalising by a variance anywhere in this file (Review Focus 3): a
 sense that never changes cannot produce a division by zero, because there
@@ -157,8 +162,15 @@ class Encoder:
 
         # Truncated-BPTT window bookkeeping (Review Focus 4): bounded to
         # cfg.bptt entries, cleared on every training pass together with
-        # the GRU's own tape.
+        # the GRU's own tape. Each entry stores only the raw per-step
+        # inputs (senses, action, dneeds), not any derived forward value,
+        # so `_window_grads` can replay the forward pass from scratch
+        # under the *current* parameters every time it is called -- this
+        # is what makes it safe to call repeatedly under a gradient check
+        # that perturbs a parameter between calls (a stale cached forward
+        # value would silently ignore the perturbation).
         self._window: list[dict] = []
+        self._window_h0: np.ndarray | None = None
         self.last_loss: float | None = None
 
         # Lazily built optimisers: one shared across this Encoder's own
@@ -181,59 +193,85 @@ class Encoder:
         prev_action: int | None,
         dneeds: np.ndarray,
         h: np.ndarray,
+        *,
+        _auto_train: bool = True,
     ) -> np.ndarray:
         """Advance the recurrent code by one real step and return `h_new`.
 
-        Internally appends this step to the current truncated-BPTT window
-        and, once the window reaches `cfg.bptt` entries, runs one backward
-        pass and an optimiser step over it (updating `adapter.inp`,
-        `adapter.act_emb`, `self.gru` and `self.decoder`), then clears the
-        window and the GRU's tape. `self.last_loss` holds the most recent
-        window's average decoder loss, or `None` before the first window
+        Internally appends this step's raw inputs to the current
+        truncated-BPTT window and, once the window reaches `cfg.bptt`
+        entries, runs `_learn_window` (one gradient pass plus one
+        optimiser step, updating `adapter.inp`, `adapter.act_emb`,
+        `self.gru` and `self.decoder`), then clears the window and the
+        GRU's tape. `self.last_loss` holds the most recent window's
+        average decoder loss, or `None` before the first window
         completes.
+
+        `_auto_train` is keyword-only, defaults to `True` (unchanged
+        production behaviour), and exists only so tests (the gradient
+        check in particular) can build a full `cfg.bptt`-length window
+        without the automatic training pass consuming it before the test
+        gets to call `_window_grads` itself.
         """
 
         senses = np.asarray(senses, dtype=np.float64)
         dneeds = np.asarray(dneeds, dtype=np.float64)
+        h = np.asarray(h, dtype=np.float64)
+
+        if not self._window:
+            self._window_h0 = h.copy()
 
         adapted = adapter.inp.forward(senses)
         act = adapter.action_embedding(prev_action)
         x = np.concatenate([adapted, act, dneeds])
-        h = np.asarray(h, dtype=np.float64)
         h_new = self.gru.step(x, h)
 
-        # The decoder predicts the *next* observation from the state
-        # *after* incorporating this step's senses (h_new), not from the
-        # state that preceded this step -- h_new is "the situation now,
-        # having just seen senses", which is what should let the decoder
-        # anticipate what comes next.
         self._window.append(
             {
                 "senses": senses.copy(),
                 "action": prev_action,
-                "h": h_new,
-                "target_obs": None,
+                "dneeds": dneeds.copy(),
             }
         )
-        if len(self._window) >= 2:
-            self._window[-2]["target_obs"] = np.concatenate([senses, dneeds])
 
-        if len(self._window) >= self.cfg.bptt:
+        if _auto_train and len(self._window) >= self.cfg.bptt:
             self.last_loss = self._learn_window(adapter)
 
         return h_new
 
-    def _learn_window(self, adapter: Adapter) -> float:
+    def _window_grads(self, adapter: Adapter) -> float:
+        """The pure gradient pass over the stored window: zero every
+        module's grads, replay the window's forward pass from
+        `self._window_h0` under the *current* parameters (so this is safe
+        to call repeatedly under a gradient check that perturbs a
+        parameter between calls), backward once, and fill `.grads` on
+        `self.gru`, `self.decoder`, `adapter.inp` and `adapter`'s
+        `act_emb`. No optimiser step, no parameter mutation -- `_learn_window`
+        adds those. Returns the window's mean decoder loss.
+        """
+
         window = self._window
 
         self.gru.zero_grad()
         self.decoder.zero_grad()
         adapter.zero_grad()
+        self.gru.clear_tape()
+
+        h = self._window_h0
+        hs: list[np.ndarray] = []
+        for entry in window:
+            adapted = adapter.inp.forward(entry["senses"])
+            act = adapter.action_embedding(entry["action"])
+            x = np.concatenate([adapted, act, entry["dneeds"]])
+            h = self.gru.step(x, h)
+            hs.append(h)
 
         dh_list: list[np.ndarray] = []
         losses: list[float] = []
-        for entry in window:
-            if entry["target_obs"] is None:
+        n = len(window)
+        n_valid = n - 1  # every entry has a target except the last one
+        for i in range(n):
+            if i + 1 >= n:
                 # The last entry in a window: its target is the first
                 # observation of the next window, which hasn't happened
                 # yet. No decoder gradient at this step; the GRU still
@@ -241,10 +279,18 @@ class Encoder:
                 # (none, here, since this is the latest step in the tape).
                 dh_list.append(np.zeros(self.cfg.d_z, dtype=np.float64))
                 continue
-            pred = self.decoder.forward(entry["h"])
-            diff = pred - entry["target_obs"]
+            target = np.concatenate([window[i + 1]["senses"], window[i + 1]["dneeds"]])
+            pred = self.decoder.forward(hs[i])
+            diff = pred - target
             losses.append(float(np.dot(diff, diff)) / diff.size)
-            d_pred = (2.0 / diff.size) * diff
+            # The returned loss is the *mean* over `n_valid` entries'
+            # per-entry losses (just below), so the gradient fed backward
+            # here must be of that mean, not of a single entry's own loss
+            # or of their sum -- divide by `n_valid` too, or `_window_grads`
+            # would return `mean(losses)` while actually backpropagating
+            # the gradient of `sum(losses)` (exactly `n_valid` times too
+            # large; caught by `test_encoder_window_gradcheck`).
+            d_pred = (2.0 / (diff.size * n_valid)) * diff
             dh_list.append(self.decoder.backward(d_pred))
 
         dx_list = self.gru.backward_through_time(dh_list)
@@ -260,13 +306,19 @@ class Encoder:
             if entry["action"] is not None:
                 adapter.grads["act_emb"][entry["action"]] += d_act
 
+        return float(np.mean(losses)) if losses else 0.0
+
+    def _learn_window(self, adapter: Adapter) -> float:
+        loss = self._window_grads(adapter)
+
         self._core_opt().step()
         self._adapter_opt(adapter).step()
 
         self._window = []
+        self._window_h0 = None
         self.gru.clear_tape()
 
-        return float(np.mean(losses)) if losses else 0.0
+        return loss
 
     def _core_opt(self) -> Adam:
         if self._opt is None:

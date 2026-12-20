@@ -1,12 +1,11 @@
 """Tests for the adapter and recurrent encoder with a slow reference copy
 (portable/core/encoder.py, plan Task 4).
 
-Four tests named in the brief, plus two extra sanity tests in the style of
-Task 3's `test_nn.py` ("zero_grad", "n_params"): `test_update_slow_rejects_bad_rate`
-style guards aren't needed here, but a gradient check of the hand-wired
-dx -> (adapter.inp, adapter.act_emb) distribution inside `Encoder._learn_window`
-is worth having, since that wiring (unlike `nn.py`'s primitives) is new
-code in this task, not just reused, checked primitives.
+Four tests named in the brief, plus three extra: a gradient check of the
+shipped `Encoder._window_grads` pass (the one piece of new gradient-plumbing
+code in this task; everything else reuses `nn.py`'s already gradient-checked
+primitives), and a noise-safety test (Review Focus 3's "pure noise" half,
+`test_constant_sense_is_safe` above being the "never changes" half).
 """
 
 import numpy as np
@@ -14,7 +13,17 @@ import numpy as np
 from portable.config import Config
 from portable.core.encoder import Adapter, Encoder
 
-EPS = 1e-6
+# Central-difference step for the composite window gradient check
+# (`test_encoder_window_gradcheck`) only. 1e-6 (as nn.py's own test_nn.py
+# uses, where every check is on a single primitive in isolation) leaves
+# some chained-through-16-GRU-steps entries with floating-point roundoff
+# comparable to the entry's own tiny (~1e-7) analytic magnitude, pushing
+# a couple of entries just over a 1e-5 relative-error gate; 1e-4 clears
+# every entry with margin to spare (empirically, worst observed rel_err
+# ~2.6e-6 across gru/inp/act_emb/decoder at this EPS, vs ~1.6e-5 at
+# 1e-6) without weakening the 1e-5 gate itself (controller ruling R5:
+# make the check well-conditioned, not the tolerance looser).
+EPS = 1e-4
 
 
 def _rel_err(a: float, n: float) -> float:
@@ -152,12 +161,21 @@ def test_learns_to_predict_alternation():
 
 
 def test_encoder_window_gradcheck():
-    """Gradient-checks the hand-wired distribution of the GRU's
-    `backward_through_time` output into the adapter's `inp` and `act_emb`
-    gradients, and the decoder's gradient into the GRU, against central
-    differences of the window's total decoder loss -- the one piece of new
-    gradient-plumbing code in this task (the rest reuses `nn.py`'s already
-    gradient-checked primitives).
+    """Gradient-checks the *shipped* `Encoder._window_grads` pass itself
+    (not a hand-rolled mimic of it) against central differences of its own
+    returned loss, at the production window length (`cfg.bptt`): the
+    decoder forward/backward, the GRU's `backward_through_time`, and the
+    dx -> (adapter.inp, adapter.act_emb) routing are all exercised exactly
+    as `_learn_window` (and so `step`) uses them in production, so a
+    regression inside `_window_grads` itself would be caught here (R6).
+
+    `_window_grads` replays its window's forward pass from scratch on
+    every call under whatever parameters are live at the time (needed so
+    it stays correct under the fast training loop's windowing, see the
+    module docstring) -- which also makes it directly usable as the
+    "loss as a function of a live parameter array" central differences
+    need: perturb one scalar, call `_window_grads` again, read the new
+    loss off its return value.
     """
 
     cfg = Config()
@@ -167,124 +185,110 @@ def test_encoder_window_gradcheck():
     adapter = Adapter(n_senses, n_actions, cfg, rng)
     encoder = Encoder(n_senses, n_needs, cfg, rng)
 
-    senses_seq = [rng.standard_normal(n_senses) for _ in range(cfg.bptt + 1)]
-    actions_seq = [None] + [int(rng.integers(n_actions)) for _ in range(cfg.bptt)]
-    dneeds_seq = [rng.standard_normal(n_needs) * 0.1 for _ in range(cfg.bptt + 1)]
+    h0 = rng.standard_normal(cfg.d_z) * 0.1
+    senses_seq = [rng.standard_normal(n_senses) for _ in range(cfg.bptt)]
+    actions_seq = [None] + [int(rng.integers(n_actions)) for _ in range(cfg.bptt - 1)]
+    dneeds_seq = [rng.standard_normal(n_needs) * 0.1 for _ in range(cfg.bptt)]
 
-    # Build the window exactly as `Encoder._learn_window` does internally,
-    # but drive it by hand so the loss is a pure function of the live
-    # parameter arrays (required for central differences to perturb them
-    # in place and re-read the same loss).
-    def run_window_loss():
-        h = np.zeros(cfg.d_z)
-        window = []
-        for t in range(cfg.bptt + 1):
-            adapted = adapter.inp.forward(senses_seq[t])
-            act = adapter.action_embedding(actions_seq[t])
-            x = np.concatenate([adapted, act, dneeds_seq[t]])
-            h_new = encoder.gru.step(x, h)
-            window.append(
-                {
-                    "senses": senses_seq[t],
-                    "action": actions_seq[t],
-                    "h": h_new,
-                    "target_obs": None,
-                }
-            )
-            if len(window) >= 2:
-                window[-2]["target_obs"] = np.concatenate(
-                    [senses_seq[t], dneeds_seq[t]]
-                )
-            h = h_new
-        total = 0.0
-        for entry in window:
-            if entry["target_obs"] is None:
-                continue
-            pred = encoder.decoder.forward(entry["h"])
-            diff = pred - entry["target_obs"]
-            total += float(np.dot(diff, diff)) / diff.size
-        return total
+    h = h0
+    for t in range(cfg.bptt):
+        h = encoder.step(
+            adapter, senses_seq[t], actions_seq[t], dneeds_seq[t], h, _auto_train=False
+        )
+    assert len(encoder._window) == cfg.bptt, "window should hold exactly cfg.bptt entries"
 
-    encoder.gru.clear_tape()
-    adapter.zero_grad()
-    encoder.gru.zero_grad()
-    encoder.decoder.zero_grad()
-    loss0 = run_window_loss()
+    def loss_now() -> float:
+        return encoder._window_grads(adapter)
+
+    loss0 = loss_now()
     assert np.isfinite(loss0)
 
-    # Now reproduce the analytic gradients the same way `_learn_window`
-    # computes them, rebuilding the forward tape and backpropagating once.
-    window = []
-    h = np.zeros(cfg.d_z)
-    adapter.zero_grad()
-    encoder.gru.zero_grad()
-    encoder.decoder.zero_grad()
-    encoder.gru.clear_tape()
-    for t in range(cfg.bptt + 1):
-        adapted = adapter.inp.forward(senses_seq[t])
-        act = adapter.action_embedding(actions_seq[t])
-        x = np.concatenate([adapted, act, dneeds_seq[t]])
-        h_new = encoder.gru.step(x, h)
-        window.append(
-            {"senses": senses_seq[t], "action": actions_seq[t], "h": h_new, "target_obs": None}
-        )
-        if len(window) >= 2:
-            window[-2]["target_obs"] = np.concatenate([senses_seq[t], dneeds_seq[t]])
-        h = h_new
-
-    dh_list = []
-    for entry in window:
-        if entry["target_obs"] is None:
-            dh_list.append(np.zeros(cfg.d_z))
-            continue
-        pred = encoder.decoder.forward(entry["h"])
-        diff = pred - entry["target_obs"]
-        d_pred = (2.0 / diff.size) * diff
-        dh = encoder.decoder.backward(d_pred)
-        dh_list.append(dh)
-
-    dx_list = encoder.gru.backward_through_time(dh_list)
-    d_in, d_a = cfg.d_in, cfg.d_a
-    for entry, dx in zip(window, dx_list):
-        d_sense = dx[:d_in]
-        d_act = dx[d_in : d_in + d_a]
-        adapter.inp.forward(entry["senses"])
-        adapter.inp.backward(d_sense)
-        if entry["action"] is not None:
-            adapter.grads["act_emb"][entry["action"]] += d_act
-
-    def numeric_grad(arr):
+    def numeric_grad(arr: np.ndarray) -> np.ndarray:
         grad = np.zeros_like(arr, dtype=np.float64)
         it = np.nditer(arr, flags=["multi_index"])
         for _ in it:
             idx = it.multi_index
             orig = arr[idx]
             arr[idx] = orig + EPS
-            f_plus = run_window_loss()
+            f_plus = loss_now()
             arr[idx] = orig - EPS
-            f_minus = run_window_loss()
+            f_minus = loss_now()
             arr[idx] = orig
             grad[idx] = (f_plus - f_minus) / (2 * EPS)
         return grad
 
-    def check(analytic, numeric, label):
-        # A looser bound than nn.py's own 1e-5 (test_nn.py): this checks a
-        # composite of several already gradient-checked primitives chained
-        # together, through a GRU window deep enough that some entries'
-        # analytic gradients are tiny (~1e-6), where central-difference
-        # floating-point noise at EPS=1e-6 is a larger share of the value.
+    def check(analytic: np.ndarray, numeric: np.ndarray, label: str) -> None:
         for a, n in zip(np.asarray(analytic).ravel(), np.asarray(numeric).ravel()):
-            err = _rel_err(float(a), float(n))
-            assert err < 1e-3, f"{label}: analytic={a} numeric={n} rel_err={err}"
+            a, n = float(a), float(n)
+            if abs(a) < 1e-8 and abs(n) < 1e-8:
+                # Both negligible: central-difference floating-point noise
+                # (controller ruling R5's absolute floor), not a real
+                # entry to check.
+                continue
+            err = _rel_err(a, n)
+            assert err < 1e-5, f"{label}: analytic={a} numeric={n} rel_err={err}"
 
-    check(adapter.inp.grads["W"], numeric_grad(adapter.inp.params["W"]), "inp.W")
-    check(adapter.inp.grads["b"], numeric_grad(adapter.inp.params["b"]), "inp.b")
-    check(adapter.grads["act_emb"], numeric_grad(adapter.act_emb), "act_emb")
+    # Every `numeric_grad` call above restores each scalar it perturbs
+    # before returning, so by now every parameter array is back to its
+    # original value; one more `_window_grads` call gives the matching
+    # analytic baseline to compare against. The `.grads` arrays are
+    # mutated *in place* by every later `_window_grads` call (including
+    # the ones inside `numeric_grad` below), so each analytic gradient
+    # must be snapshotted with `.copy()` right now -- passing the live
+    # array by reference into `check(...)` would read back whatever the
+    # most recent `numeric_grad` call left behind, not this baseline.
+    loss_now()
+    analytic_inp_w = adapter.inp.grads["W"].copy()
+    analytic_inp_b = adapter.inp.grads["b"].copy()
+    analytic_act_emb = adapter.grads["act_emb"].copy()
+    analytic_gru = {k: v.copy() for k, v in encoder.gru.grads.items()}
+    analytic_decoder = {k: v.copy() for k, v in encoder.decoder.grads.items()}
+
+    check(analytic_inp_w, numeric_grad(adapter.inp.params["W"]), "inp.W")
+    check(analytic_inp_b, numeric_grad(adapter.inp.params["b"]), "inp.b")
+    check(analytic_act_emb, numeric_grad(adapter.act_emb), "act_emb")
     for name in encoder.gru.params:
-        check(encoder.gru.grads[name], numeric_grad(encoder.gru.params[name]), f"gru.{name}")
+        check(analytic_gru[name], numeric_grad(encoder.gru.params[name]), f"gru.{name}")
     for name in encoder.decoder.params:
         check(
-            encoder.decoder.grads[name],
+            analytic_decoder[name],
             numeric_grad(encoder.decoder.params[name]),
             f"decoder.{name}",
         )
+
+
+def test_noise_sense_is_safe():
+    """Pure random-noise senses for a few hundred steps with learning on:
+    `h`, the loss and every parameter stay finite (Review Focus 3's
+    "pure noise" half; `test_constant_sense_is_safe` above covers the
+    "never changes" half). Learning progress staying near 0 for noise is
+    `progress.py`'s job (Task 7), not this task's -- here only
+    numerical safety is checked.
+    """
+
+    cfg = Config()
+    rng = np.random.default_rng(5)
+    n_senses, n_actions, n_needs = 3, 2, 2
+
+    adapter = Adapter(n_senses, n_actions, cfg, rng)
+    encoder = Encoder(n_senses, n_needs, cfg, rng)
+
+    h = np.zeros(cfg.d_z)
+    prev_action = None
+
+    for t in range(500):
+        senses = rng.standard_normal(n_senses)
+        dneeds = rng.standard_normal(n_needs) * 0.1
+        h = encoder.step(adapter, senses, prev_action, dneeds, h)
+        assert np.all(np.isfinite(h)), f"h not finite at step {t}"
+        prev_action = int(rng.integers(n_actions))
+
+        if encoder.last_loss is not None:
+            assert np.isfinite(encoder.last_loss), f"loss not finite at step {t}"
+
+    for arr in encoder.gru.params.values():
+        assert np.all(np.isfinite(arr))
+    for arr in encoder.decoder.params.values():
+        assert np.all(np.isfinite(arr))
+    for arr in adapter.params.values():
+        assert np.all(np.isfinite(arr))
