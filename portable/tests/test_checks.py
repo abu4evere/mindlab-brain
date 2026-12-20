@@ -52,8 +52,10 @@ import portable.checks as checks_mod
 from portable.agent import Agent
 from portable.body import check_obs
 from portable.checks import (
+    _SHAM_TAG,
     _life_seed,
     _mean_across_seeds,
+    _run_curiosity_arm,
     check_curiosity,
     check_noise,
     check_scramble,
@@ -472,3 +474,142 @@ def test_check_curiosity_writes_out(tmp_path):
     assert out.exists()
     on_disk = json.loads(out.read_text())
     assert on_disk == result
+
+
+def _assert_bit_equal_state(label: str, a, b) -> None:
+    if isinstance(a, np.ndarray):
+        assert isinstance(b, np.ndarray), f"{label}: type mismatch {type(a)} vs {type(b)}"
+        assert np.array_equal(a, b), f"{label}: array values differ"
+    elif isinstance(a, dict):
+        assert isinstance(b, dict) and set(a.keys()) == set(b.keys()), f"{label}: dict keys differ"
+        for k in a:
+            _assert_bit_equal_state(f"{label}[{k!r}]", a[k], b[k])
+    elif isinstance(a, (list, tuple)):
+        assert isinstance(b, (list, tuple)) and len(a) == len(b), f"{label}: seq len differs"
+        for i, (xa, xb) in enumerate(zip(a, b)):
+            _assert_bit_equal_state(f"{label}[{i}]", xa, xb)
+    elif isinstance(a, float):
+        if math.isnan(a) and math.isnan(b):
+            return
+        assert a == b, f"{label}: {a!r} != {b!r}"
+    else:
+        assert a == b, f"{label}: {a!r} != {b!r}"
+
+
+def _assert_opt_equal(label: str, opt_a, opt_b) -> None:
+    if opt_a is None or opt_b is None:
+        assert opt_a is opt_b, f"{label}: one optimizer is None"
+        return
+    assert opt_a.t == opt_b.t, f"{label}.t: {opt_a.t} != {opt_b.t}"
+    _assert_bit_equal_state(f"{label}._m", opt_a._m, opt_b._m)
+    _assert_bit_equal_state(f"{label}._v", opt_a._v, opt_b._v)
+
+
+def test_matched_probes_zero_side_effects():
+    """With probes on vs off, the same seeds must produce bit-for-bit
+    identical actions, metrics, RNG state, weights, optimizer states, and
+    LearningProgress values in both REAL and SHAM."""
+
+    metric_keys = (
+        "steps",
+        "survived",
+        "felt_mean",
+        "meals",
+        "model_err",
+        "lp_sum",
+        "lp_mean",
+        "lp_pos_steps",
+        "lp_pos_frac",
+        "lp_quarters",
+        "decisions_changed",
+        "decisions_changed_frac",
+        "visits_per_button",
+        "buttons_tried",
+        "distinct_signal_keys",
+        "max_felt",
+        "actions",
+    )
+
+    for seed in (1, 2):
+        for arm in ("real", "sham"):
+            agent_off = Agent(Config(), np.random.default_rng(seed))
+            agent_on = Agent(Config(), np.random.default_rng(seed))
+            if arm == "real":
+                body_off = ButtonWorld()
+                body_on = ButtonWorld()
+            else:
+                body_off = sham_body(ButtonWorld(), np.random.default_rng([seed, _SHAM_TAG]))
+                body_on = sham_body(ButtonWorld(), np.random.default_rng([seed, _SHAM_TAG]))
+
+            res_off = _run_curiosity_arm(
+                agent_off, body_off, seed, lives=2, max_steps=250, record_probes=False, record_actions=True
+            )
+            res_on = _run_curiosity_arm(
+                agent_on, body_on, seed, lives=2, max_steps=250, record_probes=True, record_actions=True
+            )
+
+            for k, (l_off, l_on) in enumerate(zip(res_off["lives"], res_on["lives"])):
+                for mk in metric_keys:
+                    _assert_bit_equal_state(f"seed={seed} {arm} life={k} {mk}", l_off[mk], l_on[mk])
+
+            if arm == "real":
+                total_steps = sum(l["steps"] for l in res_on["lives"])
+                total_lp = sum(l["lp_sum"] for l in res_on["lives"])
+                nat_steps = sum(
+                    rv["visits"]
+                    for l in res_on["lives"]
+                    for rv in l["role_natural_visits"].values()
+                )
+                nat_lp = sum(
+                    rv["lp_sum"]
+                    for l in res_on["lives"]
+                    for rv in l["role_natural_visits"].values()
+                )
+                assert nat_steps == total_steps
+                assert nat_lp == pytest.approx(total_lp)
+                for l in res_on["lives"]:
+                    if l["steps"] >= 100:
+                        probe_steps = [p["step"] for p in l["matched_probes"]]
+                        assert 1 in probe_steps and 100 in probe_steps
+
+            _assert_bit_equal_state(
+                f"seed={seed} {arm} rng",
+                agent_off.rng.bit_generator.state,
+                agent_on.rng.bit_generator.state,
+            )
+            for attr in ("h", "h_slow", "z", "prev_action", "prev_needs", "region", "last_err_m", "last_lp_sig", "last_z_after"):
+                _assert_bit_equal_state(f"seed={seed} {arm} {attr}", getattr(agent_off, attr), getattr(agent_on, attr))
+
+            _assert_bit_equal_state(f"seed={seed} {arm} gru", agent_off.encoder.gru.params, agent_on.encoder.gru.params)
+            _assert_bit_equal_state(f"seed={seed} {arm} slow_gru", agent_off.encoder.slow["gru"], agent_on.encoder.slow["gru"])
+            _assert_bit_equal_state(f"seed={seed} {arm} model", agent_off.model.params, agent_on.model.params)
+            _assert_bit_equal_state(f"seed={seed} {arm} value", agent_off.value.params, agent_on.value.params)
+            _assert_opt_equal(f"seed={seed} {arm} enc_opt", agent_off.encoder._opt, agent_on.encoder._opt)
+            _assert_opt_equal(f"seed={seed} {arm} model_opt", agent_off.model.opt, agent_on.model.opt)
+            _assert_opt_equal(f"seed={seed} {arm} value_opt", agent_off.value.opt, agent_on.value.opt)
+
+            b_off = agent_off._bundles[agent_off._attached_id]
+            b_on = agent_on._bundles[agent_on._attached_id]
+            _assert_bit_equal_state(f"seed={seed} {arm} adapter", b_off.adapter.params, b_on.adapter.params)
+            _assert_bit_equal_state(f"seed={seed} {arm} slow_inp", b_off.adapter.slow_inp, b_on.adapter.slow_inp)
+            _assert_bit_equal_state(f"seed={seed} {arm} head", b_off.head.params, b_on.head.params)
+            _assert_bit_equal_state(f"seed={seed} {arm} reliability", b_off.head._reliability, b_on.head._reliability)
+            _assert_bit_equal_state(f"seed={seed} {arm} heads.action", b_off.heads.action.params, b_on.heads.action.params)
+            _assert_bit_equal_state(f"seed={seed} {arm} heads.blind", b_off.heads.blind.params, b_on.heads.blind.params)
+            _assert_opt_equal(f"seed={seed} {arm} head_opt", b_off.head.opt, b_on.head.opt)
+            _assert_opt_equal(f"seed={seed} {arm} heads_opt_a", b_off.heads._opt_action, b_on.heads._opt_action)
+            _assert_opt_equal(f"seed={seed} {arm} heads_opt_b", b_off.heads._opt_blind, b_on.heads._opt_blind)
+
+            lp_off, lp_on = b_off.lp, b_on.lp
+            _assert_bit_equal_state(f"seed={seed} {arm} lp.protos", lp_off._protos, lp_on._protos)
+            _assert_bit_equal_state(f"seed={seed} {arm} lp.visits", lp_off._visits, lp_on._visits)
+            _assert_bit_equal_state(f"seed={seed} {arm} lp.last_signal", lp_off._last_signal, lp_on._last_signal)
+            _assert_bit_equal_state(f"seed={seed} {arm} lp.max_felt", lp_off.max_felt, lp_on.max_felt)
+            _assert_bit_equal_state(f"seed={seed} {arm} lp.blocks", lp_off._blocks, lp_on._blocks)
+            assert set(lp_off._history.keys()) == set(lp_on._history.keys())
+            for hk in lp_off._history:
+                _assert_bit_equal_state(
+                    f"seed={seed} {arm} lp.history[{hk!r}]",
+                    list(lp_off._history[hk]),
+                    list(lp_on._history[hk]),
+                )

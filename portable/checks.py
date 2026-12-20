@@ -45,6 +45,7 @@ import numpy as np
 from portable.agent import Agent, _ModelView
 from portable.body import Body, Obs, check_obs, felt
 from portable.config import Config
+from portable.core.heads import explained
 from portable.core.imagine import plan
 from portable.run import run_life
 from portable.worlds.buttons import ButtonWorld
@@ -489,12 +490,64 @@ def _zero_lp_bonus(a: int) -> float:
     return 0.0
 
 
+def _predict_action_head_pure(action_head, z: np.ndarray, a_emb: np.ndarray) -> np.ndarray:
+    """Pure forward of `ProgressHeads.action` using `.params` directly
+    without mutating `_cache` or any sub-layer's `_x`.
+    """
+
+    p = action_head.params
+    z_lin = z @ p["lin_z.W"] + p["lin_z.b"]
+    a_lin = a_emb @ p["lin_a.W"] + p["lin_a.b"]
+    f = z_lin * a_lin
+    o1 = f @ p["lin_o.W"] + p["lin_o.b"]
+    o2 = np.concatenate([z, a_emb]) @ p["lin_s.W"] + p["lin_s.b"]
+    return o1 + o2
+
+
+def _new_switch_tracker() -> dict:
+    return {
+        "visits": 0,
+        "w_init": {"count": 0, "e_lamps_sum": 0.0, "lp_sig_sum": 0.0, "lp_bonus_sum": 0.0},
+        "w_early": {"count": 0, "e_lamps_sum": 0.0, "lp_sig_sum": 0.0, "lp_bonus_sum": 0.0},
+        "w_late_1": {"count": 0, "e_lamps_sum": 0.0, "lp_sig_sum": 0.0, "lp_bonus_sum": 0.0},
+        "w_late_2": {"count": 0, "e_lamps_sum": 0.0, "lp_sig_sum": 0.0, "lp_bonus_sum": 0.0},
+    }
+
+
+def _update_switch_tracker(
+    tracker: dict, v: int, e_lamps: float, lp_sig: float, lp_bonus_val: float
+) -> None:
+    if 1 <= v <= 20:
+        w = tracker["w_init"]
+    elif 41 <= v <= 120:
+        w = tracker["w_early"]
+    elif 161 <= v <= 180:
+        w = tracker["w_late_1"]
+    elif 181 <= v <= 200:
+        w = tracker["w_late_2"]
+    else:
+        return
+    w["count"] += 1
+    w["e_lamps_sum"] += e_lamps
+    w["lp_sig_sum"] += lp_sig
+    w["lp_bonus_sum"] += lp_bonus_val
+
+
 def _run_curiosity_arm(
-    agent: Agent, body: Body, agent_seed: int, lives: int, max_steps: int | None
+    agent: Agent,
+    body: Body,
+    agent_seed: int,
+    lives: int,
+    max_steps: int | None,
+    *,
+    record_probes: bool = False,
+    record_actions: bool = False,
 ) -> dict:
     """Run `lives` lives of `body` with `agent`, mirroring `run_life`
     while recording per-step curiosity metrics and a pure shadow re-plan
-    with zero `lp_bonus` (ruling R1 of plan v1.1).
+    with zero `lp_bonus` (ruling R1 of plan v1.1). When `record_probes` is
+    True on a `ButtonWorld`, also records read-only A4 per-switch window
+    stats, A5 matched snapshot probes, and descriptive per-role visits.
     """
 
     global_step = 0
@@ -510,6 +563,29 @@ def _run_curiosity_arm(
         agent.attach(body)
         obs = check_obs(body.reset(_life_seed(agent_seed, k)), body)
 
+        probe_active = bool(record_probes and isinstance(body, ButtonWorld))
+        if probe_active:
+            roles = list(body.roles)
+            lamp_of = [int(x) for x in body.lamp_of]
+            enabling_lamp = int(body.enabling_lamp)
+            switch_mastery = {
+                str(b): _new_switch_tracker()
+                for b, r in enumerate(roles)
+                if r == "switch"
+            }
+            matched_probes: list[dict] = []
+            role_natural_visits = {
+                r: {
+                    "visits": 0,
+                    "lp_sum": 0.0,
+                    "lp_pos_steps": 0,
+                    "decisions_changed": 0,
+                    "late_visits": 0,
+                    "late_lp_sum": 0.0,
+                }
+                for r in ("switch", "feeder", "noise", "nothing")
+            }
+
         steps = 0
         felt_sum = 0.0
         meals = 0
@@ -518,6 +594,7 @@ def _run_curiosity_arm(
         lp_sum = 0.0
         lp_pos_steps = 0
         lp_steps: list[float] = []
+        actions_list: list[int] = []
         decisions_changed = 0
         visits_per_button = [0] * body.n_actions
         life_signal_keys: set[tuple[int, int]] = set()
@@ -527,6 +604,8 @@ def _run_curiosity_arm(
         while max_steps is None or steps < max_steps:
             rng_state = copy.deepcopy(agent.rng.bit_generator.state)
             a = agent.act(obs)
+            if record_actions:
+                actions_list.append(int(a))
 
             bundle = agent._bundles[agent._attached_id]
             adapter = bundle.adapter
@@ -543,10 +622,72 @@ def _run_curiosity_arm(
                 agent.cfg,
                 shadow_rng,
             )
-            if int(shadow_a) != a:
+            flipped_here = int(shadow_a) != a
+            if flipped_here:
                 decisions_changed += 1
 
+            step_1based = steps + 1
+            if probe_active and (step_1based == 1 or step_1based % 100 == 0):
+                heads_copy = copy.deepcopy(bundle.heads)
+                z_copy = agent.z.copy()
+                act_emb_copy = adapter.act_emb.copy()
+                obs_senses = np.asarray(obs.senses, dtype=np.float64).copy()
+                obs_needs = np.asarray(obs.needs, dtype=np.float64).copy()
+                enabling_lamp_on = bool(obs_senses[enabling_lamp] == 1.0)
+                n_s = body.n_senses
+                btn_rows = []
+                for b in range(body.n_actions):
+                    body_copy = copy.deepcopy(body)
+                    obs_b = body_copy.step(b)
+                    senses_b = np.asarray(obs_b.senses, dtype=np.float64)
+                    dneeds_b = np.asarray(obs_b.needs, dtype=np.float64) - obs_needs
+                    target_b = np.concatenate([senses_b, dneeds_b])
+                    out_a = heads_copy.action.forward(z_copy, act_emb_copy[b])
+                    out_b = heads_copy.blind.forward(z_copy)
+                    diff_a = out_a - target_b
+                    diff_b = out_b - target_b
+                    e_a = float(np.dot(diff_a, diff_a)) / diff_a.size
+                    e_b = float(np.dot(diff_b, diff_b)) / diff_b.size
+                    diff_al = out_a[:n_s] - senses_b
+                    diff_bl = out_b[:n_s] - senses_b
+                    e_al = float(np.dot(diff_al, diff_al)) / n_s
+                    e_bl = float(np.dot(diff_bl, diff_bl)) / n_s
+                    lamp_diff = np.abs(senses_b - obs_senses) > 0.5
+                    btn_rows.append(
+                        {
+                            "button": b,
+                            "role": roles[b],
+                            "e_action": e_a,
+                            "e_blind": e_b,
+                            "e_action_lamps": e_al,
+                            "e_blind_lamps": e_bl,
+                            "explained_full": explained(e_a, e_b),
+                            "explained_lamps": explained(e_al, e_bl),
+                            "n_lamps_flipped": int(np.sum(lamp_diff)),
+                            "flipped_lamps": [int(idx) for idx in np.where(lamp_diff)[0]],
+                        }
+                    )
+                matched_probes.append(
+                    {
+                        "step": step_1based,
+                        "enabling_lamp_on": enabling_lamp_on,
+                        "buttons": btn_rows,
+                    }
+                )
+
             obs2 = check_obs(body.step(a), body)
+
+            if probe_active:
+                pre_lp_bonus = (
+                    float(bundle.lp.bonus(agent.region, a)) if agent.region is not None else 0.0
+                )
+                if roles[a] == "switch":
+                    pred_a = _predict_action_head_pure(
+                        bundle.heads.action, agent.z, adapter.act_emb[a]
+                    )
+                    diff_l = pred_a[: body.n_senses] - np.asarray(obs2.senses, dtype=np.float64)
+                    pre_e_lamps = float(np.dot(diff_l, diff_l)) / body.n_senses
+
             agent.learn(obs, a, obs2)
 
             lp_sig = float(agent.last_lp_sig)
@@ -561,6 +702,23 @@ def _run_curiosity_arm(
             lp_steps.append(lp_sig)
             err_sum += err_m
             err_n += 1
+
+            if probe_active:
+                role_a = roles[a]
+                if role_a == "switch":
+                    tr = switch_mastery[str(a)]
+                    tr["visits"] += 1
+                    _update_switch_tracker(tr, tr["visits"], pre_e_lamps, lp_sig, pre_lp_bonus)
+                rv = role_natural_visits[role_a]
+                rv["visits"] += 1
+                rv["lp_sum"] += lp_sig
+                if lp_sig > 0.0:
+                    rv["lp_pos_steps"] += 1
+                if flipped_here:
+                    rv["decisions_changed"] += 1
+                if step_1based >= 1000:
+                    rv["late_visits"] += 1
+                    rv["late_lp_sum"] += lp_sig
 
             if region is not None:
                 key = (region, a)
@@ -600,26 +758,34 @@ def _run_curiosity_arm(
         )
 
         bundle = agent._bundles[agent._attached_id]
-        per_life_records.append(
-            {
-                "steps": steps,
-                "survived": survived,
-                "felt_mean": felt_mean,
-                "meals": meals,
-                "model_err": model_err,
-                "lp_sum": float(lp_sum),
-                "lp_mean": lp_mean,
-                "lp_pos_steps": lp_pos_steps,
-                "lp_pos_frac": lp_pos_frac,
-                "lp_quarters": lp_quarters,
-                "decisions_changed": decisions_changed,
-                "decisions_changed_frac": decisions_changed_frac,
-                "visits_per_button": visits_per_button,
-                "buttons_tried": sum(1 for v in visits_per_button if v > 0),
-                "distinct_signal_keys": len(life_signal_keys),
-                "max_felt": float(bundle.lp.max_felt),
-            }
-        )
+        life_rec = {
+            "steps": steps,
+            "survived": survived,
+            "felt_mean": felt_mean,
+            "meals": meals,
+            "model_err": model_err,
+            "lp_sum": float(lp_sum),
+            "lp_mean": lp_mean,
+            "lp_pos_steps": lp_pos_steps,
+            "lp_pos_frac": lp_pos_frac,
+            "lp_quarters": lp_quarters,
+            "decisions_changed": decisions_changed,
+            "decisions_changed_frac": decisions_changed_frac,
+            "visits_per_button": visits_per_button,
+            "buttons_tried": sum(1 for v in visits_per_button if v > 0),
+            "distinct_signal_keys": len(life_signal_keys),
+            "max_felt": float(bundle.lp.max_felt),
+        }
+        if record_actions:
+            life_rec["actions"] = actions_list
+        if probe_active:
+            life_rec["roles"] = roles
+            life_rec["lamp_of"] = lamp_of
+            life_rec["enabling_lamp"] = enabling_lamp
+            life_rec["switch_mastery"] = switch_mastery
+            life_rec["matched_probes"] = matched_probes
+            life_rec["role_natural_visits"] = role_natural_visits
+        per_life_records.append(life_rec)
 
     total_steps = sum(r["steps"] for r in per_life_records)
     total_lp_sum = float(sum(r["lp_sum"] for r in per_life_records))
@@ -693,7 +859,14 @@ def _summarize_curiosity_arm(per_seed: dict[int, dict], seeds: list[int], n_acti
     }
 
 
-def check_curiosity(seeds, lives: int, max_steps: int | None = None, out: Any = None) -> dict:
+def check_curiosity(
+    seeds,
+    lives: int,
+    max_steps: int | None = None,
+    out: Any = None,
+    *,
+    record_probes: bool = False,
+) -> dict:
     """REAL vs SHAM curiosity check harness (plan v1.1, Task 4; design
     section 14 item 5). Per seed, a fresh `Agent` lives `lives` lives in
     one plain `ButtonWorld` (REAL) and another fresh `Agent` (same seed)
@@ -709,12 +882,16 @@ def check_curiosity(seeds, lives: int, max_steps: int | None = None, out: Any = 
     for s in seeds:
         agent_real = Agent(Config(), np.random.default_rng(s))
         body_real = ButtonWorld()
-        per_seed_real[s] = _run_curiosity_arm(agent_real, body_real, s, lives, max_steps)
+        per_seed_real[s] = _run_curiosity_arm(
+            agent_real, body_real, s, lives, max_steps, record_probes=record_probes
+        )
 
         agent_sham = Agent(Config(), np.random.default_rng(s))
         inner_sham = ButtonWorld()
         body_sham = sham_body(inner_sham, np.random.default_rng([s, _SHAM_TAG]))
-        per_seed_sham[s] = _run_curiosity_arm(agent_sham, body_sham, s, lives, max_steps)
+        per_seed_sham[s] = _run_curiosity_arm(
+            agent_sham, body_sham, s, lives, max_steps, record_probes=record_probes
+        )
 
     result = {
         "seeds": seeds,
