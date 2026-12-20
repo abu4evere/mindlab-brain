@@ -219,6 +219,8 @@ class Agent:
         `lp_bonus` returns `0.0` for every action.
         """
 
+        if self._attached_id is None:
+            raise RuntimeError("Agent.act() called before Agent.attach(body)")
         bundle = self._bundles[self._attached_id]
         adapter = bundle.adapter
         cfg = self.cfg
@@ -227,7 +229,22 @@ class Agent:
         needs = np.asarray(obs.needs, dtype=np.float64)
 
         prev_needs = self.prev_needs
-        dneeds = np.zeros_like(needs) if prev_needs is None else (needs - prev_needs)
+        if prev_needs is None or prev_needs.shape != needs.shape:
+            # Controller ruling R21 (Task 10 fix round 1): self.prev_needs
+            # belongs to whichever body last acted, which can have a
+            # different number of needs than the body attached now
+            # (Review Focus 5) -- the old shape found in review:
+            # mismatched shapes either raise inside `needs - prev_needs`
+            # (e.g. 2 -> 3 needs) or silently broadcast into a garbage
+            # first dneeds (e.g. 1 -> 3 needs, which broadcasts instead of
+            # raising). Falling back to zeros here is the same size check
+            # "no previous observation yet" already uses at the very
+            # start of a life (prev_needs is None then too); it tells the
+            # agent nothing about *why* there is no usable "before", only
+            # that there is none this step.
+            dneeds = np.zeros_like(needs)
+        else:
+            dneeds = needs - prev_needs
 
         h_prev = self.h
         prev_action_in = self.prev_action
@@ -297,7 +314,13 @@ class Agent:
         self.h = h_new
         self.h_slow = h_slow_new
         self.prev_action = chosen
-        self.prev_needs = needs
+        # A copy, not `needs` itself: `np.asarray(obs.needs, ...)` above
+        # can return the caller's own array unchanged when its dtype
+        # already matches, so storing it bare would let a body that
+        # reuses its own needs buffer across steps silently corrupt
+        # `self.prev_needs` after the fact (minor fix, Task 10 fix
+        # round 1).
+        self.prev_needs = np.array(needs, copy=True)
         self.z = h_new
         self.region = region
 
@@ -321,6 +344,14 @@ class Agent:
         same call's `obs_before`.
         """
 
+        if not self.learning:
+            # Minor fix, Task 10 fix round 1: training while self.learning
+            # is False used to happen silently (learn() itself never
+            # checked the flag -- only run_life's own "if learn:" guard
+            # kept it from being called). Raising here makes a caller
+            # that bypasses run_life's guard fail loudly instead of
+            # quietly training a "non-learning" agent.
+            raise RuntimeError("Agent.learn() must not be called while self.learning is False")
         if self._pending is None:
             raise RuntimeError("Agent.learn() called without a preceding Agent.act()")
         pending = self._pending
@@ -442,7 +473,7 @@ class Agent:
 
         modules = [self.encoder.gru, self.model, self.baseline, self.value]
         if self._attached_id is None:
-            raise RuntimeError("n_params() needs an attached body; call attach() first")
+            raise RuntimeError("Agent.n_params() called before Agent.attach(body)")
         bundle = self._bundles[self._attached_id]
         modules += [bundle.adapter, bundle.head, bundle.baseline_head]
         return nn_mod.n_params(modules)
