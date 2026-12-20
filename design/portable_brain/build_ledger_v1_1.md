@@ -38,3 +38,4 @@ Task 2: R7 done (commit ad012c1; blind-decline 35.0% of slow learner over 5 base
 Task 2: fix round 1/5 (I1, I2, M2 addressed, 0 open — R5 attributable credit, R6/R7 life-length gates; commits 7a4c494..ad012c1)
 Task 2: complete (commits c0a8906..ad012c1, review clean after the R3/R4 round and 1 fix round)
 Task 3: dispatched (base ad012c1)
+Task 3: implementer DONE after a limit interruption (commit 6eb8c37; 119 tests; curiosity fires: seed 0 132 steps, max 4.49, 4 keys; seed 1 120 steps, max 4.14, 5 keys; core 6,777 + body 3,756; 6.3 ms/step); review dispatched (opus)
