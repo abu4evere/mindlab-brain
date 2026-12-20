@@ -50,3 +50,7 @@ brain_v2/V224/output_checks/
 papers/
 brain_v2/V230d/output/prev_build/
 brain_v2/V230e/output/prev_build/
+
+# Portable brain checks/pilot output (plan v1 Task 11): no study or pilot
+# data is ever committed.
+portable/output/
