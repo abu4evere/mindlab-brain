@@ -215,3 +215,8 @@ a payment traded against food.
    world (20 visits, 2 standard errors, the factor 10 reused from the body). Not built in: what any button, lamp or
    sense means; which actions to try; when to explore; any trade-off between curiosity and hunger. The check's
    shuffled world is never marked as fake to Bob; it is just another world.
+7. **Two amendments during the build (20 Dec 2026, ledger rulings R3-R4 of plan v1.1).** The builder found two
+   leaks that honest test streams exposed: (a) the share (blind − action) / blind blows up when the blind error is
+   near zero, so noise could still earn curiosity; it is now (blind − action) / (blind + action), in [−1, 1], with the
+   same meaning; (b) "the action head's error also fell" was a coin flip under noise, so the blind head getting
+   worse could earn curiosity; now the fall must exceed 2 standard errors. Both make curiosity stricter, never easier.
