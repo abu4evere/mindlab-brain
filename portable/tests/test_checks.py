@@ -49,15 +49,22 @@ import numpy as np
 import pytest
 
 import portable.checks as checks_mod
+from portable.agent import Agent
 from portable.body import check_obs
 from portable.checks import (
+    _life_seed,
     _mean_across_seeds,
+    check_curiosity,
     check_noise,
     check_scramble,
     noise_body,
     pilot,
     scramble_body,
+    sham_body,
 )
+from portable.config import Config
+from portable.core.progress import LearningProgress
+from portable.run import run_life
 from portable.worlds.buttons import ButtonWorld
 
 
@@ -315,3 +322,153 @@ def test_mean_across_seeds_raises_on_mismatched_block_counts():
     per_seed_blocks = {1: [1.0, 2.0], 2: [1.0]}
     with pytest.raises(ValueError):
         _mean_across_seeds(per_seed_blocks, (1, 2))
+
+
+# ----------------------------------------------------------------------
+# Portable-brain v1.1, Task 4: sham_body and check_curiosity
+# ----------------------------------------------------------------------
+
+
+def test_sham_ignores_action():
+    """Two sham wrappers with the same wrapper rng seed and the same land
+    seed must produce identical observation streams under completely
+    different action sequences; a different wrapper seed diverges."""
+
+    inner1 = ButtonWorld(n_buttons=5, n_lamps=6, life=100)
+    inner2 = ButtonWorld(n_buttons=5, n_lamps=6, life=100)
+    inner3 = ButtonWorld(n_buttons=5, n_lamps=6, life=100)
+
+    sham1 = sham_body(inner1, np.random.default_rng(55))
+    sham2 = sham_body(inner2, np.random.default_rng(55))
+    sham3 = sham_body(inner3, np.random.default_rng(56))
+
+    obs1 = sham1.reset(7)
+    obs2 = sham2.reset(7)
+    obs3 = sham3.reset(7)
+    assert np.array_equal(obs1.senses, obs2.senses)
+    assert np.array_equal(obs1.needs, obs2.needs)
+    assert obs1.done == obs2.done
+
+    diverged_from_55 = False
+    for i in range(30):
+        a1 = i % 5
+        a2 = (4 - i) % 5
+        obs1 = sham1.step(a1)
+        obs2 = sham2.step(a2)
+        obs3 = sham3.step(a1)
+
+        assert np.array_equal(obs1.senses, obs2.senses)
+        assert np.array_equal(obs1.needs, obs2.needs)
+        assert obs1.done == obs2.done
+
+        if not np.array_equal(obs1.senses, obs3.senses) or not np.array_equal(
+            obs1.needs, obs3.needs
+        ):
+            diverged_from_55 = True
+
+        if obs1.done:
+            break
+
+    assert diverged_from_55, "different wrapper seeds produced identical sham trajectories"
+
+
+def test_sham_contract():
+    inner = ButtonWorld(n_buttons=5, n_lamps=6, life=50)
+    sb = sham_body(inner, np.random.default_rng(11))
+
+    assert sb.n_senses == inner.n_senses
+    assert sb.n_needs == inner.n_needs
+    assert sb.n_actions == inner.n_actions
+
+    obs = check_obs(sb.reset(0), sb)
+    for i in range(10):
+        obs = check_obs(sb.step(i % sb.n_actions), sb)
+        if obs.done:
+            obs = check_obs(sb.reset(1 + i), sb)
+
+    with pytest.raises(ValueError):
+        sb.step(-1)
+    with pytest.raises(ValueError):
+        sb.step(sb.n_actions)
+
+
+def test_check_curiosity_smoke():
+    """`check_curiosity` at tiny sizes (2 seeds, 1 life, max_steps 100):
+    finite, JSON-serialisable, both arms present with required metrics."""
+
+    report = check_curiosity((1, 2), lives=1, max_steps=100)
+    assert _all_finite(report)
+    json.dumps(report)
+
+    assert report["seeds"] == [1, 2]
+    assert report["lives"] == 1
+    assert report["max_steps"] == 100
+
+    for arm in ("real", "sham"):
+        assert arm in report
+        assert "summary" in report[arm]
+        per_seed = report[arm]["per_seed"]
+        for s in ("1", "2"):
+            assert s in per_seed
+            entry = per_seed[s]
+            assert len(entry["lives"]) == 1
+            assert 0 < entry["total_steps"] <= 100
+            assert len(entry["lp_per_life"]) == 1
+            assert len(entry["lp_mean_per_life"]) == 1
+            assert entry["lp_pos_steps"] >= 0
+            assert 0.0 <= entry["lp_pos_frac"] <= 1.0
+            assert entry["distinct_signal_keys"] >= 0
+            assert len(entry["visits_per_button"]) == 5
+            assert sum(entry["visits_per_button"]) == entry["total_steps"]
+            assert entry["buttons_tried"] == sum(
+                1 for v in entry["visits_per_button"] if v > 0
+            )
+            assert isinstance(entry["first_signal_step_per_key"], dict)
+            assert isinstance(entry["first_signal_visit_per_key"], dict)
+            assert entry["decisions_changed"] >= 0
+            assert 0.0 <= entry["decisions_changed_frac"] <= 1.0
+            assert entry["max_felt"] >= 0.0
+            assert "lp_sum" in entry
+            assert "mean_felt" in entry
+            assert "mean_meals" in entry
+            assert 0.0 <= entry["survival_rate"] <= 1.0
+
+
+def test_check_curiosity_shadow_replan_no_side_effects():
+    """The shadow re-plan must not mutate `agent.rng` or any agent state:
+    `check_curiosity`'s REAL arm must match a direct `run_life` call on
+    the same seed and land seed."""
+
+    report = check_curiosity((3,), lives=1, max_steps=60)
+    life = report["real"]["per_seed"]["3"]["lives"][0]
+
+    agent = Agent(Config(), np.random.default_rng(3))
+    body = ButtonWorld()
+    ref = run_life(agent, body, seed=_life_seed(3, 0), learn=True, max_steps=60)
+
+    assert life["steps"] == ref["steps"]
+    assert life["survived"] == ref["survived"]
+    assert life["meals"] == ref["meals"]
+    assert life["felt_mean"] == pytest.approx(ref["felt_mean"])
+    assert life["model_err"] == pytest.approx(ref["model_err"])
+    assert life["lp_mean"] == pytest.approx(ref["lp_mean"])
+
+
+def test_check_curiosity_zero_bonus_changes_zero_decisions(monkeypatch):
+    """When `LearningProgress.bonus` is identically zero, the shadow
+    re-plan with zero bonus must agree with `act()` on every step
+    (including tie-breaks, proving the RNG state is cloned cleanly)."""
+
+    monkeypatch.setattr(LearningProgress, "bonus", lambda self, region, a: 0.0)
+    report = check_curiosity((4,), lives=1, max_steps=60)
+
+    assert report["real"]["per_seed"]["4"]["decisions_changed"] == 0
+    assert report["sham"]["per_seed"]["4"]["decisions_changed"] == 0
+
+
+def test_check_curiosity_writes_out(tmp_path):
+    out = tmp_path / "subdir" / "curiosity.json"
+    result = check_curiosity((1,), 1, max_steps=20, out=out)
+    assert out.exists()
+    on_disk = json.loads(out.read_text())
+    assert on_disk == result

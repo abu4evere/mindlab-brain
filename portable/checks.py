@@ -34,6 +34,7 @@ every life instead of letting the agent actually learn across lives.
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import json
 from pathlib import Path
@@ -41,9 +42,10 @@ from typing import Any
 
 import numpy as np
 
-from portable.agent import Agent
-from portable.body import Body, Obs
+from portable.agent import Agent, _ModelView
+from portable.body import Body, Obs, check_obs, felt
 from portable.config import Config
+from portable.core.imagine import plan
 from portable.run import run_life
 from portable.worlds.buttons import ButtonWorld
 
@@ -55,6 +57,7 @@ from portable.worlds.buttons import ButtonWorld
 # body's own rng.
 _SCRAMBLE_TAG = 9001
 _NOISE_TAG = 9002
+_SHAM_TAG = 9003
 
 _CONFIG_FIELDS = {f.name for f in dataclasses.fields(Config)}
 
@@ -157,6 +160,40 @@ def noise_body(body: Body, rng: np.random.Generator) -> Body:
     """
 
     return _NoiseBody(body, rng)
+
+
+class _ShamBody:
+    """Wraps a body so `step(a)` forwards a uniformly random action drawn
+    from the wrapper's own `rng` instead of `a` (plan v1.1, Task 4;
+    design section 14 item 5). Outcomes keep the inner world's
+    distribution while removing controllability; nothing marks this
+    body as fake to the agent (gift audit, item 6).
+    """
+
+    def __init__(self, body: Body, rng: np.random.Generator):
+        self._inner = body
+        self._rng = rng
+
+        self.n_senses = body.n_senses
+        self.n_needs = body.n_needs
+        self.n_actions = body.n_actions
+
+    def reset(self, seed: int) -> Obs:
+        return self._inner.reset(seed)
+
+    def step(self, a: int) -> Obs:
+        if not (0 <= a < self.n_actions):
+            raise ValueError(f"action a must be in [0, {self.n_actions}), got {a}")
+        sham_a = int(self._rng.integers(self.n_actions))
+        return self._inner.step(sham_a)
+
+
+def sham_body(body: Body, rng: np.random.Generator) -> Body:
+    """Wrap `body` so `step(a)` ignores `a` and forwards a uniformly
+    random action from `rng` (plan v1.1, Task 4). See `_ShamBody`.
+    """
+
+    return _ShamBody(body, rng)
 
 
 # ----------------------------------------------------------------------
@@ -444,5 +481,252 @@ def pilot(
         "max_steps": max_steps,
         "n_score_lives": n_score,
         "ranking": entries,
+    }
+    return _write_out(result, out)
+
+
+def _zero_lp_bonus(a: int) -> float:
+    return 0.0
+
+
+def _run_curiosity_arm(
+    agent: Agent, body: Body, agent_seed: int, lives: int, max_steps: int | None
+) -> dict:
+    """Run `lives` lives of `body` with `agent`, mirroring `run_life`
+    while recording per-step curiosity metrics and a pure shadow re-plan
+    with zero `lp_bonus` (ruling R1 of plan v1.1).
+    """
+
+    global_step = 0
+    total_visits_per_button = [0] * body.n_actions
+    key_visits: dict[tuple[int, int], int] = {}
+    signal_keys: set[tuple[int, int]] = set()
+    first_signal_step_per_key: dict[str, int] = {}
+    first_signal_visit_per_key: dict[str, int] = {}
+    per_life_records: list[dict] = []
+
+    for k in range(lives):
+        agent.learning = True
+        agent.attach(body)
+        obs = check_obs(body.reset(_life_seed(agent_seed, k)), body)
+
+        steps = 0
+        felt_sum = 0.0
+        meals = 0
+        err_sum = 0.0
+        err_n = 0
+        lp_sum = 0.0
+        lp_pos_steps = 0
+        lp_steps: list[float] = []
+        decisions_changed = 0
+        visits_per_button = [0] * body.n_actions
+        life_signal_keys: set[tuple[int, int]] = set()
+        final_needs = np.asarray(obs.needs, dtype=np.float64)
+        reached_done = False
+
+        while max_steps is None or steps < max_steps:
+            rng_state = copy.deepcopy(agent.rng.bit_generator.state)
+            a = agent.act(obs)
+
+            bundle = agent._bundles[agent._attached_id]
+            adapter = bundle.adapter
+            shadow_rng = np.random.default_rng()
+            shadow_rng.bit_generator.state = rng_state
+            shadow_a, _ = plan(
+                agent.z,
+                adapter.n_actions,
+                adapter.act_emb,
+                _ModelView(agent.model, bundle.head),
+                agent.value,
+                np.asarray(obs.needs, dtype=np.float64),
+                _zero_lp_bonus,
+                agent.cfg,
+                shadow_rng,
+            )
+            if int(shadow_a) != a:
+                decisions_changed += 1
+
+            obs2 = check_obs(body.step(a), body)
+            agent.learn(obs, a, obs2)
+
+            lp_sig = float(agent.last_lp_sig)
+            err_m = float(agent.last_err_m)
+            region = agent.region
+
+            steps += 1
+            global_step += 1
+            visits_per_button[a] += 1
+            total_visits_per_button[a] += 1
+            lp_sum += lp_sig
+            lp_steps.append(lp_sig)
+            err_sum += err_m
+            err_n += 1
+
+            if region is not None:
+                key = (region, a)
+                key_visits[key] = key_visits.get(key, 0) + 1
+                if lp_sig > 0.0:
+                    lp_pos_steps += 1
+                    life_signal_keys.add(key)
+                    signal_keys.add(key)
+                    key_str = f"{region},{a}"
+                    if key_str not in first_signal_step_per_key:
+                        first_signal_step_per_key[key_str] = global_step
+                        first_signal_visit_per_key[key_str] = key_visits[key]
+
+            needs_before = np.asarray(obs.needs, dtype=np.float64)
+            needs_after = np.asarray(obs2.needs, dtype=np.float64)
+            felt_sum += felt(needs_after)
+            if np.any(needs_after < needs_before - 1e-12):
+                meals += 1
+
+            final_needs = needs_after
+            reached_done = bool(obs2.done)
+            obs = obs2
+
+            if obs2.done:
+                break
+
+        survived = bool(
+            steps > 0 and reached_done and float(np.max(final_needs)) < 1.0 - 1e-9
+        )
+        felt_mean = float(felt_sum / steps) if steps > 0 else 0.0
+        model_err = float(err_sum / err_n) if err_n > 0 else None
+        lp_mean = float(lp_sum / steps) if steps > 0 else 0.0
+        lp_pos_frac = float(lp_pos_steps / steps) if steps > 0 else 0.0
+        decisions_changed_frac = float(decisions_changed / steps) if steps > 0 else 0.0
+        lp_quarters = (
+            [float(np.mean(q)) for q in np.array_split(lp_steps, 4)] if steps >= 4 else []
+        )
+
+        bundle = agent._bundles[agent._attached_id]
+        per_life_records.append(
+            {
+                "steps": steps,
+                "survived": survived,
+                "felt_mean": felt_mean,
+                "meals": meals,
+                "model_err": model_err,
+                "lp_sum": float(lp_sum),
+                "lp_mean": lp_mean,
+                "lp_pos_steps": lp_pos_steps,
+                "lp_pos_frac": lp_pos_frac,
+                "lp_quarters": lp_quarters,
+                "decisions_changed": decisions_changed,
+                "decisions_changed_frac": decisions_changed_frac,
+                "visits_per_button": visits_per_button,
+                "buttons_tried": sum(1 for v in visits_per_button if v > 0),
+                "distinct_signal_keys": len(life_signal_keys),
+                "max_felt": float(bundle.lp.max_felt),
+            }
+        )
+
+    total_steps = sum(r["steps"] for r in per_life_records)
+    total_lp_sum = float(sum(r["lp_sum"] for r in per_life_records))
+    total_lp_pos_steps = sum(r["lp_pos_steps"] for r in per_life_records)
+    total_decisions_changed = sum(r["decisions_changed"] for r in per_life_records)
+    max_felt_end = (
+        float(agent._bundles[agent._attached_id].lp.max_felt)
+        if agent._attached_id is not None
+        else 0.0
+    )
+
+    return {
+        "lives": per_life_records,
+        "total_steps": total_steps,
+        "lp_sum": total_lp_sum,
+        "lp_per_life": [r["lp_sum"] for r in per_life_records],
+        "lp_mean_per_life": [r["lp_mean"] for r in per_life_records],
+        "lp_pos_steps": total_lp_pos_steps,
+        "lp_pos_frac": float(total_lp_pos_steps / total_steps) if total_steps > 0 else 0.0,
+        "distinct_signal_keys": len(signal_keys),
+        "visits_per_button": total_visits_per_button,
+        "buttons_tried": sum(1 for v in total_visits_per_button if v > 0),
+        "first_signal_step_per_key": first_signal_step_per_key,
+        "first_signal_visit_per_key": first_signal_visit_per_key,
+        "decisions_changed": total_decisions_changed,
+        "decisions_changed_frac": (
+            float(total_decisions_changed / total_steps) if total_steps > 0 else 0.0
+        ),
+        "max_felt": max_felt_end,
+        "mean_felt": float(np.mean([r["felt_mean"] for r in per_life_records]))
+        if per_life_records
+        else 0.0,
+        "mean_meals": float(np.mean([r["meals"] for r in per_life_records]))
+        if per_life_records
+        else 0.0,
+        "survival_rate": float(np.mean([float(r["survived"]) for r in per_life_records]))
+        if per_life_records
+        else 0.0,
+    }
+
+
+def _summarize_curiosity_arm(per_seed: dict[int, dict], seeds: list[int], n_actions: int) -> dict:
+    if not seeds:
+        return {
+            "mean_lp_sum": 0.0,
+            "mean_lp_pos_frac": 0.0,
+            "mean_distinct_signal_keys": 0.0,
+            "mean_decisions_changed": 0.0,
+            "mean_decisions_changed_frac": 0.0,
+            "all_buttons_tried_share": 0.0,
+            "mean_meals": 0.0,
+            "mean_felt": 0.0,
+            "mean_survival_rate": 0.0,
+        }
+
+    entries = [per_seed[s] for s in seeds]
+    return {
+        "mean_lp_sum": float(np.mean([e["lp_sum"] for e in entries])),
+        "mean_lp_pos_frac": float(np.mean([e["lp_pos_frac"] for e in entries])),
+        "mean_distinct_signal_keys": float(np.mean([e["distinct_signal_keys"] for e in entries])),
+        "mean_decisions_changed": float(np.mean([e["decisions_changed"] for e in entries])),
+        "mean_decisions_changed_frac": float(
+            np.mean([e["decisions_changed_frac"] for e in entries])
+        ),
+        "all_buttons_tried_share": float(
+            np.mean([float(e["buttons_tried"] == n_actions) for e in entries])
+        ),
+        "mean_meals": float(np.mean([e["mean_meals"] for e in entries])),
+        "mean_felt": float(np.mean([e["mean_felt"] for e in entries])),
+        "mean_survival_rate": float(np.mean([e["survival_rate"] for e in entries])),
+    }
+
+
+def check_curiosity(seeds, lives: int, max_steps: int | None = None, out: Any = None) -> dict:
+    """REAL vs SHAM curiosity check harness (plan v1.1, Task 4; design
+    section 14 item 5). Per seed, a fresh `Agent` lives `lives` lives in
+    one plain `ButtonWorld` (REAL) and another fresh `Agent` (same seed)
+    in one `sham_body`-wrapped `ButtonWorld` (SHAM), with the same land
+    seeds (`_life_seed`). Writes JSON to `out` if given.
+    """
+
+    seeds = list(seeds)
+    per_seed_real: dict[int, dict] = {}
+    per_seed_sham: dict[int, dict] = {}
+    n_actions = ButtonWorld().n_actions
+
+    for s in seeds:
+        agent_real = Agent(Config(), np.random.default_rng(s))
+        body_real = ButtonWorld()
+        per_seed_real[s] = _run_curiosity_arm(agent_real, body_real, s, lives, max_steps)
+
+        agent_sham = Agent(Config(), np.random.default_rng(s))
+        inner_sham = ButtonWorld()
+        body_sham = sham_body(inner_sham, np.random.default_rng([s, _SHAM_TAG]))
+        per_seed_sham[s] = _run_curiosity_arm(agent_sham, body_sham, s, lives, max_steps)
+
+    result = {
+        "seeds": seeds,
+        "lives": lives,
+        "max_steps": max_steps,
+        "real": {
+            "per_seed": {str(s): per_seed_real[s] for s in seeds},
+            "summary": _summarize_curiosity_arm(per_seed_real, seeds, n_actions),
+        },
+        "sham": {
+            "per_seed": {str(s): per_seed_sham[s] for s in seeds},
+            "summary": _summarize_curiosity_arm(per_seed_sham, seeds, n_actions),
+        },
     }
     return _write_out(result, out)

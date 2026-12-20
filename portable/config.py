@@ -24,10 +24,8 @@ class Config:
     depth: int = 3
     top_k: int = 3
     budget: int = 60
-    lp_slow: float = 0.002
-    lp_fast: float = 0.02
     lp_protos: int = 8
-    lp_window: int = 200
+    lp_window: int = 20
     reward_scale: float = 10.0
     gamma: float = 0.97
 
