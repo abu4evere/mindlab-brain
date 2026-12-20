@@ -1,0 +1,448 @@
+"""Portability checks and the settings pilot harness (plan v1, Task 11;
+controller ruling R22 is the final word wherever it and the plan's prose
+differ).
+
+These checks will later show the brain is not tied to one body's layout:
+shuffling which anonymous action id and sense channel mean what should not
+matter to how fast Bob learns (`check_scramble`), and an uncontrollable
+noisy sense should not attract curiosity (`check_noise`). `pilot` is the
+harness a later, frozen study will use to choose the one global `Config`
+on the button world.
+
+Mind Lab rule (R22): this module builds the harness only. No study or
+pilot data is produced here -- the pilot itself only runs after the
+button-world study is frozen with the creator's sign-off. Anything these
+functions write goes under `portable/output/`, which is gitignored and
+never committed.
+
+Determinism (global constraint): every random draw here comes from a
+`np.random.Generator`. `scramble_body` and `noise_body` take the wrapper's
+own rng from the caller, and the three checks below build every rng they
+use (for an agent, a wrapper, or a life) from the seeds they were given,
+documented at each call site -- so the same seeds always give the same
+numbers.
+
+Life seeds (R22): life `k` of agent seed `s` uses body seed
+`s * 100003 + k`, so a plain arm and a wrapped arm, run with the same
+agent seed, see exactly the same sequence of dealt lands.
+
+Each arm reuses one body object across all of its lives (R22): the agent
+keys its per-body bundles by object identity (`Agent.attach`'s
+docstring), so a fresh body object every life would give a fresh adapter
+every life instead of letting the agent actually learn across lives.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from portable.agent import Agent
+from portable.body import Body, Obs
+from portable.config import Config
+from portable.run import run_life
+from portable.worlds.buttons import ButtonWorld
+
+# Tags mixed into a wrapper's own rng seed sequence (via
+# `np.random.default_rng([agent_seed, TAG])`, the same device
+# `ButtonWorld.reset` uses for its own rng) so a scramble wrapper and a
+# noise wrapper never draw from the same stream even when given the same
+# agent seed, and so neither stream collides with the agent's or the
+# body's own rng.
+_SCRAMBLE_TAG = 9001
+_NOISE_TAG = 9002
+
+_CONFIG_FIELDS = {f.name for f in dataclasses.fields(Config)}
+
+
+def _life_seed(agent_seed: int, life_idx: int) -> int:
+    """Life `k` of agent seed `s` uses body seed `s * 100003 + k` (R22)."""
+
+    return agent_seed * 100003 + life_idx
+
+
+# ----------------------------------------------------------------------
+# wrappers
+# ----------------------------------------------------------------------
+
+
+class _ScrambleBody:
+    """Wraps a body so the mapping from anonymous action id to the inner
+    body's own action, and from the inner body's sense channel to the
+    anonymous position the agent sees, is a fresh permutation every life
+    (R22): "at every `reset(seed)`, draw a fresh action permutation and a
+    fresh sense permutation from the wrapper's own rng". Needs and `done`
+    pass through unchanged; sizes are the inner body's.
+
+    `perm_a` and `perm_s` are exposed on the instance for tests only (the
+    agent never sees this wrapper as anything but a `Body`), the same
+    convention `ButtonWorld.roles`/`lamp_of` use.
+    """
+
+    def __init__(self, body: Body, rng: np.random.Generator):
+        self._inner = body
+        self._rng = rng
+
+        self.n_senses = body.n_senses
+        self.n_needs = body.n_needs
+        self.n_actions = body.n_actions
+
+        self.perm_a = np.arange(self.n_actions)
+        self.perm_s = np.arange(self.n_senses)
+
+    def reset(self, seed: int) -> Obs:
+        obs = self._inner.reset(seed)
+        self.perm_a = self._rng.permutation(self.n_actions)
+        self.perm_s = self._rng.permutation(self.n_senses)
+        return self._wrap(obs)
+
+    def step(self, a: int) -> Obs:
+        inner_a = int(self.perm_a[a])
+        obs = self._inner.step(inner_a)
+        return self._wrap(obs)
+
+    def _wrap(self, obs: Obs) -> Obs:
+        senses = np.asarray(obs.senses)[self.perm_s]
+        return Obs(senses=senses, needs=obs.needs, done=obs.done)
+
+
+def scramble_body(body: Body, rng: np.random.Generator) -> Body:
+    """Wrap `body` so action ids and sense channels are permuted by a
+    fresh draw from `rng` every life (R22). See `_ScrambleBody`.
+    """
+
+    return _ScrambleBody(body, rng)
+
+
+class _NoiseBody:
+    """Wraps a body, adding one uncontrollable sense (R22): `n_senses` is
+    the inner body's plus one; the extra sense is an i.i.d. draw from the
+    wrapper's own rng every step (uniform [0, 1)), independent of the
+    action taken and of the inner body's own state. Appended as the last
+    channel -- its position carries no meaning to the agent, which never
+    branches on a channel by position (global constraint).
+    """
+
+    def __init__(self, body: Body, rng: np.random.Generator):
+        self._inner = body
+        self._rng = rng
+
+        self.n_senses = body.n_senses + 1
+        self.n_needs = body.n_needs
+        self.n_actions = body.n_actions
+
+    def reset(self, seed: int) -> Obs:
+        obs = self._inner.reset(seed)
+        return self._wrap(obs)
+
+    def step(self, a: int) -> Obs:
+        obs = self._inner.step(a)
+        return self._wrap(obs)
+
+    def _wrap(self, obs: Obs) -> Obs:
+        noise_val = float(self._rng.random())
+        senses = np.concatenate(
+            [np.asarray(obs.senses, dtype=np.float64), np.array([noise_val])]
+        )
+        return Obs(senses=senses, needs=obs.needs, done=obs.done)
+
+
+def noise_body(body: Body, rng: np.random.Generator) -> Body:
+    """Wrap `body`, adding one uncontrollable random sense drawn from
+    `rng` every step (R22). See `_NoiseBody`.
+    """
+
+    return _NoiseBody(body, rng)
+
+
+# ----------------------------------------------------------------------
+# shared helpers
+# ----------------------------------------------------------------------
+
+
+def _run_lives(
+    agent: Agent, body: Body, agent_seed: int, lives: int, max_steps: int | None
+) -> list[dict]:
+    """Run `lives` lives of `body` with `agent`, one real body object
+    reused across all of them (R22), with life `k`'s seed from
+    `_life_seed`. Returns each life's `run_life` metrics dict in order.
+    """
+
+    return [
+        run_life(agent, body, seed=_life_seed(agent_seed, k), learn=True, max_steps=max_steps)
+        for k in range(lives)
+    ]
+
+
+def _blocks(values: list[float], lives: int) -> list[list[float]]:
+    """Split `values` (one per life) into blocks of `max(1, lives // 5)`
+    lives each (R22), in order; the last block may be shorter.
+    """
+
+    block_size = max(1, lives // 5)
+    return [values[i : i + block_size] for i in range(0, len(values), block_size)]
+
+
+def _block_means(values: list[float], lives: int) -> list[float]:
+    return [float(np.mean(b)) for b in _blocks(values, lives) if b]
+
+
+def _mean_across_seeds(per_seed_blocks: dict[int, list[float]], seeds) -> list[float]:
+    """The per-block mean across seeds. Every seed runs the same `lives`
+    through `_blocks`' deterministic split, so every seed must produce
+    exactly the same number of blocks; before-freeze minor 5b (final
+    review) turns that "must" into an assertion instead of silently
+    truncating to the shortest seed's count (`min(...)`) when it does
+    not hold, which would quietly mix in fewer than `lives` lives for
+    some seeds without any sign of it in the report.
+    """
+
+    seeds = list(seeds)
+    counts = {s: len(per_seed_blocks[s]) for s in seeds}
+    if len(set(counts.values())) > 1:
+        raise ValueError(
+            f"_mean_across_seeds: seeds produced different numbers of "
+            f"blocks, expected all equal: {counts}"
+        )
+    n_blocks = counts[seeds[0]] if seeds else 0
+    return [float(np.mean([per_seed_blocks[s][i] for s in seeds])) for i in range(n_blocks)]
+
+
+def _write_out(result: dict, out) -> dict:
+    if out is not None:
+        path = Path(out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, indent=2))
+    return result
+
+
+# ----------------------------------------------------------------------
+# checks
+# ----------------------------------------------------------------------
+
+
+def check_scramble(seeds, lives: int, max_steps: int | None = None, out: Any = None) -> dict:
+    """For each seed, a fresh `Agent` lives `lives` lives in one plain
+    `ButtonWorld` object, and another fresh `Agent` (same seed) in one
+    `scramble_body`-wrapped `ButtonWorld` object (R22). The wrapper's own
+    rng is seeded from `[seed, _SCRAMBLE_TAG]`, so each seed's scrambled
+    arm is deterministic and independent of the agent's own rng stream.
+
+    Reports the mean meals per life for blocks of lives (block size
+    `max(1, lives // 5)`) for each arm, per seed and averaged across
+    seeds. Writes the result to `out` (if given) via `json.dump`.
+    """
+
+    seeds = list(seeds)
+    per_seed_plain: dict[int, list[float]] = {}
+    per_seed_scrambled: dict[int, list[float]] = {}
+
+    for s in seeds:
+        agent_plain = Agent(Config(), np.random.default_rng(s))
+        body_plain = ButtonWorld()
+        meals_plain = [m["meals"] for m in _run_lives(agent_plain, body_plain, s, lives, max_steps)]
+        per_seed_plain[s] = _block_means(meals_plain, lives)
+
+        agent_scr = Agent(Config(), np.random.default_rng(s))
+        inner = ButtonWorld()
+        wrapper_rng = np.random.default_rng([s, _SCRAMBLE_TAG])
+        body_scr = scramble_body(inner, wrapper_rng)
+        meals_scr = [m["meals"] for m in _run_lives(agent_scr, body_scr, s, lives, max_steps)]
+        per_seed_scrambled[s] = _block_means(meals_scr, lives)
+
+    result = {
+        "seeds": seeds,
+        "lives": lives,
+        "max_steps": max_steps,
+        "block_size": max(1, lives // 5),
+        "plain": {
+            "per_seed": {str(s): v for s, v in per_seed_plain.items()},
+            "mean_by_block": _mean_across_seeds(per_seed_plain, seeds),
+        },
+        "scrambled": {
+            "per_seed": {str(s): v for s, v in per_seed_scrambled.items()},
+            "mean_by_block": _mean_across_seeds(per_seed_scrambled, seeds),
+        },
+    }
+    return _write_out(result, out)
+
+
+def check_noise(seeds, lives: int, max_steps: int | None = None, out: Any = None) -> dict:
+    """For each seed, a fresh `Agent` lives `lives` lives in one plain
+    `ButtonWorld` object, and another fresh `Agent` (same seed) in one
+    `noise_body`-wrapped `ButtonWorld` object (R22). The wrapper's own rng
+    is seeded from `[seed, _NOISE_TAG]`.
+
+    Reports, per arm: the mean `lp_mean` (averaged over the arm's own
+    lives, then across seeds), and the mean meals per block of lives (as
+    `check_scramble`). These are the absolute `lp_plain`/`lp_noise`
+    numbers for both arms (`result["plain"]["lp_mean_per_seed"]` /
+    `["mean_lp_mean"]` and the matching keys under `result["noise"]`) --
+    always reported, never only the ratio below.
+
+    Also reports `lp_share_noise`, per seed and averaged:
+    `(lp_noise - lp_plain) / lp_plain`, the excess learning-progress
+    signal the noise arm's agent earned over the plain arm's, as a
+    fraction of the plain arm's own signal.
+
+    Finding I1 (final review): the old formula divided by
+    `max(lp_plain, 1e-12)` instead of `lp_plain` itself, which made the
+    check pass vacuously when `lp_plain` was at or below 0 (ratio 0, read
+    as "no excess") and exploded to a huge number for any non-zero
+    `lp_noise` in that same case -- neither reading is meaningful when
+    there is no positive plain-arm signal to compare against. Fixed: a
+    seed's `lp_share_noise` is `None` (JSON `null`) whenever that seed's
+    `lp_plain` is not above 0, and `result["lp_share_noise"]["mean"]` is
+    the mean of only the seeds that do have one (`None` if every seed
+    does). `result["lp_share_noise"]["plain_lp_positive"]` is the
+    manipulation check this fix adds: `{"per_seed": {seed: bool}, "all":
+    bool}`, `True` for a seed exactly when that seed's `lp_plain > 0`
+    (so the ratio for that seed is meaningful) -- a `check_noise` run
+    whose `"all"` is `False` has no trustworthy `lp_share_noise` reading
+    at all, and that must be investigated before trusting this check.
+
+    Learning progress is kept per `(region, action)`, never per sense
+    (`portable/core/progress.py`; the agent never sees a sense channel by
+    position at all) -- there is no "LP earned on the noise sense" to read
+    off directly. `lp_share_noise` is this check's stand-in: if the noise
+    sense attracted curiosity, adding it would raise the agent's overall
+    learning-progress signal above the plain arm's; `lp_share_noise` near
+    0 (not reliably positive) is what "the noise sense did not attract
+    curiosity" looks like here.
+    """
+
+    seeds = list(seeds)
+    per_seed_meals = {"plain": {}, "noise": {}}
+    per_seed_lp: dict[str, dict[int, float]] = {"plain": {}, "noise": {}}
+
+    for s in seeds:
+        agent_plain = Agent(Config(), np.random.default_rng(s))
+        body_plain = ButtonWorld()
+        lives_plain = _run_lives(agent_plain, body_plain, s, lives, max_steps)
+        per_seed_meals["plain"][s] = _block_means([m["meals"] for m in lives_plain], lives)
+        per_seed_lp["plain"][s] = float(np.mean([m["lp_mean"] for m in lives_plain]))
+
+        agent_noise = Agent(Config(), np.random.default_rng(s))
+        inner = ButtonWorld()
+        wrapper_rng = np.random.default_rng([s, _NOISE_TAG])
+        body_noise = noise_body(inner, wrapper_rng)
+        lives_noise = _run_lives(agent_noise, body_noise, s, lives, max_steps)
+        per_seed_meals["noise"][s] = _block_means([m["meals"] for m in lives_noise], lives)
+        per_seed_lp["noise"][s] = float(np.mean([m["lp_mean"] for m in lives_noise]))
+
+    plain_lp_positive = {s: bool(per_seed_lp["plain"][s] > 0.0) for s in seeds}
+    lp_share_per_seed: dict[int, float | None] = {}
+    for s in seeds:
+        if plain_lp_positive[s]:
+            lp_share_per_seed[s] = float(
+                (per_seed_lp["noise"][s] - per_seed_lp["plain"][s]) / per_seed_lp["plain"][s]
+            )
+        else:
+            lp_share_per_seed[s] = None
+
+    valid_shares = [v for v in lp_share_per_seed.values() if v is not None]
+    mean_share = float(np.mean(valid_shares)) if valid_shares else None
+
+    result = {
+        "seeds": seeds,
+        "lives": lives,
+        "max_steps": max_steps,
+        "block_size": max(1, lives // 5),
+        "plain": {
+            "meals_per_seed": {str(s): v for s, v in per_seed_meals["plain"].items()},
+            "mean_meals_by_block": _mean_across_seeds(per_seed_meals["plain"], seeds),
+            "lp_mean_per_seed": {str(s): per_seed_lp["plain"][s] for s in seeds},
+            "mean_lp_mean": float(np.mean([per_seed_lp["plain"][s] for s in seeds])),
+        },
+        "noise": {
+            "meals_per_seed": {str(s): v for s, v in per_seed_meals["noise"].items()},
+            "mean_meals_by_block": _mean_across_seeds(per_seed_meals["noise"], seeds),
+            "lp_mean_per_seed": {str(s): per_seed_lp["noise"][s] for s in seeds},
+            "mean_lp_mean": float(np.mean([per_seed_lp["noise"][s] for s in seeds])),
+        },
+        "lp_share_noise": {
+            "per_seed": {str(s): lp_share_per_seed[s] for s in seeds},
+            "mean": mean_share,
+            "plain_lp_positive": {
+                "per_seed": {str(s): plain_lp_positive[s] for s in seeds},
+                "all": bool(all(plain_lp_positive.values())),
+            },
+        },
+    }
+    return _write_out(result, out)
+
+
+def pilot(
+    settings_grid: list[dict],
+    *,
+    seeds=(901, 902, 903, 904),
+    lives: int,
+    max_steps: int | None = None,
+    out: Any = None,
+) -> dict:
+    """The button-world-only settings pilot harness (R22; design v2
+    section 10: "one global set ... chosen by a pilot on the button world
+    only"). `settings_grid` is a list of dicts of `Config` field
+    overrides, each applied via `dataclasses.replace(Config(), **setting)`
+    -- an unknown key raises `ValueError` before anything runs.
+
+    `lives` is a required keyword argument with no default (before-freeze
+    minor 5a, final review): a pilot's cost scales directly with it, and
+    a silent default could let a real pilot run at a toy size (or a toy
+    test run at a real pilot's size) without anyone asking for either.
+
+    For each setting and seed, a fresh `Agent` (built with that setting's
+    `Config`) lives `lives` lives in one `ButtonWorld` object. Score =
+    mean meals over the last 20% of lives (`max(1, round(lives * 0.2))`
+    lives, so always at least 1). Returns the settings ranked by mean
+    score over seeds, descending, ties broken by the setting's position
+    in `settings_grid`, each with its per-seed scores.
+
+    The default seeds, 901-904, are the separate seeds R22 and the design
+    reserve for the pilot (never the seeds a study's own arms use).
+    """
+
+    settings_grid = list(settings_grid)
+    for setting in settings_grid:
+        unknown = set(setting) - _CONFIG_FIELDS
+        if unknown:
+            raise ValueError(f"unknown Config field(s): {sorted(unknown)}")
+
+    seeds = list(seeds)
+    n_score = max(1, round(lives * 0.2))
+
+    entries = []
+    for grid_index, setting in enumerate(settings_grid):
+        cfg = dataclasses.replace(Config(), **setting)
+        per_seed_scores: dict[int, float] = {}
+        for s in seeds:
+            agent = Agent(cfg, np.random.default_rng(s))
+            body = ButtonWorld()
+            meals = [m["meals"] for m in _run_lives(agent, body, s, lives, max_steps)]
+            per_seed_scores[s] = float(np.mean(meals[-n_score:]))
+
+        entries.append(
+            {
+                "setting": dict(setting),
+                "mean_score": float(np.mean(list(per_seed_scores.values()))),
+                "per_seed_scores": {str(s): per_seed_scores[s] for s in seeds},
+                "_grid_index": grid_index,
+            }
+        )
+
+    entries.sort(key=lambda e: (-e["mean_score"], e["_grid_index"]))
+    for e in entries:
+        del e["_grid_index"]
+
+    result = {
+        "seeds": seeds,
+        "lives": lives,
+        "max_steps": max_steps,
+        "n_score_lives": n_score,
+        "ranking": entries,
+    }
+    return _write_out(result, out)
