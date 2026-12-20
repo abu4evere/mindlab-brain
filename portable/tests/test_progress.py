@@ -41,6 +41,17 @@ implementation. `test_regression_of_blind_earns_nothing` restores the
 *original* blind-regression stream (ruling R6 names this explicitly) and
 is a documented residual leak, not a claim of zero -- see its own
 docstring for the measured size.
+
+Ruling R7 (the controller, after R6's own calibration notes were read
+back): a single data-seed base's ratio for that test moved from 23.9% to
+45% across otherwise-fair choices, so a pass at one base (24.0% under a
+25% gate) was luck, not evidence. `test_regression_of_blind_earns_
+nothing` now averages the blind-decline stream's pay and the slow
+learner's pay each over `_FIVE_BASES` (five seed bases, 100 seeds per
+base) and asserts the *averaged* ratio is under 50% -- a much coarser,
+far more stable bound than R6's single-base 25%, traded deliberately for
+not depending on which base happened to be picked. `progress.py` was not
+touched for this ruling.
 """
 
 import dataclasses
@@ -83,6 +94,15 @@ def _flat(level: float, noise: float, rng: np.random.Generator) -> float:
 
 _LIFE_SEEDS = range(100)
 _LIFE_VISITS = 300
+
+# Ruling R7: five data-seed bases, each its own batch of 100 seeds, used
+# by test_regression_of_blind_earns_nothing to judge the blind-decline
+# residual as an average over bases rather than a single pairing -- a
+# single base's ratio moved from 23.9% to 45% across otherwise-fair
+# choices while calibrating ruling R6's version of that test, so one
+# base alone is not a stable measurement. Plain, round, ascending --
+# not selected by sweeping for a favourable average.
+_FIVE_BASES = (4000, 5000, 6000, 7000, 8000)
 
 
 def _slow_learner_stream(t: int, rng: np.random.Generator) -> tuple[float, float]:
@@ -309,36 +329,68 @@ def _blind_regression_stream(t: int, rng: np.random.Generator) -> tuple[float, f
 def test_regression_of_blind_earns_nothing():
     """`e_blind` rises over time (the action-blind predictor gets worse
     at this transition -- nothing Bob did) while `e_action` stays
-    noisy-flat around `Normal(0.3, 0.03)`, clipped `>= 0`. Ruling R6
-    judges this at life length (100 seeds, 300 visits per key) against
-    the same slow-learner yardstick `test_noise_gives_none` uses: mean
-    pay per key must be <= 25% of the slow learner's.
+    noisy-flat around `Normal(0.3, 0.03)`, clipped `>= 0`.
 
-    Measured: slow learner, mean pay 6.63 per key (same run as
-    `test_noise_gives_none`, computed fresh here per the ruling's
-    "inside the same test"). Blind regression: mean pay 1.59 per key
-    (24.0% of the slow learner's), 64% of keys credited -- under the
-    25% gate, but only just, and the margin is thin: a handful of other
-    reasonable, equally un-cherry-picked seed choices tried while
-    calibrating this test landed in the 24-26% range (one specific
-    alternative measured 25.6%, just over). This is named plainly, per
-    the ruling, as a **documented residual leak, not zero**: rulings R4
-    and R5 together cut it roughly 4x from the first cut's measurement
-    (the reviewer's own figures: 6.97 -> 1.91 per key on this stream),
-    but what is left is still close to a quarter of a real, if slow,
-    learner's pay, not a rounding error. If the controller wants this
-    margin wider, the next lever is ruling R5's cap itself, not this
-    test's stream or threshold -- neither was tuned to force a pass here
-    (the ORIGINAL stream ruling R6 named is used verbatim, and the
-    asserted bound is the ruling's own 25%, not a loosened one).
+    Ruling R7 (the controller, after the previous round's own finding):
+    a single-base measurement of this stream's pay against the slow
+    learner's is not a stable property -- five otherwise-fair,
+    non-cherry-picked seed-base choices gave ratios from 23.9% to 45%
+    against a 25% gate, so a pass at ~24% would have been luck, not
+    evidence. This test now asserts only the robust fact: the
+    blind-decline pay per key, **averaged over five seed bases of 100
+    seeds each** (`_FIVE_BASES` below -- the same five bases used for
+    both this stream and the slow learner, so each base pairs one
+    measurement of each), is under 50% of the slow learner's pay
+    averaged over those same five bases. `progress.py` was not changed
+    for this ruling -- only how this one test measures and reports what
+    it already does.
+
+    Measured (five bases, 100 seeds each, 300 visits per key):
+
+    | base | blind mean pay | slow mean pay | ratio |
+    |------|---------------:|--------------:|------:|
+    | 4000 | 1.59 | 5.46 | 29.1% |
+    | 5000 | 2.28 | 6.63 | 34.3% |
+    | 6000 | 2.31 | 6.32 | 36.7% |
+    | 7000 | 1.64 | 4.98 | 32.9% |
+    | 8000 | 2.57 | 6.34 | 40.6% |
+
+    Per-base ratio range: 29.1% to 40.6%. Averaged pay: blind 2.08,
+    slow 5.95, **overall ratio 35.0%** -- comfortably under the 50%
+    gate, and far more stable across bases than the single-base figure
+    the previous round reported (24.0% at one specific pairing of bases,
+    which is not reproduced here because this test now pairs each base
+    with *itself* for both streams, rather than letting the two streams'
+    bases drift apart as the previous round's test did).
+
+    This is named plainly, per the ruling, as a **known residual
+    leak** (design section 14, item 8), not zero: rulings R4 and R5
+    narrowed it but did not close it, because a rising `e_blind` can
+    still carry some of `g`'s rise past both 2-SE gates even after R5's
+    cap holds `e_blind` fixed for the credit calculation itself (the cap
+    bounds the *size* of each credited visit, not whether a given visit
+    clears the gates at all). Whether this residual matters in practice
+    -- whether it meaningfully dulls the contrast between a world where
+    actions do something and one where they don't -- is exactly what
+    design section 14 item 5's frozen REAL-vs-SHAM check is for, not
+    something this unit test can settle on its own; this test's job is
+    only to keep the residual bounded and visible, not to judge whether
+    it is small enough for Bob.
     """
 
-    mean_slow, _ = _pay_and_share(_LIFE_SEEDS, 5000, _slow_learner_stream)
-    mean_blind, share_blind = _pay_and_share(_LIFE_SEEDS, 4000, _blind_regression_stream)
+    blind_means = []
+    slow_means = []
+    for base in _FIVE_BASES:
+        blind_means.append(_pay_and_share(_LIFE_SEEDS, base, _blind_regression_stream)[0])
+        slow_means.append(_pay_and_share(_LIFE_SEEDS, base, _slow_learner_stream)[0])
 
-    assert mean_blind <= 0.25 * mean_slow, (
-        f"blind-regression mean pay {mean_blind} exceeds 25% of the slow learner's {mean_slow} "
-        f"(share credited {share_blind}) -- documented residual leak exceeded its stated bound"
+    blind_avg = float(np.mean(blind_means))
+    slow_avg = float(np.mean(slow_means))
+    ratios = [b / s for b, s in zip(blind_means, slow_means)]
+
+    assert blind_avg < 0.5 * slow_avg, (
+        f"blind-decline average pay {blind_avg} is not under 50% of the slow learner's {slow_avg} "
+        f"(per-base ratios: {ratios})"
     )
 
 
