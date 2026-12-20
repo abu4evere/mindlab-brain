@@ -1,6 +1,7 @@
-# V2-35: Paper 1's winter studies on the clean Bob, DRAFT v2
+# V2-35: Paper 1's winter studies on the clean Bob, DRAFT v3
 
-**Draft v2, 19 Dec 2026.** v1 kept as `questions_draft_v1.md`; council round 1 in `roundtable_v235_2026-12-19.md`.
+**Draft v3, 19 Dec 2026, after council round 2** (all three: U was not a true sham; fixed in items 3 and 5; FELT -
+PREDICT made a co-primary; v2 kept as `questions_draft_v2.md`). **Draft v2, 19 Dec 2026.** v1 kept as `questions_draft_v1.md`; council round 1 in `roundtable_v235_2026-12-19.md`.
 v1's autumn cue (slower regrowth) was found invisible before winter (regrowth timers are set when food is eaten; food
 eaten in a 200-step autumn returns at winter's start even at normal speed). The creator chose the replacement: **darker
 days** ("we will go with your recommendation"). Not frozen; for council round 2 and the creator's sign-off. Paper 1 is
@@ -17,19 +18,23 @@ fading)? Is a longer horizon enough, does it help to know a forecast of its own 
    removed); the forecast has no season input.
 3. **Autumn is darker days, in the world:** over the 200 steps before each winter the light fades, so the eye's reach
    (fog) shrinks linearly from 5 cells to 3; it stays at 3 through the winter and returns to 5 when the winter ends.
+   **Winters are equally dark in every world** (fog 3 in W, U and every probe), so the winters themselves never differ.
    Food, regrowth and everything else are unchanged until winter. The values 5 and 3 are fixed here, before any pilot.
    Bob can notice the change only through his eye (lines stop seeing things further than the light reaches).
 4. **The forecast** (V2-17's linear TD predictor of his own future hunger, discount 0.995) takes, each with a short and a
    long trace (time constants 30 and 100): the body levels (hunger, tiredness, curiosity, stored energy above the
    setpoint) and **a summary of what his eye reports now**: the share of receptors that hit something and their mean
-   brightness (1/distance). Nothing about food or winter is singled out; the same inputs feed every forecast arm.
-5. **The sham world U:** the same winters, and two dark spells (the same fade 5 -> 3 over 200 steps, then back to 5
-   after 165 steps) scheduled independently of the winters (uniformly at random over the life, not overlapping a winter
-   or each other): darkness carries no information about when winter comes.
+   brightness (1/distance, 0 for a receptor that hits nothing, averaged over all receptors). Nothing about food or
+   winter is singled out; the same inputs feed every forecast arm.
+5. **The sham world U:** the same winters, as dark as W's (the light drops to fog 3 when each winter starts and returns
+   when it ends), and two fades (5 -> 3 over 200 steps, then straight back to 5) whose starts are drawn **independently
+   of the winters**, uniformly over the life, overlaps allowed: darkness carries no information about when winter comes,
+   and U's total dark time matches W's (two winters plus two 200-step fades in each).
 6. **Gates before any training (each frozen; if one fails the study stops and is redrafted, the world is never made
    easier):**
    - **Detectability:** on FROZEN's lives in W (pilot lands), a linear classifier on the forecast's inputs separates the
-     last 100 autumn steps from summer steps with AUROC >= 0.70 (cross-validated by land).
+     last 100 autumn steps from summer steps with AUROC >= 0.70 (cross-validated by land), reported beside a body-only
+     classifier and the same classifier on a world with no darkening.
    - **Winter length L** by V2-15's rule with an **eye-matched informed script** (the same 1D eye and its own map,
      no reflexes, told when autumn starts: walks to the nearest remembered food when E < 150, and in autumn whenever
      E < 175): the smallest L in {150, 165, 180, 195, 210} at which it survives both winters in >= 0.90 of lives while
@@ -42,7 +47,8 @@ fading)? Is a longer horizon enough, does it help to know a forecast of its own 
 - **FREE:** adult learning, discount 0.97.
 - **LONG:** adult learning, discount 0.995 (in the learner and the planner).
 - **PREDICT:** adult learning; the forecast (the same inputs and learning) is given to the brain as a fourth level, an
-  ordinary piece of information, **not** felt as hunger and not in the drive.
+  ordinary piece of information, **not** felt as hunger and not in the drive; its filter starts as a copy of the
+  hunger filter, so it has as easy a route into behaviour as FELT's.
 - **FELT:** adult learning; the forecast's hunger is felt: it replaces hunger in the brain's levels and in the drive
   (V2-17's ANTIC2R).
 - Secondary: **FELT-BODY** (FELT whose forecast has only the body levels, no eye summary), in W and U.
@@ -51,14 +57,16 @@ fading)? Is a longer horizon enough, does it help to know a forecast of its own 
 W and U; probes on W's lands: DO (dark spells, no winters) and WO (winters, no darkening); matched no-winter home
 survival for every arm; checkpoints at 250k, 500k, 750k, 1M steps.
 
-## Primary (decision rule)
-**Energy at winter onset, FELT - FREE, as the season interaction**: (FELT - FREE in W) - (FELT - FREE in U), paired by
-seed, 95% bootstrap interval over brains (10,000 resamples, generator 0); **preparation** if that interval's lower bound
-is above 0 and FELT - FREE in W is also above 0 (lower bound). Onset energy is averaged over winters reached alive, and
-pre-winter deaths are reported beside it.
-Key secondaries, the same interaction: LONG - FREE (is a longer horizon enough?), PREDICT - FREE (does knowing the
-forecast help?), **FELT - PREDICT (does feeling it matter beyond knowing it?)**; survival past the last winter; FELT -
-LONG; FELT-BODY - FELT (does the forecast read the light?).
+## Primary (two co-primaries, Holm)
+Both on **energy at the first winter's onset** (the cleanest measure: no earlier winter, least selection), paired by
+seed, 95% bootstrap interval over brains (10,000 resamples, generator 0), as season interactions:
+1. **FELT - FREE**: (FELT - FREE in W) - (FELT - FREE in U); **preparation** if its lower bound is above 0 **and**
+   FELT - FREE in W is above 0 (lower bound), so the effect comes from W, not from losses in U.
+2. **FELT - PREDICT**: the same interaction and condition: does feeling the forecast matter beyond knowing it?
+A life that dies before the first winter counts with its energy at death (pre-winter deaths reported beside).
+Key secondaries, the same interaction: LONG - FREE (is a longer horizon enough?), PREDICT - FREE (does knowing help?);
+onset energy at both winters; survival past the last winter; FELT - LONG; FELT-BODY - FELT (does the forecast read the
+light?); W- and U-trained brains tested on the same held-out dark autumns.
 
 ## Other secondaries
 The timing of preparation: forecast, hunger, energy and visibility across autumn (reserves built while still fed);
@@ -77,7 +85,8 @@ switch off, the old V2-17 path bit for bit; the season clock replaced by noise c
 5 -> 3 exactly; the forecast's inputs hold no world truth (V2-34's swap check); determinism.
 
 ## Expected before data (the creator fills in; Claude's guesses)
-A gate fails: 30%. Given the gates pass: FELT prepares 40%, PREDICT 20%, LONG 10%; FELT > PREDICT 30%.
+A gate fails: 30%. Given the gates pass: FELT prepares 40%, PREDICT 20%, LONG 10%; FELT > PREDICT 30%. Council round 2:
+DeepSeek FELT 45-55%, FELT > PREDICT 25-35%; ChatGPT FELT raises onset energy in W 75%.
 
 ## Compute
 5 arms x 2 worlds x 16 seeds x 1M steps + FELT-BODY + tests, on the three machines (Azure started and stopped by the
