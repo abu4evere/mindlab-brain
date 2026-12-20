@@ -31,6 +31,9 @@ class ButtonWorld(Body):
         hunger_rate: float = 1 / 300,
         meal: float = 0.3,
     ):
+        if n_buttons < 2:
+            raise ValueError("ButtonWorld needs at least 2 buttons")
+
         self.n_buttons = n_buttons
         self.n_lamps = n_lamps
         self.life = life
@@ -54,16 +57,20 @@ class ButtonWorld(Body):
 
     def _role_counts(self) -> list[str]:
         """One role per button: with 5 buttons, exactly 1 feeder, 2 switches,
-        1 noise, 1 nothing (plan Task 2). Scaled proportionally for other
-        button counts, with at least one feeder and one switch so the land
-        always has a workable feeder-enabling-lamp chain.
+        1 noise, 1 nothing (plan Task 2). There is always exactly one
+        feeder (the feeder-enabling-lamp mechanism needs exactly one), and
+        the remaining buttons are scaled proportionally across switch,
+        noise and nothing, with at least one switch (`__init__` already
+        rejects `n_buttons < 2`, so a switch always fits in what's left).
         """
 
         n = self.n_buttons
-        n_feeder = max(1, round(n * 0.2))
-        n_switch = max(1, round(n * 0.4))
-        n_noise = max(0, round(n * 0.2))
-        n_nothing = n - n_feeder - n_switch - n_noise
+        n_feeder = 1
+        remaining = n - n_feeder
+
+        n_switch = max(1, round(remaining * 0.5))
+        n_noise = max(0, round(remaining * 0.25))
+        n_nothing = remaining - n_switch - n_noise
 
         if n_nothing < 0:
             short = -n_nothing
@@ -74,14 +81,18 @@ class ButtonWorld(Body):
                 take = min(short, n_switch - 1)
                 n_switch -= take
                 short -= take
-            n_nothing = n - n_feeder - n_switch - n_noise
+            n_nothing = remaining - n_switch - n_noise
 
-        return (
+        roles = (
             ["feeder"] * n_feeder
             + ["switch"] * n_switch
             + ["noise"] * n_noise
             + ["nothing"] * max(0, n_nothing)
         )
+        assert len(roles) == n, (
+            f"_role_counts built {len(roles)} roles for {n} buttons"
+        )
+        return roles
 
     def reset(self, seed: int) -> Obs:
         self._rng = np.random.default_rng([seed, 235])

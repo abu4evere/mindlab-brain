@@ -101,6 +101,19 @@ def test_feeder_needs_lamp():
     assert after_feeder_2.senses[enabling_lamp] == 0.0
 
 
+def test_too_few_buttons_raises():
+    with pytest.raises(ValueError):
+        ButtonWorld(n_buttons=1)
+
+
+def test_role_counts_match_buttons():
+    for n in range(2, 9):
+        world = ButtonWorld(n_buttons=n)
+        world.reset(0)
+        assert len(world.roles) == n
+        assert world.roles.count("feeder") == 1
+
+
 def test_obs_passes_contract():
     world, obs = _land(11)
     check_obs(obs, world)
