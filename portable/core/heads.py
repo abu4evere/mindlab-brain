@@ -261,8 +261,12 @@ def explained(e_action: float, e_blind: float) -> float:
     actively wrong -- still something, just explained the wrong way),
     `explained(0, 0) == 0` (nothing to explain either way) -- and is
     antisymmetric under swapping the two errors (`explained(a, b) ==
-    -explained(b, a)`), matching the ratio form it replaces (which was
-    antisymmetric around 0 too, just unbounded).
+    -explained(b, a)`), a property the ratio form it replaces did *not*
+    have (controller finding M2, fix round 1 review: `(e_blind -
+    e_action) / e_blind` at `e_action=1, e_blind=2` gives `0.5`; swapped,
+    `e_action=2, e_blind=1` gives `-1`, not `-0.5` -- dividing by
+    `e_blind` alone breaks the symmetry between the two heads, on top of
+    being unbounded).
     """
 
     e_action = float(e_action)

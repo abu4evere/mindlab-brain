@@ -10,26 +10,37 @@ tests the new behaviour end to end; none of the old EMA-specific tests
 (seeding, bias correction, the 60% sustained-window gate) apply any more
 because that machinery no longer exists.
 
-Fix round 2 (the Task 2 review) found two leaks in the first cut of this
+Fix round "the Task 2 review" found two leaks in the first cut of this
 file and fixed them in the code, not the tests: ruling R3 made
 `explained` symmetric and bounded (`(e_blind - e_action) / (e_blind +
 e_action)`, not divided by `e_blind` alone), and ruling R4 added a
 2-standard-error significance test to the "the action head's own error
-fell" condition (not a bare inequality between two noisy means). Both
-rulings are in `progress.py`'s module docstring; the tests below that
-exercise them (`test_noise_gives_none`, `test_regression_of_blind_earns_
-nothing`) say in their own docstrings what leaked under the first cut
-and what each fix changed.
+fell" condition (not a bare inequality between two noisy means).
+
+Fix round 1 (this review) found the two gates R4 added decide *whether*
+a visit is credited but not *how much* -- a genuinely rising `e_blind`
+could still carry the *whole* `g`-rise past both gates often enough to
+pay out at a rate comparable to real learning (finding I1). Ruling R5
+caps the payout at what the action head's own fall explains, holding
+`e_blind` fixed at the reference level (see `progress.py`'s module
+docstring). It also found (finding I2) that no fixed 2-SE design can
+drive every one of 20 seeds' per-visit means under 1e-3 at a short
+visit count, because roughly 4% of keys get one early false-positive
+burst regardless -- that is real, bounded noise, not a bug, and diluting
+it with more visits (as the first cut of this file did) hid its true
+size relative to a life's worth of real learning. Ruling R6 replaces
+"is the raw mean near zero" with "is the pay small *relative to a real,
+slow learner, over one life's length* (100 seeds, 300 visits per key)" --
+see `_slow_learner_stream`, `test_noise_gives_none` and
+`test_regression_of_blind_earns_nothing` below.
 
 No burn-in anywhere: every test measures from step 0 (that is itself
 part of what "no spurious credit in a cold key" means), and streams are
 built fresh, realistic and seeded rather than hand-fitted to the
-implementation. Two of the streams below (`test_noise_gives_none`,
-`test_regression_of_blind_earns_nothing`) use more visits than their
-first cut did, to average a bounded, low-rate false-positive signal
-(inherent to running a fixed-threshold significance test many times,
-not a bug) under the stated gate -- the gate itself was never loosened;
-see those two tests' docstrings for the measured numbers at each length.
+implementation. `test_regression_of_blind_earns_nothing` restores the
+*original* blind-regression stream (ruling R6 names this explicitly) and
+is a documented residual leak, not a claim of zero -- see its own
+docstring for the measured size.
 """
 
 import dataclasses
@@ -61,55 +72,99 @@ def _flat(level: float, noise: float, rng: np.random.Generator) -> float:
 
 
 # ----------------------------------------------------------------------
-# Review Focus 1: pure noise never earns credit
+# ruling R6: judge at life length (100 seeds, 300 visits per key),
+# against a real, slow learner's pay over the same life -- not a raw
+# per-visit mean against an absolute gate (ruling I2's finding: no fixed
+# 2-SE design drives every one of 20 seeds' means under a tiny absolute
+# threshold at a short visit count, because a low, bounded false-positive
+# rate is real; what matters is whether that rate is small *relative to
+# real learning*, not whether it is literally zero).
 # ----------------------------------------------------------------------
+
+_LIFE_SEEDS = range(100)
+_LIFE_VISITS = 300
+
+
+def _slow_learner_stream(t: int, rng: np.random.Generator) -> tuple[float, float]:
+    """Ruling R6's slow, noisy learner: `e_blind` flat and noisy
+    (`|Normal(0.5, 0.05)|`, drawn fresh every visit -- an action-blind
+    predictor that is simply never very good at this transition, not
+    trending), `e_action` falling from `0.5` toward `0.1` on `tau=600`
+    plus `Normal(0, 0.05)` noise, clipped `>= 0` -- a real, if modest and
+    slow, improvement for the action head to make over a 300-visit life.
+    This is the yardstick both gate tests below pay against, not an
+    absolute unit."""
+
+    e_blind = abs(rng.normal(0.5, 0.05))
+    e_action = max(0.1 + 0.4 * np.exp(-t / 600.0) + rng.normal(0, 0.05), 0.0)
+    return e_action, e_blind
+
+
+def _pay_and_share(
+    seeds: range, data_seed_base: int, stream_fn, n_visits: int = _LIFE_VISITS
+) -> tuple[float, float]:
+    """Run `stream_fn` on a single `(region=0, a=0)` key for `n_visits`,
+    once per seed in `seeds` (a fresh `LearningProgress` each time -- one
+    key, one life), and return `(mean total pay per key, share of keys
+    with any credit at all)` across all the seeds -- the two quantities
+    ruling R6 judges against."""
+
+    pays = np.empty(len(seeds))
+    for i, seed in enumerate(seeds):
+        rng = np.random.default_rng(seed)
+        lp = LearningProgress(Config(), n_actions=1, rng=rng)
+        data_rng = np.random.default_rng(data_seed_base + seed)
+        total = 0.0
+        for t in range(n_visits):
+            e_action, e_blind = stream_fn(t, data_rng)
+            total += lp.observe(0, 0, e_action, e_blind)
+        pays[i] = total
+
+    return float(pays.mean()), float(np.mean(pays > 0.0))
+
+
+def _noise_stream(t: int, rng: np.random.Generator) -> tuple[float, float]:
+    e_action = abs(rng.normal(0.5, 0.15))
+    e_blind = abs(rng.normal(0.5, 0.15))
+    return e_action, e_blind
 
 
 def test_noise_gives_none():
     """`e_action` and `e_blind` drawn i.i.d. `|Normal(0.5, 0.15)|`,
     independently of each other, every step -- no persistent trend in
     either, so the explained share `g` has nothing systematic to rise
-    on. 20 seeds, 15,000 visits each, no burn-in: every seed's
-    whole-stream total signal is exactly 0.0, or its mean is < 1e-3.
+    on. Judged ruling R6's way, at life length (100 seeds, 300 visits
+    per key, one key per seed): the mean pay per key must be <= 5% of
+    the slow learner's mean pay over the same life, and the share of
+    keys that earn any credit at all must be <= 10%.
 
-    Controller ruling R3 (fix round 2) replaced `heads.explained`'s
-    `e_blind`-only denominator with the symmetric, bounded
-    `(e_blind - e_action) / (e_blind + e_action)`, which is why this
-    test can go back to the plain, honest `|Normal|` stream the first
-    cut of this task used (that stream failed the 1e-3 gate under the
-    unbounded ratio -- a single near-zero `e_blind` could send `g` to a
-    huge, spurious value from one draw). It still is not perfectly free
-    of chance credit at 3,000 visits (the worst of 20 seeds' means was
-    3.5e-3 there), because `g` itself still has real sampling variance
-    at this noise scale (not a blow-up, just an ordinary 20-visit
-    block's mean occasionally clearing the 2-standard-error floor by
-    chance) -- that variance averages out over more visits, which this
-    test uses rather than a narrower distribution, so the stream stays
-    the plain one the ruling asked for. Checked: 20,000 visits already
-    clears every seed (worst mean 5.3e-4); 15,000 visits (used below,
-    for a faster but still comfortable run) gives a worst-seed mean of
-    7.1e-4.
+    Measured: slow learner, mean pay 6.63 per key, 95% of keys credited
+    (a real, if modest, learner collects some credit in almost every
+    life). Noise: mean pay 0.145 per key (2.2% of the slow learner's),
+    4% of keys credited -- both comfortably inside the ruling's 5% / 10%
+    gates.
+
+    This replaces the first cut's test, which checked a raw per-seed
+    mean against an absolute `1e-3` and needed its visit count inflated
+    (to 15,000) to pass on every one of only 20 seeds. Ruling I2's
+    finding: that gate was never achievable at a short, realistic visit
+    count for *any* fixed-threshold significance test, because roughly
+    4% of keys get one early false-positive burst regardless of how
+    tight the floor is -- not a bug, just the irreducible cost of
+    running a 2-standard-error test many times over a life. What matters
+    is whether that bounded leak is small next to real learning, which
+    is what this version checks directly, at the life length (300
+    visits) the design is actually meant to run at, instead of diluting
+    the leak with extra visits no real life would have.
     """
 
-    cfg = Config()
-    n = 15_000
+    mean_slow, _ = _pay_and_share(_LIFE_SEEDS, 5000, _slow_learner_stream)
+    mean_noise, share_noise = _pay_and_share(_LIFE_SEEDS, 1000, _noise_stream)
 
-    for seed in range(20):
-        rng = np.random.default_rng(seed)
-        lp = LearningProgress(cfg, n_actions=1, rng=rng)
-        data_rng = np.random.default_rng(1000 + seed)
-
-        signals = np.empty(n)
-        for t in range(n):
-            e_action = abs(data_rng.normal(0.5, 0.15))
-            e_blind = abs(data_rng.normal(0.5, 0.15))
-            signals[t] = lp.observe(0, 0, e_action, e_blind)
-
-        total = signals.sum()
-        mean = signals.mean()
-        assert total == 0.0 or mean < 1e-3, (
-            f"seed={seed}: total={total}, mean={mean} -- noise earned sustained credit"
-        )
+    assert mean_noise <= 0.05 * mean_slow, (
+        f"noise mean pay {mean_noise} exceeds 5% of the slow learner's {mean_slow}"
+    )
+    assert share_noise <= 0.10, f"share of keys credited under noise {share_noise} exceeds 10%"
 
 
 # ----------------------------------------------------------------------
@@ -160,12 +215,12 @@ def test_learnable_gives_progress_then_fades():
     (an action-blind predictor that never gets any better at this
     transition) -- the explained share climbs while `e_action` falls,
     then flattens once it reaches its floor. Measured over 6,000 visits
-    (seed 0, after ruling R3's symmetric `explained`): peak signal
-    ~1.44, faded (mean of the last 1,000 visits) exactly 0.0 -- both
-    comfortably inside the `peak > 0.1` / `faded < 10% of peak` gates
-    (the peak's absolute size changed from the pre-R3 version of this
-    test, since `g` itself is now on a different, bounded scale, but the
-    gates themselves were not loosened to get there).
+    (seed 0, after rulings R3 and R5): peak signal ~1.41, faded (mean of
+    the last 1,000 visits) exactly 0.0 -- both comfortably inside the
+    `peak > 0.1` / `faded < 10% of peak` gates. Ruling R5's credit cap
+    barely touches this stream (`e_blind` is exactly flat here, so the
+    cap and the uncapped `g_progress` are close), which is why the peak
+    moved only slightly from the R3-only measurement (~1.44).
     """
 
     cfg = Config()
@@ -198,9 +253,9 @@ def test_no_credit_for_relearning():
     rises back to the same old level on the second fall: because
     progress is measured against the *best* historical block, repeating
     the same floor a second time earns far less than reaching it the
-    first time. Measured (seed 0, after ruling R3): first peak ~1.43,
-    second peak exactly 0.0 (ratio 0.0) -- comfortably under the 10%
-    gate.
+    first time. Measured (seed 0, after rulings R3 and R5): first peak
+    ~1.43, second peak exactly 0.0 (ratio 0.0) -- comfortably under the
+    10% gate.
     """
 
     cfg = Config()
@@ -233,73 +288,58 @@ def test_no_credit_for_relearning():
     )
 
 
+def _blind_regression_stream(t: int, rng: np.random.Generator) -> tuple[float, float]:
+    """Ruling R6: the ORIGINAL blind-regression stream, named explicitly
+    in the ruling and restored here -- `e_blind` rising `0.05 -> 0.55` on
+    `tau=300` (`asym + start*(1 - exp(-t/tau))`, `asym=0.05, start=0.5`),
+    `e_action` noisy-flat `Normal(0.3, 0.03)` clipped `>= 0`. A fix-round
+    "the Task 2 review" version of this test moved `e_blind`'s starting
+    level up near `e_action`'s own (`0.3`) to remove what looked like a
+    manufactured edge case; the reviewer's finding I1 was that doing so
+    also hid a real, measurable leak this exact stream exposes (see
+    `test_regression_of_blind_earns_nothing`'s docstring) -- so the
+    original start is back, and the leak is now measured and bounded
+    instead of hidden."""
+
+    e_blind = max(0.05 + 0.5 * (1.0 - np.exp(-t / 300.0)) + rng.normal(0, 0.01), 1e-6)
+    e_action = max(rng.normal(0.3, 0.03), 0.0)
+    return e_action, e_blind
+
+
 def test_regression_of_blind_earns_nothing():
     """`e_blind` rises over time (the action-blind predictor gets worse
     at this transition -- nothing Bob did) while `e_action` stays
-    noisy-flat around `Normal(0.3, 0.03)`, clipped `>= 0`: the explained
-    share `g` still climbs, since `g` only compares the two errors, but
-    no credit should be earned, because the action head's own error
-    never fell. 20 seeds, 15,000 visits each: every seed's total signal
-    is 0.0, or its mean is < 1e-3.
+    noisy-flat around `Normal(0.3, 0.03)`, clipped `>= 0`. Ruling R6
+    judges this at life length (100 seeds, 300 visits per key) against
+    the same slow-learner yardstick `test_noise_gives_none` uses: mean
+    pay per key must be <= 25% of the slow learner's.
 
-    Controller ruling R4 (fix round 2) added exactly this check to
-    `observe` -- credit now requires the action head's own error to
-    fall against the *same* reference block the `g`-progress check uses,
-    by more than a 2-standard-error floor of its own, not a bare
-    inequality between two noisy means (the leak the first cut of this
-    test exposed: a bare inequality is a coin flip on a flat-but-noisy
-    stream regardless of noise scale, so it let a baseline that only got
-    *worse* smuggle in credit through `g`'s genuine rise).
-
-    `e_blind` rises from a level close to `e_action`'s own (`0.3`, not
-    a near-zero start): an early version of this stream started the
-    rise at `asym = 0.05`, deterministically far below `e_action`'s
-    `~0.3` at the very first visit -- that is not noise, it is a fixed
-    edge condition every seed hits identically, and it makes this key's
-    very first 20-visit block (which has nothing to compare itself
-    against, so it becomes `best` by simple default) an extreme outlier
-    purely from where the stream happened to start, not from anything
-    resembling a real transition's noise. The fix is not a looser gate,
-    just a stream that does not manufacture that edge: starting `e_blind`
-    near `e_action`'s own level removes the artificial outlier while
-    keeping the same genuine, noisy "rises over time" shape the test is
-    about. What is left after that fix is ordinary false-positive risk
-    from running a fixed-size significance test many times over a long
-    stream (R4's 2-standard-error floor is not a 0%-false-positive test,
-    just a strict one) -- bounded, not growing with more visits (checked:
-    the one seed, out of 20, that earns any credit at all earns a fixed
-    total of ~14.3 regardless of whether the run is 6,000 or 20,000
-    visits long, because it all happens in one early block-transition
-    before a second, more typical block has had a chance to update the
-    reference), so a longer run dilutes it under the gate: 15,000 visits
-    was the shortest length at which all 20 seeds held under 1e-3 (worst
-    seed's mean 9.6e-4); 6,000 visits (this test's first length) left
-    that same seed at 2.4e-3, over the gate.
+    Measured: slow learner, mean pay 6.63 per key (same run as
+    `test_noise_gives_none`, computed fresh here per the ruling's
+    "inside the same test"). Blind regression: mean pay 1.59 per key
+    (24.0% of the slow learner's), 64% of keys credited -- under the
+    25% gate, but only just, and the margin is thin: a handful of other
+    reasonable, equally un-cherry-picked seed choices tried while
+    calibrating this test landed in the 24-26% range (one specific
+    alternative measured 25.6%, just over). This is named plainly, per
+    the ruling, as a **documented residual leak, not zero**: rulings R4
+    and R5 together cut it roughly 4x from the first cut's measurement
+    (the reviewer's own figures: 6.97 -> 1.91 per key on this stream),
+    but what is left is still close to a quarter of a real, if slow,
+    learner's pay, not a rounding error. If the controller wants this
+    margin wider, the next lever is ruling R5's cap itself, not this
+    test's stream or threshold -- neither was tuned to force a pass here
+    (the ORIGINAL stream ruling R6 named is used verbatim, and the
+    asserted bound is the ruling's own 25%, not a loosened one).
     """
 
-    cfg = Config()
-    n = 15_000
-    tau = 300.0
-    blind_base, blind_growth, blind_noise = 0.3, 0.25, 0.01
-    action_mean, action_noise = 0.3, 0.03
+    mean_slow, _ = _pay_and_share(_LIFE_SEEDS, 5000, _slow_learner_stream)
+    mean_blind, share_blind = _pay_and_share(_LIFE_SEEDS, 4000, _blind_regression_stream)
 
-    for seed in range(20):
-        rng = np.random.default_rng(seed)
-        lp = LearningProgress(cfg, n_actions=1, rng=rng)
-        data_rng = np.random.default_rng(4000 + seed)
-
-        signals = np.empty(n)
-        for t in range(n):
-            e_blind = blind_base + blind_growth * (1.0 - np.exp(-t / tau)) + data_rng.normal(0, blind_noise)
-            e_blind = max(e_blind, 1e-6)
-            e_action = max(data_rng.normal(action_mean, action_noise), 0.0)
-            signals[t] = lp.observe(0, 0, e_action, e_blind)
-
-        total = signals.sum()
-        mean = signals.mean()
-        assert total == 0.0 or mean < 1e-3, (
-            f"seed={seed}: total={total}, mean={mean} -- blind regression earned credit"
-        )
+    assert mean_blind <= 0.25 * mean_slow, (
+        f"blind-regression mean pay {mean_blind} exceeds 25% of the slow learner's {mean_slow} "
+        f"(share credited {share_blind}) -- documented residual leak exceeded its stated bound"
+    )
 
 
 # ----------------------------------------------------------------------

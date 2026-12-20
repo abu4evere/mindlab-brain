@@ -43,6 +43,23 @@ fix, below: the same 2-standard-error significance test `g`'s own
 progress check uses, applied to `e_action` against the *same* reference
 block).
 
+Round 3 (ruling R5 -- the fix-round-1 review): R4's two gates (both
+2-standard-error tests) decide *whether* a visit is credited, but what
+got paid out was still the *whole* rise in `g`, `g_progress`, even on a
+genuinely rising `e_blind` -- and a rising `e_blind` alone can carry
+`g_progress` well past both gates often enough to pay out at a rate the
+reviewer measured as comparable to a real, slow learner's (7.0-7.3 units
+per key, 80-88% of keys credited, over 100 seeds x 300 visits on the
+original blind-regression stream). R5's fix changes *how much* is paid,
+not just whether: credit is capped at how far the explained share would
+have risen from the action head's own fall *alone*, holding `e_blind`
+fixed at the reference block's own level --
+`explained(mean(recent e_action), best.mean_e_blind) -
+explained(best.mean_e_action, best.mean_e_blind)` -- so a `g`-rise that
+is really `e_blind` getting worse (which raises `explained` even at a
+fixed `e_action`) no longer inflates the payout, only a fall in
+`e_action` itself does.
+
 Four failure modes this is built to resist, by the machinery below:
 
 - **An unpredictable TV.** A pure-noise `(e_action, e_blind)` stream has
@@ -67,15 +84,22 @@ Four failure modes this is built to resist, by the machinery below:
   a second climb back to the same ceiling a first climb already reached
   cannot beat that ceiling, so it earns far less credit the second time.
   `test_no_credit_for_relearning` checks this.
-- **A baseline getting worse is not progress (ruling R4).** `g` can rise
-  because `e_blind` got worse rather than because `e_action` got better;
-  credit requires *both* a `g`-rise past its noise floor *and* that the
-  action head's own error (`e_action`) fell relative to the *same*
-  reference block `g` is measured against, by more than that
+- **A baseline getting worse is not progress (rulings R4, R5).** `g` can
+  rise because `e_blind` got worse rather than because `e_action` got
+  better. R4: credit requires *both* a `g`-rise past its noise floor
+  *and* that the action head's own error (`e_action`) fell relative to
+  the *same* reference block `g` is measured against, by more than that
   comparison's own 2-standard-error floor -- a bare inequality between
   two noisy means is not enough (R4's diagnosis: it is a coin flip on a
-  truly flat stream, regardless of noise scale). `test_regression_of_
-  blind_earns_nothing` checks this.
+  truly flat stream, regardless of noise scale). R5: clearing both gates
+  still is not the same as the *size* of the payout being justified --
+  even past both gates, a genuinely rising `e_blind` can carry
+  `g_progress` far above what `e_action`'s own fall explains, so the
+  amount credited is capped at that smaller, `e_blind`-held-fixed figure
+  (a *documented residual*, not a claim of zero leak -- see
+  `test_regression_of_blind_earns_nothing`'s own docstring for the
+  measured size of what is left). `test_regression_of_blind_earns_
+  nothing` checks this.
 
 `bonus` is the felt pull toward an action never tried in a region (design
 section 14, item 4): "as interesting as the strongest progress he has
@@ -104,13 +128,16 @@ class _Block:
     the mean and sample variance (ddof=1) of `g` over its 20 visits, the
     mean and sample variance (ddof=1) of `e_action` over the same 20
     visits (ruling R4: the e_action significance check needs its own
-    variance, exactly like `g`'s does), and the visit count at which it
-    closed (`end_index`)."""
+    variance, exactly like `g`'s does), the mean `e_blind` over the same
+    20 visits (ruling R5: crediting only the action head's own explained
+    share needs this block's blind-error level as a fixed reference), and
+    the visit count at which it closed (`end_index`)."""
 
     mean_g: float
     var_g: float
     mean_e_action: float
     var_e_action: float
+    mean_e_blind: float
     end_index: int
 
 
@@ -130,10 +157,10 @@ class LearningProgress:
 
     Memory is bounded by construction: at most `cfg.lp_protos *
     n_actions` keys, each holding one fixed-size history `deque` (at most
-    `2 * cfg.lp_window` `(g, e_action)` pairs), at most two `_Block`
-    records (the best closed block and the latest -- nothing earlier is
-    ever looked up again, see `observe`'s docstring), a visit counter and
-    a last-signal float.
+    `2 * cfg.lp_window` `(g, e_action, e_blind)` triples), at most two
+    `_Block` records (the best closed block and the latest -- nothing
+    earlier is ever looked up again, see `observe`'s docstring), a visit
+    counter and a last-signal float.
     """
 
     def __init__(self, cfg: Config, n_actions: int, rng: np.random.Generator):
@@ -255,59 +282,74 @@ class LearningProgress:
         `a` is used only as half of the dict key `(region, a)`; its value
         is never inspected otherwise.
 
-        Steps (design section 14, items 1-3; rulings R3 and R4):
+        Steps (design section 14, items 1-3; rulings R3, R4 and R5):
         1. `g = explained(e_action, e_blind)` (Task 1; symmetric and
            bounded to `[-1, 1]` since ruling R3, `0.0` when both errors
            are at or below the noise floor, never unbounded or `NaN` --
-           Review Focus 2). Append `(g, e_action)` to this key's history,
-           a deque bounded at `2 * cfg.lp_window` pairs (Review Focus 5).
+           Review Focus 2). Append `(g, e_action, e_blind)` to this key's
+           history, a deque bounded at `2 * cfg.lp_window` triples
+           (Review Focus 5).
         2. On every `cfg.lp_window`-th visit of this key (visit `W`,
            `2W`, `3W`, ...), close a block from the `W` just-finished
-           `(g, e_action)` pairs: the mean and sample variance (ddof=1)
-           of each of `g` and `e_action` over the block, and its visit
-           index. Fold the *previous* `latest` block (now no longer the
-           most recent) into `best` if its mean `g` beats `best`'s (or
-           `best` is still unset), and set `latest` to the newly closed
-           block. Only `best` and `latest` are ever kept -- see the note
-           below on why nothing earlier is needed.
+           triples: the mean and sample variance (ddof=1) of each of `g`
+           and `e_action` over the block, the plain mean of `e_blind`
+           over the block (ruling R5; no variance needed, only used as a
+           fixed reference level), and its visit index. Fold the
+           *previous* `latest` block (now no longer the most recent)
+           into `best` if its mean `g` beats `best`'s (or `best` is
+           still unset), and set `latest` to the newly closed block.
+           Only `best` and `latest` are ever kept -- see the note below
+           on why nothing earlier is needed.
         3. Once this key has at least `2 * cfg.lp_window` visits: let
-           `recent` be the last `cfg.lp_window` `(g, e_action)` pairs (a
-           sliding window, re-evaluated every visit, not only when a
-           block closes -- Oudeyer-style), and let `best` be the
-           reference block from step 2. `progress = mean(recent g) -
-           best.mean_g`, counted only if it clears a fixed
-           two-standard-error floor, `2 * sqrt(var(recent g)/W +
-           best.var_g/W)` (sample variances; if both are exactly 0 and
-           `progress > 0`, the floor is 0 and a truly deterministic
-           improvement counts). Ruling R4: it counts only if, in
-           addition, the action head's own error fell against that
-           *same* reference block by a floor of the same shape --
-           `best.mean_e_action - mean(recent e_action)` must clear
-           `2 * sqrt(var(recent e_action)/W + best.var_e_action/W)` --
-           not a bare inequality between two noisy means (which a flat,
-           merely-noisy `e_action` would satisfy by chance roughly half
-           the time, letting a baseline that only got *worse* smuggle in
-           credit through `g`'s rise alone; `test_regression_of_blind_
-           earns_nothing` is the regression test for exactly this leak).
-        4. Return `cfg.reward_scale * progress` when both conditions
-           hold, else `0.0`. Store it as this key's last signal (for
-           `bonus`) and raise `max_felt` if it is the largest signal felt
-           so far in this body.
+           `recent` be the last `cfg.lp_window` triples (a sliding
+           window, re-evaluated every visit, not only when a block
+           closes -- Oudeyer-style), and let `best` be the reference
+           block from step 2. `g_progress = mean(recent g) -
+           best.mean_g`, gated on clearing a fixed two-standard-error
+           floor, `2 * sqrt(var(recent g)/W + best.var_g/W)` (sample
+           variances; if both are exactly 0 and `g_progress > 0`, the
+           floor is 0 and a truly deterministic improvement counts).
+           Ruling R4: gated, in addition, on the action head's own error
+           having fallen against that *same* reference block by a floor
+           of the same shape -- `best.mean_e_action -
+           mean(recent e_action)` must clear `2 * sqrt(var(recent
+           e_action)/W + best.var_e_action/W)` -- not a bare inequality
+           between two noisy means (which a flat, merely-noisy
+           `e_action` would satisfy by chance roughly half the time).
+        4. Ruling R5: when both gates pass, the amount credited is not
+           `g_progress` itself but `min(g_progress, action_term)`,
+           clipped to `>= 0`, where `action_term =
+           explained(mean(recent e_action), best.mean_e_blind) -
+           explained(best.mean_e_action, best.mean_e_blind)` -- the rise
+           in explained share `e_action`'s own fall alone would produce,
+           with `e_blind` held fixed at the reference block's level. A
+           `g`-rise driven mainly by `e_blind` getting worse (which
+           raises `explained` even at an unchanged `e_action`) no longer
+           inflates the payout: `action_term` only moves with
+           `e_action`, so it caps the credit at what the action head
+           itself explains. This is a documented reduction of the leak
+           R4's two gates still let through, not a claim of zero
+           residual -- see `test_regression_of_blind_earns_nothing` for
+           the measured size of what is left.
+        5. Return `cfg.reward_scale * min(g_progress, action_term)`
+           (clipped to `>= 0`) when both gates hold, else `0.0`. Store it
+           as this key's last signal (for `bonus`) and raise `max_felt`
+           if it is the largest signal felt so far in this body.
 
         Why `best`/`latest` are enough, and nothing earlier is ever kept:
         "the best closed block that ended at or before the start of
         `recent`" must exclude whichever block is still *inside*
         `recent`'s span -- and since blocks close every `W` visits and
-        `recent` is always the last `W` pairs, at any time exactly one
+        `recent` is always the last `W` triples, at any time exactly one
         closed block (the current `latest`) overlaps `recent`; every
         older closed block is eligible. `best` is maintained to already
         exclude the current `latest` (it only ever folds in a block once
         a *newer* one has closed, at which point that block has become
         eligible), so `best` directly answers "the best *eligible*
         closed block" without re-scanning history -- and, since ruling
-        R4 now measures the e_action condition against this same `best`
-        rather than against the block immediately before `recent`, no
-        second reference block is needed at all.
+        R4 measures the e_action condition, and ruling R5 the credit cap,
+        against this same `best`, no second reference block is needed at
+        all.
         """
 
         self._check_key(region, a)
@@ -322,20 +364,22 @@ class LearningProgress:
         if hist is None:
             hist = deque(maxlen=2 * W)
             self._history[key] = hist
-        hist.append((g, e_action))
+        hist.append((g, e_action, e_blind))
 
         n = self._visits.get(key, 0) + 1
         self._visits[key] = n
 
         if n % W == 0:
-            block_pairs = list(hist)[-W:]
-            gs = np.array([p[0] for p in block_pairs], dtype=np.float64)
-            eas = np.array([p[1] for p in block_pairs], dtype=np.float64)
+            block_triples = list(hist)[-W:]
+            gs = np.array([p[0] for p in block_triples], dtype=np.float64)
+            eas = np.array([p[1] for p in block_triples], dtype=np.float64)
+            ebs = np.array([p[2] for p in block_triples], dtype=np.float64)
             new_block = _Block(
                 mean_g=float(gs.mean()),
                 var_g=float(gs.var(ddof=1)),
                 mean_e_action=float(eas.mean()),
                 var_e_action=float(eas.var(ddof=1)),
+                mean_e_blind=float(ebs.mean()),
                 end_index=n,
             )
 
@@ -348,9 +392,9 @@ class LearningProgress:
         signal = 0.0
         if n >= 2 * W:
             best, _latest = self._blocks[key]
-            recent_pairs = list(hist)[-W:]
-            recent_g = np.array([p[0] for p in recent_pairs], dtype=np.float64)
-            recent_e = np.array([p[1] for p in recent_pairs], dtype=np.float64)
+            recent_triples = list(hist)[-W:]
+            recent_g = np.array([p[0] for p in recent_triples], dtype=np.float64)
+            recent_e = np.array([p[1] for p in recent_triples], dtype=np.float64)
 
             g_progress = float(recent_g.mean()) - best.mean_g
             g_floor = 2.0 * math.sqrt(float(recent_g.var(ddof=1)) / W + best.var_g / W)
@@ -359,7 +403,16 @@ class LearningProgress:
             e_floor = 2.0 * math.sqrt(float(recent_e.var(ddof=1)) / W + best.var_e_action / W)
 
             if g_progress > g_floor and e_progress > e_floor:
-                signal = self.cfg.reward_scale * g_progress
+                # Ruling R5: cap the payout at the explained-share rise
+                # the action head's own fall alone would produce, with
+                # e_blind held fixed at the reference block's level --
+                # a g_progress rise driven mainly by e_blind getting
+                # worse no longer inflates the credit.
+                action_term = explained(float(recent_e.mean()), best.mean_e_blind) - explained(
+                    best.mean_e_action, best.mean_e_blind
+                )
+                credit = min(g_progress, action_term)
+                signal = max(0.0, self.cfg.reward_scale * credit)
 
         self._last_signal[key] = signal
         if signal > self.max_felt:
