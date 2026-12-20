@@ -1,0 +1,7 @@
+PASS 1 every new switch off equals the build before V2-35 (old-style adult training)  (30,000 steps, 28 winter onsets)
+PASS 2 no season sense in Bob: moving the autumns (light off) changes nothing in a FELT training  (30,000 steps)
+PASS 3 the light follows the calendar (5 -> 3 over the fade, 3 in winter, 5 otherwise)  (825 steps checked (200 in a fade, 165 in winter), 0 wrong)
+PASS 4 the kind memory overwritten with noise changes nothing (the forecast holds no world truth)  (30,000 steps)
+PASS 5 PREDICT's fourth level is the forecast, FREE's is 0  ({"FREE": [0.0, 0.84375], "PREDICT": [0.034123012424549334, 0.84375], "FELT-BODY": [0.0, 0.84375]})
+PASS 6 determinism: a V2-35 FELT training twice  (30,000 steps)
+6/6 pass
