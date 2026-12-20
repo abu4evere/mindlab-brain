@@ -1,6 +1,6 @@
 # Mind Lab: the brain workbench, the imagining brain, and the scorecard (started 11 November 2026)
 
-**Latest (19 December 2026): read `D:\acl\CLAUDE.md` (its "Lessons we learned the hard way: NEVER REPEAT" section),
+**Latest (20 December 2026): read `D:cl\docs\HANDOFF_2026-12-20.md` (portable brain v1 merged; curiosity v1.1 in progress, branch curiosity-v1-1 in D:\mindlab-portable).** **Latest (19 December 2026): read `D:\acl\CLAUDE.md` (its "Lessons we learned the hard way: NEVER REPEAT" section),
 then `D:\acl\docs\HANDOFF_2026-12-19.md`.** The meaning audit (`AUDIT_meanings_2026-12-18.md`): never write a meaning
 into Bob; every skill must be portable to other worlds and bodies. The base Bob is now V2-34's CLEAN recipe (1D eye,
 colour memory, no parent, no walking reflexes; `brain_v2/V234/findings.md`), not BEST. The portable brain's design:
