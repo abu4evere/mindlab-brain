@@ -166,3 +166,17 @@ direction-to-apple gift), after the button world.
   bodies. Now each body has its own bundle (input map with its slow copy, action embeddings, decoder, need heads,
   learning progress) and the shared core (recurrent encoder, action model for the code, value, replay) holds no body
   state: about 5,900 shared numbers, about 1,250 per button-world body (ledger rulings R17, R19, R20).
+- **20 Dec 2026, final review of the whole build (correction to the learning-progress line above).** In the
+  isolated tests learning progress earns a clear signal, but **in the assembled agent it is exactly 0** (0 of ~19,500
+  learning steps over three seeds; curiosity had no effect on behaviour). Likely causes, not yet proven: the
+  "action-blind" control is not blind, because the code already carries the previous action and Bob's choices are
+  persistent; most learning happens in the first ~100 steps, before a situation has enough history to be credited;
+  and even at its isolated size the signal would be ~1,000 times smaller than the planner's other terms, with no
+  setting to weigh it. **Exploration:** with curiosity silent, the planner is greedy, and in two lives Bob never tried
+  one of his five buttons; the design has no rule for trying something new. **Other open points:** the shuffle check
+  says little in the button world (its layout is re-dealt every land anyway); keeping old skills in a new body
+  protects the heads and value but not the encoder's link to the old adapter; the encoder sees need changes, not need
+  levels. These are design questions for the creator before the button-world study is drafted. The core's count at
+  the end of the build is 9,337 numbers (the action-blind control doubles the action model), plus ~1,300 per
+  button-world body. A world fault was also fixed: the button world let hunger go below zero, banking food without
+  limit, so random and expert both survived every life.
