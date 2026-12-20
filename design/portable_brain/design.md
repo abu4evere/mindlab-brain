@@ -180,3 +180,28 @@ direction-to-apple gift), after the button world.
   the end of the build is 9,337 numbers (the action-blind control doubles the action model), plus ~1,300 per
   button-world body. A world fault was also fixed: the button world let hunger go below zero, banking food without
   limit, so random and expert both survived every life.
+
+## 14. Curiosity v1.1 (decided by the assistant at the creator's word, 20 Dec 2026: "i do not know really so you decide")
+Inputs: the silent-curiosity diagnosis (§13), the council round table (`roundtable_curiosity_2026-12-20.md`) and the
+research note (`D:/acl/docs/research/curiosity_researchers_2026-12-20.md`). The creator's two answers: curiosity is
+about anything Bob can learn, not only what touches his needs; and curiosity is its own drive, "just curiosity", not
+a payment traded against food.
+1. **What is measured.** Two small heads on the shared core predict the next raw senses and need changes (a stationary
+   target, not the drifting code): one knows the action, one does not. Both are scored on the same transition before
+   either learns from it; the per-step gap g = (blind error − action error) / blind error is the share of the
+   surprise that Bob's own action explains (0 to 1, no units).
+2. **Progress, Oudeyer-style.** Per situation and action, progress = how much the mean gap over the last 20 visits
+   exceeds the best mean gap of any earlier 20-visit block (so relearning earns nothing), counted only when the action
+   head's own error also fell and the rise is more than 2 standard errors of the paired differences. No 500-step
+   average and no 60% gate (they starved the signal).
+3. **Size: no exchange rate chosen by us.** The gap is already a share between 0 and 1; curiosity = 10 x progress,
+   the same factor the body already uses for felt relief (understanding all of a surprise counts like easing one
+   need fully). No running statistic of Bob's own rewards, and no extra rule tying curiosity to hunger: the planner
+   adds the two drives, and how they trade off is left to be observed (the animal evidence is mixed: hunger raises
+   exploration but sidelines other drives).
+4. **Trying new things.** In each situation, an action never tried there is tried once (chosen at random among the
+   untried), with no reward attached; then ordinary planning. (Three of four council members chose "once".)
+5. **First check (frozen before any data):** REAL vs SHAM button worlds (in SHAM the consequences are shuffled so
+   nothing is controllable), paired seeds, the assembled agent: curiosity clearly above zero in REAL and near zero in
+   SHAM, falling after mastery; every button tried; decisions that curiosity changes counted; time to first progress
+   per situation logged.
