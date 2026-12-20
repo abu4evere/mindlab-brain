@@ -1,5 +1,4 @@
 # Build ledger, portable brain v1.1 curiosity (copied from the build workspace; refresh from D:/mindlab-portable/.superpowers/sdd/plan_v1_1/progress.md)
-
 # SDD ledger — plan: D:/mindlab-portable/design/portable_brain/plan_v1_1.md
 
 Branch: curiosity-v1-1 (worktree D:/mindlab-portable, from master fcc41a8). Spec: design/portable_brain/design.md §14 (gift audit item 6), §13.
@@ -39,3 +38,8 @@ Task 2: fix round 1/5 (I1, I2, M2 addressed, 0 open — R5 attributable credit, 
 Task 2: complete (commits c0a8906..ad012c1, review clean after the R3/R4 round and 1 fix round)
 Task 3: dispatched (base ad012c1)
 Task 3: implementer DONE after a limit interruption (commit 6eb8c37; 119 tests; curiosity fires: seed 0 132 steps, max 4.49, 4 keys; seed 1 120 steps, max 4.14, 5 keys; core 6,777 + body 3,756; 6.3 ms/step); review dispatched (opus)
+Task 3: review complete (commits ad012c1..6eb8c37; code clean; 2 test-strength minors deferred to whole-branch fix wave: assert bundle1.lp.max_felt > 0 in test_switch_bodies_keeps_separate_progress, and check bundle.heads/max_felt in test_agent_determinism_with_body_switch; 1 report slip in task-3-report.md line 177: replay priority at agent.py:437 is body-only per R18)
+Task 3: observation (curiosity on vs zeroed, 4 paired seeds 0..3 x 3 lives, max_steps=3000, ButtonWorld(5,6,3000)): curiosity ON mean steps 2542.5, survival 0.833 (10/12), meals 129.00, felt_mean 0.1059, lp_mean 0.1667 (max_felt up to 8.975); curiosity ZEROED mean steps 2099.3, survival 0.667 (8/12), meals 108.17, felt_mean 0.1623, lp_mean 0.0000. Curiosity does not drown out hunger; per-life note: s=1 L=2 died at 210 under ON (survived under ZEROED), while s=1 L=0 and s=3 L=1,2 died early under ZEROED (survived under ON). No trade-off rule added (design §14.3, §14.6).
+Task 4: complete (commit 3d0bd262; 125 tests passing; sham_body + check_curiosity harness with shadow zero-bonus re-plan; build only, no study data)
+Whole-branch review (fcc41a8..HEAD against design §14 & gift audit): clean on gift audit (no forced action, no written meaning, no reward-running-stat scaling, no hunger-curiosity trade-off, no SHAM marker), no portable.worlds imports in core/agent, no leftover v1 curiosity symbols.
+Whole-branch fix wave (1 wave): finiteness-checked z and a_emb in ProgressHeads._validate (heads.py + test_heads.py); guarded cfg.lp_window >= 2 in LearningProgress.__init__ (progress.py + test_progress.py); strengthened test_switch_bodies_keeps_separate_progress (assert bundle1.lp.max_felt > 0) and test_agent_determinism_with_body_switch (check bundle.heads and lp.max_felt) in test_agent.py. 126 tests passing; branch ready to merge.
