@@ -160,3 +160,9 @@ direction-to-apple gift), after the button world.
   test runs over the bar). Now the averages start at zero with the standard correction (as in Adam), and only
   improvement larger than two standard errors of the noise counts (a fixed rule). Noise earns exactly 0 in every test
   run; real learning still earns a clear signal (ledger ruling R14).
+- **20 Dec 2026, Task 10a: everything sized by a body moves to that body's side.** As first built, the decoder (it
+  predicts raw senses), the encoder's input of need changes, the action model's need predictions, the slow copy of
+  the input map and the learning-progress table were sized or keyed by one body, so one core could not serve two
+  bodies. Now each body has its own bundle (input map with its slow copy, action embeddings, decoder, need heads,
+  learning progress) and the shared core (recurrent encoder, action model for the code, value, replay) holds no body
+  state: about 5,900 shared numbers, about 1,250 per button-world body (ledger rulings R17, R19, R20).
