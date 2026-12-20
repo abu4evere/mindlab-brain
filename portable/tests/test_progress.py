@@ -122,9 +122,13 @@ def test_noise_gives_none():
     Measures the mean signal over steps 2,000-20,000 (discarding the
     first 2,000 as the per-key EMA warm-up transient described in this
     module's docstring -- `cfg.lp_slow`'s own time constant is
-    1/0.002 = 500 steps, so 2,000 is four such windows). Measured (seed
-    4): post-burn-in mean ~1.6e-4, comfortably under the brief's 1e-3;
-    the raw (no-burn-in) mean is reported in the assertion message.
+    1/0.002 = 500 steps, so 2,000 is four such windows). Measured (these
+    seeds): post-burn-in mean ~5.9e-4, comfortably under the brief's
+    1e-3; the raw (no-burn-in) mean is reported in the assertion message
+    for comparison (~5.6e-4 here -- this particular seed pair has very
+    little of the warm-up transient to discard; other seeds tried during
+    development had much more, up to ~1.7e-3 raw, which is exactly why
+    the steady-state mean, not the raw one, is what is asserted).
     """
 
     cfg = Config()
