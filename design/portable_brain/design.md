@@ -199,9 +199,19 @@ a payment traded against food.
    need fully). No running statistic of Bob's own rewards, and no extra rule tying curiosity to hunger: the planner
    adds the two drives, and how they trade off is left to be observed (the animal evidence is mixed: hunger raises
    exploration but sidelines other drives).
-4. **Trying new things.** In each situation, an action never tried there is tried once (chosen at random among the
-   untried), with no reward attached; then ordinary planning. (Three of four council members chose "once".)
+4. **Trying new things.** ~~In each situation, an action never tried there is tried once (chosen at random among the
+   untried), with no reward attached; then ordinary planning.~~ **Replaced the same day after the creator's check
+   ("make sure its not scripted somehow ... we aint giving it like a gift"):** a forced try acts *for* Bob, the same
+   kind of thing as the walking reflexes removed in the meaning audit. Instead the pull toward the unknown lives
+   inside curiosity, as a feeling Bob may ignore: an action he has never tried in a situation feels as interesting as
+   the strongest progress he has felt in this body so far (nothing before he has felt any). Hunger can still win;
+   nothing chooses for him.
 5. **First check (frozen before any data):** REAL vs SHAM button worlds (in SHAM the consequences are shuffled so
    nothing is controllable), paired seeds, the assembled agent: curiosity clearly above zero in REAL and near zero in
    SHAM, falling after mastery; every button tried; decisions that curiosity changes counted; time to first progress
    per situation logged.
+6. **Gift audit (the creator's rule).** Built in, and allowed: the body's feelings and learning progress (the two
+   drives the creator approved), the two predictors that measure progress, and settings that are the same in every
+   world (20 visits, 2 standard errors, the factor 10 reused from the body). Not built in: what any button, lamp or
+   sense means; which actions to try; when to explore; any trade-off between curiosity and hunger. The check's
+   shuffled world is never marked as fake to Bob; it is just another world.
