@@ -24,3 +24,12 @@ energy exceeded the hungry-only script's by 14.8 (< 15). Output: `output/gates/L
 some lives spent most steps tired (it finds the shelter late, and tired moves cost double); and the gate's survival
 measure (alive at the end of life after the last winter) is stricter than V2-15's "past the last winter". The next step
 is a diagnosis and a redraft (v4) with the creator, not a change to this frozen gate.
+
+D1 (19 Dec 2026 23:09 EST). **Gate-1 diagnosis (read-only; no frozen rule changed; `diag_gate1.py`,
+`output/gates/diag_gate1.json`).** At L = 165 on the 50 pilot lands: the informed script as built 0.22 by the gate's
+measure, 0.28 by V2-15's "past the last winter"; staying still in winter when it remembers no full food (as CC2's oracle
+did) 0.38 / 0.52; filling to 195 instead of 175 in autumn makes it worse (0.08; first-onset energy falls to 129: chasing
+food in the dark costs more than it gains); the hungry-only script 0.00-0.04. So with an honest 1D eye, fading light and
+patches that move, even an informed agent prepares poorly: the old 0.92 came from an oracle that saw all food at once.
+The redraft must face this (a world where preparing is possible for an eye-limited agent, or a different gate), with
+the council and the creator.

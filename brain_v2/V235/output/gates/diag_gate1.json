@@ -1,0 +1,32 @@
+{
+ "INFORMED": {
+  "gate_survival": 0.22,
+  "v215_survival": 0.28,
+  "first_onset": 168.47916666666666
+ },
+ "INFORMED_STAY": {
+  "gate_survival": 0.38,
+  "v215_survival": 0.52,
+  "first_onset": 168.47916666666666
+ },
+ "INFORMED_FILL195": {
+  "gate_survival": 0.08,
+  "v215_survival": 0.08,
+  "first_onset": 128.6875
+ },
+ "INFORMED_FILL195_STAY": {
+  "gate_survival": 0.08,
+  "v215_survival": 0.08,
+  "first_onset": 128.6875
+ },
+ "HUNGRY": {
+  "gate_survival": 0.0,
+  "v215_survival": 0.04,
+  "first_onset": 153.72916666666666
+ },
+ "HUNGRY_STAY": {
+  "gate_survival": 0.02,
+  "v215_survival": 0.04,
+  "first_onset": 153.72916666666666
+ }
+}

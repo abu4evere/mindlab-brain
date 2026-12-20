@@ -1072,6 +1072,23 @@ void tr_light(void* h, double* out) {
 // fill 0: eat when E < 150 (hungry-only); fill 1: also when E < 175 while the calendar says autumn (told the season).
 // Rest: CC2's rule on the remembered shelter. With no remembered target, explore: the nearest unseen open cell, else the
 // stalest seen one. resting is kept by the caller between steps.
+// V2-35 diagnosis only (not a gate): mode 1 = in winter, with no remembered full food, stay still (CC2's oracle stays when
+// no food is full anywhere) instead of exploring; otherwise exactly tr_script_act
+int tr_script_act(void* h, int fill, int* resting);
+static double g_fill_line = 175.0;                  // the informed script's autumn line (diagnosis mode 2: 195)
+int tr_script_diag(void* h, int fill, int* resting, int mode) {
+    Trainer* T = (Trainer*)h;
+    World& w = T->w;
+    g_fill_line = (mode & 2) ? 195.0 : 175.0;
+    if ((mode & 1) && w.in_winter()) {
+        bool any = false;
+        for (int c = 0; c < NN; ++c) any = any || w.m_food[c];
+        if (!any && !*resting && !(w.F >= 80 && w.E >= 60)) return 4;
+    }
+    int r = tr_script_act(h, fill, resting);
+    g_fill_line = 175.0;
+    return r;
+}
 int tr_script_act(void* h, int fill, int* resting) {
     Trainer* T = (Trainer*)h;
     World& w = T->w;
@@ -1088,7 +1105,7 @@ int tr_script_act(void* h, int fill, int* resting) {
         if (a >= 0) return a;
         *resting = 0;
     }
-    double line = (fill && w.season() > 0) ? 175.0 : E_SET;
+    double line = (fill && w.season() > 0) ? g_fill_line : E_SET;
     if (w.E >= line) return 4;
     bool any = false;
     for (int c = 0; c < NN; ++c) { goal[c] = w.m_food[c]; any = any || goal[c]; }
