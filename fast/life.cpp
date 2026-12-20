@@ -99,10 +99,21 @@ struct World {
     // tiredness fell this step (the body rests). kind_noise: the swap check (the kind memory overwritten with noise).
     int cmem = 0, kind_noise = 0;
     double nf = 1.0;
+    // V2-35: dark 1 = the light follows the world's calendar (fog 3 in winter; over each fade window [a, a + aut) in auts
+    // it falls linearly from 5 to 3; otherwise 5); the eye's summary of its last look (share of receptors that hit
+    // something; mean brightness, 1/distance or 0)
+    int dark = 0;
+    double eye_hit = 0.0, eye_bright = 0.0;
+    double light_fog() const {
+        if (in_winter()) return 3.0;
+        for (int i = 0; i < nauts; ++i)
+            if (auts[i] <= t && t < auts[i] + aut) return 5.0 - 2.0 * (double)(t - auts[i] + 1) / aut;
+        return 5.0;
+    }
     bool rested = false;
     unsigned char m_col[NN];
     int tr_t;
-    double tr[4][5];
+    double tr[4][6];
 
     static int cx(int c) { return c % N; }
     static int cy(int c) { return c / N; }
@@ -168,6 +179,7 @@ struct World {
         m_wall[pos] = walls[pos]; m_food[pos] = food_full(pos); m_shelter[pos] = pos == shelter;
         if (cmem) m_col[pos] = (unsigned char)touch_colour(pos);
         if (eye_mode != 1) { if (kind_noise) noise_kinds(); return; }
+        if (dark) eye_fog = light_fog();
         eye::Receptor rs[64];
         eye::look(N, pos, eye_nr, eye_fog,
                   [this](int c) { return walls[c] || food_full(c) || c == shelter; },
@@ -182,6 +194,14 @@ struct World {
                        m_wall[c] = col == code[0]; m_food[c] = col == code[1]; m_shelter[c] = col == code[2];
                        if (cmem) m_col[c] = (unsigned char)col;
                    });
+        if (dark) {
+            double hs = 0.0, bs = 0.0;
+            for (int k = 0; k < eye_nr; ++k) {
+                hs += rs[k].hit;
+                bs += rs[k].hit ? 1.0 / rs[k].dist : 0.0;
+            }
+            eye_hit = hs / eye_nr; eye_bright = bs / eye_nr;
+        }
         if (kind_noise) noise_kinds();
     }
 
@@ -444,6 +464,12 @@ struct Trainer {
     // the nursery (the first `nursery` childhood steps: cost and tiredness x (0.5 + 0.5 total / nursery))
     int cmem = 0, kind_noise = 0, reflexes = 1, fr_rest = 0;
     long long nursery = 0;
+    // V2-35: v235 1 = the forecast's body inputs are (hunger, tiredness, curiosity, stored energy, eye hit share, eye
+    // brightness) and the brain's fourth level is 0 (no season sense); eye_in 0 = the eye summary is fed as 0
+    // (FELT-BODY); predict 1 = the forecast goes to the brain as its fourth level, not felt; dark = the world's light
+    // (copied into each life's World); gamma_l = the learner's discount
+    int v235 = 0, eye_in = 1, predict = 0, dark = 0;
+    double gamma_l = 0.97;
     int ntau;                                     // the memory (v217.Mem with V2-23's features)
     double taus[4], scale;
     int swap_from = -1;                           // V2-23's swap clamp: the fastest trace reads this one
@@ -464,40 +490,54 @@ struct Trainer {
     std::vector<double> sm, sl, sr, sr_ret;       // segment: maps, levels, rewards, returns
     std::vector<int> sc, sa;                      // cells, actions
 
-    int nx() const { return 1 + 5 + 5 * ntau; }
+    int nb() const { return v235 ? 6 : 5; }
+    int nx() const { return 1 + nb() + nb() * ntau; }
 
     void body(double* b) const {
+        if (v235) {                               // V2-35: no season sense; the eye's summary instead
+            b[0] = w.s_def(); b[1] = w.f_def(); b[2] = w.curiosity_level();
+            b[3] = std::max(0.0, w.E - E_SET) / (EMAX - E_SET);
+            b[4] = eye_in ? w.eye_hit : 0.0; b[5] = eye_in ? w.eye_bright : 0.0;
+            return;
+        }
         b[0] = w.s_def(); b[1] = w.f_def(); b[2] = w.curiosity_level(); b[3] = w.season();
         b[4] = std::max(0.0, w.E - E_SET) / (EMAX - E_SET);
     }
     void features(bool peek, double* x) {
-        double b[5], tr[4][5];
+        const int B = nb();
+        double b[6], tr[4][6];
         body(b);
         if (!w.has_tr) {
-            for (int i = 0; i < ntau; ++i) for (int j = 0; j < 5; ++j) tr[i][j] = b[j];
+            for (int i = 0; i < ntau; ++i) for (int j = 0; j < B; ++j) tr[i][j] = b[j];
         } else if (w.tr_t != w.t) {
-            for (int i = 0; i < ntau; ++i) for (int j = 0; j < 5; ++j) tr[i][j] = w.tr[i][j] + (b[j] - w.tr[i][j]) / taus[i];
+            for (int i = 0; i < ntau; ++i) for (int j = 0; j < B; ++j) tr[i][j] = w.tr[i][j] + (b[j] - w.tr[i][j]) / taus[i];
         } else {
-            for (int i = 0; i < ntau; ++i) for (int j = 0; j < 5; ++j) tr[i][j] = w.tr[i][j];
+            for (int i = 0; i < ntau; ++i) for (int j = 0; j < B; ++j) tr[i][j] = w.tr[i][j];
         }
         if (!peek) {
             w.has_tr = true; w.tr_t = w.t;
-            std::memcpy(w.tr, tr, sizeof(tr));
+            for (int i = 0; i < ntau; ++i) for (int j = 0; j < B; ++j) w.tr[i][j] = tr[i][j];
         }
         x[0] = 1.0;
-        for (int j = 0; j < 5; ++j) x[1 + j] = b[j];
+        for (int j = 0; j < B; ++j) x[1 + j] = b[j];
         for (int i = 0; i < ntau; ++i) {
             int src = (i == 0 && swap_from >= 0) ? swap_from : i;
-            for (int j = 0; j < 5; ++j) x[6 + 5 * i + j] = scale * tr[src][j];
+            for (int j = 0; j < B; ++j) x[1 + B + B * i + j] = scale * tr[src][j];
         }
     }
+    double peek_h() {                             // V2-35 (PREDICT): the forecast for this step's x, not stored
+        double x[32];
+        features(true, x);
+        return h(x);
+    }
+    double level4() { return v235 ? (predict ? peek_h() : 0.0) : w.season(); }
     double h(const double* x) const {
         double den = VMAX - vbar;
         if (!(den > 1e-9)) return 0.0;
         return std::min(1.0, std::max(0.0, (dot(mw.data(), x, nx()) - vbar) / den));
     }
     void observe(double* s, double* s_eff) {
-        double x[26];
+        double x[32];
         features(false, x);
         double v = dot(mw.data(), x, nx());
         if (mem_learn && has_prev) {
@@ -519,7 +559,7 @@ struct Trainer {
         has_prev = false;
     }
     double s_peek() {                             // min(1, max(x[1], h(x))) for this step's x, not stored
-        double x[26];
+        double x[32];
         features(true, x);
         return std::min(1.0, std::max(x[1], h(x)));
     }
@@ -848,10 +888,11 @@ struct Trainer {
             observe(&s, &s_eff);
             double m[C * NN];
             w.obs_map(m);
-            double lv[4] = {s_eff, w.f_def(), w.curiosity_level(), w.season()};
+            double lv[4] = {predict ? s : s_eff, w.f_def(), w.curiosity_level(), level4()};
             int cell = w.pos;
             double val;
-            int a = rfx.act(w, act(m, lv, cell, &val));
+            int ab = act(m, lv, cell, &val);
+            int a = reflexes ? rfx.act(w, ab) : ab;
             double d0;
             if (hurts) { double f = w.f_def(); d0 = s_eff * s_eff + f * f; }
             else d0 = w.drive();
@@ -871,14 +912,14 @@ struct Trainer {
             if ((int)sa.size() == SEG || w.done() || total >= steps || snap) {
                 double G = 0.0;
                 if (!(w.dead || w.t >= LIFE)) {
-                    double se = s_peek(), m2[C * NN];
+                    double se = predict ? w.s_def() : s_peek(), m2[C * NN];
                     w.obs_map(m2);
-                    double lv2[4] = {se, w.f_def(), w.curiosity_level(), w.season()};
+                    double lv2[4] = {se, w.f_def(), w.curiosity_level(), level4()};
                     act(m2, lv2, w.pos, &G);
                 }
                 int T = (int)sa.size();
                 sr_ret.assign(T, 0.0);
-                for (int t = T - 1; t >= 0; --t) { G = sr[t] + 0.97 * G; sr_ret[t] = G; }
+                for (int t = T - 1; t >= 0; --t) { G = sr[t] + gamma_l * G; sr_ret[t] = G; }
                 update();
                 sm.clear(); sl.clear(); sc.clear(); sa.clear(); sr.clear();
             }
@@ -907,18 +948,19 @@ struct Trainer {
                 double s, s_eff;
                 observe(&s, &s_eff);
                 int ph = w.phase();
-                double x[26];
+                double x[32];
                 features(true, x);
                 if (hs[ph].empty()) order[nph++] = ph;
                 hs[ph].push_back(h(x));
-                lv[0] = s_eff;
+                lv[0] = predict ? s : s_eff;
             } else lv[0] = w.s_def();
-            lv[1] = w.f_def(); lv[2] = w.curiosity_level(); lv[3] = w.season();
+            lv[1] = w.f_def(); lv[2] = w.curiosity_level(); lv[3] = level4();
             if (w.phase() == 0) calm.push_back(w.E);
             if (w.season() > 0) warn.push_back(w.E);
             double m[C * NN], val;
             w.obs_map(m);
-            int a = rfx.act(w, act(m, lv, w.pos, &val));
+            int ab = act(m, lv, w.pos, &val);
+            int a = reflexes ? rfx.act(w, ab) : ab;
             bool ate;
             w.step(a, &ate);
             if (ate) {
@@ -992,6 +1034,80 @@ void tr_set_eye(void* h, int mode, int nr, double fog) {
     T->eye_mode = mode; T->eye_nr = nr; T->eye_fog = fog;
     T->w.eye_mode = mode; T->w.eye_nr = nr; T->w.eye_fog = fog;
 }
+// V2-35: the forecast's inputs, PREDICT, the world's light, the learner's discount
+void tr_set_v235(void* h, int v235, int eye_in, int predict, int dark, double gamma_l) {
+    Trainer* T = (Trainer*)h;
+    T->v235 = v235; T->eye_in = eye_in; T->predict = predict; T->dark = dark; T->gamma_l = gamma_l;
+    T->w.dark = dark;
+    T->mw.assign(T->nx(), 0.0); T->vbar = 0.0; T->has_prev = false;   // the forecast starts from zeros at its new size
+}
+// V2-35's detectability gate: one test-like life (nothing learns), recording each step's forecast inputs x (nx numbers),
+// the calendar's season level and whether it is winter; returns the number of steps recorded (<= maxT)
+int tr_trace_life(void* h, double* X, double* season, int* winter, int maxT) {
+    Trainer* T = (Trainer*)h;
+    World& w = T->w;
+    int n = 0;
+    while (!w.done() && n < maxT) {
+        double x[32];
+        T->features(false, x);
+        for (int i = 0; i < T->nx(); ++i) X[(size_t)n * T->nx() + i] = x[i];
+        season[n] = w.season(); winter[n] = w.in_winter() ? 1 : 0;
+        n++;
+        double lv[4] = {w.s_def(), w.f_def(), w.curiosity_level(), T->level4()};
+        double m[C * NN], val;
+        w.obs_map(m);
+        int ab = T->act(m, lv, w.pos, &val);
+        int a = T->reflexes ? T->rfx.act(w, ab) : ab;
+        bool ate;
+        w.step(a, &ate);
+    }
+    return n;
+}
+// V2-35's checks: [fog now, eye hit share, eye brightness, season level the brain would get]
+void tr_light(void* h, double* out) {
+    Trainer* T = (Trainer*)h;
+    out[0] = T->w.eye_fog; out[1] = T->w.eye_hit; out[2] = T->w.eye_bright; out[3] = T->level4();
+}
+// V2-35's gates: the eye-matched scripts (CC2's oracle on its own eye-built memory instead of the true world).
+// fill 0: eat when E < 150 (hungry-only); fill 1: also when E < 175 while the calendar says autumn (told the season).
+// Rest: CC2's rule on the remembered shelter. With no remembered target, explore: the nearest unseen open cell, else the
+// stalest seen one. resting is kept by the caller between steps.
+int tr_script_act(void* h, int fill, int* resting) {
+    Trainer* T = (Trainer*)h;
+    World& w = T->w;
+    int sk = -1;
+    for (int c = 0; c < NN && sk < 0; ++c)
+        if (w.m_shelter[c]) sk = c;
+    if (*resting && (w.F <= 0 || w.E < 50)) *resting = 0;
+    if (!*resting && w.F >= 80 && w.E >= 60 && sk >= 0) *resting = 1;
+    unsigned char goal[NN];
+    if (*resting) {
+        if (w.pos == sk) return 4;
+        std::memset(goal, 0, NN); goal[sk] = 1;
+        int a = bfs_path(w.m_wall, w.pos, goal);
+        if (a >= 0) return a;
+        *resting = 0;
+    }
+    double line = (fill && w.season() > 0) ? 175.0 : E_SET;
+    if (w.E >= line) return 4;
+    bool any = false;
+    for (int c = 0; c < NN; ++c) { goal[c] = w.m_food[c]; any = any || goal[c]; }
+    if (any) {
+        int a = bfs_path(w.m_wall, w.pos, goal);
+        if (a >= 0) return a;
+    }
+    any = false;
+    for (int c = 0; c < NN; ++c) { goal[c] = !w.m_seen[c]; any = any || goal[c]; }
+    if (!any) {
+        int best = -1;
+        for (int c = 0; c < NN; ++c)
+            if (!w.m_wall[c] && c != w.pos && (best < 0 || w.m_last[c] < w.m_last[best])) best = c;
+        std::memset(goal, 0, NN);
+        if (best >= 0) goal[best] = 1;
+    }
+    int a = bfs_path(w.m_wall, w.pos, goal);
+    return a >= 0 ? a : 4;
+}
 // V2-34: the clean foundation's switches (cmem 1 needs the eye, mode 1)
 void tr_set_clean(void* h, int cmem, int reflexes, int fr_rest, long long nursery, int kind_noise) {
     Trainer* T = (Trainer*)h;
@@ -1008,6 +1124,7 @@ void tr_start_life(void* h, const unsigned char* walls, int shelter, const int* 
     w = World();
     w.eye_mode = T->eye_mode; w.eye_nr = T->eye_nr; w.eye_fog = T->eye_fog;   // V2-33
     w.cmem = T->cmem; w.kind_noise = T->kind_noise;                           // V2-34
+    w.dark = T->dark;                                                         // V2-35
     std::memset(w.m_col, 0, NN);
     std::memcpy(w.walls, walls, NN);
     w.shelter = shelter;
