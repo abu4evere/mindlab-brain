@@ -155,3 +155,8 @@ direction-to-apple gift), after the button world.
   Oh et al. 2015): f = (W_z z + b_z) * (W_a a + b_a), out = W_o f + W_s [z; a] + b; 2,624 numbers at the defaults;
   on the same toy its error is 0.067 of the action-blind control's. §2.3 fixes what the model predicts, not its form,
   so this is a build choice, recorded here (ledger ruling R11).
+- **20 Dec 2026, Task 7: learning progress must not start from the first error it sees.** Seeding each new
+  situation's averages with its first error let pure noise earn sustained curiosity for hundreds of steps (a third of
+  test runs over the bar). Now the averages start at zero with the standard correction (as in Adam), and only
+  improvement larger than two standard errors of the noise counts (a fixed rule). Noise earns exactly 0 in every test
+  run; real learning still earns a clear signal (ledger ruling R14).
