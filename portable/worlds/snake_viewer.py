@@ -8,6 +8,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -28,7 +29,7 @@ OUT_HTML = ROOT / "portable" / "output" / "snake_viewer" / "bob_snake_watch.html
 
 def collect_snake_run(
     seed: int = 42,
-    n_lives: int = 20,
+    n_lives: int = 150,
     life_steps: int = 600,
     size: int = 10,
     n_apples: int = 2,
@@ -37,6 +38,7 @@ def collect_snake_run(
     agent = Agent(cfg, np.random.default_rng(seed))
     world = SnakeWorld(size=size, n_apples=n_apples, life=life_steps)
     agent.attach(world)
+    bundle = agent._bundles[agent._attached_id]
 
     shared_params = int(
         sum(
@@ -56,6 +58,7 @@ def collect_snake_run(
 
         frames: list[dict] = []
         steps = 0
+        fatal_pred_dneed: float | None = None
 
         while True:
             pre_snake = [list(pt) for pt in world.snake]
@@ -68,6 +71,12 @@ def collect_snake_run(
 
             a = int(agent.act(obs))
             obs2 = check_obs(world.step(a), world)
+            if obs2.done and world.death_reason in ("wall", "self"):
+                z = agent._pending["z"]
+                a_emb = bundle.adapter.act_emb[a]
+                _, pred_dneeds = agent.model.predict(z, a_emb, bundle.head)
+                fatal_pred_dneed = float(pred_dneeds[0])
+
             agent.learn(obs, a, obs2)
 
             steps += 1
@@ -94,6 +103,7 @@ def collect_snake_run(
                 "steps": steps,
                 "apples_eaten": int(world.apples_eaten),
                 "death_reason": world.death_reason or "ended",
+                "fatal_pred_dneed": fatal_pred_dneed,
                 "frames": frames,
             }
         )
@@ -618,24 +628,28 @@ function renderLivesChart() {
   const maxSteps = Math.max(40, ...DATA.lives.map(l => l.steps));
   const n = DATA.lives.length;
   const slot = (W - 24) / n;
+  const labelEvery = n <= 25 ? 1 : (n <= 60 ? 5 : 10);
 
   DATA.lives.forEach((lf, i) => {
-    const bh = Math.max(4, (lf.steps / maxSteps) * (H - 48));
-    const x = 12 + i * slot + 3;
-    const bw = Math.max(10, slot - 6);
+    const bh = Math.max(3, (lf.steps / maxSteps) * (H - 48));
+    const x = 12 + i * slot + (slot > 6 ? 1.5 : 0.4);
+    const bw = Math.max(2, slot - (slot > 6 ? 3 : 0.8));
     const y = H - 24 - bh;
 
     lctx.fillStyle = i === curLifeIdx ? "#d97706" : "#16a34a";
     lctx.fillRect(x, y, bw, bh);
 
-    lctx.fillStyle = "#475569";
-    lctx.font = "11px Consolas, monospace";
-    lctx.textAlign = "center";
-    lctx.fillText(lf.life, x + bw / 2, H - 8);
+    if (lf.life === 1 || lf.life % labelEvery === 0 || lf.life === n) {
+      lctx.fillStyle = "#475569";
+      lctx.font = "11px Consolas, monospace";
+      lctx.textAlign = "center";
+      lctx.fillText(lf.life, x + bw / 2, H - 8);
+    }
 
-    if (lf.apples_eaten > 0) {
+    if ((n <= 25 || i === curLifeIdx) && lf.apples_eaten > 0) {
       lctx.fillStyle = "#dc2626";
       lctx.font = "bold 11px Consolas, monospace";
+      lctx.textAlign = "center";
       lctx.fillText(lf.apples_eaten + "🍎", x + bw / 2, Math.max(14, y - 5));
     }
   });
@@ -789,17 +803,41 @@ startLoop();
 
 
 def main() -> None:
-    data = collect_snake_run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lives", type=int, default=150)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    data = collect_snake_run(seed=args.seed, n_lives=args.lives)
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     html_text = HTML_TEMPLATE.replace("__SNAKE_DATA__", json.dumps(data, separators=(",", ":")))
     OUT_HTML.write_text(html_text, encoding="utf-8")
 
-    print(f"Wrote {OUT_HTML}")
+    size_mb = OUT_HTML.stat().st_size / (1024 * 1024)
+    print(f"Wrote {OUT_HTML} ({size_mb:.2f} MB)")
     print(f"Params: shared={data['params']['shared']} body={data['params']['body']} total={data['params']['total']}")
-    for lf in data["lives"]:
+
+    lives = data["lives"]
+    block = 25
+    total_steps_all = sum(l["steps"] for l in lives)
+    print(f"Total lives={len(lives)}, total steps={total_steps_all}")
+    print("Block      | Steps (mean / max) | Apples (mean / max) | Deaths (wall/self/starved/surv) | Fatal pred dneed")
+    print("-" * 106)
+    for start in range(0, len(lives), block):
+        chunk = lives[start : start + block]
+        s_vals = [l["steps"] for l in chunk]
+        a_vals = [l["apples_eaten"] for l in chunk]
+        reasons = {
+            r: sum(1 for l in chunk if l["death_reason"] == r)
+            for r in ("wall", "self", "starved", "survived")
+        }
+        preds = [l["fatal_pred_dneed"] for l in chunk if l["fatal_pred_dneed"] is not None]
+        pred_str = f"{np.mean(preds):+.3f}" if preds else "  n/a "
+        lbl = f"L{start+1:3d}-{start+len(chunk):3d}"
         print(
-            f"Life {lf['life']:2d}: steps={lf['steps']:3d}, apples={lf['apples_eaten']:2d}, "
-            f"reason={lf['death_reason']}"
+            f"{lbl:<10} | {np.mean(s_vals):6.1f} / {max(s_vals):3d}       | "
+            f"{np.mean(a_vals):5.2f} / {max(a_vals):2d}          | "
+            f"{reasons['wall']:2d}w / {reasons['self']:2d}s / {reasons['starved']:2d}st / {reasons['survived']:2d}ok        | {pred_str}"
         )
 
 
