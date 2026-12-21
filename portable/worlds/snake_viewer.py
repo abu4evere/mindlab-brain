@@ -169,7 +169,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   canvas#grid {
     display: block; width: 480px; height: 480px;
-    background: var(--arena); border: 2px solid #94a3b8; border-radius: 10px;
+    background: #854d0e; border: 2px solid #78350f; border-radius: 14px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(15, 23, 42, 0.08);
   }
   .legend {
     display: flex; gap: 14px; font-size: 12px; color: var(--muted);
@@ -226,11 +227,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
       <canvas id="grid" width="480" height="480"></canvas>
       <div class="legend">
-        <span><span class="dot" style="background:#0284c7"></span>Bob</span>
-        <span><span class="dot" style="background:#ef4444"></span>Apple</span>
-        <span><span class="dot" style="background:#10b981"></span>Ray sees Apple</span>
-        <span><span class="dot" style="background:#f59e0b"></span>Ray sees Body</span>
-        <span><span class="dot" style="background:#94a3b8"></span>Ray sees Wall</span>
+        <span><span class="dot" style="background:#15803d"></span>Bob (Snake)</span>
+        <span><span class="dot" style="background:#dc2626"></span>Apple</span>
+        <span><span class="dot" style="background:#10b981"></span>Ray: Apple</span>
+        <span><span class="dot" style="background:#f59e0b"></span>Ray: Body</span>
+        <span><span class="dot" style="background:#64748b"></span>Ray: Wall</span>
       </div>
       <div class="controls">
         <input type="range" id="scrubber" min="0" max="0" value="0"/>
@@ -316,8 +317,11 @@ const lifeSelect = document.getElementById("lifeSelect");
 let curLifeIdx = 0;
 let curFrameIdx = 0;
 let playing = true;
-let timer = null;
-let respawnTimeout = null;
+let animId = null;
+let lastTickMs = 0;
+let stepFrac = 0;
+let respawnWaitUntil = 0;
+let eatBurst = null; // {x, y, t0}
 
 // Populate life dropdown
 DATA.lives.forEach((lf, i) => {
@@ -327,83 +331,283 @@ DATA.lives.forEach((lf, i) => {
   lifeSelect.appendChild(opt);
 });
 
-function clearTimers() {
-  if (timer) { clearInterval(timer); timer = null; }
-  if (respawnTimeout) { clearTimeout(respawnTimeout); respawnTimeout = null; }
+function stopLoop() {
+  if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
 }
 
-function selectLife(idx, startAtEnd = false) {
+function selectLife(idx) {
   curLifeIdx = (idx + DATA.lives.length) % DATA.lives.length;
   const lf = DATA.lives[curLifeIdx];
-  curFrameIdx = startAtEnd ? Math.max(0, lf.frames.length - 1) : 0;
+  curFrameIdx = 0;
+  stepFrac = 0;
+  respawnWaitUntil = 0;
+  eatBurst = null;
   scrubber.max = Math.max(0, lf.frames.length - 1);
-  scrubber.value = curFrameIdx;
+  scrubber.value = 0;
   lifeSelect.value = curLifeIdx;
-  renderFrame();
+  renderFrame(0);
 }
 
-function renderGrid(frame) {
-  const N = DATA.size;
-  const W = gridCanvas.width;
-  const cell = W / N;
+function lerp(a, b, t) { return a + (b - a) * t; }
 
-  ctx.fillStyle = "#f1f5f9";
+function drawGardenArena(W, pad, N, cell) {
+  // Outer wooden/stone garden wall
+  const wallGrad = ctx.createLinearGradient(0, 0, W, W);
+  wallGrad.addColorStop(0, "#92400e");
+  wallGrad.addColorStop(1, "#78350f");
+  ctx.fillStyle = wallGrad;
   ctx.fillRect(0, 0, W, W);
 
-  // Crisp grid lines
-  ctx.strokeStyle = "#cbd5e1";
-  ctx.lineWidth = 1;
+  // Subtle wood/stone border joints
+  ctx.strokeStyle = "rgba(69, 26, 3, 0.45)";
+  ctx.lineWidth = 1.5;
   for (let i = 0; i <= N; i++) {
-    ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, W); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell); ctx.stroke();
+    const p = pad + i * cell;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, pad); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p, W - pad); ctx.lineTo(p, W); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(pad, p); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W - pad, p); ctx.lineTo(W, p); ctx.stroke();
   }
 
-  const [hr, hc] = frame.snake[0];
-  const hx = (hc + 0.5) * cell;
-  const hy = (hr + 0.5) * cell;
+  // Sunlit grass checkerboard
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      ctx.fillStyle = (r + c) % 2 === 0 ? "#dcfce7" : "#d1fae5";
+      ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+      // Tiny deterministic grass tuft accent
+      if ((r * 7 + c * 13) % 11 === 0) {
+        const gx = pad + (c + 0.25) * cell;
+        const gy = pad + (r + 0.72) * cell;
+        ctx.strokeStyle = "rgba(22, 163, 74, 0.25)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy); ctx.lineTo(gx - 2, gy - 5);
+        ctx.moveTo(gx + 3, gy); ctx.lineTo(gx + 5, gy - 4);
+        ctx.stroke();
+      }
+    }
+  }
 
-  // Vision rays
+  // Inner wall shadow
+  ctx.strokeStyle = "rgba(20, 83, 45, 0.28)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(pad, pad, N * cell, N * cell);
+}
+
+function drawApple(cx, cy, cell) {
+  const r = cell * 0.34;
+  // Soft ground shadow
+  ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+  ctx.beginPath();
+  ctx.ellipse(cx + 2, cy + r * 0.75, r * 0.85, r * 0.38, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Shaded apple body
+  const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+  grad.addColorStop(0, "#fca5a5");
+  grad.addColorStop(0.35, "#ef4444");
+  grad.addColorStop(1, "#991b1b");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy + 1, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Stem
+  ctx.strokeStyle = "#78350f";
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r * 0.65);
+  ctx.quadraticCurveTo(cx + 2, cy - r * 1.15, cx + 4, cy - r * 1.25);
+  ctx.stroke();
+
+  // Leaf
+  ctx.fillStyle = "#16a34a";
+  ctx.beginPath();
+  ctx.ellipse(cx + r * 0.32, cy - r * 0.92, r * 0.3, r * 0.14, -0.45, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Glossy highlight
+  ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+  ctx.beginPath();
+  ctx.ellipse(cx - r * 0.28, cy - r * 0.28, r * 0.18, r * 0.1, -0.6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function getInterpolatedSnake(frame, nextFrame, t, pad, cell) {
+  const pts = [];
+  const curr = frame.snake;
+  const nxt = nextFrame ? nextFrame.snake : null;
+  if (!nxt || t <= 0) {
+    for (let i = 0; i < curr.length; i++) {
+      pts.push([pad + (curr[i][1] + 0.5) * cell, pad + (curr[i][0] + 0.5) * cell]);
+    }
+    return pts;
+  }
+  // Head moves from curr[0] to nxt[0]
+  pts.push([
+    pad + (lerp(curr[0][1], nxt[0][1], t) + 0.5) * cell,
+    pad + (lerp(curr[0][0], nxt[0][0], t) + 0.5) * cell,
+  ]);
+  for (let i = 1; i < curr.length - 1; i++) {
+    pts.push([
+      pad + (lerp(curr[i][1], nxt[i][1], t) + 0.5) * cell,
+      pad + (lerp(curr[i][0], nxt[i][0], t) + 0.5) * cell,
+    ]);
+  }
+  if (curr.length > 1) {
+    const lastIdx = curr.length - 1;
+    const targetTail = nxt.length > curr.length ? curr[lastIdx] : nxt[lastIdx];
+    pts.push([
+      pad + (lerp(curr[lastIdx][1], targetTail[1], t) + 0.5) * cell,
+      pad + (lerp(curr[lastIdx][0], targetTail[0], t) + 0.5) * cell,
+    ]);
+  }
+  return pts;
+}
+
+function renderGrid(frame, nextFrame, t, isDeadFrame) {
+  const N = DATA.size;
+  const W = gridCanvas.width;
+  const pad = 16;
+  const cell = (W - 2 * pad) / N;
+
+  drawGardenArena(W, pad, N, cell);
+
+  const pts = getInterpolatedSnake(frame, nextFrame, t, pad, cell);
+  const [hx, hy] = pts[0];
+
+  // Vision rays (soft beams from interpolated head)
   if (showRaysChk.checked && frame.rays) {
     frame.rays.forEach(([rr, rc, kind]) => {
-      const tx = (rc + 0.5) * cell;
-      const ty = (rr + 0.5) * cell;
+      const tx = pad + (rc + 0.5) * cell;
+      const ty = pad + (rr + 0.5) * cell;
       ctx.beginPath();
       ctx.moveTo(hx, hy);
       ctx.lineTo(tx, ty);
-      if (kind === "apple") { ctx.strokeStyle = "rgba(16, 185, 129, 0.85)"; ctx.lineWidth = 2.4; }
-      else if (kind === "body") { ctx.strokeStyle = "rgba(245, 158, 11, 0.75)"; ctx.lineWidth = 2.0; }
-      else { ctx.strokeStyle = "rgba(148, 163, 184, 0.45)"; ctx.lineWidth = 1.2; }
+      if (kind === "apple") { ctx.strokeStyle = "rgba(16, 185, 129, 0.72)"; ctx.lineWidth = 2.2; }
+      else if (kind === "body") { ctx.strokeStyle = "rgba(245, 158, 11, 0.65)"; ctx.lineWidth = 1.9; }
+      else { ctx.strokeStyle = "rgba(100, 116, 139, 0.30)"; ctx.lineWidth = 1.1; }
       ctx.stroke();
+
+      if (kind !== "wall") {
+        ctx.fillStyle = kind === "apple" ? "#10b981" : "#f59e0b";
+        ctx.beginPath(); ctx.arc(tx, ty, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
     });
   }
 
   // Apples
   frame.apples.forEach(([ar, ac]) => {
-    const ax = (ac + 0.5) * cell;
-    const ay = (ar + 0.5) * cell;
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath(); ctx.arc(ax, ay, cell * 0.32, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#fecaca";
-    ctx.beginPath(); ctx.arc(ax - cell * 0.08, ay - cell * 0.08, cell * 0.09, 0, Math.PI * 2); ctx.fill();
+    drawApple(pad + (ac + 0.5) * cell, pad + (ar + 0.5) * cell, cell);
   });
 
-  // Snake segments
-  for (let i = frame.snake.length - 1; i >= 0; i--) {
-    const [r, c] = frame.snake[i];
-    const pad = i === 0 ? 4 : 6;
-    ctx.fillStyle = i === 0 ? "#0284c7" : "#38bdf8";
+  // Eat burst particle ring
+  if (eatBurst) {
+    const age = (performance.now() - eatBurst.t0) / 350;
+    if (age < 1) {
+      ctx.strokeStyle = `rgba(239, 68, 68, ${1 - age})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(eatBurst.x, eatBurst.y, cell * (0.3 + age * 0.55), 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      eatBurst = null;
+    }
+  }
+
+  // Organic snake shadow
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.18)";
+  ctx.lineWidth = cell * 0.66;
+  ctx.beginPath();
+  pts.forEach(([x, y], idx) => {
+    if (idx === 0) ctx.moveTo(x + 2, y + 4);
+    else ctx.lineTo(x + 2, y + 4);
+  });
+  ctx.stroke();
+
+  // Continuous tapered body segments (tail -> head)
+  for (let i = pts.length - 1; i > 0; i--) {
+    const frac = 1 - i / Math.max(1, pts.length);
+    const segW = cell * (0.36 + 0.34 * frac);
+    ctx.strokeStyle = i % 2 === 0 ? "#15803d" : "#16a34a";
+    ctx.lineWidth = segW;
     ctx.beginPath();
-    ctx.roundRect(c * cell + pad, r * cell + pad, cell - 2 * pad, cell - 2 * pad, 8);
+    ctx.moveTo(pts[i][0], pts[i][1]);
+    ctx.lineTo(pts[i - 1][0], pts[i - 1][1]);
+    ctx.stroke();
+
+    // Subtle dorsal scale spot
+    ctx.fillStyle = "rgba(187, 247, 208, 0.45)";
+    ctx.beginPath();
+    ctx.arc(pts[i - 1][0], pts[i - 1][1], segW * 0.16, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Eyes / heading dot on head
-  const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-  const [dx, dy] = dirs[frame.heading];
-  ctx.fillStyle = "#ffffff";
+  // Head direction angle
+  let angle = [ -Math.PI / 2, 0, Math.PI / 2, Math.PI ][frame.heading];
+  if (pts.length > 1) {
+    const dx = hx - pts[1][0], dy = hy - pts[1][1];
+    if (Math.hypot(dx, dy) > 1) angle = Math.atan2(dy, dx);
+  }
+
+  // Flickering forked tongue (when alive)
+  const now = performance.now();
+  if (!isDeadFrame && Math.sin(now / 140) > -0.2) {
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(angle);
+    const ext = cell * (0.38 + 0.14 * Math.sin(now / 65));
+    ctx.strokeStyle = "#ef4444";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cell * 0.25, 0);
+    ctx.lineTo(ext, 0);
+    ctx.lineTo(ext + 5, -3.5);
+    ctx.moveTo(ext, 0);
+    ctx.lineTo(ext + 5, 3.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Rounded snake head
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(angle);
+  const hr = cell * 0.37;
+  const headGrad = ctx.createRadialGradient(-hr * 0.2, -hr * 0.2, hr * 0.1, 0, 0, hr * 1.15);
+  headGrad.addColorStop(0, "#4ade80");
+  headGrad.addColorStop(0.6, "#16a34a");
+  headGrad.addColorStop(1, "#14532d");
+  ctx.fillStyle = headGrad;
   ctx.beginPath();
-  ctx.arc(hx + dx * cell * 0.18, hy + dy * cell * 0.18, 5, 0, Math.PI * 2);
+  ctx.ellipse(2, 0, hr * 1.12, hr * 0.94, 0, 0, Math.PI * 2);
   ctx.fill();
+
+  // Eyes
+  const ex = hr * 0.28, ey = hr * 0.48;
+  if (isDeadFrame) {
+    ctx.strokeStyle = "#fef2f2";
+    ctx.lineWidth = 1.8;
+    [-ey, ey].forEach(y => {
+      ctx.beginPath();
+      ctx.moveTo(ex - 3, y - 3); ctx.lineTo(ex + 3, y + 3);
+      ctx.moveTo(ex + 3, y - 3); ctx.lineTo(ex - 3, y + 3);
+      ctx.stroke();
+    });
+  } else {
+    [-ey, ey].forEach(y => {
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(ex, y, 4.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(ex + 1.2, y, 2.2, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  ctx.restore();
+  ctx.restore();
 }
 
 function renderLivesChart() {
@@ -421,7 +625,7 @@ function renderLivesChart() {
     const bw = Math.max(10, slot - 6);
     const y = H - 24 - bh;
 
-    lctx.fillStyle = i === curLifeIdx ? "#d97706" : "#38bdf8";
+    lctx.fillStyle = i === curLifeIdx ? "#d97706" : "#16a34a";
     lctx.fillRect(x, y, bw, bh);
 
     lctx.fillStyle = "#475569";
@@ -430,19 +634,20 @@ function renderLivesChart() {
     lctx.fillText(lf.life, x + bw / 2, H - 8);
 
     if (lf.apples_eaten > 0) {
-      lctx.fillStyle = "#059669";
+      lctx.fillStyle = "#dc2626";
       lctx.font = "bold 11px Consolas, monospace";
       lctx.fillText(lf.apples_eaten + "🍎", x + bw / 2, Math.max(14, y - 5));
     }
   });
 }
 
-function renderFrame() {
+function renderFrame(t = 0) {
   const lf = DATA.lives[curLifeIdx];
   const f = lf.frames[curFrameIdx];
   if (!f) return;
-
+  const nextF = curFrameIdx + 1 < lf.frames.length ? lf.frames[curFrameIdx + 1] : null;
   const isLast = curFrameIdx === lf.frames.length - 1;
+
   document.getElementById("stepText").textContent = `Life ${lf.life} / ${DATA.lives.length} · Step ${f.step} / ${lf.steps}`;
 
   const pill = document.getElementById("statusPill");
@@ -468,34 +673,75 @@ function renderFrame() {
   document.getElementById("lpNum").textContent = lpVal.toFixed(2);
   document.getElementById("lpBar").style.width = `${Math.min(100, Math.round((lpVal / 2.5) * 100))}%`;
 
-  renderGrid(f);
+  renderGrid(f, nextF, t, isLast);
   renderLivesChart();
 }
 
-function startPlaybackLoop() {
-  clearTimers();
+function tick(now) {
   if (!playing) return;
+  if (!lastTickMs) lastTickMs = now;
+  const dt = Math.min(0.1, (now - lastTickMs) / 1000);
+  lastTickMs = now;
+
+  const lf = DATA.lives[curLifeIdx];
   const fps = parseInt(speedSel.value, 10) || 10;
-  timer = setInterval(() => {
-    const lf = DATA.lives[curLifeIdx];
-    if (curFrameIdx < lf.frames.length - 1) {
-      curFrameIdx++;
-      scrubber.value = curFrameIdx;
-      renderFrame();
-    } else if (autoRespawnChk.checked) {
-      clearTimers();
-      const pauseMs = fps >= 20 ? 150 : 350;
-      respawnTimeout = setTimeout(() => {
-        if (!playing) return;
-        selectLife(curLifeIdx + 1, false);
-        startPlaybackLoop();
-      }, pauseMs);
-    } else {
-      playing = false;
-      playBtn.textContent = "Play";
-      clearTimers();
+
+  if (respawnWaitUntil > 0) {
+    renderFrame(0);
+    if (now >= respawnWaitUntil) {
+      respawnWaitUntil = 0;
+      selectLife(curLifeIdx + 1);
     }
-  }, Math.round(1000 / fps));
+    animId = requestAnimationFrame(tick);
+    return;
+  }
+
+  if (curFrameIdx < lf.frames.length - 1) {
+    stepFrac += dt * fps;
+    while (stepFrac >= 1 && curFrameIdx < lf.frames.length - 1) {
+      stepFrac -= 1;
+      const prevF = lf.frames[curFrameIdx];
+      curFrameIdx++;
+      const nowF = lf.frames[curFrameIdx];
+      if (nowF.apples_eaten > prevF.apples_eaten) {
+        const pad = 16, cell = (gridCanvas.width - 2 * pad) / DATA.size;
+        eatBurst = {
+          x: pad + (nowF.snake[0][1] + 0.5) * cell,
+          y: pad + (nowF.snake[0][0] + 0.5) * cell,
+          t0: now,
+        };
+      }
+      scrubber.value = curFrameIdx;
+    }
+    if (curFrameIdx >= lf.frames.length - 1) {
+      stepFrac = 0;
+      if (autoRespawnChk.checked) {
+        respawnWaitUntil = now + (fps >= 20 ? 180 : 420);
+      } else {
+        playing = false;
+        playBtn.textContent = "Play";
+        renderFrame(0);
+        return;
+      }
+    }
+    renderFrame(stepFrac);
+  } else if (autoRespawnChk.checked) {
+    respawnWaitUntil = now + (fps >= 20 ? 180 : 420);
+    renderFrame(0);
+  } else {
+    playing = false;
+    playBtn.textContent = "Play";
+    renderFrame(0);
+    return;
+  }
+
+  animId = requestAnimationFrame(tick);
+}
+
+function startLoop() {
+  stopLoop();
+  lastTickMs = 0;
+  if (playing) animId = requestAnimationFrame(tick);
 }
 
 playBtn.onclick = () => {
@@ -503,40 +749,39 @@ playBtn.onclick = () => {
   playBtn.textContent = playing ? "Pause" : "Play";
   if (playing) {
     const lf = DATA.lives[curLifeIdx];
-    if (curFrameIdx >= lf.frames.length - 1) {
-      selectLife(curLifeIdx + 1, false);
-    }
-    startPlaybackLoop();
+    if (curFrameIdx >= lf.frames.length - 1) selectLife(curLifeIdx + 1);
+    startLoop();
   } else {
-    clearTimers();
+    stopLoop();
+    renderFrame(0);
   }
 };
 
 document.getElementById("prevBtn").onclick = () => {
-  playing = false; playBtn.textContent = "Play"; clearTimers();
-  if (curFrameIdx > 0) { curFrameIdx--; scrubber.value = curFrameIdx; renderFrame(); }
+  playing = false; playBtn.textContent = "Play"; stopLoop();
+  if (curFrameIdx > 0) { curFrameIdx--; stepFrac = 0; scrubber.value = curFrameIdx; renderFrame(0); }
 };
 document.getElementById("nextBtn").onclick = () => {
-  playing = false; playBtn.textContent = "Play"; clearTimers();
+  playing = false; playBtn.textContent = "Play"; stopLoop();
   const lf = DATA.lives[curLifeIdx];
-  if (curFrameIdx < lf.frames.length - 1) { curFrameIdx++; scrubber.value = curFrameIdx; renderFrame(); }
-  else { selectLife(curLifeIdx + 1, false); }
+  if (curFrameIdx < lf.frames.length - 1) { curFrameIdx++; stepFrac = 0; scrubber.value = curFrameIdx; renderFrame(0); }
+  else { selectLife(curLifeIdx + 1); }
 };
-scrubber.oninput = () => { curFrameIdx = parseInt(scrubber.value, 10); renderFrame(); };
-speedSel.onchange = () => { if (playing) startPlaybackLoop(); };
-showRaysChk.onchange = renderFrame;
-lifeSelect.onchange = () => { selectLife(parseInt(lifeSelect.value, 10), false); };
+scrubber.oninput = () => { curFrameIdx = parseInt(scrubber.value, 10); stepFrac = 0; renderFrame(0); };
+speedSel.onchange = () => { if (playing) startLoop(); };
+showRaysChk.onchange = () => renderFrame(stepFrac);
+lifeSelect.onchange = () => { selectLife(parseInt(lifeSelect.value, 10)); };
 
 livesCanvas.onclick = (e) => {
   const rect = livesCanvas.getBoundingClientRect();
   const x = (e.clientX - rect.left) * (livesCanvas.width / rect.width);
   const slot = (livesCanvas.width - 24) / DATA.lives.length;
   const idx = Math.floor((x - 12) / slot);
-  if (idx >= 0 && idx < DATA.lives.length) selectLife(idx, false);
+  if (idx >= 0 && idx < DATA.lives.length) selectLife(idx);
 };
 
-selectLife(0, false);
-startPlaybackLoop();
+selectLife(0);
+startLoop();
 </script>
 </body>
 </html>
