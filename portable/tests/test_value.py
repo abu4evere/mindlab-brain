@@ -237,3 +237,22 @@ def test_v_is_pure():
         assert np.array_equal(value.params[k], before[k])
     for k in value.grads:
         assert np.array_equal(value.grads[k], grads_before[k])
+
+
+def test_td_update_terminal_masks_bootstrap():
+    """When `terminal=True`, `td_update` must ignore `v(z_next)` (`target = r`)."""
+
+    cfg = Config()
+    rng = np.random.default_rng(22)
+    v1 = Value(cfg, np.random.default_rng(22))
+    v2 = Value(cfg, np.random.default_rng(22))
+
+    z = rng.standard_normal(cfg.d_z) * 0.3
+    z_next_a = rng.standard_normal(cfg.d_z) * 0.8
+    z_next_b = rng.standard_normal(cfg.d_z) * -0.8
+
+    d1 = v1.td_update(z, -9.0, z_next_a, terminal=True)
+    d2 = v2.td_update(z, -9.0, z_next_b, terminal=True)
+    assert d1 == pytest.approx(d2)
+    for k in v1.params:
+        assert np.allclose(v1.params[k], v2.params[k])

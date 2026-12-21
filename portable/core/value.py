@@ -108,18 +108,16 @@ class Value:
         self.net.backward(np.array([-delta], dtype=np.float64))
         return float(delta)
 
-    def td_update(self, z: np.ndarray, r: float, z_next: np.ndarray) -> float:
+    def td_update(
+        self, z: np.ndarray, r: float, z_next: np.ndarray, *, terminal: bool = False
+    ) -> float:
         """One semi-gradient TD(0) step.
 
-        `delta = r + gamma * v(z_next) - v(z)`, with `v(z_next)` computed
-        by a plain, gradient-free `v` call and then held fixed as a
-        target float -- so no gradient flows through it. One `Adam` step
-        is taken on `0.5 * delta**2` with respect to `v(z)`'s parameters
-        alone. Returns `delta` as computed *before* the update (same
-        convention as `model.py`'s `learn`).
-
-        No terminal flag: the brain is never told a life ended, so this
-        always bootstraps off `v(z_next)` as if the situation continues.
+        `delta = r + gamma * v_next - v(z)`, where `v_next = 0.0` when
+        `terminal=True` (bodily failure/death), else `self.v(z_next)` held
+        fixed as a target float -- so no gradient flows through it. One
+        `Adam` step is taken on `0.5 * delta**2` with respect to `v(z)`'s
+        parameters alone. Returns `delta` as computed *before* the update.
         """
 
         z = self._checked("z", z, self.d_z)
@@ -128,7 +126,7 @@ class Value:
         if not np.isfinite(r):
             raise ValueError(f"r must be finite, got {r}")
 
-        v_next = self.v(z_next)  # held fixed: never backpropagated through
+        v_next = 0.0 if terminal else self.v(z_next)
         target = r + self.cfg.gamma * v_next
 
         delta = self._grad_pass(z, target)

@@ -179,6 +179,23 @@ class Replay:
 
         return [step for step, _pool in self._sample_tagged(n)]
 
+    def sample_uniform(self, n: int) -> list:
+        """`n` draws uniformly at random with replacement across the whole
+        store, ignoring entry priorities. Used for `Value` replay updates so
+        high-priority rare events (e.g. fatal crashes) do not bias value
+        estimates.
+        """
+
+        n = int(n)
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
+        if n == 0 or len(self) == 0:
+            return []
+
+        whole = self._all_entries()
+        idx = self.rng.integers(0, len(whole), size=n)
+        return [_copy_step(whole[int(i)]["step"]) for i in idx]
+
     def _sample_tagged(self, n: int) -> list:
         """Like `sample`, but each draw is paired with which pool it came
         from, `"old"` or `"recent"` -- a test hook (plan v1 Task 8 brief:
