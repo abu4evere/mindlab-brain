@@ -57,6 +57,7 @@ from portable.checks import (
     _mean_across_seeds,
     _run_curiosity_arm,
     check_curiosity,
+    check_curiosity_zeroed,
     check_noise,
     check_scramble,
     noise_body,
@@ -613,3 +614,24 @@ def test_matched_probes_zero_side_effects():
                     list(lp_off._history[hk]),
                     list(lp_on._history[hk]),
                 )
+
+
+def test_real_zeroed_arm_zero_lp():
+    """Part B's `check_curiosity_zeroed` must be deterministic and produce
+    strictly zero learning progress and zero decision flips."""
+
+    r1 = check_curiosity_zeroed((1,), lives=2, max_steps=120)
+    r2 = check_curiosity_zeroed((1,), lives=2, max_steps=120)
+    assert _all_finite(r1)
+    json.dumps(r1)
+    assert r1 == r2
+
+    entry = r1["real_zeroed"]["per_seed"]["1"]
+    assert entry["lp_sum"] == 0.0
+    assert entry["lp_pos_steps"] == 0
+    assert entry["decisions_changed"] == 0
+    assert entry["max_felt"] == 0.0
+    for life in entry["lives"]:
+        assert life["lp_sum"] == 0.0
+        assert life["decisions_changed"] == 0
+        assert 0 < life["steps"] <= 120

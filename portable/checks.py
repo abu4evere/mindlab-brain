@@ -907,3 +907,46 @@ def check_curiosity(
         },
     }
     return _write_out(result, out)
+
+
+def _zero_lp_observe(region: int, a: int, e_action: float, e_blind: float) -> float:
+    return 0.0
+
+
+def _zero_lp_bonus_2arg(region: int, a: int) -> float:
+    return 0.0
+
+
+def check_curiosity_zeroed(
+    seeds, lives: int, max_steps: int | None = None, out: Any = None
+) -> dict:
+    """Part B behavioral control arm: plain `ButtonWorld` with the same
+    agent/land seeds as `check_curiosity`'s REAL arm, but with `lp.observe`
+    and `lp.bonus` returning 0.0 (no change to `Agent` or `Config`).
+    """
+
+    seeds = list(seeds)
+    per_seed_zeroed: dict[int, dict] = {}
+    n_actions = ButtonWorld().n_actions
+
+    for s in seeds:
+        agent = Agent(Config(), np.random.default_rng(s))
+        body = ButtonWorld()
+        agent.attach(body)
+        bundle = agent._bundles[agent._attached_id]
+        bundle.lp.observe = _zero_lp_observe
+        bundle.lp.bonus = _zero_lp_bonus_2arg
+        per_seed_zeroed[s] = _run_curiosity_arm(
+            agent, body, s, lives, max_steps, record_probes=False
+        )
+
+    result = {
+        "seeds": seeds,
+        "lives": lives,
+        "max_steps": max_steps,
+        "real_zeroed": {
+            "per_seed": {str(s): per_seed_zeroed[s] for s in seeds},
+            "summary": _summarize_curiosity_arm(per_seed_zeroed, seeds, n_actions),
+        },
+    }
+    return _write_out(result, out)
