@@ -542,6 +542,7 @@ def _run_curiosity_arm(
     *,
     record_probes: bool = False,
     record_actions: bool = False,
+    record_behavior_logs: bool = False,
 ) -> dict:
     """Run `lives` lives of `body` with `agent`, mirroring `run_life`
     while recording per-step curiosity metrics and a pure shadow re-plan
@@ -564,10 +565,12 @@ def _run_curiosity_arm(
         obs = check_obs(body.reset(_life_seed(agent_seed, k)), body)
 
         probe_active = bool(record_probes and isinstance(body, ButtonWorld))
-        if probe_active:
+        beh_active = bool(record_behavior_logs and isinstance(body, ButtonWorld))
+        if probe_active or beh_active:
             roles = list(body.roles)
             lamp_of = [int(x) for x in body.lamp_of]
             enabling_lamp = int(body.enabling_lamp)
+        if probe_active:
             switch_mastery = {
                 str(b): _new_switch_tracker()
                 for b, r in enumerate(roles)
@@ -585,6 +588,18 @@ def _run_curiosity_arm(
                 }
                 for r in ("switch", "feeder", "noise", "nothing")
             }
+        if beh_active:
+            first_visit_step_per_button: list[int | None] = [None] * body.n_actions
+            step_all_buttons_tried: int | None = None
+            steps_feeder_available = 0
+            steps_feeder_available_and_hungry = 0
+            feeder_visits_total = 0
+            feeder_visits_when_available = 0
+            feeder_visits_when_unavailable = 0
+            feeder_visits_when_available_and_hungry = 0
+            feeder_available_at_zero_hunger_visits = 0
+            meals_earned = 0
+            meals_earned_when_available = 0
 
         steps = 0
         felt_sum = 0.0
@@ -738,6 +753,36 @@ def _run_curiosity_arm(
             if np.any(needs_after < needs_before - 1e-12):
                 meals += 1
 
+            if beh_active:
+                if first_visit_step_per_button[a] is None:
+                    first_visit_step_per_button[a] = steps
+                    if step_all_buttons_tried is None and all(
+                        v is not None for v in first_visit_step_per_button
+                    ):
+                        step_all_buttons_tried = steps
+                feeder_available = bool(
+                    np.asarray(obs.senses, dtype=np.float64)[enabling_lamp] == 1.0
+                )
+                is_hungry = bool(np.any(needs_before > 1e-12))
+                if feeder_available:
+                    steps_feeder_available += 1
+                    if is_hungry:
+                        steps_feeder_available_and_hungry += 1
+                if roles[a] == "feeder":
+                    feeder_visits_total += 1
+                    if feeder_available:
+                        feeder_visits_when_available += 1
+                        if is_hungry:
+                            feeder_visits_when_available_and_hungry += 1
+                        else:
+                            feeder_available_at_zero_hunger_visits += 1
+                    else:
+                        feeder_visits_when_unavailable += 1
+                if np.any(needs_after < needs_before - 1e-12):
+                    meals_earned += 1
+                    if feeder_available:
+                        meals_earned_when_available += 1
+
             final_needs = needs_after
             reached_done = bool(obs2.done)
             obs = obs2
@@ -778,13 +823,28 @@ def _run_curiosity_arm(
         }
         if record_actions:
             life_rec["actions"] = actions_list
-        if probe_active:
+        if probe_active or beh_active:
             life_rec["roles"] = roles
             life_rec["lamp_of"] = lamp_of
             life_rec["enabling_lamp"] = enabling_lamp
+        if probe_active:
             life_rec["switch_mastery"] = switch_mastery
             life_rec["matched_probes"] = matched_probes
             life_rec["role_natural_visits"] = role_natural_visits
+        if beh_active:
+            life_rec["first_visit_step_per_button"] = first_visit_step_per_button
+            life_rec["step_all_buttons_tried"] = step_all_buttons_tried
+            life_rec["feeder_log"] = {
+                "steps_feeder_available": steps_feeder_available,
+                "steps_feeder_available_and_hungry": steps_feeder_available_and_hungry,
+                "feeder_visits_total": feeder_visits_total,
+                "feeder_visits_when_available": feeder_visits_when_available,
+                "feeder_visits_when_unavailable": feeder_visits_when_unavailable,
+                "feeder_visits_when_available_and_hungry": feeder_visits_when_available_and_hungry,
+                "feeder_available_at_zero_hunger_visits": feeder_available_at_zero_hunger_visits,
+                "meals_earned": meals_earned,
+                "meals_earned_when_available": meals_earned_when_available,
+            }
         per_life_records.append(life_rec)
 
     total_steps = sum(r["steps"] for r in per_life_records)
@@ -866,6 +926,7 @@ def check_curiosity(
     out: Any = None,
     *,
     record_probes: bool = False,
+    record_behavior_logs: bool = False,
 ) -> dict:
     """REAL vs SHAM curiosity check harness (plan v1.1, Task 4; design
     section 14 item 5). Per seed, a fresh `Agent` lives `lives` lives in
@@ -883,14 +944,26 @@ def check_curiosity(
         agent_real = Agent(Config(), np.random.default_rng(s))
         body_real = ButtonWorld()
         per_seed_real[s] = _run_curiosity_arm(
-            agent_real, body_real, s, lives, max_steps, record_probes=record_probes
+            agent_real,
+            body_real,
+            s,
+            lives,
+            max_steps,
+            record_probes=record_probes,
+            record_behavior_logs=record_behavior_logs,
         )
 
         agent_sham = Agent(Config(), np.random.default_rng(s))
         inner_sham = ButtonWorld()
         body_sham = sham_body(inner_sham, np.random.default_rng([s, _SHAM_TAG]))
         per_seed_sham[s] = _run_curiosity_arm(
-            agent_sham, body_sham, s, lives, max_steps, record_probes=record_probes
+            agent_sham,
+            body_sham,
+            s,
+            lives,
+            max_steps,
+            record_probes=record_probes,
+            record_behavior_logs=record_behavior_logs,
         )
 
     result = {
@@ -918,7 +991,12 @@ def _zero_lp_bonus_2arg(region: int, a: int) -> float:
 
 
 def check_curiosity_zeroed(
-    seeds, lives: int, max_steps: int | None = None, out: Any = None
+    seeds,
+    lives: int,
+    max_steps: int | None = None,
+    out: Any = None,
+    *,
+    record_behavior_logs: bool = False,
 ) -> dict:
     """Part B behavioral control arm: plain `ButtonWorld` with the same
     agent/land seeds as `check_curiosity`'s REAL arm, but with `lp.observe`
@@ -937,7 +1015,13 @@ def check_curiosity_zeroed(
         bundle.lp.observe = _zero_lp_observe
         bundle.lp.bonus = _zero_lp_bonus_2arg
         per_seed_zeroed[s] = _run_curiosity_arm(
-            agent, body, s, lives, max_steps, record_probes=False
+            agent,
+            body,
+            s,
+            lives,
+            max_steps,
+            record_probes=False,
+            record_behavior_logs=record_behavior_logs,
         )
 
     result = {

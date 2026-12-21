@@ -56,6 +56,8 @@ from portable.checks import (
     _life_seed,
     _mean_across_seeds,
     _run_curiosity_arm,
+    _zero_lp_bonus_2arg,
+    _zero_lp_observe,
     check_curiosity,
     check_curiosity_zeroed,
     check_noise,
@@ -635,3 +637,134 @@ def test_real_zeroed_arm_zero_lp():
         assert life["lp_sum"] == 0.0
         assert life["decisions_changed"] == 0
         assert 0 < life["steps"] <= 120
+
+
+def test_behavior_logs_zero_side_effects():
+    """With `record_behavior_logs=True` vs `False`, the same seeds must produce
+    bit-for-bit identical actions, metrics, RNG state, weights, optimizer
+    states, and LearningProgress values in both REAL and REAL-ZEROED."""
+
+    metric_keys = (
+        "steps",
+        "survived",
+        "felt_mean",
+        "meals",
+        "model_err",
+        "lp_sum",
+        "lp_mean",
+        "lp_pos_steps",
+        "lp_pos_frac",
+        "lp_quarters",
+        "decisions_changed",
+        "decisions_changed_frac",
+        "visits_per_button",
+        "buttons_tried",
+        "distinct_signal_keys",
+        "max_felt",
+        "actions",
+    )
+
+    for seed in (1, 2):
+        for arm in ("real", "real_zeroed"):
+            agent_off = Agent(Config(), np.random.default_rng(seed))
+            agent_on = Agent(Config(), np.random.default_rng(seed))
+            body_off = ButtonWorld()
+            body_on = ButtonWorld()
+
+            if arm == "real_zeroed":
+                for ag, bd in ((agent_off, body_off), (agent_on, body_on)):
+                    ag.attach(bd)
+                    bundle = ag._bundles[ag._attached_id]
+                    bundle.lp.observe = _zero_lp_observe
+                    bundle.lp.bonus = _zero_lp_bonus_2arg
+
+            res_off = _run_curiosity_arm(
+                agent_off,
+                body_off,
+                seed,
+                lives=2,
+                max_steps=250,
+                record_actions=True,
+                record_behavior_logs=False,
+            )
+            res_on = _run_curiosity_arm(
+                agent_on,
+                body_on,
+                seed,
+                lives=2,
+                max_steps=250,
+                record_actions=True,
+                record_behavior_logs=True,
+            )
+
+            assert len(res_off["lives"]) == len(res_on["lives"]) == 2
+            for idx, (l_off, l_on) in enumerate(zip(res_off["lives"], res_on["lives"])):
+                for k in metric_keys:
+                    _assert_bit_equal_state(f"{arm} seed={seed} life={idx} {k}", l_off[k], l_on[k])
+
+                fv = l_on["first_visit_step_per_button"]
+                sat = l_on["step_all_buttons_tried"]
+                assert len(fv) == 5
+                for b, v in enumerate(l_on["visits_per_button"]):
+                    if v == 0:
+                        assert fv[b] is None
+                    else:
+                        assert 1 <= fv[b] <= l_on["steps"]
+                if l_on["buttons_tried"] == 5:
+                    assert sat == max(fv)
+                else:
+                    assert sat is None
+
+                fl = l_on["feeder_log"]
+                assert fl["feeder_visits_total"] == (
+                    fl["feeder_visits_when_available"] + fl["feeder_visits_when_unavailable"]
+                )
+                assert fl["feeder_visits_when_available"] == (
+                    fl["feeder_visits_when_available_and_hungry"]
+                    + fl["feeder_available_at_zero_hunger_visits"]
+                )
+                assert fl["meals_earned"] == l_on["meals"]
+                assert fl["meals_earned_when_available"] == fl["feeder_visits_when_available_and_hungry"]
+                assert fl["steps_feeder_available_and_hungry"] <= fl["steps_feeder_available"] <= l_on["steps"]
+
+            _assert_bit_equal_state(
+                f"{arm} seed={seed} rng",
+                agent_off.rng.bit_generator.state,
+                agent_on.rng.bit_generator.state,
+            )
+            for attr in ("h", "h_slow", "z", "prev_action", "prev_needs", "region", "last_err_m", "last_lp_sig", "last_z_after"):
+                _assert_bit_equal_state(f"{arm} seed={seed} {attr}", getattr(agent_off, attr), getattr(agent_on, attr))
+
+            _assert_bit_equal_state(f"{arm} seed={seed} gru", agent_off.encoder.gru.params, agent_on.encoder.gru.params)
+            _assert_bit_equal_state(f"{arm} seed={seed} slow_gru", agent_off.encoder.slow["gru"], agent_on.encoder.slow["gru"])
+            _assert_bit_equal_state(f"{arm} seed={seed} model", agent_off.model.params, agent_on.model.params)
+            _assert_bit_equal_state(f"{arm} seed={seed} value", agent_off.value.params, agent_on.value.params)
+            _assert_opt_equal(f"{arm} seed={seed} enc_opt", agent_off.encoder._opt, agent_on.encoder._opt)
+            _assert_opt_equal(f"{arm} seed={seed} model_opt", agent_off.model.opt, agent_on.model.opt)
+            _assert_opt_equal(f"{arm} seed={seed} value_opt", agent_off.value.opt, agent_on.value.opt)
+
+            b_off = agent_off._bundles[agent_off._attached_id]
+            b_on = agent_on._bundles[agent_on._attached_id]
+            _assert_bit_equal_state(f"{arm} seed={seed} adapter", b_off.adapter.params, b_on.adapter.params)
+            _assert_bit_equal_state(f"{arm} seed={seed} slow_inp", b_off.adapter.slow_inp, b_on.adapter.slow_inp)
+            _assert_bit_equal_state(f"{arm} seed={seed} head", b_off.head.params, b_on.head.params)
+            _assert_bit_equal_state(f"{arm} seed={seed} reliability", b_off.head._reliability, b_on.head._reliability)
+            _assert_bit_equal_state(f"{arm} seed={seed} heads.action", b_off.heads.action.params, b_on.heads.action.params)
+            _assert_bit_equal_state(f"{arm} seed={seed} heads.blind", b_off.heads.blind.params, b_on.heads.blind.params)
+            _assert_opt_equal(f"{arm} seed={seed} head_opt", b_off.head.opt, b_on.head.opt)
+            _assert_opt_equal(f"{arm} seed={seed} heads_opt_a", b_off.heads._opt_action, b_on.heads._opt_action)
+            _assert_opt_equal(f"{arm} seed={seed} heads_opt_b", b_off.heads._opt_blind, b_on.heads._opt_blind)
+
+            lp_off, lp_on = b_off.lp, b_on.lp
+            _assert_bit_equal_state(f"{arm} seed={seed} lp.protos", lp_off._protos, lp_on._protos)
+            _assert_bit_equal_state(f"{arm} seed={seed} lp.visits", lp_off._visits, lp_on._visits)
+            _assert_bit_equal_state(f"{arm} seed={seed} lp.last_signal", lp_off._last_signal, lp_on._last_signal)
+            _assert_bit_equal_state(f"{arm} seed={seed} lp.max_felt", lp_off.max_felt, lp_on.max_felt)
+            _assert_bit_equal_state(f"{arm} seed={seed} lp.blocks", lp_off._blocks, lp_on._blocks)
+            assert set(lp_off._history.keys()) == set(lp_on._history.keys())
+            for hk in lp_off._history:
+                _assert_bit_equal_state(
+                    f"{arm} seed={seed} lp.history[{hk!r}]",
+                    list(lp_off._history[hk]),
+                    list(lp_on._history[hk]),
+                )
