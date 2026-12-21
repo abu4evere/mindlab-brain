@@ -1,6 +1,7 @@
 """Generate a self-contained, bright, simple interactive HTML5 viewer showing
-the unchanged Curiosity v1.1 Bob living and respawning across consecutive lives
-in `SnakeWorld`.
+Candidate B (`candidate/death-value-v1-2`) in `SnakeWorld` with TWO real runs:
+  1. Typical Run (default): median fresh validation seed (seed=208, 80 lives)
+  2. 30-Apple Highlight: seed=107 (80 lives, peaking at 30 apples in Life 65)
 
 Usage:
     python portable/worlds/snake_viewer.py
@@ -24,12 +25,12 @@ from portable.body import check_obs
 from portable.config import Config
 from portable.worlds.snake import SnakeWorld
 
-OUT_HTML = ROOT / "portable" / "output" / "snake_viewer" / "bob_snake_watch.html"
+OUT_HTML = Path(r"D:\mindlab\portable\output\snake_viewer\bob_snake_watch.html")
 
 
 def collect_snake_run(
-    seed: int = 42,
-    n_lives: int = 150,
+    seed: int,
+    n_lives: int = 80,
     life_steps: int = 600,
     size: int = 10,
     n_apples: int = 2,
@@ -38,7 +39,6 @@ def collect_snake_run(
     agent = Agent(cfg, np.random.default_rng(seed))
     world = SnakeWorld(size=size, n_apples=n_apples, life=life_steps)
     agent.attach(world)
-    bundle = agent._bundles[agent._attached_id]
 
     shared_params = int(
         sum(
@@ -51,15 +51,12 @@ def collect_snake_run(
     body_params = total_params - shared_params
 
     lives_data: list[dict] = []
-
     for life_idx in range(n_lives):
         agent.learning = True
         obs = check_obs(world.reset(seed * 100 + life_idx), world)
 
         frames: list[dict] = []
         steps = 0
-        fatal_pred_dneed: float | None = None
-
         while True:
             pre_snake = [list(pt) for pt in world.snake]
             pre_heading = int(world.heading)
@@ -71,12 +68,6 @@ def collect_snake_run(
 
             a = int(agent.act(obs))
             obs2 = check_obs(world.step(a), world)
-            if obs2.done and world.death_reason in ("wall", "self"):
-                z = agent._pending["z"]
-                a_emb = bundle.adapter.act_emb[a]
-                _, pred_dneeds = agent.model.predict(z, a_emb, bundle.head)
-                fatal_pred_dneed = float(pred_dneeds[0])
-
             agent.learn(obs, a, obs2)
 
             steps += 1
@@ -103,15 +94,24 @@ def collect_snake_run(
                 "steps": steps,
                 "apples_eaten": int(world.apples_eaten),
                 "death_reason": world.death_reason or "ended",
-                "fatal_pred_dneed": fatal_pred_dneed,
                 "frames": frames,
             }
         )
 
+    best_idx = max(
+        range(len(lives_data)),
+        key=lambda i: (lives_data[i]["apples_eaten"], lives_data[i]["steps"]),
+    )
+    l51 = [l for l in lives_data if l["life"] >= 51]
+    l51_apples = float(np.mean([l["apples_eaten"] for l in l51])) if l51 else 0.0
+    l51_steps = float(np.mean([l["steps"] for l in l51])) if l51 else 0.0
+
     return {
         "seed": seed,
         "size": size,
-        "n_apples": n_apples,
+        "best_idx": best_idx,
+        "l51_apples": round(l51_apples, 2),
+        "l51_steps": round(l51_steps, 1),
         "params": {
             "shared": shared_params,
             "body": body_params,
@@ -125,12 +125,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Bob in SnakeWorld</title>
+<title>Bob in SnakeWorld (Candidate B)</title>
 <style>
   :root {
     --bg: #f8fafc;
     --card: #ffffff;
-    --arena: #f1f5f9;
     --border: #cbd5e1;
     --text: #0f172a;
     --muted: #64748b;
@@ -141,22 +140,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; padding: 20px 26px;
+    margin: 0; padding: 18px 24px;
     background: var(--bg); color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
   }
   .header {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
     flex-wrap: wrap; gap: 10px;
   }
-  h1 { margin: 0; font-size: 24px; color: var(--text); }
+  h1 { margin: 0; font-size: 23px; color: var(--text); }
   .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .badge-note {
-    font-size: 12px; color: var(--muted); background: var(--card);
-    border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px;
-    font-family: Consolas, monospace;
+  .mode-bar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
   }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    background: var(--card); border: 1.5px solid var(--border); color: var(--text); cursor: pointer;
+  }
+  .mode-btn.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+  .mode-btn.highlight.active { background: #d97706; border-color: #d97706; color: #ffffff; }
 
   .main {
     display: grid; grid-template-columns: 512px 1fr; gap: 20px; align-items: start;
@@ -211,7 +214,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   .life-row {
     display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
   }
   canvas#livesChart {
     width: 100%; height: 220px; display: block;
@@ -223,16 +226,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <body>
   <div class="header">
     <div>
-      <h1>Bob in SnakeWorld</h1>
-      <div class="sub">Watch Bob explore, eat apples, die, and respawn — keeping everything he learned across lives.</div>
+      <h1>Bob in SnakeWorld — Candidate B</h1>
+      <div class="sub" id="subBanner">Loading...</div>
     </div>
-    <div class="badge-note" id="paramNote"></div>
+    <div class="mode-bar">
+      <button class="mode-btn active" id="btnTypical">Typical Run (Median Seed)</button>
+      <button class="mode-btn highlight" id="btnHighlight">30-Apple Highlight (Peak)</button>
+    </div>
   </div>
 
   <div class="main">
     <div class="card">
       <div class="top-bar">
-        <span id="stepText">Life 1 / 20 · Step 1</span>
+        <span id="stepText">Life 1 / 80 · Step 1</span>
         <span class="status-pill" id="statusPill">Alive</span>
       </div>
       <canvas id="grid" width="480" height="480"></canvas>
@@ -251,9 +257,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button id="nextBtn">▶</button>
           <select id="speedSel">
             <option value="4">4 fps</option>
-            <option value="10" selected>10 fps</option>
-            <option value="20">20 fps</option>
-            <option value="40">40 fps</option>
+            <option value="12" selected>12 fps</option>
+            <option value="24">24 fps</option>
+            <option value="45">45 fps</option>
           </select>
           <label class="chk" style="margin-left:auto;"><input type="checkbox" id="autoRespawn" checked/> Auto-respawn</label>
           <label class="chk"><input type="checkbox" id="showRays" checked/> Rays</label>
@@ -270,7 +276,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="stats-grid">
           <div class="stat">
             <div class="stat-lbl">Life</div>
-            <div class="stat-val" id="valLife">1 / 20</div>
+            <div class="stat-val" id="valLife">1 / 80</div>
           </div>
           <div class="stat">
             <div class="stat-lbl">Apples Eaten</div>
@@ -296,22 +302,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       <div class="card">
         <div class="life-row">
-          <span style="font-size:13px;font-weight:700;">PROGRESS ACROSS LIVES (CLICK A BAR TO JUMP)</span>
-          <select id="lifeSelect"></select>
+          <span style="font-size:13px;font-weight:700;">PROGRESS ACROSS 80 LIVES (CLICK A BAR TO JUMP)</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="bestLifeBtn" style="font-size:12px;padding:5px 10px;">Jump to Best Life</button>
+            <select id="lifeSelect"></select>
+          </div>
         </div>
         <canvas id="livesChart" width="680" height="220"></canvas>
-        <div class="hint">Each bar shows how many steps Bob survived in that life; numbers above bars show apples eaten.</div>
+        <div class="hint" id="chartHint"></div>
       </div>
     </div>
   </div>
 
 <script>
-const DATA = __SNAKE_DATA__;
-
-document.getElementById("paramNote").textContent =
-  `Shared Brain: ${DATA.params.shared.toLocaleString()} params · Snake Body: ${DATA.params.body.toLocaleString()} · No reset between lives`;
-
+const RUNS = __SNAKE_RUNS__;
 const ACT_NAMES = ["Turn Left", "Straight", "Turn Right"];
+
 const gridCanvas = document.getElementById("grid");
 const ctx = gridCanvas.getContext("2d");
 const livesCanvas = document.getElementById("livesChart");
@@ -323,7 +329,12 @@ const speedSel = document.getElementById("speedSel");
 const autoRespawnChk = document.getElementById("autoRespawn");
 const showRaysChk = document.getElementById("showRays");
 const lifeSelect = document.getElementById("lifeSelect");
+const btnTypical = document.getElementById("btnTypical");
+const btnHighlight = document.getElementById("btnHighlight");
+const bestLifeBtn = document.getElementById("bestLifeBtn");
 
+let curMode = "typical";
+let DATA = RUNS[curMode];
 let curLifeIdx = 0;
 let curFrameIdx = 0;
 let playing = true;
@@ -331,18 +342,42 @@ let animId = null;
 let lastTickMs = 0;
 let stepFrac = 0;
 let respawnWaitUntil = 0;
-let eatBurst = null; // {x, y, t0}
-
-// Populate life dropdown
-DATA.lives.forEach((lf, i) => {
-  const opt = document.createElement("option");
-  opt.value = i;
-  opt.textContent = `Life ${lf.life}: ${lf.steps} steps, ${lf.apples_eaten} apples (${lf.death_reason})`;
-  lifeSelect.appendChild(opt);
-});
+let eatBurst = null;
 
 function stopLoop() {
   if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
+}
+
+function populateLives() {
+  lifeSelect.innerHTML = "";
+  DATA.lives.forEach((lf, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Life ${lf.life}: ${lf.steps} steps, ${lf.apples_eaten} apples (${lf.death_reason})`;
+    lifeSelect.appendChild(opt);
+  });
+  const bestLf = DATA.lives[DATA.best_idx];
+  bestLifeBtn.textContent = `Jump to Best (L${bestLf.life}: ${bestLf.apples_eaten}🍎)`;
+  if (curMode === "typical") {
+    document.getElementById("subBanner").textContent =
+      `Typical Run (Median Seed ${DATA.seed}) · Late avg (L51–80): ${DATA.l51_apples} apples, ${DATA.l51_steps} steps · Shared Brain: ${DATA.params.shared.toLocaleString()} params`;
+    document.getElementById("chartHint").textContent =
+      `Showing median seed ${DATA.seed} (what Bob usually does). Best life in this run: Life ${bestLf.life} (${bestLf.apples_eaten} apples).`;
+  } else {
+    document.getElementById("subBanner").textContent =
+      `30-Apple Highlight (Seed ${DATA.seed} · Not typical) · Late avg (L51–80): ${DATA.l51_apples} apples, ${DATA.l51_steps} steps · Shared Brain: ${DATA.params.shared.toLocaleString()} params`;
+    document.getElementById("chartHint").textContent =
+      `Highlight run (Seed ${DATA.seed}): Life ${bestLf.life} reached ${bestLf.apples_eaten} apples in ${bestLf.steps} steps.`;
+  }
+}
+
+function selectMode(mode, jumpBest = false) {
+  curMode = mode;
+  DATA = RUNS[curMode];
+  btnTypical.classList.toggle("active", mode === "typical");
+  btnHighlight.classList.toggle("active", mode === "highlight");
+  populateLives();
+  selectLife(jumpBest ? DATA.best_idx : 0);
 }
 
 function selectLife(idx) {
@@ -361,14 +396,12 @@ function selectLife(idx) {
 function lerp(a, b, t) { return a + (b - a) * t; }
 
 function drawGardenArena(W, pad, N, cell) {
-  // Outer wooden/stone garden wall
   const wallGrad = ctx.createLinearGradient(0, 0, W, W);
   wallGrad.addColorStop(0, "#92400e");
   wallGrad.addColorStop(1, "#78350f");
   ctx.fillStyle = wallGrad;
   ctx.fillRect(0, 0, W, W);
 
-  // Subtle wood/stone border joints
   ctx.strokeStyle = "rgba(69, 26, 3, 0.45)";
   ctx.lineWidth = 1.5;
   for (let i = 0; i <= N; i++) {
@@ -379,12 +412,10 @@ function drawGardenArena(W, pad, N, cell) {
     ctx.beginPath(); ctx.moveTo(W - pad, p); ctx.lineTo(W, p); ctx.stroke();
   }
 
-  // Sunlit grass checkerboard
   for (let r = 0; r < N; r++) {
     for (let c = 0; c < N; c++) {
       ctx.fillStyle = (r + c) % 2 === 0 ? "#dcfce7" : "#d1fae5";
       ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-      // Tiny deterministic grass tuft accent
       if ((r * 7 + c * 13) % 11 === 0) {
         const gx = pad + (c + 0.25) * cell;
         const gy = pad + (r + 0.72) * cell;
@@ -397,8 +428,6 @@ function drawGardenArena(W, pad, N, cell) {
       }
     }
   }
-
-  // Inner wall shadow
   ctx.strokeStyle = "rgba(20, 83, 45, 0.28)";
   ctx.lineWidth = 3;
   ctx.strokeRect(pad, pad, N * cell, N * cell);
@@ -406,13 +435,11 @@ function drawGardenArena(W, pad, N, cell) {
 
 function drawApple(cx, cy, cell) {
   const r = cell * 0.34;
-  // Soft ground shadow
   ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
   ctx.beginPath();
   ctx.ellipse(cx + 2, cy + r * 0.75, r * 0.85, r * 0.38, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Shaded apple body
   const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
   grad.addColorStop(0, "#fca5a5");
   grad.addColorStop(0.35, "#ef4444");
@@ -422,7 +449,6 @@ function drawApple(cx, cy, cell) {
   ctx.arc(cx, cy + 1, r, 0, Math.PI * 2);
   ctx.fill();
 
-  // Stem
   ctx.strokeStyle = "#78350f";
   ctx.lineWidth = 2.4;
   ctx.lineCap = "round";
@@ -431,13 +457,11 @@ function drawApple(cx, cy, cell) {
   ctx.quadraticCurveTo(cx + 2, cy - r * 1.15, cx + 4, cy - r * 1.25);
   ctx.stroke();
 
-  // Leaf
   ctx.fillStyle = "#16a34a";
   ctx.beginPath();
   ctx.ellipse(cx + r * 0.32, cy - r * 0.92, r * 0.3, r * 0.14, -0.45, 0, Math.PI * 2);
   ctx.fill();
 
-  // Glossy highlight
   ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
   ctx.beginPath();
   ctx.ellipse(cx - r * 0.28, cy - r * 0.28, r * 0.18, r * 0.1, -0.6, 0, Math.PI * 2);
@@ -454,7 +478,6 @@ function getInterpolatedSnake(frame, nextFrame, t, pad, cell) {
     }
     return pts;
   }
-  // Head moves from curr[0] to nxt[0]
   pts.push([
     pad + (lerp(curr[0][1], nxt[0][1], t) + 0.5) * cell,
     pad + (lerp(curr[0][0], nxt[0][0], t) + 0.5) * cell,
@@ -483,11 +506,9 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
   const cell = (W - 2 * pad) / N;
 
   drawGardenArena(W, pad, N, cell);
-
   const pts = getInterpolatedSnake(frame, nextFrame, t, pad, cell);
   const [hx, hy] = pts[0];
 
-  // Vision rays (soft beams from interpolated head)
   if (showRaysChk.checked && frame.rays) {
     frame.rays.forEach(([rr, rc, kind]) => {
       const tx = pad + (rc + 0.5) * cell;
@@ -507,12 +528,10 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
     });
   }
 
-  // Apples
   frame.apples.forEach(([ar, ac]) => {
     drawApple(pad + (ac + 0.5) * cell, pad + (ar + 0.5) * cell, cell);
   });
 
-  // Eat burst particle ring
   if (eatBurst) {
     const age = (performance.now() - eatBurst.t0) / 350;
     if (age < 1) {
@@ -526,7 +545,6 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
     }
   }
 
-  // Organic snake shadow
   ctx.save();
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -539,7 +557,6 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
   });
   ctx.stroke();
 
-  // Continuous tapered body segments (tail -> head)
   for (let i = pts.length - 1; i > 0; i--) {
     const frac = 1 - i / Math.max(1, pts.length);
     const segW = cell * (0.36 + 0.34 * frac);
@@ -550,21 +567,18 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
     ctx.lineTo(pts[i - 1][0], pts[i - 1][1]);
     ctx.stroke();
 
-    // Subtle dorsal scale spot
     ctx.fillStyle = "rgba(187, 247, 208, 0.45)";
     ctx.beginPath();
     ctx.arc(pts[i - 1][0], pts[i - 1][1], segW * 0.16, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Head direction angle
-  let angle = [ -Math.PI / 2, 0, Math.PI / 2, Math.PI ][frame.heading];
+  let angle = [-Math.PI / 2, 0, Math.PI / 2, Math.PI][frame.heading];
   if (pts.length > 1) {
     const dx = hx - pts[1][0], dy = hy - pts[1][1];
     if (Math.hypot(dx, dy) > 1) angle = Math.atan2(dy, dx);
   }
 
-  // Flickering forked tongue (when alive)
   const now = performance.now();
   if (!isDeadFrame && Math.sin(now / 140) > -0.2) {
     ctx.save();
@@ -583,7 +597,6 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
     ctx.restore();
   }
 
-  // Rounded snake head
   ctx.save();
   ctx.translate(hx, hy);
   ctx.rotate(angle);
@@ -597,7 +610,6 @@ function renderGrid(frame, nextFrame, t, isDeadFrame) {
   ctx.ellipse(2, 0, hr * 1.12, hr * 0.94, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eyes
   const ex = hr * 0.28, ey = hr * 0.48;
   if (isDeadFrame) {
     ctx.strokeStyle = "#fef2f2";
@@ -628,7 +640,7 @@ function renderLivesChart() {
   const maxSteps = Math.max(40, ...DATA.lives.map(l => l.steps));
   const n = DATA.lives.length;
   const slot = (W - 24) / n;
-  const labelEvery = n <= 25 ? 1 : (n <= 60 ? 5 : 10);
+  const labelEvery = n <= 25 ? 1 : 10;
 
   DATA.lives.forEach((lf, i) => {
     const bh = Math.max(3, (lf.steps / maxSteps) * (H - 48));
@@ -636,7 +648,7 @@ function renderLivesChart() {
     const bw = Math.max(2, slot - (slot > 6 ? 3 : 0.8));
     const y = H - 24 - bh;
 
-    lctx.fillStyle = i === curLifeIdx ? "#d97706" : "#16a34a";
+    lctx.fillStyle = i === curLifeIdx ? "#d97706" : (i === DATA.best_idx ? "#0284c7" : "#16a34a");
     lctx.fillRect(x, y, bw, bh);
 
     if (lf.life === 1 || lf.life % labelEvery === 0 || lf.life === n) {
@@ -646,7 +658,7 @@ function renderLivesChart() {
       lctx.fillText(lf.life, x + bw / 2, H - 8);
     }
 
-    if ((n <= 25 || i === curLifeIdx) && lf.apples_eaten > 0) {
+    if ((i === curLifeIdx || i === DATA.best_idx) && lf.apples_eaten > 0) {
       lctx.fillStyle = "#dc2626";
       lctx.font = "bold 11px Consolas, monospace";
       lctx.textAlign = "center";
@@ -698,7 +710,7 @@ function tick(now) {
   lastTickMs = now;
 
   const lf = DATA.lives[curLifeIdx];
-  const fps = parseInt(speedSel.value, 10) || 10;
+  const fps = parseInt(speedSel.value, 10) || 12;
 
   if (respawnWaitUntil > 0) {
     renderFrame(0);
@@ -730,7 +742,7 @@ function tick(now) {
     if (curFrameIdx >= lf.frames.length - 1) {
       stepFrac = 0;
       if (autoRespawnChk.checked) {
-        respawnWaitUntil = now + (fps >= 20 ? 180 : 420);
+        respawnWaitUntil = now + (fps >= 20 ? 180 : 400);
       } else {
         playing = false;
         playBtn.textContent = "Play";
@@ -740,7 +752,7 @@ function tick(now) {
     }
     renderFrame(stepFrac);
   } else if (autoRespawnChk.checked) {
-    respawnWaitUntil = now + (fps >= 20 ? 180 : 420);
+    respawnWaitUntil = now + (fps >= 20 ? 180 : 400);
     renderFrame(0);
   } else {
     playing = false;
@@ -785,6 +797,9 @@ scrubber.oninput = () => { curFrameIdx = parseInt(scrubber.value, 10); stepFrac 
 speedSel.onchange = () => { if (playing) startLoop(); };
 showRaysChk.onchange = () => renderFrame(stepFrac);
 lifeSelect.onchange = () => { selectLife(parseInt(lifeSelect.value, 10)); };
+btnTypical.onclick = () => selectMode("typical", false);
+btnHighlight.onclick = () => selectMode("highlight", true);
+bestLifeBtn.onclick = () => selectLife(DATA.best_idx);
 
 livesCanvas.onclick = (e) => {
   const rect = livesCanvas.getBoundingClientRect();
@@ -794,7 +809,7 @@ livesCanvas.onclick = (e) => {
   if (idx >= 0 && idx < DATA.lives.length) selectLife(idx);
 };
 
-selectLife(0);
+selectMode("typical", false);
 startLoop();
 </script>
 </body>
@@ -804,41 +819,23 @@ startLoop();
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lives", type=int, default=150)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--typical-seed", type=int, default=208)
+    parser.add_argument("--highlight-seed", type=int, default=107)
+    parser.add_argument("--lives", type=int, default=80)
     args = parser.parse_args()
 
-    data = collect_snake_run(seed=args.seed, n_lives=args.lives)
+    typical = collect_snake_run(seed=args.typical_seed, n_lives=args.lives)
+    highlight = collect_snake_run(seed=args.highlight_seed, n_lives=args.lives)
+    payload = {"typical": typical, "highlight": highlight}
+
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    html_text = HTML_TEMPLATE.replace("__SNAKE_DATA__", json.dumps(data, separators=(",", ":")))
+    html_text = HTML_TEMPLATE.replace("__SNAKE_RUNS__", json.dumps(payload, separators=(",", ":")))
     OUT_HTML.write_text(html_text, encoding="utf-8")
 
     size_mb = OUT_HTML.stat().st_size / (1024 * 1024)
     print(f"Wrote {OUT_HTML} ({size_mb:.2f} MB)")
-    print(f"Params: shared={data['params']['shared']} body={data['params']['body']} total={data['params']['total']}")
-
-    lives = data["lives"]
-    block = 25
-    total_steps_all = sum(l["steps"] for l in lives)
-    print(f"Total lives={len(lives)}, total steps={total_steps_all}")
-    print("Block      | Steps (mean / max) | Apples (mean / max) | Deaths (wall/self/starved/surv) | Fatal pred dneed")
-    print("-" * 106)
-    for start in range(0, len(lives), block):
-        chunk = lives[start : start + block]
-        s_vals = [l["steps"] for l in chunk]
-        a_vals = [l["apples_eaten"] for l in chunk]
-        reasons = {
-            r: sum(1 for l in chunk if l["death_reason"] == r)
-            for r in ("wall", "self", "starved", "survived")
-        }
-        preds = [l["fatal_pred_dneed"] for l in chunk if l["fatal_pred_dneed"] is not None]
-        pred_str = f"{np.mean(preds):+.3f}" if preds else "  n/a "
-        lbl = f"L{start+1:3d}-{start+len(chunk):3d}"
-        print(
-            f"{lbl:<10} | {np.mean(s_vals):6.1f} / {max(s_vals):3d}       | "
-            f"{np.mean(a_vals):5.2f} / {max(a_vals):2d}          | "
-            f"{reasons['wall']:2d}w / {reasons['self']:2d}s / {reasons['starved']:2d}st / {reasons['survived']:2d}ok        | {pred_str}"
-        )
+    print(f"Typical (seed={typical['seed']}): L51-80 avg apples={typical['l51_apples']}, steps={typical['l51_steps']}, best=L{typical['lives'][typical['best_idx']]['life']} ({typical['lives'][typical['best_idx']]['apples_eaten']} apples)")
+    print(f"Highlight (seed={highlight['seed']}): L51-80 avg apples={highlight['l51_apples']}, steps={highlight['l51_steps']}, best=L{highlight['lives'][highlight['best_idx']]['life']} ({highlight['lives'][highlight['best_idx']]['apples_eaten']} apples)")
 
 
 if __name__ == "__main__":
