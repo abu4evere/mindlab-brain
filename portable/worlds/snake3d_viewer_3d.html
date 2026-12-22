@@ -50,6 +50,18 @@ select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid v
 const D=__DATA__;const C={snake:"#1d9d4a",buttons:"#e08a00",fresh:"#0a7cc4"};const MOVES=["turn left","straight","turn right","up","down"];
 const $=id=>document.getElementById(id);let arm="snake",board="same_layer",life=0,f=0,t=0,playing=false,last=performance.now();
 const GAP=2.4,N=10;const cell=p=>({z:Math.floor(p/100),r:Math.floor(p%100/10),c:p%10});
+const DIRS=[[-1,0],[0,1],[1,0],[0,-1]];      // heading 0..3 as (dr, dc): north, east, south, west
+const HCACHE={};function headings(){const k=board+"|"+arm+"|"+life;if(HCACHE[k])return HCACHE[k];const L=cur();let h=0;const out=[];
+for(let i=0;i<L.frames.length;i++){const a=cell(L.frames[i][1][0]);const nb=L.frames[i][1][1]!==undefined?cell(L.frames[i][1][1]):null;
+if(nb&&nb.z===a.z){const dr=a.r-nb.r,dc=a.c-nb.c;const j=DIRS.findIndex(d=>d[0]===dr&&d[1]===dc);if(j>=0)h=j}out.push(h)}return HCACHE[k]=out}
+function castRays(fr,h){const hd=cell(fr[1][0]);const body=new Set(fr[1].slice(1));const ap=new Set(fr[2]);const res=[];
+const f=DIRS[h],r=DIRS[(h+1)%4];const dirs=[[f[0],f[1]],[f[0]+r[0],f[1]+r[1]],[r[0],r[1]],[-f[0]+r[0],-f[1]+r[1]],[-f[0],-f[1]],[-f[0]-r[0],-f[1]-r[1]],[-r[0],-r[1]],[f[0]-r[0],f[1]-r[1]]];
+dirs.forEach(([dr,dc])=>{let rr=hd.r,cc=hd.c,kind="wall";while(true){rr+=dr;cc+=dc;if(rr<0||rr>=N||cc<0||cc>=N){break}const p=hd.z*100+rr*10+cc;if(body.has(p)){kind="body";break}if(ap.has(p)){kind="apple";break}}res.push({z:hd.z,r:rr,c:cc,kind})});
+[1,-1].forEach(dz=>{let zz=hd.z,kind="wall";while(true){zz+=dz;if(zz<0||zz>2)break;const p=zz*100+hd.r*10+hd.c;if(body.has(p)){kind="body";break}if(ap.has(p)){kind="apple";break}}res.push({z:zz,r:hd.r,c:hd.c,kind})});return res}
+function run(){return D.runs[board+"|"+arm]}function cur(){return run()[life]}
+window.ERR3D="";addEventListener("error",e=>{if(!window.HAS3D)window.ERR3D=e.message});
+</script><script>
+if(!window.THREE)throw new Error("the 3D library did not load (no internet connection, or it was blocked)");
 const pos=p=>{const q=cell(p);return new THREE.Vector3(q.c-4.5,q.z*GAP+0.45,q.r-4.5)};
 // ---------- 3D scene ----------
 const stage=$("stage");const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.appendChild(renderer.domElement);
@@ -80,14 +92,6 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 const RC={apple:0x16a34a,body:0xd97706,wall:0x6b7280};const rays=[];
 for(let i=0;i<10;i++){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x6b7280,transparent:true,opacity:.9}));
 const tip=new THREE.Mesh(new THREE.SphereGeometry(0.09,10,8),new THREE.MeshBasicMaterial({color:0x6b7280}));scene.add(l);scene.add(tip);rays.push({l,tip})}
-const DIRS=[[-1,0],[0,1],[1,0],[0,-1]];      // heading 0..3 as (dr, dc): north, east, south, west
-const HCACHE={};function headings(){const k=board+"|"+arm+"|"+life;if(HCACHE[k])return HCACHE[k];const L=cur();let h=0;const out=[];
-for(let i=0;i<L.frames.length;i++){const a=cell(L.frames[i][1][0]);const nb=L.frames[i][1][1]!==undefined?cell(L.frames[i][1][1]):null;
-if(nb&&nb.z===a.z){const dr=a.r-nb.r,dc=a.c-nb.c;const j=DIRS.findIndex(d=>d[0]===dr&&d[1]===dc);if(j>=0)h=j}out.push(h)}return HCACHE[k]=out}
-function castRays(fr,h){const hd=cell(fr[1][0]);const body=new Set(fr[1].slice(1));const ap=new Set(fr[2]);const res=[];
-const f=DIRS[h],r=DIRS[(h+1)%4];const dirs=[[f[0],f[1]],[f[0]+r[0],f[1]+r[1]],[r[0],r[1]],[-f[0]+r[0],-f[1]+r[1]],[-f[0],-f[1]],[-f[0]-r[0],-f[1]-r[1]],[-r[0],-r[1]],[f[0]-r[0],f[1]-r[1]]];
-dirs.forEach(([dr,dc])=>{let rr=hd.r,cc=hd.c,kind="wall";while(true){rr+=dr;cc+=dc;if(rr<0||rr>=N||cc<0||cc>=N){break}const p=hd.z*100+rr*10+cc;if(body.has(p)){kind="body";break}if(ap.has(p)){kind="apple";break}}res.push({z:hd.z,r:rr,c:cc,kind})});
-[1,-1].forEach(dz=>{let zz=hd.z,kind="wall";while(true){zz+=dz;if(zz<0||zz>2)break;const p=zz*100+hd.r*10+hd.c;if(body.has(p)){kind="body";break}if(ap.has(p)){kind="apple";break}}res.push({z:zz,r:hd.r,c:hd.c,kind})});return res}
 function drawRays(P0){const show=$("rays").checked;const L=cur(),fr=L.frames[f];const R=castRays(fr,headings()[f]);
 rays.forEach((o,i)=>{o.l.visible=o.tip.visible=show;if(!show)return;const q=R[i];const end=new THREE.Vector3(Math.min(N-.5,Math.max(-.5,q.c))-4.5,Math.min(2.4,Math.max(-0.4,q.z))*GAP+0.45,Math.min(N-.5,Math.max(-.5,q.r))-4.5);
 const a=o.l.geometry.attributes.position;a.setXYZ(0,P0.x,P0.y,P0.z);a.setXYZ(1,end.x,end.y,end.z);a.needsUpdate=true;o.l.material.color.setHex(RC[q.kind]);o.tip.material.color.setHex(RC[q.kind]);o.tip.position.copy(end)})}
@@ -101,7 +105,6 @@ const want=view==="follow"?P0.clone().add(fw.clone().multiplyScalar(-5)).add(V3(
 const look=view==="follow"?P0.clone().add(fw.clone().multiplyScalar(2)):P0.clone().add(fw.clone().multiplyScalar(5)).add(V3(0,0.2,0));
 cam.position.lerp(want,0.12);ctl.target.lerp(look,0.2);cam.lookAt(ctl.target);head.visible=view!=="eyes"}
 // ---------- data helpers ----------
-function run(){return D.runs[board+"|"+arm]}function cur(){return run()[life]}
 const green=i=>new THREE.Color().setHSL(0.38,0.75,0.28+0.16*Math.min(1,i/14));
 function place(){const L=cur(),A=L.frames[f],B=L.frames[Math.min(f+1,L.frames.length-1)];const s=playing&&f<L.frames.length-1?t:0;
 const pa=A[1].map(pos),pb=B[1].map(pos);const n=Math.max(pa.length,pb.length);const P=[];
@@ -112,9 +115,11 @@ head.position.copy(P[0]);const dir=P.length>1?P[0].clone().sub(P[1]):new THREE.V
 const bob=performance.now()/600;apples.forEach((g,i)=>{const p=A[2][i];if(p===undefined){g.visible=false;return}g.visible=true;g.position.copy(pos(p));g.position.y+=0.05*Math.sin(bob+i);g.rotation.y=bob*0.6+i});
 const hz=cell(A[1][0]).z;floors.forEach((o,z)=>{o.mat.opacity=z===hz?1.0:0.62;o.mat.emissive=new THREE.Color(z===hz?0x10304a:0x000000)});
 column.position.set(P[0].x,GAP+0.4,P[0].z);drawRays(P[0]);steerCamera(P[0]);if(view!=="eyes")head.visible=true;$("badge").textContent=["Bob is on the bottom board","Bob is on the middle board","Bob is on the top board"][hz]}
+window.HAS3D=true;
+</script><script>
 // ---------- small layer maps ----------
 const mapsEl=$("maps"),mc=[];for(let z=2;z>=0;z--){const d=document.createElement("div");d.className="map";d.innerHTML=["Bottom","Middle","Top"][z]+" board";const c=document.createElement("canvas");c.width=c.height=110;d.appendChild(c);mapsEl.appendChild(d);mc[z]={c,d}}
-function maps(){const fr=cur().frames[f];const hz=cell(fr[1][0]).z;mc.forEach((o,z)=>{const x=o.c.getContext("2d"),s=11;o.d.classList.toggle("active",z===hz);
+function maps(){const fr=cur().frames[f];const hz=cell(fr[1][0]).z;mc.forEach((o,z)=>{const x=o.c.getContext("2d"),s=o.c.width/10;o.d.classList.toggle("active",z===hz);
 for(let r=0;r<N;r++)for(let c=0;c<N;c++){x.fillStyle=(r+c)%2?"#cdeed3":"#bde6c5";x.fillRect(c*s,r*s,s,s)}
 fr[2].forEach(p=>{const q=cell(p);if(q.z!==z)return;x.fillStyle="#d92b2b";x.beginPath();x.arc(q.c*s+s/2,q.r*s+s/2,s*.38,0,7);x.fill()});
 fr[1].forEach((p,i)=>{const q=cell(p);if(q.z!==z)return;x.fillStyle=i?"#1d9d4a":"#0d6b2f";x.fillRect(q.c*s+1,q.r*s+1,s-2,s-2)})})}
@@ -136,6 +141,9 @@ $("arm").onchange=e=>{arm=e.target.value;populate()};$("board").onchange=e=>{boa
 $("scrub").oninput=e=>{f=+e.target.value;t=0;stats()};$("back").onclick=()=>{f=Math.max(0,f-1);t=0;stats()};$("fwd").onclick=()=>{f=Math.min(cur().frames.length-1,f+1);t=0;stats()};
 $("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"};
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(playing){t+=dt*+$("fps").value;while(t>=1){t-=1;if(f<cur().frames.length-1){f++;stats()}else if(life<119){setLife(life+1)}else{playing=false;$("play").textContent="Play";t=0}}}
-place();if(ctl.enabled)ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)}
-addEventListener("resize",()=>{resize();chart()});resize();populate();requestAnimationFrame(loop);
+if(window.HAS3D){place();if(ctl.enabled)ctl.update();renderer.render(scene,cam)}requestAnimationFrame(loop)}
+if(!window.HAS3D){$("views").style.display="none";const st=$("stage");st.style.height="auto";st.style.padding="14px";
+st.innerHTML=`<b>The 3D view could not start in this browser.</b><br>Reason: ${window.ERR3D||"unknown"}.<br>If it says WebGL: in Chrome open Settings, System, turn on "Use graphics acceleration when available", and restart Chrome. If it says the library did not load: check the internet connection and reload.<br>The flat board maps below, the chart and the controls still work.`;
+mc.forEach(o=>{o.c.width=o.c.height=200})}
+addEventListener("resize",()=>{if(window.HAS3D)resize();chart()});if(window.HAS3D)resize();populate();requestAnimationFrame(loop);
 </script></body></html>
