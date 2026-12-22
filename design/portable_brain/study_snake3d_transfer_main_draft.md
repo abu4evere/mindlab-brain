@@ -1,6 +1,6 @@
-# Study plan: 3D Snake transfer, main study (`2D -> 3D`), DRAFT v1
+# Study plan: 3D Snake transfer, main study (`2D -> 3D`), DRAFT v2
 
-**Draft v1, 22 Dec 2026**, after the creator's order "1, 2, then 4, then 3" (1 = diagnose the pilot, done:
+**Draft v2, 22 Dec 2026** (v1 -> round 1: ChatGPT, DeepSeek; Gemini did not answer; `roundtable_snake3d_main_2026-12-22.md`), after the creator's order "1, 2, then 4, then 3" (1 = diagnose the pilot, done:
 `portable/studies/snake3d_transfer/diagnosis_snake3d_pilot.md`; 2 = this bigger run). Not frozen: next the council,
 then the creator's yes, then freeze (tag `snake3d-transfer-main-frozen`).
 
@@ -17,29 +17,38 @@ Over a full 3D learning curve, does living in 2D first help Bob (a) on flat 3D t
 and (c) does a 2D habit cost him at first and fade later?
 
 ## Design (the pilot's, longer and wider; nothing in Bob or the worlds changes)
-- **Seeds:** 32 paired seeds `600..631` (new; the pilot's `500..515` are not reused).
+- **Seeds:** 48 seeds `600..647` (new; the pilot's `500..515` are not reused).
+- **Arms (three, matched per seed):** 2D-Snake-trained, **ButtonWorld-trained** (a control for a generic warm start: the
+  same shared core pretrained in ButtonWorld for as many steps as that seed's 2D Snake pretraining), and fresh.
 - **2D pretraining:** as the pilot (80 lives, `life = 600`, `size = 10`, 2 apples, life seeds `s * 100 + k`).
-- **Pairing:** as the pilot (`make_paired_3d_agents`: only the 6,777 shared weights carried; everything else cleared and
+- **Pairing:** as the pilot (for all three arms) (`make_paired_3d_agents`: only the 6,777 shared weights carried; everything else cleared and
   matched; `body_init_seed = s * 10 + 1`, `run_seed = s * 10 + 2`).
 - **3D:** `Snake3DWorld` `10 x 10 x 3`, 2 apples, `life = 600`; `cross_layer` and `same_layer` boards as the pilot,
   **120 lives each** (life seeds `s * 1000 + k`), each from a fresh copy of the pre-3D checkpoint.
 - **Board validation:** 0 shortest-legal-move mismatches across all `32 x 120` paired initial boards.
-- **New, a record only (no change to Bob):** each life logs its moves' summary: the number of layer changes, and whether
-  a self-death came on a vertical move straight after the opposite vertical move (**neck reversal**).
+- **New, a record only (no change to Bob):** each life logs the number of layer changes, the vertical moves followed by
+  another move (opportunities), and whether it ended in a **neck reversal** (a vertical move straight after the opposite
+  one, always fatal); and each arm's cumulative 3D steps.
 
 ## Primary (per board, paired by seed; 10,000-draw percentile bootstrap over 32 seeds, `default_rng(0)`)
 **Whole-curve reach:** the share of all 120 lives that reach either initial apple (the area under the learning curve).
-- `gain_same` = 2D-trained - fresh on `same_layer` boards;
+- **headline, declared before data:** `gain_same` = 2D-Snake-trained - fresh on `same_layer` boards;
 - `gain_cross` = 2D-trained - fresh on `cross_layer` boards;
 - `interaction` = `gain_cross - gain_same`.
 Reading rules as the pilot: 95% CI above 0 = evidence of transfer (for `gain_cross`: transfer to a task that needs
 height; for `interaction`: transfer beyond flat Snake skill); spanning 0 = INCONCLUSIVE; below 0 = interference.
-Holm over the three primary tests is not applied (as the pilot: three separate questions, each read from its CI).
+Holm over the three primary tests is not applied (as the pilot: three separate questions, each read from its CI). A
+same-layer gain with an inconclusive cross gain does not show the boards differ; only the interaction does.
+**Snake-specific or a warm start:** `spec_same` and `spec_cross` = 2D-Snake-trained - ButtonWorld-trained on each board;
+a gain over fresh that is not also above the ButtonWorld arm is read as a generic warm start. All arms and boards are
+bootstrapped together by seed.
 
 ## Secondaries
 - **The curve in thirds** (lives 1-40, 41-80, 81-120): gains per third, per board (early help, late convergence).
-- **Neck reversal:** share of lives ending in a neck reversal, per arm, per third (does the 2D-trained brain start worse
-  and catch up?).
+- **Neck reversal per opportunity** (reversals / vertical moves followed by another move), per arm, per third, beside
+  layer changes per life; the habit reading predicts a higher early rate in the 2D-trained brain, similar vertical use in
+  both, the gap closing with experience, and cross-layer reach recovering with it.
+- Lives 81-120 as the late measure (called an asymptote only if the curve has levelled off); cumulative 3D steps.
 - Layer changes per life; time to first apple (censored at 600); apples per life; steps per life; deaths by cause.
 - The pilot's window (lives 1-40) for comparison with the pilot.
 
@@ -55,12 +64,10 @@ and equal by lives 81-120: 65%.
 - **Old habits slowing new learning** in animals and people (proactive interference; to check before citing).
 - Our own: the pilot and its diagnosis; Candidate B (the death-value fix) is in both arms.
 
-## Compute
-32 seeds x (80 2D + 480 3D lives), on this PC, 4 seeds at a time: about 3-4 hours (the pilot: about 7-8 minutes per seed
-for 160 3D lives with 2 at a time).
+## Limits
+Apples on other layers are seen only through the up/down rays, so cross-layer boards are harder to see as well as to
+reach; matched distance is not matched visibility.
 
-## Questions for the council (round 1)
-1. Whole-curve reach as the primary, or a late window (lives 81-120) for the asymptote?
-2. 32 seeds and 120 lives: enough? (The pilot's per-seed spread was large: 9/16 and 7/16 seeds up.)
-3. Is the neck-reversal record a fair test of the "2D habit" reading, and what else would show it?
-4. Anything that would make a positive result misleading?
+## Compute
+48 seeds x (80 2D Snake lives + matched ButtonWorld steps + 720 3D lives), on this PC, 6 seeds at a time: about 7-9
+hours (the pilot: about 7-8 minutes per seed for 160 3D lives with 2 at a time).
