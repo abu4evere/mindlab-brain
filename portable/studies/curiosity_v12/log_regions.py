@@ -34,6 +34,13 @@ FROZEN = Path(r"D:\mindlab\portable\output\curiosity_v1_1_partA")
 REC = {"rows": [], "pending": None, "life": -1, "body": None}
 
 _step, _reset, _observe = buttons.ButtonWorld.step, buttons.ButtonWorld.reset, progress.LearningProgress.observe
+_region = progress.LearningProgress.region
+Z = {"on": False, "last": None}
+
+
+def region(self, z_slow):
+    Z["last"] = [round(float(x), 5) for x in z_slow]
+    return _region(self, z_slow)
 
 
 def step(self, a):
@@ -58,7 +65,8 @@ def observe(self, region, a, e_action, e_blind):
     sig = _observe(self, region, a, e_action, e_blind)
     p = REC["pending"] or {}
     REC["rows"].append([p.get("life"), p.get("t"), int(region), int(a), p.get("role"), p.get("lamp_on"),
-                        p.get("enabling"), p.get("lamps"), float(e_action), float(e_blind), float(sig)])
+                        p.get("enabling"), p.get("lamps"), float(e_action), float(e_blind), float(sig)]
+                       + ([Z["last"]] if Z["on"] else []))
     return sig
 
 
@@ -66,6 +74,7 @@ def run(seed):
     OUT.mkdir(parents=True, exist_ok=True)
     REC.update(rows=[], pending=None, life=-1)
     buttons.ButtonWorld.step, buttons.ButtonWorld.reset, progress.LearningProgress.observe = step, reset, observe
+    progress.LearningProgress.region = region
     try:
         agent = checks.Agent(checks.Config(), np.random.default_rng(seed))
         body = buttons.ButtonWorld()
@@ -74,10 +83,11 @@ def run(seed):
         res = checks._run_curiosity_arm(agent, body, seed, 5, None, record_probes=True)       # as the frozen run (probes are read-only)
     finally:
         buttons.ButtonWorld.step, buttons.ButtonWorld.reset, progress.LearningProgress.observe = _step, _reset, _observe
+        progress.LearningProgress.region = _region
     frozen = json.loads((FROZEN / f"seed_{seed}.json").read_text(encoding="utf-8"))["real"]["per_seed"][str(seed)]
     same = (res["total_steps"] == frozen["total_steps"] and abs(res["lp_sum"] - frozen["lp_sum"]) < 1e-9)
-    cols = ["life", "t", "region", "a", "role", "lamp_on", "enabling", "lamps", "e_action", "e_blind", "lp_sig"]
-    (OUT / f"regions_{seed}.json").write_text(json.dumps({"seed": seed, "matches_frozen": same, "cols": cols,
+    cols = ["life", "t", "region", "a", "role", "lamp_on", "enabling", "lamps", "e_action", "e_blind", "lp_sig"] + (["z_slow"] if Z["on"] else [])
+    (OUT / f"regions{'_z' if Z['on'] else ''}_{seed}.json").write_text(json.dumps({"seed": seed, "matches_frozen": same, "cols": cols,
                                                          "rows": REC["rows"]}), encoding="utf-8")
     print(f"seed {seed}: {len(REC['rows'])} rows, total_steps {res['total_steps']} vs {frozen['total_steps']}, "
           f"lp_sum {res['lp_sum']:.6f} vs {frozen['lp_sum']:.6f}, matches_frozen={same}, {time.time() - t0:.0f} s",
@@ -87,5 +97,8 @@ def run(seed):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", required=True)
-    for s in ap.parse_args().seeds:
+    ap.add_argument("--zslow", action="store_true", help="also record the slow code given to region()")
+    args = ap.parse_args()
+    Z["on"] = args.zslow
+    for s in args.seeds:
         run(s)
