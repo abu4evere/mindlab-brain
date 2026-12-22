@@ -26,6 +26,13 @@ class Config:
     budget: int = 60
     lp_protos: int = 8
     lp_window: int = 20
+    # Curiosity v1.2 (design: curiosity_v1_2_draft.md): situations that split where Bob's own prediction errors differ.
+    # Off by default, so v1.1 is unchanged unless switched on.
+    lp_split: bool = False
+    lp_split_n: int = 40          # codes to choose a cut, then as many new ones to confirm it
+    lp_split_min: int = 15        # at least this many codes on each side of a cut
+    lp_split_k: float = 2.0       # confirmed if the halves differ by more than k standard errors
+    lp_max_situations: int = 16   # ceiling on situations per body
     reward_scale: float = 10.0
     gamma: float = 0.97
 

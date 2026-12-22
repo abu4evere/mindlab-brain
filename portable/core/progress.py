@@ -214,6 +214,21 @@ class LearningProgress:
         # body ever felt (Review Focus 4).
         self.max_felt: float = 0.0
 
+        # Curiosity v1.2 (cfg.lp_split): situations are the leaves of a binary tree over the slow code, grown by
+        # splitting a leaf where Bob's own action errors differ (Oudeyer's IAC). Off: v1.1's prototypes, unchanged.
+        self._split = bool(cfg.lp_split)
+        if self._split:
+            self._tree: dict[int, tuple[int, float, int, int]] = {}   # leaf turned node -> (dim, cut, left, right)
+            self._leaves: list[int] = [0]
+            self._next_id = 1
+            self._parent: dict[int, int] = {}
+            self._buf: dict[int, list] = {0: []}                     # leaf -> recent (code, action, e_action)
+            self._cand: dict[int, tuple[int, float, float]] = {}     # leaf -> chosen cut awaiting confirmation
+            self._cool: dict[int, int] = {}                           # leaf -> visits to wait before trying again
+            self._last_z: np.ndarray | None = None
+            self.n_splits = 0
+            self.n_failed = 0
+
     # ------------------------------------------------------------------
     # region assignment (unchanged from v1)
     # ------------------------------------------------------------------
@@ -244,6 +259,14 @@ class LearningProgress:
         if not np.all(np.isfinite(z_slow)):
             raise ValueError(f"z_slow must be finite, got {z_slow}")
 
+        if self._split:                            # v1.2: walk the tree; no prototype moves
+            node = 0
+            while node in self._tree:
+                d, cut, left, right = self._tree[node]
+                node = left if z_slow[d] <= cut else right
+            self._last_z = z_slow.copy()
+            return node
+
         for i, p in enumerate(self._protos):
             if p is None:
                 self._protos[i] = z_slow.copy()
@@ -267,8 +290,9 @@ class LearningProgress:
         return err
 
     def _check_key(self, region: int, a: int) -> None:
-        if not (0 <= region < self.cfg.lp_protos):
-            raise ValueError(f"region must be in [0, {self.cfg.lp_protos}), got {region}")
+        n_ids = 2 * self.cfg.lp_max_situations - 1 if self._split else self.cfg.lp_protos
+        if not (0 <= region < n_ids):
+            raise ValueError(f"region must be in [0, {n_ids}), got {region}")
         if not (0 <= a < self.n_actions):
             raise ValueError(f"a must be in [0, {self.n_actions}), got {a}")
 
@@ -419,7 +443,84 @@ class LearningProgress:
         self._last_signal[key] = signal
         if signal > self.max_felt:
             self.max_felt = signal
+        if self._split:
+            self._split_step(region, a, e_action)
         return signal
+
+    # ------------------------------------------------------------------
+    # v1.2: splitting a situation where predictions differ
+    # ------------------------------------------------------------------
+
+    def _split_step(self, leaf: int, a: int, e_action: float) -> None:
+        """Collect this step's (code, action, action error) in its situation. With `lp_split_n` collected: if no cut
+        is waiting, choose the median cut along the code dimension that best separates the action errors within each
+        action (errors minus their action's mean), with at least `lp_split_min` codes on each side; then collect
+        `lp_split_n` new codes and split only if the same cut separates them again in the same direction by more than
+        `lp_split_k` standard errors (difference of the two halves' mean residual errors). A failed confirmation, or no
+        usable cut, makes the situation wait `lp_split_n` visits. The two halves start with no progress history (new
+        keys), so a split never pays by itself; at most `lp_max_situations` situations."""
+        if leaf not in self._buf or self._last_z is None:
+            return
+        cool = self._cool.get(leaf, 0)
+        if cool > 0:
+            self._cool[leaf] = cool - 1
+            return
+        buf = self._buf[leaf]
+        buf.append((self._last_z, int(a), float(e_action)))
+        N, m = self.cfg.lp_split_n, self.cfg.lp_split_min
+        if len(buf) < N:
+            return
+        Z = np.array([b[0] for b in buf])
+        A = np.array([b[1] for b in buf])
+        E = np.array([b[2] for b in buf])
+        resid = E.copy()
+        for act in np.unique(A):
+            resid[A == act] -= E[A == act].mean()
+        buf.clear()
+        if leaf not in self._cand:
+            if len(self._leaves) >= self.cfg.lp_max_situations:
+                self._cool[leaf] = N
+                return
+            best = None
+            for d in range(self.d_z):
+                cut = float(np.median(Z[:, d]))
+                left = Z[:, d] <= cut
+                nl, nr = int(left.sum()), int((~left).sum())
+                if nl < m or nr < m:
+                    continue
+                diff = float(resid[left].mean() - resid[~left].mean())
+                score = nl * nr * diff * diff
+                if best is None or score > best[0]:
+                    best = (score, d, cut, diff)
+            if best is None:
+                self._cool[leaf] = N
+            else:
+                self._cand[leaf] = (best[1], best[2], best[3])
+            return
+        d, cut, diff0 = self._cand.pop(leaf)
+        left = Z[:, d] <= cut
+        nl, nr = int(left.sum()), int((~left).sum())
+        ok = False
+        if nl >= m and nr >= m:
+            diff = float(resid[left].mean() - resid[~left].mean())
+            se = math.sqrt(float(resid[left].var(ddof=1)) / nl + float(resid[~left].var(ddof=1)) / nr)
+            ok = diff * diff0 > 0 and abs(diff) > self.cfg.lp_split_k * se
+        if ok and len(self._leaves) >= self.cfg.lp_max_situations:
+            ok = False                             # the ceiling was reached while this cut waited
+        if not ok:
+            self.n_failed += 1
+            self._cool[leaf] = N
+            return
+        lo, hi = self._next_id, self._next_id + 1
+        self._next_id += 2
+        self._tree[leaf] = (d, cut, lo, hi)
+        self._leaves.remove(leaf)
+        self._leaves += [lo, hi]
+        for child in (lo, hi):
+            self._parent[child] = leaf
+            self._buf[child] = []
+        del self._buf[leaf]
+        self.n_splits += 1
 
     def bonus(self, region: int, a: int) -> float:
         """The felt pull toward trying `a` in `region` (design section
@@ -435,4 +536,10 @@ class LearningProgress:
         last = self._last_signal.get(key)
         if last is not None:
             return last
+        if self._split:                            # v1.2: an action tried in a parent situation is not new
+            node = self._parent.get(region)
+            while node is not None:
+                if (node, a) in self._visits:
+                    return 0.0
+                node = self._parent.get(node)
         return self.max_felt
