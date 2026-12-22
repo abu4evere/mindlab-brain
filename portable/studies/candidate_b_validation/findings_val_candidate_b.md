@@ -47,3 +47,7 @@
 2. **Self-collisions in SnakeWorld (`47.1%` in L51–80 vs `18.5%` Baseline):**
    - Because Bob eats `9.2×` more apples (`7.83` vs `0.85`), he grows much longer and rarely starves (`7.5%` vs `48.7%`). Whether those self-collisions come from `depth=3` lookahead or something else in `Encoder`/`ActionModel` is not yet tested.
 3. **Typical vs. Peak:** The 16 Candidate `B` seeds ranged from `1.83` (`seed=202`) to `21.43` (`seed=200`) apples/life in L51–80, with middle seeds `seed=205` (`5.90`) and `seed=208` (`6.30`).
+
+---
+
+**Note (22 Dec 2026, appended; nothing above changed):** this test had no frozen plan. For what purely random moves score on the same lands, see `portable/studies/random_floor/findings.md`.

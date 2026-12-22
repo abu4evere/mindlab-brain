@@ -51,3 +51,7 @@ Base brain files (`portable/agent.py`, `portable/core/*`, `portable/config.py`) 
 2. **Fixes the Snake death loophole:** early wall deaths drop from `46/240` to **`3/240`**; apples jump **6.6×** (`0.79 → 5.20` per life, max `30` apples).
 3. **Improves ButtonWorld too:** survival `75.0%`, felt badness drops `-25%` (`0.1423 → 0.1062`), meals jump `+32%` (`141.6 → 187.2`).
 4. **Rejects `C_TERM_UNIFORM_COMFORT`:** comfort-level reward collapsed ButtonWorld survival (`72.5% → 27.5%`).
+
+---
+
+**Note (22 Dec 2026, appended; nothing above changed):** this test had no frozen plan. For what purely random moves score on the same lands, see `portable/studies/random_floor/findings.md`.
