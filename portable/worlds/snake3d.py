@@ -13,6 +13,9 @@ layers, and no extra reward for changing layers. Supports two board types:
 
 from __future__ import annotations
 
+from collections import deque
+from functools import lru_cache
+
 import numpy as np
 
 from portable.body import Body, Obs
@@ -75,6 +78,7 @@ class Snake3DWorld(Body):
         self.death_reason: str | None = None
         self.apples_eaten: int = 0
         self.layer_changes: int = 0
+        self.first_apple_step: int | None = None
         self.first_other_layer_apple_step: int | None = None
 
         self._start_layer: int = 1
@@ -110,22 +114,76 @@ class Snake3DWorld(Body):
         self.death_reason = None
         self.apples_eaten = 0
         self.layer_changes = 0
+        self.first_apple_step = None
         self.first_other_layer_apple_step = None
 
         return self._obs()
 
+    @staticmethod
+    @lru_cache(maxsize=32)
+    def shortest_legal_move_map(
+        size: int, layers: int, start_layer: int, heading: int, max_depth: int = 9
+    ) -> dict[tuple[int, int, int], int]:
+        """Exact shortest legal move count from the 3-segment starting snake
+        to every reachable cell `(z, r, c)` up to `max_depth`, accounting for
+        heading, non-reversing turns, bounds, and starting-body collision.
+        Validation/setup helper only; never exposed to the Agent.
+        """
+        dr0, dc0 = _DIRS[heading]
+        c = size // 2
+        start_snake = (
+            (start_layer, c, c),
+            (start_layer, c - dr0, c - dc0),
+            (start_layer, c - 2 * dr0, c - 2 * dc0),
+        )
+        dist_map: dict[tuple[int, int, int], int] = {start_snake[0]: 0}
+        seen = {(start_snake, heading)}
+        q = deque([(start_snake, heading, 0)])
+
+        while q:
+            snake, h, d = q.popleft()
+            if d >= max_depth:
+                continue
+            hz, hr, hc = snake[0]
+            body_no_tail = set(snake[:-1])
+            for a in range(5):
+                if a in (0, 1, 2):
+                    nh = (h - 1) % 4 if a == 0 else ((h + 1) % 4 if a == 2 else h)
+                    dr, dc = _DIRS[nh]
+                    nz, nr, nc = hz, hr + dr, hc + dc
+                elif a == 3:
+                    nh = h
+                    nz, nr, nc = hz + 1, hr, hc
+                else:
+                    nh = h
+                    nz, nr, nc = hz - 1, hr, hc
+
+                if not (0 <= nz < layers and 0 <= nr < size and 0 <= nc < size):
+                    continue
+                nxt_head = (nz, nr, nc)
+                if nxt_head in body_no_tail:
+                    continue
+                if nxt_head not in dist_map:
+                    dist_map[nxt_head] = d + 1
+                nxt_snake = (nxt_head,) + snake[:-1]
+                key = (nxt_snake, nh)
+                if key not in seen:
+                    seen.add(key)
+                    q.append((nxt_snake, nh, d + 1))
+
+        return dist_map
+
     def _spawn_initial_apple_at_dist(self, dist_target: int) -> None:
         assert self._rng is not None
         occupied = set(self.snake) | set(self.apples)
-        center = self.size // 2
+        dist_map = self.shortest_legal_move_map(
+            self.size, self.layers, self._start_layer, self.heading
+        )
         z_allowed = (0, 2) if self.board_type == "cross_layer" else (self._start_layer,)
         candidates = [
-            (z, r, c)
-            for z in z_allowed
-            for r in range(self.size)
-            for c in range(self.size)
-            if (z, r, c) not in occupied
-            and (abs(z - self._start_layer) + abs(r - center) + abs(c - center)) == dist_target
+            cell
+            for cell, d in dist_map.items()
+            if d == dist_target and cell[0] in z_allowed and cell not in occupied
         ]
         if not candidates:
             self._spawn_apple(ref_z=self._start_layer)
@@ -253,6 +311,8 @@ class Snake3DWorld(Body):
         self.snake.insert(0, new_head)
         if eating:
             self.apples_eaten += 1
+            if self.first_apple_step is None:
+                self.first_apple_step = self._step_count
             if new_head[0] != self._start_layer and self.first_other_layer_apple_step is None:
                 self.first_other_layer_apple_step = self._step_count
             self._hunger = max(0.0, self._hunger - self.meal)

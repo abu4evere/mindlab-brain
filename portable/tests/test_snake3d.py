@@ -105,19 +105,21 @@ def test_snake3d_vertical_movement_and_ceiling_floor_death():
 
 
 def test_snake3d_distance_matched_boards():
-    for s in range(40):
+    for s in range(50):
         wc = Snake3DWorld(board_type="cross_layer")
         ws = Snake3DWorld(board_type="same_layer")
         wc.reset(s)
         ws.reset(s)
         assert wc.heading == ws.heading
+        assert wc.first_apple_step is None and ws.first_apple_step is None
         assert all(z != 1 for (z, _r, _c) in wc.apples)
         assert all(z == 1 for (z, _r, _c) in ws.apples)
 
-        c = wc.size // 2
-        dists_c = sorted(abs(z - 1) + abs(r - c) + abs(cc - c) for (z, r, cc) in wc.apples)
-        dists_s = sorted(abs(z - 1) + abs(r - c) + abs(cc - c) for (z, r, cc) in ws.apples)
+        dmap = Snake3DWorld.shortest_legal_move_map(wc.size, wc.layers, 1, wc.heading)
+        dists_c = sorted(dmap[cell] for cell in wc.apples)
+        dists_s = sorted(dmap[cell] for cell in ws.apples)
         assert dists_c == dists_s
+        assert min(dists_c) == min(dists_s)
 
 
 def test_snake3d_transfer_setup_and_smoke_run():
