@@ -50,10 +50,13 @@ def main(seeds):
                 # does the kept cut separate lamp-on from lamp-off enabling presses (after it, after step 1000)?
                 R = [r for r in rows if r[c["enabling"]] == 1 and r[c["t"]] > 1000 and r[c["z"]] is not None
                      and (r[c["life"]], r[c["t"]]) > (cut["life"], cut["t"])]
-                on = [r[c["z"]][cut["dim"]] <= cut["cut"] for r in R if r[c["lamp_pressed"]] == 1]
-                off = [r[c["z"]][cut["dim"]] <= cut["cut"] for r in R if r[c["lamp_pressed"]] == 0]
-                if len(on) >= 10 and len(off) >= 10:
-                    sep_confirmed.append(abs(np.mean(on) - np.mean(off)))
+                for life in range(5):              # per life: the lamps are dealt anew every life
+                    on = [r[c["z"]][cut["dim"]] <= cut["cut"] for r in R
+                          if r[c["life"]] == life and r[c["lamp_pressed"]] == 1]
+                    off = [r[c["z"]][cut["dim"]] <= cut["cut"] for r in R
+                           if r[c["life"]] == life and r[c["lamp_pressed"]] == 0]
+                    if len(on) >= 10 and len(off) >= 10:
+                        sep_confirmed.append(abs(np.mean(on) - np.mean(off)))
         for life in range(5):
             R = [r for r in rows if r[c["life"]] == life and r[c["enabling"]] == 1 and r[c["t"]] > 1000
                  and r[c["z"]] is not None]
@@ -70,11 +73,13 @@ def main(seeds):
             w, *_ = np.linalg.lstsq(A, y[:h].astype(float), rcond=None)
             S["linear"].append(float(np.mean((np.c_[X[h:], np.ones(len(R) - h)] @ w > 0.5) == y[h:])))
             accs = [best_threshold_acc(X[:h, k], y[:h], X[h:, k], y[h:]) for k in range(X.shape[1])]
-            kbest = int(np.argmax(accs))
+            # the dimension is picked on the first half only (picking it on the scored half would flatter it)
+            kbest = int(np.argmax([best_threshold_acc(X[:h, k], y[:h], X[:h, k], y[:h]) for k in range(X.shape[1])]))
+            S["best_dim_picked_on_test"].append(float(max(accs)))
             S["best_dim"].append(float(accs[kbest]))
             med = np.median(X[:h, kbest])
-            mc = X[h:, kbest] <= med
-            S["median_cut_best_dim"].append(float(max(np.mean(mc == y[h:]), np.mean(mc != y[h:]))))
+            side = np.mean((X[:h, kbest] <= med) == y[:h]) >= 0.5      # direction from the first half
+            S["median_cut_best_dim"].append(float(np.mean(((X[h:, kbest] <= med) == side) == y[h:])))
             # G1: inside real 40-visit situation buffers (all buttons, as the chooser sees them), where does the
             # lamp-aligned dimension rank under the chooser's score (median cut, residual errors within action)?
             byreg = defaultdict(list)
@@ -99,6 +104,8 @@ def main(seeds):
                     rank = int(np.sum(np.array(sc) > sc[kbest]))
                     S["lamp_dim_rank"].append(rank)
                     S["enabling_share_in_buffer"].append(float(np.mean([r[c["enabling"]] == 1 for r in B])))
+                    S["lamp_on_enabling_in_buffer"].append(sum(r[c["enabling"]] == 1 and r[c["lamp_pressed"]] == 1
+                                                              for r in B))
             # how big is the lamp effect on the switch's action error, against the residual spread?
             en_on = [r[c["e_action"]] for r in R if r[c["lamp_pressed"]] == 1]
             en_off = [r[c["e_action"]] for r in R if r[c["lamp_pressed"]] == 0]
@@ -114,6 +121,7 @@ def main(seeds):
         "accuracy_majority_guess": m("base"),
         "accuracy_linear_whole_code": m("linear"),
         "accuracy_best_single_dimension": m("best_dim"),
+        "accuracy_best_dimension_if_picked_on_the_scored_half": m("best_dim_picked_on_test"),
         "accuracy_median_cut_on_that_dimension": m("median_cut_best_dim"),
         "cuts_chosen_by_dimension": dict(sorted(dims_chosen.items())),
         "cuts_confirmed_by_dimension": dict(sorted(dims_confirmed.items())),
@@ -124,6 +132,8 @@ def main(seeds):
         "lamp_dim_ranked_first_share": float(np.mean(np.array(S["lamp_dim_rank"]) == 0)) if S["lamp_dim_rank"] else None,
         "buffers_scored": len(S["lamp_dim_rank"]),
         "enabling_presses_share_of_a_buffer": m("enabling_share_in_buffer"),
+        "lamp_on_enabling_presses_per_buffer_mean": m("lamp_on_enabling_in_buffer"),
+        "cuts_chosen_total": sum(dims_chosen.values()), "cuts_confirmed_total": sum(dims_confirmed.values()),
         "switch_error_gap_lamp_on_vs_off": m("lamp_err_gap"),
         "action_error_sd_all_presses": m("err_sd_all"),
     }
