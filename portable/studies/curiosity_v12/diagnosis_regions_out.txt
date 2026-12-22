@@ -1,0 +1,22 @@
+# Curiosity v1.2 step A: what the record-only rerun shows
+
+matches frozen Part A: 16/16 seeds
+
+## Regions used (share of steps in each of the 8 regions, largest first, mean over seeds)
+- 0.348, 0.211, 0.161, 0.113, 0.081, 0.040, 0.029, 0.016
+
+## Q1 (A5): enabling switch, lamp on vs lamp off (steps >= 1000)
+- share of lamp-on presses that fall in a region also used for lamp-off presses: mean 0.998 over 65 lives (1.0 = never told apart)
+- lamp off: presses 21500, action error 0.0266, progress paid per press 0.1421
+- lamp on: presses 13589, action error 0.0338, progress paid per press 0.1558
+
+## Q2 (A4): progress on a situation-and-switch key, by whether its error is still falling
+- falling (40-visit blocks): 461 blocks, mean progress paid 0.1576
+- level (40-visit blocks): 408 blocks, mean progress paid 0.0153
+
+## Q3 (A4): progress paid per step in the first 300 steps of each life (mean over seeds)
+- life 0: 0.1754
+- life 1: 0.1366
+- life 2: 0.2372
+- life 3: 0.1615
+- life 4: 0.1830
