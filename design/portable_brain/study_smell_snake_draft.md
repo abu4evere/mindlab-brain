@@ -1,6 +1,7 @@
-# Study plan: Bob without eyes (smell, heat and a sense of his own body), DRAFT v1
+# Study plan: Bob without eyes (smell, heat and a sense of his own body), DRAFT v2
 
-**Draft v1, 22 Dec 2026**, after the creator's idea: "remove his eyes and only add smelling ... he should feel the
+**Draft v2, 22 Dec 2026** (v1 -> round 1: ChatGPT, DeepSeek; Gemini froze;
+`roundtable_smell_snake_2026-12-22.md` -> v2), after the creator's idea: "remove his eyes and only add smelling ... he should feel the
 barriers like they are hot ... same thing as nematode worms", and "we should give something general, something that
 matches every body every world" (on how Bob should feel his own body). Not frozen: next the council, then the creator's
 yes, then freeze. **The next study after this one (the creator): eyes + smell together.**
@@ -37,23 +38,35 @@ sense?
 
 ## Arms (paired by seed; the merged brain, Candidate B + curiosity as it is when this study is frozen)
 - **SMELL:** the body above.
-- **SMELL-SHAM:** the same, but the smell comes from two points that move at random and never hold apples (the same
-  amount of signal, no relation to food). If SMELL beats it, Bob uses the smell.
-- **NO-JOINT:** SMELL with the joint numbers always 0. If SMELL dies less by its own body, Bob uses the joint sense.
+- **SMELL-SHAM:** the smell comes from two invisible **ghost apples** instead of the real ones: placed by the same
+  rules as real apples, still until Bob reaches them, moved to a new place when he does (as eaten apples are), giving
+  no food and no growth. Same kind of signal, no relation to food. If SMELL beats it, Bob uses the smell.
+- **NO-SMELL:** the smell is always 0; everything else as SMELL.
+- **NO-JOINT:** SMELL with the 10 joint bends always 0 (the length number stays). If SMELL collides with itself less,
+  Bob uses the joint sense.
 
 ## Primary (decided before data)
 Apples per life over lives 41-120 (after the start), SMELL - SMELL-SHAM, paired by seed, 95% bootstrap CI (10,000,
 default_rng(0)). Above 0 = Bob learned to use smell; spanning 0 = INCONCLUSIVE; below 0 = worse.
-Second primary: self-collision deaths per life, SMELL - NO-JOINT (below 0 = the joint sense helps).
+Second primary: self-collision deaths per 1,000 living steps (longer, better-fed bodies meet more chances to collide),
+SMELL - NO-JOINT (below 0 = the joint sense helps), with a breakdown by body length.
+Both are read from paired seed-level differences, each seed's lives kept together.
 
 ## Secondaries
-- **The worm's way:** how often Bob turns when the smell just fell vs when it rose (real worms turn more when it falls).
+- **The worm's way:** the next move after the smell rose vs fell (real worms turn more when it falls), leaving out
+  steps where an apple was eaten or moved, and split by how near a wall Bob is.
+- SMELL - NO-SMELL (useful smell vs no smell) and SMELL-SHAM - NO-SMELL (does a smell unrelated to food distract?).
 - Heat: steps spent next to walls; wall deaths per life, SMELL vs SMELL-SHAM.
 - Survival, steps, deaths by cause, learning curves in blocks of 20 lives.
 - Reference only: the same seeds' eyes Snake (2D Snake) for scale.
 
+## Limits (written before data)
+- The smell passes through walls and the body: a global beacon, unlike real smell spreading around obstacles.
+- The joint sense is local (the first 10 joints), not the whole body's shape.
+- Two apples smell as one sum; which one is nearer is not given (kept on purpose).
+
 ## Seeds and lives
-32 seeds, 120 lives each, life 600 steps; about 4-6 hours on this PC (to check with a timing run).
+32 seeds, 4 arms, 120 lives each, life 600 steps; time to check with a timing run before freezing.
 
 ## Prior work (DOIs to check before citing)
 - Chemotaxis in *C. elegans* by turning more when the smell falls ("pirouettes"): Pierce-Shimomura, Morse & Lockery
@@ -64,9 +77,3 @@ Second primary: self-collision deaths per life, SMELL - NO-JOINT (below 0 = the 
 ## Next (the creator): eyes + smell together
 After this study: Snake with both the 8 ray eyes and the nose (and the joint sense), to see whether Bob combines two
 senses, and whether smell helps when the eyes cannot see (an apple hidden behind his body).
-
-## Questions for the council (round 1)
-1. Smell as `1 / (1 + d)` summed over apples, at one point: fair and learnable, or should it fall off faster?
-2. Is the moving-source SMELL-SHAM a fair control?
-3. 10 joints plus length: a sensible fixed-size joint sense for a body that grows?
-4. Anything that would make a positive result misleading?
