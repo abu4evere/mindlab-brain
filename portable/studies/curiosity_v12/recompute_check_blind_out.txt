@@ -1,0 +1,132 @@
+Blind recompute: curiosity v1.2 check (frozen plan study_curiosity_v12_check_frozen.md)
+data: D:/mindlab/portable/output/curiosity_v12_check
+
+==============================================================================
+DATA CHECKS
+==============================================================================
+raw run files in folder matching {arm}_{seed}.json: 128
+expected arm x seed files present: 128/128; unexpected extra: []
+runs loaded: 128; each with 5 lives and 5 life_end entries: True
+structural problems found: 0
+rows per life == steps, t runs 1..steps in order, total_steps == rows == sum(steps): yes
+total steps per arm: {'v12-real': 411399, 'v12-sham': 480000, 'v11-real': 400435, 'v11-sham': 480000}
+lives shorter than 3000 steps per arm (of 160): {'v12-real': 26, 'v12-sham': 0, 'v11-real': 33, 'v11-sham': 0}
+'survived' flag disagrees with steps == 3000 in 0 lives
+NaN/None in rows (e_action, lp_sig): 0; non-finite numbers in 'lives': 0
+max |sum(lp_sig) - lives.lp_sum| per life: 1.46e-05; per run vs lp_sum: 2.83e-05; max |lp_sum/steps - lp_mean|: 0
+lp_sig min 0; e_action range [0, 2.064]
+roles seen: [np.str_('feeder'), np.str_('noise'), np.str_('nothing'), np.str_('switch')]; lamp_on == -1 for roles [np.str_('noise'), np.str_('nothing')]; lamp_on in 0/1 for roles [np.str_('feeder'), np.str_('switch')]
+enabling == 1 rows are all role 'switch' with lamp_on 0/1: yes
+lives where TWO switches carry enabling == 1 (both switches wired to the enabling lamp; possible in buttons.py, p = 1/6 per life), per arm of 160: {'v12-real': 26, 'v12-sham': 26, 'v11-real': 26, 'v11-sham': 26}; kept in, as 'enabling == 1' defines the presses
+lives with no enabling-switch press at all, per arm: {'v12-real': 3, 'v12-sham': 0, 'v11-real': 3, 'v11-sham': 0}
+same land per seed across the 4 arms (enabling button and role map per life): mismatches 0
+V12-SHAM vs V11-SHAM: identical button sequence in 32/32 seeds; V12-REAL vs V11-REAL identical in 0/32 seeds
+
+==============================================================================
+P1  Told apart
+==============================================================================
+Reading: presses = enabling==1 and t>1000 in a life; a life counts if it has >=10 lamp-on and >=10 lamp-off such presses; share = fraction of its lamp-on presses whose situation is among the situations of that life's lamp-off presses (also t>1000); seed value = mean over its counted lives.
+  v12-real : seeds defined 32/32, lives counted 130/160, mean share 0.9904
+  v12-sham : seeds defined 32/32, lives counted 160/160, mean share 1.0000
+  v11-real : seeds defined 32/32, lives counted 129/160, mean share 0.9923
+  v11-sham : seeds defined 32/32, lives counted 160/160, mean share 0.9940
+  V12-REAL mean share: 0.9904 (over its defined seeds); over the paired seeds: 0.9904; V11-REAL over paired seeds 0.9923
+  V12-REAL - V11-REAL: mean -0.0019  95% CI [-0.0125, 0.0094]  n=32
+  rule: V12 mean < 0.5 [False] and CI upper < 0 [False]  -> P1 FAIL
+  [other reading: lamp-off situation set from lamp-off presses at ANY step of the life] V12 mean 0.9924; V12-V11 mean -0.0020  95% CI [-0.0120, 0.0079]  n=32; would be FAIL
+  [other reading: only lives with ONE enabling switch] V12 mean 0.9899; V12-V11 mean -0.0022  95% CI [-0.0130, 0.0093]  n=32; would be FAIL
+  [beside] SHAM pair V12-SHAM - V11-SHAM: mean 0.0059  95% CI [0.0015, 0.0121]  n=32
+  [beside] v12-real: mean distinct situations used by the enabling-switch presses after step 1000, per counted life: 5.22
+  [beside] v11-real: mean distinct situations used by the enabling-switch presses after step 1000, per counted life: 5.29
+
+==============================================================================
+P2  Found
+==============================================================================
+Part 1 reading: lamp-on enabling-switch presses with t>1000, per 1,000 living steps after step 1000 (denominator = sum over the 5 lives of max(0, steps-1000)); per seed over its 5 lives pooled.
+  v12-real : mean rate 90.894 per 1,000 living steps after step 1000
+  v12-sham : mean rate 85.259 per 1,000 living steps after step 1000
+  v11-real : mean rate 92.325 per 1,000 living steps after step 1000
+  v11-sham : mean rate 85.259 per 1,000 living steps after step 1000
+  V12-REAL - V11-REAL: mean -1.431  95% CI [-15.736, 12.987]  n=32  -> CI lower > 0 [False]
+  [other reading: numerator t>1000, denominator ALL living steps] V12 59.430, V11 59.778; V12-V11 mean -0.348  95% CI [-9.586, 8.745]  n=32; CI lower > 0 [False]
+  [other reading: numerator all lamp-on enabling presses (any t), denominator all living steps] V12 91.950, V11 90.081; V12-V11 mean 1.869  95% CI [-9.804, 14.378]  n=32; CI lower > 0 [False]
+Part 2 reading: mean e_action over all lamp-on enabling-switch presses with 2000 <= t <= 3000, pooled over the seed's lives; seeds with such presses in both arms.
+  v12-real : seeds with such presses 32/32, mean error 0.03869
+  v12-sham : seeds with such presses 32/32, mean error 0.06010
+  v11-real : seeds with such presses 32/32, mean error 0.03707
+  v11-sham : seeds with such presses 32/32, mean error 0.06002
+  V12-REAL - V11-REAL: mean 0.00162  95% CI [-0.00596, 0.01108]  n=32  -> CI upper < 0 [False]
+  [other reading: per-life means averaged per seed] V12-V11 mean 0.00257  95% CI [-0.00663, 0.01281]  n=32; CI upper < 0 [False]
+  [other reading: window 2000 < t <= 3000] V12-V11 mean 0.00160  95% CI [-0.00599, 0.01107]  n=32; CI upper < 0 [False]
+  -> P2 part 1 FAIL, part 2 FAIL: P2 FAIL
+  [beside] SHAM pair rate V12-V11 mean 0.000  95% CI [0.000, 0.000]  n=32; error V12-V11 mean 0.00008  95% CI [-0.00020, 0.00036]  n=32
+
+==============================================================================
+P3  Fade when learning levels off (V12-REAL)
+==============================================================================
+Reading: per life, key = (situation, button); keys with >=160 visits; visits in time order cut into complete 40-visit blocks (a trailing partial block is dropped); block i>=2 is levelled if meanErr(i-1) > 0.9 x meanErr(i-2), else falling; seed value = mean lp_sig per visit over all its levelled (falling) blocks across keys and lives (all blocks are 40 visits, so per-visit mean = mean of block means); means and CI over seeds with both kinds.
+  V12-REAL: keys with >=160 visits in a life 828; labelled blocks levelled 2339, falling 3010; blocks with block i-2 error <= 0: 0
+    seeds with both kinds: 32/32 (levelled defined 32, falling defined 32)
+    mean progress per visit: levelled 0.05807, falling 0.16885, ratio 0.3439 (all defined seeds: levelled 0.05807, falling 0.16885)
+    levelled - falling: mean -0.11078  95% CI [-0.14033, -0.07994]  n=32
+    mean(levelled) < 0.5 x mean(falling) [True], CI upper < 0 [True] -> PASS
+  -> P3 PASS
+  [beside] the same for V11-REAL:
+  V11-REAL: keys with >=160 visits in a life 831; labelled blocks levelled 2142, falling 2961; blocks with block i-2 error <= 0: 0
+    seeds with both kinds: 32/32 (levelled defined 32, falling defined 32)
+    mean progress per visit: levelled 0.05816, falling 0.16974, ratio 0.3426 (all defined seeds: levelled 0.05816, falling 0.16974)
+    levelled - falling: mean -0.11158  95% CI [-0.13870, -0.08642]  n=32
+    mean(levelled) < 0.5 x mean(falling) [True], CI upper < 0 [True] -> PASS
+
+==============================================================================
+P4  Nothing broken
+==============================================================================
+a. reading: progress per step = run lp_sum / total_steps per seed.
+   V12-REAL 0.16373, V12-SHAM 0.00923; REAL - SHAM mean 0.15450  95% CI [0.13506, 0.17479]  n=32 -> CI lower > 0: PASS
+   [other reading: mean of per-life lp_mean] REAL - SHAM mean 0.14827  95% CI [0.12819, 0.16956]  n=32
+b. mean SHAM / mean REAL progress per step (V12) = 0.0564 (<= 0.15?) -> PASS   [per-life lp_mean reading: 0.0586]
+c. V12-SHAM mean splits per seed over its 5 lives = 0.6250 (<= 1?) -> PASS   [seeds with 0/1/2+ splits: 18/8/6]
+d. survival = share of a seed's 5 lives reaching 3000 steps. V12-REAL 0.8375, V11-REAL 0.7937
+   V12-REAL - V11-REAL: mean 0.0437  95% CI [-0.0437, 0.1312]  n=32 -> CI lower > -0.05: PASS   ['survived' flag gives mean 0.0437  95% CI [-0.0437, 0.1312]  n=32]
+e. meals per life (mean over a seed's 5 lives). V12-REAL 190.025, V11-REAL 182.475
+   reading: (V12 - V11) / mean(V11) re-estimated in each bootstrap draw (same resampled seeds for both): 0.0414  95% CI [-0.1006, 0.1883]  n=32 -> CI lower > -0.10: FAIL
+   [other reading: per-seed differences divided by the fixed full-sample mean(V11)] mean 0.0414  95% CI [-0.1080, 0.1755]  n=32; lower > -0.10 [False]
+   [beside, Monte Carlo check only; the rule uses default_rng(0)] lower bound with rng seeds 1..20: min -0.1033, median -0.0995, max -0.0963; above -0.10 in 15/20
+-> P4 a PASS, b PASS, c PASS, d PASS, e FAIL: P4 FAIL
+
+==============================================================================
+VERDICT
+==============================================================================
+P1 FAIL | P2 FAIL (part 1 FAIL, part 2 FAIL) | P3 PASS | P4 FAIL (a PASS, b PASS, c PASS, d PASS, e FAIL)
+v1.2 NOT adopted: stays off (failed rules reported as they are)
+
+==============================================================================
+REPORTED BESIDE (no pass/fail)
+==============================================================================
+arm       splits/seed situations@end seeds hit 16 survival meals/life prog/step buttons tried
+v12-real        6.062          7.062            0   0.8375    190.025   0.16373         4.938
+v12-sham        0.625          1.625            0   1.0000    214.669   0.00923         4.975
+v11-real        0.000          8.000            0   0.7937    182.475   0.20594         4.975
+v11-sham        0.000          8.000            0   1.0000    214.669   0.01935         5.000
+splits per life (mean over seeds, life 1..5), from cumulative life_end:
+  v12-real : 1.625, 1.031, 1.219, 1.250, 0.938
+  v12-sham : 0.312, 0.031, 0.125, 0.094, 0.062
+first split (first learning step, counted over the whole run, whose situation id is not 0; V12 starts with one situation, id 0):
+  v12-real : seeds with a split 32/32; first-split step median 981, min 81, max 8481
+  v12-sham : seeds with a split 14/32; first-split step median 3201, min 81, max 13521
+progress paid per step by button role (mean lp_sig over all rows of that role):
+  v12-real : feeder 0.1987, switch 0.1581, noise 0.0132, nothing 0.1696
+  v12-sham : feeder 0.0093, switch 0.0090, noise 0.0094, nothing 0.0095
+  v11-real : feeder 0.2751, switch 0.1702, noise 0.0263, nothing 0.2128
+  v11-sham : feeder 0.0202, switch 0.0191, noise 0.0190, nothing 0.0194
+visits per situation (mean over seeds of rows / distinct situation ids used in the run):
+  v12-real : 1152.2
+  v12-sham : 10250.0
+  v11-real : 1564.2
+  v11-sham : 1875.0
+enabling-switch presses after step 1000, per seed (mean): lamp-on / lamp-off
+  v12-real : 772.3 / 1434.1
+  v12-sham : 852.6 / 1475.9
+  v11-real : 754.2 / 1412.0
+  v11-sham : 852.6 / 1475.9
+separation vs fragmentation (code distances): not computable from the raw rows (no codes stored); not reported here.
