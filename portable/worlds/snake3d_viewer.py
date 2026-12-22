@@ -179,7 +179,20 @@ def build(data: dict) -> Path:
     return OUT_HTML
 
 
+def build3d(data: dict) -> Path:
+    """The 3D page (three.js; views: 3D, follow Bob, Bob's eyes, from above, from the side; Bob's sight lines)."""
+    tpl = (Path(__file__).parent / "snake3d_viewer_3d.html").read_text(encoding="utf-8")
+    OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    (OUT_HTML.parent / f"seed{data['seed']}_frames.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    OUT_HTML.write_text(tpl.replace("__SEED__", str(data["seed"])).replace("__DATA__", json.dumps(data, separators=(",", ":"))),
+                        encoding="utf-8")
+    print(f"wrote {OUT_HTML} ({OUT_HTML.stat().st_size / 1e6:.1f} MB)")
+    return OUT_HTML
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
-    build(record(ap.parse_args().seed))
+    ap.add_argument("--frames", help="build from saved frames (seedN_frames.json) instead of recording again")
+    a = ap.parse_args()
+    build3d(json.loads(Path(a.frames).read_text(encoding="utf-8")) if a.frames else record(a.seed))
