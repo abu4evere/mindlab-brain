@@ -783,3 +783,32 @@ def test_switch_bodies_keeps_separate_progress():
     run_life(agent, body2, seed=2, learn=True, max_steps=200)
     assert bundle1.lp.max_felt == first_max_felt
     assert agent._bundles[id1] is bundle1
+
+
+def test_terminal_mask_fires_on_death_not_truncation():
+    """`Agent.learn` must mark `terminal=True` in replay only on bodily
+    failure (`obs2.done and max(needs) >= 1.0 - 1e-9`), not on time-limit
+    truncation, while keeping `h`, `z`, and `replay` continuous across lives."""
+
+    cfg = Config()
+    agent = Agent(cfg, np.random.default_rng(31))
+    body = _SizedBody(n_senses=3, n_needs=1, n_actions=2, life=2)
+    agent.attach(body)
+
+    # Life 1: time-limit truncation (done=True, need < 1.0) -> terminal=False
+    obs = body.reset(0)
+    for _ in range(2):
+        a = agent.act(obs)
+        obs2 = body.step(a)
+        agent.learn(obs, a, obs2)
+        obs = obs2
+    assert obs.done is True and float(np.max(obs.needs)) < 1.0 - 1e-9
+    assert agent.replay._recent[-1]["step"]["terminal"] is False
+
+    # Life 2: bodily failure (done=True, need == 1.0) -> terminal=True
+    from portable.body import Obs
+    obs_prev = body.reset(1)
+    _ = agent.act(obs_prev)
+    obs_dead = Obs(senses=obs_prev.senses, needs=np.array([1.0]), done=True)
+    agent.learn(obs_prev, 0, obs_dead)
+    assert agent.replay._recent[-1]["step"]["terminal"] is True

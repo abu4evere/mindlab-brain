@@ -431,8 +431,9 @@ class Agent:
 
         felt_before = felt(needs_before)
         felt_after = felt(needs_after)
+        is_terminal = bool(obs_after.done and float(np.max(needs_after)) >= 1.0 - 1e-9)
         r = self.cfg.reward_scale * (felt_before - felt_after) + lp_sig
-        self.value.td_update(z, r, z_after)
+        self.value.td_update(z, r, z_after, terminal=is_terminal)
 
         priority = 1e-3 + err_m + abs(self.cfg.reward_scale * (felt_before - felt_after))
         step = {
@@ -445,73 +446,55 @@ class Agent:
             "next_senses": np.asarray(obs_after.senses, dtype=np.float64),
             "next_needs": needs_after,
             "body": pending["body_id"],
+            "terminal": is_terminal,
         }
         self.replay.add(step, priority=priority)
 
-        # One sample() call drawing cfg.replay_batch steps at once, not
-        # cfg.replay_batch separate sample(1) calls: Replay.sample rebuilds
-        # its "whole store" list on every call, so batching the draw avoids
-        # rebuilding that list cfg.replay_batch times per real step.
+        # Prioritized replay trains the action model on surprising/high-stakes
+        # transitions; uniform replay trains Value without priority bias.
         for sampled in self.replay.sample(self.cfg.replay_batch):
-            self._replay_update(sampled)
+            self._replay_model_update(sampled)
+        for sampled in self.replay.sample_uniform(self.cfg.replay_batch):
+            self._replay_value_update(sampled)
 
         self.encoder.update_slow(adapter, self.cfg.slow_rate)
 
         self.last_err_m = err_m
         self.last_lp_sig = lp_sig
 
-    def _replay_update(self, step: dict) -> None:
-        """One replay update from a sampled raw step, through *that
-        step's own* body bundle (ruling R18): re-encode both ends of the
-        transition with `Encoder.peek` (never `step` -- "Replay never
-        trains the encoder"), then one `model.learn`/`value.td_update`
-        with the body-only reward (no curiosity). Per the v1.1 Task 3
-        brief, replay updates no longer train any curiosity predictor
-        either (there was no action-blind baseline to train here even in
-        v1; now there is also no `heads` call) -- `bundle.heads` learns
-        only from real steps, in `learn()` above, so its errors stay
-        comparable moment to moment on the actual trajectory `lp` scores,
-        never diluted by replayed transitions out of their original order.
-        """
-
+    def _replay_encode(self, step: dict) -> tuple[_BodyBundle, np.ndarray, np.ndarray, np.ndarray]:
         bundle = self._bundles.get(step["body"])
         if bundle is None:
-            # The body's bundle is kept for as long as this Agent is kept
-            # (R18: "keep a reference so ids are never reused"), so every
-            # id ever stored in a step reached this Agent through attach()
-            # and still has a bundle in ordinary use; this branch should
-            # be unreachable. Finding M5 (final review): silently
-            # returning here used to let a malformed or corrupted replay
-            # step (a body id this Agent never attached) skip its update
-            # with no trace at all. Raise loudly instead, so a caller
-            # that somehow produces such a step finds out immediately.
             raise RuntimeError(
                 f"Agent._replay_update: no bundle for body id {step['body']!r} "
                 "(this Agent never attached a body with that id)"
             )
-
         adapter_b = bundle.adapter
-        head_b = bundle.head
+        z_t = self.encoder.peek(
+            adapter_b, step["senses"], step["prev_action"], step["dneeds_in"], step["h_prev"]
+        )
+        dneeds_step = step["next_needs"] - step["needs"]
+        z_t1 = self.encoder.peek(
+            adapter_b, step["next_senses"], step["action"], dneeds_step, z_t
+        )
+        return bundle, z_t, z_t1, dneeds_step
 
-        senses = step["senses"]
-        prev_action = step["prev_action"]
-        dneeds_in = step["dneeds_in"]
-        h_prev = step["h_prev"]
-        action = step["action"]
-        needs = step["needs"]
-        next_senses = step["next_senses"]
-        next_needs = step["next_needs"]
+    def _replay_model_update(self, step: dict) -> None:
+        """Train `ActionModel` + `NeedHead` from one prioritized replay step."""
+        bundle, z_t, z_t1, dneeds_step = self._replay_encode(step)
+        a_emb = bundle.adapter.act_emb[step["action"]]
+        self.model.learn(z_t, a_emb, z_t1, dneeds_step, step["action"], bundle.head)
 
-        z_t = self.encoder.peek(adapter_b, senses, prev_action, dneeds_in, h_prev)
-        dneeds_step = next_needs - needs
-        z_t1 = self.encoder.peek(adapter_b, next_senses, action, dneeds_step, z_t)
+    def _replay_value_update(self, step: dict) -> None:
+        """Train `Value` from one uniformly sampled replay step with terminal mask."""
+        _bundle, z_t, z_t1, _dneeds_step = self._replay_encode(step)
+        r = self.cfg.reward_scale * (felt(step["needs"]) - felt(step["next_needs"]))
+        self.value.td_update(z_t, r, z_t1, terminal=bool(step.get("terminal", False)))
 
-        a_emb = adapter_b.act_emb[action]
-
-        self.model.learn(z_t, a_emb, z_t1, dneeds_step, action, head_b)
-
-        r = self.cfg.reward_scale * (felt(needs) - felt(next_needs))
-        self.value.td_update(z_t, r, z_t1)
+    def _replay_update(self, step: dict) -> None:
+        """Combined model + value replay update from a sampled raw step."""
+        self._replay_model_update(step)
+        self._replay_value_update(step)
 
     # ------------------------------------------------------------------
     # size

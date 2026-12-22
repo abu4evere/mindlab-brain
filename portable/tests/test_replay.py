@@ -236,3 +236,18 @@ def test_sample_empty_is_empty_list():
 
     assert replay.sample(5) == []
     assert replay.sample(0) == []
+
+
+def test_sample_uniform_ignores_priority_skew():
+    """`sample_uniform` must draw uniformly across the buffer even when one
+    entry has huge priority."""
+
+    cfg = Config()
+    replay = Replay(cfg, np.random.default_rng(11))
+    for i in range(99):
+        replay.add(_step(action=0), priority=0.01)
+    replay.add(_step(action=1), priority=1000.0)
+
+    draws = replay.sample_uniform(1000)
+    high_count = sum(1 for d in draws if d["action"] == 1)
+    assert 0 <= high_count < 40, f"expected ~1% draws, got {high_count}/1000"
