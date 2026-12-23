@@ -1,0 +1,23 @@
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+D:\mindlab\portable\studies\eyes_nose\why_nose.py:43: RuntimeWarning: invalid value encountered in scalar divide
+  out[name, src] = 100 * (1 - (e ** 2).mean() / y[~fit].var())
+how loud (variance), mean of 8 Bobs: {'wall numbers': 0.054, 'body numbers': 0.05, 'apple numbers': 0.017, 'one tip': 0.02, 'left minus right': 0.0048}
+share explained, median of 8 Bobs          raw  his code  newborn code
+  left tip minus right tip                    100     35     49
+  smell, both tips                            100     84     81
+  an apple beside or before him (rays)         97     65     66
+  a wall next to him (rays)                    97     91     89
+  his own body next to him (rays)             nan    nan    nan

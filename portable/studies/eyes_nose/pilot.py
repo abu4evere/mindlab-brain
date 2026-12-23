@@ -19,7 +19,7 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from portable.body import check_obs  # noqa: E402
+from portable.body import Obs, check_obs  # noqa: E402,F401
 from portable.config import Config  # noqa: E402
 from portable.fast.engine import FastAgent  # noqa: E402
 from portable.worlds.eyes_nose_snake import EyesNoseSnake  # noqa: E402
