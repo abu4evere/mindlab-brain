@@ -108,6 +108,18 @@ from general knowledge; to read before citing in a paper).
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
 - Newer many-agent worlds: Neural MMO (Suarez et al. 2019), Melting Pot (Leibo et al. 2021). To check.
 
+## 10. Has anybody done the whole thing? (first quick search, 23 Dec 2026, after the creator was advised to check the literature)
+**No paper found yet that puts it all together** (one small brain, body needs, learning progress, moved between different bodies, tested for forgetting). This was a handful of searches, not a review: "not found" is not "new".
+Every piece exists already. Closest, and how much was read:
+- **Body needs as the only drive, with deep learning:** Yoshida, Daikoku, Nagai & Kuniyoshi 2024, *Emergence of integrated behaviors through direct optimization for homeostasis* (*Neural Networks* 177:106379) [title only, **read first**]; Yoshida, Sprekeler & Gutkin 2025, review (arXiv 2507.04998) [search summary];
+  Horibe & Yoshida 2024, *Emergence of Implicit World Models from Mortal Agents* (arXiv 2411.12304) [read for me in full: a one-page idea paper, no experiments].
+- **Learning progress, a changing body and forgetting together:** Colas et al. 2019, *CURIOUS* (arXiv 1810.06284; already in section 6): tests forgetting and a failing sensor. **Closest to Bob's mix, read properly.** [search summary]
+- **Curiosity in a world model:** Keller, Kutscher, Pitkow & Nayebi, Nov 2026, *Building World Models from Intrinsic Motivation* (arXiv 2611.13113): 24 kinds of inner drive in DreamerV3, a progress measure among them; about 12M numbers and more, no body needs, no change of body. [partly read for me]
+- **Homeostasis and continual learning:** Jin 2026, *Homeostatic Continual Learning* (arXiv 2609.13771): an idea and a toy example, no neural network. [partly read for me]
+- **What a lifelong learner must be able to do:** Meinert et al. 2026, *Continual Reinforcement Learning Is an Integration Problem* (arXiv 2610.41809): ten demands, and the claim that no published agent is shown to meet all ten. Useful as a checklist for Bob. [introduction read for me]
+- **A new sensor makes a robot forget:** arXiv 2606.30988 (2026). **One policy, inner motivation, protected weights:** arXiv 2411.16532. [search summaries]
+- **Still to search:** one policy for many bodies (morphology-agnostic / cross-embodiment control); small brains (minimal cognition, artificial life).
+
 ## First reading order (Claude's suggestion)
 1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
 (emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).
