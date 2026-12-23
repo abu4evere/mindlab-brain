@@ -1,0 +1,8 @@
+saved Bobs: same jobs 16, survival lives 3-5 1.000 (sd over Bobs 0.000), meals 92.2 (sd 20.3); Snake 16, apples 6.46 (sd 4.38)
+same jobs, survival lives 3-5, 48 Bobs: limit -5%: no loss passes 100%, true loss 5 points 0%, 10 points 0%; limit -10%: no loss passes 100%, true loss 5 points 100%, 10 points 100%
+same jobs, survival lives 2-5, 48 Bobs: limit -5%: no loss passes 83%, true loss 5 points 3%, 10 points 0%; limit -10%: no loss passes 100%, true loss 5 points 85%, 10 points 5%
+same jobs, meals, 48 Bobs: limit -15%: true loss 0% passes 97%, true loss 5% passes 72%, true loss 10% passes 28%, true loss 15% passes 3%; limit -20%: true loss 0% passes 100%, true loss 5% passes 98%, true loss 10% passes 78%, true loss 15% passes 32%
+same jobs, survival lives 3-5, 96 Bobs: limit -5%: no loss passes 100%, true loss 5 points 0%, 10 points 0%; limit -10%: no loss passes 100%, true loss 5 points 100%, 10 points 100%
+same jobs, survival lives 2-5, 96 Bobs: limit -5%: no loss passes 98%, true loss 5 points 2%, 10 points 0%; limit -10%: no loss passes 100%, true loss 5 points 99%, 10 points 4%
+same jobs, meals, 96 Bobs: limit -15%: true loss 0% passes 100%, true loss 5% passes 96%, true loss 10% passes 47%, true loss 15% passes 3%; limit -20%: true loss 0% passes 100%, true loss 5% passes 100%, true loss 10% passes 97%, true loss 15% passes 52%
+Snake, apples, 144 Bobs: limit -25%: true loss 0% passes 97%, true loss 5% passes 85%, true loss 10% passes 68%, true loss 25% passes 3%
