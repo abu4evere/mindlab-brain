@@ -13,13 +13,13 @@ and a pull toward what he is still getting better at (curiosity). The design is 
 
 Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**.
 
-## What the portable Bob can and cannot do (22 December 2026)
+## What the portable Bob can and cannot do (23 December 2026)
 | | result | record |
 |---|---|---|
 | Learn Snake | 7.83 apples per life (0.85 before a bug fix; random moves 0.33). No frozen plan; numbers recomputed blind | `portable/studies/candidate_b_validation` |
 | Learn 3D Snake | reaches an apple in 42-55% of lives (random moves 3-4%) | branch `pilot/snake-3d-transfer` |
 | Carry skill between worlds | **not shown:** flat Snake practice gave no clear gain in 3D; any earlier life may give a warm start (+7 points on the harder boards) | branch `pilot/snake-3d-transfer` |
-| Live in Button World | **worse than random:** random presses survive every life, Bob 79.9% (74.4% before the bug fix). Cause not known | `portable/studies/random_floor`, `candidate_b_buttonworld_ni` |
+| Live in Button World, where the buttons get new jobs every life | **96.9% of lives** since his old tests go stale and pull him again (81.0% before), but **random presses still survive every life**. Most of the gain comes from trying things at all; no sign yet that he relearns the new jobs better | `portable/studies/curiosity_wake`, `button_random` |
 | Explore by curiosity | tries all five buttons in 96% of lives, 85% without curiosity (random presses try them all) | `portable/studies/curiosity_partB` |
 | Tell "lamp on" from "lamp off" in his curiosity | **not yet:** version 1.2 failed its frozen check and stays off | branch `curiosity-v1-2` |
 | Hidden states, new combinations, learning world A, then B, then A again | not tested yet | `design/portable_brain/design.md`, section 6 |
