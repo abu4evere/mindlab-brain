@@ -20,6 +20,7 @@ Numbers marked (checked) are from `portable/studies/bad_memory/council2_checks.p
 ## 3. Is the stale inner state the reason?
 **All three: likely, not proven.** Other reasons they name: he visits other situations after Button World; the picture his senses part makes no longer fits the predictor; small errors add up over three imagined steps.
 **The same check from ChatGPT and DeepSeek:** take the same recorded Snake days, let the same predictor guess once from the stored inner states and once from freshly computed ones, and compare. My look compared relived days with lived days, which are different days.
+  **Correction, 23 Dec, 12:52:** that last sentence is wrong. `why_own.py` did compare the same 2,000 recorded days (error 0.0019 from the written inner state, 0.0031 from the one he would have today). Draft v3 said it badly ("the days he really lives"), and the council answered what I had written. `same_days.py` repeats it on other Bobs, with the versions that refresh and with the days of the exam.
 
 ## 4. The controls
 **All three: BIG + FRESH is the right control.** **ChatGPT and Gemini: EVEN + FRESH is missing,** DeepSeek and ChatGPT's second answer: EVEN; else we must call NEW a bundle.
