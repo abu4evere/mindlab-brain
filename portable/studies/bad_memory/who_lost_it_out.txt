@@ -1,0 +1,30 @@
+o_fresh: 96 Bobs; the same Bobs as in the repeat: 96 of 96; everything old put back = the exam after school: [True, True, True, True, True, True]
+  A. apples lost: 1.50 [+0.85, +2.18]
+     twin    apples 3.70, wall  14.5, body  51.8 | won back +1.50 [+0.85, +2.18] = 100% of the loss [+100.00, +100.00] | E. steps per life 180, apples per 100 steps 2.05, takes an apple beside him 49%, dies by wall 18%, body 40%, hunger 41%, end of time 2%, other 0%
+     away    apples 2.21, wall  33.5, body  78.1 | E. steps per life 129, apples per 100 steps 1.71, takes an apple beside him 43%, dies by wall 22%, body 43%, hunger 35%, end of time 0%, other 0%
+     scorer  apples 2.69, wall  29.7, body  73.0 | won back +0.48 [+0.11, +0.85] = 32% of the loss [+7.82, +62.37] | E. steps per life 143, apples per 100 steps 1.88, takes an apple beside him 44%, dies by wall 18%, body 49%, hunger 33%, end of time 0%, other 0%
+     know    apples 1.75, wall  29.3, body  64.3 | won back -0.46 [-1.05, +0.18] = -31% of the loss [-91.77, +10.79] | E. steps per life 138, apples per 100 steps 1.27, takes an apple beside him 33%, dies by wall 26%, body 22%, hunger 52%, end of time 0%, other 0%
+     senses  apples 1.37, wall  48.4, body  84.0 | won back -0.84 [-1.30, -0.41] = -56% of the loss [-115.05, -24.93] | E. steps per life 114, apples per 100 steps 1.20, takes an apple beside him 31%, dies by wall 39%, body 21%, hunger 40%, end of time 0%, other 0%
+     broken  apples 1.97, wall  19.6, body  98.0 | won back -0.24 [-0.74, +0.28] = -16% of the loss [-61.54, +18.33] | E. steps per life 142, apples per 100 steps 1.39, takes an apple beside him 33%, dies by wall 28%, body 26%, hunger 46%, end of time 1%, other 0%
+  B. takes the apple beside him        before 0.636, after 0.555, scorer 0.605, know 0.519, senses 0.505, broken 0.533 | after minus before -0.080 [-0.114, -0.048]
+  B. chooses a crash when he need not  before 0.077, after 0.084, scorer 0.074, know 0.125, senses 0.133, broken 0.117 | after minus before +0.007 [-0.010, +0.024]
+  C. apple can be read                 before 0.998, after 0.998, scorer 0.998, know 0.998, senses 0.998, broken 0.998 | after minus before +0.000 [-0.000, +0.001]
+  C. crash can be read                 before 0.970, after 0.972, scorer 0.972, know 0.972, senses 0.970, broken 0.970 | after minus before +0.002 [+0.000, +0.005]
+  D. scorer follows what came          before 0.226, after 0.256, scorer 0.179, know 0.179, senses 0.210, broken 0.210 | after minus before +0.030 [+0.015, +0.045]
+  B. the same choice as before the trip: after 53%, scorer 57%, know 56%, senses 45%, broken 64% | parts moved: gru 0.29, model 0.59, value 1.30, head 0.80, body 0.00 | recorded days per Bob 4016
+  MEANING, as written before: no single part explains it; the scorer did change, together with the others
+b_fresh: 96 Bobs; the same Bobs as in the repeat: 96 of 96; everything old put back = the exam after school: [True, True, True, True, True, True]
+  A. apples lost: 2.48 [+1.86, +3.16]
+     twin    apples 4.35, wall  12.4, body  55.7 | won back +2.48 [+1.86, +3.16] = 100% of the loss [+100.00, +100.00] | E. steps per life 178, apples per 100 steps 2.44, takes an apple beside him 55%, dies by wall 19%, body 47%, hunger 32%, end of time 2%, other 0%
+     away    apples 1.87, wall  32.0, body  62.2 | E. steps per life 136, apples per 100 steps 1.38, takes an apple beside him 33%, dies by wall 32%, body 27%, hunger 41%, end of time 0%, other 0%
+     scorer  apples 2.08, wall  47.7, body  52.8 | won back +0.21 [-0.13, +0.54] = 8% of the loss [-5.86, +20.84] | E. steps per life 126, apples per 100 steps 1.65, takes an apple beside him 40%, dies by wall 35%, body 30%, hunger 34%, end of time 0%, other 0%
+     know    apples 2.39, wall  15.7, body  76.6 | won back +0.52 [-0.03, +1.11] = 21% of the loss [-1.39, +45.02] | E. steps per life 143, apples per 100 steps 1.67, takes an apple beside him 41%, dies by wall 34%, body 26%, hunger 39%, end of time 2%, other 0%
+     senses  apples 1.28, wall  35.4, body  70.1 | won back -0.59 [-1.15, -0.06] = -24% of the loss [-54.85, -2.10] | E. steps per life 114, apples per 100 steps 1.12, takes an apple beside him 30%, dies by wall 43%, body 18%, hunger 40%, end of time 0%, other 0%
+     broken  apples 2.25, wall  21.0, body  93.3 | won back +0.38 [-0.10, +0.86] = 15% of the loss [-4.65, +34.57] | E. steps per life 144, apples per 100 steps 1.57, takes an apple beside him 39%, dies by wall 28%, body 34%, hunger 37%, end of time 1%, other 0%
+  B. takes the apple beside him        before 0.689, after 0.497, scorer 0.557, know 0.569, senses 0.528, broken 0.582 | after minus before -0.192 [-0.226, -0.158]
+  B. chooses a crash when he need not  before 0.069, after 0.136, scorer 0.118, know 0.131, senses 0.187, broken 0.121 | after minus before +0.067 [+0.050, +0.085]
+  C. apple can be read                 before 0.997, after 0.998, scorer 0.998, know 0.998, senses 0.997, broken 0.997 | after minus before +0.000 [-0.001, +0.001]
+  C. crash can be read                 before 0.970, after 0.970, scorer 0.970, know 0.970, senses 0.970, broken 0.970 | after minus before +0.000 [-0.002, +0.002]
+  D. scorer follows what came          before 0.219, after 0.258, scorer 0.178, know 0.178, senses 0.208, broken 0.208 | after minus before +0.039 [+0.021, +0.058]
+  B. the same choice as before the trip: after 47%, scorer 51%, know 60%, senses 46%, broken 67% | parts moved: gru 0.30, model 1.23, value 1.95, head 0.97, body 0.00 | recorded days per Bob 3848
+  MEANING, as written before: no single part explains it; the scorer did change, together with the others

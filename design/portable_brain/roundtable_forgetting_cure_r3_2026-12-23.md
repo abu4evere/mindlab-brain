@@ -28,7 +28,7 @@ How often each ending would come up if our 96 Bobs are typical (`v5_endings.py`,
 
 ## 2. Why does NEW still eat 40% less?
 **All three suspect the scorer first:** he may still know what will happen, but no longer how good it is. Also named: errors that add up over three imagined steps, curiosity pulling at the wrong time, rare moments such as a crowded board.
-**The cheapest look, the same from all three:** put the scorer from before the trip back into the Bob after the trip, on practice Bobs, and see whether his choices come back. No new way of learning is needed for that. Not run yet; it needs the creator's yes.
+**The cheapest look, the same from all three:** put the scorer from before the trip back into the Bob after the trip, on practice Bobs, and see whether his choices come back. No new way of learning is needed for that. (Run on 23 Dec after the creator's yes, `who_lost_it.py`: his old scorer wins back a third of the lost apples, not half; no single part explains it. See draft v5.)
 ChatGPT: look at this before adding any new mechanism.
 
 ## 3. A sentence of mine was too strong (ChatGPT)
