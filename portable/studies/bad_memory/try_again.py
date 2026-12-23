@@ -1,7 +1,9 @@
 """Does it hold on Bobs nobody has looked at? Seven versions were tried on the same 48 spare Bobs (EVEN+SLOW, EVEN+HELD, OWN, BIG, COPY, and two repairs of reliving),
 so the best of them looks better than it is. Here TODAY, EVEN, OWN and OWN with the repaired reliving (O_FRESH) on 96 new spare Bobs (1900-1995), from birth.
 Nothing in the brain is changed since try_relive.py. Written and committed before any of these Bobs is born.
-THE RULE: a version goes on to the draft of the real test only if it keeps at least half of its school apples here (all 96, mean after Button World / mean after school).
+THE RULE: a version goes on to the draft of the real test only if it keeps at least half of its school apples here (all 96, mean after Button World / mean after school)
+AND eats after Button World at least half of what TODAY eats after school. (The second half was added at 04:08 on 23 Dec, still before any of these Bobs was born: the last two repairs
+showed that a version can `keep` more only because its school was worse. It makes the rule stricter, never looser.)
 If both OWN and O_FRESH do, the simpler one (OWN) goes on, unless O_FRESH minus OWN in apples after Button World has its whole 95% interval above 0. If neither does, no cure is proposed.
 python try_again.py run 6 96 ; python try_again.py show"""
 import try_relive as r  # first: it sets the threads
@@ -46,7 +48,8 @@ def show(R):
             print(f"           minus {z:6s}: after school apples {ap(p) - ap(P):+.2f} {ci(ap(p[D]) - ap(P[D]), 2)}, wall {risk(p) - risk(P):+.1f} {ci(risk(p[D]) - risk(P[D]))} | after Button World apples {ap(q) - ap(Q):+.2f} {ci(ap(q[D]) - ap(Q[D]), 2)}, wall {risk(q) - risk(Q):+.1f} {ci(risk(q[D]) - risk(Q[D]))}"
                   f" | Button World {sv(L[a]) - sv(L[z]):+.1f} {ci(sv(L[a][D]) - sv(L[z][D]))}")
     if len(S) == len(SEEDS):
-        k = {a: ap(X[a][1]) / ap(X[a][0]) for a in ARMS}
+        k = {a: min(ap(X[a][1]) / ap(X[a][0]), ap(X[a][1]) / ap(X["today"][0])) for a in ARMS}  # both halves of the rule
+        print("apples after Button World as a share of today's school apples:", {a: f"{100 * ap(X[a][1]) / ap(X['today'][0]):.1f}%" for a in ARMS})
         lo = np.percentile(ap(X["o_fresh"][1][D]) - ap(X["own"][1][D]), 2.5)
         go = "o_fresh" if k["o_fresh"] >= .5 and (k["own"] < .5 or lo > 0) else "own" if k["own"] >= .5 else None
         print("RULE:", f"{go} goes on to the draft of the real test" if go else "neither keeps half; no cure is proposed")

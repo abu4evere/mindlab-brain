@@ -1,0 +1,20 @@
+48 Bobs; 95% intervals
+  today    wall  20.8 ->  75.1, body  76.6 -> 103.8, apples 4.35 -> 1.04 = 24% kept [+17, +33], Button World 86.6%
+  even     wall  10.5 ->  53.2, body  68.3 ->  54.8, apples 5.13 -> 1.68 = 33% kept [+25, +44], Button World 83.9%
+  own      wall  10.5 ->  27.6, body  68.3 ->  45.7, apples 5.13 -> 2.16 = 42% kept [+30, +59], Button World 83.6%
+  e_fresh  wall  10.1 ->  43.3, body  46.0 ->  96.8, apples 4.17 -> 1.37 = 33% kept [+24, +47], Button World 86.3%
+           minus today: after school apples -0.18 [-1.89, +1.76], wall -10.6 [-21.8, -1.1] | after Button World apples +0.34 [-0.07, +0.75], wall -31.9 [-63.3, +4.8] | Button World -0.3 [-6.5, +6.0]
+           minus even : after school apples -0.96 [-2.17, +0.13], wall -0.3 [-7.3, +6.7] | after Button World apples -0.31 [-0.76, +0.12], wall -9.9 [-42.4, +27.4] | Button World +2.4 [-3.6, +8.6]
+           minus own  : after school apples -0.96 [-2.17, +0.13], wall -0.3 [-7.3, +6.7] | after Button World apples -0.78 [-1.63, -0.05], wall +15.6 [-3.7, +45.0] | Button World +2.8 [-3.9, +10.0]
+  o_fresh  wall  10.1 ->  19.1, body  46.0 ->  59.7, apples 4.17 -> 2.37 = 57% kept [+39, +83], Button World 86.3%
+           minus today: after school apples -0.18 [-1.89, +1.76], wall -10.6 [-21.8, -1.1] | after Button World apples +1.33 [+0.83, +1.86], wall -56.0 [-81.8, -31.9] | Button World -0.3 [-6.3, +5.6]
+           minus even : after school apples -0.96 [-2.17, +0.13], wall -0.3 [-7.3, +6.7] | after Button World apples +0.69 [+0.06, +1.36], wall -34.1 [-60.8, -11.7] | Button World +2.4 [-4.7, +9.2]
+           minus own  : after school apples -0.96 [-2.17, +0.13], wall -0.3 [-7.3, +6.7] | after Button World apples +0.21 [-0.59, +0.96], wall -8.6 [-31.1, +12.7] | Button World +2.8 [-4.8, +10.5]
+  e_run    wall  23.6 ->  59.9, body  47.9 ->  89.4, apples 3.53 -> 1.25 = 36% kept [+27, +46], Button World 93.4%
+           minus today: after school apples -0.81 [-2.01, +0.32], wall +2.9 [-11.0, +18.0] | after Button World apples +0.22 [-0.20, +0.64], wall -15.2 [-51.9, +24.7] | Button World +6.7 [+1.7, +11.9]
+           minus even : after school apples -1.60 [-3.34, -0.05], wall +13.2 [+0.9, +27.8] | after Button World apples -0.43 [-0.84, -0.04], wall +6.7 [-26.8, +43.2] | Button World +9.5 [+3.7, +15.3]
+           minus own  : after school apples -1.60 [-3.34, -0.05], wall +13.2 [+0.9, +27.8] | after Button World apples -0.90 [-1.66, -0.26], wall +32.3 [+0.5, +70.5] | Button World +9.8 [+4.1, +15.6]
+  o_run    wall  23.6 ->  26.0, body  47.9 ->  78.6, apples 3.53 -> 2.24 = 63% kept [+48, +86], Button World 91.3%
+           minus today: after school apples -0.81 [-2.01, +0.32], wall +2.9 [-11.0, +18.0] | after Button World apples +1.20 [+0.56, +1.96], wall -49.1 [-79.1, -21.2] | Button World +4.6 [-0.3, +9.5]
+           minus even : after school apples -1.60 [-3.34, -0.05], wall +13.2 [+0.9, +27.8] | after Button World apples +0.56 [-0.08, +1.29], wall -27.2 [-55.6, -0.1] | Button World +7.3 [+1.9, +12.7]
+           minus own  : after school apples -1.60 [-3.34, -0.05], wall +13.2 [+0.9, +27.8] | after Button World apples +0.08 [-0.97, +1.10], wall -1.6 [-27.4, +23.2] | Button World +7.7 [+2.2, +13.8]
