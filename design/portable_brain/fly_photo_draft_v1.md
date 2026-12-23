@@ -1,5 +1,7 @@
 # The fly and the photo: a slow memory with its own cells, and a picture that opens it. DRAFT v1
 
+**Seen by the council on 23 Dec (`roundtable_fly_photo_2026-12-23.md`): the test of the photo below is wrong, and a closer paper exists (Attentive Experience Replay, 2020). Do not build from this version.**
+
 23 Dec 2026. Nothing here is locked, built or run. It comes **after** the big test (`study_forgetting_cure_frozen.md`) and changes nothing in it.
 The photo is the creator's idea: a person who sees an old photo gets old times back, so perhaps the memory was never deleted and only needs something that opens it. The fly was also the creator's suggestion: look at animals whose brains are mapped.
 
