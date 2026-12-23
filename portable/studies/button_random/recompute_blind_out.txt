@@ -1,0 +1,169 @@
+== DATA CHECKS ==
+files calm_*.json: 16
+files try_*.json: 16
+files same_*.json: 16
+files base_*.json: 1
+files v11-real seeds 400..415: 16
+files v11-sham seeds 400..415: 16
+BASE: seeds as named True; arm labels ['v11-real']; 5 lives each True; max steps 3000; survived == (steps == 3000) in 80/80; NaN/inf False
+CALM: seeds as named True; arm labels ['calm']; 5 lives each True; max steps 3000; survived == (steps == 3000) in 80/80; NaN/inf False
+TRY: seeds as named True; arm labels ['try']; 5 lives each True; max steps 3000; survived == (steps == 3000) in 80/80; NaN/inf False
+SAME: seeds as named True; arm labels ['same']; 5 lives each True; max steps 3000; survived == (steps == 3000) in 80/80; NaN/inf False
+FLOOR: seeds as named True; arm labels ['v11-sham']; 5 lives each True; max steps 3000; survived == (steps == 3000) in 80/80; NaN/inf False
+Replay of saved presses in ButtonWorld (lands: seed*100003 + life; SAME: + 0):
+  CALM: n 80, acts_len 80, roles 80, steps 80, meals 80, first_meal 80, felt 80, ended 80, survived 80; saved first_meal minus replayed: [0]
+  TRY: n 80, acts_len 80, roles 80, steps 80, meals 80, first_meal 80, felt 80, ended 80, survived 80; saved first_meal minus replayed: [0]
+  SAME: n 80, acts_len 80, roles 80, steps 80, meals 80, first_meal 80, felt 80, ended 80, survived 80; saved first_meal minus replayed: [0]
+  base_400: n 5, acts_len 5, roles 5, steps 5, meals 5, first_meal 5, felt 5, ended 5, survived 5; saved first_meal minus replayed: [0]
+  (each count is the number of lives that agree, out of n)
+SAME: identical roles in all five lives: 16/16 seeds
+SAME life 1 equals BASE life 1 on steps: 16/16 seeds
+SAME life 1 equals BASE life 1 on meals: 16/16 seeds
+SAME life 1 equals BASE life 1 on survived: 16/16 seeds
+SAME life 1 equals BASE life 1 on felt_mean: 16/16 seeds
+base_400 against saved v11-real_400:
+  life 1: rerun steps 3000 meals 262 survived True | saved 3000 262 True | match True | felt_mean equal True
+  life 2: rerun steps 210 meals 0 survived False | saved 210 0 False | match True | felt_mean equal True
+  life 3: rerun steps 3000 meals 257 survived True | saved 3000 257 True | match True | felt_mean equal True
+  life 4: rerun steps 3000 meals 143 survived True | saved 3000 143 True | match True | felt_mean equal True
+  life 5: rerun steps 3000 meals 313 survived True | saved 3000 313 True | match True | felt_mean equal True
+
+== ALL 5 LIVES: levels (mean over 16 seeds) ==
+  survival                     BASE 0.8250  CALM 0.8125  TRY 0.9875  SAME 0.9500  FLOOR 1.0000
+  felt hunger (mean of lives)  BASE 0.0860  CALM 0.0837  TRY 0.0144  SAME 0.0349  FLOOR 0.0036
+  meals/1000 (pooled)          BASE 69.7839  CALM 74.0436  TRY 70.1344  SAME 84.9031  FLOOR 71.6083
+  felt hunger (step-weighted)  BASE 0.0349  CALM 0.0334  TRY 0.0091  SAME 0.0235  FLOOR 0.0036
+  meals/1000 (mean of lives)   BASE 61.2776  CALM 64.6727  TRY 69.4375  SAME 82.6998  FLOOR 71.6083
+  lives survived out of 80:     BASE 66  CALM 65  TRY 79  SAME 76  FLOOR 80
+== ALL 5 LIVES: arm minus BASE, paired, mean [95%] ==
+  CALM  survival                      -0.0125 [-0.1750, +0.1375] includes 0  (seeds up 5, down 5, same 6)
+  CALM  felt hunger (mean of lives)   -0.0023 [-0.0578, +0.0580] includes 0  (seeds up 7, down 9, same 0)
+  CALM  meals/1000 (pooled)           +4.2597 [-8.9884, +17.2698] includes 0  (seeds up 8, down 8, same 0)
+  CALM  felt hunger (step-weighted)   -0.0015 [-0.0128, +0.0135] includes 0  (seeds up 4, down 12, same 0)
+  CALM  meals/1000 (mean of lives)    +3.3951 [-13.3116, +17.4279] includes 0  (seeds up 7, down 9, same 0)
+  TRY   survival                      +0.1625 [+0.0875, +0.2500] above 0  (seeds up 10, down 0, same 6)
+  TRY   felt hunger (mean of lives)   -0.0717 [-0.1072, -0.0409] below 0  (seeds up 0, down 16, same 0)
+  TRY   meals/1000 (pooled)           +0.3505 [-9.0092, +8.6405] includes 0  (seeds up 9, down 7, same 0)
+  TRY   felt hunger (step-weighted)   -0.0258 [-0.0312, -0.0207] below 0  (seeds up 0, down 16, same 0)
+  TRY   meals/1000 (mean of lives)    +8.1599 [-3.1662, +18.3884] includes 0  (seeds up 12, down 4, same 0)
+  SAME  survival                      +0.1250 [+0.0500, +0.2000] above 0  (seeds up 11, down 2, same 3)
+  SAME  felt hunger (mean of lives)   -0.0511 [-0.0753, -0.0273] below 0  (seeds up 2, down 14, same 0)
+  SAME  meals/1000 (pooled)           +15.1192 [+4.6642, +23.4272] above 0  (seeds up 14, down 2, same 0)
+  SAME  felt hunger (step-weighted)   -0.0114 [-0.0163, -0.0066] below 0  (seeds up 2, down 14, same 0)
+  SAME  meals/1000 (mean of lives)    +21.4222 [+9.7091, +30.5804] above 0  (seeds up 14, down 2, same 0)
+  FLOOR survival                      +0.1750 [+0.1000, +0.2500] above 0  (seeds up 11, down 0, same 5)
+  FLOOR felt hunger (mean of lives)   -0.0824 [-0.1167, -0.0520] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (pooled)           +1.8244 [-7.2238, +10.0323] includes 0  (seeds up 9, down 7, same 0)
+  FLOOR felt hunger (step-weighted)   -0.0313 [-0.0362, -0.0268] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (mean of lives)    +10.3308 [-0.4923, +20.0895] includes 0  (seeds up 12, down 4, same 0)
+
+== LIFE 1: levels (mean over 16 seeds) ==
+  survival                     BASE 0.8750  CALM 0.9375  TRY 1.0000  SAME 0.8750  FLOOR 1.0000
+  felt hunger (mean of lives)  BASE 0.0907  CALM 0.0288  TRY 0.0107  SAME 0.0907  FLOOR 0.0034
+  meals/1000 (pooled)          BASE 63.2917  CALM 81.7264  TRY 68.8333  SAME 63.2917  FLOOR 72.1042
+  felt hunger (step-weighted)  BASE 0.0907  CALM 0.0288  TRY 0.0107  SAME 0.0907  FLOOR 0.0034
+  meals/1000 (mean of lives)   BASE 63.2917  CALM 81.7264  TRY 68.8333  SAME 63.2917  FLOOR 72.1042
+  lives survived out of 16:     BASE 14  CALM 15  TRY 16  SAME 14  FLOOR 16
+== LIFE 1: arm minus BASE, paired, mean [95%] ==
+  CALM  survival                      +0.0625 [-0.1250, +0.2500] includes 0  (seeds up 2, down 1, same 13)
+  CALM  felt hunger (mean of lives)   -0.0619 [-0.1511, +0.0066] includes 0  (seeds up 5, down 11, same 0)
+  CALM  meals/1000 (pooled)           +18.4347 [-1.5056, +41.8542] includes 0  (seeds up 10, down 6, same 0)
+  CALM  felt hunger (step-weighted)   -0.0619 [-0.1511, +0.0066] includes 0  (seeds up 5, down 11, same 0)
+  CALM  meals/1000 (mean of lives)    +18.4347 [-1.5056, +41.8542] includes 0  (seeds up 10, down 6, same 0)
+  TRY   survival                      +0.1250 [+0.0000, +0.3125] includes 0  (seeds up 2, down 0, same 14)
+  TRY   felt hunger (mean of lives)   -0.0800 [-0.1652, -0.0194] below 0  (seeds up 2, down 14, same 0)
+  TRY   meals/1000 (pooled)           +5.5417 [-11.0844, +23.6458] includes 0  (seeds up 7, down 9, same 0)
+  TRY   felt hunger (step-weighted)   -0.0800 [-0.1652, -0.0194] below 0  (seeds up 2, down 14, same 0)
+  TRY   meals/1000 (mean of lives)    +5.5417 [-11.0844, +23.6458] includes 0  (seeds up 7, down 9, same 0)
+  SAME  survival                      +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0, same 16)
+  SAME  felt hunger (mean of lives)   +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0, same 16)
+  SAME  meals/1000 (pooled)           +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0, same 16)
+  SAME  felt hunger (step-weighted)   +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0, same 16)
+  SAME  meals/1000 (mean of lives)    +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0, same 16)
+  FLOOR survival                      +0.1250 [+0.0000, +0.3125] includes 0  (seeds up 2, down 0, same 14)
+  FLOOR felt hunger (mean of lives)   -0.0873 [-0.1720, -0.0270] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (pooled)           +8.8125 [-5.3339, +24.2719] includes 0  (seeds up 8, down 8, same 0)
+  FLOOR felt hunger (step-weighted)   -0.0873 [-0.1720, -0.0270] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (mean of lives)    +8.8125 [-5.3339, +24.2719] includes 0  (seeds up 8, down 8, same 0)
+
+== LIVES 2-5: levels (mean over 16 seeds) ==
+  survival                     BASE 0.8125  CALM 0.7812  TRY 0.9844  SAME 0.9688  FLOOR 1.0000
+  felt hunger (mean of lives)  BASE 0.0848  CALM 0.0974  TRY 0.0153  SAME 0.0209  FLOOR 0.0037
+  meals/1000 (pooled)          BASE 69.2899  CALM 69.9298  TRY 70.3964  SAME 88.0121  FLOOR 71.4844
+  felt hunger (step-weighted)  BASE 0.0330  CALM 0.0446  TRY 0.0088  SAME 0.0195  FLOOR 0.0037
+  meals/1000 (mean of lives)   BASE 60.7741  CALM 60.4092  TRY 69.5885  SAME 87.5518  FLOOR 71.4844
+  lives survived out of 64:     BASE 52  CALM 50  TRY 63  SAME 62  FLOOR 64
+== LIVES 2-5: arm minus BASE, paired, mean [95%] ==
+  CALM  survival                      -0.0312 [-0.2188, +0.1250] includes 0  (seeds up 6, down 5, same 5)
+  CALM  felt hunger (mean of lives)   +0.0126 [-0.0446, +0.0806] includes 0  (seeds up 7, down 9, same 0)
+  CALM  meals/1000 (pooled)           +0.6399 [-16.9278, +16.7758] includes 0  (seeds up 7, down 9, same 0)
+  CALM  felt hunger (step-weighted)   +0.0115 [-0.0091, +0.0448] includes 0  (seeds up 5, down 11, same 0)
+  CALM  meals/1000 (mean of lives)    -0.3648 [-19.1203, +13.7695] includes 0  (seeds up 8, down 8, same 0)
+  TRY   survival                      +0.1719 [+0.0938, +0.2344] above 0  (seeds up 10, down 0, same 6)
+  TRY   felt hunger (mean of lives)   -0.0696 [-0.0989, -0.0421] below 0  (seeds up 0, down 16, same 0)
+  TRY   meals/1000 (pooled)           +1.1065 [-10.4310, +10.8895] includes 0  (seeds up 9, down 7, same 0)
+  TRY   felt hunger (step-weighted)   -0.0242 [-0.0284, -0.0202] below 0  (seeds up 0, down 16, same 0)
+  TRY   meals/1000 (mean of lives)    +8.8145 [-4.6879, +20.3458] includes 0  (seeds up 11, down 5, same 0)
+  SAME  survival                      +0.1562 [+0.0625, +0.2500] above 0  (seeds up 11, down 2, same 3)
+  SAME  felt hunger (mean of lives)   -0.0639 [-0.0941, -0.0342] below 0  (seeds up 2, down 14, same 0)
+  SAME  meals/1000 (pooled)           +18.7222 [+5.4384, +29.4037] above 0  (seeds up 14, down 2, same 0)
+  SAME  felt hunger (step-weighted)   -0.0135 [-0.0199, -0.0076] below 0  (seeds up 2, down 14, same 0)
+  SAME  meals/1000 (mean of lives)    +26.7778 [+12.1364, +38.2255] above 0  (seeds up 14, down 2, same 0)
+  FLOOR survival                      +0.1875 [+0.1250, +0.2500] above 0  (seeds up 11, down 0, same 5)
+  FLOOR felt hunger (mean of lives)   -0.0812 [-0.1102, -0.0528] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (pooled)           +2.1945 [-8.7308, +11.6798] includes 0  (seeds up 11, down 5, same 0)
+  FLOOR felt hunger (step-weighted)   -0.0293 [-0.0337, -0.0252] below 0  (seeds up 0, down 16, same 0)
+  FLOOR meals/1000 (mean of lives)    +10.7103 [-2.0656, +21.4912] includes 0  (seeds up 12, down 4, same 0)
+
+== VERDICTS (plan's words; survival, all 5 lives) ==
+  CALM  survival 0.8125, interval [-0.1750, +0.1375]: does NOT explain part of the gap
+  TRY   survival 0.9875, interval [+0.0875, +0.2500]: CLOSES the gap (and explains part)
+  SAME  survival 0.9500, interval [+0.0500, +0.2000]: CLOSES the gap (and explains part)
+  FLOOR survival 1.0000, interval [+0.1000, +0.2500]: CLOSES the gap (and explains part)  [reference arm, not a probe]
+
+Per-seed survival (of 5 lives):
+  seed   400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415
+  BASE     4   5   5   4   4   5   3   4   2   4   5   4   5   4   4   4
+  CALM     4   5   4   5   4   4   5   3   5   4   3   5   1   5   4   4
+  TRY      5   5   5   5   5   5   5   5   5   5   5   5   5   5   4   5
+  SAME     5   4   5   5   5   5   4   5   4   5   4   5   5   5   5   5
+  FLOOR    5   5   5   5   5   5   5   5   5   5   5   5   5   5   5   5
+
+== NOT IN THE PLAN: SAME, life by life (mean over 16 seeds) ==
+  life 1: survival 0.8750  meals/1000 63.29  felt 0.0907   | BASE survival 0.8750  meals/1000 63.29
+  life 2: survival 0.8750  meals/1000 73.60  felt 0.0376   | BASE survival 0.7500  meals/1000 66.03
+  life 3: survival 1.0000  meals/1000 79.21  felt 0.0203   | BASE survival 0.7500  meals/1000 49.31
+  life 4: survival 1.0000  meals/1000 95.71  felt 0.0157   | BASE survival 0.7500  meals/1000 52.85
+  life 5: survival 1.0000  meals/1000 101.69  felt 0.0100   | BASE survival 1.0000  meals/1000 74.90
+
+== NOT IN THE PLAN: uniform random presses on SAME's own land (3 repeats per seed) ==
+  survival                    random 1.0000 | SAME lives 4-5 1.0000 | difference +0.0000 [+0.0000, +0.0000] includes 0  (seeds up 0, down 0)
+  felt hunger                 random 0.0034 | SAME lives 4-5 0.0129 | difference +0.0095 [+0.0056, +0.0141] above 0  (seeds up 16, down 0)
+  meals/1000 (pooled)         random 73.0833 | SAME lives 4-5 98.6979 | difference +25.6146 [+16.4756, +36.5037] above 0  (seeds up 15, down 1)
+  meals/1000 (mean of lives)  random 73.0833 | SAME lives 4-5 98.6979 | difference +25.6146 [+16.4756, +36.5037] above 0  (seeds up 15, down 1)
+  per seed, meals/1000 pooled (random | SAME lives 4-5):
+    400:  76.00 | 102.33
+    401:  70.33 |  73.33
+    402:  70.78 |  78.17
+    403:  73.33 |  74.67
+    404:  73.56 | 106.17
+    405:  81.11 | 167.33
+    406:  69.44 |  99.33
+    407:  80.22 | 117.33
+    408:  72.00 |  93.33
+    409:  80.89 |  78.83
+    410:  71.11 |  98.00
+    411:  65.00 |  77.67
+    412:  70.78 | 104.17
+    413:  69.56 |  88.17
+    414:  76.44 | 109.00
+    415:  68.78 | 111.33
+
+== NOT IN THE PLAN: forced presses ==
+  CALM: forced 0 of 202186 presses = 0.00000; mean over seeds 0.00000; per life min 0.0000, max 0.0000
+  TRY: forced 23585 of 237210 presses = 0.09943; mean over seeds 0.09946; per life min 0.0863, max 0.1381
+  SAME: forced 0 of 232259 presses = 0.00000; mean over seeds 0.00000; per life min 0.0000, max 0.0000
+  Presses by the button's job, counted from acts and roles (share of all presses):
+  CALM: feeder 0.3148, switch 0.3775, noise 0.0613, nothing 0.2463 (total 202186)
+  TRY: feeder 0.2906, switch 0.3824, noise 0.1008, nothing 0.2262 (total 237210)
+  SAME: feeder 0.2743, switch 0.4123, noise 0.0525, nothing 0.2609 (total 232259)

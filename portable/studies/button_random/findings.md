@@ -17,7 +17,8 @@ wild first guesses, is **not** shown to matter.
 | **SAME: the same buttons in all five lives** | **0.950** (0.88 / 0.97) | 0.035 | 84.9 | **+0.125 [+0.050, +0.200]** | explains part, closes it |
 | FLOOR: random presses | 1.000 | 0.004 | 71.6 | +0.175 [+0.100, +0.250] | |
 
-"Closes it" is the plan's rule for survival (at least 0.95). Felt hunger stays above random's in every Bob.
+"Closes it" is the plan's rule for survival (at least 0.95). Felt hunger stays above random's in every Bob, also in SAME's
+last two lives (0.013 against 0.003, 16 of 16 seeds), although he eats more often there.
 
 ## After the data
 - **With stable buttons he beats random.** SAME, lives 1 to 5: meals per 1,000 steps 63, 74, 79, 96, 102; survival 0.88,
@@ -48,4 +49,7 @@ TRY explains part 80% (yes), closes it 50% (yes); CALM explains part 50% (no); S
 
 ## Limits
 16 seeds; one world; TRY also changes what Bob sees and learns from, not only what he does; CALM's interval is wide, so a
-part of the gap in life 1 is not ruled out (life 1 survival +0.06 [-0.13, +0.25]). Not yet recomputed blind.
+part of the gap in life 1 is not ruled out (life 1 survival +0.06 [-0.13, +0.25]). SAME sits exactly on the plan's 0.95
+line (76 of 80 lives): one more death and it would read "explains part" only.
+
+**Blind recompute** (`recompute_blind.md`): every number and reading matches.
