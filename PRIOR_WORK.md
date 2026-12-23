@@ -47,6 +47,9 @@ from general knowledge; to read before citing in a paper).
   by surprise or reward still forget, kept evenly they do not); Rolnick et al. 2019 (1811.11682); Kessler et al. 2022 (2211.15944); Yang et al. 2024, WMAR (2401.16650); Alyahya et al. 2026, ARROW (2603.11395; half recent,
   half an even sample of the past, for the part that predicts); Rusu et al. 2016 (1606.04671); McClelland et al. 1995 (10.1037/0033-295X.102.3.419); Wilson & McNaughton 1994 (10.1126/science.8036517); Rasch & Born 2013
   (10.1152/physrev.00032.2012); van de Ven et al. 2020 (10.1038/s41467-020-17866-2).
+- **Own know-how per body, and memories that go stale** (23 Dec 2026, for `design/portable_brain/forgetting_cure_draft_v3.md`; DreamerV3: replay section read; the others: search summaries only, to read before the freeze): Kapturowski et al. 2019, *R2D2* (stored inner
+  states go stale; burn-in); Hafner et al. 2023, *DreamerV3* (arXiv 2301.04104; starts from stored inner states and writes the fresh ones back, which is our FRESH); Kessler et al. 2022, *OWL* (AAAI; arXiv 2106.02940; shared senses, a head per task); Wolczyk et al. 2021,
+  *Continual World* (arXiv 2105.10919).
 - **Thousand Brains Project / Monty** (Hawkins and colleagues; Numenta's research arm, a non-profit since early 2025;
   open source). Learning by moving sensors, each learning unit with its own map (reference frame) of an object, units
   voting; new objects learned without overwriting old ones. **What Bob takes** (roadmap, 17 Dec 2026): separate small
@@ -95,6 +98,11 @@ from general knowledge; to read before citing in a paper).
 - **Cognitive maps:** Tolman 1948, *Psychological Review*, 10.1037/h0061626 (DOI checked).
 - Agents that learn to navigate from first-person views: Mirowski et al. 2017 (ICLR; no DOI). To check.
 - *Flatland* (Abbott 1884) for how a 2D being sees.
+- **Two senses together, eyes + nose** (23 Dec 2026, for `design/portable_brain/eyes_nose_draft_v1.md`, which says how much of each was read). Animals (PubMed): Newman & Hartline 1981 (10.1126/science.7256281; snake cells that join eyes and
+  heat sense); Meredith & Stein 1983 (10.1126/science.6867718) and 1986 (10.1152/jn.1986.56.3.640; joining helps most when each sense alone is weak); Schwenk 1994 (10.1126/science.263.5153.1573; why snakes have forked tongues);
+  Ernst & Banks 2002 (10.1038/415429a); Collett et al. 2025 (10.1016/j.cub.2024.12.034; ants, smell and sight); Srinivasan, Laughlin & Dubs 1982 (10.1098/rspb.1982.0085) and Carandini & Heeger 2011 (10.1038/nrn3136): nerves
+  turn quiet signals up. Machines: Wang, Tran & Feiszli 2020 (arXiv 1905.12681; more senses often lose to one) and Wu et al. 2022 (arXiv 2202.05306; greedy learning from the easier sense); Singh et al. 2023 (10.1038/s42256-022-00599-w; plumes);
+  Andrychowicz et al. 2020 (arXiv 2006.05990; always normalize what the agent senses); Kim et al. 2024 (arXiv 2410.09972; learning to redraw everything misses what is small but matters).
 
 ## 9. Worlds like ACL
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.

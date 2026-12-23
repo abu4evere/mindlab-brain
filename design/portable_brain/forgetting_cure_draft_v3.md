@@ -75,7 +75,8 @@ Two reasons: Bobs differ very much from each other, and the average itself is a 
 ## Prior work, added to v1's list
 In brackets: how much I read.
 - **Kapturowski et al. 2019**, R2D2: stored inner states go stale ("recurrent state staleness"); walking through some moments first ("burn-in") helps in part. [search summary] That is RUN.
-- **Hafner et al. 2023**, DreamerV3 (arXiv 2301.04104): evenly drawn replay, and "storing and updating latent states" in the store. [search summary; the exact way must be read before the freeze] **So FRESH is very likely not new either.**
+- **Hafner et al. 2023**, DreamerV3 (arXiv 2301.04104): evenly drawn replay; inner states are stored while the agent acts, replay starts from them, and the fresh ones are written back into the store. [the replay section, read for me] **So FRESH is not new; it is
+  their way, in a much smaller brain.** They do not test it alone there, as far as that section says.
 - **Kessler et al. 2022**, OWL (AAAI, arXiv 2106.02940): shared senses, a separate head for every task, because one head cannot serve tasks that want different things. [search summary] Close to OWN.
 - **Wolczyk et al. 2021**, Continual World (arXiv 2105.10919): separate heads alone still forget a lot when the shared part is simply trained on. [search summary] Fits our look 2.
 - What would be ours: the parts together in one very small brain that moves between bodies, tested from birth, and the look inside that says why.
