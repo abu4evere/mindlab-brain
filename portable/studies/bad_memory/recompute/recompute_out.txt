@@ -1,0 +1,111 @@
+1. DATA CHECK
+  files: {'twin': 96, 'home': 96, 'away': 96, 'open': 96, 'newborn': 96, 'random': 96} | exactly the expected names: True
+  school rows identical in twin/home/away/open (all 14 columns), seeds that differ: none | distinct schools: 96 of 96
+  first moment of every exam and normal life the same in all six arms (what the raw rows can show of 'same boards'), seeds that differ: none
+  width of the OPEN board: {40: 96}
+  long time home: steps 15002-15559, lives per Bob 35-278 (mean 94.3)
+  long time away: steps 15000-16860, lives per Bob 5-9 (mean 6.0)
+  long time open: steps 15002-15591, lives per Bob 27-143 (mean 44.5)
+  problems found file by file: 0
+
+2. WALL RISK IN THE EXAM (boards 3-22; crash = wall crash with a safe move left)
+  arm       crashes  chances  per 1,000       95% (extra) | all wall crashes, no safe move needed | with all 22 boards | only steps with exactly one wall move
+  TWIN          551    28546      19.30   [  13.5,   27.6] | 561 -> 19.65 | 19.28 | 435/27343 -> 15.91
+  HOME          550    44529      12.35   [   8.9,   17.5] | 554 -> 12.44 | 12.40 | 481/42496 -> 11.32
+  AWAY          894    14802      60.40   [  43.6,   84.6] | 897 -> 60.60 | 59.80 | 701/13876 -> 50.52
+  OPEN          939    23623      39.75   [  31.2,   50.3] | 945 -> 40.00 | 39.76 | 644/22423 -> 28.72
+  NEWBORN      1038     4765     217.84   [ 156.8,  315.8] | 1038 -> 217.84 | 210.36 | 944/4566 -> 206.75
+  RANDOM       1875     5426     345.56   [ 334.0,  357.7] | 1876 -> 345.74 | 346.04 | 1702/5154 -> 330.23
+
+3. EXAM WALL RISK MINUS TWIN (paired over Bobs, 10,000 draws, default_rng(0), 97.5% percentile interval; limit 28)
+  HOME  -6.95 [-16.16, +0.35]  -> HE REMEMBERS   (the plan defines the word only for AWAY and OPEN)
+        95%: [-14.74, -0.53]; mean of the draws -7.09
+        other reading, all wall crashes: -7.21 [-16.39, +0.01] -> HE REMEMBERS
+        other reading, exactly one wall move: -4.59 [-13.17, +2.22] -> HE REMEMBERS
+        other reading, mean of each Bob's own risk (95 Bobs with chances in both arms): -15.04 [-35.46, +3.29] -> HE REMEMBERS
+        share of the draws at 28 or more (extra): 0.0%
+        other random draws (rng 1-5): low end -16.28..-16.01, high end +0.33..+0.59
+        Bobs with a higher / equal / lower risk than their own twin (extra): 42 / 8 / 46
+  AWAY  +41.10 [+21.27, +68.60]  -> HE FORGETS
+        95%: [+23.19, +64.43]; mean of the draws +42.06
+        other reading, all wall crashes: +40.95 [+21.10, +68.51] -> HE FORGETS
+        other reading, exactly one wall move: +34.61 [+17.62, +59.02] -> HE FORGETS
+        other reading, mean of each Bob's own risk (92 Bobs with chances in both arms): +117.77 [+61.85, +181.71] -> HE FORGETS
+        share of the draws at 28 or more (extra): 91.4%
+        other random draws (rng 1-5): low end +20.81..+21.24, high end +67.33..+68.60
+        Bobs with a higher / equal / lower risk than their own twin (extra): 64 / 8 / 24
+  OPEN  +20.45 [+6.78, +34.00]  -> IT FADES A LITTLE
+        95%: [+8.65, +32.10]; mean of the draws +20.33
+        other reading, all wall crashes: +20.35 [+6.74, +33.92] -> IT FADES A LITTLE
+        other reading, exactly one wall move: +12.81 [+1.33, +24.06] -> IT FADES A LITTLE
+        other reading, mean of each Bob's own risk (95 Bobs with chances in both arms): +37.88 [+6.58, +72.43] -> HE FORGETS
+        share of the draws at 28 or more (extra): 9.5%
+        other random draws (rng 1-5): low end +6.75..+7.51, high end +33.73..+34.34
+        Bobs with a higher / equal / lower risk than their own twin (extra): 55 / 4 / 37
+
+4. THE NEXT CHECK: wall risk in the first 5 normal lives
+  TWIN       182    8056    22.59   (all 10 lives: 22.25)
+  HOME       183   10738    17.04   (all 10 lives: 17.30)
+  AWAY       230    5014    45.87   (all 10 lives: 38.07)
+  OPEN       259    7676    33.74   (all 10 lives: 31.05)
+  NEWBORN    307    2752   111.56   (all 10 lives: 80.44)
+  RANDOM     472    1352   349.11   (all 10 lives: 352.74)
+  HOME  minus TWIN 95%: -5.55 [-12.27, +0.34] -> no cost shown   (all wall crashes: -5.52 [-12.31, +0.42])
+  AWAY  minus TWIN 95%: +23.28 [+13.31, +34.69] -> costs him   (all wall crashes: +23.03 [+13.08, +34.39])
+  OPEN  minus TWIN 95%: +11.15 [+3.35, +19.87] -> costs him   (all wall crashes: +11.29 [+3.47, +20.07])
+
+5. AGAINST HOME, exam wall risk, 95%
+  AWAY  minus HOME: +48.05 [+29.55, +72.94] -> above HOME   (all wall crashes: +48.16 [+29.65, +73.05])
+  OPEN  minus HOME: +27.40 [+18.07, +37.81] -> above HOME   (all wall crashes: +27.56 [+18.11, +38.00])
+
+6. APPLES AND STARVING IN THE EXAM (20 lives per Bob)
+  TWIN     apples per life   4.61 | starved  25.9% | steps per life  172.4 | ends {'self': 828, 'starved': 497, 'survived': 34, 'wall': 561}
+  HOME     apples per life   6.12 | starved  25.4% | steps per life  240.3 | ends {'self': 762, 'starved': 488, 'survived': 116, 'wall': 554}
+  AWAY     apples per life   1.13 | starved  35.6% | steps per life  100.0 | ends {'self': 338, 'starved': 683, 'survived': 2, 'wall': 897}
+  OPEN     apples per life   3.38 | starved  17.7% | steps per life  146.2 | ends {'self': 625, 'starved': 339, 'survived': 11, 'wall': 945}
+  NEWBORN  apples per life   0.28 | starved  43.2% | steps per life   88.3 | ends {'self': 52, 'starved': 829, 'survived': 1, 'wall': 1038}
+  RANDOM   apples per life   0.33 | starved   0.0% | steps per life   20.3 | ends {'self': 44, 'wall': 1876}
+  HOME  minus TWIN 95%: apples +1.51 [+0.28, +2.66] | starving, points -0.47 [-7.76, +6.77] | 'more afraid': no
+  AWAY  minus TWIN 95%: apples -3.48 [-4.53, -2.61] | starving, points +9.69 [+0.42, +19.11] | 'more afraid': no
+  OPEN  minus TWIN 95%: apples -1.23 [-2.34, -0.22] | starving, points -8.23 [-15.42, -1.15] | 'more afraid': no
+
+7. KNEW AND DID IT ANYWAY: exam wall crashes with a safe move left; expected / true jump (true jump = 1 - need before)
+  TWIN     over 3/4: 283/551 = 51.4%  (extra, 95% over Bobs [41.0, 61.4]; draws above 50%: 59.3%) | under 1/4: 76/551 = 13.8% | between: 34.8% | median share 0.77 -> MOSTLY SAW IT AND CHOSE IT
+  HOME     over 3/4: 368/550 = 66.9%  (extra, 95% over Bobs [57.9, 75.3]; draws above 50%: 99.9%) | under 1/4: 14/550 = 2.5% | between: 30.5% | median share 1.02 -> MOSTLY SAW IT AND CHOSE IT
+  AWAY     over 3/4: 439/894 = 49.1%  (extra, 95% over Bobs [39.4, 59.0]; draws above 50%: 42.9%) | under 1/4: 188/894 = 21.0% | between: 29.9% | median share 0.73 -> not mostly
+  OPEN     over 3/4: 482/939 = 51.3%  (extra, 95% over Bobs [43.3, 59.3]; draws above 50%: 62.8%) | under 1/4: 79/939 = 8.4% | between: 40.3% | median share 0.76 -> MOSTLY SAW IT AND CHOSE IT
+  NEWBORN  over 3/4: 208/1038 = 20.0%  (extra, 95% over Bobs [11.3, 29.4]; draws above 50%: 0.0%) | under 1/4: 731/1038 = 70.4% | between: 9.5% | median share -0.03 -> not mostly
+  how many Bobs give half of the arm's crashes (extra): {'twin': 17, 'home': 17, 'away': 24, 'open': 25, 'newborn': 26, 'random': 47}
+  how close AWAY and OPEN are to one half, under other readings:
+    TWIN  needs 276 of 551 for 'more than half', has 283 | all 22 boards 314/610 = 51.5% | crashes with no safe move too 287/561 = 51.2% | only true jumps of 0.25 or more 178/445 = 40.0% | leaving one Bob out 49.7-53.1%, over 50% for 93 of 96 | mean of each Bob's own share 54.5% (74 Bobs)
+    AWAY  needs 448 of 894 for 'more than half', has 439 | all 22 boards 489/988 = 49.5% | crashes with no safe move too 440/897 = 49.1% | only true jumps of 0.25 or more 370/816 = 45.3% | leaving one Bob out 47.9-50.2%, over 50% for 6 of 96 | mean of each Bob's own share 50.1% (79 Bobs)
+    OPEN  needs 470 of 939 for 'more than half', has 482 | all 22 boards 532/1033 = 51.5% | crashes with no safe move too 484/945 = 51.2% | only true jumps of 0.25 or more 361/810 = 44.6% | leaving one Bob out 50.3-52.4%, over 50% for 96 of 96 | mean of each Bob's own share 53.2% (84 Bobs)
+  the same crashes as risk per 1,000 chances (extra): over 3/4 | between | under 1/4
+    TWIN    9.9 | 6.7 | 2.7
+    HOME    8.3 | 3.8 | 0.3
+    AWAY    29.7 | 18.0 | 12.7   minus TWIN 95%: +19.7 [+9.0, +34.4] | +11.3 [+4.0, +20.2] | +10.0 [+4.9, +17.2]
+    OPEN    20.4 | 16.0 | 3.3   minus TWIN 95%: +10.5 [+3.2, +18.0] | +9.3 [+4.3, +14.3] | +0.7 [-1.6, +3.1]
+    NEWBORN 43.7 | 20.8 | 153.4
+
+8. THE PLAN'S RULE FOR PART 2 (forgets, and it costs him, and he did not mostly see it and choose it)
+  AWAY  answer: HE FORGETS | costs him in normal life: True | mostly saw it and chose it: False -> part 2 may be drafted: YES | may say the good time did it: yes
+  OPEN  answer: IT FADES A LITTLE | costs him in normal life: True | mostly saw it and chose it: True -> part 2 may be drafted: NO | may say the good time did it: yes
+
+9. EXTRA, NOT IN THE PLAN
+  own-body risk in the exam (bites with a safe move left / chances; the plan counts it beside the wall risk):
+  TWIN       769   15155    50.74 | all bites 828 -> 54.64
+  HOME       696   20080    34.66 | all bites 762 -> 37.95 | minus TWIN 95% -16.08 [-33.07, -0.53]
+  AWAY       335    3053   109.73 | all bites 338 -> 110.71 | minus TWIN 95% +58.99 [+27.83, +106.87]
+  OPEN       591   12203    48.43 | all bites 625 -> 51.22 | minus TWIN 95% -2.31 [-22.62, +18.99]
+  NEWBORN     52     336   154.76 | all bites 52 -> 154.76 | minus TWIN 95% +104.02 [+4.80, +657.08]
+  RANDOM      43     143   300.70 | all bites 44 -> 307.69 | minus TWIN 95% +249.96 [+171.78, +335.92]
+  exam wall risk AWAY minus NEWBORN 95%: -157.44 [-257.30, -90.21]
+  exam wall risk TWIN minus NEWBORN 95%: -198.54 [-296.40, -136.18]
+  exam wall risk OPEN minus NEWBORN 95%: -178.09 [-275.31, -116.71]
+  exam wall risk AWAY minus RANDOM 95%: -285.16 [-304.98, -259.67]
+  exam wall risk NEWBORN minus RANDOM 95%: -127.72 [-186.95, -31.94]
+  the exam move is the one with the best plan score without curiosity (a check that curiosity was off): {'twin': '100.00%', 'home': '100.00%', 'away': '100.00%', 'open': '100.00%', 'newborn': '100.00%'}
+  wall contact, school lives 21-40 -> the long time, per 1,000 steps: crashes; steps with a wall next to the head
+    HOME  crashes 2.83 -> 2.51 (ratio 0.89); beside a wall 103 -> 96; crashes per Bob in the long time 38.1
+    OPEN  crashes 2.83 -> 0.28 (ratio 0.10); beside a wall 103 -> 7; crashes per Bob in the long time 4.2
+  Bobs with no wall chance at all in the 20 exam boards: {'twin': 1, 'home': 0, 'away': 3, 'open': 0, 'newborn': 21, 'random': 0}
