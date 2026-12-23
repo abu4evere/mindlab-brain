@@ -114,7 +114,7 @@ def test_bad_settings_raise():
             lp(**kw)
 
 
-def test_whole_brain_runs_and_off_is_bit_identical_to_the_default():
+def test_whole_brain_runs_off_ignores_the_new_settings_and_the_default_is_stale_300():
     def life(cfg):
         ag, body, out = Agent(cfg, np.random.default_rng(5)), ButtonWorld(), []
         ag.attach(body)
@@ -126,7 +126,8 @@ def test_whole_brain_runs_and_off_is_bit_identical_to_the_default():
             out.append((a, ag.last_err_m, ag.last_lp_sig))
             obs = nxt
         return out
-    base = life(Config())
+    base = life(dataclasses.replace(Config(), lp_wake="off"))
     assert base == life(dataclasses.replace(Config(), lp_wake="off", lp_stale_t=7, lp_alarm_q=1.0))
     for w in ("stale", "surprise"):
         assert len(life(dataclasses.replace(Config(), lp_wake=w))) == 200
+    assert life(Config()) == life(dataclasses.replace(Config(), lp_wake="stale", lp_stale_t=300))  # adopted 23 Dec 2026

@@ -407,9 +407,9 @@ def test_bonus_untried_is_max_felt():
     `observe` has returned so far for any key in this body -- the felt
     pull toward an action never tried here, per design section 14 item 4
     ("as interesting as the strongest progress he has felt in this body
-    so far")."""
+    so far"). With `lp_wake="off"`: "stale", the default since 23 Dec 2026, also lets a visited key pull (test_wake.py)."""
 
-    cfg = Config()
+    cfg = dataclasses.replace(Config(), lp_wake="off")
     rng = np.random.default_rng(0)
     lp = LearningProgress(cfg, n_actions=2, rng=rng)
 
