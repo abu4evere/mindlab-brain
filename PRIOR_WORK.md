@@ -68,6 +68,12 @@ from general knowledge; to read before citing in a paper).
 - **Intrinsic motivation** (Oudeyer & Kaplan 2007, *Frontiers in Neurorobotics*, 10.3389/neuro.12.006.2007, DOI
   checked): learning progress as curiosity; the council suggested it twice for Bob.
 
+- **Curiosity in a world that changes** (22 Dec 2026, for `design/portable_brain/curiosity_wake_draft_v1.md`, which says how much
+  of each was read): Sutton 1990, *Integrated Modeling and Control Based on Reinforcement Learning* (NIPS 3: Dyna-Q+, long-untried
+  actions pull again); Lopes et al. 2012 (NIPS 25); Colas et al. 2019, *CURIOUS* (arXiv 1810.06284); Steinparz et al. 2022
+  (arXiv 2207.05742); Chartouny et al. 2025 (10.1111/ejn.16635); Collins & Koechlin 2012 (PMC3313946); Gerogiannis et al.
+  2026, *DARLING* (arXiv 2604.16684).
+
 ## 7. Emotions (the new research line)
 - **Survey:** Moerland, Broekens & Jonker, *Emotion in reinforcement learning agents and robots: a survey*, *Machine
   Learning* (online 2017), 10.1007/s10994-017-5666-0 (DOI checked). Read first: what has been tried and failed.

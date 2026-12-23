@@ -1,0 +1,71 @@
+== v11-real, window 20
+  z>2: alarm within 150 steps of a change 118/128, median step 4.0; in lives he then lost 24/29; false-looking alarms per 1,000 settled steps 3.38
+  z>3: alarm within 150 steps of a change 110/128, median step 6.0; in lives he then lost 22/29; false-looking alarms per 1,000 settled steps 2.09
+  z>4: alarm within 150 steps of a change 96/128, median step 8.5; in lives he then lost 20/29; false-looking alarms per 1,000 settled steps 1.17
+  z>5: alarm within 150 steps of a change 81/128, median step 11.0; in lives he then lost 16/29; false-looking alarms per 1,000 settled steps 0.69
+  z>6: alarm within 150 steps of a change 73/128, median step 12.0; in lives he then lost 12/29; false-looking alarms per 1,000 settled steps 0.39
+  z>8: alarm within 150 steps of a change 50/128, median step 16.5; in lives he then lost 11/29; false-looking alarms per 1,000 settled steps 0.14
+  strongest progress felt before lives 2-5 (mean, min): [7.02 8.08 8.48 8.82] [0.   4.37 5.66 6.11]
+  first 210 steps of lives 2-5: situations visited 4.9, situation-button pairs tried 16.3
+  lost lives: 33 life 1: 4 median step 300.0
+== v11-sham, window 20
+  z>2: alarm within 150 steps of a change 119/128, median step 18.0; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 2.92
+  z>3: alarm within 150 steps of a change 107/128, median step 27.0; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 0.79
+  z>4: alarm within 150 steps of a change 86/128, median step 39.0; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 0.17
+  z>5: alarm within 150 steps of a change 54/128, median step 36.5; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 0.04
+  z>6: alarm within 150 steps of a change 32/128, median step 42.0; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 0.02
+  z>8: alarm within 150 steps of a change 8/128, median step 50.5; in lives he then lost 0/0; false-looking alarms per 1,000 settled steps 0.00
+  strongest progress felt before lives 2-5 (mean, min): [3.5  3.51 3.51 3.51] [1.87 1.87 1.94 1.94]
+  first 210 steps of lives 2-5: situations visited 7.0, situation-button pairs tried 31.9
+  lost lives: 0 life 1: 0 median step None
+
+pairs with 40 visits or more in the first 210 steps: mean 1.37 per life, none in 10% of lives; his most used pair takes 44% of the steps
+lost lives (seed, life, steps, first alarm, alarms 210-60 steps before death, buttons used in the last 100 presses, share of the most used):
+   (400, 2, 210, 21, 31, 5, 0.44)
+   (403, 2, 1651, 1185, 0, 1, 1.0)
+   (404, 3, 437, 1, 2, 4, 0.79)
+   (406, 3, 210, None, 0, 1, 1.0)
+   (407, 4, 210, 8, 58, 3, 0.82)
+   (408, 2, 210, None, 0, 4, 0.96)
+   (408, 4, 375, 1, 0, 3, 0.78)
+   (409, 3, 1635, 738, 22, 3, 0.69)
+   (411, 4, 210, 25, 56, 5, 0.47)
+   (413, 2, 2114, 10, 0, 3, 0.89)
+   (414, 3, 300, 200, 1, 5, 0.46)
+   (415, 4, 210, 9, 79, 5, 0.37)
+   (417, 2, 210, 9, 49, 4, 0.38)
+   (417, 5, 2887, 5, 0, 1, 1.0)
+   (418, 2, 494, 7, 0, 4, 0.53)
+   (418, 4, 300, 28, 11, 5, 0.31)
+   (420, 4, 210, 10, 89, 5, 0.3)
+   (421, 4, 210, 133, 13, 5, 0.51)
+   (421, 5, 210, 141, 3, 5, 0.5)
+   (423, 3, 300, 1, 23, 4, 0.45)
+   (424, 2, 300, 170, 25, 5, 0.48)
+   (425, 3, 2175, 1, 0, 2, 0.69)
+   (427, 5, 300, 179, 19, 5, 0.39)
+   (428, 3, 317, 1, 0, 4, 0.39)
+   (428, 5, 1705, 26, 0, 1, 1.0)
+   (430, 2, 390, 6, 0, 3, 0.51)
+   (430, 3, 210, 11, 14, 5, 0.43)
+   (430, 5, 305, 2, 26, 5, 0.61)
+   (431, 3, 210, 8, 7, 3, 0.37)
+no alarm at all: 2 | no alarm in the 210-60 steps before death: 11 of 29
+
+life 1 identical in both: True
+z>2 new jobs: alarm in steps 21-150 of lives 2-3 in 75% of 28, median step 21.0; alarms per 1,000 settled steps 3.42
+z>2 same jobs: alarm in steps 21-150 of lives 2-3 in 54% of 28, median step 21.0; alarms per 1,000 settled steps 3.68
+z>3 new jobs: alarm in steps 21-150 of lives 2-3 in 68% of 28, median step 21.0; alarms per 1,000 settled steps 2.18
+z>3 same jobs: alarm in steps 21-150 of lives 2-3 in 43% of 28, median step 22.0; alarms per 1,000 settled steps 2.42
+z>4 new jobs: alarm in steps 21-150 of lives 2-3 in 64% of 28, median step 22.0; alarms per 1,000 settled steps 1.30
+z>4 same jobs: alarm in steps 21-150 of lives 2-3 in 29% of 28, median step 21.0; alarms per 1,000 settled steps 1.56
+z>5 new jobs: alarm in steps 21-150 of lives 2-3 in 54% of 28, median step 22.0; alarms per 1,000 settled steps 0.80
+z>5 same jobs: alarm in steps 21-150 of lives 2-3 in 18% of 28, median step 21.0; alarms per 1,000 settled steps 0.77
+
+202 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 7.262, 7.262, 7.262, 7.262] pairs tried 19 of 24, steps 3191 79 s
+203 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 4.652, 6.647, 6.647, 6.647] pairs tried 20 of 24, steps 3878 94 s
+205 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 0.0, 3.287, 3.287, 4.308] pairs tried 19 of 24, steps 5539 128 s
+201 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 2.072, 2.072, 3.838, 3.838] pairs tried 17 of 24, steps 5604 131 s
+204 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 4.277, 4.277, 4.277, 4.277] pairs tried 24 of 24, steps 5693 131 s
+206 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 3.835, 3.835, 4.15, 4.15] pairs tried 17 of 24, steps 5803 134 s
+200 match True strongest felt after life 1, 5, 10, 20, 40: [0.0, 7.465, 7.465, 7.465, 7.465] pairs tried 21 of 24, steps 7229 147 s
