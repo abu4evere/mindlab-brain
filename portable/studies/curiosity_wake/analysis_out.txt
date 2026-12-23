@@ -1,0 +1,73 @@
+RULES
+  stale1000  1 new jobs, survival lives 2-5             +0.070 [+0.010, +0.130]  needs > +0.00: PASS
+  stale1000  2a same jobs, meals lives 3-5 (relative)   -0.011 [-0.082, +0.063]  needs > -0.15: PASS
+  stale1000  2b same jobs, survival lives 3-5           -0.010 [-0.059, +0.035]  needs > -0.05: FAIL
+  stale1000  3 Snake, apples lives 21-40 (relative)     -0.051 [-0.133, +0.038]  needs > -0.25: PASS
+  stale300   1 new jobs, survival lives 2-5             +0.159 [+0.107, +0.216]  needs > +0.00: PASS
+  stale300   2a same jobs, meals lives 3-5 (relative)   +0.087 [+0.020, +0.161]  needs > -0.15: PASS
+  stale300   2b same jobs, survival lives 3-5           +0.049 [+0.021, +0.080]  needs > -0.05: PASS
+  stale300   3 Snake, apples lives 21-40 (relative)     +0.049 [-0.059, +0.175]  needs > -0.25: PASS
+  surprise   1 new jobs, survival lives 2-5             +0.094 [+0.034, +0.156]  needs > +0.00: PASS
+  surprise   2a same jobs, meals lives 3-5 (relative)   +0.020 [-0.048, +0.092]  needs > -0.15: PASS
+  surprise   2b same jobs, survival lives 3-5           -0.014 [-0.059, +0.031]  needs > -0.05: FAIL
+  surprise   3 Snake, apples lives 21-40 (relative)     -0.159 [-0.244, -0.063]  needs > -0.25: PASS
+  stale1000  minus its sham, survival lives 2-5: +0.055 [+0.010, +0.099]
+  stale300   minus its sham, survival lives 2-5: +0.023 [+0.003, +0.044]
+  surprise   minus its sham, survival lives 2-5: -0.029 [-0.068, +0.008]
+-> stale300 passes all rules and beats its sham: adopted
+
+LEVELS (mean over seeds)
+  new   today           survival lives 2-5 0.810 [0.766, 0.852] | life 1 0.854 | meals per 1,000 steps  66.8 | felt hunger 0.092 | first meal, median step 28, none in 11.7%
+  new   stale1000       survival lives 2-5 0.880 [0.846, 0.914] | life 1 0.854 | meals per 1,000 steps  65.1 | felt hunger 0.071 | first meal, median step 26, none in 9.4%
+  new   stale300        survival lives 2-5 0.969 [0.951, 0.984] | life 1 0.917 | meals per 1,000 steps  65.2 | felt hunger 0.028 | first meal, median step 22, none in 2.9%
+  new   surprise        survival lives 2-5 0.904 [0.872, 0.930] | life 1 0.833 | meals per 1,000 steps  62.7 | felt hunger 0.045 | first meal, median step 12, none in 2.3%
+  new   stale1000_sham  survival lives 2-5 0.826 [0.784, 0.867] | life 1 0.854 | meals per 1,000 steps  63.4 | felt hunger 0.086 | first meal, median step 26, none in 11.2%
+  new   stale300_sham   survival lives 2-5 0.945 [0.924, 0.964] | life 1 0.896 | meals per 1,000 steps  67.9 | felt hunger 0.037 | first meal, median step 24, none in 5.2%
+  new   surprise_sham   survival lives 2-5 0.932 [0.909, 0.956] | life 1 0.865 | meals per 1,000 steps  65.0 | felt hunger 0.039 | first meal, median step 15, none in 3.4%
+  new   random          survival lives 2-5 1.000 [1.000, 1.000] | life 1 1.000 | meals per 1,000 steps  71.7 | felt hunger 0.004 | first meal, median step 11, none in 0.0%
+  same  today           survival lives 3-5 0.951 [0.920, 0.979] | life 1 0.854 | meals per 1,000 steps  83.6 | felt hunger 0.026 | first meal, median step 3, none in 1.0%
+  same  stale1000       survival lives 3-5 0.941 [0.903, 0.972] | life 1 0.854 | meals per 1,000 steps  82.7 | felt hunger 0.023 | first meal, median step 3, none in 1.0%
+  same  stale300        survival lives 3-5 1.000 [1.000, 1.000] | life 1 0.917 | meals per 1,000 steps  90.9 | felt hunger 0.007 | first meal, median step 4, none in 0.5%
+  same  surprise        survival lives 3-5 0.938 [0.903, 0.969] | life 1 0.833 | meals per 1,000 steps  85.3 | felt hunger 0.025 | first meal, median step 3, none in 0.5%
+  same  random          survival lives 3-5 1.000 [1.000, 1.000] | life 1 1.000 | meals per 1,000 steps  71.6 | felt hunger 0.004 | first meal, median step 10, none in 0.0%
+  snake today           apples per life, lives 21-40  4.27 | lives 1-20  1.95 | lives ending at a wall 40.7% | ['self', 'starved', 'survived', 'wall']
+  snake stale1000       apples per life, lives 21-40  4.05 | lives 1-20  1.86 | lives ending at a wall 41.1% | ['self', 'starved', 'survived', 'wall']
+  snake stale300        apples per life, lives 21-40  4.48 | lives 1-20  1.89 | lives ending at a wall 44.4% | ['self', 'starved', 'survived', 'wall']
+  snake surprise        apples per life, lives 21-40  3.59 | lives 1-20  1.80 | lives ending at a wall 43.5% | ['self', 'starved', 'survived', 'wall']
+  snake random          apples per life, lives 21-40  0.34 | lives 1-20  0.35 | lives ending at a wall 97.4% | ['self', 'wall']
+
+WHAT THE RULES DID (lives 2-5)
+  new   stale1000       choices changed 2.4% | alarms per 1,000 steps 0.00 | changed choices that press the new food button 15.0%
+  new   stale300        choices changed 9.6% | alarms per 1,000 steps 0.00 | changed choices that press the new food button 16.9%
+  new   surprise        choices changed 3.5% | alarms per 1,000 steps 3.30 | changed choices that press the new food button 18.6%
+  new   stale1000_sham  choices changed 11.0% | alarms per 1,000 steps 0.00 | changed choices that press the new food button 26.9%
+  new   stale300_sham   choices changed 24.1% | alarms per 1,000 steps 0.00 | changed choices that press the new food button 23.9%
+  new   surprise_sham   choices changed 3.8% | alarms per 1,000 steps 3.33 | changed choices that press the new food button 17.5%
+  same  stale1000       choices changed 2.7% | alarms per 1,000 steps 0.00
+  same  stale300        choices changed 10.4% | alarms per 1,000 steps 0.00
+  same  surprise        choices changed 2.5% | alarms per 1,000 steps 2.33
+  snake stale1000       choices changed 0.1% | alarms per 1,000 steps 0.00
+  snake stale300        choices changed 0.5% | alarms per 1,000 steps 0.00
+  snake surprise        choices changed 1.7% | alarms per 1,000 steps 5.29
+
+RELEARNED, OR ONLY MORE RANDOM? (new jobs: his own scores put the new food button first, food lamp on)
+  today           steps 21-210 15.2% (n 96) | steps 1,501-3,000 23.1% (n 96)
+  stale1000       steps 21-210 14.6% (n 96) | steps 1,501-3,000 21.4% (n 96)
+  stale300        steps 21-210 16.2% (n 96) | steps 1,501-3,000 19.5% (n 96)
+  surprise        steps 21-210 17.3% (n 96) | steps 1,501-3,000 20.9% (n 96)
+  stale1000_sham  steps 21-210 14.9% (n 96) | steps 1,501-3,000 21.7% (n 96)
+  stale300_sham   steps 21-210 18.2% (n 96) | steps 1,501-3,000 22.5% (n 96)
+  surprise_sham   steps 21-210 17.2% (n 96) | steps 1,501-3,000 21.1% (n 96)
+
+ONE-BUTTON RUTS (new jobs, lives 2-5 he lost: one button at least 96 times in the last 100)
+  today           lost lives 73, in a rut 7
+  stale1000       lost lives 46, in a rut 4
+  stale300        lost lives 12, in a rut 0
+  surprise        lost lives 37, in a rut 5
+  stale1000_sham  lost lives 67, in a rut 10
+  stale300_sham   lost lives 21, in a rut 0
+  surprise_sham   lost lives 26, in a rut 3
+
+WOKEN BY OLD AGES (new jobs, steps 1-210 of lives 2-5)
+  stale1000: 772 of 1612 changed choices were on a button last tried there before this life
+  stale300: 2546 of 7049 changed choices were on a button last tried there before this life

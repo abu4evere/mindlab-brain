@@ -1,0 +1,184 @@
+
+== A. completeness
+files in folder 1968 | expected 1968 | missing 0 | extra 0
+problems (count): {'dead with 3000 steps (lives)': 0, 'engine not fast': 0, 'life 1 differs between new and same (Bobs with a brain)': 0, 'meals in rows off by more than 1 (lives)': 0, 'non-finite rows': 0, 'number of lives wrong': 0, 'own score asked with lamp off, or not asked with lamp on': 0, 'q not 3': 0, 'random with rows': 0, 'roles differ from my own dealing': 0, 'rows per life != steps': 0, 'snake: apples != meals': 1434, 'snake: field survived true somewhere': 0, 'survived but steps != 3000 (lives)': 0, 't wrong for a stale arm': 0, "today arm: action != today's choice": 0, 'world/arm/seed wrong': 0}
+
+== B. rules (new minus today, paired; rule 1 at 98.33%, rest 95%)
+stale1000  rule 1 survival 0.810 -> 0.880 diff +0.070 [+0.010, +0.130] PASS
+           rule 2 meals/1000 83.634 -> 82.684 rel -0.011 [-0.082, +0.063]; survival 0.951 -> 0.941 diff -0.010 [-0.059, +0.035] FAIL
+           rule 3 apples 4.272 -> 4.055 rel -0.051 [-0.133, +0.038] PASS
+stale300   rule 1 survival 0.810 -> 0.969 diff +0.159 [+0.107, +0.216] PASS
+           rule 2 meals/1000 83.634 -> 90.927 rel +0.087 [+0.020, +0.161]; survival 0.951 -> 1.000 diff +0.049 [+0.021, +0.080] PASS
+           rule 3 apples 4.272 -> 4.483 rel +0.049 [-0.059, +0.175] PASS
+surprise   rule 1 survival 0.810 -> 0.904 diff +0.094 [+0.034, +0.156] PASS
+           rule 2 meals/1000 83.634 -> 85.294 rel +0.020 [-0.048, +0.092]; survival 0.951 -> 0.938 diff -0.014 [-0.059, +0.031] FAIL
+           rule 3 apples 4.272 -> 3.592 rel -0.159 [-0.244, -0.063] PASS
+
+== C. version minus own sham, survival lives 2-5, new jobs (95%)
+stale1000  0.880 vs sham 0.826 diff +0.055 [+0.010, +0.099] BEATS SHAM
+stale300   0.969 vs sham 0.945 diff +0.023 [+0.003, +0.044] BEATS SHAM
+surprise   0.904 vs sham 0.932 diff -0.029 [-0.068, +0.008] does not beat sham
+
+== D. decision rule
+pass all three: ['stale300']
+best survival 0.969 | within 2 points: ['stale300'] | winner: stale300
+winner beats its sham: True | survival at least 95%: True (0.9688)
+
+== E. levels
+new: survival lives 2-5 [95%] | life 1 survival | meals/1000 | mean felt hunger (per step) | lives lost | median first meal, lives 2-5
+  today           0.810 [0.766, 0.852] | 0.854 | 66.839 | 0.037 (per life 0.092) | 73 of 384 | 21 (never: 45)
+  stale1000       0.880 [0.846, 0.914] | 0.854 | 65.085 | 0.031 (per life 0.071) | 46 of 384 | 22 (never: 36)
+  stale300        0.969 [0.951, 0.984] | 0.917 | 65.203 | 0.016 (per life 0.028) | 12 of 384 | 21 (never: 11)
+  surprise        0.904 [0.872, 0.930] | 0.833 | 62.741 | 0.026 (per life 0.045) | 37 of 384 | 12 (never: 9)
+  stale1000_sham  0.826 [0.784, 0.867] | 0.854 | 63.414 | 0.032 (per life 0.086) | 67 of 384 | 19 (never: 43)
+  stale300_sham   0.945 [0.924, 0.964] | 0.896 | 67.851 | 0.016 (per life 0.037) | 21 of 384 | 20 (never: 20)
+  surprise_sham   0.932 [0.909, 0.956] | 0.865 | 65.042 | 0.022 (per life 0.039) | 26 of 384 | 14 (never: 13)
+  random          1.000 [1.000, 1.000] | 1.000 | 71.747 | 0.004 (per life 0.004) | 0 of 384 | 11 (never: 0)
+same: survival lives 3-5 [95%] | life 1 survival | meals/1000 | mean felt hunger (per step) | lives lost | median first meal, lives 3-5
+  today           0.951 [0.920, 0.979] | 0.854 | 83.634 | 0.023 (per life 0.026) | 14 of 288 | 3 (never: 3)
+  stale1000       0.941 [0.903, 0.972] | 0.854 | 82.684 | 0.019 (per life 0.023) | 17 of 288 | 3 (never: 2)
+  stale300        1.000 [1.000, 1.000] | 0.917 | 90.927 | 0.007 (per life 0.007) | 0 of 288 | 3 (never: 0)
+  surprise        0.938 [0.903, 0.969] | 0.833 | 85.294 | 0.020 (per life 0.025) | 18 of 288 | 3 (never: 1)
+  random          1.000 [1.000, 1.000] | 1.000 | 71.634 | 0.004 (per life 0.004) | 0 of 288 | 10 (never: 0)
+snake: apples/life 21-40 [95%] | 1-20 | wall deaths 21-40 | self | starved | survived | steps/life 21-40 | meals/1000 | felt
+  today           4.272 [3.799, 4.787] | 1.951 | 0.407 | 0.514 | 0.067 | 0.011 | 146.0 | 28.301 | 0.135 | life 1 apples 0.444
+  stale1000       4.055 [3.596, 4.550] | 1.858 | 0.411 | 0.525 | 0.058 | 0.006 | 132.4 | 29.816 | 0.132 | life 1 apples 0.444
+  stale300        4.483 [4.026, 4.963] | 1.889 | 0.444 | 0.510 | 0.039 | 0.008 | 134.8 | 31.817 | 0.116 | life 1 apples 0.451
+  surprise        3.592 [3.255, 3.948] | 1.795 | 0.435 | 0.503 | 0.059 | 0.002 | 122.3 | 29.106 | 0.132 | life 1 apples 0.444
+  random          0.339 [0.318, 0.359] | 0.351 | 0.974 | 0.026 | 0.000 | 0.000 | 20.1 | 16.638 | 0.157 | life 1 apples 0.368
+
+== F. share of choices that differ from today's rule, lives 2-5 (snake 2-40); alarms per 1,000 steps, ALL lives (only a total is saved)
+  new   stale1000       changed 0.024 (steps 1-210 of a life: 0.020) | alarms/1000 0.000
+  new   stale300        changed 0.096 (steps 1-210 of a life: 0.087) | alarms/1000 0.000
+  new   surprise        changed 0.035 (steps 1-210 of a life: 0.116) | alarms/1000 3.296
+  new   stale1000_sham  changed 0.110 (steps 1-210 of a life: 0.081) | alarms/1000 0.000
+  new   stale300_sham   changed 0.241 (steps 1-210 of a life: 0.206) | alarms/1000 0.000
+  new   surprise_sham   changed 0.038 (steps 1-210 of a life: 0.052) | alarms/1000 3.333
+  same  stale1000       changed 0.027 (steps 1-210 of a life: 0.022) | alarms/1000 0.000
+  same  stale300        changed 0.104 (steps 1-210 of a life: 0.087) | alarms/1000 0.000
+  same  surprise        changed 0.025 (steps 1-210 of a life: 0.043) | alarms/1000 2.328
+  snake stale1000       changed 0.001 (steps 1-210 of a life: 0.001) | alarms/1000 0.000
+  snake stale300        changed 0.005 (steps 1-210 of a life: 0.005) | alarms/1000 0.000
+  snake surprise        changed 0.017 (steps 1-210 of a life: 0.017) | alarms/1000 5.287
+
+== G. own scores put the food button first, lamp on, lives 2-5, new jobs (mean per Bob, then over Bobs)
+  today           steps 21-210: 0.152 (n=96) | 1501-3000: 0.231 (n=96)
+  stale1000       steps 21-210: 0.146 (n=96) | 1501-3000: 0.214 (n=96)
+  stale300        steps 21-210: 0.162 (n=96) | 1501-3000: 0.195 (n=96)
+  surprise        steps 21-210: 0.173 (n=96) | 1501-3000: 0.209 (n=96)
+  stale1000_sham  steps 21-210: 0.149 (n=96) | 1501-3000: 0.217 (n=96)
+  stale300_sham   steps 21-210: 0.182 (n=96) | 1501-3000: 0.225 (n=96)
+  surprise_sham   steps 21-210: 0.172 (n=96) | 1501-3000: 0.211 (n=96)
+    stale1000 minus today: early -0.006 [-0.031, +0.018]; late -0.017 [-0.037, +0.003]
+    stale300 minus today: early +0.010 [-0.014, +0.033]; late -0.036 [-0.056, -0.018]
+    surprise minus today: early +0.021 [-0.004, +0.046]; late -0.022 [-0.042, -0.003]
+    stale1000_sham minus today: early -0.003 [-0.025, +0.019]; late -0.014 [-0.035, +0.007]
+    stale300_sham minus today: early +0.030 [+0.005, +0.054]; late -0.006 [-0.025, +0.013]
+    surprise_sham minus today: early +0.020 [-0.008, +0.049]; late -0.020 [-0.039, -0.002]
+    stale1000 minus its sham: early -0.004 [-0.024, +0.016]; late -0.003 [-0.020, +0.013]
+    stale300 minus its sham: early -0.020 [-0.041, +0.001]; late -0.030 [-0.044, -0.017]
+    surprise minus its sham: early +0.001 [-0.024, +0.025]; late -0.002 [-0.016, +0.013]
+
+== H. EXTRA, not in the plan
+  stale1000: minus sham, 20 bootstrap seeds: lower end +0.0104..+0.0130, above 0 in 20 of 20; sign-flip exact p=0.0212 two-sided, 0.0106 one-sided (100,000 draws: 0.0204)
+      seeds better/equal/worse: vs today 37/42/17 (exact p=0.00943); vs sham 29/51/16
+  stale300: minus sham, 20 bootstrap seeds: lower end +0.0026..+0.0026, above 0 in 20 of 20; sign-flip exact p=0.0636 two-sided, 0.0318 one-sided (100,000 draws: 0.0640)
+      seeds better/equal/worse: vs today 48/43/5 (exact p=0.00000); vs sham 14/77/5
+  surprise: minus sham, 20 bootstrap seeds: lower end -0.0677..-0.0651, above 0 in 0 of 20; sign-flip exact p=0.1854 two-sided, 0.9443 one-sided (100,000 draws: 0.1862)
+      seeds better/equal/worse: vs today 37/44/15 (exact p=0.00066); vs sham 20/48/28
+  stale1000_sham minus today, rule 1's measure: +0.016 [-0.044, +0.076] (95%)
+  stale300_sham minus today, rule 1's measure: +0.135 [+0.091, +0.182] (95%)
+  surprise_sham minus today, rule 1's measure: +0.122 [+0.076, +0.172] (95%)
+  PC half:
+stale1000  rules 1/2/3: fail fail pass survival 0.875
+           minus sham +0.068 [+0.010, +0.125]
+stale300   rule 1 survival 0.781 -> 0.974 diff +0.193 [+0.115, +0.276] PASS
+           rule 2 meals/1000 84.498 -> 93.819 rel +0.110 [+0.016, +0.223]; survival 0.965 -> 1.000 diff +0.035 [+0.000, +0.083] PASS
+           rule 3 apples 4.133 -> 4.793 rel +0.160 [+0.000, +0.350] PASS
+           minus sham +0.021 [-0.010, +0.052]
+surprise   rules 1/2/3: pass fail fail survival 0.891
+           minus sham -0.036 [-0.094, +0.016]
+  Azure half:
+stale1000  rules 1/2/3: fail fail pass survival 0.885
+           minus sham +0.042 [-0.021, +0.109]
+stale300   rule 1 survival 0.839 -> 0.964 diff +0.125 [+0.057, +0.198] PASS
+           rule 2 meals/1000 82.769 -> 88.035 rel +0.064 [-0.029, +0.167]; survival 0.938 -> 1.000 diff +0.062 [+0.028, +0.104] PASS
+           rule 3 apples 4.410 -> 4.173 rel -0.054 [-0.190, +0.110] PASS
+           minus sham +0.026 [-0.005, +0.057]
+surprise   rules 1/2/3: pass fail fail survival 0.917
+           minus sham -0.021 [-0.073, +0.031]
+
+== I. checks behind the holes
+STALE and its sham, new jobs, lives 2-5: strongest pull on offer (share of full, mean over steps) | steps with more than half | choices changed | changed choices that went to food button / its switch | buttons tried in first 210 steps | share of the most used one
+  today           nan | nan | 0.000 | nan / nan | 4.758 | 0.505
+  stale1000       0.008 | 0.000 | 0.024 | 0.150 / 0.174 | 4.904 | 0.482
+  stale1000_sham  0.010 | 0.000 | 0.110 | 0.269 / 0.240 | 4.844 | 0.483
+  stale300        0.015 | 0.000 | 0.096 | 0.169 / 0.194 | 4.995 | 0.420
+  stale300_sham   0.018 | 0.000 | 0.241 | 0.239 / 0.210 | 4.987 | 0.414
+  surprise        nan | nan | 0.035 | 0.186 / 0.197 | 4.956 | 0.468
+  surprise_sham   nan | nan | 0.038 | 0.175 / 0.193 | 4.971 | 0.452
+SURPRISE alarms, new jobs, total: 4381 | sham: 4522 | steps: 1325799 1349840
+survival by life, new jobs:
+  today           0.854 0.740 0.896 0.802 0.802
+  stale1000       0.854 0.792 0.927 0.896 0.906
+  stale300        0.917 0.938 0.979 0.979 0.979
+  surprise        0.833 0.729 0.958 0.958 0.969
+  stale1000_sham  0.854 0.812 0.771 0.865 0.854
+  stale300_sham   0.896 0.938 0.958 0.938 0.948
+  surprise_sham   0.865 0.906 0.927 0.948 0.948
+  random          1.000 1.000 1.000 1.000 1.000
+survival by life, same jobs:
+  today           0.854 0.927 0.927 0.969 0.958
+  stale1000       0.854 0.958 0.906 0.958 0.958
+  stale300        0.917 0.979 1.000 1.000 1.000
+  surprise        0.833 0.906 0.896 0.979 0.938
+  random          1.000 1.000 1.000 1.000 1.000
+versions minus random (95%): survival 2-5 new jobs; meals/1000 2-5 new jobs, relative; snake apples 21-40, relative
+  today      -0.190 ['-0.234', '-0.148'] | -0.068 ['-0.117', '-0.019'] | +11.618
+  stale1000  -0.120 ['-0.154', '-0.086'] | -0.093 ['-0.134', '-0.051'] | +10.976
+  stale300   -0.031 ['-0.049', '-0.016'] | -0.091 ['-0.122', '-0.060'] | +12.242
+  surprise   -0.096 ['-0.128', '-0.070'] | -0.126 ['-0.162', '-0.088'] | +9.609
+SHAM DOSE: changed presses that went to the button left alone longest here (a blind pick gives 0.2): {'stale1000': 0.52, 'stale1000_sham': 0.067, 'stale300': 0.572, 'stale300_sham': 0.131}
+version minus sham, other measures, new jobs lives 2-5 (95%): choices changed | meals/1000 relative | felt hunger per life
+  stale1000  -0.086 [-0.090, -0.082] | +0.026 [-0.030, +0.084] | -0.015 [-0.031, +0.002]
+  stale300   -0.145 [-0.149, -0.140] | -0.039 [-0.071, -0.007] | -0.009 [-0.018, +0.001]
+  surprise   -0.002 [-0.004, -0.001] | -0.035 [-0.090, +0.021] | +0.006 [-0.006, +0.017]
+stale300 minus sham: 9 lives of 384; share of 500,000 bootstrap means at or below 0: 0.0219 (limit .025); exactly 0: 0.0100; one step of the grid is 0.0026; 98.33% interval ['-0.003', '+0.049']; normal 95% +0.002..+0.045
+  leave one Bob out, bootstrap seed 0: lower end above 0 in 82 of 96; bootstrap lower ends when one better Bob is dropped: +0.0000
+rule 2 survival lower ends over 20 other bootstrap seeds (limit -0.05): {'stale1000': ['-0.0590', '-0.0590'], 'stale300': ['+0.0208', '+0.0208'], 'surprise': ['-0.0590', '-0.0590']}
+rule 1 lower ends over 20 other bootstrap seeds (98.33%): {'stale1000': ['+0.0078', '+0.0104'], 'stale300': ['+0.1042', '+0.1068'], 'surprise': ['+0.0312', '+0.0339']}
+MEALS: a feeding at need 0 is not counted as a meal (the need does not fall). Feedings from the rows (food button with lamp on), new / same:
+  new  today           feedings 84234, at need 0: 0, counted meals 84234, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.000
+  new  stale1000       feedings 85762, at need 0: 0, counted meals 85762, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.025
+  new  stale300        feedings 91732, at need 0: 0, counted meals 91732, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.128
+  new  surprise        feedings 85554, at need 0: 0, counted meals 85554, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.050
+  new  stale1000_sham  feedings 80275, at need 0: 0, counted meals 80275, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.143
+  new  stale300_sham   feedings 94464, at need 0: 0, counted meals 94464, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.265
+  new  surprise_sham   feedings 88826, at need 0: 0, counted meals 88826, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.048
+  same today           feedings 111899, at need 0: 0, counted meals 111899, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.000
+  same stale1000       feedings 107819, at need 0: 0, counted meals 107819, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.028
+  same stale300        feedings 117751, at need 0: 0, counted meals 117751, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.138
+  same surprise        feedings 108960, at need 0: 0, counted meals 108960, unexplained 0; feedings that today's pull would not have pressed (lives 2-5): 0.031
+  rule 2 with every feeding counted: stale1000 83.634 -> 82.684 rel -0.011 [-0.082, +0.063]
+  rule 2 with every feeding counted: stale300 83.634 -> 90.927 rel +0.087 [+0.020, +0.161]
+  rule 2 with every feeding counted: surprise 83.634 -> 85.294 rel +0.020 [-0.048, +0.092]
+G again, new jobs, lives 2-5: pressed the food button with lamp on, early | late || own scores first only when need >= 0.3, early | late (n Bobs) || lamp on, share of steps
+  today           0.150 | 0.219 || 0.133 (95) | 0.446 (95) || 0.333
+  stale1000       0.147 | 0.199 || 0.101 (96) | 0.392 (96) || 0.333
+  stale300        0.166 | 0.196 || 0.121 (94) | 0.343 (91) || 0.343
+  surprise        0.179 | 0.193 || 0.216 (82) | 0.444 (96) || 0.332
+  stale1000_sham  0.147 | 0.203 || 0.111 (95) | 0.346 (94) || 0.335
+  stale300_sham   0.178 | 0.208 || 0.147 (94) | 0.452 (90) || 0.332
+  surprise_sham   0.170 | 0.194 || 0.133 (94) | 0.408 (95) || 0.340
+same jobs, lives 2-5, own scores put food button first, early | late
+  today           0.240 | 0.227
+  stale1000       0.217 | 0.220
+  stale300        0.216 | 0.208
+  surprise        0.200 | 0.238
+snake apples minus counted meals: smallest 0 | lives with a difference 1434 (rule 3 uses apples)
+files: surprise written before its sham in 96 of 96
+final max_felt (full pull): median, and Bobs where it stayed 0:
+  new {'today': (8.713, 0), 'stale1000': (8.835, 0), 'stale300': (8.752, 0), 'surprise': (8.623, 0)}
+  snake {'today': (5.292, 0), 'stale1000': (5.281, 0), 'stale300': (5.461, 0), 'surprise': (5.041, 0)}
+snake: Bobs with not one changed choice in 40 lives: {'stale1000': 11, 'stale300': 0, 'surprise': 0} of 144; steps per Bob, median: {'stale1000': 4349.0, 'stale300': 4315.0, 'surprise': 4138.5}
+snake, surprise rule 3 lower end over 20 other bootstrap seeds (limit -0.25): -0.2454..-0.2427

@@ -1,0 +1,64 @@
+pilot T1000 800 SAME 12993 steps 26 s
+pilot q4 800 SAME 15000 steps 27 s
+pilot q3 801 SAME 15000 steps 28 s
+pilot q5 800 SAME 15000 steps 28 s
+pilot T300 802 SAME 15000 steps 30 s
+pilot T100 800 SAME 15000 steps 31 s
+pilot q5 801 SAME 13065 steps 31 s
+pilot q4 801 SAME 15000 steps 36 s
+pilot q3 802 SAME 15000 steps 36 s
+pilot T1000 801 SAME 15000 steps 38 s
+pilot T300 803 SAME 15000 steps 38 s
+pilot T100 801 SAME 15000 steps 38 s
+pilot q5 802 SAME 12747 steps 31 s
+pilot q4 802 SAME 15000 steps 36 s
+pilot q3 803 SAME 15000 steps 36 s
+pilot T1000 802 SAME 15000 steps 38 s
+pilot T300 804 SAME 15000 steps 38 s
+pilot T100 802 SAME 15000 steps 38 s
+pilot q5 803 SAME 13143 steps 31 s
+pilot q3 804 SAME 14355 steps 34 s
+pilot q4 803 SAME 15000 steps 36 s
+pilot T1000 803 SAME 15000 steps 38 s
+pilot T300 806 SAME 15000 steps 37 s
+pilot T100 803 SAME 15000 steps 38 s
+pilot q5 804 SAME 13994 steps 33 s
+pilot q3 806 SAME 15000 steps 35 s
+pilot q4 804 SAME 15000 steps 35 s
+pilot T1000 804 SAME 15000 steps 36 s
+pilot T300 807 SAME 15000 steps 35 s
+pilot T100 804 SAME 15000 steps 35 s
+pilot q5 806 SAME 15000 steps 30 s
+pilot q4 806 SAME 15000 steps 25 s
+pilot T1000 806 SAME 15000 steps 24 s
+pilot T100 806 SAME 15000 steps 23 s
+pilot T1000 807 SAME 4225 steps 6 s
+pilot T100 807 SAME 15000 steps 22 s
+snake  207 SAME 5367 steps 6 s
+snake  201 SAME 5604 steps 7 s
+snake  203 SAME 3878 steps 9 s
+saved  406 SAME 9510 steps 17 s
+snake  208 SAME 6660 steps 16 s
+saved  412 SAME 15000 steps 30 s
+saved  401 SAME 15000 steps 30 s
+snake  204 SAME 5693 steps 15 s
+pilot T100 805 SAME 15000 steps 33 s
+pilot T300 805 SAME 15000 steps 34 s
+snake  209 SAME 7132 steps 17 s
+snake  205 SAME 5539 steps 12 s
+snake  210 SAME 2737 steps 6 s
+saved  407 SAME 12210 steps 29 s
+pilot T1000 805 SAME 15000 steps 13 s
+snake  211 SAME 4633 steps 9 s
+snake  206 SAME 5803 steps 12 s
+saved  413 SAME 14114 steps 28 s
+saved  402 SAME 15000 steps 30 s
+saved  409 SAME 13635 steps 22 s
+saved  414 SAME 12300 steps 17 s
+saved  403 SAME 13651 steps 19 s
+saved  410 SAME 15000 steps 21 s
+saved  415 SAME 12210 steps 17 s
+saved  404 SAME 12437 steps 18 s
+saved  411 SAME 12210 steps 17 s
+saved  416 SAME 15000 steps 21 s
+saved  405 SAME 15000 steps 21 s

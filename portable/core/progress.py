@@ -170,6 +170,12 @@ class LearningProgress:
             raise ValueError(f"cfg.lp_window must be >= 2, got {cfg.lp_window}")
         if n_actions < 1:
             raise ValueError(f"n_actions must be >= 1, got {n_actions}")
+        if cfg.lp_wake not in ("off", "stale", "surprise"):
+            raise ValueError(f"cfg.lp_wake must be off, stale or surprise, got {cfg.lp_wake!r}")
+        if cfg.lp_stale_t < 1:
+            raise ValueError(f"cfg.lp_stale_t must be >= 1, got {cfg.lp_stale_t}")
+        if not cfg.lp_alarm_q > 0:
+            raise ValueError(f"cfg.lp_alarm_q must be > 0, got {cfg.lp_alarm_q}")
 
         self.cfg = cfg
         self.n_actions = n_actions
@@ -213,6 +219,20 @@ class LearningProgress:
         # body's untried pull starts at 0, regardless of what another
         # body ever felt (Review Focus 4).
         self.max_felt: float = 0.0
+
+        # "A curiosity that wakes up" (`bonus`'s docstring). None of this
+        # is read by `observe`'s signal: what he is paid never changes.
+        # Stale: visits per situation, and the visit at which each action
+        # was last tried there. Surprise: the actions tried since the last
+        # alarm, what error each key is used to (`_used_to`: mean and
+        # variance, running over about `lp_window` visits), and the last
+        # `lp_window` known steps' (error - used to, variance).
+        self._situation_visits: dict[int, int] = {}
+        self._tried_at: dict[tuple[int, int], int] = {}
+        self._tried: set[tuple[int, int]] = set()
+        self._used_to: dict[tuple[int, int], tuple[float, float]] = {}
+        self._excess: deque = deque(maxlen=cfg.lp_window)
+        self.n_alarms = 0
 
     # ------------------------------------------------------------------
     # region assignment (unchanged from v1)
@@ -419,9 +439,79 @@ class LearningProgress:
         self._last_signal[key] = signal
         if signal > self.max_felt:
             self.max_felt = signal
+
+        visits = self._situation_visits.get(region, 0) + 1
+        self._situation_visits[region] = visits
+        self._tried_at[key] = visits
+        self._tried.add(key)
+        if self.cfg.lp_wake == "surprise" and self._surprised(key, n, e_action):
+            self.alarm()
         return signal
 
+    def _surprised(self, key: tuple[int, int], n: int, e_action: float) -> bool:
+        """Is he much worse at predicting lately than he is used to? Over
+        the last `lp_window` steps on keys he knows (more than `lp_window`
+        visits), the summed excess error must be more than `lp_alarm_q`
+        times the root of the summed variances. `n` is this key's visit
+        count, this visit included."""
+
+        W = self.window
+        if n > W:
+            mean, var = self._used_to[key]
+            self._excess.append((e_action - mean, var))
+        if n == 1:
+            self._used_to[key] = (e_action, 0.0)
+        else:
+            mean, var = self._used_to[key]
+            rate = max(1.0 / n, 1.0 / W)
+            d = e_action - mean
+            self._used_to[key] = (mean + rate * d, (1.0 - rate) * (var + rate * d * d))
+        if n <= W or len(self._excess) < W:
+            return False
+        excess = math.fsum(d for d, _ in self._excess)
+        noise = math.sqrt(math.fsum(v for _, v in self._excess) + 1e-12)
+        return excess > self.cfg.lp_alarm_q * noise
+
+    def alarm(self) -> None:
+        """Every "tried" mark in this body goes, so each action pulls like
+        a new one until he tries it once. Only the marks: nothing he
+        learned changes. The bell needs `lp_window` fresh known steps
+        before it can ring again."""
+
+        self._tried.clear()
+        self._excess.clear()
+        self.n_alarms += 1
+
+    def age(self, region: int, a: int) -> int | None:
+        """Visits to `region` since `a` was last tried there, the visit
+        he is in now included (1 if he tried it last time); `None` if never."""
+
+        at = self._tried_at.get((region, a))
+        return None if at is None else self._situation_visits[region] + 1 - at
+
     def bonus(self, region: int, a: int) -> float:
+        """The felt pull toward `a` in `region`: `bonus_today`, unless
+        `cfg.lp_wake` lets an action he already tried pull again
+        (design/portable_brain/curiosity_wake_draft_v2.md):
+
+        - "stale": the longer ago he tried it, the stronger, slow at first:
+          `max_felt * min(1, age / lp_stale_t) ** 2`, if that is more than
+          today's pull. Never tried is fully stale, which is today's rule.
+        - "surprise": `max_felt` until tried once since the last `alarm`.
+
+        Still only a number the planner weighs; never paid, never a choice.
+        """
+
+        today = self.bonus_today(region, a)
+        if self.cfg.lp_wake == "surprise" and (region, a) not in self._tried:
+            return self.max_felt
+        if self.cfg.lp_wake == "stale":
+            age = self.age(region, a)
+            if age is not None:
+                return max(today, self.max_felt * min(1.0, age / self.cfg.lp_stale_t) ** 2)
+        return today
+
+    def bonus_today(self, region: int, a: int) -> float:
         """The felt pull toward trying `a` in `region` (design section
         14, item 4): this key's last signal if it has ever been visited,
         else `self.max_felt` -- the strongest progress felt anywhere in
