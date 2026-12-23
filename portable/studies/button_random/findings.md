@@ -28,9 +28,10 @@ wild first guesses, is **not** shown to matter.
 - **Repeating is his normal style, not a sign of a dying life.** He uses about 3.6 different buttons per 60 presses both
   in lives he survives and just before a death. He dies when what he repeats does not include food and nothing makes him
   try the rest in time (a life starts 210 steps from starvation).
-- **Curiosity does not rescue him.** It was exactly 0 in 17 of the 33 fatal stretches, all four of the newborn deaths
-  among those replayed. In the others it was not low (above 0 on 14.7% of steps over all fatal stretches, 7.6% in
-  survived lives), so there it may even have held him on the wrong buttons. By design it pays nothing for relearning.
+- **Curiosity does not rescue him.** It was exactly 0 in 17 of the 33 fatal stretches. In the four newborn deaths that
+  were replayed, its pull was the same for every button through the second half of the life. In the other stretches it was
+  not low (above 0 on 14.7% of steps over all fatal stretches, 7.6% in survived lives), so there it may even have held him
+  on the wrong buttons. By design it pays nothing for relearning.
 
 ## Against the guesses
 TRY explains part 80% (yes), closes it 50% (yes); CALM explains part 50% (no); SAME explains part 45% (yes).
