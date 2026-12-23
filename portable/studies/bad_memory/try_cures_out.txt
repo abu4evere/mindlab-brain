@@ -1,0 +1,15 @@
+old     16 Bobs | wall  51.3 | body 189.5 | apples 0.97 | Button World survived 78.2%
+        minus away: wall  -13.7 [-60.9, +29.2] | apples +0.18 [-0.28, +0.64]
+        minus twin: wall  +26.3 [-16.3, +73.4] | apples -3.83 [-6.12, -1.83] | 36 s a Bob
+senses  15 Bobs | wall  41.3 | body  92.4 | apples 1.40 | Button World survived 90.4%
+        minus away: wall  -23.0 [-72.6, +36.1] | apples +0.58 [-0.12, +1.42]
+        minus twin: wall  +16.7 [-20.4, +73.7] | apples -3.63 [-5.41, -2.05] | 36 s a Bob
+both    15 Bobs | wall  31.0 | body 105.9 | apples 1.56 | Button World survived 86.2%
+        minus away: wall  -33.3 [-89.7, +99.0] | apples +0.75 [+0.04, +1.51]
+        minus twin: wall   +6.4 [-30.4, +126.8] | apples -3.46 [-5.68, -1.53] | 37 s a Bob
+even    48 Bobs | wall  28.2 | body  80.8 | apples 1.74 | Button World survived 86.6%
+        minus away: wall  -47.0 [-79.4, -15.5] | apples +0.70 [+0.17, +1.28]
+        minus twin: wall   +7.4 [-9.8, +30.6] | apples -2.61 [-3.68, -1.60] | 33 s a Bob
+evenS   48 Bobs | wall  20.6 | body 117.3 | apples 1.86 | Button World survived 86.6%
+        minus away: wall  -54.5 [-83.9, -25.4] | apples +0.82 [+0.32, +1.37]
+        minus twin: wall   -0.1 [-12.6, +19.4] | apples -2.48 [-3.57, -1.46] | 34 s a Bob

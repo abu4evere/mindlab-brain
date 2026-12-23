@@ -44,6 +44,10 @@ When his memory is full, the moments with the lowest rank leave first. Crashes r
 Then he keeps his accidents and loses the everyday life around them: he knows that this move is bad, and no longer knows well what the good move is. If this is right, the cure is to **keep some ordinary days of every world**, not more pain.
 The first thing part 2 should do is count what is in his memory after Button World.
 
+**Checked the same night, 23 Dec, about 02:05 (`count_memory.py`, 8 pilot Bobs): this guess is wrong.** After Button World he still has 56% of his ordinary school moments, about half of his whole memory.
+After the same time at home he has only 33% of them, and at home he forgets nothing. So the store is not what makes him forget. The later looks (`which_part.py`, `which_part2.py`, `try_cures.py`, `try_from_birth.py`) are told in `design/portable_brain/forgetting_cure_draft_v1.md`. In short: the part that predicts forgot the most while the senses part moved under it,
+and 24% of what the predictor relived in Button World were his 36 school crashes.
+
 ## Against my guesses
 Forgets after AWAY 40% (yes; ChatGPT said 50%). Forgets after OPEN 15% (no, it fades a little). HOME loses as much 10% (no). More afraid 15% (no). Mostly "saw it and chose it" 40% (no for AWAY, at 49%; yes for TWIN, HOME and OPEN).
 A cure is needed 35% (allowed for AWAY).

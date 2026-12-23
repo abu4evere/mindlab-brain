@@ -1,0 +1,5 @@
+held the same as in the first look: True | both = twin exactly: True
+  held  wall   62.7 per 1,000 | own body  106.6 | apples  1.88 | minus twin: wall  +41.9 [+21.6, +69.6], apples -2.46 [-3.52, -1.51]
+  value wall   44.0 per 1,000 | own body   76.4 | apples  2.35 | minus twin: wall  +23.3 [+10.6, +40.8], apples -1.99 [-3.01, -1.06] | minus held: wall  -18.7 [-45.4, +5.0], apples +0.47 [+0.15, +0.82]
+  model wall   25.4 per 1,000 | own body   75.6 | apples  3.85 | minus twin: wall   +4.6 [-2.8, +13.0], apples -0.49 [-1.14, +0.11] | minus held: wall  -37.3 [-64.1, -17.0], apples +1.97 [+0.96, +3.08]
+  both  wall   20.8 per 1,000 | own body   76.6 | apples  4.35 | minus held: wall  -41.9 [-69.6, -21.6], apples +2.46 [+1.51, +3.52]

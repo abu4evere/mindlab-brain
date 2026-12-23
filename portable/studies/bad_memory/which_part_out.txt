@@ -1,0 +1,9 @@
+48 Bobs. all = twin exactly: True
+  twin  wall   20.8 per 1,000 | own body   76.6 | apples  4.35 | wall minus away  -54.3 [-83.1, -31.0]
+  away  wall   75.1 per 1,000 | own body  103.8 | apples  1.04 | wall minus twin  +54.3 [+31.0, +83.1]
+  held  wall   62.7 per 1,000 | own body  106.6 | apples  1.88 | wall minus twin  +41.9 [+21.6, +69.6] | wall minus away  -12.4 [-45.6, +22.5]
+  gru   wall   53.9 per 1,000 | own body  128.8 | apples  0.95 | wall minus twin  +33.1 [+18.4, +64.2] | wall minus away  -21.2 [-54.9, +18.6]
+  rest  wall   41.6 per 1,000 | own body   78.4 | apples  1.07 | wall minus twin  +20.9 [+3.6, +44.7] | wall minus away  -33.5 [-62.2, -5.7]
+  all   wall   20.8 per 1,000 | own body   76.6 | apples  4.35 | wall minus twin   +0.0 [+0.0, +0.0] | wall minus away  -54.3 [-83.1, -31.0]
+  Button World, away: survived 86.6% of 277 lives | parts moved (share of their size): gru 0.31, model 1.15, value 1.70, head 0.73, body 0.00
+  Button World, held: survived 87.3% of 275 lives | parts moved (share of their size): gru 0.00, model 1.12, value 1.58, head 0.67, body 0.00
