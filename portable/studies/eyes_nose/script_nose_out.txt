@@ -1,0 +1,8 @@
+  far eyes                 apples per life  21.8  {'wall': 14, 'self': 86, 'starved': 0, 'survived': 0}
+  fog eyes                 apples per life  13.1  {'wall': 12, 'self': 60, 'starved': 28, 'survived': 0}
+  nose only                apples per life  16.8  {'wall': 34, 'self': 64, 'starved': 1, 'survived': 0}
+  nose only, ghost         apples per life   4.2  {'wall': 37, 'self': 9, 'starved': 50, 'survived': 4}
+  fog eyes + nose          apples per life  19.5  {'wall': 5, 'self': 95, 'starved': 0, 'survived': 0}
+  fog eyes + ghost nose    apples per life  11.9  {'wall': 31, 'self': 67, 'starved': 2, 'survived': 0}
+  far eyes + nose          apples per life  20.7  {'wall': 6, 'self': 94, 'starved': 0, 'survived': 0}
+  random safe moves        apples per life   4.1  {'wall': 37, 'self': 31, 'starved': 31, 'survived': 0}
