@@ -147,22 +147,10 @@ def run(arm, seed, out=OUT, make=Bob):
     os.replace(tmp, p)
 
 
-def quiet():
-    """The PC stays usable while Bobs live: they give way to other programs."""
-    if sys.platform == "win32":
-        import ctypes
-        k = ctypes.windll.kernel32
-        k.GetCurrentProcess.restype = ctypes.c_void_p
-        k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
-        k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)
-    else:
-        os.nice(10)
-
-
 def work(jobs, n, out=OUT):
     t0, todo = time.time(), [j for j in jobs if not done(path(out, *j))]
     print(time.strftime("%H:%M:%S"), len(jobs) - len(todo), "runs were done before,", len(todo), "to do", flush=True)
-    with ProcessPoolExecutor(n, max_tasks_per_child=40, initializer=quiet) as ex:
+    with ProcessPoolExecutor(n, max_tasks_per_child=40) as ex:
         for i, f in enumerate(as_completed([ex.submit(run, a, s, out) for a, s in todo]), 1):
             f.result()
             if i % 80 == 0 or i == len(todo):

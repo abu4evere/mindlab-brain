@@ -1,0 +1,99 @@
+ok    NEW clearly better, both pass -> NEW | NEW's rules ++++++ | NEW keeps 58.2 [57.5, 58.8]%, three quarters False
+ok    both pass, no difference: a tie goes to the shared brain -> BIG | NEW's rules ++++++ | NEW keeps 57.8 [57.1, 58.5]%, three quarters False
+ok    both pass, BIG clearly better -> BIG | NEW's rules ++++++ | NEW keeps 58.4 [57.8, 59.1]%, three quarters False
+ok    BIG fails, NEW passes and is not better in apples -> NEW | NEW's rules ++++++ | NEW keeps 57.9 [57.2, 58.6]%, three quarters False
+ok    neither passes, though NEW beats BIG -> TODAY | NEW's rules +++++- | NEW keeps 57.8 [57.1, 58.5]%, three quarters False
+ok    rule 1: no more apples than TODAY -> BIG | NEW's rules -+++++ | NEW keeps 35.6 [35.1, 36.1]%, three quarters False
+ok    rule 2: more apples, but no bigger share kept -> BIG | NEW's rules +-++++ | NEW keeps 29.3 [29.0, 29.6]%, three quarters False
+ok    rule 3: more walls than TODAY on average, though inside 14 -> BIG | NEW's rules ++-+++ | NEW keeps 58.1 [57.4, 58.8]%, three quarters False
+ok    rule 4: more bites -> BIG | NEW's rules +++-++ | NEW keeps 58.0 [57.4, 58.7]%, three quarters False
+ok    rule 5: school a third worse -> BIG | NEW's rules ++++-+ | NEW keeps 74.5 [73.6, 75.5]%, three quarters False
+ok    rule 6: ten points fewer lives in Button World -> BIG | NEW's rules +++++- | NEW keeps 58.1 [57.4, 58.8]%, three quarters False
+ok    NEW keeps 85% of his apples: three quarters may be said -> NEW | NEW's rules ++++++ | NEW keeps 84.8 [83.9, 85.6]%, three quarters True
+ok    NEW keeps 75.4%, but the lower end is below 75: three quarters not allowed -> NEW | NEW's rules ++++++ | NEW keeps 75.7 [74.8, 76.5]%, three quarters False
+ok    1,500 draws counted a second way, one Bob at a time, give the same numbers
+
+A made-up tie, as the analysis would print it:
+960 Bobs, 8 arms; in brackets 95% intervals
+
+THE SIX RULES, each candidate minus TODAY
+  NEW  1 he eats more after the trip (apples per life)                +0.99 [+0.91, +1.07]         passed
+  NEW  2 he forgets less (points of the share kept)                   +29.0 [+28.1, +29.8]         passed
+  NEW  3 not bought with walls (per 1,000 chances)                    -29.1 [-30.6, -27.5]         passed
+  NEW  4 not bought with bites (per 1,000 chances)                    -17.2 [-19.8, -14.5]         passed
+  NEW  5 a limited price in school (% of TODAY's apples)              -8.8 [-12.9, -4.7]           passed
+  NEW  6 a small price in the new world (points of lives survived)    +0.3 [-0.8, +1.4]            passed
+  NEW  all six passed
+  BIG  1 he eats more after the trip (apples per life)                +0.96 [+0.88, +1.04]         passed
+  BIG  2 he forgets less (points of the share kept)                   +29.2 [+28.4, +30.1]         passed
+  BIG  3 not bought with walls (per 1,000 chances)                    -28.2 [-29.7, -26.6]         passed
+  BIG  4 not bought with bites (per 1,000 chances)                    -18.5 [-21.1, -16.0]         passed
+  BIG  5 a limited price in school (% of TODAY's apples)              -10.5 [-14.5, -6.4]          passed
+  BIG  6 a small price in the new world (points of lives survived)    -0.4 [-1.5, +0.6]            passed
+  BIG  all six passed
+
+NEW MINUS THE OTHERS, apples after the trip: minus BIG +0.03 [-0.07, +0.13] | minus SMALL +0.73 [+0.64, +0.81] | minus OWN +0.39 [+0.30, +0.48]
+
+WHO BECOMES BOB: BIG (NEW does not clearly beat BIG: a choice for the simpler brain, not a proof that the two are equal)
+
+WHAT WE MAY SAY
+  NO  NEW is more than a bigger brain (this bigger brain, two bodies)
+  yes own predictor and scorer for each body help him keep Snake, beside refreshed memories (told together with NEW minus BIG)
+  yes refreshing helps, when each body has its own know-how
+  yes a bigger shared brain with refreshed memories forgets less
+  NO  he keeps at least three quarters of his school apples: NEW
+  NO  he keeps at least three quarters of his school apples: BIG
+
+BESIDE THE RULES (told only)
+  exam after school: apples per life | per 100 steps | walls per 1,000 chances (chances per Bob) | bites (chances per Bob) | lives ended
+    TODAY   4.14 [4.01, 4.28]    | 2.76 | 60.4 [59.1, 61.6]      (151) | 78.6 [76.7, 80.5]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    NEW     3.78 [3.66, 3.90]    | 2.52 | 29.9 [29.0, 30.8]      (150) | 60.6 [58.9, 62.3]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    BIG     3.71 [3.59, 3.83]    | 2.47 | 29.8 [28.9, 30.7]      (149) | 60.9 [59.2, 62.4]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    SMALL   3.64 [3.53, 3.76]    | 2.43 | 29.7 [28.8, 30.6]      (150) | 59.2 [57.4, 60.8]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    OWN     3.78 [3.65, 3.91]    | 2.52 | 30.2 [29.3, 31.1]      (150) | 60.0 [58.4, 61.7]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    RANDOM  0.50 [0.48, 0.52]    | 0.33 | 299.4 [297.2, 301.7]   (150) | 101.4 [99.2, 103.5]      (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+  exam after the trip: apples per life | per 100 steps | walls per 1,000 chances (chances per Bob) | bites (chances per Bob) | lives ended
+    TODAY   1.20 [1.15, 1.24]    | 0.80 | 59.1 [57.8, 60.3]      (149) | 78.8 [76.9, 80.7]        (81) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    NEW     2.18 [2.11, 2.25]    | 1.46 | 30.0 [29.1, 30.9]      (150) | 61.6 [59.9, 63.3]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    BIG     2.15 [2.08, 2.23]    | 1.44 | 30.9 [30.0, 31.8]      (150) | 60.3 [58.5, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    SMALL   1.45 [1.41, 1.50]    | 0.97 | 30.0 [29.1, 30.9]      (149) | 59.8 [58.1, 61.5]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    OWN     1.79 [1.73, 1.85]    | 1.19 | 30.4 [29.5, 31.3]      (150) | 60.3 [58.6, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    RANDOM  0.51 [0.49, 0.53]    | 0.34 | 298.5 [296.1, 300.9]   (150) | 101.6 [99.4, 103.8]      (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+  10 lives at home: apples per life | per 100 steps | walls per 1,000 chances (chances per Bob) | bites (chances per Bob) | lives ended
+    TODAY   1.20 [1.15, 1.24]    | 0.80 | 59.1 [57.8, 60.3]      (149) | 78.8 [76.9, 80.7]        (81) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    NEW     2.18 [2.11, 2.25]    | 1.46 | 30.0 [29.1, 30.9]      (150) | 61.6 [59.9, 63.3]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    BIG     2.15 [2.08, 2.23]    | 1.44 | 30.9 [30.0, 31.8]      (150) | 60.3 [58.5, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    SMALL   1.45 [1.41, 1.50]    | 0.97 | 30.0 [29.1, 30.9]      (149) | 59.8 [58.1, 61.5]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    OWN     1.79 [1.73, 1.85]    | 1.19 | 30.4 [29.5, 31.3]      (150) | 60.3 [58.6, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    RANDOM  0.51 [0.49, 0.53]    | 0.34 | 298.5 [296.1, 300.9]   (150) | 101.6 [99.4, 103.8]      (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+  home, lives 1-3: apples per life | per 100 steps | walls per 1,000 chances (chances per Bob) | bites (chances per Bob) | lives ended
+    TODAY   1.20 [1.15, 1.24]    | 0.80 | 59.1 [57.8, 60.3]      (149) | 78.8 [76.9, 80.7]        (81) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    NEW     2.18 [2.11, 2.25]    | 1.46 | 30.0 [29.1, 30.9]      (150) | 61.6 [59.9, 63.3]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    BIG     2.15 [2.08, 2.23]    | 1.44 | 30.9 [30.0, 31.8]      (150) | 60.3 [58.5, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    SMALL   1.45 [1.41, 1.50]    | 0.97 | 30.0 [29.1, 30.9]      (149) | 59.8 [58.1, 61.5]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    OWN     1.79 [1.73, 1.85]    | 1.19 | 30.4 [29.5, 31.3]      (150) | 60.3 [58.6, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    RANDOM  0.51 [0.49, 0.53]    | 0.34 | 298.5 [296.1, 300.9]   (150) | 101.6 [99.4, 103.8]      (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+  home, lives 8-10: apples per life | per 100 steps | walls per 1,000 chances (chances per Bob) | bites (chances per Bob) | lives ended
+    TODAY   1.20 [1.15, 1.24]    | 0.80 | 59.1 [57.8, 60.3]      (149) | 78.8 [76.9, 80.7]        (81) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    NEW     2.18 [2.11, 2.25]    | 1.46 | 30.0 [29.1, 30.9]      (150) | 61.6 [59.9, 63.3]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    BIG     2.15 [2.08, 2.23]    | 1.44 | 30.9 [30.0, 31.8]      (150) | 60.3 [58.5, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    SMALL   1.45 [1.41, 1.50]    | 0.97 | 30.0 [29.1, 30.9]      (149) | 59.8 [58.1, 61.5]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    OWN     1.79 [1.73, 1.85]    | 1.19 | 30.4 [29.5, 31.3]      (150) | 60.3 [58.6, 62.0]        (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+    RANDOM  0.51 [0.49, 0.53]    | 0.34 | 298.5 [296.1, 300.9]   (150) | 101.6 [99.4, 103.8]      (80) | survived 20%, starved 20%, wall 20%, self 20%, full 20%
+  share of his own school apples kept: TODAY 28.9 [28.5, 29.3]% | NEW 57.8 [57.1, 58.5]% | BIG 58.1 [57.4, 58.8]% | SMALL 39.9 [39.4, 40.5]% | OWN 47.4 [46.7, 48.0]%
+  school, lives 1-3 -> 38-40, apples: TODAY 4.14 -> 4.14 | NEW 3.78 -> 3.78 | BIG 3.71 -> 3.71 | SMALL 3.64 -> 3.64 | OWN 3.78 -> 3.78
+  Button World: lives survived | in life 1, 2, 3, 4, 5 | mean hunger
+    TODAY       87.9 [87.1, 88.7]   % | 100% 100% 100% 100% 100% | 0.40
+    NEW         88.2 [87.5, 89.0]   % | 100% 100% 100% 100% 100% | 0.40
+    BIG         87.5 [86.7, 88.3]   % | 100% 100% 100% 100% 100% | 0.40
+    SMALL       88.1 [87.3, 88.9]   % | 100% 100% 100% 100% 100% | 0.40
+    OWN         87.7 [86.9, 88.6]   % | 100% 100% 100% 100% 100% | 0.40
+    NEWBORN NEW 87.5 [86.6, 88.3]   % | 100% 100% 100% 100% 100% | 0.40
+    NEWBORN BIG 87.9 [87.1, 88.7]   % | 100% 100% 100% 100% 100% | 0.40
+    RANDOM      21.2 [20.2, 22.2]   % | 100% 100% 100% 100% 100% | 0.40
+  an old brain in a new world, points of lives survived: NEW minus NEWBORN NEW +0.7 [-0.4, +1.9] | BIG minus NEWBORN BIG -0.4 [-1.5, +0.7] | TODAY minus RANDOM +66.7 [+65.4, +68.0] | NEW minus RANDOM +67.0 [+65.8, +68.3] | BIG minus RANDOM +66.3 [+65.0, +67.5]
+  apples after the trip minus RANDOM: TODAY +0.69 [+0.64, +0.73] | NEW +1.67 [+1.60, +1.75] | BIG +1.64 [+1.57, +1.72] | SMALL +0.94 [+0.89, +1.00] | OWN +1.28 [+1.22, +1.34]
+  how far each part moved during the trip (share of its size): TODAY senses 0.50 | NEW senses 0.50 | BIG senses 0.50 | SMALL senses 0.50 | OWN senses 0.50
+  school moments still in his memory after the trip: TODAY 20% | NEW 20% | BIG 20% | SMALL 20% | OWN 20%
+
+ALL OK

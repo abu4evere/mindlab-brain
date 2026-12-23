@@ -1,0 +1,16 @@
+17:30:15 0 runs were done before, 64 to do
+17:37:56 64 of 64 in 8 min, about 0 min to go
+ALLDONE
+17:37:56 0 runs were done before, 16 to do
+17:39:58 16 of 16 in 2 min, about 0 min to go
+ALLDONE
+THE RECORD IS SOUND
+ok     refused: one move changed | today 1901: played again it is not the same
+ok     refused: one need changed | big 1902: played again it is not the same
+ok     refused: one apple too many | own 1901: played again it is not the same
+ok     refused: other last weights than the second time | new 1903: lived a second time he is not the same
+ok     refused: NEW with the school of another brain | 1902: NEW and SMALL did not have the same school and first exam
+ok     refused: a missing run | 1 runs are missing, such as ['random_1901']: no analysis before every Bob is done
+ok     the whole analysis ran on the practice Bobs: 81 lines (not shown)
+seconds per run with 6 workers: {'today': 48, 'new': 44, 'big': 71, 'small': 44, 'own': 44, 'newborn_new': 32, 'newborn_big': 51, 'random': 1} -> 960 Bobs in about 14.8 hours, 0.1 GB
+ALL OK
