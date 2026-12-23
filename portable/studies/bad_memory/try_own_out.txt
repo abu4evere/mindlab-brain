@@ -1,0 +1,17 @@
+48 Bobs; 95% intervals
+  today after school: wall  20.8, body  76.6, apples 4.35 | after Button World: wall  75.1, body 103.8, apples 1.04 = 24% kept [+17, +33] | Button World survived 86.6%
+        his own loss: wall +54.3 [+31.0, +83.1], apples -3.31 [-4.38, -2.31]
+  even  after school: wall  10.5, body  68.3, apples 5.13 | after Button World: wall  53.2, body  54.8, apples 1.68 = 33% kept [+25, +44] | Button World survived 83.9%
+        his own loss: wall +42.7 [+25.0, +69.0], apples -3.45 [-4.93, -2.20]
+        minus today: after Button World wall -21.9 [-55.2, +10.8], apples +0.64 [+0.21, +1.09]; after school apples +0.78 [-0.85, +2.55]; Button World -2.7 [-9.3, +3.7]
+  big   after school: wall  18.0, body  55.8, apples 3.64 | after Button World: wall  39.7, body  87.5, apples 1.43 = 39% kept [+30, +52] | Button World survived 90.6%
+        his own loss: wall +21.7 [+3.2, +42.7], apples -2.21 [-2.95, -1.49]
+        minus today: after Button World wall -35.4 [-68.1, -3.8], apples +0.39 [-0.01, +0.80]; after school apples -0.71 [-1.96, +0.45]; Button World +3.9 [-1.7, +9.6]
+        minus even: after Button World wall -13.5 [-42.0, +13.0], apples -0.25 [-0.76, +0.27]; after school apples -1.49 [-3.28, +0.08]; Button World +6.6 [+1.6, +12.0]
+  own   after school: wall  10.5, body  68.3, apples 5.13 | after Button World: wall  27.6, body  45.7, apples 2.16 = 42% kept [+30, +59] | Button World survived 83.6%
+        his own loss: wall +17.2 [+5.6, +37.1], apples -2.97 [-4.42, -1.72]
+        minus today: after Button World wall -47.5 [-78.4, -17.2], apples +1.12 [+0.42, +1.97]; after school apples +0.78 [-0.85, +2.55]; Button World -3.1 [-10.7, +4.1]
+        minus even: after Button World wall -25.6 [-53.5, -1.2], apples +0.48 [-0.24, +1.31]; after school apples +0.00 [+0.00, +0.00]; Button World -0.3 [-6.6, +5.7]
+        minus big: after Button World wall -12.1 [-38.0, +13.0], apples +0.73 [-0.06, +1.66]; after school apples +1.49 [-0.08, +3.28]; Button World -7.0 [-13.2, -1.0]
+RULE: OWN keeps 42.1% of his school apples; at least 50% needed: DROPPED
+own after school = even after school, every Bob: True

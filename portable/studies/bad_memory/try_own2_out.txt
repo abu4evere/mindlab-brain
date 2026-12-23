@@ -1,0 +1,13 @@
+48 Bobs; 95% intervals
+  today wall  20.8 ->  75.1, body  76.6 -> 103.8, apples 4.35 -> 1.04 = 24% kept [+17, +33], Button World 86.6% (277 lives)
+  even  wall  10.5 ->  53.2, body  68.3 ->  54.8, apples 5.13 -> 1.68 = 33% kept [+25, +44], Button World 83.9% (286 lives)
+  big   wall  18.0 ->  39.7, body  55.8 ->  87.5, apples 3.64 -> 1.43 = 39% kept [+30, +52], Button World 90.6% (265 lives)
+  own   wall  10.5 ->  27.6, body  68.3 ->  45.7, apples 5.13 -> 2.16 = 42% kept [+30, +59], Button World 83.6% (286 lives)
+  copy  wall  10.5 ->  38.5, body  68.3 ->  63.4, apples 5.13 -> 1.77 = 35% kept [+25, +48], Button World 82.8% (290 lives)
+  copy minus today: after Button World wall -36.7 [-70.9, +1.2], apples +0.74 [+0.25, +1.26]; Button World -3.9 [-8.7, +1.3]
+  copy minus even: after Button World wall -14.7 [-36.6, +8.1], apples +0.09 [-0.46, +0.65]; Button World -1.2 [-6.6, +4.2]
+  copy minus big: after Button World wall -1.3 [-26.4, +29.5], apples +0.34 [-0.21, +0.88]; Button World -7.8 [-13.6, -2.2]
+  copy minus own: after Button World wall +10.8 [-10.6, +38.2], apples -0.38 [-1.14, +0.22]; Button World -0.8 [-7.3, +5.8]
+  copy, his own loss: wall +28.0 [+10.9, +57.8], apples -3.36 [-4.88, -2.03]
+  copy after school = even after school, every Bob: True
+RULE: own keeps 42.1%, copy keeps 34.6% | at least 50% needed | goes on: none 
