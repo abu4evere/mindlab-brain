@@ -101,7 +101,7 @@ from general knowledge; to read before citing in a paper).
 - **Two senses together, eyes + nose** (23 Dec 2026, for `design/portable_brain/eyes_nose_draft_v1.md`, which says how much of each was read). Animals (PubMed): Newman & Hartline 1981 (10.1126/science.7256281; snake cells that join eyes and
   heat sense); Meredith & Stein 1983 (10.1126/science.6867718) and 1986 (10.1152/jn.1986.56.3.640; joining helps most when each sense alone is weak); Schwenk 1994 (10.1126/science.263.5153.1573; why snakes have forked tongues);
   Ernst & Banks 2002 (10.1038/415429a); Collett et al. 2025 (10.1016/j.cub.2024.12.034; ants, smell and sight); Srinivasan, Laughlin & Dubs 1982 (10.1098/rspb.1982.0085) and Carandini & Heeger 2011 (10.1038/nrn3136): nerves
-  turn quiet signals up. Machines: Wang, Tran & Feiszli 2020 (arXiv 1905.12681; more senses often lose to one) and Wu et al. 2022 (arXiv 2202.05306; greedy learning from the easier sense); Singh et al. 2023 (10.1038/s42256-022-00599-w; plumes);
+  turn quiet signals up; Turkewitz & Kenny 1982 (10.1002/dev.420150408; senses that start one after another compete less); Vogelsang et al. 2026 (10.1111/desc.70099; starting with blurred sight). Machines: Wang, Tran & Feiszli 2020 (arXiv 1905.12681; more senses often lose to one) and Wu et al. 2022 (arXiv 2202.05306; greedy learning from the easier sense); Singh et al. 2023 (10.1038/s42256-022-00599-w; plumes);
   Andrychowicz et al. 2020 (arXiv 2006.05990; always normalize what the agent senses); Kim et al. 2024 (arXiv 2410.09972; learning to redraw everything misses what is small but matters).
 
 ## 9. Worlds like ACL

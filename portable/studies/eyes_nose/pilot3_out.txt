@@ -1,0 +1,18 @@
+32 Bobs; 95% intervals over Bobs unless it says 97.5%
+  late gain            apples: lives 21-40  1.58 | 41-60  0.88 | 81-120  3.68 | wall 51%, self 40%, starved 9%, survived 0% | nearer moves with no apple seen, 81-120 +5.07 [+4.01, +6.09]
+  late ghost gain      apples: lives 21-40  0.51 | 41-60  0.91 | 81-120  5.14 | wall 46%, self 45%, starved 8%, survived 1% | nearer moves with no apple seen, 81-120 +5.38 [+4.81, +5.95]
+  late                 apples: lives 21-40  0.77 | 41-60  1.17 | 81-120  4.83 | wall 48%, self 42%, starved 8%, survived 2% | nearer moves with no apple seen, 81-120 +5.09 [+4.46, +5.73]
+  late ghost           apples: lives 21-40  0.49 | 41-60  1.33 | 81-120  4.97 | wall 49%, self 42%, starved 6%, survived 4% | nearer moves with no apple seen, 81-120 +4.91 [+4.18, +5.54]
+  fog+two gain         apples: lives 21-40  2.88 | 41-60  4.49 | 81-120  6.95 | wall 52%, self 42%, starved 4%, survived 2% | nearer moves with no apple seen, 81-120 +5.57 [+4.87, +6.32]
+  fog+two ghost gain   apples: lives 21-40  2.71 | 41-60  4.16 | 81-120  7.10 | wall 46%, self 45%, starved 6%, survived 4% | nearer moves with no apple seen, 81-120 +6.17 [+5.60, +6.74]
+  fog+two              apples: lives 21-40  4.46 | 41-60  5.75 | 81-120  6.49 | wall 59%, self 31%, starved 4%, survived 6% | nearer moves with no apple seen, 81-120 +5.28 [+4.73, +5.84]
+  fog+two ghost        apples: lives 21-40  3.93 | 41-60  5.63 | 81-120  6.18 | wall 54%, self 39%, starved 4%, survived 3% | nearer moves with no apple seen, 81-120 +5.37 [+4.83, +5.91]
+  late gain: nose minus ghost nose, lives 41-60  97.5% -0.04 [-0.27, +0.20] (15 up, 16 down)
+  late gain: nose minus ghost nose, lives 81-120 97.5% -1.46 [-2.93, -0.09] (10 up, 22 down)
+    nearer moves with no apple seen, lives 81-120 -0.31 [-1.56, +0.88]
+    late minus always open, same nose, lives 81-120 -3.28 [-4.56, -2.03]; ghost -1.96 [-3.36, -0.56]
+  late raw: nose minus ghost nose, lives 41-60  97.5% -0.16 [-0.65, +0.41] (12 up, 20 down)
+  late raw: nose minus ghost nose, lives 81-120 97.5% -0.14 [-1.76, +1.48] (16 up, 16 down)
+    nearer moves with no apple seen, lives 81-120 +0.18 [-0.72, +1.17]
+    late minus always open, same nose, lives 81-120 -1.66 [-3.00, -0.24]; ghost -1.22 [-2.68, +0.18]
+RULE: {'gain': False, 'raw': False} -> no; the looks end here
