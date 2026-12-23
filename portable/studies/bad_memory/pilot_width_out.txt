@@ -1,0 +1,4 @@
+40 cells: wall crashes per 1,000 steps 0.48, in school lives 21-40 3.16, share 0.15 (needs 0.25 or less)
+60 cells: wall crashes per 1,000 steps 0.29, in school lives 21-40 3.16, share 0.09 (needs 0.25 or less)
+80 cells: wall crashes per 1,000 steps 0.19, in school lives 21-40 3.16, share 0.06 (needs 0.25 or less)
+width: 40
