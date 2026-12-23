@@ -28,6 +28,11 @@ class Config:
     lp_window: int = 20
     reward_scale: float = 10.0
     gamma: float = 0.97
+    # "A curiosity that wakes up" (design/portable_brain/curiosity_wake_draft_v2.md): what makes an action he already
+    # tried pull again. "off" is today's rule, unchanged. Only `LearningProgress.bonus` reads these.
+    lp_wake: str = "off"  # "off" | "stale" | "surprise"
+    lp_stale_t: int = 300  # visits to a situation until an old test is fully stale
+    lp_alarm_q: float = 5.0  # standard errors above what he is used to that ring the alarm
 
 
 CONFIG = Config()
