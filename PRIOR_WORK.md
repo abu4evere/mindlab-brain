@@ -50,6 +50,9 @@ from general knowledge; to read before citing in a paper).
 - **Own know-how per body, and memories that go stale** (23 Dec 2026, for `design/portable_brain/forgetting_cure_draft_v3.md`; DreamerV3: replay section read; the others: search summaries only, to read before the freeze): Kapturowski et al. 2019, *R2D2* (stored inner
   states go stale; burn-in); Hafner et al. 2023, *DreamerV3* (arXiv 2301.04104; starts from stored inner states and writes the fresh ones back, which is our FRESH); Kessler et al. 2022, *OWL* (AAAI; arXiv 2106.02940; shared senses, a head per task); Wolczyk et al. 2021,
   *Continual World* (arXiv 2105.10919).
+- **Few awake cells, and a picture that opens old memories** (23 Dec 2026, for `design/portable_brain/fly_photo_draft_v1.md`, which says how much of each was read): Sprechmann et al. 2018, *Memory-based Parameter Adaptation* (arXiv 1802.10542; closest to the photo idea: looks up alike
+  memories and learns from them for a moment before each answer; no agent); Shen, Dasgupta & Navlakha (arXiv 2107.07617; the fly: fixed random wiring, few cells awake, only their connections change); Bricken et al. 2023 (arXiv 2303.11934; Adam pushes sleeping cells; cells die when the part before them learns along);
+  Liu et al. 2019 (1811.06626), Rafati & Noelle 2019 (1909.01575), Hernandez-Garcia & Sutton 2019 (1912.04002); a fly circuit with replay (bioRxiv 2023.01.18.524467, to read); Sabandal et al. 2021 (10.1038/s41586-020-03154-y), Ryan et al. 2015 (10.1126/science.aaa5542), Caron et al. 2013 (10.1038/nature12063).
 - **Thousand Brains Project / Monty** (Hawkins and colleagues; Numenta's research arm, a non-profit since early 2025;
   open source). Learning by moving sensors, each learning unit with its own map (reference frame) of an object, units
   voting; new objects learned without overwriting old ones. **What Bob takes** (roadmap, 17 Dec 2026): separate small
