@@ -4,6 +4,8 @@ Bob is today's Bob (portable/config.py), untouched. Snake as always: 10 x 10, 2 
   +one  one smell number at the head     +two  two, left and right (a forked tongue)     +ghost  the same nose, but it smells ghosts, not food
   random  random moves on the same boards
 A nose is used if the body with it eats more than the same body with the ghost nose. The two senses work together if both beats eyes alone and nose alone.
+The hidden apple: on every step where one safe move brings him nearer to the nearest apple and another does not, does he take a nearer one? Counted apart for steps where his
+eyes see an apple and steps where they see none, against the share a blind pick among the safe moves would give. A nose that is used shows up in the steps without a seen apple.
 python pilot.py 6 32 ; python pilot.py 0 32 only prints"""
 import os
 
@@ -21,11 +23,25 @@ from portable.body import check_obs  # noqa: E402
 from portable.config import Config  # noqa: E402
 from portable.fast.engine import FastAgent  # noqa: E402
 from portable.worlds.eyes_nose_snake import EyesNoseSnake  # noqa: E402
+from portable.worlds.snake import _DIRS  # noqa: E402
 
 OUT, SEEDS, LIVES, FROM = Path("D:/mindlab/portable/output/eyes_nose_pilot"), range(1800, 1848), 120, 40
 ARMS = {"far": (None, "none", 0), "far+one": (None, "one", 0), "far+one ghost": (None, "one", 1), "far+two": (None, "two", 0), "far+two ghost": (None, "two", 1),
         "fog": (2, "none", 0), "fog+one": (2, "one", 0), "fog+one ghost": (2, "one", 1), "fog+two": (2, "two", 0), "fog+two ghost": (2, "two", 1),
         "dark+two": (0, "two", 0), "random": (None, "none", 0)}
+
+
+def nearer(w):
+    """Which of the three moves are safe, and which of those bring the head nearer to the nearest apple (steps on the grid). Never shown to him."""
+    r, c = w.snake[0]
+    far = lambda y, x: min(abs(y - i) + abs(x - j) for i, j in w.apples)  # noqa: E731
+    out = []
+    for a in range(3):
+        d = _DIRS[(w.heading + a - 1) % 4]
+        y, x = r + d[0], c + d[1]
+        safe = 0 <= y < w.size and 0 <= x < w.size and (y, x) not in w.snake[:-1]
+        out.append((safe, safe and far(y, x) < far(r, c)))
+    return out
 
 
 def one(job):
@@ -35,14 +51,19 @@ def one(job):
     ag, dice = FastAgent(Config(), np.random.default_rng(seed)), np.random.default_rng([seed, 99])
     ag.attach(world)
     for k in range(LIVES):
-        obs, n = check_obs(world.reset(seed * 1000 + k), world), 0
+        obs, n, t = check_obs(world.reset(seed * 1000 + k), world), 0, np.zeros((2, 3))  # rows: no apple seen, apple seen; steps, nearer, nearer by a blind pick
         while not obs.done:
             a = int(dice.integers(3)) if arm == "random" else ag.act(obs)
+            if k >= FROM and world.apples:
+                m = nearer(world)
+                safe, good = sum(x for x, _ in m), sum(y for _, y in m)
+                if 0 < good < safe:
+                    t[int(any(h[2] == "apple" and (sight is None or h[3] <= sight) for h in world.last_ray_hits))] += 1, m[a][1], good / safe
             nxt = check_obs(world.step(a), world)
             if arm != "random":
                 ag.learn(obs, a, nxt)
             obs, n = nxt, n + 1
-        out.append([n, world.apples_eaten, world.death_reason])
+        out.append([n, world.apples_eaten, world.death_reason, t.tolist()])
     tmp = OUT / f"{arm}_{seed}.tmp"
     with open(tmp, "w") as f:
         json.dump(dict(arm=arm, seed=seed, lives=out, seconds=round(time.time() - t0)), f)
@@ -66,6 +87,13 @@ def show(n):
         d = [x[2] for x in L]
         print(f"  {a:14s} apples {ap[a].mean():5.2f} | first 20 lives {np.mean([x[1] for s in S for x in R[a][s][:20]]):5.2f}, last 20 {np.mean([x[1] for s in S for x in R[a][s][-20:]]):5.2f} | steps {np.mean([x[0] for x in L]):5.0f} | "
               + ", ".join(f"{k} {100 * d.count(k) / len(d):.0f}%" for k in ("wall", "self", "starved", "survived")))
+    T = {a: np.array([np.sum([x[3] for x in R[a][s][FROM:]], 0) for s in S]) for a in ARMS}  # Bob x (unseen, seen) x (steps, nearer, blind pick)
+    pull = {a: 100 * (t[..., 1] - t[..., 2]) / np.maximum(t[..., 0], 1) for a, t in T.items()}
+    print("  the hidden apple: nearer moves above a blind pick among the safe ones, in points")
+    for a, t in T.items():
+        print(f"  {a:14s} no apple seen ({100 * t[:, 0, 0].sum() / t[..., 0].sum():3.0f}% of steps): {ci(pull[a][:, 0])}" + ("" if ARMS[a][0] == 0 else f" | apple seen: {ci(pull[a][:, 1])}"))
+    for a, z in (("far+one", "far+one ghost"), ("far+two", "far+two ghost"), ("fog+one", "fog+one ghost"), ("fog+two", "fog+two ghost")):
+        print(f"  {a:9s} minus {z:14s} no apple seen {ci(pull[a][:, 0] - pull[z][:, 0])}")
     for a, z in (("far+one", "far+one ghost"), ("far+two", "far+two ghost"), ("fog+one", "fog+one ghost"), ("fog+two", "fog+two ghost"), ("far+one", "far"), ("far+two", "far"), ("fog+one", "fog"), ("fog+two", "fog"),
                  ("fog+two", "fog+one"), ("fog+two", "dark+two"), ("fog", "far"), ("dark+two", "random")):
         v = ap[a] - ap[z]
