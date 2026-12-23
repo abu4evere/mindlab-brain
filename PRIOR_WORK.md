@@ -108,7 +108,12 @@ from general knowledge; to read before citing in a paper).
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
 - Newer many-agent worlds: Neural MMO (Suarez et al. 2019), Melting Pot (Leibo et al. 2021). To check.
 
-## 10. Has anybody done the whole thing? (first quick search, 23 Dec 2026, after the creator was advised to check the literature)
+## 10. Has anybody done the whole thing? (23 Dec 2026, after the creator was advised to check the literature)
+**The full check is in `LITERATURE_CHECK.md`** (37 papers: 6 read whole or mostly, 24 in the parts that matter, 7 only as abstracts). In short: every piece is known, also most of our cure; the whole mix was not found, which is not proof.
+New there and close to us: ShiftBench 2026 (arXiv 2612.33029; games one after another in one memory network), Nijjer 2026 (2607.19749; keeps every memory and still forgets), Dulberg et al. 2023 (10.1073/pnas.2221180120; a scorer per need), Creatures 1996 (small brain, needs, learns while it lives), Pierce & Kuipers 1997 (senses and motors without names), Singh et al. 2010 (hunger and play).
+**Wording rule from the check:** Bob has an own in-and-out part per body, so his wiring knows which body he is in. Do not write that nothing tells him; write that his brain gets no word or number for it.
+What follows is the first quick search, kept as it was:
+
 **No paper found yet that puts it all together** (one small brain, body needs, learning progress, moved between different bodies, tested for forgetting). This was a handful of searches, not a review: "not found" is not "new".
 Every piece exists already. Closest, and how much was read:
 - **Body needs as the only drive, with deep learning:** Yoshida, Daikoku, Nagai & Kuniyoshi 2024, *Emergence of integrated behaviors through direct optimization for homeostasis* (*Neural Networks* 177:106379) [title only, **read first**]; Yoshida, Sprekeler & Gutkin 2025, review (arXiv 2507.04998) [search summary];
