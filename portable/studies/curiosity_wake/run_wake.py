@@ -1,14 +1,13 @@
 """One Bob, one world, one version of "a curiosity that wakes up" (design/portable_brain/curiosity_wake_draft_v2.md).
 
   python run_wake.py --world new|same|snake --arm today|stale|surprise|stale_sham|surprise_sham|random --seeds 810 811
-         [--t 300] [--q 5] [--lives 5] [--out DIR]
+         [--t 300] [--q 5] [--lives 5] [--out DIR] [--engine fast|python]
 
 The rules live in portable/core/progress.py; the two shams are made here, outside the brain. A record-only plan wrapper asks, with
 a copy of his random stream, what today's pull would have chosen at the same moment, and (Button World, food lamp on) what his own
 scores put first with no pull at all. Saved per step: life, t, situation, action, today's choice, need, food lamp on, own first
 choice (-1: not asked); per life: the outcomes. Finished runs are skipped."""
 import argparse
-import copy
 import dataclasses
 import json
 import sys
@@ -23,6 +22,7 @@ from portable import checks  # noqa: E402
 from portable.body import check_obs, felt  # noqa: E402
 from portable.config import Config  # noqa: E402
 from portable.core.progress import LearningProgress  # noqa: E402
+from portable.fast.engine import FastAgent  # noqa: E402
 from portable.worlds.buttons import ButtonWorld  # noqa: E402
 from portable.worlds.snake import SnakeWorld  # noqa: E402
 
@@ -56,10 +56,10 @@ def path(out, world, arm, seed):
     return Path(out) / f"{world}_{arm}_{seed}.npz"
 
 
-def make_agent(arm, seed, body, t, q, out, world):
+def make_agent(arm, seed, body, t, q, out, world, engine):
     wake = {"today": "off"}.get(arm, arm.split("_")[0])
     cfg = dataclasses.replace(Config(), lp_wake=wake, lp_stale_t=t, lp_alarm_q=q)
-    ag = agent_mod.Agent(cfg, np.random.default_rng(seed))
+    ag = (FastAgent if engine == "fast" else agent_mod.Agent)(cfg, np.random.default_rng(seed))
     ag.attach(body)
     if arm.endswith("_sham"):
         b = ag._bundles[ag._attached_id]
@@ -73,30 +73,40 @@ def make_agent(arm, seed, body, t, q, out, world):
 
 def recorder(ag, body, rec):
     lp, inner = ag._bundles[ag._attached_id].lp, ag._bundles[ag._attached_id].lp.region
+    base, twin = getattr(ag, "plan_fn", _plan), np.random.default_rng(0)
 
     def region(z):
         rec["region"] = inner(z)
         return rec["region"]
 
     def plan(z, n, emb, mv, value, needs, lp_bonus, cfg, rng):
-        twin = copy.deepcopy(rng)
-        chosen, calls = _plan(z, n, emb, mv, value, needs, lp_bonus, cfg, rng)
-        r, ask = rec["region"], lambda f: int(_plan(z, n, emb, mv, value, needs, f, cfg, copy.deepcopy(twin))[0])
+        state = rng.bit_generator.state
+        chosen, calls = base(z, n, emb, mv, value, needs, lp_bonus, cfg, rng)
+        r = rec["region"]
+
+        def ask(pull):
+            twin.bit_generator.state = state
+            return int(base(z, n, emb, mv, value, needs, pull, cfg, twin)[0])
+
         same = all(lp.bonus(r, a) == lp.bonus_today(r, a) for a in range(n))
         rec["today"] = int(chosen) if same else ask(lambda a: lp.bonus_today(r, a))
         rec["lamp"] = int(body._lamps[body.enabling_lamp]) if isinstance(body, ButtonWorld) else -1
         rec["own"] = ask(lambda a: 0.0) if rec["lamp"] == 1 else -1
         return chosen, calls
 
-    lp.region, agent_mod.plan = region, plan
+    lp.region = region
+    if isinstance(ag, FastAgent):
+        ag.plan_fn = plan
+    else:
+        agent_mod.plan = plan
 
 
-def run(world, arm, seed, t=300, q=5.0, lives=None, out=OUT, record=True, save=True):
+def run(world, arm, seed, t=300, q=5.0, lives=None, out=OUT, record=True, save=True, engine="fast"):
     p = path(out, world, arm, seed)
     if save and p.exists():
         return None
     t0, body = time.time(), SnakeWorld(size=10, n_apples=2, life=600) if world == "snake" else ButtonWorld()
-    ag, rec = None if arm == "random" else make_agent(arm, seed, body, t, q, out, world), {}
+    ag, rec = None if arm == "random" else make_agent(arm, seed, body, t, q, out, world, engine), {}
     dice = np.random.default_rng([seed, 99])
     agent_mod.plan = _plan
     if ag and record:
@@ -125,7 +135,7 @@ def run(world, arm, seed, t=300, q=5.0, lives=None, out=OUT, record=True, save=T
         d |= {"apples": int(body.apples_eaten), "death": body.death_reason} if world == "snake" else {"roles": list(body.roles)}
         done.append(d)
     agent_mod.plan = _plan
-    info = {"world": world, "arm": arm, "seed": seed, "t": t, "q": q, "lives": done, "seconds": round(time.time() - t0),
+    info = {"world": world, "arm": arm, "seed": seed, "t": t, "q": q, "engine": engine, "lives": done, "seconds": round(time.time() - t0),
             "alarms": ag._bundles[ag._attached_id].lp.n_alarms if ag else 0,
             "max_felt": ag._bundles[ag._attached_id].lp.max_felt if ag else 0.0}
     if save:
@@ -145,6 +155,7 @@ if __name__ == "__main__":
     ap.add_argument("--q", type=float, default=5.0)
     ap.add_argument("--lives", type=int)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--engine", choices=("fast", "python"), default="fast")
     a = ap.parse_args()
     for s in a.seeds:
-        run(a.world, a.arm, s, a.t, a.q, a.lives, a.out)
+        run(a.world, a.arm, s, a.t, a.q, a.lives, a.out, engine=a.engine)

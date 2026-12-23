@@ -40,6 +40,8 @@ viewer/inside/
 brain_v2/V221/output/read/
 brain_v2/V223/output_checks/
 fast/*.dll
+portable/fast/*.dll
+portable/fast/*.so
 fast/*.so
 fast/tmp*/
 fast/*.new
