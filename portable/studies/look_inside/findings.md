@@ -31,13 +31,17 @@ guesses +0.76 (eyes) and +0.59 (no eyes). At birth he guessed about 0.
 - **The place result always had its control** and is unchanged. It is strongest next to the wall and fades with distance
   (eyes: 1.08, 0.42, 0.19 at 1, 2, 3 cells).
 - **Without eyes, this is what "heat" came to mean.** In that walk the heat is the only sense that changes. The far case
-  is not "no wall near": heat reports the nearest wall in any direction, 3-4 cells away there.
+  is not "no wall near": heat reports the nearest wall in any direction, 3-4 cells away there. So the wall part without
+  eyes means "heat at its highest" against "medium heat". There he also expects harm from a safe straight step (hunger
+  +0.22 [+0.14, +0.32], true +0.005).
+- **With the wall far he shows no preference for straight:** 41% and 25% are both compatible with picking one move in three.
 
 ## After the data
 - **How fast.** The wall part is first above 2 after a median of 3 lives and 2 wall crashes with eyes, 4 lives and 3.5
   crashes without. All 32 Bobs get there.
   **But it wobbles without eyes:** 10 of 16 are at 2 or less again at some later look (4 at the last), against 3 of 16 with
-  eyes. (The first version said 1.5 crashes for both; that was without the control.)
+  eyes. So "learned after 3-4 crashes" is not a fair summary for that body: it comes, and in many Bobs it partly goes. One
+  Bob with eyes (203) passed 2 before any wall crash; what drove that was not looked into. (The first version said 1.5 crashes for both; that was without the control.)
 - **It shows in what he does, with eyes:** wall crashes per 1,000 steps fall from 6.6 (lives 1-5) to 1.9 (last 20 lives).
 - **Without eyes he knows but can hardly use it:** 7.8 to 5.9. Heat says "near a wall", never which side.
 - **Does it last?** The wall part is larger at the last look than after life 5 in both bodies: +4.4 [+3.1, +5.7] and +1.3
