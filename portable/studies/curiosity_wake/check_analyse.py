@@ -6,12 +6,11 @@ import analyse_wake as A
 
 
 def fake(out, stale_new, sham_new, surprise_new, same_meals, snake):
-    g = np.random.default_rng(1)
     for w, arms in A.ARMS.items():
         for arm in arms:
             for s in A.SEEDS[w]:
                 p = {"today": 0.6, "stale": stale_new, "stale_sham": sham_new, "surprise": surprise_new, "surprise_sham": 0.6, "random": 1.0}[arm] if w == "new" else 1.0  # as in the saved runs (lives 3-5: 16 of 16 Bobs)
-                lives, rows = [], []
+                lives, rows, g = [], [], np.random.default_rng([s, len(w)])  # the same luck in every arm, so an equal chance is an exact tie
                 for k in range(A.LIVES[w]):
                     ok = bool(g.random() < p); n = 40
                     m = int(round(4 * (same_meals if arm == "stale" and w == "same" else 1)))
