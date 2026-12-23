@@ -26,7 +26,7 @@ def lib():
         L, V, i = C.CDLL(str(LIB)), C.c_void_p, C.c_int
         for name, res, args in (("pb_new", V, [V] * 6), ("pb_free", None, [V]), ("pb_body", i, [V, i, i, i] + [V] * 5), ("pb_clear_window", None, [V]),
                                 ("pb_act", D, [V, i, i, i] + [V] * 6), ("pb_plan", i, [V, i] + [V] * 4), ("pb_learn1", None, [V, i, i] + [V] * 5),
-                                ("pb_learn2", None, [V, i, i, i, D, D] + [V] * 7), ("pb_learn3", None, [V, i] + [V] * 4)):
+                                ("pb_learn2", None, [V, i, i, i, D, D] + [V] * 7), ("pb_learn3", None, [V, i] + [V] * 4), ("pb_memory", I64, [V] * 4)):
             f = getattr(L, name)
             f.restype, f.argtypes = res, args
         _lib = L
@@ -98,6 +98,14 @@ class FastAgent(Agent):
         best, bonus = np.empty(len(bonus)), np.asarray(bonus, np.float64)
         self.calls = self._L.pb_plan(self._c, self._cbody[self._attached_id], _p(z), _p(needs), _p(bonus), _p(best))
         return best
+
+    def memory(self):
+        """Read-only: for every moment he ever learned from, in order: how often his action model and his scorer relived it, and
+        whether he still has it."""
+        n = self._L.pb_memory(self._c, None, None, None)
+        m, v, kept = np.zeros(n, np.int32), np.zeros(n, np.int32), np.zeros(n, np.uint8)
+        self._L.pb_memory(self._c, _p(m), _p(v), _p(kept))
+        return m, v, kept.astype(bool)
 
     def fast_plan(self, z, n_actions, act_emb, model, value, needs, lp_bonus, cfg, rng):
         best = self.scores(z, needs, [lp_bonus(a) for a in range(n_actions)])
