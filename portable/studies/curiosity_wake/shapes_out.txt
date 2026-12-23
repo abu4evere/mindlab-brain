@@ -1,0 +1,15 @@
+ramp 1/2  T  1000: tests 56.2% of settled steps, score given up per 1,000 steps   95.7 | lost lives (13): tests   39, food buttons   15, none in 1
+ramp 1/2  T 10000: tests 37.3% of settled steps, score given up per 1,000 steps   29.9 | lost lives (13): tests   15, food buttons    5, none in 2
+ramp 1    T   100: tests 59.4% of settled steps, score given up per 1,000 steps  129.2 | lost lives (13): tests   46, food buttons   19, none in 1
+ramp 1    T   300: tests 42.3% of settled steps, score given up per 1,000 steps   56.2 | lost lives (13): tests   20, food buttons    7, none in 1
+ramp 1    T  1000: tests 23.0% of settled steps, score given up per 1,000 steps   17.5 | lost lives (13): tests    8, food buttons    3, none in 2
+ramp 1    T  3000: tests 11.1% of settled steps, score given up per 1,000 steps    5.2 | lost lives (13): tests    3, food buttons    1, none in 3
+ramp 2    T   100: tests 24.0% of settled steps, score given up per 1,000 steps   43.8 | lost lives (13): tests   16, food buttons    6, none in 1
+ramp 2    T   300: tests  7.9% of settled steps, score given up per 1,000 steps   11.3 | lost lives (13): tests    5, food buttons    2, none in 1
+ramp 2    T  1000: tests  2.0% of settled steps, score given up per 1,000 steps    1.9 | lost lives (13): tests    1, food buttons    0, none in 9
+ramp 2    T  3000: tests  0.5% of settled steps, score given up per 1,000 steps    0.3 | lost lives (13): tests    0, food buttons    0, none in 13
+mark      T    40: tests  5.5% of settled steps, score given up per 1,000 steps   50.9 | lost lives (13): tests   12, food buttons    5, none in 0
+mark      T    80: tests  2.2% of settled steps, score given up per 1,000 steps   21.7 | lost lives (13): tests    4, food buttons    2, none in 2
+mark      T   160: tests  0.8% of settled steps, score given up per 1,000 steps    8.4 | lost lives (13): tests    1, food buttons    0, none in 8
+mark      T   320: tests  0.2% of settled steps, score given up per 1,000 steps    2.0 | lost lives (13): tests    0, food buttons    0, none in 13
+mark      T   640: tests  0.1% of settled steps, score given up per 1,000 steps    0.4 | lost lives (13): tests    0, food buttons    0, none in 13

@@ -1,0 +1,12 @@
+same jobs, settled: gap best - second best, 10/50/90%: [0.01 0.05 0.67]
+new jobs, last 150 steps of 13 lost lives: gap 10/50/90%: [0.07 0.56 2.36] | median per life: [1.91 1.56 1.15 0.26 0.17 1.35 0.29 0.44 0.29 1.53 0.59 0.34 0.26]
+clock steps  T   300: settled same-job steps that are tests 64.2% | lost lives, 210-30 steps before death: tests 74 (min 3), on the feeder or its switch 30 (none in 1 of 13)
+clock steps  T  1000: settled same-job steps that are tests 56.2% | lost lives, 210-30 steps before death: tests 49 (min 1), on the feeder or its switch 19 (none in 1 of 13)
+clock steps  T  3000: settled same-job steps that are tests 48.0% | lost lives, 210-30 steps before death: tests 31 (min 1), on the feeder or its switch 10 (none in 1 of 13)
+clock steps  T 10000: settled same-job steps that are tests 38.4% | lost lives, 210-30 steps before death: tests 22 (min 0), on the feeder or its switch 7 (none in 1 of 13)
+clock steps  T 30000: settled same-job steps that are tests 29.4% | lost lives, 210-30 steps before death: tests 12 (min 0), on the feeder or its switch 3 (none in 2 of 13)
+clock visits T   300: settled same-job steps that are tests 64.4% | lost lives, 210-30 steps before death: tests 67 (min 3), on the feeder or its switch 27 (none in 1 of 13)
+clock visits T  1000: settled same-job steps that are tests 56.2% | lost lives, 210-30 steps before death: tests 39 (min 1), on the feeder or its switch 15 (none in 1 of 13)
+clock visits T  3000: settled same-job steps that are tests 47.2% | lost lives, 210-30 steps before death: tests 22 (min 1), on the feeder or its switch 8 (none in 1 of 13)
+clock visits T 10000: settled same-job steps that are tests 37.3% | lost lives, 210-30 steps before death: tests 15 (min 0), on the feeder or its switch 5 (none in 2 of 13)
+clock visits T 30000: settled same-job steps that are tests 28.2% | lost lives, 210-30 steps before death: tests 8 (min 0), on the feeder or its switch 3 (none in 2 of 13)
