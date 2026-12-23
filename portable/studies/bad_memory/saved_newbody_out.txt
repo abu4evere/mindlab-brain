@@ -1,0 +1,9 @@
+48 seeds; crashes per 1,000 steps (both boards together)
+  wall lives   1-  5: flat-Snake Bob 23.3, Button Bob 23.6, newborn 22.5 | Snake - newborn +0.8 [-4.2, +6.1] | Snake - Button -0.3 [-4.6, +4.0]
+  wall lives   1- 20: flat-Snake Bob 10.4, Button Bob 10.0, newborn 9.4 | Snake - newborn +1.0 [-0.3, +2.4] | Snake - Button +0.5 [-0.7, +1.8]
+  wall lives   1- 40: flat-Snake Bob 9.2, Button Bob 8.3, newborn 8.3 | Snake - newborn +1.0 [+0.0, +1.9] | Snake - Button +0.9 [+0.1, +1.7]
+  wall lives  81-120: flat-Snake Bob 4.3, Button Bob 4.4, newborn 4.8 | Snake - newborn -0.5 [-1.0, +0.1] | Snake - Button -0.0 [-0.6, +0.5]
+  self lives   1-  5: flat-Snake Bob 3.8, Button Bob 4.0, newborn 3.0 | Snake - newborn +0.9 [-0.4, +2.3] | Snake - Button -0.2 [-1.6, +1.5]
+  self lives   1- 20: flat-Snake Bob 2.4, Button Bob 2.3, newborn 2.1 | Snake - newborn +0.3 [-0.1, +0.8] | Snake - Button +0.1 [-0.3, +0.5]
+  self lives   1- 40: flat-Snake Bob 2.4, Button Bob 2.4, newborn 2.3 | Snake - newborn +0.1 [-0.3, +0.5] | Snake - Button +0.0 [-0.3, +0.4]
+  self lives  81-120: flat-Snake Bob 3.0, Button Bob 2.7, newborn 2.8 | Snake - newborn +0.2 [-0.2, +0.6] | Snake - Button +0.3 [-0.1, +0.8]

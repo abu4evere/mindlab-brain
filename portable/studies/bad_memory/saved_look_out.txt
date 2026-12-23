@@ -1,0 +1,29 @@
+
+stale300: 144 Bobs, 40 lives each
+  lives  1- 5: wall 59.3%, self 18.2%, starved 22.5%, survived  0.0% | per 1,000 steps: wall 6.64, self 2.04 | apples 0.8, steps 89
+  lives  6-20: wall 47.8%, self 42.8%, starved  9.3%, survived  0.1% | per 1,000 steps: wall 4.73, self 4.23 | apples 2.3, steps 101
+  lives 21-40: wall 44.4%, self 51.0%, starved  3.9%, survived  0.8% | per 1,000 steps: wall 3.29, self 3.78 | apples 4.5, steps 135
+  steps since his last wall crash -> crashes compared with the same Bob's own average (1 = no change)
+        0-  250: 1347 crashes,  286750 steps, ratio 1.03 [1.00, 1.06]
+      250-  500:  317 crashes,  113391 steps, ratio 0.88 [0.80, 0.97]
+      500- 1000:  229 crashes,   90584 steps, ratio 0.99 [0.89, 1.09]
+     1000- 2000:   75 crashes,   38158 steps, ratio 1.07 [0.84, 1.35]
+     2000- 4000:    6 crashes,    8752 steps, ratio 0.73 [0.27, 1.73]
+     4000- more:    1 crashes,    1501 steps, ratio 1.14 [0.00, 2.18]
+
+today: 144 Bobs, 40 lives each
+  lives  1- 5: wall 60.4%, self 18.2%, starved 21.4%, survived  0.0% | per 1,000 steps: wall 6.70, self 2.02 | apples 0.8, steps 90
+  lives  6-20: wall 46.1%, self 43.1%, starved 10.8%, survived  0.0% | per 1,000 steps: wall 4.27, self 4.00 | apples 2.3, steps 108
+  lives 21-40: wall 40.7%, self 51.4%, starved  6.7%, survived  1.1% | per 1,000 steps: wall 2.79, self 3.52 | apples 4.3, steps 146
+  steps since his last wall crash -> crashes compared with the same Bob's own average (1 = no change)
+        0-  250: 1189 crashes,  285497 steps, ratio 1.05 [1.02, 1.09]
+      250-  500:  323 crashes,  123512 steps, ratio 0.90 [0.82, 0.99]
+      500- 1000:  241 crashes,  102412 steps, ratio 1.00 [0.88, 1.13]
+     1000- 2000:   71 crashes,   52617 steps, ratio 0.77 [0.61, 0.98]
+     2000- 4000:   20 crashes,   17755 steps, ratio 0.89 [0.63, 1.21]
+     4000- more:    0 crashes,    1026 steps, ratio 0.00 [0.00, 0.00]
+
+random: 144 Bobs, 40 lives each
+  lives  1- 5: wall 98.1%, self  1.9%, starved  0.0%, survived  0.0% | per 1,000 steps: wall 49.41, self 0.98 | apples 0.3, steps 20
+  lives  6-20: wall 98.0%, self  2.0%, starved  0.0%, survived  0.0% | per 1,000 steps: wall 48.94, self 0.99 | apples 0.4, steps 20
+  lives 21-40: wall 97.4%, self  2.6%, starved  0.0%, survived  0.0% | per 1,000 steps: wall 48.52, self 1.32 | apples 0.3, steps 20

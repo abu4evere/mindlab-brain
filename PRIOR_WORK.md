@@ -39,6 +39,10 @@ from general knowledge; to read before citing in a paper).
 - **CLEAR** (Rolnick et al., NeurIPS 2019; no DOI): replay of old experiences with behaviour preservation in
   reinforcement learning. Council's top pick for Bob's forgetting.
 
+- **Forgetting danger** (23 Dec 2026, for `design/portable_brain/bad_memory_draft_v1.md`, which says how much of each was read): Lipton et
+  al. 2016-18, *Intrinsic Fear* (arXiv 1611.01211; closest: agents that avoid a disaster forget it and repeat it); Schaul et al. 2016
+  (arXiv 1511.05952); Elfwing & Seymour 2017, *MaxPain* (10.1109/DEVLRN.2017.8329799); Mahajan et al. 2025 (10.7554/eLife.101371); Bouton
+  2002 (10.1016/S0006-3223(02)01546-9); Wu et al. 2017 (10.1038/nn.4507); Denrell & March 2001, *hot stove effect*.
 - **Thousand Brains Project / Monty** (Hawkins and colleagues; Numenta's research arm, a non-profit since early 2025;
   open source). Learning by moving sensors, each learning unit with its own map (reference frame) of an object, units
   voting; new objects learned without overwriting old ones. **What Bob takes** (roadmap, 17 Dec 2026): separate small
