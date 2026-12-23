@@ -1,0 +1,21 @@
+own: 32 Bobs; the same Bobs as in the repeat: 32 of 32; days counted per Bob 975 of 1500
+  after school       error, share of the change: written 0.27 [0.23, 0.30], store 0.27 [0.23, 0.30], living 0.30 [0.26, 0.34], exam 0.35 [0.25, 0.49] | inner state off by: written 0.0068, store 0.0068 | hunger error x1000: written 11.7, store 11.7, living 12.4, exam 8.2
+                     living minus store +0.032 [0.02, 0.05], exam minus living +0.046 [-0.04, 0.19]
+  after Button World error, share of the change: written 0.21 [0.19, 0.23], store 0.21 [0.19, 0.23], living 0.47 [0.37, 0.60], exam 0.82 [0.55, 1.17] | inner state off by: written 0.0207, store 0.0207 | hunger error x1000: written 10.1, store 10.1, living 15.8, exam 16.4
+                     living minus store +0.260 [0.17, 0.39], exam minus living +0.347 [0.08, 0.67]
+o_fresh: 32 Bobs; the same Bobs as in the repeat: 32 of 32; days counted per Bob 996 of 1500
+  after school       error, share of the change: written 0.30 [0.27, 0.33], store 0.26 [0.23, 0.29], living 0.26 [0.24, 0.29], exam 0.41 [0.32, 0.50] | inner state off by: written 0.0063, store 0.0002 | hunger error x1000: written 13.2, store 12.3, living 12.4, exam 8.8
+                     living minus store +0.001 [-0.00, 0.00], exam minus living +0.142 [0.06, 0.24]
+  after Button World error, share of the change: written 0.51 [0.42, 0.60], store 0.24 [0.21, 0.27], living 0.25 [0.22, 0.28], exam 0.37 [0.30, 0.45] | inner state off by: written 0.0181, store 0.0002 | hunger error x1000: written 45.3, store 9.2, living 10.1, exam 9.7
+                     living minus store +0.005 [0.00, 0.01], exam minus living +0.124 [0.07, 0.19]
+e_fresh: 32 Bobs; the same Bobs as in the repeat: 32 of 32; days counted per Bob 991 of 1500
+  after school       error, share of the change: written 0.30 [0.27, 0.34], store 0.26 [0.24, 0.29], living 0.26 [0.24, 0.29], exam 0.41 [0.32, 0.50] | inner state off by: written 0.0063, store 0.0002 | hunger error x1000: written 13.3, store 12.4, living 12.4, exam 8.8
+                     living minus store +0.001 [-0.00, 0.00], exam minus living +0.141 [0.06, 0.24]
+  after Button World error, share of the change: written 0.43 [0.38, 0.48], store 0.30 [0.27, 0.34], living 0.30 [0.27, 0.34], exam 0.70 [0.48, 1.03] | inner state off by: written 0.0167, store 0.0002 | hunger error x1000: written 39.3, store 9.6, living 10.3, exam 7.9
+                     living minus store +0.002 [0.00, 0.00], exam minus living +0.396 [0.18, 0.72]
+b_fresh: 32 Bobs; the same Bobs as in the repeat: 32 of 32; days counted per Bob 934 of 1500
+  after school       error, share of the change: written 0.32 [0.29, 0.35], store 0.27 [0.25, 0.30], living 0.28 [0.25, 0.30], exam 0.30 [0.26, 0.35] | inner state off by: written 0.0061, store 0.0003 | hunger error x1000: written 14.5, store 13.4, living 13.6, exam 6.4
+                     living minus store +0.002 [0.00, 0.00], exam minus living +0.028 [-0.01, 0.07]
+  after Button World error, share of the change: written 0.50 [0.44, 0.57], store 0.31 [0.29, 0.34], living 0.32 [0.29, 0.35], exam 0.59 [0.48, 0.71] | inner state off by: written 0.0200, store 0.0003 | hunger error x1000: written 42.5, store 10.2, living 11.3, exam 8.2
+                     living minus store +0.004 [0.00, 0.01], exam minus living +0.269 [0.17, 0.38]
+the gap living minus store after Button World: OWN 0.260, NEW 0.005, NEW minus OWN -0.256 [-0.38, -0.16]; at most half: True
