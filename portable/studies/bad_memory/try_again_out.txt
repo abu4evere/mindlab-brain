@@ -1,0 +1,13 @@
+96 new Bobs; 95% intervals
+  today    wall  23.1 ->  84.8, body  58.3 ->  95.6, apples 4.13 -> 1.15 = 27.8% kept [+21, +36], Button World 87.7%
+  even     wall  18.0 ->  53.6, body  59.7 ->  90.0, apples 3.74 -> 1.35 = 36.2% kept [+29, +45], Button World 86.6%
+           minus today : after school apples -0.39 [-1.40, +0.56], wall -5.1 [-15.0, +4.7] | after Button World apples +0.20 [-0.15, +0.56], wall -31.2 [-56.9, -7.6] | Button World -1.1 [-4.9, +2.5]
+  own      wall  18.0 ->  23.6, body  59.7 ->  53.4, apples 3.74 -> 1.81 = 48.4% kept [+39, +59], Button World 86.6%
+           minus today : after school apples -0.39 [-1.40, +0.56], wall -5.1 [-15.0, +4.7] | after Button World apples +0.66 [+0.27, +1.03], wall -61.2 [-87.6, -37.3] | Button World -1.1 [-4.9, +2.7]
+           minus even  : after school apples +0.00 [+0.00, +0.00], wall +0.0 [+0.0, +0.0] | after Button World apples +0.46 [+0.13, +0.78], wall -30.0 [-49.2, -11.0] | Button World -0.0 [-4.2, +4.1]
+  o_fresh  wall  14.5 ->  33.5, body  51.8 ->  78.1, apples 3.70 -> 2.21 = 59.6% kept [+49, +73], Button World 89.7%
+           minus today : after school apples -0.43 [-1.50, +0.63], wall -8.7 [-17.6, +2.2] | after Button World apples +1.06 [+0.62, +1.48], wall -51.3 [-77.5, -28.2] | Button World +2.0 [-1.8, +5.8]
+           minus even  : after school apples -0.04 [-0.86, +0.86], wall -3.5 [-11.6, +6.8] | after Button World apples +0.85 [+0.39, +1.34], wall -20.1 [-40.3, -1.4] | Button World +3.1 [-0.6, +6.8]
+           minus own   : after school apples -0.04 [-0.86, +0.86], wall -3.5 [-11.6, +6.8] | after Button World apples +0.40 [-0.06, +0.89], wall +9.9 [-6.9, +25.0] | Button World +3.1 [-0.3, +6.5]
+apples after Button World as a share of today's school apples: {'today': '27.8%', 'even': '32.8%', 'own': '43.8%', 'o_fresh': '53.4%'}
+RULE: o_fresh goes on to the draft of the real test
