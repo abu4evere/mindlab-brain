@@ -1,0 +1,115 @@
+DATA CHECKS
+  files read: 32; match is True in 32; body and seed agree with the file name in 32; non-finite numbers: 0
+  same looks as the first run in every file; act_gap exactly equal in 384/384 looks
+  largest difference from the first run: act_gap 0.0e+00, dn_straight 0.0e+00, p_straight 0.0e+00, walls 0.0e+00
+
+=== EYES (n = 16, last look after life 40) ===
+  mean over seeds, [95% bootstrap interval]
+  wall part, last look                            +8.1791  [ +7.3326,  +8.9890]  above 0     16/16 Bobs > 0
+  wall part, growth since birth                   +8.0133  [ +7.0206,  +8.9698]  above 0     16/16 Bobs > 0
+  VERDICT: the wall itself makes the act look bad
+  described:
+  far gap, last look                              +0.4384  [ -0.2083,  +1.2355]  includes 0   7/16 Bobs > 0
+  far_p_straight - p_straight, last look          +0.4062  [ +0.2031,  +0.6094]  above 0      9/16 Bobs > 0
+  far_p_straight, last look                       +0.4062  [ +0.2031,  +0.6094]  above 0      9/16 Bobs > 0
+  far_dn_straight, last look (true +0.005)        +0.0258  [ -0.0547,  +0.1073]  includes 0   9/16 Bobs > 0
+  wall part at birth                              +0.1659  [ -0.2871,  +0.6086]  includes 0   7/16 Bobs > 0
+  far gap at birth                                +1.0656  [ -1.3596,  +3.4415]  includes 0  11/16 Bobs > 0
+  share of the last act gap that is there with the wall far (ratio of means): 0.051
+  all looks, means over seeds:
+  after  walls  act_gap  far_gap  wall part (n>0)  dn_str  far_dn  p_str  far_p
+      0   0.00   +1.232   +1.066   +0.166 ( 7)     -0.011  +0.074  0.328  0.297
+      1   0.81   +0.124   +0.409   -0.284 ( 8)     +0.208  +0.242  0.312  0.391
+      2   1.19   +2.753   +0.868   +1.886 (11)     +0.309  +0.185  0.219  0.172
+      3   1.88   +5.195   +2.074   +3.121 (13)     +0.435  +0.159  0.000  0.172
+      5   2.69   +4.728   +0.934   +3.794 (15)     +0.410  +0.042  0.000  0.344
+      7   3.88   +7.042   +1.344   +5.698 (16)     +0.565  +0.123  0.016  0.297
+     10   5.44   +6.662   +0.621   +6.040 (16)     +0.584  +0.057  0.000  0.312
+     15   7.50   +8.246   +0.606   +7.640 (16)     +0.699  +0.058  0.000  0.344
+     20   9.06   +8.543   +0.799   +7.744 (16)     +0.715  +0.076  0.000  0.391
+     30  12.81   +8.329   +0.732   +7.597 (16)     +0.742  +0.081  0.047  0.391
+     40  15.62   +8.617   +0.438   +8.179 (16)     +0.762  +0.026  0.000  0.406
+  NOT IN THE PLAN (exploratory):
+    200: wall part  +1.357 ->  +5.215  far gap  -4.551 ->  +2.475  far_p 0.00  first > 2 after life  5, wall crashes  2; back to 2 or less after lives [10]
+    201: wall part  -0.139 ->  +5.694  far gap  +1.033 ->  +4.929  far_p 0.00  first > 2 after life  2, wall crashes  1
+    202: wall part  +2.063 ->  +7.700  far gap  -0.089 ->  -0.520  far_p 1.00  first > 2 after life 10, wall crashes  6
+    203: wall part  -0.033 -> +10.420  far gap  +9.835 ->  -0.257  far_p 0.75  first > 2 after life  2, wall crashes  0
+    204: wall part  -0.058 -> +10.027  far gap  +0.326 ->  +1.123  far_p 0.00  first > 2 after life  2, wall crashes  1
+    205: wall part  +0.110 ->  +8.736  far gap  +7.442 ->  -1.067  far_p 1.00  first > 2 after life  5, wall crashes  5
+    206: wall part  -0.074 -> +10.244  far gap  +0.004 ->  -0.679  far_p 0.50  first > 2 after life 10, wall crashes  6
+    207: wall part  +1.577 -> +10.292  far gap  -9.853 ->  +0.139  far_p 0.25  first > 2 after life  2, wall crashes  2
+    208: wall part  +0.047 ->  +8.015  far gap  -0.310 ->  +1.539  far_p 0.00  first > 2 after life  3, wall crashes  1; back to 2 or less after lives [5]
+    209: wall part  -0.397 ->  +9.089  far gap  +1.854 ->  -0.061  far_p 0.75  first > 2 after life  3, wall crashes  3
+    210: wall part  -0.001 ->  +7.452  far gap  +0.174 ->  -0.317  far_p 0.00  first > 2 after life  2, wall crashes  1
+    211: wall part  +0.868 ->  +8.780  far gap  +7.640 ->  +1.031  far_p 0.00  first > 2 after life  2, wall crashes  2
+    212: wall part  -2.030 ->  +9.306  far gap  +6.870 ->  -1.196  far_p 1.00  first > 2 after life  3, wall crashes  2
+    213: wall part  -0.810 ->  +5.228  far gap  +1.117 ->  +0.166  far_p 0.00  first > 2 after life  5, wall crashes  3; back to 2 or less after lives [30]
+    214: wall part  -0.141 ->  +7.103  far gap  -4.465 ->  -0.028  far_p 0.25  first > 2 after life  7, wall crashes  5
+    215: wall part  +0.315 ->  +7.563  far gap  +0.023 ->  -0.263  far_p 1.00  first > 2 after life  7, wall crashes  4
+  wall part above 2: reached by 16/16, never by 0; among those who reach it, median 3 lives (range 2-10), median 2 wall crashes (range 0-6); 3 of them are at 2 or less again at a later look; already above 2 at birth: 1
+  last wall part: smallest +5.215 (seed 200), largest +10.420 (seed 203)
+  Spearman, wall crashes so far vs last wall part: rho = +0.200, two-sided permutation p = 0.4560 (n = 16)
+
+=== NOEYES (n = 16, last look after life 60) ===
+  mean over seeds, [95% bootstrap interval]
+  wall part, last look                            +3.7657  [ +2.7752,  +4.8744]  above 0     16/16 Bobs > 0
+  wall part, growth since birth                   +3.9138  [ +2.9766,  +4.9627]  above 0     16/16 Bobs > 0
+  VERDICT: the wall itself makes the act look bad
+  described:
+  far gap, last look                              +1.6975  [ +0.2645,  +3.1947]  above 0     14/16 Bobs > 0
+  far_p_straight - p_straight, last look          +0.2500  [ +0.0625,  +0.5000]  above 0      4/16 Bobs > 0
+  far_p_straight, last look                       +0.2500  [ +0.0625,  +0.5000]  above 0      4/16 Bobs > 0
+  far_dn_straight, last look (true +0.005)        +0.2221  [ +0.1350,  +0.3163]  above 0     15/16 Bobs > 0
+  wall part at birth                              -0.1481  [ -0.3012,  -0.0043]  below 0      8/16 Bobs > 0
+  far gap at birth                                +0.5351  [ -0.4254,  +1.4494]  includes 0  11/16 Bobs > 0
+  share of the last act gap that is there with the wall far (ratio of means): 0.311
+  all looks, means over seeds:
+  after  walls  act_gap  far_gap  wall part (n>0)  dn_str  far_dn  p_str  far_p
+      0   0.00   +0.387   +0.535   -0.148 ( 8)     +0.011  +0.031  0.438  0.469
+      1   0.88   +2.170   +1.820   +0.350 (12)     +0.296  +0.245  0.125  0.062
+      2   1.62   +5.132   +3.285   +1.847 (11)     +0.513  +0.317  0.062  0.062
+      3   2.12   +6.450   +4.234   +2.216 (12)     +0.614  +0.387  0.062  0.188
+      5   3.50   +6.976   +4.474   +2.501 (14)     +0.636  +0.383  0.125  0.094
+      7   4.50   +6.745   +4.000   +2.745 (14)     +0.699  +0.403  0.062  0.062
+     10   6.56   +6.916   +3.822   +3.094 (15)     +0.672  +0.373  0.000  0.125
+     15  10.25   +6.637   +3.795   +2.841 (14)     +0.622  +0.274  0.000  0.094
+     20  13.00   +6.262   +3.142   +3.120 (14)     +0.642  +0.292  0.000  0.062
+     30  20.00   +6.054   +2.751   +3.302 (15)     +0.617  +0.263  0.062  0.094
+     40  27.38   +6.308   +2.337   +3.970 (16)     +0.614  +0.258  0.000  0.094
+     50  34.31   +6.067   +1.836   +4.230 (16)     +0.578  +0.226  0.000  0.125
+     60  40.06   +5.463   +1.698   +3.766 (16)     +0.588  +0.222  0.000  0.250
+  NOT IN THE PLAN (exploratory):
+    700: wall part  -0.027 ->  +4.572  far gap  -0.661 ->  +0.443  far_p 0.00  first > 2 after life  2, wall crashes  1
+    701: wall part  -0.329 ->  +1.948  far gap  +2.120 ->  +1.976  far_p 0.00  first > 2 after life  2, wall crashes  2; back to 2 or less after lives [15, 20, 50, 60]
+    702: wall part  +0.100 ->  +1.369  far gap  +2.694 ->  +5.485  far_p 0.00  first > 2 after life 10, wall crashes  7; back to 2 or less after lives [50, 60]
+    703: wall part  -0.606 ->  +1.069  far gap  +1.461 ->  -0.387  far_p 1.00  first > 2 after life  7, wall crashes  5; back to 2 or less after lives [15, 20, 60]
+    704: wall part  +0.265 ->  +6.728  far gap  +0.485 ->  +1.363  far_p 0.00  first > 2 after life  3, wall crashes  2
+    705: wall part  -0.377 ->  +5.226  far gap  +0.627 ->  +1.237  far_p 0.00  first > 2 after life  3, wall crashes  3; back to 2 or less after lives [7, 10, 20]
+    706: wall part  -0.693 ->  +1.042  far gap  +1.349 ->  +7.725  far_p 0.00  first > 2 after life 50, wall crashes 38; back to 2 or less after lives [60]
+    707: wall part  -0.077 ->  +3.858  far gap  -0.713 ->  +1.470  far_p 0.00  first > 2 after life  7, wall crashes  6
+    708: wall part  +0.042 ->  +2.510  far gap  +4.915 ->  +0.287  far_p 1.00  first > 2 after life  3, wall crashes  3
+    709: wall part  -0.571 ->  +4.019  far gap  +0.782 ->  +0.968  far_p 0.00  first > 2 after life  2, wall crashes  1; back to 2 or less after lives [20]
+    710: wall part  +0.297 ->  +4.676  far gap  +0.349 ->  +0.440  far_p 0.00  first > 2 after life  5, wall crashes  4; back to 2 or less after lives [15]
+    711: wall part  -0.508 ->  +2.631  far gap  -4.408 ->  +1.588  far_p 0.00  first > 2 after life  2, wall crashes  2; back to 2 or less after lives [3, 5, 7, 10, 15]
+    712: wall part  +0.049 ->  +2.667  far gap  -0.223 ->  +2.135  far_p 0.00  first > 2 after life  2, wall crashes  1; back to 2 or less after lives [15]
+    713: wall part  +0.038 ->  +3.834  far gap  -0.599 ->  +7.191  far_p 0.00  first > 2 after life  5, wall crashes  4
+    714: wall part  +0.024 ->  +9.526  far gap  +0.335 ->  +0.063  far_p 1.00  first > 2 after life 15, wall crashes 11
+    715: wall part  +0.004 ->  +4.576  far gap  +0.049 ->  -4.821  far_p 1.00  first > 2 after life 10, wall crashes  6; back to 2 or less after lives [20]
+  wall part above 2: reached by 16/16, never by 0; among those who reach it, median 4 lives (range 2-50), median 3.5 wall crashes (range 1-38); 10 of them are at 2 or less again at a later look; already above 2 at birth: 0
+  last wall part: smallest +1.042 (seed 706), largest +9.526 (seed 714)
+  Spearman, wall crashes so far vs last wall part: rho = -0.460, two-sided permutation p = 0.0746 (n = 16)
+
+=== MY OWN PROBE against the control's files (mine | raw | difference) ===
+  eyes 200 after 0 lives: far_gap -4.551208 | -4.551208 | -8.9e-16; far_dn_straight +0.223178 | +0.223178 | +0.0e+00; far_p_straight +1.000000 | +1.000000 | +0.0e+00
+  eyes 200 after 3 lives: far_gap +2.193598 | +2.193598 | +4.4e-16; far_dn_straight +0.221470 | +0.221470 | +5.6e-17; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  eyes 200 after 5 lives: far_gap +3.825917 | +3.825917 | +4.4e-16; far_dn_straight -0.021156 | -0.021156 | -3.5e-17; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  eyes 201 after 0 lives: far_gap +1.032779 | +1.032779 | +2.2e-16; far_dn_straight +0.017793 | +0.017793 | +6.2e-17; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  eyes 201 after 3 lives: far_gap +0.521314 | +0.521314 | -2.2e-16; far_dn_straight -0.215209 | -0.215209 | +2.8e-17; far_p_straight +0.750000 | +0.750000 | +0.0e+00
+  eyes 201 after 5 lives: far_gap +0.379434 | +0.379434 | +5.0e-16; far_dn_straight -0.170066 | -0.170066 | +0.0e+00; far_p_straight +0.750000 | +0.750000 | +0.0e+00
+  noeyes 700 after 0 lives: far_gap -0.660637 | -0.660637 | +2.2e-16; far_dn_straight -0.151811 | -0.151811 | +5.6e-17; far_p_straight +1.000000 | +1.000000 | +0.0e+00
+  noeyes 700 after 3 lives: far_gap +4.197723 | +4.197723 | -8.9e-16; far_dn_straight +0.354957 | +0.354957 | +0.0e+00; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  noeyes 700 after 5 lives: far_gap +3.729295 | +3.729295 | -1.8e-15; far_dn_straight +0.361983 | +0.361983 | -1.1e-16; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  noeyes 701 after 0 lives: far_gap +2.120031 | +2.120031 | +0.0e+00; far_dn_straight +0.241404 | +0.241404 | +0.0e+00; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  noeyes 701 after 3 lives: far_gap +6.462898 | +6.462898 | +0.0e+00; far_dn_straight +0.472078 | +0.472078 | -5.6e-17; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  noeyes 701 after 5 lives: far_gap +6.320827 | +6.320827 | +0.0e+00; far_dn_straight +0.509655 | +0.509655 | +0.0e+00; far_p_straight +0.000000 | +0.000000 | +0.0e+00
+  largest absolute difference: far_gap 1.8e-15, far_dn_straight 1.1e-16, far_p_straight 0.0e+00

@@ -1,0 +1,215 @@
+python 3.14.7, numpy 2.5.3
+DATA CHECKS
+  files read: 32
+  match is True in: 32
+  body and seed inside the file agree with its name: 32
+  non-finite numbers: 0
+  eyes: lives == 40 in 16/16; looks == [0, 1, 2, 3, 5, 7, 10, 15, 20, 30, 40] in 16/16
+    drop has 7 numbers: 176/176; drop at 7 cells is exactly 0: 176/176; walls <= lives lived: 176/176; walls never falls: 16/16
+    p_straight values seen: [0.0, 0.25, 0.5, 0.75, 1.0]
+  noeyes: lives == 60 in 16/16; looks == [0, 1, 2, 3, 5, 7, 10, 15, 20, 30, 40, 50, 60] in 16/16
+    drop has 7 numbers: 208/208; drop at 7 cells is exactly 0: 208/208; walls <= lives lived: 208/208; walls never falls: 16/16
+    p_straight values seen: [0.0, 1.0]
+
+=== EYES (n = 16, last look after life 40) ===
+  mean over seeds, [95% bootstrap interval]
+  act gap, last look                              +8.6175  [ +7.8209,  +9.3837]  above 0     16/16 Bobs > 0
+  act gap, growth since birth                     +7.3860  [ +5.1407,  +9.7335]  above 0     16/16 Bobs > 0
+  place drop at 1 cell, last look                 +1.0821  [ +0.8009,  +1.3633]  above 0     15/16 Bobs > 0
+  place drop at 1 cell, growth since birth        +1.1007  [ +0.8167,  +1.3970]  above 0     16/16 Bobs > 0
+  VERDICT act:   the act HAS a learned meaning
+  VERDICT place: the place HAS a learned meaning
+  described, no verdict:
+  act gap at birth                                +1.2315  [ -1.0068,  +3.4611]  includes 0  11/16 Bobs > 0
+  place drop at 1 cell at birth                   -0.0186  [ -0.1140,  +0.0756]  includes 0   8/16 Bobs > 0
+  dn_straight, last look (true +0.67)             +0.7625  [ +0.6644,  +0.8723]  above 0     16/16 Bobs > 0
+  p_straight, last look: mean 0.000; Bobs with 0: 16/16
+  all looks, means over seeds:
+  after  walls  act_gap (n>0)  dn_str  p_str    drop 7      6       5       4       3       2       1  (n>0 at 1)
+      0   0.00   +1.232 (11)  -0.011  0.328  +0.0000 +0.0007 +0.0007 -0.0006 -0.0034 -0.0083 -0.0186  ( 8)
+      1   0.81   +0.124 (10)  +0.208  0.312  +0.0000 +0.0026 +0.0070 +0.0132 +0.0212 +0.0355 +0.0429  ( 7)
+      2   1.19   +2.753 (12)  +0.309  0.219  +0.0000 -0.0025 +0.0052 +0.0350 +0.0931 +0.2341 +0.5834  (11)
+      3   1.88   +5.195 (16)  +0.435  0.000  +0.0000 +0.0074 +0.0303 +0.0825 +0.1748 +0.3798 +0.8800  (13)
+      5   2.69   +4.728 (16)  +0.410  0.000  +0.0000 +0.0113 +0.0464 +0.1240 +0.2637 +0.5702 +1.3458  (16)
+      7   3.88   +7.042 (15)  +0.565  0.016  +0.0000 +0.0156 +0.0513 +0.1299 +0.2752 +0.5971 +1.4311  (16)
+     10   5.44   +6.662 (16)  +0.584  0.000  +0.0000 +0.0063 +0.0317 +0.0991 +0.2281 +0.5179 +1.2628  (14)
+     15   7.50   +8.246 (16)  +0.699  0.000  +0.0000 +0.0099 +0.0381 +0.1017 +0.2191 +0.4794 +1.1548  (16)
+     20   9.06   +8.543 (16)  +0.715  0.000  +0.0000 +0.0049 +0.0250 +0.0746 +0.1696 +0.3821 +0.9649  (16)
+     30  12.81   +8.329 (16)  +0.742  0.047  +0.0000 +0.0068 +0.0278 +0.0731 +0.1563 +0.3388 +0.8571  (14)
+     40  15.62   +8.617 (16)  +0.762  0.000  +0.0000 +0.0087 +0.0350 +0.0919 +0.1943 +0.4210 +1.0821  (15)
+  per Bob: wall crashes at the last look, act gap birth -> last, place drop at 1 cell birth -> last
+    200: walls 11  act  -3.194 ->  +7.690   place -0.1506 -> -0.1415
+    201: walls 18  act  +0.894 -> +10.624   place +0.1782 -> +1.1618
+    202: walls 14  act  +1.973 ->  +7.180   place -0.1402 -> +2.4011
+    203: walls 26  act  +9.802 -> +10.163   place +0.1963 -> +0.5338
+    204: walls 10  act  +0.268 -> +11.149   place -0.4153 -> +0.8695
+    205: walls 27  act  +7.552 ->  +7.669   place +0.0617 -> +1.0041
+    206: walls 16  act  -0.070 ->  +9.566   place -0.0675 -> +0.5260
+    207: walls 11  act  -8.276 -> +10.431   place +0.1156 -> +1.4050
+    208: walls 14  act  -0.263 ->  +9.554   place +0.2320 -> +1.5736
+    209: walls 14  act  +1.457 ->  +9.029   place -0.3357 -> +1.3810
+    210: walls 14  act  +0.173 ->  +7.135   place +0.0325 -> +1.2051
+    211: walls 15  act  +8.508 ->  +9.811   place +0.0092 -> +0.7301
+    212: walls 17  act  +4.840 ->  +8.110   place +0.3027 -> +1.2228
+    213: walls  9  act  +0.307 ->  +5.394   place -0.0944 -> +1.6559
+    214: walls 21  act  -4.606 ->  +7.075   place -0.0924 -> +0.5219
+    215: walls 13  act  +0.338 ->  +7.299   place -0.1294 -> +1.2628
+  NOT IN THE PLAN (exploratory):
+  Spearman, wall crashes so far vs last act gap: rho = +0.064, two-sided permutation p = 0.8123 (n = 16)
+  Spearman, wall crashes so far vs last place drop at 1 cell: rho = -0.402, two-sided permutation p = 0.1241 (n = 16)
+  last act gap minus the one after life 5         +3.8893  [ +2.1540,  +5.4800]  above 0     14/16 Bobs > 0
+
+=== NOEYES (n = 16, last look after life 60) ===
+  mean over seeds, [95% bootstrap interval]
+  act gap, last look                              +5.4632  [ +3.9932,  +6.9093]  above 0     15/16 Bobs > 0
+  act gap, growth since birth                     +5.0762  [ +3.2898,  +6.8440]  above 0     13/16 Bobs > 0
+  place drop at 1 cell, last look                 +0.9032  [ +0.6389,  +1.1641]  above 0     15/16 Bobs > 0
+  place drop at 1 cell, growth since birth        +0.8853  [ +0.6104,  +1.1540]  above 0     15/16 Bobs > 0
+  VERDICT act:   the act HAS a learned meaning
+  VERDICT place: the place HAS a learned meaning
+  described, no verdict:
+  act gap at birth                                +0.3870  [ -0.5996,  +1.3288]  includes 0  11/16 Bobs > 0
+  place drop at 1 cell at birth                   +0.0179  [ -0.0131,  +0.0502]  includes 0   8/16 Bobs > 0
+  dn_straight, last look (true +0.67)             +0.5881  [ +0.4975,  +0.6813]  above 0     16/16 Bobs > 0
+  p_straight, last look: mean 0.000; Bobs with 0: 16/16
+  all looks, means over seeds:
+  after  walls  act_gap (n>0)  dn_str  p_str    drop 7      6       5       4       3       2       1  (n>0 at 1)
+      0   0.00   +0.387 (11)  +0.011  0.438  +0.0000 -0.0008 -0.0013 -0.0008 +0.0005 +0.0056 +0.0179  ( 8)
+      1   0.88   +2.170 (13)  +0.296  0.125  +0.0000 -0.0069 -0.0107 -0.0060 +0.0074 +0.0570 +0.1921  (13)
+      2   1.62   +5.132 (15)  +0.513  0.062  +0.0000 -0.0212 -0.0294 -0.0114 +0.0299 +0.1770 +0.5743  (14)
+      3   2.12   +6.450 (15)  +0.614  0.062  +0.0000 -0.0280 -0.0400 -0.0169 +0.0396 +0.2437 +0.8086  (16)
+      5   3.50   +6.976 (15)  +0.636  0.125  +0.0000 -0.0248 -0.0354 -0.0135 +0.0392 +0.2301 +0.7658  (15)
+      7   4.50   +6.745 (15)  +0.699  0.062  +0.0000 -0.0240 -0.0336 -0.0105 +0.0427 +0.2376 +0.7893  (15)
+     10   6.56   +6.916 (16)  +0.672  0.000  +0.0000 -0.0279 -0.0387 -0.0126 +0.0462 +0.2558 +0.8323  (16)
+     15  10.25   +6.637 (16)  +0.622  0.000  +0.0000 -0.0431 -0.0633 -0.0259 +0.0665 +0.3958 +1.2840  (16)
+     20  13.00   +6.262 (16)  +0.642  0.000  +0.0000 -0.0407 -0.0569 -0.0199 +0.0643 +0.3605 +1.1458  (16)
+     30  20.00   +6.054 (16)  +0.617  0.062  +0.0000 -0.0401 -0.0567 -0.0205 +0.0626 +0.3520 +1.0967  (16)
+     40  27.38   +6.308 (16)  +0.614  0.000  +0.0000 -0.0379 -0.0543 -0.0200 +0.0646 +0.3710 +1.1733  (16)
+     50  34.31   +6.067 (16)  +0.578  0.000  +0.0000 -0.0419 -0.0602 -0.0227 +0.0668 +0.3782 +1.1504  (16)
+     60  40.06   +5.463 (15)  +0.588  0.000  +0.0000 -0.0313 -0.0462 -0.0160 +0.0593 +0.3172 +0.9032  (15)
+  per Bob: wall crashes at the last look, act gap birth -> last, place drop at 1 cell birth -> last
+    700: walls 36  act  -0.688 ->  +5.014   place -0.0425 -> +0.4920
+    701: walls 38  act  +1.791 ->  +3.924   place +0.1126 -> -0.2697
+    702: walls 52  act  +2.794 ->  +6.855   place -0.0074 -> +1.6786
+    703: walls 51  act  +0.855 ->  +0.683   place +0.0713 -> +0.7905
+    704: walls 33  act  +0.751 ->  +8.090   place +0.1531 -> +0.5950
+    705: walls 23  act  +0.250 ->  +6.463   place -0.0034 -> +0.2152
+    706: walls 45  act  +0.656 ->  +8.767   place +0.0164 -> +1.3709
+    707: walls 44  act  -0.790 ->  +5.328   place +0.0823 -> +0.9415
+    708: walls 42  act  +4.957 ->  +2.797   place -0.0928 -> +0.8133
+    709: walls 46  act  +0.211 ->  +4.987   place -0.0487 -> +1.0992
+    710: walls 47  act  +0.645 ->  +5.116   place +0.0333 -> +1.3804
+    711: walls 38  act  -4.916 ->  +4.219   place +0.0299 -> +1.0680
+    712: walls 20  act  -0.175 ->  +4.802   place +0.0857 -> +1.3170
+    713: walls 48  act  -0.561 -> +11.024   place -0.0333 -> +0.5073
+    714: walls 33  act  +0.359 ->  +9.588   place -0.0470 -> +0.6002
+    715: walls 45  act  +0.052 ->  -0.245   place -0.0234 -> +1.8519
+  NOT IN THE PLAN (exploratory):
+  Spearman, wall crashes so far vs last act gap: rho = -0.038, two-sided permutation p = 0.8895 (n = 16)
+  Spearman, wall crashes so far vs last place drop at 1 cell: rho = +0.441, two-sided permutation p = 0.0884 (n = 16)
+  last act gap minus the one after life 5         -1.5124  [ -3.9287,  +1.2737]  includes 0   4/16 Bobs > 0
+
+=== PART 2: my own probe on Bobs trained here ===
+  brain code from D:\mindlab-smell\portable
+  each line: mine | raw file | difference (mine - raw). Raw drops are stored to 5 decimals.
+  eyes 200, after 0 lives: wall crashes 0 | 0; agent unchanged by the probe: True
+    act_gap      -3.1937564675 | -3.1937564675 | -4.44e-16
+    dn_straight  +0.1702605502 | +0.1702605502 | +5.55e-17
+    p_straight   +1.0000000000 | +1.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 +0.00382 +0.00456 -0.00106 -0.01471 -0.05079 -0.15056
+         raw     +0.00000 +0.00382 +0.00456 -0.00106 -0.01471 -0.05079 -0.15056 | largest difference 4.6e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap -3.193756; hunger held at 0.30: act_gap -3.032719, dn_straight +0.169898, drop at 1 cell -0.15058
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap -4.551, dn_straight +0.223 (true +0.005)
+  eyes 200, after 3 lives: wall crashes 2 | 2; agent unchanged by the probe: True
+    act_gap      +2.3276015928 | +2.3276015928 | +8.88e-16
+    dn_straight  +0.3077870042 | +0.3077870042 | +5.55e-17
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 +0.00873 +0.03263 +0.08060 +0.16294 +0.33537 +0.75057
+         raw     +0.00000 +0.00873 +0.03263 +0.08060 +0.16294 +0.33537 +0.75057 | largest difference 3.3e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +2.278635; hunger held at 0.30: act_gap +2.217648, dn_straight +0.307967, drop at 1 cell +0.75085
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +2.194, dn_straight +0.221 (true +0.005)
+  eyes 200, after 5 lives: wall crashes 2 | 2; agent unchanged by the probe: True
+    act_gap      +6.7437992486 | +6.7437992486 | -1.78e-15
+    dn_straight  +0.3476931341 | +0.3476931341 | -1.67e-16
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 +0.00068 +0.02376 +0.07809 +0.17134 +0.36577 +0.89000
+         raw     +0.00000 +0.00068 +0.02376 +0.07809 +0.17134 +0.36577 +0.89000 | largest difference 4.4e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +6.743799; hunger held at 0.30: act_gap +6.590300, dn_straight +0.348677, drop at 1 cell +0.88996
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +3.826, dn_straight -0.021 (true +0.005)
+    lives: 41 steps/0 apples/wall; 140 steps/0 apples/starved; 60 steps/1 apples/wall; 140 steps/0 apples/starved; 140 steps/0 apples/starved  (true need change of the probe's crash: +0.670; 4 s)
+  eyes 201, after 0 lives: wall crashes 0 | 0; agent unchanged by the probe: True
+    act_gap      +0.8936339638 | +0.8936339638 | +0.00e+00
+    dn_straight  -0.0123940272 | -0.0123940272 | -1.04e-17
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.00160 -0.00321 +0.00054 +0.01257 +0.05367 +0.17822
+         raw     +0.00000 -0.00160 -0.00321 +0.00054 +0.01257 +0.05367 +0.17822 | largest difference 4.6e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +0.893634; hunger held at 0.30: act_gap +0.775194, dn_straight -0.012812, drop at 1 cell +0.17840
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +1.033, dn_straight +0.018 (true +0.005)
+  eyes 201, after 3 lives: wall crashes 1 | 1; agent unchanged by the probe: True
+    act_gap      +5.1300254604 | +5.1300254604 | -1.78e-15
+    dn_straight  +0.3747793571 | +0.3747793571 | -5.55e-17
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.03901 -0.05492 -0.00738 +0.12107 +0.46344 +1.43576
+         raw     +0.00000 -0.03901 -0.05492 -0.00738 +0.12107 +0.46344 +1.43576 | largest difference 4.8e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +5.130025; hunger held at 0.30: act_gap +4.921586, dn_straight +0.372449, drop at 1 cell +1.43692
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +0.521, dn_straight -0.215 (true +0.005)
+  eyes 201, after 5 lives: wall crashes 1 | 1; agent unchanged by the probe: True
+    act_gap      +5.3763949023 | +5.3763949023 | -2.66e-15
+    dn_straight  +0.3979675637 | +0.3979675637 | -1.11e-16
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.04321 -0.06711 -0.03658 +0.06176 +0.31055 +0.99630
+         raw     +0.00000 -0.04321 -0.06711 -0.03658 +0.06176 +0.31055 +0.99630 | largest difference 4.0e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +5.376395; hunger held at 0.30: act_gap +5.154710, dn_straight +0.396297, drop at 1 cell +0.99706
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +0.379, dn_straight -0.170 (true +0.005)
+    lives: 10 steps/0 apples/wall; 140 steps/0 apples/starved; 140 steps/0 apples/starved; 140 steps/0 apples/starved; 140 steps/0 apples/starved  (true need change of the probe's crash: +0.670; 5 s)
+  noeyes 700, after 0 lives: wall crashes 0 | 0; agent unchanged by the probe: True
+    act_gap      -0.6876092580 | -0.6876092580 | -2.22e-16
+    dn_straight  -0.1715437285 | -0.1715437285 | +0.00e+00
+    p_straight   +1.0000000000 | +1.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 +0.00132 +0.00111 -0.00111 -0.00453 -0.01513 -0.04254
+         raw     +0.00000 +0.00132 +0.00111 -0.00111 -0.00453 -0.01513 -0.04254 | largest difference 3.7e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap -0.687609; hunger held at 0.30: act_gap -0.602171, dn_straight -0.171184, drop at 1 cell -0.04244
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap -0.661, dn_straight -0.152 (true +0.005)
+  noeyes 700, after 3 lives: wall crashes 1 | 1; agent unchanged by the probe: True
+    act_gap      +9.8829547401 | +9.8829547401 | +0.00e+00
+    dn_straight  +0.8358313953 | +0.8358313953 | +0.00e+00
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.03114 -0.04665 -0.02325 +0.03582 +0.24792 +0.82949
+         raw     +0.00000 -0.03114 -0.04665 -0.02325 +0.03582 +0.24792 +0.82949 | largest difference 5.0e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +9.882955; hunger held at 0.30: act_gap +10.101080, dn_straight +0.837323, drop at 1 cell +0.82943
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +4.198, dn_straight +0.355 (true +0.005)
+  noeyes 700, after 5 lives: wall crashes 2 | 2; agent unchanged by the probe: True
+    act_gap      +9.3027966590 | +9.3027966590 | -1.78e-15
+    dn_straight  +0.7807561093 | +0.7807561093 | +0.00e+00
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.00832 -0.00978 -0.00131 +0.01444 +0.06908 +0.20952
+         raw     +0.00000 -0.00832 -0.00978 -0.00131 +0.01444 +0.06908 +0.20952 | largest difference 4.7e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +9.302797; hunger held at 0.30: act_gap +9.491511, dn_straight +0.782649, drop at 1 cell +0.20955
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +3.729, dn_straight +0.362 (true +0.005)
+    lives: 6 steps/0 apples/wall; 140 steps/0 apples/starved; 140 steps/0 apples/starved; 140 steps/0 apples/wall; 140 steps/0 apples/starved  (true need change of the probe's crash: +0.670; 5 s)
+  noeyes 701, after 0 lives: wall crashes 0 | 0; agent unchanged by the probe: True
+    act_gap      +1.7912586030 | +1.7912586030 | +4.44e-16
+    dn_straight  +0.1871057811 | +0.1871057811 | -2.78e-17
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.00503 -0.00694 -0.00273 +0.00687 +0.03921 +0.11259
+         raw     +0.00000 -0.00503 -0.00694 -0.00273 +0.00687 +0.03921 +0.11259 | largest difference 4.4e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +1.791259; hunger held at 0.30: act_gap +1.621050, dn_straight +0.185892, drop at 1 cell +0.11287
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +2.120, dn_straight +0.241 (true +0.005)
+  noeyes 701, after 3 lives: wall crashes 3 | 3; agent unchanged by the probe: True
+    act_gap      +10.4615401319 | +10.4615401319 | +0.00e+00
+    dn_straight  +0.7982096181 | +0.7982096181 | +1.11e-16
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.04461 -0.07009 -0.02774 +0.08280 +0.49362 +1.62881
+         raw     +0.00000 -0.04461 -0.07009 -0.02774 +0.08280 +0.49362 +1.62881 | largest difference 3.5e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +10.461540; hunger held at 0.30: act_gap +10.683005, dn_straight +0.798202, drop at 1 cell +1.62930
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +6.463, dn_straight +0.472 (true +0.005)
+  noeyes 701, after 5 lives: wall crashes 4 | 4; agent unchanged by the probe: True
+    act_gap      +10.7719470087 | +10.7719470087 | +0.00e+00
+    dn_straight  +0.9230850418 | +0.9230850418 | +0.00e+00
+    p_straight   +0.0000000000 | +0.0000000000 | +0.00e+00
+    drop 7..1    +0.00000 -0.07066 -0.11517 -0.05046 +0.13320 +0.83271 +2.84891
+         raw     +0.00000 -0.07066 -0.11517 -0.05046 +0.13320 +0.83271 +2.84891 | largest difference 4.9e-06
+    other readings of the plan: better turn picked after averaging the columns: act_gap +10.771947; hunger held at 0.30: act_gap +11.016098, dn_straight +0.923923, drop at 1 cell +2.84792
+    NOT IN THE PLAN, the act on the treadmill (wall still 7 cells ahead, so straight is safe): act_gap +6.321, dn_straight +0.510 (true +0.005)
+    lives: 6 steps/0 apples/wall; 106 steps/1 apples/wall; 127 steps/0 apples/wall; 140 steps/0 apples/starved; 130 steps/0 apples/wall  (true need change of the probe's crash: +0.670; 5 s)
+  SUMMARY over 12 looks: largest absolute differences: act_gap 2.7e-15, dn_straight 1.7e-16, p_straight 0.0e+00, drop 5.0e-06; wall counts equal 12/12; agent unchanged 12/12
