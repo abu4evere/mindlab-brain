@@ -37,7 +37,7 @@ progress he has ever felt. Press it once, and that pull is gone **for life**, al
 | **D. Surprise wakes it** | after a surprise, every button here and elsewhere counts as untested | the original idea; keep it as a second arm |
 
 **My pushback on our own idea:** "wakes up when surprised" sounded right, and it is how we first wrote it. His data say
-surprise alone would miss more than a third of the lives he loses. Time catches those too, and it is simpler.
+surprise alone would miss more than a third of the lives he loses. Time should reach those too (not tested yet), and it is simpler.
 
 ## The two rules, exactly
 Same situations, planner, body and learning as today. In both, the pull is only **one number the planner weighs** against food
