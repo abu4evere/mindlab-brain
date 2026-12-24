@@ -150,3 +150,10 @@ FLY differs from ALL SPEAK in two things: each cell hears only 7 of the 24 numbe
 | moved, after 3,000 steps: there | 40.6 | 42.8 | 52.9 | **62.6** | **58.6** |
 
 **It is the silence, not the few wires.** Cells that hear only 7 numbers but all speak are no better than ALL SPEAK. Cells that hear everything, but of which only the strongest tenth speaks, are as good as FLY. ("Half speak" and "tenth speaks" also have another output than "all speak": zero under the line, not a curve. So the step from all to half is not only the number of speakers.) Old Bobs, a hint.
+
+## Looks 12 to 14: the fly's cells and old days at rest (24 Dec, afternoon, for `fly_surprise_draft_v1.md`)
+Bobs 4024-4047, as in look 7. Outputs: `rest_out.txt`, `notice_out.txt`, `rest_same_out.txt`.
+- **Look 12 (`rest_look.py`), told the moving day, the old days rest 1,000 steps.** With the fly's cells: deaths there 8.1 -> 4.8 (-3.3 [-5.2, -1.6]), hunger in the first 1,000 steps 44.5 -> 37.7; at the end home 15.4 -> 20.9 (+5.5 [-3.5, 14.5]) and there 61.0 -> 63.3. When the old days come back he falls back a little (there 54.7 -> 39.0 after 500 steps) and climbs again; his home comes back from -22.5 to 20.9. Today's Bob with the same rest: home -19.8 at the end, never rested -12.9. A rest of 300 steps does nothing for FLY. Resting for ever: best there (3.7 deaths), home -33.
+- **Look 13 (`notice_look.py`), does he notice by himself?** Rule turned: 100%, middle step 97. Only new walls: 62%. Stays at home: 12% in 1,000 steps, 0% while growing up. Coming home: 8%.
+- **Look 14 (`rest_same_look.py`), a false alarm:** new walls, his rule, old days rest 1,000 steps: hunger +0.4 [-3.4, 4.2], deaths -0.3 [-0.8, 0.3], but home after 1,000 steps 58.2 -> 31.0.
+- **Not a better memory, a safer move.**

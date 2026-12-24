@@ -1,0 +1,20 @@
+stays at home
+   notices at home, steps 1,500 to 3,000 (false):   0% of Bobs, middle step 1500
+   notices in the 1,000 steps after moving:  12% of Bobs, middle step 1000
+      good bite: surprise 10.7 (16.1 per Bob in 300 steps)
+      bad bite: surprise 14.9 (3.0 per Bob in 300 steps)
+      no bite: surprise 4.6 (280.9 per Bob in 300 steps)
+other walls, his rule
+   notices at home, steps 1,500 to 3,000 (false):   0% of Bobs, middle step 1500
+   notices in the 1,000 steps after moving:  62% of Bobs, middle step 572
+      good bite: surprise 16.6 (8.0 per Bob in 300 steps)
+      bad bite: surprise 18.8 (3.7 per Bob in 300 steps)
+      no bite: surprise 7.6 (288.3 per Bob in 300 steps)
+other rule, then home again
+   notices at home, steps 1,500 to 3,000 (false):   0% of Bobs, middle step 1500
+   notices in the 1,000 steps after moving: 100% of Bobs, middle step 97
+      good bite: surprise 26.6 (5.1 per Bob in 300 steps)
+      bad bite: surprise 26.9 (8.6 per Bob in 300 steps)
+      no bite: surprise 8.3 (286.2 per Bob in 300 steps)
+   notices there, steps 1,000 to 3,000:  12% of Bobs, middle step 2000
+   notices in the 1,000 steps after coming home:   8% of Bobs, middle step 1000
