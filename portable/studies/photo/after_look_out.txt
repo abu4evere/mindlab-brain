@@ -1,0 +1,26 @@
+1. OLD SELF: rooms by the house of the copy that was opened (all Bobs together; good/bad/none)
+   rooms in A, copy from the right house: 1441 rooms, 46/21/33 balance 24.8
+   rooms in A, copy from the wrong house: 479 rooms, 42/34/24 balance 7.9
+   -> the picture opened the right house in 75% of the rooms in A
+   rooms in B, copy from the right house: 1900 rooms, 43/29/29 balance 14.0
+   rooms in B, copy from the wrong house: 20 rooms, 35/40/25 balance -5.0
+   -> the picture opened the right house in 99% of the rooms in B
+
+2. PHOTO at home, 16,000 moments: rooms by the share of picked runs from home (all Bobs together)
+   0-25% from home: 295 rooms, good 21, bad 48, none 31, balance -26.8
+   25-50% from home: 349 rooms, good 26, bad 48, none 26, balance -22.3
+   50-75% from home: 394 rooms, good 32, bad 42, none 25, balance -9.9
+   75-90% from home: 281 rooms, good 35, bad 40, none 25, balance -4.6
+   90-100% from home: 601 rooms, good 36, bad 35, none 28, balance 1.2
+
+3. Right among the first bites, Bob by Bob (home; B)
+   NONE         34.5 [30.3, 39.0] ;  82.6 [79.5, 85.7]
+   ANY          36.0 [32.5, 39.6] ;  69.7 [66.8, 72.6]
+   OLDEST       52.9 [48.4, 57.2] ;  48.7 [43.8, 53.4]
+   EVEN pieces  41.2 [37.7, 44.5] ;  61.9 [58.4, 65.3]
+   EVEN halves  42.5 [39.2, 45.7] ;  61.5 [58.3, 64.6]
+   PHOTO        42.8 [39.5, 46.0] ;  79.7 [77.0, 82.4]
+   SHUFFLED     38.8 [36.7, 40.8] ;  68.4 [66.2, 70.7]
+   TOLD         52.3 [48.5, 56.0] ;  78.2 [75.6, 80.8]
+   WRONG PHOTO  30.5 [28.0, 33.1] ;  63.7 [60.5, 67.0]
+   OLD SELF     63.6 [59.4, 67.7] ;  60.0 [56.7, 63.3]
