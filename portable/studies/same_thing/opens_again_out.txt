@@ -1,0 +1,15 @@
+24 Bobs (4000-4023). The same foods, the same rule. Balance = good minus bad first bites per 100 rooms.
+                                                       today                   opens 30                opens 100               opens 30 + covered      
+   at home, 300 steps old                              20.1 [11.0, 29.9]       5.3 [-4.3, 15.2]        4.6 [-2.1, 11.2]        12.4 [3.5, 21.7]        
+   at home, 1,000 steps old                            51.6 [40.0, 61.8]       44.3 [35.2, 52.4]       38.6 [27.5, 49.8]       40.9 [30.4, 51.0]       
+   at home, 3,000 steps old                            73.3 [67.5, 78.9]       80.5 [76.4, 84.4]       76.1 [69.3, 82.3]       64.6 [57.2, 71.6]       
+   other walls, first day                              47.4 [39.7, 55.0]       60.6 [53.5, 67.8]       64.1 [56.4, 71.7]       62.0 [54.1, 69.5]       
+   other walls, after 300 steps there                  59.2 [51.6, 66.4]       57.4 [48.0, 65.8]       62.5 [55.6, 69.5]       52.6 [44.5, 61.0]       
+   other walls, after 1,000 steps there                67.0 [58.1, 74.7]       72.8 [66.0, 79.2]       71.7 [66.4, 76.7]       63.4 [57.2, 69.5]       
+   lost behind the other walls (first day minus home)  -25.9 [-34.2, -17.6]    -19.9 [-26.5, -13.2]    -12.1 [-20.7, -3.2]     -2.6 [-9.6, 4.4]        
+   minus today, at home, 300 steps old                                         -14.8 [-25.3, -3.7]     -15.5 [-26.7, -5.2]     -7.7 [-21.0, 5.6]       
+   minus today, at home, 1,000 steps old                                       -7.3 [-22.7, 8.6]       -12.9 [-28.8, 3.0]      -10.6 [-24.4, 2.6]      
+   minus today, at home, 3,000 steps old                                       7.2 [1.4, 13.4]         2.8 [-6.3, 11.6]        -8.7 [-17.8, 0.2]       
+   minus today, other walls, first day                                         13.2 [2.2, 24.2]        16.7 [4.5, 29.0]        14.6 [4.9, 24.5]        
+   minus today, other walls, after 300 steps there                             -1.8 [-12.2, 9.0]       3.3 [-6.0, 13.0]        -6.6 [-16.0, 3.0]       
+   minus today, other walls, after 1,000 steps there                           5.8 [-6.0, 18.3]        4.7 [-4.1, 14.3]        -3.5 [-13.2, 7.2]       

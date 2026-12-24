@@ -159,5 +159,5 @@ Checks as always: one self alone is today's Bob move by move; two voices with on
 4. What would make "I know this thing" possible in a world of pictures?
 
 ## My own opinion
-The best thing we learned tonight is look 5, not look 8. **Bob does not see things. He sees one picture of a place, and the food is a part of it.** That is why he does not know X again behind another wall, why nothing can be shared, and maybe a part of why he forgets.
+The best thing we learned tonight is look 5, not look 8. **Bob does not see things. He sees one picture of a place, and the food is a part of it.** (Too strong. Corrected 24 Dec, 01:43: behind other walls he keeps more than half of what he knows about X and Y; see `same_thing_looks_v1.md`.) That is why he does not know X again behind another wall, why nothing can be shared, and maybe a part of why he forgets.
 Two voices repair that only because our world is so kind to him. I would do the look for the hole first, it is cheap. But the bigger question for his brain is: **how can he learn by himself that a thing stays the same thing in another place?** That would help him in every body and every world.

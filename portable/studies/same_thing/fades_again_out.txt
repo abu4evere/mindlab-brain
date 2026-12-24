@@ -1,0 +1,16 @@
+24 Bobs (4000-4023). The same foods, the same rule. Balance = good minus bad first bites per 100 rooms.
+                                                       today                   opens 30                fades                   
+   at home, 1,000 steps old                            56.5 [49.6, 63.1]       49.7 [42.1, 56.8]       53.0 [44.0, 61.7]       
+   at home, 3,000 steps old                            75.2 [69.8, 80.3]       77.4 [73.1, 81.6]       79.4 [73.5, 84.9]       
+   other walls, first day                              43.5 [36.6, 50.4]       66.7 [59.0, 74.2]       75.1 [71.5, 78.5]       
+   other walls, after 100 steps there                  60.7 [54.4, 67.0]       56.7 [47.7, 65.3]       67.4 [58.6, 75.5]       
+   other walls, after 300 steps there                  59.6 [52.4, 66.9]       57.4 [49.6, 64.9]       69.3 [61.9, 75.9]       
+   other walls, after 1,000 steps there                67.9 [60.8, 74.8]       69.8 [62.9, 76.4]       79.0 [72.8, 84.0]       
+   home again, after 1,000 steps there                 71.7 [63.4, 78.8]       67.3 [61.7, 73.3]       72.6 [67.8, 77.5]       
+   minus today, at home, 1,000 steps old                                       -6.8 [-15.4, 1.5]       -3.4 [-13.8, 6.8]       
+   minus today, at home, 3,000 steps old                                       2.2 [-4.1, 8.4]         4.2 [-2.3, 10.8]        
+   minus today, other walls, first day                                         23.1 [14.2, 32.3]       31.6 [23.0, 40.1]       
+   minus today, other walls, after 100 steps there                             -4.1 [-14.9, 6.7]       6.7 [-2.2, 15.4]        
+   minus today, other walls, after 300 steps there                             -2.2 [-11.5, 5.8]       9.7 [0.2, 19.2]         
+   minus today, other walls, after 1,000 steps there                           1.9 [-7.8, 10.9]        11.0 [2.8, 19.1]        
+   minus today, home again, after 1,000 steps there                            -4.4 [-12.1, 4.1]       0.9 [-6.8, 9.3]         

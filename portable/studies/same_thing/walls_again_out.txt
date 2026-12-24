@@ -1,0 +1,15 @@
+24 Bobs (4000-4023). The same foods, the same rule. Balance = good minus bad first bites per 100 rooms.
+                                                                 today                   quiet                   covered                 
+   at home, 300 steps old                                        20.1 [11.0, 29.9]       1.4 [-1.7, 4.8]         15.4 [5.9, 24.9]        
+   at home, 1,000 steps old                                      51.6 [40.0, 61.8]       6.4 [1.7, 10.8]         53.0 [43.8, 62.1]       
+   at home, 3,000 steps old                                      73.3 [67.5, 78.9]       30.3 [20.9, 39.4]       69.3 [63.5, 74.4]       
+   other walls, first day                                        47.4 [39.7, 55.0]       22.5 [14.2, 31.0]       38.4 [31.9, 45.5]       
+   other walls, first day, senses that never spoke switched off  61.1 [54.5, 67.4]       22.5 [14.2, 31.0]       64.9 [58.6, 70.8]       
+   other walls, after 300 steps there                            59.2 [51.6, 66.4]       16.8 [7.0, 26.9]        57.0 [49.2, 64.6]       
+   other walls, after 1,000 steps there                          67.0 [58.1, 74.7]       27.5 [17.5, 38.2]       66.1 [59.1, 72.9]       
+   lost behind the other walls (first day minus home)            -25.9 [-34.2, -17.6]    -7.8 [-16.1, 0.9]       -30.8 [-39.3, -22.1]    
+   minus today, at home, 3,000 steps old                                                 -43.0 [-54.4, -32.1]    -4.1 [-12.1, 4.0]       
+   minus today, other walls, first day                                                   -24.9 [-35.7, -14.3]    -9.0 [-18.5, 1.8]       
+   minus today, other walls, after 300 steps there                                       -42.4 [-52.1, -32.6]    -2.2 [-10.8, 6.4]       
+   minus today, other walls, after 1,000 steps there                                     -39.5 [-50.9, -28.1]    -0.8 [-10.9, 9.1]       
+   no bite, at home / first day behind the other walls            12% /  30%              11% /  31%              11% /  30%             
