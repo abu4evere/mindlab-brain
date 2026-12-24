@@ -39,7 +39,7 @@ All of 2 to 5 were needed. Two failed, so the answer is no.
 - **The help is uneven:** 57 Bobs less hungry, 39 hungrier; first 48 Bobs -6.3, last 48 only -2.6. It is there in the first 100 steps (-9.5) and almost gone after 200. Over 1,000 steps he eats the same amount of good food and less bad food (-2.8 bites).
 - **The old Bobs had promised more** (-9.2 in the looks). We had seen that number first and then built a test on it; new Bobs gave half. That is why tests are done on new Bobs.
 - **The exam flatters.** +23 points in the exam became 4 points of hunger in life. A part of the exam gain is only that he bites at all (rooms without a bite 34% to 19%).
-- **One thing the plan did not say clearly:** a life in this world also ends after 300 steps without dying, and then hunger starts again at 30. It is the same in all arms and cannot touch rules 1 to 4, but it is inside the 1,000-step numbers. A rough replay without the restarts gives rule 5 as +3.0 [1.0, 5.01]: still no, by a hair.
+- **One thing the plan did not say clearly:** for the exam after 300 steps we end his life there and he begins a new one with hunger at 30; and in this world every life ends after 600 steps. It is the same in all arms and cannot touch rules 1 to 4, but it is inside the 1,000-step numbers. A rough replay without the restarts gives rule 5 as +3.0 [1.0, 5.01]: still no, by a hair.
 - Deaths also start hunger again at 30, so the arm that dies more looks better than it is. In the turned rule fades dies more (+1.26 [0.58, 1.91]), so its price is rather larger than +3.6.
 
 ## What may be said
