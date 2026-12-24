@@ -41,3 +41,13 @@ Point 8 of the locked plan: a rented machine may help if it first gives the same
 - **One run (BIG, Bob 1901) took another move at step 16,731** and went another way from there.
 - So it does **not** give the same moves, and by the plan the big test may not run there. It was switched off again. No test Bob was born. The PC today still gives its own practice life of 23 Dec, bit for bit.
 - What stays: the Windows memory test, then the PC. Or the creator changes point 8 before any test Bob is born: other rounding is not a mistake, only another equally good life, as long as all arms of a Bob run on one machine.
+
+## The run stood still for four hours (24 Dec 2026)
+
+The test began on the rented machine at 10:43 (New York time). After 160 runs, at 10:58, it stood still, and nobody noticed until 14:49, because the watcher only asked whether the program was alive.
+
+- **Why:** `run_cure.py` lets every worker retire after 40 runs. In Python 3.12 the pool can then forget to hire new ones and wait for ever. 4 workers x 40 = 160. The trial had only 24 runs, so it never got there. A pool of the same kind with trivial work stops in the same way on that machine (4 workers x 5 = 20 of 60); without the retirement it ends.
+- **What was changed:** the pool only. `run_cloud.py` calls the same functions of the unchanged `run_cure.py`, with workers that stay. The locked plan, the brains, the worlds, the seeds and the analysis are as they were.
+- **Check:** all eight lives of Bob 3000 were lived again with `run_cloud.py` in another folder; every move, need, fate and last weight is the same.
+- The 160 runs that were done are kept: they are 20 whole Bobs, all eight arms. The test went on from there at 14:51. No result was looked at.
+- The 24 Bobs drawn by lot live again with `run_cloud.py` too.
