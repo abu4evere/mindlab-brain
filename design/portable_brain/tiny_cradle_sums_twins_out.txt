@@ -1,0 +1,8 @@
+40 rooms by dice: any, slips 0: food X good 52%, food Y good 48%
+40 rooms by dice: any, slips 0.2: food X good 55%, food Y good 45%
+40 rooms by dice: random, slips 0: food X good 50%, food Y good 50%
+40 rooms by dice: knows, slips 0.2: food X good 90%, food Y good 95%
+20 rooms, each twice with the foods exchanged: any, slips 0: food X good 50%, food Y good 50%
+20 rooms, each twice with the foods exchanged: any, slips 0.2: food X good 50%, food Y good 50%
+20 rooms, each twice with the foods exchanged: random, slips 0: food X good 50%, food Y good 50%
+20 rooms, each twice with the foods exchanged: knows, slips 0.2: food X good 98%, food Y good 98%

@@ -1,5 +1,7 @@
 # Two houses: does Bob still know the first one when he comes home? DRAFT v3
 
+**Seen by the council on 23 Dec (`roundtable_photo_tiny_cradle_r2_2026-12-23.md`): all three would lock it after one repair each. The repairs are listed there and go into the locked plan.**
+
 23 Dec 2026. **Nothing here is locked, built or run with a Bob.** It changes nothing in the big forgetting test (`study_forgetting_cure_frozen.md`).
 History: `fly_photo_draft_v1.md`, `photo_tiny_cradle_draft_v2.md`, `roundtable_photo_tiny_cradle_2026-12-23.md` (ChatGPT, DeepSeek, Gemini). Two ideas behind it are the creator's: an old photo brings old times back, and Cradle is the place to test memory.
 
