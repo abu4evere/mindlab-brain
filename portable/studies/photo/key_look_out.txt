@@ -1,0 +1,13 @@
+share of the picked days that come from the right house: door A / door B | single looks with less than half right at door A / door B
+  wiring                   12 runs   0.70 / 0.98   |   0.28 / 0.00
+  wiring                   25 runs   0.67 / 0.98   |   0.32 / 0.01
+  wiring                   50 runs   0.67 / 0.97   |   0.30 / 0.00
+  wiring                  100 runs   0.68 / 0.96   |   0.26 / 0.00
+  wiring, one scale        12 runs   0.71 / 0.98   |   0.25 / 0.01
+  wiring, one scale        25 runs   0.70 / 0.97   |   0.29 / 0.01
+  wiring, one scale        50 runs   0.68 / 0.97   |   0.29 / 0.01
+  wiring, one scale       100 runs   0.67 / 0.95   |   0.28 / 0.01
+  no wiring, one scale     12 runs   0.61 / 1.00   |   0.38 / 0.00
+  no wiring, one scale     25 runs   0.55 / 0.99   |   0.46 / 0.00
+  no wiring, one scale     50 runs   0.50 / 0.99   |   0.53 / 0.00
+  no wiring, one scale    100 runs   0.45 / 0.98   |   0.59 / 0.00
