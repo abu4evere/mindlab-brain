@@ -1,6 +1,6 @@
 # The photo: can the sight of his old house bring it back? DRAFT v5 (step 2)
 
-23 Dec 2026. **Nothing here is locked, built or run with a Bob. The council has seen draft 4 and this one (`roundtable_photo_v5_2026-12-23.md`): lock it after three repairs, which are written there.**
+23 Dec 2026. **Locked the same evening as `study_photo_frozen.md`; that file counts, not this one.** **As written here, nothing was locked, built or run with a Bob. The council has seen draft 4 and this one (`roundtable_photo_v5_2026-12-23.md`): lock it after three repairs, which are written there.**
 The idea is the creator's: an old photo brings old times back, so perhaps the memory was never gone and only needs something that opens it.
 Step 1: `findings_two_houses.md`. This plan changes nothing in the big forgetting test (`study_forgetting_cure_frozen.md`).
 
