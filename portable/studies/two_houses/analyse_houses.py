@@ -111,8 +111,8 @@ def replay(job):
     return "" if i == len(moves) else f"{job}: moves left over"
 
 
-def sound(seeds, out, n=6):
-    jobs = [(out, v, a, s) for s in seeds for v, a in R.ARMS]
+def sound(seeds, out, n=6, who=R.WHO[1]):
+    jobs = [(out, v, a, s) for s in seeds for v, a in R.ARMS if v in who]
     with ProcessPoolExecutor(n) as ex:
         bad = [x for x in ex.map(replay, jobs, chunksize=8) if x]
     print(f"played again from the moves alone: {len(jobs)} runs, wrong: {bad or 'none'}")
@@ -134,7 +134,7 @@ def main(number, seeds=None, out=R.OUT):
     ra, rb = rooms(rnd, A1), rooms(rnd, B1)
     print(f"TWO HOUSES, try {number}: {len(seeds)} Bobs, {R.TRIES[number][1]} steps per house. Intervals: 95%, whole Bobs drawn.")
     verdict = {}
-    for v in ("today", "new"):
+    for v in R.WHO[number][:-1]:
         bob, stayed, new = (load(v, a, seeds, out) for a in ("bob", "stayed", "newborn"))
         a1, b1, a2, b2 = (rooms(bob, p) for p in (A1, B1, A2, B2))
         print(f"\n===== {v.upper()} =====")
@@ -189,5 +189,5 @@ def main(number, seeds=None, out=R.OUT):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "sound":
-        sys.exit(0 if sound(R.TRIES[int(a[1])][0], R.OUT) else 1)
+        sys.exit(0 if sound(R.TRIES[int(a[1])][0], R.OUT, who=R.WHO[int(a[1])]) else 1)
     main(int(a[0]))

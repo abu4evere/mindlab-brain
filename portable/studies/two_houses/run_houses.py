@@ -1,7 +1,7 @@
 """Two houses, step 1 (design/portable_brain/study_two_houses_frozen.md): one Bob, one arm.
 
   python run_houses.py run 6 1    every arm of the first try (seeds 4000-4047, 15,000 steps per house) with 6 workers; runs that are done are skipped
-  python run_houses.py run 6 2    the one second try, only if rule 1 asks for it (seeds 4048-4095, 30,000 steps per house)
+  python run_houses.py run 6 2    the one second try, only for the version that failed rule 1 (seeds 4048-4095, 30,000 steps per house): NEW, 23 Dec 2026
   python run_houses.py again 6 1  8 Bobs drawn by lot live again; every move and the last weights must be the same
 
 BOB: house A -> exam 1 -> house B -> exam 2 -> 10 normal lives in A.  STAYED: A -> exam 1 -> A -> exam 2.  NEWBORN and RANDOM: the exam once.
@@ -28,6 +28,7 @@ from portable.worlds.two_houses import TwoHouses  # noqa: E402
 OUT = Path(__file__).resolve().parents[2] / "output" / "two_houses"
 TRIES = {1: (range(4000, 4048), 15_000), 2: (range(4048, 4096), 30_000)}
 ARMS = [(v, a) for v in ("today", "new") for a in ("bob", "stayed", "newborn")] + [("random", "random")]
+WHO = {1: ("today", "new", "random"), 2: ("new", "random")}  # which versions live in which try
 ROOMS, HOME = 20, 10
 PARTS = ("first house", "exam 1 in A", "exam 1 in B", "second house", "exam 2 in A", "exam 2 in B", "exam 2 in A, old senses", "exam 2 in A, old know-how", "home")
 STATE = ("h", "h_slow", "prev_action", "prev_needs", "z", "region")
@@ -168,11 +169,12 @@ def same(a, b):
 
 if __name__ == "__main__":
     what, n, (seeds, steps) = sys.argv[1], int(sys.argv[2]), TRIES[int(sys.argv[3])]
+    arms = [(v, a) for v, a in ARMS if v in WHO[int(sys.argv[3])]]
     if what == "run":
-        work([(v, a, s) for s in seeds for v, a in ARMS], n, steps)
+        work([(v, a, s) for s in seeds for v, a in arms], n, steps)
     elif what == "again":
         lot = sorted(int(s) for s in np.random.default_rng(3).choice(np.array(seeds), 8, replace=False))
-        jobs, twice = [(v, a, s) for s in lot for v, a in ARMS], OUT.with_name("two_houses_again")
+        jobs, twice = [(v, a, s) for s in lot for v, a in arms], OUT.with_name("two_houses_again")
         assert all(done(path(OUT, *j)) for j in jobs), "first the whole run"
         work(jobs, n, steps, twice)
         print(f"lived again: {len(jobs)} runs of {len(lot)} Bobs, different: {[j for j in jobs if not same(path(OUT, *j), path(twice, *j))] or 'none'}")
