@@ -1,5 +1,7 @@
 # When what he knows is wrong: looks (24 Dec 2026, night)
 
+**Correction (24 Dec, 05:20, after the test on 96 new Bobs, `findings_fly_cells.md`): where this file says today's Bob *cannot* tie a rule to a place, read *does it only weakly*.** The blind recompute showed that he does it a little.
+
 **No test, no rule.** Old Bobs only (4000-4047), so every number here is a hint. Scripts and outputs: `portable/studies/wrong_rule/`. Done on the creator's word "you can decide big things till morning".
 
 ## Where it comes from

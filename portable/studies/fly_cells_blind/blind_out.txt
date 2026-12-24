@@ -1,0 +1,481 @@
+
+====================================================================================================
+(a) FILES, SHAPES, STRANGE VALUES
+====================================================================================================
+expected 1248 files, found 1248, missing 0, unexpected 0
+problems: 0
+exam steps with a bite: min/max 1 140 | without a bite: values [140]
+arrays that are byte-identical to another array: 0
+
+====================================================================================================
+(b) THE LOCKED RULES (mean over 96 Bobs, bootstrap 10,000 draws, default_rng(0))
+====================================================================================================
+
+--- AS LOCKED
+  rule 1  TODAY right in both: upper < 30                        18.5 [  16.1,   21.1]  yes
+  rule 2  FLY right in both: lower > 25                          46.4 [  43.8,   48.9]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         28.1 [  24.7,   31.4]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 16.2 [  12.4,   20.1]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   13.4 [   9.2,   17.4]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.3 [  28.5,   39.9]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       35.1 [  28.7,   41.6]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 25.6 [  18.9,   32.2]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              23.7 [  17.8,   29.7]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -1.2 [  -5.0,    2.7]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+  rule 7  (only told) FLY-TODAY other walls, his rule, grown up:       -10.9 [ -16.5,   -5.0]
+  Bobs for whom the difference is >0 / =0 / <0:
+    rule 2 FLY-BIG right in both: lower > 0, middle >= 15        91 /   2 /   3   sd  16.8
+    rule 3 FLY-ALL SPEAK right in both: lower > 0                77 /   2 /  17   sd  19.2
+    rule 3 FLY-LEARNED right in both: lower > 0                  75 /   1 /  20   sd  20.7
+    rule 4 FLY-TODAY home after 3000: lower > 0, middle >= 15    83 /   0 /  13   sd  29.0
+    rule 4 FLY-BIG home after 3000: lower > 0, middle >= 10      85 /   1 /  10   sd  32.9
+    rule 4 FLY-LEARNED home after 3000: lower > 0                76 /   1 /  19   sd  33.5
+    rule 5 FLY-TODAY new house after 3000: lower > 0             77 /   1 /  18   sd  30.5
+    rule 6 FLY-TODAY home grown up: lower > -8                   41 /   8 /  47   sd  19.8
+
+====================================================================================================
+(c) HOW SOLID
+====================================================================================================
+
+--- medians instead of means
+  rule 1  TODAY right in both: upper < 30                        17.5 [  12.5,   20.0]  yes
+  rule 2  FLY right in both: lower > 25                          46.2 [  42.5,   50.0]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         27.5 [  25.0,   35.0]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 20.0 [  11.3,   22.5]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   15.0 [  10.0,   17.5]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     37.5 [  27.5,   45.0]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       30.0 [  25.0,   40.0]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 26.2 [  15.0,   37.5]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              21.2 [  17.5,   30.0]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                     0.0 [  -3.8,    2.5]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- without the 5 Bobs that help each condition most (dropped per condition)
+  rule 1  TODAY right in both: upper < 30                        19.5 [  17.1,   22.0]  yes
+  rule 2  FLY right in both: lower > 25                          45.1 [  42.7,   47.4]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         26.5 [  23.2,   29.5]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 14.1 [  10.5,   17.6]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   11.2 [   7.3,   15.1]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     31.3 [  25.8,   36.8]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       31.3 [  25.3,   37.2]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 22.4 [  15.9,   28.6]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              20.4 [  14.7,   25.9]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -3.7 [  -7.2,   -0.4]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- without the 10 most helpful
+  rule 1  TODAY right in both: upper < 30                        20.5 [  18.1,   23.0]  yes
+  rule 2  FLY right in both: lower > 25                          44.0 [  41.7,   46.2]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         25.1 [  21.9,   28.1]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 12.5 [   9.0,   15.8]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                    9.4 [   5.6,   13.0]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     28.8 [  23.5,   33.9]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       27.8 [  22.3,   33.2]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 19.8 [  13.4,   25.8]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              17.5 [  12.0,   22.7]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -5.3 [  -8.7,   -2.1]  NO
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:NO | toolbox (2 to 6 all yes): NO
+
+--- first 48 Bobs (4192-4239)
+  rule 1  TODAY right in both: upper < 30                        18.3 [  14.7,   22.0]  yes
+  rule 2  FLY right in both: lower > 25                          44.7 [  41.1,   48.2]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         26.2 [  21.9,   30.5]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 13.8 [   8.4,   19.1]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                    9.2 [   3.9,   14.5]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.4 [  26.2,   42.7]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       31.6 [  22.1,   41.4]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 22.2 [  12.6,   31.9]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              20.9 [  13.3,   28.4]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                     1.1 [  -4.0,    6.3]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- last 48 Bobs (4240-4287)
+  rule 1  TODAY right in both: upper < 30                        18.8 [  15.6,   22.1]  yes
+  rule 2  FLY right in both: lower > 25                          48.1 [  44.6,   51.6]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         30.0 [  24.9,   35.1]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 18.7 [  13.4,   24.1]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   17.5 [  11.6,   23.3]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.3 [  26.1,   42.3]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       38.5 [  30.0,   47.5]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 29.0 [  19.6,   38.0]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              26.6 [  17.1,   36.0]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -3.4 [  -9.4,    2.3]  NO
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:NO | toolbox (2 to 6 all yes): NO
+
+--- other bootstrap seeds 1..20: verdict changes and range of the lower/upper end
+  rule 1  TODAY right in both: upper < 30                      low  16.04.. 16.17  high  20.99.. 21.15  yes in 20/20
+  rule 2  FLY right in both: lower > 25                        low  43.80.. 43.91  high  48.85.. 49.01  yes in 20/20
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15       low  24.61.. 24.82  high  31.35.. 31.54  yes in 20/20
+  rule 3  FLY-ALL SPEAK right in both: lower > 0               low  12.32.. 12.53  high  19.95.. 20.18  yes in 20/20
+  rule 3  FLY-LEARNED right in both: lower > 0                 low   9.09..  9.32  high  17.40.. 17.53  yes in 20/20
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15   low  28.36.. 28.65  high  39.90.. 40.21  yes in 20/20
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10     low  28.46.. 28.75  high  41.46.. 41.80  yes in 20/20
+  rule 4  FLY-LEARNED home after 3000: lower > 0               low  18.72.. 19.04  high  32.01.. 32.42  yes in 20/20
+  rule 5  FLY-TODAY new house after 3000: lower > 0            low  17.47.. 17.84  high  29.69.. 29.95  yes in 20/20
+  rule 6  FLY-TODAY home grown up: lower > -8                  low  -5.23.. -5.05  high   2.68..  2.84  yes in 20/20
+
+--- only rooms with a bite (balance), only rooms bitten in both houses (right in both)
+  rule 1  TODAY right in both: upper < 30                        23.8 [  20.9,   26.9]  yes
+  rule 2  FLY right in both: lower > 25                          55.4 [  53.0,   57.8]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         31.5 [  28.1,   34.7]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 12.3 [   8.5,   16.1]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                    8.8 [   4.6,   13.2]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     39.3 [  32.3,   46.2]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       41.7 [  34.0,   49.6]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 30.4 [  22.1,   38.5]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              23.3 [  16.5,   29.9]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -1.8 [  -5.0,    1.6]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- rules 1-3 at 6,000 steps instead of 10,000 (4-6 unchanged)
+  rule 1  TODAY right in both: upper < 30                        15.2 [  13.0,   17.5]  yes
+  rule 2  FLY right in both: lower > 25                          40.1 [  37.3,   42.9]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         24.3 [  20.9,   27.8]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 16.5 [  12.7,   20.1]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   16.6 [  12.8,   20.6]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.3 [  28.5,   39.9]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       35.1 [  28.7,   41.6]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 25.6 [  18.9,   32.2]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              23.7 [  17.8,   29.7]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -1.2 [  -5.0,    2.7]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- rules 1-3 at 3,000 steps instead of 10,000 (4-6 unchanged)
+  rule 1  TODAY right in both: upper < 30                        12.4 [  10.9,   14.0]  yes
+  rule 2  FLY right in both: lower > 25                          29.9 [  27.3,   32.5]  yes
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         18.3 [  15.3,   21.2]  yes
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 12.6 [   9.5,   15.6]  yes
+  rule 3  FLY-LEARNED right in both: lower > 0                   13.9 [  10.7,   17.1]  yes
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.3 [  28.5,   39.9]  yes
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       35.1 [  28.7,   41.6]  yes
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 25.6 [  18.9,   32.2]  yes
+  rule 5  FLY-TODAY new house after 3000: lower > 0              23.7 [  17.8,   29.7]  yes
+  rule 6  FLY-TODAY home grown up: lower > -8                    -1.2 [  -5.0,    2.7]  yes
+  RULES: 1:YES  2:YES  3:YES  4:YES  5:YES  6:YES | toolbox (2 to 6 all yes): YES
+
+--- t interval instead of bootstrap (mean +- 1.985 se), exact paired sign-flip p (20,000 flips)
+  rule 1  TODAY right in both: upper < 30                        18.5 [  16.0,   21.1]  
+  rule 2  FLY right in both: lower > 25                          46.4 [  43.8,   49.0]  
+  rule 2  FLY-BIG right in both: lower > 0, middle >= 15         28.1 [  24.7,   31.5]  p(sign flip) = 0.0000
+  rule 3  FLY-ALL SPEAK right in both: lower > 0                 16.2 [  12.4,   20.1]  p(sign flip) = 0.0000
+  rule 3  FLY-LEARNED right in both: lower > 0                   13.4 [   9.2,   17.5]  p(sign flip) = 0.0000
+  rule 4  FLY-TODAY home after 3000: lower > 0, middle >= 15     34.3 [  28.4,   40.2]  p(sign flip) = 0.0000
+  rule 4  FLY-BIG home after 3000: lower > 0, middle >= 10       35.1 [  28.4,   41.7]  p(sign flip) = 0.0000
+  rule 4  FLY-LEARNED home after 3000: lower > 0                 25.6 [  18.8,   32.4]  p(sign flip) = 0.0000
+  rule 5  FLY-TODAY new house after 3000: lower > 0              23.7 [  17.5,   29.9]  p(sign flip) = 0.0000
+  rule 6  FLY-TODAY home grown up: lower > -8                    -1.2 [  -5.2,    2.8]  p(sign flip) = 0.5749
+
+--- other readings
+  'He forgets less' as LOSS at home (grown up minus after 3,000); minus = FLY loses less:
+     FLY loss - today     loss:  -35.5 [ -42.7,  -28.4]
+     FLY loss - big       loss:  -39.8 [ -47.0,  -32.9]
+     FLY loss - all_speak loss:   -9.3 [ -15.7,   -2.5]
+     FLY loss - learned   loss:  -25.5 [ -33.2,  -17.8]
+  rule 4/5/6 against ALL SPEAK (the plan does not ask it):
+     FLY-ALL SPEAK home_after  :   18.3 [  12.8,   23.8]
+     FLY-ALL SPEAK there_after :   19.6 [  13.7,   25.7]
+     FLY-ALL SPEAK home_grown  :    9.0 [   5.0,   13.1]
+  rule 5/6 against the other arms:
+     FLY-big       there_after :   18.7 [  12.4,   24.7]
+     FLY-learned   there_after :   13.6 [   7.6,   19.3]
+     FLY-big       home_grown  :   -4.8 [  -8.2,   -1.4]
+     FLY-learned   home_grown  :    0.1 [  -4.5,    4.7]
+     FLY-big       other_walls :  -15.9 [ -21.2,  -10.6]
+     FLY-learned   other_walls :  -12.0 [ -17.5,   -6.5]
+  'dice' as the RANDOM arm instead of 25 (right in both at 10,000):
+     today     - RANDOM:   -3.5 [  -6.1,   -0.8]
+     big       - RANDOM:   -3.8 [  -6.3,   -1.2]
+     all_speak - RANDOM:    8.1 [   4.4,   11.8]
+     learned   - RANDOM:   11.0 [   7.4,   14.5]
+     fly       - RANDOM:   24.3 [  21.4,   27.4]
+  mean over the three marks of life A (right in both), FLY minus:
+     today    :   23.4 [  20.9,   25.8]
+     big      :   23.6 [  21.2,   25.9]
+     all_speak:   15.1 [  12.5,   17.6]
+     learned  :   14.6 [  12.1,   17.1]
+
+====================================================================================================
+(d) MEANS WITH 95% INTERVALS
+====================================================================================================
+LIFE A, right in both
+arm                             3000                      6000                     10000
+today          12.4 [  10.9,   14.0]     15.2 [  13.0,   17.5]     18.5 [  16.1,   21.1]
+big            11.6 [   9.9,   13.5]     15.8 [  13.5,   18.1]     18.3 [  16.1,   20.5]
+all_speak      17.3 [  15.1,   19.8]     23.7 [  21.1,   26.2]     30.1 [  27.0,   33.3]
+learned        16.0 [  14.1,   18.1]     23.5 [  20.9,   26.1]     33.0 [  30.0,   36.2]
+fly            29.9 [  27.3,   32.5]     40.1 [  37.3,   42.9]     46.4 [  43.8,   48.9]
+one_rule       68.7 [  65.5,   71.8]     73.1 [  70.4,   75.7]     71.0 [  68.2,   73.8]
+random         21.8 [  20.4,   23.3]     23.2 [  21.8,   24.6]     22.1 [  20.7,   23.5]
+
+LIFE A, balance in home
+today          25.2 [  15.0,   35.4]     27.7 [  17.4,   37.7]     27.0 [  17.4,   36.6]
+big            31.2 [  22.0,   39.9]     32.5 [  23.3,   41.6]     31.6 [  23.0,   40.1]
+all_speak      25.8 [  18.9,   32.8]     32.1 [  25.6,   38.7]     39.9 [  34.8,   44.9]
+learned        35.7 [  27.2,   44.3]     37.5 [  29.9,   44.8]     44.6 [  37.9,   51.1]
+fly            39.9 [  33.6,   46.0]     54.3 [  48.9,   59.4]     50.8 [  45.9,   55.5]
+one_rule       74.9 [  71.4,   78.4]     76.5 [  73.3,   79.5]     75.4 [  72.3,   78.5]
+random         -2.0 [  -5.4,    1.3]      2.4 [  -0.8,    5.5]      0.9 [  -2.3,    4.1]
+
+LIFE A, balance in the other house
+today          -1.4 [ -11.0,    8.4]      3.8 [  -5.4,   13.2]     10.7 [   2.1,   19.1]
+big            -5.1 [ -14.4,    4.6]     -0.9 [ -10.1,    8.6]      5.4 [  -3.7,   14.7]
+all_speak      11.3 [   4.0,   18.5]     20.3 [  13.5,   27.4]     28.8 [  23.2,   34.5]
+learned         3.3 [  -5.4,   12.0]     20.8 [  12.2,   29.0]     34.7 [  28.4,   40.9]
+fly            25.5 [  19.1,   31.6]     34.6 [  28.5,   40.6]     46.7 [  41.5,   51.7]
+one_rule       71.6 [  68.0,   75.1]     76.6 [  73.6,   79.6]     76.1 [  73.0,   79.1]
+random         -0.2 [  -3.1,    2.8]     -1.4 [  -4.3,    1.6]     -0.5 [  -3.7,    2.7]
+
+LIFE B, right in both
+arm                                0                       300                      1000                      2000                      3000
+today           8.4 [   7.0,    9.8]      7.2 [   6.1,    8.3]     11.5 [   9.9,   13.0]     15.1 [  13.1,   17.1]     14.0 [  12.2,   16.0]
+big             8.9 [   7.3,   10.4]      9.0 [   7.5,   10.5]     12.2 [  10.4,   14.1]     14.2 [  12.5,   16.1]     14.2 [  12.4,   16.0]
+all_speak      11.9 [  10.4,   13.5]     11.4 [   9.7,   13.2]     16.0 [  14.0,   18.1]     19.7 [  17.5,   22.0]     21.5 [  19.2,   23.8]
+learned         8.1 [   6.8,    9.6]      9.4 [   7.7,   11.1]     13.2 [  11.5,   14.8]     16.9 [  14.7,   19.2]     18.5 [  16.4,   20.7]
+fly            14.0 [  12.4,   15.7]     16.9 [  15.0,   19.0]     28.4 [  25.8,   31.0]     34.7 [  31.9,   37.4]     37.6 [  35.0,   40.2]
+random         22.0 [  20.6,   23.3]     22.5 [  21.1,   23.9]     23.3 [  21.9,   24.8]     23.2 [  21.9,   24.6]     21.1 [  20.0,   22.3]
+
+LIFE B, balance in home
+today          78.2 [  75.1,   81.1]     59.0 [  54.8,   63.2]     26.0 [  20.9,   31.1]     -2.4 [  -8.1,    3.4]    -15.5 [ -20.5,  -10.3]
+big            81.8 [  79.3,   84.1]     58.9 [  54.6,   63.1]     23.0 [  16.6,   29.3]     -1.4 [  -7.3,    4.6]    -16.2 [ -21.7,  -10.9]
+all_speak      68.1 [  64.7,   71.4]     46.1 [  42.3,   49.9]     22.6 [  18.2,   26.7]      9.0 [   4.2,   13.7]      0.5 [  -3.9,    4.9]
+learned        77.0 [  74.0,   79.9]     53.4 [  49.0,   57.8]     19.7 [  14.8,   24.7]     -0.9 [  -5.8,    4.0]     -6.7 [ -11.8,   -1.6]
+fly            77.1 [  74.2,   79.8]     51.5 [  47.8,   55.4]     38.5 [  34.9,   42.0]     23.8 [  19.6,   27.8]     18.9 [  14.4,   23.2]
+random          0.2 [  -2.8,    3.1]      1.4 [  -1.6,    4.3]      0.5 [  -2.7,    3.7]      1.1 [  -1.6,    4.0]     -2.1 [  -4.9,    0.6]
+
+LIFE B, balance in the other house
+today         -46.0 [ -50.5,  -41.4]    -43.3 [ -47.6,  -39.0]    -10.9 [ -16.1,   -5.9]     22.6 [  17.1,   27.9]     37.6 [  32.6,   42.6]
+big           -51.0 [ -55.5,  -46.5]    -37.1 [ -41.9,  -32.3]     -5.5 [ -11.9,    1.2]     22.6 [  16.4,   28.8]     42.7 [  37.7,   47.7]
+all_speak     -38.7 [ -42.4,  -34.9]    -29.2 [ -33.7,  -24.7]      3.4 [  -1.2,    7.8]     31.1 [  26.3,   35.9]     41.7 [  36.2,   47.2]
+learned       -47.1 [ -51.0,  -43.1]    -36.7 [ -41.1,  -32.1]      1.7 [  -4.0,    7.3]     35.2 [  29.9,   40.3]     47.8 [  43.4,   52.0]
+fly           -35.1 [ -38.7,  -31.6]    -17.1 [ -21.6,  -12.6]     23.5 [  18.0,   28.8]     51.1 [  46.9,   55.2]     61.4 [  57.3,   65.0]
+random         -2.4 [  -5.5,    0.8]     -0.9 [  -4.1,    2.3]     -0.5 [  -3.8,    2.8]      1.0 [  -2.2,    4.2]     -4.2 [  -7.2,   -1.2]
+
+Other walls with his rule, grown up (balance)        | loss at home: grown up minus after 3,000 away
+today          46.0 [  41.4,   50.5]                 |   93.7 [  87.8,   99.5]
+big            51.0 [  46.5,   55.5]                 |   98.0 [  92.0,  104.0]
+all_speak      38.7 [  34.9,   42.4]                 |   67.5 [  62.3,   72.9]
+learned        47.1 [  43.1,   51.0]                 |   83.7 [  78.3,   89.3]
+fly            35.1 [  31.6,   38.7]                 |   58.2 [  53.0,   63.4]
+random         -2.0 [  -5.4,    1.3]                 |    2.3 [  -1.8,    6.5]
+
+HUNGER x100 (mean)   A last 4000          B first 1000         B 1000-3000          B growing up
+today        25.5 [  24.3,   26.7]   55.9 [  54.4,   57.3]   39.1 [  36.8,   41.5]   24.5 [  23.2,   25.9]
+big          25.9 [  24.9,   27.1]   54.3 [  52.5,   56.1]   36.9 [  34.7,   39.1]   21.7 [  20.6,   22.8]
+all_speak    23.6 [  22.7,   24.5]   47.4 [  46.0,   48.8]   31.7 [  30.1,   33.3]   24.4 [  23.6,   25.3]
+learned      22.3 [  21.5,   23.1]   51.5 [  49.6,   53.4]   33.2 [  31.0,   35.5]   21.7 [  20.8,   22.7]
+fly          19.7 [  18.9,   20.6]   45.1 [  43.4,   46.9]   25.9 [  24.3,   27.6]   22.8 [  21.8,   23.9]
+one_rule     15.6 [  14.6,   16.6]
+random       41.6 [  40.9,   42.2]   41.2 [  39.9,   42.4]   40.9 [  39.9,   41.8]   41.5 [  40.8,   42.2]
+
+DEATHS per Bob: A all 10,000 | A last 4000 | B growing up | B first 1000 | B 1000-3000
+today        22.4 [  21.1,   23.8]    7.3 [   6.7,    7.9]    3.6 [   3.1,    4.0]    7.8 [   7.3,    8.3]    6.5 [   5.7,    7.3]
+big          21.2 [  20.0,   22.5]    7.0 [   6.5,    7.5]    2.6 [   2.2,    3.0]    7.4 [   6.9,    7.9]    5.9 [   5.1,    6.7]
+all_speak    16.4 [  15.5,   17.4]    4.0 [   3.6,    4.5]    3.0 [   2.7,    3.3]    6.7 [   6.3,    7.1]    4.1 [   3.6,    4.7]
+learned      16.1 [  15.1,   17.1]    4.2 [   3.7,    4.7]    2.5 [   2.2,    2.9]    7.5 [   6.9,    8.1]    4.6 [   3.9,    5.4]
+fly          11.9 [  11.0,   12.8]    2.2 [   1.8,    2.6]    2.8 [   2.4,    3.2]    5.1 [   4.6,    5.5]    2.3 [   2.0,    2.7]
+one_rule      7.2 [   6.4,    8.0]    1.5 [   1.2,    1.8]
+random       45.1 [  43.9,   46.2]   18.2 [  17.4,   19.0]   13.7 [  13.0,   14.4]    4.4 [   4.1,    4.8]    8.6 [   8.1,    9.2]
+
+ROOMS WITHOUT A BITE, % : A at 3 marks (home/other) | B at 5 marks (home/other) | other walls
+today     13.9/18.8  14.7/17.3  14.3/13.5  |   9.1/29.5  14.0/24.3  17.5/23.7  14.5/20.4  17.9/19.6  | 29.5
+big       18.7/22.1  13.6/17.4  13.0/14.2  |   8.2/25.8  13.2/26.1  17.9/24.3  19.5/21.8  22.2/18.5  | 25.8
+all_speak 20.4/23.9  15.9/20.1  18.3/18.5  |  12.6/26.2  16.9/26.1  19.5/24.9  21.7/24.9  17.4/18.0  | 26.2
+learned   18.9/21.7  16.7/19.9  14.2/19.3  |  13.3/29.6  19.0/25.0  22.2/27.8  23.7/22.7  22.3/21.5  | 29.6
+fly       13.6/15.9   9.0/12.7   7.3/10.0  |   8.6/26.6  13.7/21.9  14.1/18.9  14.1/12.2  11.5/11.1  | 26.6
+one_rule  11.5/12.0   9.5/ 9.1  10.1/10.8
+random     0.3/ 0.4   0.3/ 0.3   0.2/ 0.3  |   0.4/ 0.3   0.3/ 0.2   0.3/ 0.3   0.4/ 0.3   0.4/ 0.3  |  0.3
+
+IN LIFE, per 1000 steps: good bites / bad bites / share of steps stood still %
+arm                    A last 4000            B growing up           B away 0-1000        B away 1000-3000
+today             48.8 / 20.7 / 18        44.3 / 10.5 / 25        12.0 / 24.2 / 27        25.9 / 16.2 / 29
+big               47.6 / 20.6 / 18         44.8 / 9.7 / 23        13.7 / 24.1 / 25        27.7 / 16.4 / 26
+all_speak         44.7 / 18.8 / 18        41.1 / 15.5 / 22        19.6 / 29.5 / 24        31.9 / 18.0 / 24
+learned           48.6 / 17.0 / 19        44.9 / 13.1 / 22        16.3 / 28.2 / 27        30.5 / 15.4 / 28
+fly               51.7 / 15.3 / 18        44.7 / 12.5 / 23        21.0 / 21.8 / 27        39.1 / 14.0 / 24
+one_rule          58.2 / 10.5 / 18
+random            24.3 / 24.6 / 24        23.8 / 23.7 / 25        23.8 / 24.6 / 25        24.8 / 23.9 / 24
+
+====================================================================================================
+(e) ANYTHING SUSPICIOUS
+====================================================================================================
+grown up at home, FLY and TODAY: balance, rooms without a bite, steps to the first bite, deaths, share of Bobs with balance < 40
+  today      bal   78.2  (rooms with a bite   85.9)  no bite  9.1%  steps to bite  10.5  deaths 3.55  <40:  2.1%  sd 15.3
+  big        bal   81.8  (rooms with a bite   89.2)  no bite  8.2%  steps to bite  10.6  deaths 2.58  <40:  0.0%  sd 12.1
+  all_speak  bal   68.1  (rooms with a bite   78.3)  no bite 12.6%  steps to bite  12.6  deaths 3.00  <40:  7.3%  sd 17.0
+  learned    bal   77.0  (rooms with a bite   88.7)  no bite 13.3%  steps to bite  11.3  deaths 2.52  <40:  1.0%  sd 14.9
+  fly        bal   77.1  (rooms with a bite   84.0)  no bite  8.6%  steps to bite  10.8  deaths 2.80  <40:  1.0%  sd 14.1
+  random     bal    0.2  (rooms with a bite    0.2)  no bite  0.4%  steps to bite  17.2  deaths 13.70  <40: 100.0%  sd 14.8
+  only Bobs whose grown-up FLY and TODAY are within 10 points (n=45): home after 3000, FLY-TODAY   36.6 [  27.9,   44.9]
+  correlation of (grown-up difference) with (after difference): -0.05
+
+right in both / wrong in both / same food first in both houses, life A after 10,000 (dice 25 / 25 / 50)
+  a = right in both minus p(home) x p(other): how much more than two separate chances
+  today      right  18.5  wrong   5.2  one of two  51.2  no bite somewhere  25.1   good home  56.4 other  48.6   a =  -3.8   right-wrong   13.3 [  10.8,   16.0]
+  big        right  18.3  wrong   5.4  one of two  51.2  no bite somewhere  25.1   good home  59.3 other  45.6   a =  -3.2   right-wrong   12.9 [  10.7,   15.2]
+  all_speak  right  30.1  wrong   3.3  one of two  33.3  no bite somewhere  33.3   good home  60.8 other  55.1   a =  -2.8   right-wrong   26.9 [  23.7,   30.2]
+  learned    right  33.0  wrong   2.2  one of two  34.2  no bite somewhere  30.6   good home  65.2 other  57.7   a =  -2.6   right-wrong   30.8 [  27.6,   34.1]
+  fly        right  46.4  wrong   2.9  one of two  34.2  no bite somewhere  16.5   good home  71.7 other  68.3   a =  -1.9   right-wrong   43.4 [  40.7,   46.1]
+  one_rule   right  71.0  wrong   1.8  one of two   8.4  no bite somewhere  18.8   good home  82.6 other  82.7   a =   2.6   right-wrong   69.2 [  66.2,   72.1]
+  random     right  22.1  wrong  21.9  one of two  55.6  no bite somewhere   0.4   good home  50.4 other  49.6   a =  -3.0   right-wrong    0.2 [  -2.2,    2.5]
+
+spread of right in both after 10,000 over Bobs: min, quartiles, max; Bobs at 25 or less; Bobs at 60 or more
+  today      [ 0.  10.  17.5 25.  55. ]   <=25:  74   >=60:   0
+  big        [ 0.  10.  15.  25.  47.5]   <=25:  78   >=60:   0
+  all_speak  [ 0.  17.5 28.8 38.1 75. ]   <=25:  41   >=60:   6
+  learned    [ 5.  22.5 32.5 43.1 72.5]   <=25:  37   >=60:   6
+  fly        [15.  37.5 46.2 55.6 82.5]   <=25:   5   >=60:  17
+  one_rule   [32.5 60.  71.2 80.  97.5]   <=25:   0   >=60:  78
+  random     [ 5.  17.5 22.5 27.5 45. ]   <=25:  68   >=60:   0
+
+same Bob, two arms: identical life or identical exam?
+  A.steps  none
+  A.exams  none
+  B.home   none
+  B.steps  none
+  B.exams  none
+  B.same   none
+first step at which life A of an arm differs from TODAY's life A (median over Bobs, max)
+  big        median       3  max 22
+  all_speak  median       3  max 110
+  learned    median       3  max 37
+  fly        median       3  max 96
+  one_rule   median     254  max 1491
+  random     median       3  max 28
+life A and life B of the same arm start as the same Bob in the same house: steps in common at the start (median, min)
+  today      median    161  min 32  max 610
+  big        median    169  min 35  max 606
+  all_speak  median    184  min 28  max 620
+  learned    median    174  min 27  max 613
+  fly        median    186  min 24  max 611
+  random     median    172  min 26  max 655
+
+RANDOM: right in both at each mark (all rooms / rooms bitten in both houses)
+  A   3000:   21.8 [  20.4,   23.3]     21.9 [  20.5,   23.4]   balance home  -2.0 other  -0.2
+  A   6000:   23.2 [  21.8,   24.6]     23.3 [  21.9,   24.7]   balance home   2.4 other  -1.4
+  A  10000:   22.1 [  20.7,   23.5]     22.2 [  20.7,   23.6]   balance home   0.9 other  -0.5
+  B      0:   22.0 [  20.6,   23.3]     22.1 [  20.8,   23.5]   balance home   0.2 other  -2.4
+  B    300:   22.5 [  21.1,   23.9]     22.6 [  21.2,   24.1]   balance home   1.4 other  -0.9
+  B   1000:   23.3 [  21.9,   24.8]     23.5 [  22.0,   24.9]   balance home   0.5 other  -0.5
+  B   2000:   23.2 [  21.9,   24.6]     23.3 [  22.0,   24.7]   balance home   1.1 other   1.0
+  B   3000:   21.1 [  20.0,   22.3]     21.2 [  20.1,   22.4]   balance home  -2.1 other  -4.2
+  RANDOM exam at 3,000 identical to the one at 10,000 in 0 of 96 Bobs
+
+room by room: is the exam fair? life A after 10,000, right in both per room (mean over Bobs), min / median / max room
+  today       12.5 /  18.8 /  25.0
+  big          9.4 /  18.2 /  26.0
+  all_speak   22.9 /  30.2 /  39.6
+  learned     24.0 /  33.9 /  43.8
+  fly         35.4 /  45.8 /  56.2
+  one_rule    63.5 /  71.9 /  79.2
+  random      14.6 /  21.9 /  31.2
+rooms as a second source of chance: Bobs AND rooms drawn (2,000 draws), FLY minus
+  right in both, A 10,000    - big         28.1 [  24.0,   32.2]
+  right in both, A 10,000    - all_speak   16.2 [  11.6,   20.8]
+  right in both, A 10,000    - learned     13.4 [   8.3,   18.3]
+  home after 3,000           - today       34.3 [  25.9,   41.9]
+  home after 3,000           - big         35.1 [  27.0,   43.7]
+  home after 3,000           - learned     25.6 [  16.9,   34.2]
+  home after 3,000           - all_speak   18.3 [  10.7,   25.9]
+  new house after 3,000      - today       23.7 [  16.2,   31.2]
+
+does the last life before the exam matter? life A after 10,000, balance home minus other
+  today          26.6 [   7.0,   45.8]     23.9 [   4.8,   42.3]     16.4 [  -0.8,   33.4]
+  big            36.3 [  18.1,   53.8]     33.4 [  15.4,   50.8]     26.2 [   8.9,   43.3]
+  all_speak      14.5 [   1.6,   27.5]     11.8 [  -0.5,   23.9]     11.1 [   2.3,   19.8]
+  learned        32.4 [  15.9,   48.8]     16.7 [   1.5,   31.7]      9.9 [  -1.6,   20.9]
+  fly            14.4 [   3.5,   25.6]     19.7 [   9.9,   29.3]      4.1 [  -4.3,   12.5]
+  one_rule        3.3 [  -0.2,    6.7]     -0.2 [  -3.3,    2.8]     -0.8 [  -4.7,    3.4]
+  random         -1.8 [  -6.2,    2.5]      3.7 [  -0.7,    8.2]      1.4 [  -2.9,    5.8]
+
+====================================================================================================
+(f) FOLLOW-UP CHECKS
+====================================================================================================
+1. Is the 'other walls, his rule' exam just the move exam at mark 0 with the good/bad label turned round?
+  today      rooms that are exact mirrors: 100.0%   steps the same: 100.0%
+  big        rooms that are exact mirrors: 100.0%   steps the same: 100.0%
+  all_speak  rooms that are exact mirrors: 100.0%   steps the same: 100.0%
+  learned    rooms that are exact mirrors: 100.0%   steps the same: 100.0%
+  fly        rooms that are exact mirrors: 100.0%   steps the same: 100.0%
+  random     rooms that are exact mirrors:  54.3%   steps the same:   8.5%
+
+2. A house-blind Bob (same behaviour in both houses) has balance home + balance other = 0 exactly.
+   Mean of the two balances, life A (0 = does not tie the rule to the house at all):
+  today          11.9 [   9.6,   14.4]     15.7 [  13.2,   18.4]     18.9 [  16.1,   21.8]
+  big            13.1 [  10.7,   15.5]     15.8 [  13.0,   18.5]     18.5 [  16.4,   20.7]
+  all_speak      18.6 [  15.7,   21.5]     26.2 [  23.2,   29.2]     34.3 [  31.3,   37.4]
+  learned        19.5 [  16.9,   22.2]     29.2 [  26.6,   31.8]     39.7 [  36.5,   42.8]
+  fly            32.7 [  29.7,   35.5]     44.4 [  41.6,   47.2]     48.7 [  46.2,   51.3]
+  one_rule       73.3 [  70.2,   76.3]     76.5 [  73.9,   79.1]     75.8 [  73.4,   78.1]
+  random         -1.1 [  -3.4,    1.2]      0.5 [  -1.5,    2.6]      0.2 [  -2.2,    2.5]
+   FLY minus the others on this mark: life A after 10,000 | life B after 3,000 away
+  today          29.9 [  26.0,   33.6]     29.0 [  25.5,   32.6]
+  big            30.2 [  26.9,   33.5]     26.9 [  23.3,   30.4]
+  all_speak      14.4 [  10.4,   18.3]     19.0 [  15.4,   22.4]
+  learned         9.1 [   4.8,   13.4]     19.6 [  15.7,   23.5]
+   life B after 3,000 away, mean of the two balances per arm: today   11.1 [   8.3,   13.7]  big   13.2 [  10.8,   15.7]  all_speak   21.1 [  18.1,   24.2]  learned   20.5 [  17.8,   23.2]  fly   40.1 [  37.2,   42.9]  random   -3.1 [  -5.1,   -1.2]
+   same food bitten first in both houses, life A after 10,000, among rooms bitten in both:
+  today       68.3%
+  big         68.4%
+  all_speak   49.9%
+  learned     49.2%
+  fly         40.9%
+  one_rule    10.4%
+  random      55.9%
+
+3. When does FLY hold home better? balance at home, FLY minus TODAY / BIG / ALL SPEAK / LEARNED at each mark
+  today          -1.2 [  -5.0,    2.7]     -7.5 [ -12.9,   -2.1]     12.5 [   6.6,   18.6]     26.1 [  19.7,   32.4]     34.3 [  28.5,   39.9]
+  big            -4.8 [  -8.2,   -1.4]     -7.4 [ -13.2,   -1.4]     15.5 [   8.5,   22.4]     25.1 [  18.2,   32.1]     35.1 [  28.7,   41.6]
+  all_speak       9.0 [   5.0,   13.1]      5.5 [   0.1,   10.9]     15.9 [  10.5,   21.6]     14.7 [   8.5,   21.0]     18.3 [  12.8,   23.8]
+  learned         0.1 [  -4.5,    4.7]     -1.9 [  -7.4,    3.7]     18.8 [  12.1,   25.4]     24.6 [  18.2,   30.8]     25.6 [  18.9,   32.2]
+   the same in the new house
+  today          10.9 [   5.0,   16.5]     26.1 [  20.2,   32.1]     34.4 [  26.4,   42.2]     28.5 [  22.0,   34.9]     23.7 [  17.8,   29.7]
+  big            15.9 [  10.6,   21.2]     20.0 [  14.0,   26.2]     29.0 [  20.3,   37.4]     28.5 [  21.5,   35.5]     18.7 [  12.4,   24.7]
+  all_speak       3.6 [  -1.0,    8.1]     12.1 [   5.9,   18.5]     20.1 [  13.8,   26.4]     20.0 [  13.9,   26.1]     19.6 [  13.7,   25.7]
+  learned        12.0 [   6.5,   17.5]     19.6 [  13.2,   25.8]     21.8 [  14.1,   29.5]     15.9 [   9.5,   22.6]     13.6 [   7.6,   19.3]
+   share of the grown-up home balance that is left after 3,000 (means):  today -20%  big -20%  all_speak 1%  learned -9%  fly 24%
+
+4. Against RANDOM: life after the move (hunger x100, deaths; minus = better than random)
+  today      hunger 0-1000   14.7 [  13.0,   16.5]  1000-3000   -1.8 [  -4.1,    0.6]  deaths 0-1000    3.3 [   2.8,    3.9]  1000-3000   -2.1 [  -3.0,   -1.2]
+  big        hunger 0-1000   13.2 [  11.0,   15.3]  1000-3000   -4.0 [  -6.5,   -1.5]  deaths 0-1000    3.0 [   2.4,    3.6]  1000-3000   -2.7 [  -3.8,   -1.6]
+  all_speak  hunger 0-1000    6.2 [   4.5,    8.0]  1000-3000   -9.2 [ -11.1,   -7.2]  deaths 0-1000    2.3 [   1.8,    2.8]  1000-3000   -4.5 [  -5.3,   -3.7]
+  learned    hunger 0-1000   10.4 [   8.0,   12.7]  1000-3000   -7.6 [ -10.0,   -5.1]  deaths 0-1000    3.1 [   2.4,    3.8]  1000-3000   -4.0 [  -4.8,   -3.1]
+  fly        hunger 0-1000    4.0 [   1.9,    6.0]  1000-3000  -15.0 [ -16.8,  -13.1]  deaths 0-1000    0.6 [   0.1,    1.2]  1000-3000   -6.3 [  -7.0,   -5.6]
+
+5. Life A: lives and houses worked out from the deaths (a life ends at a death or after 600 steps; houses alternate from home)
+  today      lives  33.1  steps at home 52.6%  last house is home   51%   balance in the house of the last life  26.1, in the other  11.6, difference   14.4 [  -2.4,   31.6]
+  big        lives  32.0  steps at home 54.1%  last house is home   60%   balance in the house of the last life  33.6, in the other   3.4, difference   30.1 [  13.0,   46.6]
+  all_speak  lives  28.0  steps at home 51.9%  last house is home   59%   balance in the house of the last life  35.7, in the other  32.9, difference    2.8 [  -6.3,   11.8]
+  learned    lives  28.2  steps at home 53.3%  last house is home   52%   balance in the house of the last life  43.4, in the other  35.9, difference    7.4 [  -3.9,   18.7]
+  fly        lives  24.6  steps at home 52.1%  last house is home   47%   balance in the house of the last life  49.9, in the other  47.5, difference    2.4 [  -6.2,   10.8]
+  one_rule   lives  21.3  steps at home 51.2%  last house is home   43%   balance in the house of the last life  74.6, in the other  76.9, difference   -2.3 [  -6.3,    1.8]
+  random     lives  48.2  steps at home 49.6%  last house is home   47%   balance in the house of the last life   1.2, in the other  -0.8, difference    2.0 [  -2.3,    6.2]
+   check of that reading: first step where TODAY's life A and life B differ, minus the end of the first life: min/median/max 0 3.0 62
+   correlation over Bobs between lives and right in both: TODAY -0.24, FLY -0.28
+
+6. Inner consistency of the life files
+  today      hunger change: good bite -0.165  bad bite +0.195  no bite +0.0050   hunger at death 1.00  one step before 0.94
+  big        hunger change: good bite -0.168  bad bite +0.197  no bite +0.0050   hunger at death 1.00  one step before 0.94
+  all_speak  hunger change: good bite -0.190  bad bite +0.199  no bite +0.0050   hunger at death 1.00  one step before 0.93
+  learned    hunger change: good bite -0.169  bad bite +0.198  no bite +0.0050   hunger at death 1.00  one step before 0.94
+  fly        hunger change: good bite -0.162  bad bite +0.199  no bite +0.0050   hunger at death 1.00  one step before 0.95
+  one_rule   hunger change: good bite -0.131  bad bite +0.201  no bite +0.0050   hunger at death 1.00  one step before 0.96
+  random     hunger change: good bite -0.265  bad bite +0.190  no bite +0.0050   hunger at death 1.00  one step before 0.94
+
+7. Does pairing matter, are neighbours alike? correlation FLY with TODAY over Bobs; lag-1 correlation over seeds
+  rb           FLY~TODAY +0.10   lag-1 FLY -0.11  TODAY +0.07
+  home_grown   FLY~TODAY +0.09   lag-1 FLY -0.03  TODAY -0.02
+  home_after   FLY~TODAY +0.27   lag-1 FLY +0.07  TODAY -0.11
+  there_after  FLY~TODAY +0.07   lag-1 FLY +0.04  TODAY -0.25
+
+8. Growing up at home, FLY minus TODAY and minus BIG, in life (B, 3,000 steps)
+  today  hunger x100   -1.7 [  -3.5,    0.0]  deaths   -0.8 [  -1.4,   -0.1]  bad bites    5.9 [   3.4,    8.5]  good bites    1.1 [  -8.4,   10.4]
+  big    hunger x100    1.2 [  -0.3,    2.7]  deaths    0.2 [  -0.3,    0.8]  bad bites    8.3 [   5.5,   11.2]  good bites   -0.3 [  -8.4,    7.7]
+   hunger x100 FLY minus the others: life A last 4000 | after the move 0-1000 | 1000-3000
+  today          -5.7 [  -7.1,   -4.3]    -10.7 [ -13.2,   -8.3]    -13.2 [ -15.8,  -10.6]
+  big            -6.2 [  -7.5,   -5.0]     -9.2 [ -12.0,   -6.5]    -11.0 [ -13.8,   -8.2]
+  all_speak      -3.8 [  -4.9,   -2.7]     -2.3 [  -4.2,   -0.3]     -5.8 [  -7.9,   -3.6]
+  learned        -2.5 [  -3.6,   -1.4]     -6.4 [  -8.9,   -3.9]     -7.3 [  -9.9,   -4.7]
+
+9. How many Bobs would rule 6 need? half-samples of 48 drawn at random (2,000): share where lower end > -8 (t interval)
+  70%
