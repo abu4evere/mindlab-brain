@@ -128,3 +128,25 @@ LEARNED: 139 mixtures, learned like every other weight of the predictor (20,690 
 | moved, after 3,000 steps: there | 37.3 | 28.1 | 40.6 | **58.6** |
 
 Learning the mixtures helps too, but later and less, and it hardly protects the old home. **A mistake on the way:** in the first run of this look the copy who takes the exams had the cells of the day of birth, so LEARNED looked terrible (10%). His hunger did not fit to that, so I looked, found it, and repaired it (`check_cells.py`: also the slope checked by hand). The wrong output is kept: `learned_out_first.txt`.
+
+## Look 10: does it help in the bigger worlds? (`snake_look.py`, after the test, 24 practice Bobs, 1908-1931)
+The life of the big forgetting test: 40 lives of Snake, an exam, at least 15,000 steps of Button World, the same exam, 10 lives at home. Practice Bobs only; the locked plan of that test is not changed. Without cells the engine gives the practice life of 23 Dec again, number for number.
+
+| | today | today + fly | small | small + fly | big | **new** (own know-how for each body) |
+|---|---|---|---|---|---|---|
+| apples, exam after school | 5.9 | 3.6 | 4.0 | 4.1 | 4.4 | 4.0 |
+| apples, exam after the trip | 1.2 | 1.0 | 1.4 | 2.1 | 1.3 | **2.8** |
+| share he keeps | 20% [11, 34] | 29% [17, 48] | 34% [22, 53] | 51% [34, 81] | 30% [22, 43] | **71% [55, 96]** |
+
+**No clear help.** On today's Bob the fly's cells bring no more apples after the trip (-0.14 [-0.92, +0.54]); his share is higher only because he had fewer apples before. On SMALL (who also refreshes his old memories) it looks better, +0.72 [-0.06, +1.57], but that can still be chance. This fits: Snake and Button World have other senses and other moves, so there is no "same food, other place" to keep apart. There the best is still NEW, as in the locked plan (+1.45 apples [0.91, 2.10] on SMALL).
+
+## Look 11: what in the fly's way does it? (`parts_look.py`, after the test; the Bobs of looks 6 and 7)
+FLY differs from ALL SPEAK in two things: each cell hears only 7 of the 24 numbers, and only the strongest tenth speaks. One thing at a time:
+
+| | ALL SPEAK (hears 24) | hears 7, all speak | hears 7, half speak | **hears 24, tenth speaks** | **FLY** (hears 7, tenth speaks) |
+|---|---|---|---|---|---|
+| both houses in turn: right in both, % | 28.1 [23, 34] | 28.9 [23, 35] | 39.7 [34, 46] | **50.1 [45, 55]** | **43.4 [40, 48]** |
+| moved, after 3,000 steps: at home | 8.1 [0, 16] | -1.7 [-8, 5] | 9.1 [2, 16] | **14.8 [6, 24]** | **18.8 [12, 26]** |
+| moved, after 3,000 steps: there | 40.6 | 42.8 | 52.9 | **62.6** | **58.6** |
+
+**It is the silence, not the few wires.** Cells that hear only 7 numbers but all speak are no better than ALL SPEAK. Cells that hear everything, but of which only the strongest tenth speaks, are as good as FLY. ("Half speak" and "tenth speaks" also have another output than "all speak": zero under the line, not a curve. So the step from all to half is not only the number of speakers.) Old Bobs, a hint.

@@ -42,7 +42,7 @@ The idea to look at the fly is the creator's (23 Dec: look at how animals keep w
 
 ## What we learned
 1. **A part of what we called forgetting was probably something else.** Today's Bob sees which house he is in (99 of 100) and which food is in front of him (97 of 100; both from looks inside old Bobs), but his predictor only weighs these numbers, and weighing alone cannot give "this food *in this place*". So he holds two opposite rules badly even when he lives in both houses from birth. That is how we built him, and we had not seen it. A bigger Bob of the same kind does no better.
-2. **Mixing helps, and the fly's way of mixing helps more.** Mixtures that all speak and mixtures he learns bring him from 18% to 30-33%, FLY to 46%. FLY differs from them in several things at once (few wires for each cell, few cells speaking, only the strongest are heard), so we do not know which of these does it.
+2. **Mixing helps, and the fly's way of mixing helps more.** Mixtures that all speak and mixtures he learns bring him from 18% to 30-33%, FLY to 46%. FLY differs from them in several things at once (few wires for each cell, few cells speaking, only the strongest are heard), so this test does not say which of these does it. (A look afterwards on old Bobs, look 11: the silence does it, not the few wires.)
 3. **The price is what the theory says** (Barak, Rigotti & Fusi 2013): cells that tell places apart carry less over from one place to another. With the same rule behind new walls FLY starts 11 points lower than today's Bob. The other side of the same thing: when the rule is turned, he starts 11 points less wrong.
 4. **Other walls plus the other rule is still hard.** In the first 1,000 steps there FLY is still hungrier (45) than one who moves at random (41), and dies a little more often. His old days still hold him (look 1 in `wrong_rule_looks_v1.md`), only shorter.
 
@@ -55,7 +55,7 @@ The idea to look at the fly is the creator's (23 Dec: look at how animals keep w
 - Part of rule 5 is a head start (he begins there 11 points less wrong). He also gains more there: 97 points against 84.
 - Rule 7 is not a second experiment: "his rule behind other walls" and "the turned rule, first day" are the same rooms, counted the other way round.
 - 46% is far from the 71% of a Bob who has only one rule to learn.
-- One small world: two houses, two foods, every thing has its own wire. Snake and Button World come next, as looks.
+- One small world: two houses, two foods, every thing has its own wire. A look afterwards in Snake and Button World (look 10, 24 practice Bobs) shows no clear help there.
 - FLY was not tuned (200 cells, 7 wires, a tenth speaking: the first numbers I tried). LEARNED was tried with two starts on old Bobs and the better one taken. Somebody could tune LEARNED further.
 - The plan and its limits were written by the same one who had seen the looks. The new Bobs gave almost the same numbers as the old ones (+28 against +29, +34 against +32), so this time nothing shrank.
 
@@ -67,5 +67,6 @@ We may **not** say: a cure; he does not forget; a new method. **Not new in kind:
 1: 95%, yes. 2: 90%, yes. 3: 75%, yes. 4: 75%, yes. 5: 95%, yes. 6: 75%, yes. All of 2 to 6: 40%, **yes**.
 
 ## What this means for the next step (my reading; the creator decides)
-1. Look 10: does it also help in the worlds of the big forgetting test (Snake, Button World, Snake)? Only practice Bobs. The locked plan is not changed.
-2. The old days that hold him: FLY and "notice it by his own surprise" together.
+1. **In Snake and Button World it does not clearly help** (look 10). There the two worlds have other senses and moves, and "own know-how for each body" (NEW, the locked plan) is still the best. So the fly's cells do not replace the big forgetting test, they answer another question: *the same body, two places, opposite rules*.
+2. What still costs him most after moving are the old days that hold him (look 1). The next question could be: fly's cells **and** noticing by his own surprise that the rule has changed.
+3. Then the same in a richer place: a tiny Cradle with more things and more rules than two.
