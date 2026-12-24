@@ -1,0 +1,25 @@
+room 7x7, 2 of each, a wrong one costs 0.2
+  random  steps   210  survives    5%  right  4.85 wrong  4.83  right share   50%
+  any     steps   122  survives    1%  right 20.83 wrong 20.71  right share   50%
+  wrong   steps    19  survives    0%  right  0.00 wrong  3.62  right share    0%
+  knows   steps   503  survives   67%  right 87.12 wrong  0.03  right share  100%
+room 7x7, 1 of each, a wrong one costs 0.2
+  random  steps   192  survives    2%  right  2.34 wrong  2.29  right share   51%
+  any     steps   156  survives    4%  right 17.37 wrong 16.96  right share   51%
+  wrong   steps    26  survives    0%  right  0.00 wrong  3.19  right share    0%
+  knows   steps   549  survives   83%  right 61.74 wrong  0.00  right share  100%
+room 9x9, 2 of each, a wrong one costs 0.2
+  random  steps   199  survives    2%  right  2.76 wrong  2.76  right share   50%
+  any     steps   146  survives    1%  right 18.18 wrong 18.21  right share   50%
+  wrong   steps    22  survives    0%  right  0.00 wrong  3.32  right share    0%
+  knows   steps   560  survives   84%  right 74.87 wrong  0.02  right share  100%
+room 7x7, 2 of each, a wrong one costs 0.35
+  random  steps   120  survives    0%  right  2.72 wrong  2.76  right share   50%
+  any     steps    28  survives    0%  right  4.78 wrong  4.86  right share   50%
+  wrong   steps     9  survives    0%  right  0.00 wrong  1.99  right share    0%
+  knows   steps   503  survives   67%  right 87.12 wrong  0.03  right share  100%
+key: of the 50 most alike moments, share from the same house 0.986 | any moment 0.46
+   a thing beside him: same thing on the same side in the alike ones 0.37 | in any moment of the same house 0.02
+   from one look at the door, 248 moments (31 starts, each with the 7 after it): right house 0.93 | wrong photo 0.07
+   from one look at the door, 1000 moments (125 starts, each with the 7 after it): right house 0.87 | wrong photo 0.13
+   from one look at the door, 10000 moments (1250 starts, each with the 7 after it): right house 0.88 | wrong photo 0.12

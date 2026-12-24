@@ -107,6 +107,9 @@ from general knowledge; to read before citing in a paper).
   Ernst & Banks 2002 (10.1038/415429a); Collett et al. 2025 (10.1016/j.cub.2024.12.034; ants, smell and sight); Srinivasan, Laughlin & Dubs 1982 (10.1098/rspb.1982.0085) and Carandini & Heeger 2011 (10.1038/nrn3136): nerves
   turn quiet signals up; Turkewitz & Kenny 1982 (10.1002/dev.420150408; senses that start one after another compete less); Vogelsang et al. 2026 (10.1111/desc.70099; starting with blurred sight). Machines: Wang, Tran & Feiszli 2020 (arXiv 1905.12681; more senses often lose to one) and Wu et al. 2022 (arXiv 2202.05306; greedy learning from the easier sense); Singh et al. 2023 (10.1038/s42256-022-00599-w; plumes);
   Andrychowicz et al. 2020 (arXiv 2006.05990; always normalize what the agent senses); Kim et al. 2024 (arXiv 2410.09972; learning to redraw everything misses what is small but matters).
+- **One body, two places, coming home** (23 Dec 2026, for `design/portable_brain/photo_tiny_cradle_draft_v2.md`, which says how much of each was read). Walther et al. 2021, Scientific Reports (10.1038/s41598-021-81157-z, found through PubMed): a simulated robot learns under red light, unlearns under white light,
+  comes back and has its old habit again, nobody tells it; needs a memory of more than about 4,000 moments. **The closest world to ours.** Hamadanian et al. (arXiv 2302.02182): old moments that look *different* from now hold the old behaviour in place. Murre 2021 (10.1098/rsos.200724): a repeat of the divers study
+  (Godden & Baddeley 1975) did not find that people remember better in the place where they learned.
 
 ## 9. Worlds like ACL
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
