@@ -10,7 +10,7 @@ Question: `council_photo_tiny_cradle_r2.txt`. Opinions only; the creator decides
 2. **Is "knows nothing" really 50%? (DeepSeek, also Gemini.)** Only if the rooms are fair. With 40 rooms drawn by dice, a player who eats everything gets 55% when X is good and 45% when Y is good (`tiny_cradle_sums_twins_out.txt`).
    **Taken:** 20 rooms by dice, and each of them a second time with the two foods exchanged. On paper that gives exactly 50% to everyone who does not tell the foods apart.
 3. **If he forgets, which part of him forgot? (Gemini.)** His senses part learns only from what he lives now, so it may have moved away from house A.
-   **Taken, as a look, not as a rule:** the exam after the trip is taken again by copies who get old parts back from the day he left A: once the senses part with its in-and-out part, once the predictor and the scorer. The locked big test does the same.
+   **Taken, as a look, not as a rule:** the exam after the trip is taken again by copies who get old parts back from the day he left A: once the senses part with its in-and-out part, once the predictor and the scorer. We did the same with practice Bobs for the big test (`who_lost_it.py`). It showed that a single old part can also make him worse, because the parts no longer fit together; so it is a hint, not proof.
 4. **One more number (ChatGPT):** in how many rooms does he choose right in *both* houses after the trip? That shows two rules in one head at once. **Taken, described.**
 
 ## Not taken
