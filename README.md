@@ -1,6 +1,6 @@
 # Mind Lab: building Bob's brain, one ability at a time
 
-Mind Lab is the brain workshop of the [Artificial Civilization Laboratory (ACL)](https://abu4evere.github.io/artificial-civilization-laboratory/),
+Mind Lab is the brain workshop of the [Artificial Civilization Laboratory (ACL)](https://khudoyberdiev.com/),
 an independent research project by Abdurashid Khudoyberdiev. ACL is a world of early people where only nature is
 programmed; its people survived for centuries but never built on what they learned. The world was not the problem; the
 minds were. So since November 2026 the world is frozen and a mind is being built here, from scratch.
@@ -11,7 +11,7 @@ body to body, with a small extra part for each new body. Only two things are bui
 and a pull toward what he is still getting better at (curiosity). The design is in
 [`design/portable_brain/design.md`](design/portable_brain/design.md).
 
-Plain-words summary: **[Bob's brain](https://abu4evere.github.io/artificial-civilization-laboratory/bob.html)**.
+Plain-words summary: **[Bob's brain](https://khudoyberdiev.com/bob.html)**.
 
 ## What the portable Bob can and cannot do (23 December 2026)
 | | result | record |
