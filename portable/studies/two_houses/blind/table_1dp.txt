@@ -1,0 +1,46 @@
+today_bob      p1 share 95.4 [93.8, 96.8] nobite 7.8 >=75 48 good 13.6 bad 1.7 steps 356
+today_bob      p2 share 16.9 [13.4, 20.6] nobite 31.8 >=75 0 good 0.4 bad 1.3 steps 115
+today_bob      p4 share 34.5 [30.3, 39.0] nobite 24.1 >=75 1 good 1.3 bad 1.8 steps 136
+today_bob      p5 share 82.6 [79.5, 85.7] nobite 14.6 >=75 37 good 7.5 bad 2.5 steps 308
+today_bob      p6 share 44.7 [40.5, 48.8] nobite 29.8 >=75 0 good 1.3 bad 1.5 steps 154
+today_bob      p7 share 85.6 [82.7, 88.3] nobite 26.1 >=75 42 good 5.4 bad 1.6 steps 250
+today_stayed   p1 share 95.4 [93.8, 96.8] nobite 7.8 >=75 48 good 13.6 bad 1.7 steps 356
+today_stayed   p2 share 16.9 [13.4, 20.6] nobite 31.8 >=75 0 good 0.4 bad 1.3 steps 115
+today_stayed   p4 share 97.4 [96.4, 98.4] nobite 8.3 >=75 48 good 17.3 bad 1.6 steps 423
+today_stayed   p5 share 12.1 [9.3, 15.1] nobite 30.2 >=75 0 good 0.2 bad 1.3 steps 107
+today_newborn  p1 share 49.7 [45.4, 53.9] nobite 46.3 >=75 1 good 0.6 bad 0.6 steps 153
+today_newborn  p2 share 51.4 [48.2, 54.7] nobite 46.9 >=75 2 good 0.7 bad 0.6 steps 156
+new_bob        p1 share 96.2 [94.6, 97.6] nobite 7.4 >=75 48 good 19.5 bad 2.7 steps 401
+new_bob        p2 share 13.5 [10.5, 16.5] nobite 35.9 >=75 0 good 0.3 bad 1.1 steps 115
+new_bob        p4 share 45.8 [41.2, 50.5] nobite 15.6 >=75 2 good 3.6 bad 3.0 steps 178
+new_bob        p5 share 70.6 [65.7, 75.2] nobite 17.8 >=75 24 good 7.2 bad 2.9 steps 276
+new_bob        p6 share 44.9 [40.6, 49.3] nobite 28.5 >=75 2 good 2.3 bad 1.9 steps 168
+new_bob        p7 share 84.6 [81.5, 87.5] nobite 27.9 >=75 38 good 6.9 bad 1.5 steps 268
+new_stayed     p1 share 96.2 [94.6, 97.6] nobite 7.4 >=75 48 good 19.5 bad 2.7 steps 401
+new_stayed     p2 share 13.5 [10.5, 16.5] nobite 35.9 >=75 0 good 0.3 bad 1.1 steps 115
+new_stayed     p4 share 97.8 [96.9, 98.6] nobite 6.7 >=75 48 good 19.2 bad 2.3 steps 426
+new_stayed     p5 share 12.6 [9.7, 15.7] nobite 38.3 >=75 0 good 0.2 bad 1.1 steps 113
+new_newborn    p1 share 49.7 [45.4, 53.9] nobite 46.3 >=75 1 good 0.6 bad 0.6 steps 153
+new_newborn    p2 share 51.4 [48.2, 54.7] nobite 46.9 >=75 2 good 0.7 bad 0.6 steps 156
+random_random  p1 share 49.5 [47.1, 52.0] nobite 0.6 >=75 0 good 5.2 bad 5.1 steps 215
+random_random  p2 share 50.2 [47.9, 52.4] nobite 0.5 >=75 0 good 5.0 bad 5.1 steps 208
+today goodA 8.4 [6.0, 11.0]
+today goodB 2.5 [1.0, 4.1]
+today rule2 -60.9 [-65.6, -55.8]
+today stayed 2.1 [0.6, 3.5]
+today rule3 -63.0 [-67.5, -58.1]
+today nobite 16.3 [10.8, 22.0]
+today p6 10.3 [5.0, 15.3]
+today p7 51.1 [46.0, 55.9]
+today_bob both, of 40 14.6 [12.2, 17.0] of rooms with bite in both 23.1 [19.5, 26.9] min rooms 10
+today_stayed both, of 40 5.7 [4.4, 7.2] of rooms with bite in both 9.4 [7.2, 11.8] min rooms 8
+new goodA 14.3 [11.1, 17.6]
+new goodB 2.2 [-0.0, 4.9]
+new rule2 -50.4 [-55.5, -45.3]
+new stayed 1.5 [0.0, 3.3]
+new rule3 -51.9 [-56.5, -47.4]
+new nobite 8.1 [3.7, 12.9]
+new p6 -0.9 [-5.9, 4.0]
+new p7 38.7 [33.1, 44.4]
+new_bob both, of 40 17.9 [14.8, 21.0] of rooms with bite in both 25.7 [21.8, 29.8] min rooms 12
+new_stayed both, of 40 6.5 [4.9, 8.2] of rooms with bite in both 11.4 [8.8, 14.1] min rooms 11

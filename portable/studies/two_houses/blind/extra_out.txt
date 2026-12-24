@@ -1,0 +1,26 @@
+problems 0
+lives 65188 column 6 differs from hunger reaching 1: 0  lives that go on after hunger 1: 0
+newborn today vs new differ 0
+first life today vs new differ 48
+today Bobs with lower share in A exam 2: 48  smallest loss 3.827751196172258  loss >=10: 47
+  loss if no-bite counts wrong in both -62.08 [-66.15, -57.81]
+  no-bite counts 50% -53.93 [-57.47, -50.26]
+  kindest: no-bite right in ex2, wrong in ex1 -37.97 [-43.33, -32.50]
+  only rooms with a bite in both exams -59.54 [-64.33, -54.50]
+  B ex2 good food minus RANDOM, other draw seeds ['2.529 [0.989, 4.135]', '2.529 [1.024, 4.203]', '2.529 [1.019, 4.191]', '2.529 [1.004, 4.183]', '2.529 [1.011, 4.192]', '2.529 [1.004, 4.164]']
+   no-bite rooms 1 7.81 [6.04, 9.69]
+   no-bite rooms 2 31.77 [25.36, 38.49]
+   no-bite rooms 4 24.11 [18.80, 29.69]
+   no-bite rooms 5 14.64 [11.30, 18.33]
+  B ex2 share by good food at home X/Y 81.0 84.1
+new Bobs with lower share in A exam 2: 48  smallest loss 11.666666666666671  loss >=10: 48
+  loss if no-bite counts wrong in both -50.05 [-55.00, -45.10]
+  no-bite counts 50% -45.99 [-50.44, -41.67]
+  kindest: no-bite right in ex2, wrong in ex1 -34.48 [-39.84, -29.32]
+  only rooms with a bite in both exams -49.71 [-54.95, -44.52]
+  B ex2 good food minus RANDOM, other draw seeds ['2.221 [-0.043, 4.907]', '2.221 [-0.029, 4.884]', '2.221 [-0.009, 4.866]', '2.221 [-0.047, 4.876]', '2.221 [-0.067, 4.883]', '2.221 [-0.060, 4.905]']
+   no-bite rooms 1 7.45 [5.47, 9.69]
+   no-bite rooms 2 35.94 [30.00, 41.98]
+   no-bite rooms 4 15.57 [11.25, 20.16]
+   no-bite rooms 5 17.76 [13.44, 22.60]
+  B ex2 share by good food at home X/Y 65.8 75.5

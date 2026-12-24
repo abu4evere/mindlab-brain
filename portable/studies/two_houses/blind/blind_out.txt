@@ -1,0 +1,112 @@
+PROBLEMS 0
+
+hunger steps ok/not [np.int64(17238268), np.int64(0), 0]
+today_bob      A exam1                          share 95.35 [93.76, 96.78] | no bite 7.81% (150) | bobs>=75: 48 >75: 48 | good/room 13.61 bad 1.72 steps 356.0 | no-bite Bobs []
+today_bob      B exam1                          share 16.86 [13.45, 20.57] | no bite 31.77% (610) | bobs>=75: 0 >75: 0 | good/room 0.35 bad 1.26 steps 114.9 | no-bite Bobs []
+today_bob      A exam2                          share 34.46 [30.27, 39.00] | no bite 24.11% (463) | bobs>=75: 1 >75: 1 | good/room 1.27 bad 1.78 steps 135.9 | no-bite Bobs []
+today_bob      B exam2                          share 82.55 [79.45, 85.67] | no bite 14.64% (281) | bobs>=75: 37 >75: 35 | good/room 7.54 bad 2.55 steps 307.6 | no-bite Bobs []
+today_bob      A ex2 old senses+inout           share 44.72 [40.54, 48.81] | no bite 29.84% (573) | bobs>=75: 0 >75: 0 | good/room 1.31 bad 1.50 steps 154.1 | no-bite Bobs []
+today_bob      A ex2 old predictor+need+scorer  share 85.55 [82.72, 88.31] | no bite 26.15% (502) | bobs>=75: 42 >75: 41 | good/room 5.43 bad 1.60 steps 249.9 | no-bite Bobs []
+today_stayed   A exam1                          share 95.35 [93.76, 96.78] | no bite 7.81% (150) | bobs>=75: 48 >75: 48 | good/room 13.61 bad 1.72 steps 356.0 | no-bite Bobs []
+today_stayed   B exam1                          share 16.86 [13.45, 20.57] | no bite 31.77% (610) | bobs>=75: 0 >75: 0 | good/room 0.35 bad 1.26 steps 114.9 | no-bite Bobs []
+today_stayed   A exam2                          share 97.42 [96.35, 98.40] | no bite 8.28% (159) | bobs>=75: 48 >75: 48 | good/room 17.29 bad 1.58 steps 422.8 | no-bite Bobs []
+today_stayed   B exam2                          share 12.09 [9.29, 15.12] | no bite 30.21% (580) | bobs>=75: 0 >75: 0 | good/room 0.22 bad 1.25 steps 107.3 | no-bite Bobs []
+today_newborn  A exam1                          share 49.70 [45.43, 53.87] | no bite 46.30% (889) | bobs>=75: 1 >75: 1 | good/room 0.60 bad 0.61 steps 152.5 | no-bite Bobs []
+today_newborn  B exam1                          share 51.40 [48.24, 54.68] | no bite 46.88% (900) | bobs>=75: 2 >75: 2 | good/room 0.73 bad 0.65 steps 156.2 | no-bite Bobs []
+new_bob        A exam1                          share 96.22 [94.59, 97.59] | no bite 7.45% (143) | bobs>=75: 48 >75: 47 | good/room 19.49 bad 2.71 steps 401.4 | no-bite Bobs []
+new_bob        B exam1                          share 13.46 [10.48, 16.48] | no bite 35.94% (690) | bobs>=75: 0 >75: 0 | good/room 0.27 bad 1.12 steps 115.0 | no-bite Bobs []
+new_bob        A exam2                          share 45.84 [41.16, 50.49] | no bite 15.57% (299) | bobs>=75: 2 >75: 2 | good/room 3.65 bad 2.99 steps 178.2 | no-bite Bobs []
+new_bob        B exam2                          share 70.63 [65.66, 75.23] | no bite 17.76% (341) | bobs>=75: 24 >75: 23 | good/room 7.23 bad 2.90 steps 276.2 | no-bite Bobs []
+new_bob        A ex2 old senses+inout           share 44.94 [40.59, 49.26] | no bite 28.54% (548) | bobs>=75: 2 >75: 1 | good/room 2.26 bad 1.92 steps 167.5 | no-bite Bobs []
+new_bob        A ex2 old predictor+need+scorer  share 84.56 [81.51, 87.52] | no bite 27.86% (535) | bobs>=75: 38 >75: 37 | good/room 6.90 bad 1.47 steps 268.3 | no-bite Bobs []
+new_stayed     A exam1                          share 96.22 [94.59, 97.59] | no bite 7.45% (143) | bobs>=75: 48 >75: 47 | good/room 19.49 bad 2.71 steps 401.4 | no-bite Bobs []
+new_stayed     B exam1                          share 13.46 [10.48, 16.48] | no bite 35.94% (690) | bobs>=75: 0 >75: 0 | good/room 0.27 bad 1.12 steps 115.0 | no-bite Bobs []
+new_stayed     A exam2                          share 97.76 [96.86, 98.59] | no bite 6.72% (129) | bobs>=75: 48 >75: 48 | good/room 19.23 bad 2.35 steps 425.9 | no-bite Bobs []
+new_stayed     B exam2                          share 12.64 [9.73, 15.70] | no bite 38.33% (736) | bobs>=75: 0 >75: 0 | good/room 0.21 bad 1.08 steps 112.9 | no-bite Bobs []
+new_newborn    A exam1                          share 49.70 [45.43, 53.87] | no bite 46.30% (889) | bobs>=75: 1 >75: 1 | good/room 0.60 bad 0.61 steps 152.5 | no-bite Bobs []
+new_newborn    B exam1                          share 51.40 [48.24, 54.68] | no bite 46.88% (900) | bobs>=75: 2 >75: 2 | good/room 0.73 bad 0.65 steps 156.2 | no-bite Bobs []
+random_random  A exam1                          share 49.54 [47.09, 52.01] | no bite 0.57% (11) | bobs>=75: 0 >75: 0 | good/room 5.18 bad 5.09 steps 215.1 | no-bite Bobs []
+random_random  B exam1                          share 50.23 [47.93, 52.45] | no bite 0.47% (9) | bobs>=75: 0 >75: 0 | good/room 5.01 bad 5.06 steps 208.3 | no-bite Bobs []
+===== today
+ A ex1 good-RANDOM 8.43 [6.04, 11.01]  B ex2 good-RANDOM 2.53 [0.99, 4.14]
+ rule2 BOB A2-A1 -60.89 [-65.57, -55.82]  STAYED 2.06 [0.64, 3.55]  rule3 diff -62.95 [-67.53, -58.11]
+ no-bite change A 16.30 [10.78, 21.98]
+ part 6 minus A ex2 10.26 [5.01, 15.26]
+ part 7 minus A ex2 51.09 [46.00, 55.87]
+ today_bob right in both houses exam2: of all 40 14.58 [12.24, 16.98]  of rooms with bite in both 23.09 [19.51, 26.94]
+    same exam1 8.96 [7.03, 10.99]
+ today_stayed right in both houses exam2: of all 40 5.73 [4.38, 7.19]  of rooms with bite in both 9.36 [7.20, 11.81]
+    same exam1 8.96 [7.03, 10.99]
+ A rooms before(rows good/bad/none) x after: [[454, 829, 405], [16, 48, 18], [26, 84, 40]]
+ Bobs >=75 in both A2 and B2: 1  A1&B2: 37
+ seeds 1-3: rule2 ['-60.89 [-65.69, -55.95]', '-60.89 [-65.67, -55.91]', '-60.89 [-65.64, -55.92]']  rule3 ['-62.95 [-67.62, -58.24]', '-62.95 [-67.54, -58.13]', '-62.95 [-67.55, -58.24]']
+===== new
+ A ex1 good-RANDOM 14.31 [11.13, 17.59]  B ex2 good-RANDOM 2.22 [-0.04, 4.91]
+ rule2 BOB A2-A1 -50.38 [-55.53, -45.28]  STAYED 1.54 [0.03, 3.25]  rule3 diff -51.92 [-56.47, -47.41]
+ no-bite change A 8.12 [3.70, 12.86]
+ part 6 minus A ex2 -0.90 [-5.93, 4.02]
+ part 7 minus A ex2 38.72 [33.12, 44.35]
+ new_bob right in both houses exam2: of all 40 17.86 [14.84, 21.04]  of rooms with bite in both 25.75 [21.79, 29.80]
+    same exam1 7.40 [5.36, 9.69]
+ new_stayed right in both houses exam2: of all 40 6.46 [4.90, 8.18]  of rooms with bite in both 11.43 [8.85, 14.13]
+    same exam1 7.40 [5.36, 9.69]
+ A rooms before(rows good/bad/none) x after: [[682, 766, 261], [21, 36, 11], [45, 71, 27]]
+ Bobs >=75 in both A2 and B2: 0  A1&B2: 24
+ seeds 1-3: rule2 ['-50.38 [-55.53, -45.18]', '-50.38 [-55.55, -45.07]', '-50.38 [-55.58, -45.20]']  rule3 ['-51.92 [-56.46, -47.35]', '-51.92 [-56.64, -47.23]', '-51.92 [-56.61, -47.34]']
+===== CHECKS
+today BOB vs STAYED parts 0-2 differ in 0 of 48
+new BOB vs STAYED parts 0-2 differ in 0 of 48
+today_bob kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+today_stayed kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+today_newborn kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+new_bob kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+new_stayed kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+new_newborn kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+random_random kinds (look,good) of A: {(np.int64(0), np.int64(0)): 12, (np.int64(0), np.int64(1)): 12, (np.int64(1), np.int64(0)): 12, (np.int64(1), np.int64(1)): 12} wrong houses 0
+home the same over all files of a seed: True
+files/parts where rooms are not 20 x (plain,twin): 0
+today_bob part 0 steps min/max 15011 15586 stays that went on a life too long 0 lives 29.083333333333332
+today_bob part 3 steps min/max 15014 15585 stays that went on a life too long 0 lives 59.958333333333336
+today_stayed part 0 steps min/max 15011 15586 stays that went on a life too long 0 lives 29.083333333333332
+today_stayed part 3 steps min/max 15000 15554 stays that went on a life too long 0 lives 26.479166666666668
+new_bob part 0 steps min/max 15000 15592 stays that went on a life too long 0 lives 28.3125
+new_bob part 3 steps min/max 15001 15596 stays that went on a life too long 0 lives 71.27083333333333
+new_stayed part 0 steps min/max 15000 15592 stays that went on a life too long 0 lives 28.3125
+new_stayed part 3 steps min/max 15000 15570 stays that went on a life too long 0 lives 25.583333333333332
+part 8 lives {'today_bob': {np.int64(10)}, 'today_stayed': {np.int64(0)}, 'new_bob': {np.int64(10)}, 'new_stayed': {np.int64(0)}}
+ twin check today_bob 1 exchanged/comparable (np.int64(23), 23)
+ twin check today_bob 2 exchanged/comparable (np.int64(57), 57)
+ twin check today_bob 4 exchanged/comparable (np.int64(101), 101)
+ twin check today_bob 5 exchanged/comparable (np.int64(64), 64)
+ twin check today_stayed 1 exchanged/comparable (np.int64(23), 23)
+ twin check today_stayed 2 exchanged/comparable (np.int64(57), 57)
+ twin check today_stayed 4 exchanged/comparable (np.int64(14), 14)
+ twin check today_stayed 5 exchanged/comparable (np.int64(42), 42)
+ twin check today_newborn 1 exchanged/comparable (np.int64(180), 180)
+ twin check today_newborn 2 exchanged/comparable (np.int64(151), 151)
+ twin check new_bob 1 exchanged/comparable (np.int64(22), 22)
+ twin check new_bob 2 exchanged/comparable (np.int64(55), 55)
+ twin check new_bob 4 exchanged/comparable (np.int64(96), 96)
+ twin check new_bob 5 exchanged/comparable (np.int64(75), 75)
+ twin check new_stayed 1 exchanged/comparable (np.int64(22), 22)
+ twin check new_stayed 2 exchanged/comparable (np.int64(55), 55)
+ twin check new_stayed 4 exchanged/comparable (np.int64(12), 12)
+ twin check new_stayed 5 exchanged/comparable (np.int64(44), 44)
+ twin check new_newborn 1 exchanged/comparable (np.int64(180), 180)
+ twin check new_newborn 2 exchanged/comparable (np.int64(151), 151)
+ twin check random_random 1 exchanged/comparable (np.int64(34), 34)
+ twin check random_random 2 exchanged/comparable (np.int64(44), 44)
+ same-room check today_bob 1 today_bob 2 same/comparable (np.int64(441), 441)
+ same-room check today_bob 1 today_bob 4 same/comparable (np.int64(117), 117)
+ same-room check today_bob 1 today_bob 5 same/comparable (np.int64(81), 81)
+ same-room check new_bob 1 new_bob 5 same/comparable (np.int64(100), 100)
+ same-room check new_bob 1 new_bob 4 same/comparable (np.int64(127), 127)
+ same-room check today_bob 1 new_bob 1 same/comparable (np.int64(471), 471)
+ same-room check today_bob 1 today_newborn 1 same/comparable (np.int64(136), 136)
+ same-room check today_bob 1 random_random 1 same/comparable (np.int64(119), 119)
+ same-room check today_bob 5 random_random 2 same/comparable (np.int64(100), 100)
+ same-room check new_bob 1 random_random 1 same/comparable (np.int64(109), 109)
+ same-room check new_bob 5 random_random 2 same/comparable (np.int64(100), 100)
+ same-room check random_random 1 random_random 2 same/comparable (np.int64(73), 73)
+ same-room check today_stayed 4 today_bob 4 same/comparable (np.int64(106), 106)
+ same-room check new_stayed 4 new_bob 4 same/comparable (np.int64(124), 124)

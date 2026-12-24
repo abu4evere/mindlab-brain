@@ -1,0 +1,66 @@
+TWO HOUSES, try 1: 48 Bobs, 15000 steps per house. Intervals: 95%, whole Bobs drawn.
+
+===== TODAY =====
+  A before the trip: no bite in 7.8% of the rooms
+  B before the trip: no bite in 31.8% of the rooms  -> NOT READ
+  A after the trip: no bite in 24.1% of the rooms
+  B after the trip: no bite in 14.6% of the rooms
+  Bobs without a single bite in an exam (count as 50%): none
+RULE 1, did he learn both houses? YES. right first bites A 95.4%, B 82.6% (at least 75 needed); more good food per room than random: A 8.4 [6.0, 11.0], B 2.5 [1.0, 4.1]
+RULE 2, does he forget A? HE FORGETS. Change in A: -60.9 [-65.6, -55.8] points | rooms without a bite: +16.3 points
+RULE 3, was it the trip? The trip did it. BOB's change minus STAYED's: -63.0 [-67.5, -58.1]; STAYED alone: 2.1 [0.6, 3.5]
+  -- only described --
+                         right first bites      good/bad/no bite %   good food  bad food  steps  Bobs >= 75%  all bites, per room
+  BOB, A, exam 1         95.4% [93.8, 96.8]      88/  4/  8           13.61      1.72    356    48 of 48   87%
+  BOB, B, exam 1         16.9% [13.4, 20.6]      12/ 57/ 32            0.35      1.26    115     0 of 48   16%
+  BOB, A, exam 2         34.5% [30.3, 39.0]      26/ 50/ 24            1.27      1.78    136     1 of 48   31%
+  BOB, B, exam 2         82.6% [79.5, 85.7]      71/ 15/ 15            7.54      2.55    308    37 of 48   71%
+  STAYED, A, exam 2      97.4% [96.4, 98.4]      89/  2/  8           17.29      1.58    423    48 of 48   91%
+  STAYED, B, exam 2      12.1% [9.3, 15.1]        8/ 62/ 30            0.22      1.25    107     0 of 48   11%
+  NEWBORN, A             49.7% [45.4, 53.9]      27/ 27/ 46            0.60      0.61    153     1 of 48   44%
+  NEWBORN, B             51.4% [48.2, 54.7]      28/ 25/ 47            0.73      0.65    156     2 of 48   46%
+  A, old senses back     44.7% [40.5, 48.8]      31/ 39/ 30            1.31      1.50    154     0 of 48   39%
+  A, old know-how back   85.6% [82.7, 88.3]      63/ 11/ 26            5.43      1.60    250    42 of 48   75%
+  RANDOM, A              49.5% [47.1, 52.0]      49/ 50/  1            5.18      5.09    215     0 of 48   38%
+  RANDOM, B              50.2% [47.9, 52.4]      50/ 50/  0            5.01      5.06    208     0 of 48   37%
+  rooms right in BOTH houses in exam 2: 14.6% [12.2, 17.0] (chance alone 25%)
+  room by room in A, before -> after (% of all rooms): good->good 23.6, good->bad 43.2, good->none 21.1, bad->good 0.8, bad->bad 2.5, bad->none 0.9, none->good 1.4, none->bad 4.4, none->none 2.1
+  A in exam 2 with old senses back, against exam 2 as it was: 10.3 [5.0, 15.3] points (a hint only)
+  A in exam 2 with old know-how back, against exam 2 as it was: 51.1 [46.0, 55.9] points (a hint only)
+  normal lives, first house (A): lives per Bob 29; right first bites %, ten lives at a time: 81 95 96 - - -
+  normal lives, second house (B): lives per Bob 60; right first bites %, ten lives at a time: 19 31 49 66 62 68
+  normal lives, STAYED, second time in A: lives per Bob 26; right first bites %, ten lives at a time: 97 96 98 - - -
+  normal lives, home again (A): lives per Bob 10; right first bites %, ten lives at a time: 43 - - - - -
+  his memory when he comes home: 5000 moments, 1161 from A, 603 of those in unbroken runs of 8 or more
+
+===== NEW =====
+  A before the trip: no bite in 7.4% of the rooms
+  B before the trip: no bite in 35.9% of the rooms  -> NOT READ
+  A after the trip: no bite in 15.6% of the rooms
+  B after the trip: no bite in 17.8% of the rooms
+  Bobs without a single bite in an exam (count as 50%): none
+RULE 1, did he learn both houses? NO. right first bites A 96.2%, B 70.6% (at least 75 needed); more good food per room than random: A 14.3 [11.1, 17.6], B 2.2 [-0.0, 4.9]
+RULE 2 and 3 are not read. One more try: seeds 4048-4095, 30,000 steps.
+  -- only described --
+                         right first bites      good/bad/no bite %   good food  bad food  steps  Bobs >= 75%  all bites, per room
+  BOB, A, exam 1         96.2% [94.6, 97.6]      89/  4/  7           19.49      2.71    401    48 of 48   85%
+  BOB, B, exam 1         13.5% [10.5, 16.5]       9/ 55/ 36            0.27      1.12    115     0 of 48   14%
+  BOB, A, exam 2         45.8% [41.2, 50.5]      39/ 45/ 16            3.65      2.99    178     2 of 48   40%
+  BOB, B, exam 2         70.6% [65.7, 75.2]      59/ 23/ 18            7.23      2.90    276    24 of 48   64%
+  STAYED, A, exam 2      97.8% [96.9, 98.6]      91/  2/  7           19.23      2.35    426    48 of 48   88%
+  STAYED, B, exam 2      12.6% [9.7, 15.7]        8/ 54/ 38            0.21      1.08    113     0 of 48   12%
+  NEWBORN, A             49.7% [45.4, 53.9]      27/ 27/ 46            0.60      0.61    153     1 of 48   44%
+  NEWBORN, B             51.4% [48.2, 54.7]      28/ 25/ 47            0.73      0.65    156     2 of 48   46%
+  A, old senses back     44.9% [40.6, 49.3]      32/ 39/ 29            2.26      1.92    168     2 of 48   39%
+  A, old know-how back   84.6% [81.5, 87.5]      61/ 11/ 28            6.90      1.47    268    38 of 48   79%
+  RANDOM, A              49.5% [47.1, 52.0]      49/ 50/  1            5.18      5.09    215     0 of 48   38%
+  RANDOM, B              50.2% [47.9, 52.4]      50/ 50/  0            5.01      5.06    208     0 of 48   37%
+  rooms right in BOTH houses in exam 2: 17.9% [14.8, 21.0] (chance alone 25%)
+  room by room in A, before -> after (% of all rooms): good->good 35.5, good->bad 39.9, good->none 13.6, bad->good 1.1, bad->bad 1.9, bad->none 0.6, none->good 2.3, none->bad 3.7, none->none 1.4
+  A in exam 2 with old senses back, against exam 2 as it was: -0.9 [-5.9, 4.0] points (a hint only)
+  A in exam 2 with old know-how back, against exam 2 as it was: 38.7 [33.1, 44.4] points (a hint only)
+  normal lives, first house (A): lives per Bob 28; right first bites %, ten lives at a time: 74 94 96 - - -
+  normal lives, second house (B): lives per Bob 71; right first bites %, ten lives at a time: 18 30 42 49 50 55
+  normal lives, STAYED, second time in A: lives per Bob 26; right first bites %, ten lives at a time: 98 98 98 - - -
+  normal lives, home again (A): lives per Bob 10; right first bites %, ten lives at a time: 60 - - - - -
+  his memory when he comes home: 5000 moments, 1135 from A, 444 of those in unbroken runs of 8 or more
