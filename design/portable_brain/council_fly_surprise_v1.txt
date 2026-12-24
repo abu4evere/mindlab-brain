@@ -1,0 +1,25 @@
+You are a critical reviewer of a small research plan. Be blunt and concrete, plain words, at most 450 words. Do not praise.
+
+BOB: a tiny learning agent that lives by hunger: a recurrent senses part (GRU, 24 numbers = his inner picture), a predictor of the next picture and of the change of his hunger, a scorer (value), 3 steps of imagination to choose a move, replay of old moments, learning never stops. FLY = Bob with 200 fixed random cells behind the picture, only the 20 strongest speak (tested on 96 new Bobs: he holds two opposite rules in two houses better, and after 3,000 steps away he knows more of both houses).
+
+WORLD: 7x7 room, 2 foods. Home: X good, Y bad. Other house: other walls, Y good. Life: 3,000 steps at home, then he moves.
+
+PROBLEM: after moving, the old days he replays teach him the old rule again and again. In the first 1,000 steps he is hungrier than a random mover.
+
+LOOKS (24 old Bobs with FLY, hints only). WE told him the moving day and let the old days rest (not replayed) for 1,000 steps, then all days came back:
+- deaths in 3,000 steps there 8.1 -> 4.8 (difference -3.3 [-5.2, -1.6]); hunger, first 1,000 steps, 44.5 -> 37.7
+- exam at home (good minus bad first bites per 100 rooms): during the rest 30 -> -22; at the end 15 -> 21 (+5.5 [-3.5, 14.5]); new house at the end 61 -> 63
+- the same trick on Bob without FLY cells: home at the end -13 -> -20
+So the hope is a safer move, not a better memory.
+CAN HE NOTICE BY HIMSELF? Rule: moments when his need moves more than 10x its median; if his last 5 such moments were more than 2x as surprising (error of his own need prediction) as the 60 before, he has noticed. Within 1,000 steps: rule turned 100% (median step 97); only new walls, same rule 62%; stays at home 12%; comes home again 8%. A false rest behind new walls costs no hunger (+0.4 [-3.4, 4.2]) but 27 points in the exam at home at that time.
+
+PLAN: NOTICE = when he notices, days before the first of those 5 moments rest for 1,000 steps, then return. 96 new Bobs, the same 96 seeds in every arm. Road A: home 3,000, other house with other rule 3,000, home again 1,000. Road B: home 3,000, new walls with the same rule 1,000. Arms: TODAY, FLY, FLY+NOTICE, TODAY+NOTICE, FLY+DICE (as many rests, random moments), FLY+TOLD (ceiling), NEWBORN, RANDOM.
+RULES fixed before (95% intervals): (1) notices in 80% within 300 steps, false at home at most 10%. (2) MAIN A: deaths there, FLY+NOTICE minus FLY, interval below 0, middle -1.5 or lower. (3) MAIN B: exam at home after 3,000 away, FLY+NOTICE minus FLY, lower end above -8. (4) deaths, against FLY+DICE, below 0. (5) exam at home, against TODAY+NOTICE, above 0. (6) road B hunger against FLY, upper end below +5. (7) home again, hunger against FLY, upper end below +5.
+KNOWN CLOSEST WORK: Yang 2026, Changepoint-Aware World Models (own prediction error, then old replay is dropped); Yang/Thompson/Konidaris 2026 (dropping hurts when the old world returns); Alegre 2021 (MBCD); Rahimi-Kalahroudi 2023; Gershman 2017.
+
+QUESTIONS:
+1. Is this worth 96 new Bobs, or is it only Yang 2026 again in a small world? What would make it more than that?
+2. He notices THAT something is wrong, not WHICH lesson is wrong (62% react to new walls alone). What is the simplest change, with no meaning written in, that lets only the lessons that fail rest?
+3. How long should the rest be: fixed 1,000 steps, or until his surprise is back to usual? What breaks with each?
+4. Is any arm or rule wrong, too easy, unfair or missing?
+5. Your guess in % that (2) and that (3) pass. Lock, change, or drop?
