@@ -87,7 +87,7 @@ Reliving is a detour: he learns again what he once knew. **OLD SELF** would do w
 - **My vote:** take it in as one more way, only described. It needs no new Bobs.
 
 ## What about the new Bob?
-His second try in the two houses is still running while I write this. If he learns both houses and forgets, he takes the same test, read separately. If he remembers, he does not need the photo, and that would be the better news.
+He does not take this test. He failed twice to learn both houses (71% in B with twice the time, 75% needed; `findings_two_houses.md`), so we cannot know what he forgets.
 
 ## Before any Bob is born for it
 1. The 48 old Bobs must live again exactly as saved. 2. Reliving a list of days must do the same as his normal reliving does with the same days; the copy also gets the state of his learning rule. 3. NONE must give the numbers of step 1 for the old Bobs. 4. The Bob who lives on is not touched. 5. The analysis must be right on made-up Bobs: the picture works, only the mix works, only school, nothing works.
