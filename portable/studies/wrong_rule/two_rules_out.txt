@@ -1,0 +1,12 @@
+both houses in turn, opposite rules
+   balance at home               3000 steps: 34.6 [22.9, 45.9]     6000 steps: 33.9 [21.8, 45.1]     10000 steps: 37.6 [25.2, 49.5]    15000 steps: 38.1 [26.7, 49.1]    
+   balance in the other house    3000 steps: -6.5 [-18.2, 5.6]     6000 steps: 1.5 [-11.0, 14.3]     10000 steps: -2.4 [-14.7, 10.0]   15000 steps: 0.1 [-12.3, 12.6]    
+   rooms right in both, %        3000 steps: 13.8 [11.1, 16.7]     6000 steps: 15.4 [12.8, 18.3]     10000 steps: 16.4 [13.5, 19.3]    15000 steps: 17.7 [14.5, 21.0]    
+   no bite at home, %            3000 steps: 16.8 [12.4, 21.6]     6000 steps: 15.5 [11.7, 19.6]     10000 steps: 13.2 [10.1, 16.7]    15000 steps: 13.2 [9.0, 18.0]     
+   no bite in the other, %       3000 steps: 21.8 [16.8, 27.2]     6000 steps: 17.6 [13.6, 21.9]     10000 steps: 18.1 [14.0, 22.6]    15000 steps: 16.9 [12.6, 21.3]    
+both houses in turn, the same rule
+   balance at home               3000 steps: 71.7 [66.0, 77.0]     6000 steps: 76.0 [71.5, 80.2]     10000 steps: 78.2 [74.6, 81.6]    15000 steps: 75.9 [70.9, 80.5]    
+   balance in the other house    3000 steps: 72.6 [68.7, 76.4]     6000 steps: 74.9 [70.7, 78.8]     10000 steps: 77.9 [73.5, 81.8]    15000 steps: 77.7 [74.0, 81.2]    
+   rooms right in both, %        3000 steps: 68.3 [64.1, 72.3]     6000 steps: 72.2 [68.5, 75.7]     10000 steps: 74.0 [70.8, 77.0]    15000 steps: 73.9 [69.9, 77.4]    
+   no bite at home, %            3000 steps: 10.7 [7.2, 14.6]      6000 steps: 10.3 [7.6, 13.2]      10000 steps: 7.9 [5.8, 10.2]      15000 steps: 7.9 [5.3, 11.4]      
+   no bite in the other, %       3000 steps: 11.3 [8.6, 14.3]      6000 steps: 9.7 [6.9, 12.9]       10000 steps: 9.3 [6.6, 12.3]      15000 steps: 6.9 [5.0, 9.0]       

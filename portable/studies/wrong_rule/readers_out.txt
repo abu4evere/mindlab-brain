@@ -1,0 +1,15 @@
+his numbers: spread 0.19, distance of the middle from 0: 0.13
+numbers as they are | right out of 100: the cells read once for all moves / once per move
+   tanh    50 cells, gain 1.5   63.0 [61.1, 65.0]     63.2 [61.3, 65.2]
+   tanh   200 cells, gain 1.5   72.8 [70.9, 74.7]     73.3 [71.6, 75.0]
+   tanh   200 cells, gain 4     82.6 [80.9, 84.1]     87.0 [85.6, 88.3]
+   fly    100 cells, gain 1     70.7 [68.9, 72.6]     77.7 [76.0, 79.4]
+   fly    200 cells, gain 1     77.7 [75.9, 79.3]     84.7 [83.3, 86.1]
+   fly    400 cells, gain 1     81.1 [79.4, 82.7]     87.7 [86.4, 88.9]
+numbers brought to middle 0 and spread 1 | right out of 100: the cells read once for all moves / once per move
+   tanh    50 cells, gain 1.5   70.1 [68.5, 71.8]     75.4 [73.5, 77.3]
+   tanh   200 cells, gain 1.5   76.8 [75.3, 78.3]     82.3 [80.9, 83.6]
+   tanh   200 cells, gain 4     69.5 [68.1, 71.0]     75.9 [74.4, 77.4]
+   fly    100 cells, gain 1     74.0 [72.4, 75.5]     79.8 [78.2, 81.3]
+   fly    200 cells, gain 1     77.8 [76.4, 79.2]     84.5 [83.2, 85.8]
+   fly    400 cells, gain 1     80.7 [79.1, 82.1]     86.9 [85.6, 88.2]

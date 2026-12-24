@@ -1,0 +1,14 @@
+mean surprise about the need, in hundredths, per 100 steps
+at home, while growing up    6.38  5.29  5.12  4.97  4.94  4.87  4.97  4.75  4.84  4.77
+stays at home                5.01  4.89  4.58  4.79  4.82  4.66  5.04  4.80  4.72  4.56
+   good bite    first 300 steps:   17.2 per Bob, mean surprise  11.5
+   bad bite     first 300 steps:    2.8 per Bob, mean surprise  13.5
+   no bite      first 300 steps:  279.9 per Bob, mean surprise   4.3
+other walls, his rule        6.55  5.53  5.15  5.23  5.12  4.80  4.81  4.89  4.99  5.10
+   good bite    first 300 steps:    7.1 per Bob, mean surprise  13.8
+   bad bite     first 300 steps:    1.8 per Bob, mean surprise  18.7
+   no bite      first 300 steps:  291.2 per Bob, mean surprise   5.5
+other walls, other rule      7.72  6.56  5.74  5.98  5.04  5.20  5.06  4.79  4.81  4.94
+   good bite    first 300 steps:    2.6 per Bob, mean surprise  38.1
+   bad bite     first 300 steps:    7.8 per Bob, mean surprise  31.3
+   no bite      first 300 steps:  289.6 per Bob, mean surprise   5.7

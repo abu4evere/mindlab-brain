@@ -1,0 +1,22 @@
+You are a critical reviewer of a small research plan. Be blunt and concrete, plain words, at most 450 words. Do not praise.
+
+BOB: a tiny learning agent (9,292 learned numbers) that lives by hunger. Parts: a recurrent senses part (GRU, 24 numbers = his inner picture, trained by predicting his next senses), a predictor of the next picture and of the change of his hunger, a scorer (value), 3 steps of imagination to choose a move, replay of old moments. The predictor is multiplicative: (picture x weights) * (move x weights), so FOR A GIVEN MOVE it is linear in the picture.
+
+WORLD: 7x7 room, 3 moves, 2 foods X and Y, 32 senses. Home: X is good (hunger falls), Y is bad (hunger rises). Other house: other walls, Y is good.
+
+WHAT WE SAW (24-48 old Bobs, hints only):
+- Moved to the other house, he needs thousands of steps; the old memories he replays hold him in the old rule. If they rest he learns the new rule fast but loses his home. One house always pays for the other.
+- Even if he lives in both houses from birth, one life here, one life there, he gets only 16-22% of the test rooms right in both houses (dice 25%). Same rule in both houses: 74%.
+- From his inner picture a linear reader gets the house (99%) and the food (97%), but "is this bite good" only 61% (it is XOR of house and food). After 300 random mixtures of the picture: 79%.
+- FLY: 200 cells behind the picture, each reads 7 of the 24 numbers, fixed random weights, only the 20 strongest speak; predictor and need head read picture + cells. Living in both houses: rooms right in both 43% (today 22%, a bigger Bob with as many learned numbers 15%, 200 random mixtures that all speak 28%). Moving after 3,000 steps at home and living 3,000 steps in the other house: exam at home (good minus bad first bites per 100 rooms) today -13, bigger -25, FLY +19 (all about 80 before moving); exam in the new house 27, 49, 59.
+
+PLAN: 96 new Bobs. Life A: both houses in turn, 10,000 steps. Life B: 3,000 steps home, 3,000 there. Arms: TODAY, BIG (as many learned numbers as FLY), ALL SPEAK (random mixtures, all on), FLY, ONE RULE (mark), RANDOM.
+RULES fixed before: (1) TODAY rooms right in both: whole 95% interval below 25. (2) FLY's interval above 25 and FLY minus BIG at least +15, interval above 0. (3) FLY minus ALL SPEAK above 0. (4) Exam at home after 3,000 steps away: FLY minus TODAY at least +15, interval above 0, and FLY minus BIG above 0. (5) New house after 3,000: FLY minus TODAY, lower end above -5. (6) Home when grown up: lower end above -8. (7) told only: loss with the same rule behind other walls.
+KNOWN CLOSEST WORK: Liu et al. 2024 (Locality Sensitive Sparse Encoding for Learning World Models Online, ICLR), Shen/Dasgupta/Navlakha (fly, continual learning), Rigotti 2013 and Barak 2013 (mixed selectivity), Masse 2018 (context gating), Komorowski 2009 (rats, item in place).
+
+QUESTIONS:
+1. What is the simplest other explanation of FLY's gain that the arms do not rule out? Which ONE arm would you add?
+2. Is any rule wrong, too easy or unfair?
+3. Would a small LEARNED nonlinear layer in the predictor do the same (so that "fly" is not the point)? Must it be an arm?
+4. Is there work that already did exactly this (an agent that lives, both the "rule tied to a place" and the "forgetting" question)?
+5. Your guess in % that (2) and that (4) will be passed. Lock, change, or drop?
