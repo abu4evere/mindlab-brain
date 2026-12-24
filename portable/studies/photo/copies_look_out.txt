@@ -1,0 +1,13 @@
+12 old Bobs; all of him 9,292 numbers, his know-how 3,457. Balance of first bites, 40 rooms per house. Bobs drawn whole.
+   now                            know-how   home -27.1 [-40.2, -15.6]     B 47.3 [36.5, 58.3]        right house opened   0% / 100%, middle copy   30 /   30, no bite  22% /  19%
+   now                            all of him home -27.1 [-40.2, -15.6]     B 47.3 [36.5, 58.3]        right house opened   0% / 100%, middle copy   30 /   30, no bite  22% /  19%
+   told: last copy of the house   know-how   home 46.5 [37.1, 56.0]        B 47.3 [36.5, 58.3]        right house opened 100% / 100%, middle copy   14 /   30, no bite  29% /  19%
+   told: last copy of the house   all of him home 81.9 [75.2, 87.3]        B 47.3 [36.5, 58.3]        right house opened 100% / 100%, middle copy   14 /   30, no bite   5% /  19%
+   dice: any copy                 know-how   home 16.5 [9.8, 22.5]         B -9.6 [-15.4, -3.3]       right house opened  48% /  54%, middle copy   15 /   15, no bite  26% /  35%
+   dice: any copy                 all of him home 32.1 [22.3, 42.7]        B -7.5 [-17.9, 2.9]        right house opened  48% /  54%, middle copy   15 /   15, no bite  15% /  26%
+   count (as in part 1)           know-how   home 26.7 [17.1, 36.2]        B 7.7 [-0.6, 15.2]         right house opened  71% / 100%, middle copy    4 /   21, no bite  28% /  36%
+   count (as in part 1)           all of him home 46.9 [37.7, 56.2]        B 14.8 [7.3, 22.5]         right house opened  71% / 100%, middle copy    4 /   21, no bite  16% /  23%
+   mean: most alike               know-how   home 31.2 [20.2, 43.8]        B 12.3 [2.7, 22.1]         right house opened  94% /  97%, middle copy    5 /   23, no bite  33% /  31%
+   mean: most alike               all of him home 72.7 [65.6, 80.0]        B 23.1 [14.6, 31.7]        right house opened  94% /  97%, middle copy    5 /   23, no bite  10% /  20%
+   young: youngest of the alike   know-how   home 10.6 [3.1, 18.3]         B 48.5 [36.7, 59.8]        right house opened  54% / 100%, middle copy   15 /   30, no bite  31% /  21%
+   young: youngest of the alike   all of him home 40.2 [30.8, 49.4]        B 51.5 [42.5, 60.4]        right house opened  54% / 100%, middle copy   15 /   30, no bite  14% /  18%

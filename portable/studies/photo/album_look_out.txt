@@ -1,0 +1,16 @@
+4000-4011
+   limit  1%: in A a copy from home  66%, one of the last three from home  13%, none fits  19%; in B himself or one of the last three  97%, a copy from home   0%; a house he never saw taken for home   6%
+   limit  5%: in A a copy from home  47%, one of the last three from home   8%, none fits  51%; in B himself or one of the last three  93%, a copy from home   0%; a house he never saw taken for home   1%
+   limit 10%: in A a copy from home  39%, one of the last three from home   3%, none fits  61%; in B himself or one of the last three  91%, a copy from home   0%; a house he never saw taken for home   1%
+   limit 25%: in A a copy from home  20%, one of the last three from home   2%, none fits  80%; in B himself or one of the last three  92%, a copy from home   0%; a house he never saw taken for home   0%
+   balance, walks back, 5%  home 21.7 [11.0, 33.1]  B 47.5 [38.1, 56.7]
+   balance, himself now     home -27.1 [-40.2, -15.6]  B 47.3 [36.5, 58.3]
+   balance, told            home 81.9 [75.2, 87.3]  B 47.3 [36.5, 58.3]
+4012-4023, fresh
+   limit  1%: in A a copy from home  64%, one of the last three from home  23%, none fits  18%; in B himself or one of the last three  97%, a copy from home   0%; a house he never saw taken for home   6%
+   limit  5%: in A a copy from home  56%, one of the last three from home  20%, none fits  39%; in B himself or one of the last three  95%, a copy from home   1%; a house he never saw taken for home   3%
+   limit 10%: in A a copy from home  49%, one of the last three from home  18%, none fits  50%; in B himself or one of the last three  95%, a copy from home   0%; a house he never saw taken for home   1%
+   limit 25%: in A a copy from home  32%, one of the last three from home  12%, none fits  68%; in B himself or one of the last three  94%, a copy from home   1%; a house he never saw taken for home   1%
+   balance, walks back, 5%  home 31.5 [17.3, 45.2]  B 58.3 [44.6, 70.0]
+   balance, himself now     home -25.8 [-32.5, -19.4]  B 61.0 [46.7, 73.5]
+   balance, told            home 76.7 [65.8, 86.2]  B 61.0 [46.7, 73.5]
