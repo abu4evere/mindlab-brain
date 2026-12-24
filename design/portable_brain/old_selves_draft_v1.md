@@ -1,6 +1,6 @@
 # Old selves: can a photo open the Bob he was at home? DRAFT v1
 
-23 Dec 2026, night. **Nothing here is locked, and no new Bob was run.** The council has not seen it. Three looks with old Bobs are in it; they are hints and prove nothing.
+23 Dec 2026, night. **Nothing here is locked, and no new Bob was run.** The council has seen it (`roundtable_old_selves_v1_2026-12-23.md`): almost this test exists already (Erden et al. 2025, arXiv 2505.09003), and the draft has a mistake in how copies are put away. This version stays as it was sent. Three looks with old Bobs are in it; they are hints and prove nothing.
 Where it comes from: the creator's photo idea (`study_photo_frozen.md`), and what part 1 of it showed (`findings_photo_part1.md`). It changes nothing in the big forgetting test (`study_forgetting_cure_frozen.md`).
 
 ## In one paragraph
