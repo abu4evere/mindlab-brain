@@ -1,6 +1,6 @@
 # The photo, tested in a tiny Cradle: one body, two houses. DRAFT v2
 
-**Seen by the council on 23 Dec (`roundtable_photo_tiny_cradle_2026-12-23.md`): the rule for "he forgot" below is wrong, and reliving the oldest days could win without any picture. Do not build from this version.**
+**Seen by the council on 23 Dec (`roundtable_photo_tiny_cradle_2026-12-23.md`): the rule for "he forgot" below is wrong, and reliving the oldest days could win without any picture. Do not build from this version.** It goes on in `photo_tiny_cradle_draft_v3.md`.
 
 23 Dec 2026. **Nothing here is locked, built or run with a Bob.** It replaces the photo part of `fly_photo_draft_v1.md`; the fly cells wait for their own draft. It changes nothing in the big forgetting test (`study_forgetting_cure_frozen.md`).
 Both ideas are the creator's: **the photo** (a person who sees an old photo gets old times back, so perhaps the memory was never deleted), and **Cradle as the place to test it**.

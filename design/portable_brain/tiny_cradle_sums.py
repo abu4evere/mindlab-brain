@@ -1,4 +1,4 @@
-"""Paper sums for the draft photo_tiny_cradle_draft_v2.md: no Bob in here, only players with fixed rules, and the fixed key of the photo.
+"""Paper sums for photo_tiny_cradle_draft_v2.md and v3: no Bob in here, only players with fixed rules, and the fixed key of the photo.
 House look 0: X feeds. House look 1: Y feeds. python tiny_cradle_sums.py"""
 import sys
 import numpy as np
@@ -48,41 +48,45 @@ def player(kind, w, g):
     if best: return best[1]
     return int(g.choice(ok)) if ok else 1
 
-for size, n, bad in ((7, 2, .2), (7, 2, .1), (7, 2, .05), (7, 1, .2), (9, 2, .2), (7, 2, .35)):
-    print(f"room {size}x{size}, {n} of each, a wrong one costs {bad}")
-    for kind in ("random", "any", "wrong", "knows"):
-        R = []
-        for look in (0, 1):
-            w = House(look, size, n, bad=bad)
-            for k in range(150):
-                g = np.random.default_rng([k, 9]); w.reset(1000 + k); end = False
-                while not end: _, end = w.step(player(kind, w, g))
-                R.append((w.t, w.h < 1 - 1e-9, w.right, w.wrong))
-        R = np.array(R, float); print(f"  {kind:7s} steps {R[:,0].mean():5.0f}  survives {100*R[:,1].mean():4.0f}%  right {R[:,2].mean():5.2f} wrong {R[:,3].mean():5.2f}  right share {100*R[:,2].sum()/max(1,R[:,2:].sum()):4.0f}%")
+def main():
+    for size, n, bad in ((7, 2, .2), (7, 2, .1), (7, 2, .05), (7, 1, .2), (9, 2, .2), (7, 2, .35)):
+        print(f"room {size}x{size}, {n} of each, a wrong one costs {bad}")
+        for kind in ("random", "any", "wrong", "knows"):
+            R = []
+            for look in (0, 1):
+                w = House(look, size, n, bad=bad)
+                for k in range(150):
+                    g = np.random.default_rng([k, 9]); w.reset(1000 + k); end = False
+                    while not end: _, end = w.step(player(kind, w, g))
+                    R.append((w.t, w.h < 1 - 1e-9, w.right, w.wrong))
+            R = np.array(R, float); print(f"  {kind:7s} steps {R[:,0].mean():5.0f}  survives {100*R[:,1].mean():4.0f}%  right {R[:,2].mean():5.2f} wrong {R[:,3].mean():5.2f}  right share {100*R[:,2].sum()/max(1,R[:,2:].sum()):4.0f}%")
 
-# does the fixed key find the same house, and the same kind of moment?
-g = np.random.default_rng(0); V, H, F = [], [], []
-for look in (0, 1):
-    w = House(look)
-    for k in range(60):
-        v = w.reset(5000 + k); end = False
-        while not end:
-            V.append(v); H.append(look); F.append([(-1 if w.hits[j][1] > 1 or w.hits[j][0] is None else w.hits[j][0]) for j in (6, 0, 2)]); v, end = w.step(player("random", w, g))
-V, H, F = np.array(V), np.array(H), np.array(F); keep = g.permutation(len(V))[:5000]; V, H, F = V[keep], H[keep], F[keep]
-Wire = np.zeros((33, 480)); 
-for j in range(480): Wire[g.choice(33, 6, replace=False), j] = 1
-def key(X):
-    a = X @ Wire + 1e-9 * np.arange(480); K = np.zeros_like(a, bool); np.put_along_axis(K, np.argsort(-a, 1)[:, :24], True, 1); return K.astype(np.float32)
-K = key(V); q = g.permutation(len(V))[:400]; S = K[q] @ K.T; S[np.arange(400), q] = -1; top = np.argsort(-S, 1)[:, :50]
-print("key: of the 50 most alike moments, share from the same house", (H[top] == H[q][:, None]).mean().round(3), "| any moment", (H == 0).mean().round(2))
-near = (F[q] >= 0).any(1); same = (F[top] == F[q][:, None]).all(2)
-print("   a thing beside him: same thing on the same side in the alike ones", same[near].mean().round(2), "| in any moment of the same house", np.mean([(F[H == H[i]] == F[i]).all(1).mean() for i in q[near]]).round(2))
-# one look from the door, then the most alike moments and the 7 that followed each of them
-def dose(look, amount, wrong=False, n=60):
-    out = []
-    for i in range(n):
-        k = key(House(1 - look if wrong else look).reset(9000 + i)[None])[0]; start = np.argsort(-(K @ k))[:amount // 8]
-        out.append((H[start] == look).mean())
-    return np.mean(out)
-for amount in (248, 1000, 10000):
-    print(f"   from one look at the door, {amount} moments ({amount//8} starts, each with the 7 after it): right house {np.mean([dose(0, amount), dose(1, amount)]):.2f} | wrong photo {np.mean([dose(0, amount, True), dose(1, amount, True)]):.2f}")
+    # does the fixed key find the same house, and the same kind of moment?
+    g = np.random.default_rng(0); V, H, F = [], [], []
+    for look in (0, 1):
+        w = House(look)
+        for k in range(60):
+            v = w.reset(5000 + k); end = False
+            while not end:
+                V.append(v); H.append(look); F.append([(-1 if w.hits[j][1] > 1 or w.hits[j][0] is None else w.hits[j][0]) for j in (6, 0, 2)]); v, end = w.step(player("random", w, g))
+    V, H, F = np.array(V), np.array(H), np.array(F); keep = g.permutation(len(V))[:5000]; V, H, F = V[keep], H[keep], F[keep]
+    Wire = np.zeros((33, 480)); 
+    for j in range(480): Wire[g.choice(33, 6, replace=False), j] = 1
+    def key(X):
+        a = X @ Wire + 1e-9 * np.arange(480); K = np.zeros_like(a, bool); np.put_along_axis(K, np.argsort(-a, 1)[:, :24], True, 1); return K.astype(np.float32)
+    K = key(V); q = g.permutation(len(V))[:400]; S = K[q] @ K.T; S[np.arange(400), q] = -1; top = np.argsort(-S, 1)[:, :50]
+    print("key: of the 50 most alike moments, share from the same house", (H[top] == H[q][:, None]).mean().round(3), "| any moment", (H == 0).mean().round(2))
+    near = (F[q] >= 0).any(1); same = (F[top] == F[q][:, None]).all(2)
+    print("   a thing beside him: same thing on the same side in the alike ones", same[near].mean().round(2), "| in any moment of the same house", np.mean([(F[H == H[i]] == F[i]).all(1).mean() for i in q[near]]).round(2))
+    # one look from the door, then the most alike moments and the 7 that followed each of them
+    def dose(look, amount, wrong=False, n=60):
+        out = []
+        for i in range(n):
+            k = key(House(1 - look if wrong else look).reset(9000 + i)[None])[0]; start = np.argsort(-(K @ k))[:amount // 8]
+            out.append((H[start] == look).mean())
+        return np.mean(out)
+    for amount in (248, 1000, 10000):
+        print(f"   from one look at the door, {amount} moments ({amount//8} starts, each with the 7 after it): right house {np.mean([dose(0, amount), dose(1, amount)]):.2f} | wrong photo {np.mean([dose(0, amount, True), dose(1, amount, True)]):.2f}")
+
+if __name__ == "__main__":
+    main()

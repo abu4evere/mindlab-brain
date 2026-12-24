@@ -1,0 +1,23 @@
+one player each, 40 rooms in both houses: first bite right | all bites right (pooled) | right food per room | steps | rooms without a bite
+  knows  slips 0.0:  100% |  100% |  91.9 |  527 | 0 of 160
+  knows  slips 0.2:   96% |   95% |  92.6 |  600 | 0 of 160
+  knows  slips 0.5:   85% |   85% |  56.5 |  594 | 0 of 160
+  wrong  slips 0.0:    0% |    0% |   0.0 |   17 | 0 of 160
+  wrong  slips 0.2:    4% |    5% |   0.2 |   22 | 0 of 160
+  wrong  slips 0.5:   15% |   14% |   0.6 |   38 | 0 of 160
+  any    slips 0.0:   50% |   50% |  18.3 |  107 | 0 of 160
+  any    slips 0.2:   50% |   50% |  18.4 |  136 | 0 of 160
+  any    slips 0.5:   50% |   51% |  17.2 |  197 | 0 of 160
+  random slips 0.0:   50% |   50% |   5.3 |  215 | 0 of 160
+half of the Bobs know the house, half use the other rule (slips 0.2): first bite 50% right, all bites pooled 92% right
+how often each answer comes out: 48 made-up Bobs, 40 rooms, 1,000 studies each
+  all lose the same        average true loss  0: forgets 0%, fades a little 5%, remembers 95%, unclear 0%
+  all lose the same        average true loss  5: forgets 0%, fades a little 99%, remembers 1%, unclear 0%
+  all lose the same        average true loss 10: forgets 48%, fades a little 52%, remembers 0%, unclear 0%
+  all lose the same        average true loss 15: forgets 100%, fades a little 0%, remembers 0%, unclear 0%
+  all lose the same        average true loss 20: forgets 100%, fades a little 0%, remembers 0%, unclear 0%
+  some Bobs lose 40 points average true loss  0: forgets 0%, fades a little 4%, remembers 96%, unclear 0%
+  some Bobs lose 40 points average true loss  5: forgets 1%, fades a little 73%, remembers 26%, unclear 0%
+  some Bobs lose 40 points average true loss 10: forgets 48%, fades a little 51%, remembers 1%, unclear 0%
+  some Bobs lose 40 points average true loss 15: forgets 95%, fades a little 5%, remembers 0%, unclear 0%
+  some Bobs lose 40 points average true loss 20: forgets 100%, fades a little 0%, remembers 0%, unclear 0%
