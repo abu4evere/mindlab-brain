@@ -1,0 +1,29 @@
+48 old Bobs. Hunger in hundredths (less is better), balance at home (more is better)
+other walls, same rule, hunger first 300
+   today           36.0 [31.4, 40.6]                                               fades minus this -9.2 [-14.9, -3.5]
+   fades           26.8 [23.3, 30.3]         minus today -9.2 [-14.9, -3.5]        
+   surgery         29.8 [26.0, 33.5]         minus today -6.2 [-11.6, -0.8]        fades minus this -3.0 [-7.8, 1.6]
+   small 0.3       35.6 [32.1, 39.3]         minus today -0.3 [-5.8, 5.1]          fades minus this -8.9 [-13.8, -4.0]
+   small 0.1       32.8 [29.3, 36.3]         minus today -3.1 [-9.2, 2.6]          fades minus this -6.0 [-10.8, -1.3]
+   small 0.03      36.3 [33.0, 39.5]         minus today 0.3 [-4.9, 5.5]           fades minus this -9.5 [-13.7, -5.4]
+other walls, same rule, hunger first 1,000
+   today           28.2 [25.0, 31.6]                                               fades minus this -1.7 [-5.3, 1.8]
+   fades           26.5 [24.1, 28.9]         minus today -1.7 [-5.3, 1.8]          
+   surgery         26.2 [23.9, 28.5]         minus today -2.0 [-5.8, 1.7]          fades minus this 0.3 [-2.7, 3.2]
+   small 0.3       30.4 [28.0, 32.9]         minus today 2.2 [-1.5, 5.9]           fades minus this -3.8 [-7.0, -0.8]
+   small 0.1       34.0 [31.0, 37.1]         minus today 5.8 [1.8, 9.9]            fades minus this -7.5 [-11.0, -3.8]
+   small 0.03      35.6 [33.0, 38.3]         minus today 7.4 [4.0, 10.7]           fades minus this -9.1 [-12.3, -5.9]
+other walls, turned rule, hunger first 1,000 (today, fades only)
+   today           56.1 [53.1, 58.9]                                               fades minus this 1.6 [-2.3, 5.5]
+   fades           57.7 [55.3, 60.0]         minus today 1.6 [-2.3, 5.5]           
+   surgery         26.2 [23.9, 28.5]         minus today -29.9 [-33.7, -26.0]      fades minus this 31.5 [28.2, 34.8]
+   small 0.3       30.4 [28.0, 32.9]         minus today -25.7 [-29.4, -21.8]      fades minus this 27.3 [23.6, 31.0]
+   small 0.1       34.0 [31.0, 37.1]         minus today -22.1 [-26.5, -17.5]      fades minus this 23.7 [19.9, 27.5]
+   small 0.03      35.6 [33.0, 38.3]         minus today -20.5 [-24.2, -16.5]      fades minus this 22.1 [18.3, 26.0]
+at home, grown up, balance
+   today           79.1 [75.3, 82.8]                                               fades minus this 0.2 [-5.0, 5.4]
+   fades           79.3 [75.2, 83.4]         minus today 0.2 [-5.0, 5.4]           
+   surgery         79.1 [75.3, 82.8]         minus today 0.0 [0.0, 0.0]            fades minus this 0.2 [-5.0, 5.4]
+   small 0.3       74.9 [70.8, 78.8]         minus today -4.2 [-9.6, 1.2]          fades minus this 4.4 [-0.9, 9.8]
+   small 0.1       47.2 [40.5, 53.6]         minus today -31.9 [-39.4, -24.5]      fades minus this 32.1 [24.0, 40.7]
+   small 0.03      30.5 [23.9, 37.1]         minus today -48.6 [-55.7, -41.6]      fades minus this 48.8 [41.0, 56.6]

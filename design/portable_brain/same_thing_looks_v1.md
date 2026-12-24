@@ -42,6 +42,9 @@ If that is right, this should help: the weights of a sense that has **never spok
 
 The first of the night's ideas that does not turn into nothing after 300 steps. It is still an idea found and tried on the same old numbers, and the third one tried.
 
+## Later the same night: looks 4 and 5
+Fades got better exam marks again (24 Bobs, together with the old way "decay"), **but ate no more good food**. So look 5 counted hunger: 36 → 27 of 100 in the first 300 steps behind the other walls (48 Bobs, -9 [-15, -4]), 29 → 26 over 1,000. A Bob who grew up behind both kinds of walls: 21 and 19. Numbers and the plan of a test: `same_thing_draft_v1.md`.
+
 ## What speaks against it
 1. **It is a repair, not a discovery.** Weights that are never trained stay as they were at birth; that is known (see below). Bob had this fault all the time, and we found it late.
 2. **Every thing has its own wire here.** New walls light wires of their own, so "switch the new ones off" is easy. With a camera, new walls come through the *same* wires as old ones, and this does nothing. That is the harder half of the question, and it stays open.
