@@ -1,0 +1,29 @@
+noticed while growing up: before step 1,500 in 4.166666666666666 % of Bobs, after it in 0.0 %
+
+other walls, other rule: 24 of 24 notice, middle step 97
+  compared with 5: 5.0 new big moments (2.3 expected clearly the other way), 83 old good bites, 33 old bad bites (24 Bobs)
+     factors    rest: old good bites  56%, old bad bites  39%   (the most alike one was the same food: 66%)
+     cells      rest: old good bites  58%, old bad bites  43%   (the most alike one was the same food: 67%)
+     view       rest: old good bites  59%, old bad bites  55%   (the most alike one was the same food: 76%)
+     expected   rest: old good bites  96%, old bad bites  46%
+     any        rest: old good bites 100%, old bad bites  92%
+  compared with +300: 16.4 new big moments (6.8 expected clearly the other way), 84 old good bites, 34 old bad bites (23 Bobs)
+     factors    rest: old good bites  46%, old bad bites  32%   (the most alike one was the same food: 54%)
+     cells      rest: old good bites  62%, old bad bites  43%   (the most alike one was the same food: 66%)
+     view       rest: old good bites  70%, old bad bites  67%   (the most alike one was the same food: 86%)
+     expected   rest: old good bites 100%, old bad bites  78%
+     any        rest: old good bites 100%, old bad bites 100%
+
+other walls, his rule: 15 of 24 notice, middle step 222
+  compared with 5: 5.0 new big moments (1.6 expected clearly the other way), 89 old good bites, 36 old bad bites (15 Bobs)
+     factors    rest: old good bites  23%, old bad bites  51%   (the most alike one was the same food: 69%)
+     cells      rest: old good bites  36%, old bad bites  63%   (the most alike one was the same food: 57%)
+     view       rest: old good bites  24%, old bad bites  45%   (the most alike one was the same food: 70%)
+     expected   rest: old good bites  73%, old bad bites  47%
+     any        rest: old good bites  93%, old bad bites 100%
+  compared with +300: 15.9 new big moments (2.4 expected clearly the other way), 89 old good bites, 37 old bad bites (14 Bobs)
+     factors    rest: old good bites  14%, old bad bites  40%   (the most alike one was the same food: 79%)
+     cells      rest: old good bites  22%, old bad bites  59%   (the most alike one was the same food: 68%)
+     view       rest: old good bites   6%, old bad bites  22%   (the most alike one was the same food: 90%)
+     expected   rest: old good bites  86%, old bad bites  64%
+     any        rest: old good bites 100%, old bad bites 100%

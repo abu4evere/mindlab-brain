@@ -157,3 +157,50 @@ Bobs 4024-4047, as in look 7. Outputs: `rest_out.txt`, `notice_out.txt`, `rest_s
 - **Look 13 (`notice_look.py`), does he notice by himself?** Rule turned: 100%, middle step 97. Only new walls: 62%. Stays at home: 12% in 1,000 steps, 0% while growing up. Coming home: 8%.
 - **Look 14 (`rest_same_look.py`), a false alarm:** new walls, his rule, old days rest 1,000 steps: hunger +0.4 [-3.4, 4.2], deaths -0.3 [-0.8, 0.3], but home after 1,000 steps 58.2 -> 31.0.
 - **Not a better memory, a safer move.**
+
+## Looks 15 to 17: only the lessons that fail rest (24 Dec, 15:47 to 16:30, asked by the council on `fly_surprise_draft_v1.md`)
+Folder `portable/studies/failing_lessons/` (its own copy of the engine; `check_rest.py`: all ok). Bobs with the fly's cells, old numbers only.
+**The idea:** he notices as in look 13. Then he holds every old big moment (his need moved a lot) against his new big moments: *which new one is most like it, and did that one go the other way?* If yes, the old one rests. No word about food, walls, good or bad.
+- **Look 15 (`who_look.py`), which old moments would rest?** 24 Bobs, nothing rests here, 300 steps after he noticed. Five ways to say "like" were tried; the best is *what his senses said, same move*:
+
+| old food lessons that would rest | the rule is turned (all are wrong) | same walls, rule turned (all are wrong) | only new walls (all are true) |
+|---|---|---|---|
+| old good bites | 70% | 92% | **6%** |
+| old bad bites | 67% | 57% | **22%** |
+
+  The council's way (the fly's cells they share): 62% and 43% against 22% and 59%. Worse. **A mistake on the way:** my first run cut his life into rooms of 10 steps; the noticing did not fit to look 13 (63 steps instead of 97), so I looked, found it and ran it again.
+- **Look 16 and 17 (`lives_look.py`), does he live better?** 48 Bobs. He notices by himself, except TOLD.
+
+| against a Bob whose days never rest | every old day rests (draft 1) | only the failing ones | told the day, every old day |
+|---|---|---|---|
+| deaths there, 3,000 steps (never: 7.1) | -1.3 [-2.2, -0.3] | **-0.3 [-1.2, 0.6]** | -2.4 [-3.4, -1.6] |
+| hunger there, first 1,000 steps | -4.9 [-7.6, -2.1] | -0.6 [-3.3, 2.0] | -6.9 |
+| exam there after 1,000 steps | +27 [19, 35] | **+20 [13, 27]** | +24 |
+| home at the end | +1.7 [-6.4, 10.2] | -3.2 [-11.7, 4.9] | -0.6 |
+| **false alarm (only new walls): home after 1,000** | **-20.4 [-28.6, -12.9]** | **-1.8 [-6.4, 2.4]** | -29.1 |
+| home again, hunger | +3.8 [1.3, 6.3] | +0.9 [-1.5, 3.2] | +1.8 |
+
+  Thrown away for ever (24 Bobs): deaths -1.8 [-3.2, -0.3], home at the end -36, hungry when he is home again +17. One more way, *no noticing, always hold the old against the last 20*: home at the end -40, dropped.
+- **So:** choosing takes the price away, but most of the gain too. He learns the new rule faster, he does not die less. And draft 1 as it was would probably have failed its own main rule (at least 1.5 deaths fewer): noticing by himself brings half of what being told brings.
+
+## Look 18: new days and old days take turns (24 Dec, 16:30 to 16:59; the creator's question: "Is it possible to give this sleep phase without sleeping")
+In sleeping mice new and old memories come back at different moments (Chang et al. 2025). Bob relives them mixed, awake, at every step. Here they take turns, awake too, with **just as much reliving** (checked: 48,000 + 48,000 moments in 3,000 steps in every way). `turns_look.py`, 48 old Bobs with the fly's cells. HALF is the fair twin of the turns: the same diet, half new and half old, but mixed.
+
+| road A: the other rule | MIXED (the Bob we have) | HALF | turns of 10 steps | turns of 100 steps |
+|---|---|---|---|---|
+| home after 1,000 away | 26.4 | 35.6 | 40.0 | 35.2 |
+| home after 3,000 away | 11.6 | 15.0 | 16.4 | 17.6 |
+| there after 3,000 | 57.5 | 55.7 | 56.9 | 61.0 |
+| deaths there, 3,000 steps | 7.1 | 6.2 | 7.4 | 7.4 |
+| hunger, home again | 20.4 | 23.3 | 24.4 | 22.8 |
+
+- **Turns against HALF, Bob by Bob:** home after 1,000: +4.4 [-3.1, 11.7] and -0.4 [-9.3, 8.2]; home after 3,000: +1.4 [-6.2, 8.9] and +2.6 [-4.6, 10.1]; deaths +1.2 [0.0, 2.3] and +1.2 [-0.2, 2.5] (more, if anything).
+- **Against MIXED** the turns of 10 know more of home after 1,000 steps (+13.6 [4.8, 22.2]), but HALF does that too (+9.3 [0.1, 18.5]). At the end it is no longer clear (+4.8 [-2.7, 12.0]), and home again he is hungrier (+4.1 [1.4, 6.7]).
+- **So:** taking turns does nothing here that the same diet, mixed, does not do. What this does not say: turns *in a real sleep*, when nothing new comes in, were not tried.
+
+## Look 19: a house where only half of what he knows is wrong (24 Dec, 16:36 to 17:07; `half_look.py`)
+**Why:** in looks 15 to 17 all his old food lessons were wrong, or none was. There "how many rest" can do as well as "which ones rest". Here X and Y are turned in the other house, V and W are the same everywhere (the little world of `studies/come_home/four_foods.py`). 48 old Bobs, fly's cells. DICE = as many old big moments rest as the choosing way would pick, but dice say which.
+- **He chooses right:** 73% [65, 80] of the turned lessons rest, 13% [10, 17] of the true ones (dice: 43% and 44%). The 40 of 48 Bobs who noticed.
+- **What he put to rest he forgets, the rest he keeps:** home after 1,000 steps, turned foods -21.2 [-28.6, -14.0], same foods +6.0 [0.5, 11.4] (every old day at rest: -29.8 and -9.2).
+- **But he lives no better.** Against dice: the turned foods there after 1,000: +2.7 [-5.2, 10.6]; hunger -1.0 [-3.0, 1.0]; deaths +0.4 [-0.3, 1.1]. Every old day at rest: +21.9 [14.8, 29.3] on the turned foods there, deaths -0.6 [-1.5, 0.3].
+- **A guess, not tested:** what helps after the move is not that the wrong lesson is silent, but that all his reliving goes to the new place. Written up in `fly_surprise_draft_v2.md`, with the advice not to lock that test.

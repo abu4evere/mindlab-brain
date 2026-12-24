@@ -1,0 +1,13 @@
+ok   a Bob who only looks at his surprise lives the same life, 4,000 steps, every number  
+ok   the same life as in look 12, old days rest never (hunger in the first 1,000 steps there)  39.5135
+ok   the same life as in look 12, old days rest 1,000 steps (hunger in the first 1,000 steps there)  49.6090
+     he notices at [3071, 3080, 3084]
+ok   the big moments are the ones that happened  158
+ok   each holds one food or a stop at the top  
+ok   resting moments are never relived  400 rest
+ok   the others are  scorer, per moment: oldest 800 7.75, next 800 7.66
+ok   they stay in his memory  
+ok   woken up, they are relived again  2.37 per moment, the others 2.48
+ok   all: he begins to rest when he notices, 1,000 steps  first of the 5: 2981, noticed 3071
+ok   alike: the same life until he notices  (step, old big moments, of them resting) [(3071, 105, 43), (3078, 105, 49), (3114, 105, 49)]
+ok   five: the same life until he notices  (step, old big moments, of them resting) [(3071, 105, 43)]
