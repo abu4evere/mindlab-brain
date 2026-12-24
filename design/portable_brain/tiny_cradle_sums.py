@@ -48,7 +48,7 @@ def player(kind, w, g):
     if best: return best[1]
     return int(g.choice(ok)) if ok else 1
 
-for size, n, bad in ((7, 2, .2), (7, 1, .2), (9, 2, .2), (7, 2, .35)):
+for size, n, bad in ((7, 2, .2), (7, 2, .1), (7, 2, .05), (7, 1, .2), (9, 2, .2), (7, 2, .35)):
     print(f"room {size}x{size}, {n} of each, a wrong one costs {bad}")
     for kind in ("random", "any", "wrong", "knows"):
         R = []

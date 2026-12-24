@@ -3,6 +3,16 @@ room 7x7, 2 of each, a wrong one costs 0.2
   any     steps   122  survives    1%  right 20.83 wrong 20.71  right share   50%
   wrong   steps    19  survives    0%  right  0.00 wrong  3.62  right share    0%
   knows   steps   503  survives   67%  right 87.12 wrong  0.03  right share  100%
+room 7x7, 2 of each, a wrong one costs 0.1
+  random  steps   364  survives   28%  right  8.61 wrong  8.67  right share   50%
+  any     steps   491  survives   68%  right 82.72 wrong 82.60  right share   50%
+  wrong   steps    32  survives    0%  right  0.01 wrong  5.83  right share    0%
+  knows   steps   503  survives   67%  right 87.12 wrong  0.03  right share  100%
+room 7x7, 2 of each, a wrong one costs 0.05
+  random  steps   458  survives   53%  right 10.91 wrong 10.83  right share   50%
+  any     steps   595  survives   98%  right 100.00 wrong 99.95  right share   50%
+  wrong   steps    51  survives    0%  right  0.02 wrong  9.30  right share    0%
+  knows   steps   503  survives   67%  right 87.12 wrong  0.03  right share  100%
 room 7x7, 1 of each, a wrong one costs 0.2
   random  steps   192  survives    2%  right  2.34 wrong  2.29  right share   51%
   any     steps   156  survives    4%  right 17.37 wrong 16.96  right share   51%

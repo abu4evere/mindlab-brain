@@ -110,6 +110,7 @@ from general knowledge; to read before citing in a paper).
 - **One body, two places, coming home** (23 Dec 2026, for `design/portable_brain/photo_tiny_cradle_draft_v2.md`, which says how much of each was read). Walther et al. 2021, Scientific Reports (10.1038/s41598-021-81157-z, found through PubMed): a simulated robot learns under red light, unlearns under white light,
   comes back and has its old habit again, nobody tells it; needs a memory of more than about 4,000 moments. **The closest world to ours.** Hamadanian et al. (arXiv 2302.02182): old moments that look *different* from now hold the old behaviour in place. Murre 2021 (10.1098/rsos.200724): a repeat of the divers study
   (Godden & Baddeley 1975) did not find that people remember better in the place where they learned.
+  Ritter et al. 2018, *Been There, Done That* (arXiv 1805.09692) [most of it read for us]: a sign of an old maze puts the old inner state back in; no weights change. Named by two of the council.
 
 ## 9. Worlds like ACL
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
