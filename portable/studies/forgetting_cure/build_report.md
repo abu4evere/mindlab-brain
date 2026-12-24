@@ -34,3 +34,10 @@ The practice runs used several scripts stacked on each other. This is one clean 
 
 ## The order when the yes comes
 Windows memory test -> `python run_cure.py run 6` -> `python run_cure.py again 6` (24 Bobs live twice, about 12 minutes) -> `python analyse_cure.py sound 6` -> `python analyse_cure.py` -> a blind recompute -> findings.
+
+## 24 Dec 2026, 02:20: could the cloud machine do it?
+Point 8 of the locked plan: a rented machine may help if it first gives the same moves as this PC. Tried on the Azure machine (`check_cloud.py`): three practice Bobs, all eight arms, 24 runs, 559,182 steps.
+- 23 of 24 runs: every life, move, need and fate the same. The last weights differ a little everywhere (in one run looked at closely: by less than 0.000000001), because the two processors round differently.
+- **One run (BIG, Bob 1901) took another move at step 16,731** and went another way from there.
+- So it does **not** give the same moves, and by the plan the big test may not run there. It was switched off again. No test Bob was born. The PC today still gives its own practice life of 23 Dec, bit for bit.
+- What stays: the Windows memory test, then the PC. Or the creator changes point 8 before any test Bob is born: other rounding is not a mistake, only another equally good life, as long as all arms of a Bob run on one machine.
