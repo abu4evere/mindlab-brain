@@ -1,6 +1,8 @@
 # Can he come home better than he left? DRAFT v1
 
-24 Dec 2026, night. **Nothing here is locked, and no new Bob was run.** The council has not seen it. Eight looks with old numbers are in it; they are hints and prove nothing.
+24 Dec 2026, night. **Nothing here is locked, and no new Bob was run.** The council has not seen it. Nine looks with old numbers are in it; they are hints and prove nothing.
+
+> **01:12, look 9: the hole did not close, so there is no test of this idea.** The draft itself said: *does the hole close? If not, there is no test.* He comes home better, and it lasts a few hundred steps. After 1,000 steps at home the old self has learned the new foods alone, and the helper has cost him some of the old ones. See "Part three". What was written before look 9 is left as it was.
 Where it comes from: the council on "old selves" (`roundtable_old_selves_v1_2026-12-23.md`). Keeping one whole self per place exists already (Erden et al. 2025). An old self comes home exactly as he left. The question nobody there answered: can he come home **better**?
 Files: `portable/studies/come_home/` (every look with its `_out.txt`). With all switches off the engine gives today's Bob, all 30,320 moves of one Bob the same.
 
@@ -68,6 +70,27 @@ For the looks only I made a little world (`four_foods.py`): the same two houses,
 Against the old self: middle +16 [6, 24], all four +17 [6, 29]. Against the harder rival (unknown senses silent): +17 [13, 21] and +8 [3, 14]. In look 7, still without the second rule, the middle was +60 against +41.
 **So in these looks he comes home better than he left.** Not as good as if he had never been away.
 
+## Part three: living on (look 9, `living_look.py`, written after the rest)
+He is home again, V and W are there, and now he **learns**. The old self learns from everything he meets, but he speaks only about senses he knows; the helper speaks about the others. Three ways for the helper to leave: after a sense has spoken in **100** of the old self's own moments; when the old self **foretells better** than the helper what he will feel; **never**. ("At once" is the old self alone, all weights the same.)
+My 1,000 moments from "The idea, exactly" was a mistake: in 3,000 steps at home each sense of X and Y speaks only about 130 to 590 times, so he would not even have "known" X and Y.
+
+Middle of old and new foods, helper minus the old self alone:
+
+| | first day | after 300 steps | after 1,000 | after 3,000 |
+|---|---|---|---|---|
+| leaves after 100, Bobs 4024-4047 | **+27 [19, 34]** | **+17 [8, 25]** | -2 [-10, 6] | +2 [-6, 10] |
+| leaves after 100, Bobs 4000-4023 | **+16 [6, 24]** | **+11 [2, 19]** | -6 [-12, 0] | +5 [-1, 11] |
+| foretells better, 4024-4047 | +27 | +17 [8, 25] | -1 [-9, 8] | +2 [-4, 7] |
+| foretells better, 4000-4023 | +16 | +9 [2, 17] | -7 [-12, -1] | -5 [-13, 4] |
+| never leaves, 4024-4047 | +27 | +18 [9, 26] | +5 [-4, 14] | -3 [-9, 3] |
+| never leaves, 4000-4023 | +16 | +10 [1, 18] | -4 [-12, 3] | -7 [-13, 1] |
+
+- **What he brings home is real, and it is soon worth nothing.** Alone he learns V and W by himself: 0, then about 18, 34 and 53 points on the first day, after 300, 1,000 and 3,000 steps.
+- **The helper costs him old foods:** after 1,000 steps 9 to 16 points below the old self alone, in all six rows. Why, I do not know. Perhaps because he then learns from moves that were half chosen by another.
+- By sentence 4 (after 1,000 steps above OLD SELF) all three ways fail, in both groups of Bobs. A fourth and a fifth way tried on the same Bobs would only be fishing.
+
+**So this door is closed too, for this world.** Again for the same reason: our world is so small that he learns everything in it again faster than any help is worth. The idea could matter where learning a thing takes long or hurts much. We do not have such a world now.
+
 ## Before we get excited
 1. **Half of it is given by how it is built.** With only X and Y in the room the visitor hears nothing, so the old self plays alone. That he keeps the old foods is no wonder. Only the new foods are earned.
 2. **In our world every thing has its own wire.** X has its numbers, V has other numbers. A real eye does not work like that: there a new food is new *colours and shapes* on the same wires. There this rule would do nothing. This is the biggest gift in the whole draft.
@@ -81,7 +104,7 @@ Against the old self: middle +16 [6, 24], all four +17 [6, 29]. Against the hard
 - **Selves** as in the old draft, with ChatGPT's repair: put away at the end of a life, not by the clock.
 - **What do I know?** Each self keeps one number per sense: in how many of his own moments it said something.
 - **In a room** the self of this place speaks first, about the senses he knows. The other selves hear only what is left. Who hears nothing says nothing. The scores are added.
-- **Living on (my proposal for the hole, not tried):** a sense is "known" only after it has spoken in 1,000 of his own moments at home. Until then the visitor goes on speaking about it, while the old self learns from every bite. So the visitor is a teacher who leaves when he is no longer needed. The 1,000 is a gift from us; 300 and 3,000 would be shown beside it.
+- **Living on (my proposal for the hole, not tried):** a sense is "known" only after it has spoken in 1,000 of his own moments at home. (A mistake, see part three.) Until then the visitor goes on speaking about it, while the old self learns from every bite. So the visitor is a teacher who leaves when he is no longer needed. The 1,000 is a gift from us; 300 and 3,000 would be shown beside it.
 - Nobody tells him what a food is, which senses belong together, or what is good.
 
 ## The test, first proposal
