@@ -117,7 +117,7 @@ struct Core {
     std::vector<Win> win; Vec h0;
     std::vector<Entry> pool; std::vector<int> freel, recent; size_t head = 0; std::vector<int> heap; long long seq = 0;   // recent: queue from `head`
     std::vector<int> relM, relV;                                                                               // only counted, never read: how often moment `seq` was relived by the model, by Value
-    std::vector<int> where; bool even = false, fresh = false; bool see = false, food = false, guest = false; long long since = 0; bool half = false; int G = 0, gk = 0; bool gv = false; Vec gW, gb;                                                  // where: moment `seq` -> its place in the store; the two ways of reliving
+    std::vector<int> where; bool even = false, fresh = false; bool see = false, food = false, guest = false; long long since = 0; bool half = false; int G = 0, gk = 0; bool gv = false; Vec gW, gb; bool gl = false; Vec gT, gG, gM, gV; P gP[2]; std::vector<P *> gPs; long long gst = 0;                                                  // where: moment `seq` -> its place in the store; the two ways of reliving
     Vec z, za; int pb = 0;                                                                                     // kept from learn1 to learn2
     size_t nrec() const { return recent.size() - head; }
     bool less(int a, int b) const { const Entry &x = pool[a], &y = pool[b]; if (x.own != y.own) return x.own < y.own; return x.pri < y.pri || (x.pri == y.pri && x.seq < y.seq); }
@@ -159,12 +159,14 @@ static double model_learn(Core &c, Body &b, const double *z, int a, const double
     for (int j = 0; j < Z; j++) zn[j] -= zt[j]; for (int j = 0; j < N; j++) dn[j] = feel ? dn[j] - dt[j] : 0.0;
     const double err = (dot(zn, zn, Z) + dot(dn, dn, N)) / (Z + N), k = 2.0 / (Z + N); for (int j = 0; j < Z; j++) zn[j] *= k; for (int j = 0; j < N; j++) dn[j] *= k;
     m.outback(zn); back(b.on[0], b.on[1], m.f.data(), dn, F, N); addmv(dn, b.on[0].p, F, N, m.df.data()); back(b.sn[0], b.sn[1], m.za.data(), dn, S, N); m.facback();
+    if (c.gl) { const int G = c.G, ZG = Z + G; Vec di(ZG, 0.0); addmv(m.dz.data(), m.q[0].p, ZG, F, di.data()); addmv(zn, m.q[6].p, ZG, Z, di.data()); addmv(dn, b.sn[0].p, ZG, N, di.data()); for (int j = 0; j < G; j++) di[Z + j] *= 1.0 - pic[Z + j] * pic[Z + j]; for (P *p : c.gPs) p->zero(); back(c.gP[0], c.gP[1], pic.data(), di.data() + Z, Z, G); adam(c.gPs, c.gst, c.lr); }
     if (!c.food) adam(m.ps, m.step, c.lr); if (feel) adam(b.hp, b.hstep, c.lr); b.rel[a] = b.has[a] ? 0.98 * b.rel[a] + 0.02 * err : err; b.has[a] = 1; return err;
 }
 static void td(Core &c, Body &b, const double *z, double r, const double *zn, bool term) { Net &V = *b.value;                              // Value.td_update
     double v = 0, p = 0; Vec q1, q2; if (c.gv) { mixed(c.gW, c.gb, c.Z, c.G, c.gk, z, q1); mixed(c.gW, c.gb, c.Z, c.G, c.gk, zn, q2); z = q1.data(); zn = q2.data(); } if (!term) V.fwd(zn, &v); const double target = r + c.gamma * v; V.zero(); V.fwd(z, &p); const double d = -(target - p); V.bwd(&d, nullptr); adam(V.ps, V.step, c.lr);
 }
 
+static int ML = 0; API void pb_mix_learn(int on) { ML = on; }   // for the next brain: its cells learn (only with k = 0)
 static int MG = 0, MK = 0, MV = 0; static Vec MW, MB;
 static int FM = 0;                                                                                             // inner cells of predictor and scorer of the next brain; 0 = as in the settings
 API void pb_cells(int n) { FM = n; }
@@ -172,7 +174,7 @@ API void pb_mix(int n, const double *W, const double *b, int k, int scorer) { MG
 API Core *pb_new(const int *i, const double *d, double **g, double **gslow, double **mo, double **va) {
     Core *c = new Core; c->I = i[0]; c->Z = i[1]; c->Ad = i[2]; c->F = i[3]; c->bptt = i[4]; c->cap = i[5]; c->depth = i[6]; c->topk = i[7]; c->budget = i[8]; c->lr = d[0]; c->slow = d[1]; c->oldshare = d[2]; c->scale = d[3]; c->gamma = d[4];
     const int X = c->I + c->Ad, Z = c->Z, n[3] = {X * Z, Z * Z, Z}; for (int k = 0; k < 9; k++) { c->g[k] = mk(g, 9, k, n[k % 3]); c->gp[k] = g[k]; c->gs[k] = gslow[k]; c->gps.push_back(&c->g[k]); }
-    const int fm = FM ? FM : c->F; c->G = MG; c->gk = MK; c->gv = MV != 0; c->gW = MW; c->gb = MB; c->model.init(mo, Z + c->G, c->Ad, fm, Z); c->value.init(va, Z + (c->gv ? c->G : 0), fm, 1); return c;
+    const int fm = FM ? FM : c->F; c->G = MG; c->gk = MK; c->gv = MV != 0; c->gW = MW; c->gb = MB; c->gl = ML && c->G; if (c->gl) { const int nW = Z * c->G, nb = c->G; c->gM.assign(nW + nb, 0.0); c->gV.assign(nW + nb, 0.0); for (int i = 0; i < 2; i++) { P &q = c->gP[i]; q.p = i ? c->gb.data() : c->gW.data(); q.m = c->gM.data() + (i ? nW : 0); q.v = c->gV.data() + (i ? nW : 0); q.n = i ? nb : nW; q.g.assign(q.n, 0.0); c->gPs.push_back(&q); } } c->model.init(mo, Z + c->G, c->Ad, fm, Z); c->value.init(va, Z + (c->gv ? c->G : 0), fm, 1); return c;
 }
 API void pb_free(Core *c) { for (Body *b : c->bodies) { if (b->model != &c->model) { delete b->model; delete b->value; } delete b; } delete c; }
 API int pb_body(Core *c, int S, int N, int A, double **ad, double **slow, double **hd, double **ha, double **hb) {
@@ -185,6 +187,8 @@ API int pb_body(Core *c, int S, int N, int A, double **ad, double **slow, double
 API void pb_own(Core *c, int body, double **mo, double **va) { Body &b = *c->bodies[body]; b.model = new Fac; b.model->init(mo, c->Z, c->Ad, c->model.F, c->Z); b.value = new Net; b.value->init(va, c->Z, c->model.F, 1); }
 API void pb_ways(Core *c, int even, int fresh) { c->even = even != 0; c->fresh = fresh != 0; }
 API void pb_clear_window(Core *c) { c->win.clear(); }
+API void pb_mix_copy(Core *from, Core *to) { to->gW = from->gW; to->gb = from->gb; if (to->gl) { to->gP[0].p = to->gW.data(); to->gP[1].p = to->gb.data(); } }   // the one who takes the exam gets the cells as they are now
+API void pb_mix_read(Core *c, double *W, double *b, double *g) { std::copy(c->gW.begin(), c->gW.end(), W); std::copy(c->gb.begin(), c->gb.end(), b); if (g && c->gl) std::copy(c->gP[0].g.begin(), c->gP[0].g.end(), g); }   // only for checks
 API void pb_since(Core *c, int64_t s) { c->since = s; }
 API void pb_half(Core *c, int on) { c->half = on != 0; }
 API void pb_lesson(Core *c, int see, int food) { c->see = see != 0; c->food = food != 0; c->guest = c->see; c->win.clear(); }

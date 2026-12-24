@@ -115,3 +115,14 @@ Rooms right in both houses after 10,000 steps: 100 cells 39.4 [34.3, 44.3], 200 
 - **Random mixing cells make such rules readable.** Rigotti et al. 2013 (Nature, 10.1038/nature12160), Barak, Rigotti & Fusi 2013 (abstracts and search summaries). They also name the price: cells that tell places apart carry less over from place to place.
 - **Few speaking cells against overwriting.** The fly: Shen, Dasgupta & Navlakha (arXiv 2107.07617). In reward learners: Liu et al. 2019 (1811.06626), Rafati & Noelle 2019 (1909.01575), Hernandez-Garcia & Sutton 2019 (1912.04002). Groups of cells switched on per task: Masse, Grant & Freedman 2018 (1802.01569).
 - **Closest of all: Liu, Du, Lee & Lin 2024**, *Locality Sensitive Sparse Encoding for Learning World Models Online* (ICLR, arXiv 2401.13034; abstract and search summary only): fixed random mixtures, few of them on, under a world model that is only a weighing; it learns while living and forgets less, without reliving. So **fly-like cells under a world model exist.** What we have not found (three searches, which says little): the finding that a small living agent *cannot tie a rule to a place at all* and that part of its "forgetting" is this; both questions asked of the same agent; one that lives by its own hunger.
+
+## Look 9: is it the fly, or would mixtures he LEARNS do the same? (`learned_look.py`, asked by the whole council)
+LEARNED: 139 mixtures, learned like every other weight of the predictor (20,690 learned numbers, as many as FLY). "Quiet start": the usual small weights at birth. Same Bobs as looks 6 and 7.
+
+| | LEARNED | LEARNED, quiet start | ALL SPEAK | **FLY** |
+|---|---|---|---|---|
+| both houses in turn, 10,000 steps: right in both, % | 34.1 [27, 41] | 16.4 [12, 22] | 28.1 [23, 34] | **43.4 [40, 48]** |
+| moved, after 3,000 steps: at home | 0.9 [-7, 8] | -13.6 | 8.1 [0, 16] | **18.8 [12, 26]** |
+| moved, after 3,000 steps: there | 37.3 | 28.1 | 40.6 | **58.6** |
+
+Learning the mixtures helps too, but later and less, and it hardly protects the old home. **A mistake on the way:** in the first run of this look the copy who takes the exams had the cells of the day of birth, so LEARNED looked terrible (10%). His hunger did not fit to that, so I looked, found it, and repaired it (`check_cells.py`: also the slope checked by hand). The wrong output is kept: `learned_out_first.txt`.

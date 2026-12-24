@@ -46,6 +46,12 @@ put("lin(m.q[0], m.q[1], pz, Z, F, zl.data()); vm(pz, m.q[6].p, Z, Z, sz.data())
 put("addvm(e, m.q[6].p + Z * Z, Ad, Z, t);", "addvm(e, m.q[6].p + ZG * Z, Ad, Z, t);")
 put("addvm(e, b.sn[0].p + Z * N, Ad, N, u);", "addvm(e, b.sn[0].p + ZG * N, Ad, N, u);")
 put("b.value->fwd(k.z, &v);", "if (c->gv) { mixed(c->gW, c->gb, Z, c->G, c->gk, k.z, pv); b.value->fwd(pv.data(), &v); } else b.value->fwd(k.z, &v);")
+# cells that learn (arm LEARNED of the fly test): the mixtures are learned like every other weight of the predictor. Off by default.
+put("static int MG = 0, MK = 0, MV = 0;", "static int ML = 0; API void pb_mix_learn(int on) { ML = on; }   // for the next brain: its cells learn (only with k = 0)\nstatic int MG = 0, MK = 0, MV = 0;")
+put("Vec gW, gb;", "Vec gW, gb; bool gl = false; Vec gT, gG, gM, gV; P gP[2]; std::vector<P *> gPs; long long gst = 0;")
+put("c->gb = MB; c->model.init(", "c->gb = MB; c->gl = ML && c->G; if (c->gl) { const int nW = Z * c->G, nb = c->G; c->gM.assign(nW + nb, 0.0); c->gV.assign(nW + nb, 0.0); for (int i = 0; i < 2; i++) { P &q = c->gP[i]; q.p = i ? c->gb.data() : c->gW.data(); q.m = c->gM.data() + (i ? nW : 0); q.v = c->gV.data() + (i ? nW : 0); q.n = i ? nb : nW; q.g.assign(q.n, 0.0); c->gPs.push_back(&q); } } c->model.init(")
+put("m.facback();\n    if (!c.food) adam(m.ps, m.step, c.lr);", "m.facback();\n    if (c.gl) { const int G = c.G, ZG = Z + G; Vec di(ZG, 0.0); addmv(m.dz.data(), m.q[0].p, ZG, F, di.data()); addmv(zn, m.q[6].p, ZG, Z, di.data()); addmv(dn, b.sn[0].p, ZG, N, di.data()); for (int j = 0; j < G; j++) di[Z + j] *= 1.0 - pic[Z + j] * pic[Z + j]; for (P *p : c.gPs) p->zero(); back(c.gP[0], c.gP[1], pic.data(), di.data() + Z, Z, G); adam(c.gPs, c.gst, c.lr); }\n    if (!c.food) adam(m.ps, m.step, c.lr);")
+put("API void pb_since(", "API void pb_mix_copy(Core *from, Core *to) { to->gW = from->gW; to->gb = from->gb; if (to->gl) { to->gP[0].p = to->gW.data(); to->gP[1].p = to->gb.data(); } }   // the one who takes the exam gets the cells as they are now\nAPI void pb_mix_read(Core *c, double *W, double *b, double *g) { std::copy(c->gW.begin(), c->gW.end(), W); std::copy(c->gb.begin(), c->gb.end(), b); if (g && c->gl) std::copy(c->gP[0].g.begin(), c->gP[0].g.end(), g); }   // only for checks\nAPI void pb_since(")
 (HERE / "core.cpp").write_text(s, encoding="utf-8", newline="\n")
 
 if __name__ == "__main__":

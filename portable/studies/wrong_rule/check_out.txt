@@ -1,0 +1,13 @@
+ok   without cells he is today's Bob, 4,000 steps, every number  
+ok   tanh: cells never changed  mean change 0.0000
+ok   tanh: his error as by hand  0.016404
+ok   fly: cells never changed  mean change 0.0000
+ok   fly: every cell listens to 7 numbers  
+ok   fly: 19 cells speak and the 20th is the line (it says 0)  
+ok   fly: his error as by hand  0.006014
+ok   learned: cells learned  mean change 0.1732
+ok   learned: his error as by hand  0.004096
+ok   learned: the slope of 60 weights as by hand  largest difference 1.6e-13, usual slope 2.1e-04
+ok   learned: the copy who takes the exam has the learned cells  
+ok   fly: taking an exam changes nothing in his life  
+ok   learned: taking an exam changes nothing in his life  
