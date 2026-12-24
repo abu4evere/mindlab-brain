@@ -1,6 +1,6 @@
 # The photo: can the sight of his old house bring it back? DRAFT v4 (step 2)
 
-23 Dec 2026. **Nothing here is locked, built or run with a Bob, and the council has not seen it.**
+23 Dec 2026. **Nothing here is locked, built or run with a Bob.** The council has seen it (`roundtable_photo_v4_2026-12-23.md`): it needs changes before a lock, so this version stays as it was sent.
 The idea is the creator's: an old photo brings old times back, so perhaps the memory was never gone and only needs something that opens it.
 History: `fly_photo_draft_v1.md`, `photo_tiny_cradle_draft_v2.md`, step 2 in `photo_tiny_cradle_draft_v3.md`. Step 1 is done: `findings_two_houses.md`. It changes nothing in the big forgetting test (`study_forgetting_cure_frozen.md`).
 
