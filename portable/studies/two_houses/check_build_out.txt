@@ -1,0 +1,12 @@
+1. the world is the world of the paper sums, step by step (4 rule players, 80 rooms each, 71661 steps): yes
+2. the same seed is the same room in every house; the twin room has only the foods exchanged: yes
+8. the analysis gives the right answer on made-up Bobs (forgets, fades, remembers, eats less, finds no food, unclear, never learned, not the trip): yes
+   seconds per run with 6 workers: {'today bob': 23.1, 'today stayed': 17.3, 'today newborn': 1.6, 'new bob': 26.1, 'new stayed': 18.6, 'new newborn': 1.6, 'random random': 0.7} | 28 runs in 66 s, so 48 Bobs of this length take about 13 minutes
+3. the copy takes every exam exactly as Bob himself would, also with old parts put back (written apart): yes
+9. today's Bob makes the same moves in slow Python and in the C++ engine here (1,500 steps): yes
+3b. with or without exams, the Bob who lives on is the same (every move, last weights): yes
+4. NEW and SMALL are the same Bob here (and TODAY is another one): yes
+5. the same run twice is the same (every move, last weights): yes
+6. BOB and STAYED are one Bob until the move; every life played again from its moves alone is the same: yes
+7. the analysis runs through on throwaway files (its words are thrown away): yes
+ALL FINE (108 s)
