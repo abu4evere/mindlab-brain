@@ -75,7 +75,7 @@ The two rooms look and smell alike. Only a tone tells where he is. A smell is al
 - **But the bigger surprise: with a tone in every 5th step it is still in his head all the time, and he hardly uses it.** It can be read rightly in 87 to 100 of 100 steps, yet his bites are right only a little more often than wrong (+17 of 100 at the tone, +9 three or four steps later).
 - **Living did not teach him to hold on to a sound.** After 10,000 steps he holds it about as long as the head he was born with, whose wires were set by dice (between -2.5 and +2.2 points).
 - **So a longer memory alone will probably not cure this.** He would also have to learn that this small thing in his head matters for the bite.
-- Limit: a reader can find a trace that is very faint. "It is there" does not say "it is loud enough for him".
+- **It is there, but as a whisper** (`hold_loud.py`, looked at afterwards, no plan). Tone in 1 of 5 steps: at the tone, the part of his head that says which tone it was is 16% of all its movement; one step later 5.5%, after two 2.3%, after four 0.6%. With every step it loses half or more. A reader who is told the answer finds such a trace; Bob has to find it by himself. But the whisper is not all: at the tone itself it is loud, and there too he gets only +17.
 - **Guesses:** at the tone 99, one step later 90, 3-4 later 70, 10-19 later 55 (came 99, 94, 75, 56): right. 1 in 5 after 4 steps: 80 (87). "Mostly lost" (70% sure): **only half right**, true for the rare tone, wrong for the other. "The newborn head holds it longer" (60%): **no**, only 2.5 points in the first two steps.
 
 ## My guesses
