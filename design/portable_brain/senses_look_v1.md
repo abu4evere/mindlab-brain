@@ -52,8 +52,31 @@ The two rooms look and smell alike. Only a tone tells where he is. A smell is al
 
 - **He can use a sound only while he hears it all the time.** One step in five leaves a quarter of it, one step in twenty next to nothing.
 - He is not much better in the moment he hears the tone (+17 of 100 when it sounds at the bite, +18 one or two steps later, +9 after three or four). So it is not only that he forgets it on the way: a rare tone also teaches him little.
-- **Why, most likely** (from how he is built, not tested): his senses part learns by guessing what comes next, 34 numbers of what he will sense and only one of what his hunger will do. A tone that has stopped helps with that one number only, at a bite, so little pushes him to hold on to it. It also learns from 16 steps at a time, and a clue older than that cannot teach it.
+- **Why, most likely** (from how he is built, not tested then; part 4 looks into his head): his senses part learns by guessing what comes next, 34 numbers of what he will sense and only one of what his hunger will do. A tone that has stopped helps with that one number only, at a bite, so little pushes him to hold on to it. It also learns from 16 steps at a time, and a clue older than that cannot teach it.
 - At the door he hears only some 40 tones in his whole life, so that arm is also a matter of too few lessons.
+
+## Part 4: where does the sound go? (look 27, 25 Dec, 08:59 to 09:08)
+`portable/studies/room_smell/hold_look.py`, plan and guesses 30d1cc50, 08:59:24, before the first life. Part 3 said "most likely" and "not tested". There are two ways to fail: the sound is **lost** from his head (his 24 inner numbers), or it is **still there and not used**. The same 48 Bobs lived the same lives again; then 4,000 steps with learning off, and a reader (a simple sum of the 24 numbers, taught on half of the lives, asked on the other half) says which tone it was. 50 = nothing to read, 100 = all there. A second reader of another kind, with own code, gives the same picture (at most 3 points apart).
+
+| steps since the tone | his head | same moves, ear off | head he was born with |
+|---|---|---|---|
+| **tone in 1 of 5 steps:** 0 | 100 | 68 | 100 |
+| 2 | 96 | 71 | 95 |
+| 4 | **87 [85, 89]** | 70 | 85 |
+| **tone in 1 of 20 steps:** 0 | 99 | 54 | 100 |
+| 1 | 94 | 61 | 96 |
+| 3-4 | 75 [72, 77] | 60 | 76 |
+| 5-9 | 63 [61, 65] | 59 | 63 |
+| 10-19 | **56 [53, 58]** | 56 | 56 |
+
+("Ear off" is above 50 because his moves and his bites also tell a little where he is.)
+
+- **Both happen.** With a rare tone it is lost: after 5 to 9 steps little is left (+4 [3, 6] over "ear off"), after 10 nothing.
+- **But the bigger surprise: with a tone in every 5th step it is still in his head all the time, and he hardly uses it.** It can be read rightly in 87 to 100 of 100 steps, yet his bites are right only a little more often than wrong (+17 of 100 at the tone, +9 three or four steps later).
+- **Living did not teach him to hold on to a sound.** After 10,000 steps he holds it about as long as the head he was born with, whose wires were set by dice (between -2.5 and +2.2 points).
+- **So a longer memory alone will probably not cure this.** He would also have to learn that this small thing in his head matters for the bite.
+- Limit: a reader can find a trace that is very faint. "It is there" does not say "it is loud enough for him".
+- **Guesses:** at the tone 99, one step later 90, 3-4 later 70, 10-19 later 55 (came 99, 94, 75, 56): right. 1 in 5 after 4 steps: 80 (87). "Mostly lost" (70% sure): **only half right**, true for the rare tone, wrong for the other. "The newborn head holds it longer" (60%): **no**, only 2.5 points in the first two steps.
 
 ## My guesses
 - I had told the creator: smell alone works, a bit worse than eyes; with both he mostly trusts his eyes. **Rooms: wrong twice** (nose a little better; he leans to the nose). **Food: right that it works and is worse, wrong that the eyes win.**
