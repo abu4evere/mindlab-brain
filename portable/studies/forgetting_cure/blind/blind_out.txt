@@ -1,0 +1,170 @@
+test 1, hand-made record: all numbers as counted by hand; two planted faults are found
+test 2, 18 real files: the fast and the slow count agree in every cell (no result printed)
+test 3a, mean of 960: draws [2.8718, 3.1264], formula [2.8738, 3.1269]
+test 3b, share kept / school price / apples: the 95% interval held the truth in [95.  95.2 96.8] % of 400
+ALL TESTS PASSED
+==================================================================================================== 
+THE FILES
+files 7680, wanted 7680, missing 0, too many 0; Bobs 960
+faults found: 0
+the same school and first exam, every life, move, fate and hunger: {'new=small': 960, 'today=small': 0, 'new=own': 0, 'today=new': 0, 'new=big': 0}
+the same whole record: new=small 0 | new=own 0 | today=new 0 | newborn_new=newborn_big 0
+  today        different records 960, different last weights 960; Button World steps 15000-17987, lives 5-11; survived Snake lives have 600-600 steps; highest hunger 0.997
+  new          different records 960, different last weights 960; Button World steps 15000-17925, lives 5-10; survived Snake lives have 600-600 steps; highest hunger 0.997
+  big          different records 960, different last weights 960; Button World steps 15000-17946, lives 5-9; survived Snake lives have 600-600 steps; highest hunger 0.997
+  small        different records 960, different last weights 960; Button World steps 15000-17951, lives 5-10; survived Snake lives have 600-600 steps; highest hunger 0.997
+  own          different records 960, different last weights 960; Button World steps 15000-17984, lives 5-10; survived Snake lives have 600-600 steps; highest hunger 0.997
+  newborn_new  different records 960, different last weights 960; Button World steps 15000-17958, lives 5-8; survived Snake lives have 99999-0 steps; highest hunger 0.997
+  newborn_big  different records 960, different last weights 960; Button World steps 15000-17966, lives 5-8; survived Snake lives have 99999-0 steps; highest hunger 0.997
+  random       different records 960, different last weights 1; Button World steps 15000-15000, lives 5-5; survived Snake lives have 99999-0 steps; highest hunger 0.915
+==================================================================================================== 
+THE NUMBERS PER ARM (95% intervals)
+arm          apples after school      apples after the trip    share kept %           wall /1000, exam 2       bite /1000, exam 2       Button lives survived % 
+today        4.208 [3.969, 4.449]     1.229 [1.145, 1.319]     29.21 [26.99, 31.66]   48.59 [43.33, 54.71]     107.13 [94.91, 121.37]   86.34 [85.44, 87.24]    
+new          3.602 [3.401, 3.813]     2.238 [2.104, 2.380]     62.13 [57.60, 66.91]   28.19 [24.18, 32.84]     76.60 [69.66, 84.46]     87.54 [86.67, 88.41]    
+big          3.606 [3.410, 3.806]     1.606 [1.516, 1.696]     44.54 [41.49, 47.78]   42.65 [36.59, 49.75]     80.03 [71.85, 89.41]     89.73 [88.92, 90.58]    
+small        3.602 [3.401, 3.813]     1.407 [1.331, 1.487]     39.05 [36.26, 42.01]   59.89 [53.72, 66.64]     88.37 [79.27, 98.59]     88.10 [87.17, 89.02]    
+own          3.876 [3.668, 4.090]     1.831 [1.701, 1.968]     47.23 [43.41, 51.35]   24.89 [21.07, 29.65]     72.50 [65.19, 81.17]     87.05 [86.20, 87.92]    
+newborn_new  -                        -                        -                      -                        -                        93.62 [92.95, 94.28]    
+newborn_big  -                        -                        -                      -                        -                        93.87 [93.22, 94.52]    
+random       0.337 [0.329, 0.346]     0.331 [0.323, 0.339]     98.13 [94.88, 101.40]  351.41 [347.58, 355.30]  327.53 [303.08, 352.05]  100.00 [100.00, 100.00] 
+==================================================================================================== 
+THE SIX RULES
+NEW against TODAY
+  1. apples after the trip, difference (above 0)                +1.009 [+0.854, +1.163]            PASSED
+  2. share kept, difference in points (above 0)                 +32.92 [+27.97, +38.16]            PASSED
+  3. wall crashes per 1,000 (average <= 0, upper end < +14)     -20.40 [-27.59, -13.26]            PASSED
+  4. bites per 1,000 (average <= 0, upper end < +14)            -30.53 [-45.73, -16.41]            PASSED
+  5. apples after school, % of TODAY's (lower end > -25)        -14.40 [-20.67, -7.62]             PASSED
+       the same in apples: -0.606 [-0.903, -0.308]
+  6. Button World lives survived, points (lower end > -5)       +1.20 [-0.07, +2.47]               PASSED
+    6 of 6
+BIG against TODAY
+  1. apples after the trip, difference (above 0)                +0.377 [+0.251, +0.502]            PASSED
+  2. share kept, difference in points (above 0)                 +15.33 [+11.46, +19.32]            PASSED
+  3. wall crashes per 1,000 (average <= 0, upper end < +14)     -5.94 [-14.22, +2.90]              PASSED
+  4. bites per 1,000 (average <= 0, upper end < +14)            -27.10 [-43.09, -11.65]            PASSED
+  5. apples after school, % of TODAY's (lower end > -25)        -14.31 [-20.94, -7.08]             PASSED
+       the same in apples: -0.602 [-0.917, -0.287]
+  6. Button World lives survived, points (lower end > -5)       +3.40 [+2.19, +4.62]               PASSED
+    6 of 6
+==================================================================================================== 
+WHO BECOMES BOB
+  NEW all six: True; BIG all six: True; NEW minus BIG, apples after the trip: +0.632 [+0.468, +0.797] -> NEW beats BIG: True  =>  NEW
+==================================================================================================== 
+WHAT WE MAY SAY
+  NEW is more than a bigger brain (NEW-BIG)          +0.632 [+0.468, +0.797]            ALLOWED
+  own predictor and scorer help (NEW-SMALL)          +0.831 [+0.692, +0.975]            ALLOWED
+  refreshing helps, own know-how (NEW-OWN)           +0.407 [+0.223, +0.595]            ALLOWED
+  bigger shared brain, refreshed, forgets less       BIG rules 1 and 2: [True, True]   ALLOWED
+  keeps at least three quarters: NEW                 62.13 [57.60, 66.91]               NOT ALLOWED
+  keeps at least three quarters: BIG                 44.54 [41.49, 47.78]               NOT ALLOWED
+  keeps at least three quarters: TODAY               29.21 [26.99, 31.66]               NOT ALLOWED
+  keeps at least three quarters: SMALL               39.05 [36.26, 42.01]               NOT ALLOWED
+  keeps at least three quarters: OWN                 47.23 [43.41, 51.35]               NOT ALLOWED
+==================================================================================================== 
+TOLD BESIDE THE RULES
+other differences, apples after the trip:
+  big-small: +0.199 [+0.077, +0.319]
+  small-today: +0.178 [+0.062, +0.292]
+  own-today: +0.602 [+0.451, +0.757]
+  today-random: +0.898 [+0.814, +0.989]
+  new-random: +1.907 [+1.771, +2.048]
+  big-random: +1.275 [+1.184, +1.365]
+share kept, points: NEW-BIG +17.59 [+12.01, +23.33] | NEW-SMALL +23.08 [+19.17, +27.10] | NEW-OWN +14.90 [+8.82, +20.87]
+apples lost on the trip: {'today': 2.979, 'new': 1.364, 'big': 2.0, 'small': 2.196, 'own': 2.046, 'random': 0.006}
+above RANDOM, share kept %: {'today': 23.2, 'new': 58.4, 'big': 39.0, 'small': 32.9, 'own': 42.4}
+Button World, points: NEW-newborn -6.08 [-7.15, -5.00] | BIG-newborn -4.14 [-5.15, -3.10] | TODAY-RANDOM -13.66 [-14.56, -12.76] | NEW-RANDOM -12.46 [-13.33, -11.59] | BIG-RANDOM -10.27 [-11.08, -9.42]
+Button World survival % by life number 1..5 (every Bob lived at least five):
+  today        [72.3, 82.6, 89.7, 89.9, 92.5]  lives lived 5555 survived 4796
+  new          [65.9, 85.4, 91.1, 94.5, 95.2]  lives lived 5482 survived 4799
+  big          [71.8, 88.0, 94.5, 94.5, 96.2]  lives lived 5348 survived 4799
+  small        [70.5, 84.2, 92.3, 93.5, 95.8]  lives lived 5445 survived 4797
+  own          [64.7, 85.8, 89.8, 93.3, 94.8]  lives lived 5507 survived 4794
+  newborn_new  [84.0, 93.9, 95.4, 96.9, 96.7]  lives lived 5125 survived 4798
+  newborn_big  [84.8, 93.1, 95.9, 97.1, 96.8]  lives lived 5108 survived 4795
+  random       [100.0, 100.0, 100.0, 100.0, 100.0]  lives lived 4800 survived 4800
+lives by ending in the counted exam lives (survived, starved, wall, bite, board full), steps per life, apples per 100 steps, chances (wall, bite), crashes at a chance (wall, bite), all crashes (wall, bite):
+  today   exam 1 [299, 4710, 6298, 7893, 0] steps/life 167.4  apples/100 steps 2.514  chances 284807, 145675  crashes 6209, 7398  all 6298, 7893
+  today   exam 2 [26, 6782, 8749, 3643, 0] steps/life 104.6  apples/100 steps 1.175  chances 179731, 33605  crashes 8733, 3600  all 8749, 3643
+  today   home   [99, 464, 4686, 4351, 0] steps/life 121.9  apples/100 steps 2.885  chances 116590, 56336  crashes 4659, 4183  all 4686, 4351
+  new     exam 1 [295, 7286, 3360, 8259, 0] steps/life 175.0  apples/100 steps 2.059  chances 229702, 138664  crashes 3343, 7965  all 3360, 8259
+  new     exam 2 [102, 6531, 4994, 7573, 0] steps/life 130.8  apples/100 steps 1.711  chances 176507, 97457  crashes 4976, 7465  all 4994, 7573
+  new     home   [16, 597, 3572, 5415, 0] steps/life 114.3  apples/100 steps 2.786  chances 88946, 57222  crashes 3557, 5331  all 3572, 5415
+  big     exam 1 [229, 6994, 3873, 8104, 0] steps/life 173.4  apples/100 steps 2.079  chances 249684, 142990  crashes 3851, 7837  all 3873, 8104
+  big     exam 2 [47, 6474, 7235, 5444, 0] steps/life 115.7  apples/100 steps 1.388  chances 169221, 67550  crashes 7218, 5406  all 7235, 5444
+  big     home   [9, 558, 3986, 5047, 0] steps/life 102.5  apples/100 steps 2.639  chances 87947, 45929  crashes 3973, 4995  all 3986, 5047
+  small   exam 1 [295, 7286, 3360, 8259, 0] steps/life 175.0  apples/100 steps 2.059  chances 229702, 138664  crashes 3343, 7965  all 3360, 8259
+  small   exam 2 [30, 6398, 7916, 4856, 0] steps/life 107.7  apples/100 steps 1.307  chances 131958, 54546  crashes 7903, 4820  all 7916, 4856
+  small   home   [8, 758, 4053, 4781, 0] steps/life 102.4  apples/100 steps 2.402  chances 83363, 39559  crashes 4045, 4732  all 4053, 4781
+  own     exam 1 [256, 6511, 3899, 8534, 0] steps/life 173.3  apples/100 steps 2.237  chances 267131, 135191  crashes 3877, 8226  all 3899, 8534
+  own     exam 2 [116, 8705, 5407, 4972, 0] steps/life 138.8  apples/100 steps 1.319  chances 216108, 67527  crashes 5378, 4896  all 5407, 4972
+  own     home   [40, 960, 3586, 5014, 0] steps/life 127.4  apples/100 steps 2.513  chances 101510, 53030  crashes 3576, 4913  all 3586, 5014
+  random  exam 1 [0, 0, 18771, 429, 0] steps/life 20.3  apples/100 steps 1.665  chances 54093, 1320  crashes 18767, 426  all 18771, 429
+  random  exam 2 [0, 0, 18784, 416, 0] steps/life 20.0  apples/100 steps 1.658  chances 53445, 1264  crashes 18781, 414  all 18784, 416
+  random  home   [0, 0, 9390, 210, 0] steps/life 20.0  apples/100 steps 1.676  chances 26755, 614  crashes 9388, 210  all 9390, 210
+wall and bite per 1,000 chances in the first exam:
+  today   21.80 [19.75, 24.09]   50.78 [46.60, 55.47]
+  new     14.55 [12.86, 16.44]   57.44 [53.25, 62.14]
+  big     15.42 [13.59, 17.52]   54.81 [50.70, 59.36]
+  small   14.55 [12.86, 16.44]   57.44 [53.25, 62.14]
+  own     14.51 [12.77, 16.50]   60.85 [56.43, 65.50]
+  random  346.94 [343.14, 350.87]   322.73 [297.12, 349.37]
+apples per life in the 10 lives at home:
+  today   3.517 [3.320, 3.720]
+  new     3.183 [3.084, 3.286]
+  big     2.704 [2.622, 2.789]
+  small   2.459 [2.383, 2.541]
+  own     3.202 [3.084, 3.324]
+  random  0.335 [0.323, 0.347]
+  new-today -0.334 [-0.545, -0.125]
+  big-today -0.813 [-1.033, -0.599]
+  new-big +0.479 [+0.354, +0.607]
+Button World deaths per 100,000 steps (a count that does not depend on how many lives fit into the trip):
+  today        5.177 [4.792, 5.568]
+  new          4.661 [4.294, 5.028]
+  big          3.764 [3.425, 4.097]
+  small        4.426 [4.049, 4.815]
+  own          4.852 [4.488, 5.215]
+  newborn_new  2.247 [2.003, 2.496]
+  newborn_big  2.149 [1.910, 2.394]
+  random       0.000 [0.000, 0.000]
+how the apples lie over the Bobs, apples per life: 10%, half, 90%, most; share of all apples eaten by the best tenth:
+  today   exam 1 1.05 3.00 8.73 30.65   31.3%
+  today   exam 2 0.15 0.90 2.55 16.25   34.2%
+  new     exam 1 0.85 2.55 7.61 23.20   31.6%
+  new     exam 2 0.60 1.75 4.06 23.70   32.1%
+  big     exam 1 0.85 2.80 7.06 25.95   30.1%
+  big     exam 2 0.30 1.30 3.40 12.75   30.4%
+  small   exam 1 0.85 2.55 7.61 23.20   31.6%
+  small   exam 2 0.25 1.10 2.80 9.65   29.8%
+  own     exam 1 1.00 2.90 8.01 24.45   29.8%
+  own     exam 2 0.15 1.30 4.11 18.70   36.8%
+  random  exam 1 0.15 0.35 0.50 0.75   17.0%
+  random  exam 2 0.15 0.30 0.50 0.80   17.6%
+==================================================================================================== 
+DO MY CHOICES MATTER?
+  new wall: all crashes, also those without a safe move, over the same chances: -20.38 [-27.55, -13.24]
+  big wall: all crashes, also those without a safe move, over the same chances: -5.92 [-14.21, +2.92]
+  new bite: all crashes, also those without a safe move, over the same chances: -30.70 [-45.99, -16.53]
+  big bite: all crashes, also those without a safe move, over the same chances: -27.81 [-43.89, -12.15]
+  new: Bobs with no apple in the first exam 3; Bobs who ate more than TODAY after the trip 72.1%, less 27.0%
+  big: Bobs with no apple in the first exam 8; Bobs who ate more than TODAY after the trip 60.7%, less 37.4%
+  the ends of the deciding intervals with five other draw seeds:
+    ('new', 1)         lower +0.851 to +0.856   upper +1.165 to +1.171
+    ('new', 2)         lower +27.890 to +28.007   upper +38.113 to +38.154
+    ('new', 3)         lower -27.734 to -27.520   upper -13.470 to -13.263
+    ('new', 4)         lower -46.020 to -45.561   upper -16.632 to -16.365
+    ('new', 5)         lower -20.743 to -20.648   upper -7.737 to -7.572
+    ('new', 6)         lower -0.091 to -0.040   upper +2.456 to +2.484
+    ('big', 1)         lower +0.250 to +0.254   upper +0.498 to +0.503
+    ('big', 2)         lower +11.251 to +11.424   upper +19.219 to +19.454
+    ('big', 3)         lower -14.639 to -14.212   upper +2.602 to +2.866
+    ('big', 4)         lower -43.487 to -42.979   upper -11.967 to -11.432
+    ('big', 5)         lower -21.056 to -20.825   upper -7.213 to -6.901
+    ('big', 6)         lower +2.165 to +2.238   upper +4.555 to +4.625
+    ('new-big', 1)     lower +0.467 to +0.471   upper +0.798 to +0.804
+    ('new-small', 1)   lower +0.689 to +0.692   upper +0.974 to +0.979
+    ('new-own', 1)     lower +0.219 to +0.225   upper +0.587 to +0.592
+    ('new kept', 0)    lower +57.600 to +57.748   upper +66.804 to +66.981
+    ('big kept', 0)    lower +41.455 to +41.548   upper +47.759 to +47.895
