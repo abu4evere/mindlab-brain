@@ -3,7 +3,7 @@
   python empty_head_look.py show
 In 28c the copy who takes the exam begins with the head Bob had at the door, full of home. A head could carry a little of the answer. An EMPTY head (all 24 numbers and the slow ones 0) carries nothing. So the same exam again, at the same marks, in the same lives of the same 48 old Bobs (4240-4287), but he begins every room with the home rule and an empty head; the door is measured with an empty head too.
 What is read: if with an empty head he is still clearly above 0 after 20,000 steps, then what is left of home is in his wires. No rule for pass or fail.
-GUESSES (13:18, before the first life): newest Bob: door 74; 68 / 63 / 61 / 55 after 2,000 / 6,000 / 12,000 / 20,000. Today's Bob: door 74; 40 / 28 / 18 / 8, the last one not clearly above 0 (55%)."""
+GUESSES (13:15, before the first life): newest Bob: door 74; 68 / 63 / 61 / 55 after 2,000 / 6,000 / 12,000 / 20,000. Today's Bob: door 74; 40 / 28 / 18 / 8, the last one not clearly above 0 (55%)."""
 import json
 import sys
 import numpy as np
