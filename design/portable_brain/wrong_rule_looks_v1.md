@@ -204,3 +204,22 @@ In sleeping mice new and old memories come back at different moments (Chang et a
 - **What he put to rest he forgets, the rest he keeps:** home after 1,000 steps, turned foods -21.2 [-28.6, -14.0], same foods +6.0 [0.5, 11.4] (every old day at rest: -29.8 and -9.2).
 - **But he lives no better.** Against dice: the turned foods there after 1,000: +2.7 [-5.2, 10.6]; hunger -1.0 [-3.0, 1.0]; deaths +0.4 [-0.3, 1.1]. Every old day at rest: +21.9 [14.8, 29.3] on the turned foods there, deaths -0.6 [-1.5, 0.3].
 - **A guess, not tested:** what helps after the move is not that the wrong lesson is silent, but that all his reliving goes to the new place. Written up in `fly_surprise_draft_v2.md`, with the advice not to lock that test.
+
+## Look 20: the more a wire is practised, the harder it gets to change (24 Dec, 22:25 to 22:57; the creator's idea: "saved by itself by practicing")
+Folder `portable/studies/practice/` (its own copy of the engine; `check_practice.py`: the learning rule against numpy, switched off = the old life, all ok). Fly's cells, 48 old Bobs. Every change of a wire is divided by 1 + practice / K; practice = how much learning has pushed this wire in his whole life. Nobody says when. **EVEN** = the twin: the same amount of change in every step and array, but no wire knows how much *it* was practised. 3,000 steps at home, 6,000 away, 1,000 at home again. Guesses were written before the first run (`practice_look.py`). A first run was lost: I rebuilt the engine while it ran; nothing had been saved or read.
+- **Step 1, how strong (Bobs 4000-4023, home and there after 3,000 steps away):** soft 13 and 61; K 10,000: 24 and 55; K 2,000: 25 and 44; K 400: 35 and 26; K 80: 28 and -12 (he hardly learns at home either). Deaths there 6.7, 7.9, 11.1, 13.7, 19.3. The harder, the more of home and the less of the new house. By the rule set before (best mean of both) the gentlest, 10,000, was taken. It is the edge of what I tried; softer ones were not tried.
+- **Step 2, the chosen one:**
+
+| | soft (today) | HARD 10,000 | EVEN (twin) | HARD - soft, all 48 | HARD - soft, only 4024-4047 | HARD - EVEN, all 48 |
+|---|---|---|---|---|---|---|
+| home, 3,000 away | 11.6 | 24.4 | 19.4 | **+12.8 [4.7, 20.6]** | +14.2 [3.9, 23.8] | +4.9 [-2.4, 12.5] |
+| home, 6,000 away | 7.4 | 12.7 | 6.9 | +5.3 [-2.2, 13.0] | +15.2 [3.5, 26.9] | +5.8 [-2.1, 13.5] |
+| there, 3,000 | 57.5 | 56.7 | 57.4 | -0.8 [-7.9, 6.0] | +4.5 [-5.1, 14.0] | -0.8 [-7.0, 5.5] |
+| deaths there, first 3,000 | 7.1 | 8.2 | 8.3 | +1.1 [-0.3, 2.5] | +1.0 [-0.7, 2.5] | -0.1 [-1.2, 1.0] |
+| hunger, home again | 23.3 | 28.1 | 27.8 | **+4.9 [2.0, 7.7]** (worse) | +6.5 [2.6, 10.3] | +0.3 [-2.9, 3.6] |
+| deaths, home again | 1.0 | 1.5 | 1.4 | **+0.5 [0.1, 0.9]** (worse) | +0.5 [-0.2, 1.1] | +0.1 [-0.5, 0.6] |
+
+- **So:** he keeps about twice as much of home after 3,000 steps, at no clear price in the new house. But after 6,000 steps most of it is gone (the two halves of the Bobs disagree there), and **back at home he is hungrier, not better off**: he is stiff and gets his old rule back slowly. The exam looks better, the life does not.
+- **Is it the practice of each wire?** Not shown. The twin, who is only slower, does nearly as well. The same as in V2-3 (November).
+- **Longer away (asked by the creator):** today's Bob falls on, slower: home 75 at the start, 26 after 1,000 steps, 12 after 3,000, 7 after 6,000.
+- Guesses: home +20 (came +13), there -10 (came -1), deaths +1 (came +1.1), not clearly better than the twin (yes), soft falls further but less (yes).
