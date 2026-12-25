@@ -390,3 +390,23 @@ Folder `portable/studies/head/` (own copy of the engine; `check_head.py`: switch
 - **What is still lost for "alone, clear":** 59 of 73. Told Bobs with the head from home reach 70. In 5 of 48 Bobs the old rule does not speak in all home rooms; the rest is not explained.
 - **Guesses:** hunger home again today 27, alone 17, told 15, random 42, twins 13 and 14; came 26.6, 16.5, 15.3, 42.1, 12.3 and 11.6: right. "Just not reached": right. Bad bites 45 / 20 / 12: came 36 / 26 / 13, wrong for the first two. Exams 4, 52, 57, 58, 62: came 8, 51, 59, 57, 59: right. Home head +8 and +20: came +6 and +20: right. Clear and place head make no difference in his life: **wrong** for the cleared head in the first 200 steps.
 - A look, not a test: old Bobs, one small world, known ideas (`PRIOR_WORK.md`, "What is in his head when he comes through the door").
+
+## Look 26: does the new Bob break in other worlds? (25 Dec, 08:36 to 08:57)
+Folder `portable/studies/head/worlds_look.py`, plan and guesses a935eadc, 08:36:09, before the first life of these Bobs (one practice Bob, 1900, was run first to see that it works). Everything he got in looks 22 to 25 was set in one little world with two houses. Here the same settings, nothing changed for the new worlds. Counted a second time with separate code: the same.
+
+| | today | alone | alone, clear | random |
+|---|---|---|---|---|
+| **Snake** (24 practice Bobs, 1908-1931): apples a life, exam after 40 lives | 5.2 | 5.4 | 5.0 | 0.3 |
+| Snake: apples a life, last 10 lives of school | 4.0 | 4.0 | 3.8 | 0.4 |
+| **Button World** (the same Bobs, 15,000 steps): lives survived, % | 97 | 96 | 96 | 100 |
+| **Rule at home turned** (48 other old Bobs, 4192-4239): exam after 1,000 / 3,000 steps | -17 / 31 | 35 / 72 | 36 / 70 | - |
+| turned back: exam after 100 / 300 / 1,000 steps | -32 / -17 / -2 | 26 / 58 / 73 | 29 / 52 / 69 | - |
+| turned back: hunger, first 1,000 steps | 46.1 | 22.3 | 23.6 | - |
+
+- **He does not break there.** Snake exam: alone minus today +0.3 [-0.1, 0.7] apples, with the cleared head -0.2 [-0.7, 0.1]. Button World: -0.7 points [-2.8, 1.4] for both.
+- **But the reason in Snake is simple: he almost never uses the new parts.** Only 4 of 24 Bobs made a second rule there; the other 20 lived today's life number for number. So this says "it does no harm", not "it helps".
+- The cleared head may cost a little in Snake: in the last 10 lives of school 14 steps a life fewer than today's Bob [-36, -1], apples -0.2 [-0.5, 0.0]. This comes from the four Bobs only.
+- In Button World 19 of 24 made a second rule, some very early (from step 135). The world is too easy to show harm: random moves survive every life there (known since 22 December).
+- **When the rule at home turns, the cleared head makes no difference** (+1 [-7, 9] after 1,000 steps, -4 [-13, 5] a thousand steps after it turned back). The gain of the new Bob over today's Bob came again in 48 other Bobs: +52 [42, 61] after 1,000 turned steps, +75 [65, 86] a thousand steps after it turned back; deaths in the 3,000 turned steps 8.0 instead of 19.2.
+- **Guesses:** all right (Snake no clear difference, fewer than half make a second rule; Button World most do, not clearly worse; cleared head no difference when the rule turns). My first thought, before the practice Bob, was "a third fewer apples in Snake": that was wrong.
+- **Not looked at:** trips from one body to another. In this engine the places he knows belong to one body. No Bob here went from Snake to Button World and back.
