@@ -1,4 +1,4 @@
-"""A drawing of Bob's real brain at one moment of his life (24 Dec 2026, asked by the creator).   python draw.py 4024
+"""A drawing of Bob's real brain at one moment of his life (24 Dec 2026, asked by the creator).   python draw.py 4024, and for the website, bigger words and fewer of them: python draw.py 4024 web
 Everything in it is read from a living Bob with the fly's cells after 2,000 to 3,000 steps at home: his real wires and what his cells say at that moment. Nothing is made up and nothing is smoothed.
 What is drawn as one line: senses -> picture goes through 16 in-between numbers that only add up, so both steps are multiplied into one wire. Cells -> move is what the cell adds to the change of hunger he expects from that move
 (for one move this is one plain number per cell). His move itself comes from imagining 3 steps ahead with his scorer; that part is not drawn."""
@@ -17,6 +17,7 @@ from matplotlib.collections import LineCollection  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
 
 UP, DOWN, MID, INK, SOFT, GREEN = "#2563ae", "#e0641f", "#dcdcdc", "#191919", "#666666", "#0a8f1f"
+PAPER = "#f4eddf"
 MAP = LinearSegmentedColormap.from_list("b", [DOWN, "#f3c3a5", MID, "#a9c4e4", UP])
 
 
@@ -69,13 +70,14 @@ def check(m, want, fly):
     assert abs(err - m["err"]) < 1e-9 * max(1, abs(err))
 
 
-def draw(seed, out):
+def draw(seed, out, web=False):
     m, cells = moment(seed)
     inp, U, W, fly, toward, want = wires(m, cells)
     check(m, want, fly)
-    fig = plt.figure(figsize=(15, 11.6), dpi=170, facecolor="white")
+    paper = PAPER if web else "white"
+    fig = plt.figure(figsize=(12, 10.4) if web else (15, 11.6), dpi=130 if web else 170, facecolor=paper)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set(xlim=(-3.75, 3.75), ylim=(-2.72, 3.08))
+    ax.set(**(dict(xlim=(-3.86, 3.24), ylim=(-3.1, 2.95)) if web else dict(xlim=(-3.75, 3.75), ylim=(-2.72, 3.08))))
     ax.axis("off")
     ang = np.pi / 2 - 2 * np.pi * np.arange(24) / 24
     ring = 1.12 * np.c_[np.cos(ang), np.sin(ang)]
@@ -83,7 +85,7 @@ def draw(seed, out):
     outer = 2.02 * np.c_[np.cos(ang), np.sin(ang)]
     y = np.concatenate([2.2 - 0.56 * np.repeat(np.arange(8), 4) - 0.105 * np.tile(np.arange(4), 8), [-2.32]])
     left = np.c_[np.full(33, -2.95), y]
-    right = np.array([[2.72, 1.05], [2.72, 0.0], [2.72, -1.05]])
+    right = np.array([[2.5 if web else 2.72, k] for k in (1.05, 0.0, -1.05)])
 
     def lines(A, B, w, now, faint, bright, width, order, bend=0.0):
         """w = the wire, now = what runs through it at this moment."""
@@ -116,37 +118,57 @@ def draw(seed, out):
     ax.scatter(*left.T, s=np.where(x != 0, 95, 34), c=np.where(x[:, None] != 0, MAP((v + 1) / 2), to_rgb("#e4e4e4") + (1,)), edgecolors="white", linewidths=0.7, zorder=7)
     ax.scatter(*right.T, s=1500, c=["white" if a != m["a"] else GREEN for a in range(3)], edgecolors=INK, linewidths=1.8, zorder=7)
 
-    say = lambda x, y, t, **k: ax.text(x, y, t, **{"fontsize": 11.5, "color": INK, "va": "center", "family": "DejaVu Sans", "zorder": 9, **k})
-    things = {0: "wall", 1: "wall", 2: "food X", 3: "food Y"}
-    for r, name in enumerate(("ahead", "ahead right", "right", "behind right", "behind", "behind left", "left", "ahead left")):
-        s = x[4 * r:4 * r + 4]
-        q = int(np.argmax(s))
-        far = round(1 / s[q])
-        say(-3.05, 2.2 - 0.56 * r - 0.09, name, ha="right", fontsize=11.5)
-        say(-3.05, 2.2 - 0.56 * r - 0.25, f"{things[q]}, {far} step{'s' if far > 1 else ''} away", ha="right", fontsize=9.5, color=SOFT)
-    say(-3.05, -2.32, "his hunger", ha="right")
-    say(-3.05, -2.48, "how it just changed", ha="right", fontsize=9.5, color=SOFT)
-    say(2.72, -2.5, "Not drawn: the part that imagines\n3 steps ahead and makes the choice.", ha="center", fontsize=9.5, color=SOFT)
-    say(0, 2.88, "Bob's brain at one moment", ha="center", fontsize=21, weight="bold")
-    say(0, 2.62, f"Bob number {seed}, step {m['step'] + 1:,} of his life at home, just before he eats the good food ({'XY'[m['good']]})", ha="center", fontsize=12.5, color=SOFT)
-    say(-3.7, 2.5, "What he senses", fontsize=13, weight="bold")
-    say(2.72, 1.72, "His three moves", ha="center", fontsize=13, weight="bold")
-    pad = dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85)
-    for a, name in enumerate(("turn left and step", "step ahead", "turn right and step")):
-        say(2.72, right[a, 1] - 0.29, name, ha="center", weight="bold" if a == m["a"] else "normal", bbox=pad)
-        say(2.72, right[a, 1] - 0.45, f"he expects hunger {want[a]:+.2f}".replace("-", "\u2212"), ha="center", fontsize=10.5, color=SOFT, bbox=pad)
-    say(2.72, right[m["a"], 1] + 0.3, "he chose this", ha="center", fontsize=11.5, color=GREEN, weight="bold")
-    say(2.72, -1.82, f"What really happened: hunger {m['did']:+.3f}".replace("-", "\u2212"), ha="center", fontsize=10.5)
-    box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.88)
-    say(0, 0, "his picture of the moment\n24 cells, wired to each other", ha="center", fontsize=11.5, bbox=box)
-    say(0, -2.24, f"the fly's cells: 200, and only the strongest {int((fly > 0).sum())} speak", ha="center", fontsize=12)
-    ax.scatter([-1.52, 0.42], [-2.5, -2.5], s=80, c=[UP, DOWN], zorder=9)
-    say(-1.44, -2.5, "blue: adds (cells: above zero)", fontsize=10.5, color=SOFT)
-    say(0.5, -2.5, "orange: takes away (below zero)", fontsize=10.5, color=SOFT)
-    say(-3.7, 2.96, "Real wires, real numbers. The names\nare for us: Bob only gets the numbers.", fontsize=9.5, color=SOFT, va="top")
-    fig.savefig(out, facecolor="white")
+    say = lambda x, y, t, **k: ax.text(x, y, t, **{"fontsize": 23, "color": INK, "va": "center", "family": "Georgia", "zorder": 9, **k})
+    pad = dict(boxstyle="round,pad=0.12", fc=paper, ec="none", alpha=0.88)
+    if web:
+        seen = [int(np.argmax(x[4 * r:4 * r + 4])) for r in range(8)]
+        for r, name in enumerate(("ahead", "", "right", "", "behind", "", "left", "")):
+            food = seen[r] >= 2
+            if name:
+                say(-3.06, 2.2 - 0.56 * r - 0.16 - 0.05 * food, name + (":\nfood" if food else ""), ha="right", weight="bold" if food else "normal", color=UP if food else INK)
+        say(-3.06, -2.32, "hunger", ha="right")
+        say(-3.8, 2.68, "what he senses", weight="bold")
+        say(2.5, 1.75, "his moves", ha="center", weight="bold")
+        for a, name in enumerate(("go left", "go ahead", "go right")):
+            say(right[a, 0], right[a, 1] - 0.38, name, ha="center", weight="bold" if a == m["a"] else "normal", color=GREEN if a == m["a"] else INK, bbox=pad)
+        say(0, 0, "24 cells: his picture\nof this moment", ha="center", bbox=pad)
+        say(0, -2.34, f"200 cells wired like a fly's;\nonly the strongest {int((fly > 0).sum())} speak", ha="center")
+        ax.scatter([-1.62, 0.3], [-2.82, -2.82], s=130, c=[UP, DOWN], zorder=9)
+        say(-1.5, -2.82, "pushes up")
+        say(0.42, -2.82, "pushes down")
+    else:
+        say = lambda x, y, t, **k: ax.text(x, y, t, **{"fontsize": 11.5, "color": INK, "va": "center", "family": "DejaVu Sans", "zorder": 9, **k})
+        things = {0: "wall", 1: "wall", 2: "food X", 3: "food Y"}
+        for r, name in enumerate(("ahead", "ahead right", "right", "behind right", "behind", "behind left", "left", "ahead left")):
+            s = x[4 * r:4 * r + 4]
+            q = int(np.argmax(s))
+            far = round(1 / s[q])
+            say(-3.05, 2.2 - 0.56 * r - 0.09, name, ha="right", fontsize=11.5)
+            say(-3.05, 2.2 - 0.56 * r - 0.25, f"{things[q]}, {far} step{'s' if far > 1 else ''} away", ha="right", fontsize=9.5, color=SOFT)
+        say(-3.05, -2.32, "his hunger", ha="right")
+        say(-3.05, -2.48, "how it just changed", ha="right", fontsize=9.5, color=SOFT)
+        say(2.72, -2.5, "Not drawn: the part that imagines\n3 steps ahead and makes the choice.", ha="center", fontsize=9.5, color=SOFT)
+        say(0, 2.88, "Bob's brain at one moment", ha="center", fontsize=21, weight="bold")
+        say(0, 2.62, f"Bob number {seed}, step {m['step'] + 1:,} of his life at home, just before he eats the good food ({'XY'[m['good']]})", ha="center", fontsize=12.5, color=SOFT)
+        say(-3.7, 2.5, "What he senses", fontsize=13, weight="bold")
+        say(2.72, 1.72, "His three moves", ha="center", fontsize=13, weight="bold")
+        pad = dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85)
+        for a, name in enumerate(("turn left and step", "step ahead", "turn right and step")):
+            say(2.72, right[a, 1] - 0.29, name, ha="center", weight="bold" if a == m["a"] else "normal", bbox=pad)
+            say(2.72, right[a, 1] - 0.45, f"he expects hunger {want[a]:+.2f}".replace("-", "\u2212"), ha="center", fontsize=10.5, color=SOFT, bbox=pad)
+        say(2.72, right[m["a"], 1] + 0.3, "he chose this", ha="center", fontsize=11.5, color=GREEN, weight="bold")
+        say(2.72, -1.82, f"What really happened: hunger {m['did']:+.3f}".replace("-", "\u2212"), ha="center", fontsize=10.5)
+        box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.88)
+        say(0, 0, "his picture of the moment\n24 cells, wired to each other", ha="center", fontsize=11.5, bbox=box)
+        say(0, -2.24, f"the fly's cells: 200, and only the strongest {int((fly > 0).sum())} speak", ha="center", fontsize=12)
+        ax.scatter([-1.52, 0.42], [-2.5, -2.5], s=80, c=[UP, DOWN], zorder=9)
+        say(-1.44, -2.5, "blue: adds (cells: above zero)", fontsize=10.5, color=SOFT)
+        say(0.5, -2.5, "orange: takes away (below zero)", fontsize=10.5, color=SOFT)
+        say(-3.7, 2.96, "Real wires, real numbers. The names\nare for us: Bob only gets the numbers.", fontsize=9.5, color=SOFT, va="top")
+    fig.savefig(out, facecolor=paper)
     print("step", m["step"], "chose", m["a"], "expects", want.round(3), "really", round(m["did"], 3), "speak", int((fly > 0).sum()), "senses", np.nonzero(x)[0], "wires drawn (not zero):", {"senses-picture": inp.size, "picture-picture": U.size - 24, "picture-fly": int((W != 0).sum()), "to the moves": toward.size})
 
 
 if __name__ == "__main__":
-    draw(int(sys.argv[1]), HERE / f"bob_brain_{sys.argv[1]}.png")
+    web = "web" in sys.argv
+    draw(int(sys.argv[1]), HERE / f"bob_brain_{sys.argv[1]}{'_web' if web else ''}.png", web)

@@ -1,0 +1,66 @@
+
+Bob 4000   picture size 1.61   a speaking cell 0.48, all together 9.2
+   home to other home pictures            typical 0.85   nearest 1% 0.31   nearest one 0.21
+   new house (first 300 steps) to home    typical 1.51   nearest 1% 0.89   nearest one 1.00
+   new house (last 1,000) to home         typical 1.72   nearest 1% 1.17   nearest one 1.21
+   new house to new house                 typical 0.83   nearest 1% 0.19   nearest one 0.18
+   food next to him: new house to home     typical 1.61   nearest one 1.15; home to home typical 0.88
+   senses part  hard at 3,000 steps (10, 50, 90%)      27      36      48   one-sided > 0.5 and > 0.7: at home   1%   0%, 300 after moving   1%   0%, 3,000 after   4%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0    1658    8176   one-sided > 0.5 and > 0.7: at home  10%   4%, 300 after moving  10%   3%, 3,000 after  10%   5%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    2286    8275   one-sided > 0.5 and > 0.7: at home  11%   7%, 300 after moving   7%   3%, 3,000 after   8%   6%
+   scorer       hard at 3,000 steps (10, 50, 90%)    6239    6746    7044   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   0%   0%, 3,000 after   0%   0%
+
+Bob 4001   picture size 1.43   a speaking cell 0.45, all together 8.5
+   home to other home pictures            typical 0.86   nearest 1% 0.26   nearest one 0.19
+   new house (first 300 steps) to home    typical 1.62   nearest 1% 0.86   nearest one 0.91
+   new house (last 1,000) to home         typical 1.69   nearest 1% 1.03   nearest one 1.07
+   new house to new house                 typical 0.64   nearest 1% 0.25   nearest one 0.18
+   food next to him: new house to home     typical 1.62   nearest one 0.98; home to home typical 0.94
+   senses part  hard at 3,000 steps (10, 50, 90%)      28      38      51   one-sided > 0.5 and > 0.7: at home   2%   0%, 300 after moving   2%   0%, 3,000 after   4%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0    1936    8146   one-sided > 0.5 and > 0.7: at home  12%   5%, 300 after moving  10%   4%, 3,000 after  10%   5%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    3041    8237   one-sided > 0.5 and > 0.7: at home  13%   6%, 300 after moving  15%   6%, 3,000 after  10%   3%
+   scorer       hard at 3,000 steps (10, 50, 90%)    6117    6588    6978   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   0%   0%, 3,000 after   0%   0%
+
+Bob 4002   picture size 1.52   a speaking cell 0.44, all together 8.4
+   home to other home pictures            typical 0.73   nearest 1% 0.25   nearest one 0.19
+   new house (first 300 steps) to home    typical 1.54   nearest 1% 0.90   nearest one 0.94
+   new house (last 1,000) to home         typical 1.54   nearest 1% 0.93   nearest one 0.96
+   new house to new house                 typical 0.54   nearest 1% 0.20   nearest one 0.14
+   food next to him: new house to home     typical 1.47   nearest one 0.90; home to home typical 0.83
+   senses part  hard at 3,000 steps (10, 50, 90%)      23      32      42   one-sided > 0.5 and > 0.7: at home   1%   0%, 300 after moving   2%   0%, 3,000 after   5%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0     895    8121   one-sided > 0.5 and > 0.7: at home  14%   7%, 300 after moving  12%   5%, 3,000 after  10%   4%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    1596    8189   one-sided > 0.5 and > 0.7: at home  11%   4%, 300 after moving  12%   3%, 3,000 after  10%   5%
+   scorer       hard at 3,000 steps (10, 50, 90%)    5253    6082    6899   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   0%   0%, 3,000 after   0%   0%
+
+Bob 4003   picture size 1.31   a speaking cell 0.32, all together 6.1
+   home to other home pictures            typical 0.88   nearest 1% 0.33   nearest one 0.22
+   new house (first 300 steps) to home    typical 1.49   nearest 1% 0.81   nearest one 0.85
+   new house (last 1,000) to home         typical 1.84   nearest 1% 1.07   nearest one 1.23
+   new house to new house                 typical 0.88   nearest 1% 0.25   nearest one 0.18
+   food next to him: new house to home     typical 1.74   nearest one 1.21; home to home typical 0.91
+   senses part  hard at 3,000 steps (10, 50, 90%)      25      35      46   one-sided > 0.5 and > 0.7: at home   1%   0%, 300 after moving   2%   0%, 3,000 after   4%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0    3202    8104   one-sided > 0.5 and > 0.7: at home  10%   5%, 300 after moving   9%   4%, 3,000 after   9%   4%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    4526    8275   one-sided > 0.5 and > 0.7: at home   7%   5%, 300 after moving  12%   5%, 3,000 after   8%   4%
+   scorer       hard at 3,000 steps (10, 50, 90%)    4937    5632    6273   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   0%   0%, 3,000 after   0%   0%
+
+Bob 4004   picture size 1.19   a speaking cell 0.28, all together 5.4
+   home to other home pictures            typical 0.85   nearest 1% 0.29   nearest one 0.21
+   new house (first 300 steps) to home    typical 1.48   nearest 1% 0.89   nearest one 0.87
+   new house (last 1,000) to home         typical 1.94   nearest 1% 1.18   nearest one 1.39
+   new house to new house                 typical 0.93   nearest 1% 0.32   nearest one 0.21
+   food next to him: new house to home     typical 1.83   nearest one 1.20; home to home typical 0.97
+   senses part  hard at 3,000 steps (10, 50, 90%)      22      35      47   one-sided > 0.5 and > 0.7: at home   2%   0%, 300 after moving   2%   0%, 3,000 after   3%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0    3199    8125   one-sided > 0.5 and > 0.7: at home   8%   3%, 300 after moving   7%   2%, 3,000 after   7%   3%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    4285    8240   one-sided > 0.5 and > 0.7: at home   9%   5%, 300 after moving   6%   3%, 3,000 after   8%   4%
+   scorer       hard at 3,000 steps (10, 50, 90%)    5650    6195    6591   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   0%   0%, 3,000 after   0%   0%
+
+Bob 4005   picture size 1.29   a speaking cell 0.28, all together 5.4
+   home to other home pictures            typical 0.89   nearest 1% 0.30   nearest one 0.24
+   new house (first 300 steps) to home    typical 1.75   nearest 1% 1.04   nearest one 1.15
+   new house (last 1,000) to home         typical 1.68   nearest 1% 1.03   nearest one 1.12
+   new house to new house                 typical 0.63   nearest 1% 0.25   nearest one 0.20
+   food next to him: new house to home     typical 1.71   nearest one 1.08; home to home typical 1.08
+   senses part  hard at 3,000 steps (10, 50, 90%)      26      35      46   one-sided > 0.5 and > 0.7: at home   1%   0%, 300 after moving   1%   0%, 3,000 after   5%   0%
+   predictor    hard at 3,000 steps (10, 50, 90%)       0    2791    8108   one-sided > 0.5 and > 0.7: at home  10%   4%, 300 after moving  10%   3%, 3,000 after  10%   5%
+   need head    hard at 3,000 steps (10, 50, 90%)       0    3575    8326   one-sided > 0.5 and > 0.7: at home   8%   3%, 300 after moving   9%   5%, 3,000 after  10%   6%
+   scorer       hard at 3,000 steps (10, 50, 90%)    5691    6436    7067   one-sided > 0.5 and > 0.7: at home   0%   0%, 300 after moving   1%   0%, 3,000 after   0%   0%

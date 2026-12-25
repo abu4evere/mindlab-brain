@@ -1,0 +1,25 @@
+
+ {'K': 400, 'spare': True, 'radius': 0.9, 'big': 4}
+   stays                spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   0.0   0.8   2.8   Bob by Bob [2 3 1 5]
+   moves                spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   8.5  13.5  21.8   Bob by Bob [30 23 14 20]
+   rule turned at home  spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   0.5   2.0   6.5   Bob by Bob [ 4  4  4 14]
+
+ {'K': 400, 'spare': True, 'radius': 0.7, 'big': 4}
+   stays                spare cells awake after growing up  24.5   more after 100 / 300 / 1,000 steps   0.5   2.2   8.5   Bob by Bob [10  6  9  9]
+   moves                spare cells awake after growing up  24.5   more after 100 / 300 / 1,000 steps   6.2  16.8  32.8   Bob by Bob [28 30 28 45]
+   rule turned at home  spare cells awake after growing up  24.5   more after 100 / 300 / 1,000 steps   2.5   6.0  13.0   Bob by Bob [14 13 11 14]
+
+ {'K': 400, 'spare': True, 'radius': 0.9, 'big': 8}
+   stays                spare cells awake after growing up   2.8   more after 100 / 300 / 1,000 steps   0.0   0.2   1.0   Bob by Bob [0 0 4 0]
+   moves                spare cells awake after growing up   2.8   more after 100 / 300 / 1,000 steps   2.2   3.2   5.0   Bob by Bob [2 4 5 9]
+   rule turned at home  spare cells awake after growing up   2.8   more after 100 / 300 / 1,000 steps   0.0   2.0   4.0   Bob by Bob [5 2 6 3]
+
+ {'K': 2000, 'spare': True, 'radius': 0.9, 'big': 4}
+   stays                spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   0.5   1.5   4.0   Bob by Bob [0 4 4 8]
+   moves                spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   4.2  10.2  17.5   Bob by Bob [20 12 18 20]
+   rule turned at home  spare cells awake after growing up  11.8   more after 100 / 300 / 1,000 steps   2.5   4.0   9.2   Bob by Bob [ 7  9  5 16]
+
+ {'K': 2000, 'spare': True, 'radius': 0.9, 'big': 2}
+   stays                spare cells awake after growing up  27.0   more after 100 / 300 / 1,000 steps   1.0   2.2   8.0   Bob by Bob [ 9  5  5 13]
+   moves                spare cells awake after growing up  27.0   more after 100 / 300 / 1,000 steps  10.2  21.5  38.2   Bob by Bob [49 27 32 45]
+   rule turned at home  spare cells awake after growing up  27.0   more after 100 / 300 / 1,000 steps   0.8   1.5   7.0   Bob by Bob [ 8  3  4 13]

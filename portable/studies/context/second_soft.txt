@@ -1,0 +1,25 @@
+
+ {'K': 400, 'soften': True, 'mem': 100, 'line': 0.5}
+   stays                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  103%   0%   110%   1%   134%   1%   need head  103%   0%   111%   1%   134%   0%
+   moves                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  103%   3%   110%   2%   130%   1%   need head  103%   3%   109%   0%   130%   2%
+   rule turned at home  hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   1%   110%   1%   134%   1%   need head  104%   2%   110%   2%   134%   1%
+
+ {'K': 400, 'soften': True, 'mem': 30, 'line': 0.5}
+   stays                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   4%   107%   3%   106%   3%   need head  104%   3%   105%   1%   106%   0%
+   moves                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor   92%   5%    77%   5%    77%   4%   need head   88%   6%    74%   6%    78%   2%
+   rule turned at home  hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   3%   105%   3%   103%   3%   need head   93%   9%    73%   6%    87%   3%
+
+ {'K': 400, 'soften': True, 'mem': 100, 'line': 0.3}
+   stays                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   5%   110%   4%   132%   4%   need head  104%   4%   111%   2%   131%   3%
+   moves                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  103%  11%   100%   6%   100%   4%   need head  103%  10%   100%   4%   111%   2%
+   rule turned at home  hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   6%   110%   5%   118%   5%   need head  103%   6%   102%   8%   106%   6%
+
+ {'K': 400, 'soften': True, 'mem': 300, 'line': 0.3}
+   stays                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   2%   111%   4%   134%   2%   need head  104%   2%   110%   2%   134%   2%
+   moves                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   9%   110%   9%   130%   3%   need head  104%  10%   110%   9%   131%   4%
+   rule turned at home  hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   3%   110%   4%   134%   4%   need head  104%   6%   110%   8%   130%   6%
+
+ {'K': 2000, 'soften': True, 'mem': 100, 'line': 0.3}
+   stays                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   2%   110%   4%   133%   2%   need head  104%   1%   110%   3%   134%   1%
+   moves                hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  103%   8%   102%   4%   108%   4%   need head  102%   9%   104%   5%   109%   8%
+   rule turned at home  hardness left in the harder half of the wires, and share one-sided, after 100 / 300 / 1,000 steps:   predictor  104%   3%   110%   4%   130%   3%   need head  104%   2%   107%   4%   103%   4%
