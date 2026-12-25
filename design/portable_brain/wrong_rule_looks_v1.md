@@ -316,3 +316,42 @@ Folder `portable/studies/glance/` (own copy of the engine; `check_glance.py`: sw
 - **And for coming home SEPARATE is the better one now:** after 3,000 steps away +12 [4, 20] over REVISE, both with the glance (after 6,000 +10 [-1, 21], not clear).
 - **Guesses:** glance at home +30 after 3,000 and +28 after 6,000: came +34 / +31 for SEPARATE, +22 / +21 for REVISE; right. "So 35 to 40": 36 and 26; right once. New house no difference: right for the exams, a little worse in hunger. TURNED no difference: right. Look 22 again: both right. Told, still +12 at home: right (+12.6). "The new house 5 lower": wrong, it was not lower.
 - A look, not a test: old Bobs, one small world. Known ideas (`PRIOR_WORK.md`).
+
+## Look 24: a fairer bar for old rules, and senses that settle (25 Dec, 06:06 to 07:19; my repair of look 23)
+Folder `portable/studies/settle/` (own copy of the engine; `check_settle.py`: switched off = look 23's lives, number for number; all ok). Plan, settings and guesses: 0b02dbcb, 06:06, before the first exam. **48 other old Bobs, 4096-4143,** who were in none of looks 21 to 23. All numbers were counted a second time with separate code and agree. SEPARATE + glance is the ground for everything here.
+**What is changed.**
+1. **"Fair": a fairer bar.** The records showed why 15 Bobs of look 23 left a good old rule in the drawer: the first bites after moving still count as "at home", so the good rule got a bad record there. Now he judges by the last 20 bites in a place (before: 5), and if he does not know how the rule in use does there, 3 right of 5 are enough (before: 4 of 5). Set on the Bobs of look 23 (home after 6,000 away: 27 before, 45 after), who are not used here.
+2. **"Settle": his senses settle.** They learn until he makes his first own second rule, then they stay as they are. Nobody tells him when.
+3. In every exam room he begins with the records of that day. (In looks 22 and 23 trust lost in one exam room stayed lost in the next ones; that touched only the copy that sits the exam.)
+
+| MOVES | today | glance (look 23) | fair | fair + settle | told | told + settle |
+|---|---|---|---|---|---|---|
+| new house, after 1,000 | 23 | 31 | 38 | 26 | 42 | 41 |
+| new house, after 6,000 | 68 | 71 | 77 | 77 | 79 | 79 |
+| home, before he moved | 74 | 72 | 72 | 74 | 74 | 74 |
+| home, after 1,000 away | 33 | 34 | 53 | 58 | 56 | 66 |
+| home, after 3,000 away | 13 | 25 | 50 | 53 | 48 | 63 |
+| **home, after 6,000 away** | 4 | 20 | **44** | **49** | 47 | 63 |
+| old rule spoke at home, % of rooms (6,000 away) | - | 65 | 92 | 94 | 100 | 100 |
+| hunger, first 1,000 steps home again (random 42.5) | 27.0 | 21.6 | 20.7 | **18.5** | 18.4 | 14.5 |
+| deaths, the same (random 4.3) | 1.4 | 0.7 | 0.7 | **0.5** | 0.4 | 0.1 |
+
+- **On his own he now keeps about two thirds of home** after 6,000 steps away: 49 [42, 56] of 74, today's Bob 4 [-3, 11]; the difference is **+45 [36, 54]**. That is as good as a Bob whom we tell which rule holds (+2 [-4, 9] over "told").
+- **Most of it comes from the fairer bar:** +24 [13, 35] over look 23's Bob. The first leak is nearly closed: 4 of 48 Bobs still leave the old rule in the drawer now and then (before: 21 of these 48).
+- **Settled senses help clearly when we tell him** (+16 [12, 21]), **and not clearly when he decides himself** (+5 [-3, 13]). On the STRANGE road just clear: +8 [0, 15].
+- **A price for settling, once:** in the new house after 1,000 steps 12 [2, 21] lower than without; after 3,000 steps gone.
+
+| STRANGE (two foods he has never seen) | today | glance | fair | fair + settle | told | told + settle |
+|---|---|---|---|---|---|---|
+| strange house, after 1,000 | 49 | 46 | 45 | 48 | 49 | 51 |
+| strange house, after 3,000 | 70 | 67 | 68 | 71 | 75 | 76 |
+| strange house, after 6,000 | 75 | 73 | 77 | 79 | 77 | 81 |
+| home, before he moved | 76 | 77 | 78 | 78 | 76 | 76 |
+| **home, after 6,000 away** | 43 | 50 | 53 | **61** | 54 | 62 |
+
+- **Settled senses did not stop him from learning strange foods.** Settle against without: +3 [-4, 9], +3 [-2, 8], +3 [-2, 7]. I expected a price of about 10 and was wrong. What his senses learned at home was good enough for two new looks. A limit: the new foods are new numbers on the same rays, not a new kind of world.
+- **Strange foods hurt home much less than the other rule on the same foods** (today's Bob 43 against 4). It is the opposite answer to the same picture that wipes home out, not new things as such.
+- **TURNED:** the old picture holds. After 1,000 turned steps 33 / 35 (fair / fair + settle) against -8 today; turned back after 1,000 steps 66 / 73 against 2. In the first 100 to 300 steps after it turns back he is still far behind a told Bob (-37 [-53, -22] and -21 [-33, -10]): he needs time to notice. Deaths in the 3,000 turned steps 8.3 / 7.6, today 16.9, random 13.6.
+- **What is still lost (looked at afterwards, not planned):** 36 of the 48 Bobs settled only after moving and took the old rule out in at least 95% of the home rooms. They too have 50 at home where the told Bob has 62. So neither the bar nor the senses explain the rest. The next suspect is **the old rule itself: it goes on changing while he is away.** Every step he relives 16 old moments, and each one teaches the rule it belongs to. And in the steps between moving and noticing (middle 66) the old rule is still in use and learns from the new house; only when he notices are those moments handed to the new rule. How much each of the two costs was not measured in this look.
+- **Guesses:** home after 6,000: today 3, glance 25, fair 42, fair + settle 54, told 51, told + settle 64; came 4, 20, 44, 49, 47, 63: right. Fair above glance: right. Settle adds to fair: not shown (+5, not clear). Below told + settle: right. New house all alike after 6,000: no, today's Bob is lower (68 against 77). Settled senses about 10 lower in the strange house: **wrong**. Home on the STRANGE road for today's Bob 25: wrong, 43. TURNED, fair like glance: right. Settle no difference there: right but for one (+7 [1, 14] after 1,000 steps back).
+- A look, not a test: old Bobs, one small world, known ideas (`PRIOR_WORK.md`, "Senses that settle").
