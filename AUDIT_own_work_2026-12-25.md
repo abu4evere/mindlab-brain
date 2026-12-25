@@ -44,6 +44,21 @@ The first run of this part stopped at the last two lives because of a mistake in
 
 **C. The standing tests of the brain** (168, among them: the core never loads a world; a Bob who does not learn does not change): all passed (12:08).
 
+**D. The gaps, filled the same afternoon** (12:36 to 12:41, `portable/studies/own_work/gaps.py`, what counts as given written before the first run: a5992277; counted a second time with separate code, the same)
+- *Smell and hearing:* 26 lives, two of every way, lived again with a walled-off brain: **all 26 the same, every number.**
+- *Snake on trial*, 24 practice Bobs, apples a life in the exam:
+
+| | today's Bob | the newest Bob |
+|---|---|---|
+| as he is, after 40 lives of school | 5.2 [3.7, 6.7] | 5.0 [3.6, 6.5] |
+| his 24 senses and 3 moves shuffled by dice | 4.6 [3.2, 6.2] | 4.6 [3.1, 6.3] |
+| **lying hunger** (an apple feels good or bad by dice, a crash feels like nothing) | 0.2 [0.1, 0.3] | 0.2 [0.1, 0.3] |
+| newborn | 0.2 [0.2, 0.3] | the same |
+| random moves | 0.3 [0.3, 0.4] | |
+
+  With a lying hunger he eats as little as on the day he was born, and less than random moves. So in Snake too all he can do comes from his own hunger. Shuffled minus normal is -0.6 [-2.4, 1.1]: not clearly worse, but 24 Bobs differ so much in Snake that a loss of up to 2 apples could hide in it.
+- *Button World:* no trial possible. Random presses survive every life there, so no score can tell who learned; and the buttons are dealt anew in every life.
+
 ## 4. What this means
 - **Not scripted.** What he knows (which food is good, in which place, what his senses and moves mean) comes from his own hunger and his own life. Without them the score is 0.
 - **Not everything is his.** The part that notices "this rule fails", makes a second rule and picks a rule by the look of the place was written by us, with numbers set by us. The two Bobs differ in nothing else, so without this part the newest Bob would have 1 and not 50 after 20,000 steps away. The content of the rules is his; keeping them apart is ours. In a brain made by evolution such a part would be inborn, but Bob did not grow it.
@@ -52,4 +67,4 @@ The first run of this part stopped at the last two lives because of a mistake in
 - His eyes do some of the work: they hand him X and Y on separate wires.
 - The old worm Bob had real help (scripted parent, reflexes that knew the food). His results do not count as Bob's own; Paper 1 names this as a limit, the website tells it.
 
-**Not covered:** the trials of part A were done in the two-houses world only, not in Snake or Button World. The big forgetting test on Azure was not looked at; it is still running.
+**Not covered:** Button World (see D). The big forgetting test on Azure is checked on its own when it ends.

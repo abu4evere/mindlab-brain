@@ -12,7 +12,7 @@ B SNAKE ON TRIAL, the 24 practice Bobs of look 26 (1908-1931), the newest Bob an
   A lying Bob still has his curiosity in school, and what it taught his scorer stays in the exam. So if he is above both, the next question is whether that is curiosity (his own) or a gift; then it is open, not clean.
   A newborn is not random: his untaught wires can like one move best and he then walks in a circle. So newborn against random says nothing about gifts by itself; it is only shown.
 C BUTTON WORLD: no trial possible, and that is said here and not hidden. Random presses survive every life there, so no score can tell a Bob who learned from one who did not; and the buttons are dealt anew in every life, so his wires are mixed anyway.
-GUESSES (12:45): A all the same. B newborn 0.4, lying hunger 0.6 (above random 0.3 with 40%, above both with 25%), mixed wires as good as straight (5, not clear)."""
+GUESSES (12:36): A all the same. B newborn 0.4, lying hunger 0.6 (above random 0.3 with 40%, above both with 25%), mixed wires as good as straight (5, not clear)."""
 import importlib
 import json
 import sys
