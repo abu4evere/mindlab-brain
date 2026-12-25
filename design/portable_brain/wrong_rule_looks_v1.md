@@ -250,3 +250,42 @@ All 48 (half of them chose the strength): mean of the three SOFTENS - soft +6.0 
 - **The creator's question stays open.** Neither rule tells the two cases apart. When he moves, the wires of the creator's rule go soft (need head 106% to 78%, seen before the exams), nearly as when the rule is turned (87%): for a wire both look like "I was wrong".
 - **Guesses:** GROWS home +20 (came +10, on all 48 +5: wrong), new house -5 (came -0), turned rule after 1,000 -10 (came -9), after 3,000 -3 (came -14: wrong). SOFTENS home +8 (came +10), new house 0 (came +5, not clear), turned rule 0 (came -5 and +6, not clear). GROWS keeps more of home than SOFTENS, 75%: wrong after 3,000 steps (20 and 21), right after 6,000. SOFTENS better when the rule is turned, 65%: right after 3,000. Spare cells help in the new house, 70%: wrong.
 - A look, not a test: old Bobs, no rule for pass or fail, many exams side by side. Both rules are known ideas (see `PRIOR_WORK.md`).
+
+## Look 22: when his rule fails, revise it, or learn a separate one? (25 Dec, 03:25 to 03:53; the creator's way beside mine)
+The creator: "Keep the old rule, but reduce confidence in using it here. One bad outcome is evidence, not proof. Repeated experience should tell Bob whether to revise the rule or learn a separate one." And when to revise: "when the old rule repeatedly fails even under conditions where it previously worked".
+Folder `portable/studies/keep_rule/` (own copy of the engine; `check_keep.py`: everything switched off = the lives of looks 12 and 21, a second rule that is an exact copy = today's Bob, all ok). Settings were set on Bobs 4000-4005 without an exam. Plan and guesses: 3e97d66d. (The run was started 15 seconds before that commit went through, because a command had to be repeated; the first exam file is from after it, the committed files are the ones that ran, and nothing was read.)
+**What is new in him.** A *rule* = his predictor, need head and scorer. He can have several; the senses part is shared. He sorts what he sees into places by himself. At every bite each rule says what it had expected; "right" = his need went the way it said. Wrong bites add doubt, right bites take it away. When the doubt is full (4; 2 in a place where this rule never held), he acts:
+- **REVISE (the creator's way):** where the rule had held before, he changes the rule itself and its old days are not relived any more; where it had not, he learns a separate one.
+- **SEPARATE (mine):** never change the old one, always learn a separate one beside it.
+- In both the new rule starts as a copy of the old. If another rule he has fits, he takes that one. Nobody tells him that he moved or that a rule changed.
+- Marks: **told** (we tell him which of two rules holds) and random moves.
+
+**48 old Bobs (4000-4047), fly's cells. Exams: 100 = always the good food first, -100 = always the bad.**
+
+| MOVES (other walls, other rule; then home again) | today | REVISE | SEPARATE | told |
+|---|---|---|---|---|
+| new house, after 1,000 | 25 | 37 | 37 | 39 |
+| new house, after 3,000 | 57 | 65 | 64 | 70 |
+| **home, after 3,000 away** | 12 | 5 | 6 | **53** |
+| **home, after 6,000 away** | 7 | 0 | 4 | **50** |
+| home, when he has lived there again for 1,000 | 52 | 69 | 71 | 69 |
+
+| TURNED (his own walls, the rule turned; then turned back) | today | REVISE | SEPARATE | told |
+|---|---|---|---|---|
+| after 300 | -54 | **-3** | -22 | -22 |
+| after 1,000 | -12 | **48** | 35 | 33 |
+| after 3,000 | 38 | 70 | 69 | 72 |
+| hunger, first 1,000 (random 41.7) | 53.1 | **40.8** | 46.7 | 47.8 |
+| deaths, 3,000 steps (random 13.6) | 16.8 | **5.7** | 7.6 | 7.5 |
+| turned back, after 300 | -28 | 12 | **66** | 70 |
+| turned back, after 1,000 | 0 | 44 | **73** | 72 |
+| hunger, 1,000 steps after it turned back (random 40.1) | 44.3 | 39.2 | **22.5** | 16.6 |
+| deaths, the same (random 4.0) | 6.6 | 4.1 | **1.6** | 0.5 |
+
+- **When a rule changes in his own house, both ways are far better than today's Bob,** in the exams and in how he lives: turned rule after 1,000 steps +60 [53, 67] and +47 [38, 55], deaths -11.1 [-12.5, -9.7] and -9.2 [-10.6, -7.9]. This is the largest gain of all these looks. He found out by himself, from his own hunger, in the middle after 64 steps.
+- **The creator's way is better when the change stays, mine when it comes back.** SEPARATE - REVISE: turned, after 300 steps -19 [-29, -10], after 1,000 -13 [-21, -6], after 3,000 no difference; deaths +1.9 [0.6, 3.0]. Turned back, after 300 steps **+54 [46, 63]**, hunger -16.6 [-21.2, -12.0], deaths -2.5 [-3.3, -1.7]. The second difference is the bigger one, because a rule that was revised is gone and must be learned anew.
+- **When he moves, the way does not matter, and home is still lost in the exam** (4 and 0 against today's 7). Told he has 50, so the old rule is still in him. He does not take it out in time. Two reasons, seen in his notes: (1) he needs 3 to 9 steps to see that he is at home, and the first bite, the only one that counts in the exam, often comes earlier; (2) about a third of the Bobs do not take it out by the look of the place at all but only when their new rule fails at home, most likely because they had stopped trusting the old rule *everywhere* after it failed in the new house. That second one would be a fault in how I built it (look 23 changes it).
+- After 1,000 steps at home he is better than today's Bob (+16 and +18), but he is not clearly less hungry in those steps (+0.4 and -2.0).
+- **And told is not perfect either:** 75 before he moved, 50 after 6,000 steps away, with the old rule laid aside and its old days relived. So about 25 points go another way, probably through the senses part, which all rules share (not looked at).
+- **Guesses** (REVISE / SEPARATE minus today): home after 3,000 away +30 / +35, came -6 / -5: **wrong**. After 6,000 +30 / +33, came -8 / -3: **wrong**. New house +10 / +10, came +8 / +7. Turned after 1,000 +45 / +35, came +60 / +47; after 3,000 +30 / +25, came +32 / +32. Turned back after 300 +10 / +45, came +40 / +94; after 1,000 +15 / +25, came +44 / +73. SEPARATE better when turned back (85%): right. REVISE better when it stays turned, after 3,000 (60%): no difference then, but right earlier. Alike when he moves (70%): right. Less hunger while turned (80%): right; when home again (75%): wrong.
+- A look, not a test: old Bobs, one small world, settings chosen by me. Many rules and picking one by how well it fits are known ideas (`PRIOR_WORK.md`).
