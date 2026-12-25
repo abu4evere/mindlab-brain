@@ -410,3 +410,39 @@ Folder `portable/studies/head/worlds_look.py`, plan and guesses a935eadc, 08:36:
 - **When the rule at home turns, the cleared head makes no difference** (+1 [-7, 9] after 1,000 steps, -4 [-13, 5] a thousand steps after it turned back). The gain of the new Bob over today's Bob came again in 48 other Bobs: +52 [42, 61] after 1,000 turned steps, +75 [65, 86] a thousand steps after it turned back; deaths in the 3,000 turned steps 8.0 instead of 19.2.
 - **Guesses:** all right (Snake no clear difference, fewer than half make a second rule; Button World most do, not clearly worse; cleared head no difference when the rule turns). My first thought, before the practice Bob, was "a third fewer apples in Snake": that was wrong.
 - **Not looked at:** trips from one body to another. In this engine the places he knows belong to one body. No Bob here went from Snake to Button World and back.
+
+## Look 28: a very long time away (25 Dec, 09:10 to 09:41)
+Folder `portable/studies/head/long_look.py`, plan and guesses 59c0df5e, 09:10:56, before the first life. 48 other old Bobs, 4240-4287 (in none of looks 21 to 27). 3,000 steps at home, **20,000** in the other house (look 25: 6,000), 1,000 at home again. Counted a second time with separate code: the same.
+
+| | today | alone, clear | his twin, who never left | random |
+|---|---|---|---|---|
+| exam at home, before he moved | 80 | 80 | 80 | - |
+| 2,000 away | 23 | 61 | 79 | - |
+| 6,000 away | 12 | 57 | 79 | - |
+| 12,000 away | 3 | 54 | 86 | - |
+| **20,000 away** | **1 [-4, 7]** | **50 [42, 57]** | 86 | - |
+| exam in the other house, after 20,000 | 80 | 85 | - | - |
+| hunger, last 1,000 steps before he moved | 15.9 | 16.1 | 16.1 | 40.9 |
+| **hunger, first 1,000 steps home again** | 31.4 | **17.8** | 10.9 | 40.0 |
+| bad bites, %, first 200 steps home again | 41 | 23 | 11 | 50 |
+| deaths, first 1,000 steps home again | 1.8 | 0.4 | 0.1 | 4.2 |
+
+- **He does not stop forgetting, he forgets slowly.** From 6,000 to 20,000 steps away he loses 7 more points (-6.7 [-11.6, -1.8]). In look 25 it had looked flat from 1,000 to 6,000; that was too short to see it.
+- **Still, after 20,000 steps he has 50 of 80 and today's Bob nothing** (+49 [39, 58]). His memory holds 5,000 moments, so he was away four memories long.
+- **In his life** he comes home about as well fed as he left (+1.7 [-0.6, 4.1]); today's Bob is twice as hungry as before (+15.5 [12.9, 18.0]). His twin is better by far (10.9): staying pays.
+- He is no worse in the new house for keeping home: 85 against 80 (+5.5 [0.5, 10.1]).
+- **Where it sinks (looked at afterwards):** in 43 of 48 Bobs the home rule speaks in 95% or more of the home rooms at all four times. In them it sinks too: 67, 62, 59, 56. So he picks the right rule, and the rule itself gets worse. The other five Bobs have lost home from the start (12 or less).
+- **Guesses:** exam today 20 / 6 / 0 / 0 (came 23 / 12 / 3 / 1), alone 60 / 58 / 56 / 55 (61 / 57 / 54 / 50): near. Loses less than 10 points from 6,000 on: right. "The interval holds 0" (55%): **wrong**, the loss is clear. Hunger 30, 16, 11, 42 (31.4, 17.8, 10.9, 40.0): right.
+
+**Look 28b: is it because old days run out? (09:42 to 09:51, `long_rest_look.py`, plan 89437959, the same 48 Bobs; added after look 28 was read.)** My idea: he goes on reliving old days, they teach the home rule, and the longer he is away the fewer are left. So here the home rule rests while he does not use it.
+
+| exam at home | before | 2,000 away | 6,000 | 12,000 | 20,000 | sinks from 6,000 to 20,000 |
+|---|---|---|---|---|---|---|
+| alone, clear | 80 | 61 | 57 | 54 | 50 | -6.7 [-11.6, -1.8] |
+| the same, home rule rests | 81 | 57 | 57 | 54 | 53 | -4.2 [-7.6, -0.9] |
+
+- **My idea is not shown.** Resting gives +2.6 [-4.6, 10.0] after 20,000 steps, and he still sinks. The two sinkings do not clearly differ (+2.5 [-2.7, 7.9]). His life at home again is the same (hunger -1.1 [-3.7, 1.3]).
+- **What the table does show: most of the loss comes at once.** 80 before, about 57 to 61 after 2,000 steps, also when nothing may touch the home rule later. The slow sinking is the small part.
+- **Next suspect, not measured:** the steps between moving and noticing. In them the home rule is still in use and learns from the new house; the moments are handed over when he notices, but what they did to the rule is not undone.
+- **Guesses:** 58 / 58 with rest (came 57 / 53), "+8 and clearly above 0" (50%): **wrong**. "No longer sinks" (60%): **wrong**.
+- Looks, not tests: old Bobs, one small world, known ideas.
