@@ -445,6 +445,39 @@ Folder `portable/studies/head/long_look.py`, plan and guesses 59c0df5e, 09:10:56
 
 - **My idea is not shown.** Resting gives +2.6 [-4.6, 10.0] after 20,000 steps, and he still sinks. The two sinkings do not clearly differ (+2.5 [-2.7, 7.9]). His life at home again is the same (hunger -1.1 [-3.7, 1.3]).
 - **What the table does show: most of the loss comes at once.** 80 before, about 57 to 61 after 2,000 steps, also when nothing may touch the home rule later. The slow sinking is the small part.
+- **Correction (25 Dec, 12:21, look 29b below): "most of the loss comes at once" is partly our exam.** Before he moves he takes it with a head full of home, later with an emptied one. With an empty head he has 74 at the door, not 80.
 - **Next suspect, not measured:** the steps between moving and noticing. In them the home rule is still in use and learns from the new house; the moments are handed over when he notices, but what they did to the rule is not undone.
 - **Guesses:** 58 / 58 with rest (came 57 / 53), "+8 and clearly above 0" (50%): **wrong**. "No longer sinks" (60%): **wrong**.
 - Looks, not tests: old Bobs, one small world, known ideas.
+
+## Look 29: is home spoiled before he notices? (25 Dec, 12:04 to 12:16)
+Folder `portable/studies/before_notice/`, plan, rule and guesses 940125f6, before the first life. **48 NEW Bobs, 4288-4335**, used nowhere before; the creator's yes of 25 Dec, after the check that nothing is given (`AUDIT_own_work_2026-12-25.md`). 3,000 steps at home, 2,000 in the other house, 1,000 at home again. "Put back" is help from outside: in the moment he notices, WE put the wires of his home rule back as they were at the door. Counted a second time with separate code: the same.
+
+| exam at home | before | 2,000 away | against "as he is" |
+|---|---|---|---|
+| as he is | 78 [74, 81] | 58 [50, 65] | |
+| **home rule put back** | the same | **55 [46, 62]** | **-3.3 [-8.8, 1.6]** |
+| home rule and senses put back | the same | 61 [52, 68] | +2.8 [-3.3, 8.9] |
+| his twin, who never left | the same | 81 [78, 84] | +22.9 [14.8, 32.2] |
+
+- **The rule says: NOT SHOWN.** Putting the home rule back gives nothing back. My suspect was wrong, at least as the thing that decides how he stands after 2,000 steps.
+- He notices after 74 steps (the middle Bob; a quarter before 33, a quarter after 164, the last 1,164); one never did. When he notices, the exam is already down by 13.9 [8.8, 19.1]; after that 4.0 more [-3.1, 12.1], not clear. Bobs who notice late do not lose more (rank correlation -0.01).
+- In his life at home again nothing differs: hunger 16.4 as he is, 17.1 and 17.2 with help, twin 13.1, random 39.4.
+- **Guesses:** notices after 75 steps, 1 to 4 never: right. Before 80, noticed 62, 2,000 away 61: near (78, 63, 58). Home rule put back 70 (came 55), with senses 74 (61), home rule of the door 75 in both exams (64 and 65): **wrong**. I had given YES 50%.
+
+## Look 29b: what does he lose at once? (25 Dec, 12:18 to 12:21)
+Written after look 29 was read, because one thing in it did not fit: with the rule, the senses and the head of the door all lent to him, he still did not reach his exam of the door. The reason is ours. When he sees home, the home rule takes over and **our own look 25 empties his head in that moment**; the exam before he moved was taken with a head full of home. The two were never the same exam. `left_look.py`, plan e719068c, on the 48 old Bobs of look 28 (same lives, checked), 46 of whom noticed. Counted a second time with separate code: the same.
+
+| exam at home, 46 old Bobs | at the door | when he noticed | 2,000 away |
+|---|---|---|---|
+| as he is | 80 [78, 83] | 63 [57, 68] | 63 [55, 70] |
+| with an empty head | 74 [70, 77] | - | - |
+| his own wires, but begun with home rule and head of the door | the same as the door | 71 [67, 76] | 74 [68, 79] |
+| wires, home rule and head of the door | the same as the door | 80 | 79 |
+
+- **The control holds:** with everything of the door given back, the exam is the one at the door, room by room, in 46 of 46 (noticed) and 44 of 46 (2,000 away). So no part of him was missed.
+- **Of the 17.5 points he loses in 2,000 steps, the wires (what he knows) cost 6.5 [1.6, 11.9]. The other 11.0 [4.3, 17.6] are how he begins:** with an empty head and not yet with the home rule. The empty head alone costs 6.7 [2.7, 10.9] at the door, before anything is forgotten.
+- **The harm to the wires is there when he notices (9.1 [4.0, 14.2]) and does not grow in the next 2,000 steps** (-2.6, 95% interval -9 to 4). That speaks for my old suspect, and look 29 speaks against it: putting the wires back did not leave him better off after 2,000 steps. I cannot join the two yet.
+- **So the numbers before this one must be read with care:** for the newest Bob, 80 "before" and 61 / 57 / 54 / 50 "after" are not the same exam; the fair "before" is about 74. Today's Bob is not touched by this (his head is never emptied).
+- **Guesses:** door 80 and empty head 73: right (80, 74). Everything given back is the door in 40 or more: right. Wires cost 3 when he notices, not clear: **wrong** (9, clear). 8 after 2,000, clear: right (6.5).
+- Look 29 had new Bobs and a rule; 29b is a look on old Bobs, made after the result was seen. Both in one small world.
