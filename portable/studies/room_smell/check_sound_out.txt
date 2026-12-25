@@ -1,0 +1,5 @@
+ok   1 in 5: the tone comes when it should [(0, np.float64(0.0), np.float64(1.5)), (5, np.float64(0.0), np.float64(1.5))]
+ok   1 in 20: the tone comes when it should [(0, np.float64(0.0), np.float64(1.5)), (20, np.float64(0.0), np.float64(1.5))]
+ok   at the door: the tone comes when it should [(0, np.float64(0.0), np.float64(1.5))]
+ok   a tone that never stops = the nose: the same life and the same exams, every number 
+ok   an exam changes nothing in him; steps to the first bite, middle 121
