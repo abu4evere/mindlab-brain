@@ -50,3 +50,5 @@ Two Bobs had fewer than 100 runs from home (4031: 97, 4046: 56); TOLD took all t
 
 ## What this means for the next step (my reading)
 Once his home is overwritten, reliving old days hardly builds it up again, even when we hand him the right days. That speaks for not losing it in the first place, which is the question of the big test (`study_forgetting_cure_frozen.md`, locked, not run). The other open door is OLD SELF: keep old copies and let a picture open the right one. That would need its own draft and new Bobs.
+
+**Note, 25 Dec 2026 (look 25 in `wrong_rule_looks_v1.md`):** in this exam he enters every room with the head of the moment (his 24 inner numbers), and after a move that head still holds the other house. In 48 other Bobs, who had the fly's cells, about 20 of the 66 points lost at home after 6,000 steps away were this, and not lost knowledge. The comparisons between the ways stand, since all were asked in the same way; how much he "forgot" is probably put somewhat too high here. For the Bobs of this test it was not measured.

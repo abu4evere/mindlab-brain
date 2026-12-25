@@ -355,3 +355,38 @@ Folder `portable/studies/settle/` (own copy of the engine; `check_settle.py`: sw
 - **What is still lost (looked at afterwards, not planned):** 36 of the 48 Bobs settled only after moving and took the old rule out in at least 95% of the home rooms. They too have 50 at home where the told Bob has 62. So neither the bar nor the senses explain the rest. The next suspect is **the old rule itself: it goes on changing while he is away.** Every step he relives 16 old moments, and each one teaches the rule it belongs to. And in the steps between moving and noticing (middle 66) the old rule is still in use and learns from the new house; only when he notices are those moments handed to the new rule. How much each of the two costs was not measured in this look.
 - **Guesses:** home after 6,000: today 3, glance 25, fair 42, fair + settle 54, told 51, told + settle 64; came 4, 20, 44, 49, 47, 63: right. Fair above glance: right. Settle adds to fair: not shown (+5, not clear). Below told + settle: right. New house all alike after 6,000: no, today's Bob is lower (68 against 77). Settled senses about 10 lower in the strange house: **wrong**. Home on the STRANGE road for today's Bob 25: wrong, 43. TURNED, fair like glance: right. Settle no difference there: right but for one (+7 [1, 14] after 1,000 steps back).
 - A look, not a test: old Bobs, one small world, known ideas (`PRIOR_WORK.md`, "Senses that settle").
+
+## Look 25: does he come home as good as he left? (25 Dec, 08:02 to 08:32)
+Folder `portable/studies/head/` (own copy of the engine; `check_head.py`: switched off = the lives before, number for number; all ok). Plan, settings and guesses: d8e59eb7, 08:02, before the first life. **48 other old Bobs, 4144-4191,** in none of looks 21 to 24. All numbers were counted a second time with separate code and agree.
+**What came before it (24 setting Bobs, 4048-4071, not results; `portable/studies/rest/`).**
+- *Does it help when an old rule rests while he does not use it?* (`where_look.py`) Not clearly: +0 [-11, 11] at home after 6,000 steps away for a Bob on his own; for told Bobs with settled senses +7 [2, 13], with senses that go on learning -7 [-15, 1]. Not taken.
+- *But it showed something else.* A told Bob whose old rule and senses had not changed at all scored 15 lower at home 100 steps after moving. The only thing different was the state of the moment: his 24 inner numbers, which hold what he just saw and did. In the exam he is put into a room at home **with his head still in the other house**.
+- *Getting the old head back* (the creator's photo idea in its smallest form) failed in its first form: the head stored for the old rule had been overwritten in the first steps in the new house in 21 of 24 Bobs (`why_old.py`). Second form: every place he knows keeps, beside its look, the middle of the heads he had there.
+
+**So look 25 asks his life, not only the exam,** and gives him a twin who never left.
+"Alone" = look 24's best Bob (nobody tells him anything). "Clear" = his 24 inner numbers begin at zero when another rule takes over. "Place head" = he gets the head of the place he sees. What he has learned is touched by neither.
+
+| | today | alone | alone, clear | alone, place head | told | today's twin | alone's twin | random |
+|---|---|---|---|---|---|---|---|---|
+| hunger, last 1,000 steps before he moved | 16.2 | 16.1 | 15.6 | 16.3 | 16.2 | 16.2 | 16.1 | 41.3 |
+| **hunger, first 200 steps home again** | 28.7 | 21.3 | **17.2** | 21.4 | 16.2 | 13.7 | 13.3 | 37.9 |
+| **hunger, first 1,000 steps home again** | 26.6 | **16.5** | **15.4** | 17.0 | 15.3 | 12.3 | 11.6 | 42.1 |
+| bad bites, %, first 200 steps home again | 36 | 26 | **20** | 28 | 19 | 14 | 13 | 47 |
+| deaths, first 1,000 steps home again | 1.3 | 0.2 | 0.3 | 0.4 | 0.2 | 0.1 | 0.1 | 4.9 |
+| exam at home, before he moved | 74 | 74 | 73 | 74 | 74 | 74 | 74 | - |
+| exam at home, 1,000 away | 26 | 51 | **60** | 57 | 61 | 78 | 77 | - |
+| exam at home, 3,000 away | 14 | 50 | **62** | 59 | 63 | 77 | 79 | - |
+| **exam at home, 6,000 away** | 8 | 51 | **59** | 57 | 59 | 80 | 80 | - |
+| the same with his head from home | 28 | 57 | - | - | 70 | - | - | - |
+| exam in the other house, after 6,000 | 68 | 77 | 74 | 78 | 78 | - | - | - |
+
+- **Look 24 came again with other Bobs:** alone 51 [42, 58] at home after 6,000 steps away, today's Bob 8 [2, 14]; +43 [33, 52].
+- **In his life he comes home about as well fed as he left:** hunger 16.5 against 16.1 in his last 1,000 steps before (+0.4 [-1.6, 2.6]). Today's Bob is much hungrier than when he left (+10.4 [7.9, 13.0]).
+- **But not as good as his twin.** The twin who stayed went on getting better in the meantime (11.6): +4.9 [2.7, 7.3]. By the line written before the first life (the whole interval below +4) he is **not** "as good as he left". In the first 200 steps he is hungrier and eats twice as many bad bites as his twin (26% against 13%).
+- **A cleared head helps.** Exam at home +8 [3, 14], +11 [5, 17] and +8 [2, 14] after 1,000, 3,000 and 6,000 steps; in the first 200 steps home again less hunger (-4.2 [-8.2, -0.2]) and fewer bad bites (-6 [-10, -1]). Over the first 1,000 steps the difference is gone: by then his head is at home by itself. No price was seen in the other house. The two life numbers are only just clear, and I looked at many numbers.
+- **Getting the head of the place back is not better than an empty head.** In the exam the two are alike (place head minus alone +6 [-1, 13] after 6,000), in the first 200 steps of his life the empty head is better (hunger -4.2 [-8.6, 0.0], bad bites -8 [-13, -3]).
+- **How much of "forgetting" is his head?** With his head from home today's Bob scores 28 instead of 8, alone 57 instead of 51, told 70 instead of 59. So of the 66 points today's Bob loses in the exam, about 20 are his head and about 46 are really gone. **This touches all our exams so far** (two houses, photo, fly's cells, looks 1 to 24): he always entered the room with the head of the moment. (Measured only here, in Bobs with the fly's cells.) The comparisons between Bobs stand, since all were asked in the same way; the sentence "he forgot this much" was somewhat too hard on him.
+- **What I had said too early:** on the 24 setting Bobs the home head gave 71 of 76, "nearly all of home is still in him". On these 48 it gave 57 of 74. It is not nearly all.
+- **What is still lost for "alone, clear":** 59 of 73. Told Bobs with the head from home reach 70. In 5 of 48 Bobs the old rule does not speak in all home rooms; the rest is not explained.
+- **Guesses:** hunger home again today 27, alone 17, told 15, random 42, twins 13 and 14; came 26.6, 16.5, 15.3, 42.1, 12.3 and 11.6: right. "Just not reached": right. Bad bites 45 / 20 / 12: came 36 / 26 / 13, wrong for the first two. Exams 4, 52, 57, 58, 62: came 8, 51, 59, 57, 59: right. Home head +8 and +20: came +6 and +20: right. Clear and place head make no difference in his life: **wrong** for the cleared head in the first 200 steps.
+- A look, not a test: old Bobs, one small world, known ideas (`PRIOR_WORK.md`, "What is in his head when he comes through the door").
