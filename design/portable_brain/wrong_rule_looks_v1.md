@@ -516,3 +516,20 @@ Look 28 measured again with the fair exam of look 29b: he begins every room with
 - **Look 28's numbers stay true for what they measure:** how he does when he suddenly stands in a room at home. The new ones say what is left in the wires. They need our help (a lent head and rule), so they are never "how good he is".
 - **Guesses:** newest 73 / 71 / 69 / 66: near, the last one too high (61). Still sinks, clear (55%): right. Today's Bob 35 / 18 / 10 / 5 and "not clearly above 0 at the end" (60%): **wrong**, he knows more than I thought.
 - One small world, old Bobs. Not measured: how much a head of the door alone could tell him.
+
+## Look 28d: the control for 28c, the same exam with an EMPTY head (25 Dec, 13:15 to 13:35)
+In 28c he was lent the head of the door, full of home, and a head could carry a little of the answer. Here he begins every room with the home rule and an empty head, which carries nothing; the door is measured the same way. The same lives of the same 48 old Bobs. `empty_head_look.py`, plan and guesses 0b60eda8 (time corrected in 9a6975d5, before the run). Counted a second time with separate code: the same.
+
+| steps away | newest Bob, empty head | today's Bob, empty head |
+|---|---|---|
+| 0 (the door) | 74 [71, 77] | 74 [71, 77] |
+| 2,000 | 66 [60, 71] | 42 [36, 48] |
+| 6,000 | 63 [57, 68] | 28 [22, 35] |
+| 12,000 | 62 [56, 67] | 19 [15, 24] |
+| **20,000** | **55 [49, 60]** | **12 [6, 18]** |
+
+- **What is left is in his wires.** With nothing in his head the newest Bob keeps 74% of his score at the door after 20,000 steps, today's Bob 16%. With the lent head it was 75% and 17%: the same shares.
+- **The lent head did help a little**, about 5 to 8 points at every mark for the newest Bob, and already at the door (6.4 [2.4, 10.4]). So 61 and 13 are with that help, 55 and 12 without it. Say which one is meant; the share, about three quarters and about a sixth, does not depend on it.
+- **He still forgets, slowly:** from 6,000 to 20,000 steps 8.3 points [4.1, 12.6]; today's Bob 16.5 [8.3, 24.6].
+- **Guesses:** newest 68 / 63 / 61 / 55: near. Today's Bob 40 / 28 / 18 / 8: near, but "not clearly above 0 at the end" (55%) was **wrong**.
+- Still lent by us in this exam: WHICH rule is the home rule. That he finds it by himself is not measured here (look 28 measures that together with the rest).
