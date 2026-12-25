@@ -1,0 +1,94 @@
+
+MOVES: 24 old Bobs                                          alone                             alone, clear                      alone, old head                   alone, place head                 
+home, before the change                                     76.6 [72.1, 80.6]                 76.5 [72.0, 80.5]                 76.6 [72.1, 80.6]                 76.5 [71.9, 80.7]                 
+home, 1,000 away                                            67.1 [60.0, 72.9]                 67.1 [59.4, 73.6]                 64.0 [55.6, 71.5]                 67.1 [58.6, 74.4]                 
+there, 1,000                                                35.5 [25.9, 44.4]                 29.4 [17.8, 40.3]                 34.5 [27.0, 42.1]                 25.1 [14.4, 35.3]                 
+home, 3,000 away                                            58.0 [46.8, 68.0]                 70.0 [61.9, 76.7]                 56.7 [46.5, 66.5]                 70.2 [60.7, 78.4]                 
+there, 3,000                                                70.3 [63.9, 76.8]                 71.5 [63.5, 78.6]                 66.5 [57.6, 74.6]                 71.7 [65.7, 76.6]                 
+home, 6,000 away                                            59.4 [47.8, 69.6]                 63.6 [53.8, 72.7]                 56.0 [44.6, 66.5]                 64.9 [51.8, 76.2]                 
+there, 6,000                                                79.3 [73.6, 84.3]                 78.2 [72.9, 83.0]                 79.3 [72.8, 84.9]                 81.0 [77.6, 84.4]                 
+home, 1,000 steps after he came back                        76.9 [64.7, 85.1]                 76.4 [70.7, 81.5]                 79.8 [74.4, 84.5]                 80.4 [77.0, 84.1]                 
+home, 1,000 away, home head                                 72.0 [65.5, 78.4]                 -                                 -                                 -                                 
+home, 3,000 away, home head                                 67.7 [57.9, 76.0]                 -                                 -                                 -                                 
+home, 6,000 away, home head                                 66.7 [54.5, 77.3]                 -                                 -                                 -                                 
+home, 1,000 steps after he came back, home head             75.1 [64.4, 82.8]                 -                                 -                                 -                                 
+hunger, home, last 1,000 before the change                  16.0 [13.9, 18.1]                 16.7 [13.9, 19.9]                 16.0 [13.9, 18.1]                 16.5 [13.8, 19.6]                 
+hunger, there, first 1,000                                  44.2 [41.0, 47.6]                 43.1 [39.6, 46.6]                 45.1 [41.8, 48.3]                 44.7 [42.0, 47.5]                 
+hunger, there, 1,000 to 3,000                               23.4 [20.3, 26.7]                 22.8 [19.9, 25.9]                 23.2 [19.9, 26.8]                 22.8 [20.0, 25.5]                 
+hunger, there, 3,000 to 6,000                               14.4 [12.6, 16.3]                 13.6 [12.2, 15.1]                 13.7 [12.2, 15.3]                 14.3 [12.8, 16.0]                 
+hunger, home again, first 200                               16.9 [13.2, 21.2]                 16.9 [13.3, 20.9]                 15.5 [12.1, 19.6]                 17.9 [14.5, 21.4]                 
+hunger, home again, 1,000                                   14.9 [12.8, 17.2]                 14.5 [12.4, 16.8]                 15.9 [13.2, 18.9]                 16.2 [14.6, 17.8]                 
+deaths, home, last 1,000 before the change                  0.2 [0.1, 0.5]                    0.4 [0.1, 0.8]                    0.2 [0.1, 0.5]                    0.3 [0.1, 0.5]                    
+deaths, there, first 1,000                                  4.5 [3.6, 5.2]                    4.8 [4.0, 5.6]                    5.0 [4.0, 5.9]                    5.1 [4.6, 5.6]                    
+deaths, there, 1,000 to 3,000                               1.8 [1.0, 2.5]                    1.9 [1.2, 2.8]                    1.5 [0.8, 2.2]                    1.7 [1.0, 2.4]                    
+deaths, there, 3,000 to 6,000                               0.4 [0.2, 0.6]                    0.3 [0.0, 0.6]                    0.4 [0.2, 0.6]                    0.7 [0.3, 1.1]                    
+deaths, home again, first 200                               0.1 [0.0, 0.2]                    0.0 [0.0, 0.0]                    0.1 [0.0, 0.2]                    0.0 [0.0, 0.1]                    
+deaths, home again, 1,000                                   0.2 [0.0, 0.4]                    0.2 [0.1, 0.4]                    0.5 [0.2, 0.7]                    0.2 [0.0, 0.3]                    
+
+MOVES: 24 old Bobs against the same with his own head       alone, clear - alone              alone, old head - alone           alone, place head - alone         
+home, before the change                                     -0.1 [-1.4, 0.8]                  0.0 [0.0, 0.0]                    -0.1 [-2.3, 1.8]                  
+home, 1,000 away                                            -0.0 [-7.1, 6.5]                  -3.1 [-8.5, 2.5]                  0.0 [-6.7, 5.7]                   
+there, 1,000                                                -6.1 [-17.2, 4.9]                 -1.0 [-6.1, 4.4]                  -10.4 [-21.0, 0.6]                
+home, 3,000 away                                            12.0 [3.0, 21.5]                  -1.4 [-10.2, 7.4]                 12.2 [4.5, 20.3]                  
+there, 3,000                                                1.1 [-9.3, 11.2]                  -3.9 [-12.1, 3.3]                 1.4 [-7.1, 9.9]                   
+home, 6,000 away                                            4.3 [-5.9, 15.4]                  -3.3 [-13.1, 5.6]                 5.5 [-1.9, 13.1]                  
+there, 6,000                                                -1.0 [-7.6, 5.5]                  -0.0 [-4.2, 4.0]                  1.8 [-3.9, 7.7]                   
+home, 1,000 steps after he came back                        -0.5 [-10.6, 12.7]                2.9 [-4.2, 12.2]                  3.5 [-4.0, 14.0]                  
+home, 1,000 away, home head                                 -                                 -                                 -                                 
+home, 3,000 away, home head                                 -                                 -                                 -                                 
+home, 6,000 away, home head                                 -                                 -                                 -                                 
+home, 1,000 steps after he came back, home head             -                                 -                                 -                                 
+hunger, home, last 1,000 before the change                  0.7 [-0.8, 3.1]                   0.0 [0.0, 0.0]                    0.5 [-1.0, 3.1]                   
+hunger, there, first 1,000                                  -1.1 [-4.6, 2.1]                  0.9 [-0.3, 2.4]                   0.5 [-3.3, 4.3]                   
+hunger, there, 1,000 to 3,000                               -0.6 [-4.1, 2.8]                  -0.3 [-2.8, 2.1]                  -0.7 [-4.1, 2.7]                  
+hunger, there, 3,000 to 6,000                               -0.8 [-2.5, 0.7]                  -0.6 [-1.9, 0.4]                  -0.1 [-2.0, 2.0]                  
+hunger, home again, first 200                               0.0 [-3.7, 4.0]                   -1.4 [-6.0, 2.7]                  1.0 [-4.4, 5.9]                   
+hunger, home again, 1,000                                   -0.4 [-2.4, 1.5]                  0.9 [-1.9, 3.8]                   1.2 [-0.6, 2.8]                   
+deaths, home, last 1,000 before the change                  0.1 [0.0, 0.4]                    0.0 [0.0, 0.0]                    0.0 [-0.1, 0.2]                   
+deaths, there, first 1,000                                  0.3 [-0.3, 1.0]                   0.5 [0.1, 1.1]                    0.7 [-0.2, 1.5]                   
+deaths, there, 1,000 to 3,000                               0.2 [-0.7, 1.0]                   -0.3 [-1.0, 0.4]                  -0.1 [-1.1, 0.9]                  
+deaths, there, 3,000 to 6,000                               -0.1 [-0.4, 0.2]                  -0.0 [-0.2, 0.1]                  0.2 [-0.2, 0.8]                   
+deaths, home again, first 200                               -0.1 [-0.2, 0.0]                  0.0 [-0.1, 0.1]                   -0.0 [-0.2, 0.1]                  
+deaths, home again, 1,000                                   0.0 [-0.2, 0.2]                   0.2 [-0.0, 0.6]                   -0.0 [-0.2, 0.2]                  
+
+MOVES: 24 old Bobs against others                           alone, old head - alone, clear    
+home, before the change                                     0.1 [-0.8, 1.4]                   
+home, 1,000 away                                            -3.1 [-10.4, 4.5]                 
+there, 1,000                                                5.1 [-7.4, 17.6]                  
+home, 3,000 away                                            -13.3 [-24.0, -3.0]               
+there, 3,000                                                -5.0 [-15.2, 5.4]                 
+home, 6,000 away                                            -7.6 [-19.7, 3.6]                 
+there, 6,000                                                1.0 [-5.3, 7.3]                   
+home, 1,000 steps after he came back                        3.4 [-4.7, 11.8]                  
+home, 1,000 away, home head                                 -                                 
+home, 3,000 away, home head                                 -                                 
+home, 6,000 away, home head                                 -                                 
+home, 1,000 steps after he came back, home head             -                                 
+hunger, home, last 1,000 before the change                  -0.7 [-3.1, 0.8]                  
+hunger, there, first 1,000                                  2.0 [-1.5, 5.6]                   
+hunger, there, 1,000 to 3,000                               0.3 [-3.9, 4.5]                   
+hunger, there, 3,000 to 6,000                               0.2 [-1.2, 1.6]                   
+hunger, home again, first 200                               -1.4 [-5.5, 2.9]                  
+hunger, home again, 1,000                                   1.3 [-1.3, 4.4]                   
+deaths, home, last 1,000 before the change                  -0.1 [-0.4, 0.0]                  
+deaths, there, first 1,000                                  0.2 [-0.4, 0.9]                   
+deaths, there, 1,000 to 3,000                               -0.5 [-1.5, 0.6]                  
+deaths, there, 3,000 to 6,000                               0.1 [-0.2, 0.4]                   
+deaths, home again, first 200                               0.1 [0.0, 0.2]                    
+deaths, home again, 1,000                                   0.2 [-0.0, 0.5]                   
+
+home head minus own head                                    alone                             
+home, 1,000 away, home head                                 4.9 [-1.4, 11.1]                  
+home, 3,000 away, home head                                 9.7 [2.2, 17.2]                   
+home, 6,000 away, home head                                 7.3 [0.7, 13.8]                   
+home, 1,000 steps after he came back, home head             -1.8 [-7.3, 3.3]                  
+which rule spoke at the first bite, % the one he was born with
+home, before the change                                     88%                               88%                               88%                               88%                               
+home, 1,000 away                                            95%                               96%                               95%                               90%                               
+there, 1,000                                                5%                                11%                               5%                                8%                                
+home, 3,000 away                                            93%                               96%                               98%                               88%                               
+there, 3,000                                                8%                                4%                                12%                               4%                                
+home, 6,000 away                                            93%                               96%                               97%                               89%                               
+there, 6,000                                                8%                                4%                                12%                               4%                                
+home, 1,000 steps after he came back                        92%                               96%                               92%                               96%                               
+times his head was changed, middle: {'alone': 0.0, 'alone, clear': 2.5, 'alone, old head': 1.5, 'alone, place head': 4.0}

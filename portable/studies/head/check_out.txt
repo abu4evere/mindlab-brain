@@ -1,0 +1,5 @@
+ok  switched off = studies/rest
+ok  clear = inner numbers set to zero at the door (30 of 40 rooms right)
+ok  old head = inner numbers of his last step at home (30 of 40 rooms right)
+clear | head changed, after home / away / home again: moves [0, 1, 2] turned [0, 1, 2]
+old head | head changed, after home / away / home again: moves [0, 0, 1] turned [0, 0, 1]

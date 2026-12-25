@@ -1,0 +1,3 @@
+steps after moving at which the head of the old rule was last written, looked at after 1,000 and after 3,000 steps away (below 0: still at home):
+[-1771, -1440, -1216, 4, 4, 4, 4, 5, 6, 7, 7, 7, 8, 9, 62, 82, 195, 268, 281, 384, 608, 727, 946, 952]
+[-1771, -1440, -1216, 4, 4, 6, 7, 7, 7, 8, 9, 62, 82, 195, 268, 281, 384, 608, 1261, 1659, 2253, 2369, 2884, 2964]
