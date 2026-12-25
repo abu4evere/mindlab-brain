@@ -1,0 +1,13 @@
+ok   the old numbers, foods and hunger are the old world's, number by number 300 steps
+ok   the smell of a room is the same everywhere in it, all the time 
+ok   nose: same walls, other good food, other smell [(0, 0, np.float64(1.5), np.float64(0.0)), (0, 1, np.float64(0.0), np.float64(1.5))]
+ok   both: walls and smell belong together, and can be set against each other [(0, 0, 1.5, 0.0), (1, 1, 0.0, 1.5), (0, 0, 0.0, 1.5), (0, 0, 0.0, 0.0)]
+ok   foods look alike, nose None: the room and its twin (foods exchanged) cannot be told apart 
+ok   foods look alike, nose wrong: the room and its twin (foods exchanged) cannot be told apart 
+ok   foods look alike, nose true: the room and its twin (foods exchanged) smell different 
+ok   a food on his right smells stronger on the right, one ahead the same on both sides [0.39 0.63 0.63 0.63]
+ok   turned round, it is on his left 
+ok   my life and my exam are those of look 6: the same first bite in every room 0.50 right
+ok   an exam changes nothing in him 
+ok   nothing tells the rooms apart: he bites the same food in both 
+ok   nothing tells the foods apart: in a room and its twin he goes to the same spot, so once good, once bad 
