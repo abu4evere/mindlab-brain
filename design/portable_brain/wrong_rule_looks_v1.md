@@ -289,3 +289,30 @@ Folder `portable/studies/keep_rule/` (own copy of the engine; `check_keep.py`: e
 - **And told is not perfect either:** 75 before he moved, 50 after 6,000 steps away, with the old rule laid aside and its old days relived. So about 25 points go another way, probably through the senses part, which all rules share (not looked at).
 - **Guesses** (REVISE / SEPARATE minus today): home after 3,000 away +30 / +35, came -6 / -5: **wrong**. After 6,000 +30 / +33, came -8 / -3: **wrong**. New house +10 / +10, came +8 / +7. Turned after 1,000 +45 / +35, came +60 / +47; after 3,000 +30 / +25, came +32 / +32. Turned back after 300 +10 / +45, came +40 / +94; after 1,000 +15 / +25, came +44 / +73. SEPARATE better when turned back (85%): right. REVISE better when it stays turned, after 3,000 (60%): no difference then, but right earlier. Alike when he moves (70%): right. Less hunger while turned (80%): right; when home again (75%): wrong.
 - A look, not a test: old Bobs, one small world, settings chosen by me. Many rules and picking one by how well it fits are known ideas (`PRIOR_WORK.md`).
+
+## Look 23: he knows a place again at first glance (25 Dec, 04:46 to 05:36; my repair of look 22)
+Folder `portable/studies/glance/` (own copy of the engine; `check_glance.py`: switched off = look 22's lives, number for number; all ok). Plan, settings and guesses: e998065d, 04:28, before the first exam. **48 other old Bobs, 4048-4095,** who were in neither look 21 nor look 22. The main numbers were counted a second time with separate code and agree.
+**What is changed.** In look 22 he judged where he is by an average of the last moments, so at home he needed 3 to 9 steps, and the first bite often came earlier. Now he founds places as before, but *which* of them this is he judges by what he sees in this one moment. And where a rule fails he stops trusting it there and in the places he saw in the last 100 moments, no longer everywhere. (A first try, "only there", made some Bobs jump between two rules step by step: `first_out_v1.txt`.)
+**A new mark, "told, still":** we tell him which rule holds, and from the day he moves his senses part stops learning.
+
+| MOVES | today | REVISE | SEPARATE | REVISE + glance | SEPARATE + glance | told | told, still |
+|---|---|---|---|---|---|---|---|
+| new house, after 1,000 | 24 | 38 | 32 | 29 | 24 | 45 | 44 |
+| new house, after 6,000 | 74 | 76 | 75 | 78 | 77 | 78 | 84 |
+| home, before he moved | 76 | 77 | 76 | 77 | 76 | 76 | 76 |
+| home, after 1,000 away | 29 | 17 | 18 | 35 | **43** | 54 | 65 |
+| **home, after 3,000 away** | 12 | 3 | 2 | 25 | **36** | 52 | 64 |
+| **home, after 6,000 away** | 0 | -5 | -5 | 16 | **26** | 51 | **64** |
+| hunger, first 1,000 steps home again (random 40.7) | 27.0 | 26.9 | 23.3 | 24.0 | **20.6** | 18.1 | 14.4 |
+| deaths, the same (random 4.1) | 1.4 | 1.9 | 1.2 | 1.4 | **0.8** | 0.4 | 0.2 |
+
+- **The glance brings a part of home back.** Glance minus without, home after 6,000 steps away: SEPARATE +31 [20, 42], REVISE +21 [11, 31]. SEPARATE with the glance against today's Bob: **+26 [16, 36]**, hunger home again -6.4 [-8.8, -3.8], deaths -0.6 [-1.0, -0.1]. Nobody tells him anything: he notices by his own hunger and his own eyes. It is the first of these looks in which a Bob on his own keeps something of home after 6,000 steps and also lives better there.
+- **It is far from all of home** (26 of 76). Two leaks are left:
+  1. **15 of 48 Bobs do not take the old rule out reliably.** The 33 who do so in every exam room have 40 at home (told: 50), the 15 others -5 (told: 54). (Sorted by what they did, so not a clean comparison.) One reason is my bar: he takes an old rule only if it was right in 4 of the last 5 bites there, and a good rule misses that by bad luck now and then.
+  2. **His senses part keeps changing while he is away.** Told which rule holds, he has 51; if his senses also stay as they were, 64: +12.6 [6.7, 18.5]. The old rule is unchanged, but the picture it gets is no longer the one it learned with.
+- **Standing still cost nothing here:** in the new house he was even better, +6.0 [2.2, 9.9] after 6,000 steps. But the new house has the same foods. What happens when something looks new was not tried.
+- **The price of the glance:** a bit more hunger in the new house in the first 3,000 steps (+2.0 [0.1, 4.1], +2.3 [0.2, 4.5] for SEPARATE), 0.6 [0.2, 1.1] more deaths in the first 1,000; and after 1,000 steps at home again 7 [1, 15] lower in the exam than without.
+- **TURNED: look 22 came again with other Bobs.** While the change stays REVISE (the creator's way) is better: after 1,000 steps 51 against 40 (-11 [-19, -4]), deaths 6.4 against 8.2 (today 16.5). When it turns back SEPARATE (mine) is better: after 300 steps 64 against -1 (+65 [54, 76]), deaths 1.4 against 4.5 (today 7.1). The glance changes nothing here.
+- **And for coming home SEPARATE is the better one now:** after 3,000 steps away +12 [4, 20] over REVISE, both with the glance (after 6,000 +10 [-1, 21], not clear).
+- **Guesses:** glance at home +30 after 3,000 and +28 after 6,000: came +34 / +31 for SEPARATE, +22 / +21 for REVISE; right. "So 35 to 40": 36 and 26; right once. New house no difference: right for the exams, a little worse in hunger. TURNED no difference: right. Look 22 again: both right. Told, still +12 at home: right (+12.6). "The new house 5 lower": wrong, it was not lower.
+- A look, not a test: old Bobs, one small world. Known ideas (`PRIOR_WORK.md`).
