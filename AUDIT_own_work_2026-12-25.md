@@ -42,6 +42,8 @@ So: at birth he knows nothing about the foods; when his own hunger lies to him h
 **B. Lived again, with a walled-off brain.** 55 lives of looks 22 to 28b, drawn by lot (28 of looks 22 to 24, 10 of look 25, 9 of look 26 with Snake and Button World, 8 of looks 28 and 28b; not look 27 and not the smell and hearing looks; `own_work_out.txt`). His brain got a body of which it can read only three numbers (how many senses, needs and moves), and every door through which we can reach into his brain was walled up. **All 55 came out the same, every number in the file.** So he never looked anything up, and nobody told him anything. The alarms were tried first: they ring. (Only the Bobs who are "told" on purpose kept that one door.)
 The first run of this part stopped at the last two lives because of a mistake in the check itself, and had saved nothing; it was repaired and all 55 were lived anew.
 
+**C. The standing tests of the brain** (168, among them: the core never loads a world; a Bob who does not learn does not change): all passed (12:08).
+
 ## 4. What this means
 - **Not scripted.** What he knows (which food is good, in which place, what his senses and moves mean) comes from his own hunger and his own life. Without them the score is 0.
 - **Not everything is his.** The part that notices "this rule fails", makes a second rule and picks a rule by the look of the place was written by us, with numbers set by us. The two Bobs differ in nothing else, so without this part the newest Bob would have 1 and not 50 after 20,000 steps away. The content of the rules is his; keeping them apart is ours. In a brain made by evolution such a part would be inborn, but Bob did not grow it.
