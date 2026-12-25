@@ -39,9 +39,26 @@ One room, one rule, 6,000 steps. Balance: 100 = always the good food first.
 - **Yes, he can find the good food by smell alone,** less well than by its look: -15.4 [-21.4, -9.0].
 - The smells of the two foods exchanged: nobody wins, +9 [0, 18]; some Bobs follow their eyes (18 clearly), some their nose (8). Smell taken away: 32 instead of 78. Here too it looks as if he had learned them as one.
 
+## Part 3: a sound (04:46; the creator named hearing as the next sense, the lives are mine)
+The two rooms look and smell alike. Only a tone tells where he is. A smell is always there; a tone comes and goes, so he must keep in mind what he heard. 10,000 steps, the same 48 Bobs.
+
+| the tone | after 3,000 steps | 6,000 | 10,000 | hunger at the end | deaths, last 4,000 steps |
+|---|---|---|---|---|---|
+| never stops (= the nose of part 1) | 32 | 49 | 53 [50, 57] | 20.0 | 2.5 |
+| in 1 of 5 steps | 9 | 10 | **14 [11, 17]** | 28.3 | 9.8 |
+| in 1 of 20 steps | 3 | 3 | **2 [0, 5]** | 28.8 | 11.2 |
+| once, at the door | 0 | -1 | **-1 [-3, 2]** | 29.4 | 11.0 |
+| no tone | 0 | 0 | 0 (by design) | 29.4 | 11.4 |
+
+- **He can use a sound only while he hears it all the time.** One step in five leaves a quarter of it, one step in twenty next to nothing.
+- He is not much better in the moment he hears the tone (+17 of 100 when it sounds at the bite, +18 one or two steps later, +9 after three or four). So it is not only that he forgets it on the way: a rare tone also teaches him little.
+- **Why, most likely** (from how he is built, not tested): his senses part learns by guessing what comes next, 34 numbers of what he will sense and only one of what his hunger will do. A tone that has stopped helps with that one number only, at a bite, so little pushes him to hold on to it. It also learns from 16 steps at a time, and a clue older than that cannot teach it.
+- At the door he hears only some 40 tones in his whole life, so that arm is also a matter of too few lessons.
+
 ## My guesses
 - I had told the creator: smell alone works, a bit worse than eyes; with both he mostly trusts his eyes. **Rooms: wrong twice** (nose a little better; he leans to the nose). **Food: right that it works and is worse, wrong that the eyes win.**
 - In numbers. Rooms: eyes 47 (came 47), nose 42 (53), quiet nose 20 (32), both 52 (52), who wins +25 (-16). Food: eyes 80 (77), nose 35 (62), both 80 (78).
+- Sound: 1 in 5: 30 (came 14), 1 in 20: 10 (2), at the door 2 (-1). The rarer the worse: right. Within "1 in 20" better when the tone was just now: +6 against about +3, too small to say.
 
 ## Why he used no nose before, and does now
 On 23 Dec a nose beside his eyes added nothing in Snake (`eyes_nose_draft_v1.md`). There the eyes already told him what he needed. Here the smell is the only clue, or it is there from birth and pays off. That fits "a sense is learned when it pays off", but it is two different worlds and two different noses, so it is a guess.
