@@ -1,6 +1,6 @@
 """Is it Bob's own work? (25 Dec 2026.) The creator: "double check all brain works so far make sure we have not give anything make sure its pure brain Bob's own work not ours make sure results are not scripted".
 Reading the code can miss something, so here Bob is put on trial. Only Bobs whose numbers were used before. Not a study; a check, and what counts as "something is given" is written here before the first run.
-  python own_work.py blind [workers]     1
+  python own_work.py blind [workers] [part of parts, as 0/2]     1
   python own_work.py trial [workers]     2
   python own_work.py show
 1 BLIND, bit for bit. Lives of looks 22 to 28b, drawn by lot, are lived again with two changes: (a) his brain gets a body of which only three numbers can be read (how many senses, needs, moves); asking it for anything else stops the run, so he cannot
@@ -12,7 +12,7 @@ Reading the code can miss something, so here Bob is put on trial. Only Bobs whos
   mixed wires      his 32 senses come in an order thrown by dice, and his 3 moves are dealt anew, once for his whole life. If some code knew which wire is food or which move is ahead, he would be lost. GIVEN if he is clearly worse than with straight wires (whole interval of the difference below 0).
   random moves     the exam taken by dice: the exam itself must not hand out points. WRONG EXAM if its interval does not hold 0.
   Also: does he do as well when food X is the good one as when food Y is? (both kinds of Bobs are in the files of look 28); and does the word "this life is over" tell him more than his hunger does?
-3 MORE BOBS (added 25 Dec, 11:52, after 2 was read). Two numbers of trial 2 pass the rule and still are not clean: lying hunger 8.9 [-0.4, 19.4] and newborn -7.7 [-13.4, -2.3], below chance. With 24 Bobs that can be luck or a leak. So the same once more with other old Bobs:
+3 MORE BOBS (added 25 Dec, 11:50, after 2 was read). Two numbers of trial 2 pass the rule and still are not clean: lying hunger 8.9 [-0.4, 19.4] and newborn -7.7 [-13.4, -2.3], below chance. With 24 Bobs that can be luck or a leak. So the same once more with other old Bobs:
   lying hunger with 96 (4144-4239), newborn with all 264 old Bobs who were not in trial 2 (4000-4239, 4264-4287). The rule: only the other Bobs count. GIVEN if one of the two is above 0 with its whole interval. No third time.
   python own_work.py more [workers]
 GUESSES (before the first run): 1 all the same. 2 newborn 0, lying hunger 0 (interval about +-8), mixed wires as good as straight ones (about 80), random 0."""
@@ -51,8 +51,8 @@ def blind(j):
     folder, name, _ = LOOKS[look]
     sys.path.insert(0, str(HERE.parent / folder))
     Q = importlib.import_module(name)
-    K = Q.K
     base = Q.Q if look == "rest" else Q                                      # long_rest_look borrows life, file and folder of long_look
+    K = base.K
     seen, real, told = [], K.M.Bob.attach, any(str(a).startswith("told") for a in args)
 
     def attach(self, body):
@@ -82,7 +82,10 @@ def blind(j):
         new, = Path(t).glob("*.json")
         same = json.loads(new.read_text()) == json.loads((old / new.name).read_text())
     assert seen, "his brain never met the walled body"
-    return look, args, same, len(seen)
+    r = [look, list(args), same, len(seen)]
+    (OUT / "blind").mkdir(parents=True, exist_ok=True)
+    (OUT / "blind" / f"{look}_{new.name}").write_text(json.dumps(r))          # each life is written down at once
+    return r
 
 
 def lot():
@@ -174,8 +177,9 @@ def show():
     sys.path.insert(0, str(HERE.parent / "head"))
     import long_look as Q
     ok = lambda x: Q.H.show(Q.H.interval(np.array(x, float)))
-    if (OUT / "blind.json").exists():
-        b = json.loads((OUT / "blind.json").read_text())
+    if (OUT / "blind").exists():
+        b = [json.loads(p.read_text()) for p in sorted((OUT / "blind").glob("*.json"))]
+        assert sorted([x[0], x[1]] for x in b) == sorted([k, list(a)] for k, a in lot()), "not every life of the lot is there"
         print(f"1 BLIND: {len(b)} lives lived again, different: {[x[:2] for x in b if not x[2]] or 'none'}")
         for k in LOOKS:
             print(f"   {k:10s} {sum(x[0] == k for x in b)} lives, the same: {sum(x[0] == k and x[2] for x in b)}")
@@ -201,6 +205,7 @@ def show():
 
 if __name__ == "__main__":
     what, n = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 6
+    part, parts = map(int, sys.argv[3].split("/")) if len(sys.argv) > 3 else (0, 1)
     OUT.mkdir(parents=True, exist_ok=True)
     if what == "show":
         show()
@@ -213,7 +218,7 @@ if __name__ == "__main__":
         (OUT / "more.json").write_text(json.dumps([a, b]))
         print("ALL DONE", round((time.time() - t) / 60, 1), "min", flush=True)
     else:
-        t, jobs = time.time(), lot() if what == "blind" else [(w, k, s) for s in SEEDS for w in ("alone, clear", "today") for k in KINDS]
+        t, jobs = time.time(), lot()[part::parts] if what == "blind" else [(w, k, s) for s in SEEDS for w in ("alone, clear", "today") for k in KINDS]
         print(time.strftime("%H:%M:%S"), len(jobs), "lives", flush=True)
         with ProcessPoolExecutor(n, max_tasks_per_child=1) as ex:             # a fresh process for every life: the switches of the engine hold for a whole process
             res = []
@@ -221,5 +226,6 @@ if __name__ == "__main__":
                 res.append(r)
                 if len(res) % 12 == 0:
                     print(time.strftime("%H:%M:%S"), len(res), "of", len(jobs), flush=True)
-        (OUT / f"{what}.json").write_text(json.dumps(res))
+        if what == "trial":
+            (OUT / "trial.json").write_text(json.dumps(res))
         print("ALL DONE", round((time.time() - t) / 60, 1), "min", flush=True)

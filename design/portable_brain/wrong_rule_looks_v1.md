@@ -2,6 +2,8 @@
 
 **Correction (24 Dec, 05:20, after the test on 96 new Bobs, `findings_fly_cells.md`): where this file says today's Bob *cannot* tie a rule to a place, read *does it only weakly*.** The blind recompute showed that he does it a little.
 
+**What is ours in these looks (25 Dec, noon, after the creator asked to check that nothing is given; `AUDIT_own_work_2026-12-25.md`).** From look 22 on the new Bob has a part that WE wrote: it notices that a rule keeps failing, sets a second one beside it, and picks a rule by the look of the place. What is in the rules he learned himself; that he can keep them apart is our work. So where this file says "by himself" or "on his own", read *nobody tells him that he moved*, not *he found out how to do it*.
+
 **No test, no rule.** Old Bobs only (4000-4047), so every number here is a hint. Scripts and outputs: `portable/studies/wrong_rule/`. Done on the creator's word "you can decide big things till morning".
 
 ## Where it comes from

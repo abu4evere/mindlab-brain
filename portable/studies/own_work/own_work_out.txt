@@ -1,0 +1,24 @@
+1 BLIND: 55 lives lived again, different: none
+   keep_rule  8 lives, the same: 8
+   glance     8 lives, the same: 8
+   settle     12 lives, the same: 12
+   back       10 lives, the same: 10
+   worlds     9 lives, the same: 9
+   long       6 lives, the same: 6
+   rest       2 lives, the same: 2
+
+2 TRIAL: exam at home, 24 old Bobs
+   alone, clear   newborn -7.7 [-13.4, -2.3]    straight 79.8 [74.6, 84.9]     lying hunger 8.9 [-0.4, 19.4]      mixed wires 74.8 [68.4, 81.2]     mixed - straight -5.0 [-13.3, 3.5]
+                  hunger, last 1,000: straight 15.6 [12.9, 18.4]     lying hunger 44.6 [41.3, 48.0]     mixed wires 17.6 [14.8, 20.7]     
+   today          newborn -7.7 [-13.4, -2.3]    straight 80.5 [75.6, 85.3]     lying hunger 8.4 [-2.1, 20.1]      mixed wires 74.9 [68.4, 81.5]     mixed - straight -5.6 [-13.6, 2.2]
+                  hunger, last 1,000: straight 16.4 [13.4, 19.5]     lying hunger 42.5 [40.3, 44.7]     mixed wires 17.6 [14.8, 20.7]     
+   random moves   -0.8 [-8.4, 6.1]
+   steps where 'this life is over' told him more than his hunger: 0
+
+3 MORE BOBS: lying hunger 0.5 [-4.1, 5.2] (96 other Bobs), newborn 1.5 [-0.7, 3.7] (264 other Bobs; food X good 0.3 [-2.8, 3.4], food Y good 2.7 [-0.4, 5.8])
+
+4 Is one food liked from birth? Look 28's 48 Bobs, exam at home before they moved, and after 20,000 steps away
+   alone, clear  home, before         food X is good 79.4 [75.6, 82.9]    food Y is good 81.4 [77.0, 85.4]    (24 and 24 Bobs)
+   alone, clear  home, 20,000 away    food X is good 48.6 [38.6, 57.3]    food Y is good 51.2 [38.5, 62.2]    (24 and 24 Bobs)
+   today         home, before         food X is good 79.3 [75.3, 83.1]    food Y is good 81.7 [77.2, 85.7]    (24 and 24 Bobs)
+   today         home, 20,000 away    food X is good 4.5 [-1.8, 11.0]     food Y is good -2.2 [-10.7, 6.5]    (24 and 24 Bobs)
