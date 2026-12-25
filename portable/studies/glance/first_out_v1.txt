@@ -1,0 +1,42 @@
+glance 1 separate stays           4000  rules 1 places 3 judged  322 | - | -
+glance 1 separate stays           4001  rules 1 places 4 judged  283 | - | -
+glance 1 separate stays           4002  rules 2 places 3 judged  287 | 2675:NEW1 | -
+glance 1 separate stays           4003  rules 1 places 4 judged  288 | - | -
+glance 1 separate stays           4004  rules 1 places 4 judged  240 | - | -
+glance 1 separate stays           4005  rules 1 places 4 judged  276 | - | -
+glance 1 separate moves           4000  rules 3 places 5 judged  239 | - | 74:NEW1 575:look0 695:look1 | 25:NEW2 199:look0
+glance 1 separate moves           4001  rules 2 places 7 judged  255 | - | 7:NEW1 | 0:look0
+glance 1 separate moves           4002  rules 3 places 5 judged  259 | 2675:NEW1 | 22:NEW2 422:look1 501:look0 647:look2 | 0:look0
+glance 1 separate moves           4003  rules 1 places 8 judged  255 | - | - | -
+glance 1 separate moves           4004  rules 3 places 7 judged  237 | - | 19:NEW1 382:NEW2 | 1:look0
+glance 1 separate moves           4005  rules 2 places 4 judged  269 | - | 130:NEW1 | 0:look0
+glance 1 separate turned and back 4000  rules 3 places 3 judged  259 | - | 9:NEW1 550:NEW2 1412:fits1 1536:look2 1538:look1 1539:look2 1550:look1 1556:look2 1559:look1 ... 20 in all | 62:fits0
+glance 1 separate turned and back 4001  rules 4 places 5 judged  269 | - | 190:NEW1 615:NEW2 618:look1 715:NEW3 717:look1 954:fits3 958:look1 | 59:fits0 70:look1 76:look0 80:look1 82:look0 83:look1 85:look0
+glance 1 separate turned and back 4002  rules 4 places 2 judged  238 | 2675:NEW1 | 24:NEW2 26:look0 77:NEW3 | 36:look2 41:look3 44:look2 154:look0
+glance 1 separate turned and back 4003  rules 4 places 4 judged  220 | - | 23:NEW1 25:look0 39:NEW2 47:look0 61:NEW3 62:look0 74:look1 76:look0 78:look1 ... 204 in all | 315:fits0 317:look2 343:look0 353:look2 355:look0 368:look2 375:look0 377:look2 379:look0 ... 13 in all
+glance 1 separate turned and back 4004  rules 5 places 4 judged  217 | - | 37:NEW1 74:look0 203:NEW2 211:look0 290:fits1 303:look0 354:NEW3 360:look0 406:NEW4 | 21:look1 29:look4 33:look1 38:look4 40:look1 45:look4 46:look1 48:look4 50:look1 ... 37 in all
+glance 1 separate turned and back 4005  rules 3 places 4 judged  267 | - | 101:NEW1 125:look0 232:NEW2 248:look0 279:look2 285:look0 287:look2 303:look0 304:look2 ... 47 in all | 42:look0 43:look2 45:look0 47:look2 49:look0 51:look2 52:look0 55:look2 61:look0 ... 45 in all
+glance 1 revise   stays           4000  rules 1 places 3 judged  322 | - | -
+glance 1 revise   stays           4001  rules 1 places 4 judged  283 | - | -
+glance 1 revise   stays           4002  rules 1 places 3 judged  294 | 2675:REVISED0 | -
+glance 1 revise   stays           4003  rules 1 places 4 judged  288 | - | -
+glance 1 revise   stays           4004  rules 1 places 4 judged  240 | - | -
+glance 1 revise   stays           4005  rules 1 places 4 judged  276 | - | -
+glance 1 revise   moves           4000  rules 3 places 5 judged  239 | - | 74:NEW1 575:look0 695:look1 | 25:NEW2 199:look0
+glance 1 revise   moves           4001  rules 2 places 7 judged  255 | - | 7:NEW1 | 0:look0
+glance 1 revise   moves           4002  rules 2 places 6 judged  271 | 2675:REVISED0 | 78:NEW1 | 0:look0
+glance 1 revise   moves           4003  rules 1 places 8 judged  255 | - | - | -
+glance 1 revise   moves           4004  rules 2 places 7 judged  235 | - | 19:NEW1 382:REVISED1 | 0:look0
+glance 1 revise   moves           4005  rules 2 places 4 judged  269 | - | 130:NEW1 | 0:look0
+glance 1 revise   turned and back 4000  rules 3 places 4 judged  239 | - | 9:REVISED0 356:NEW1 1054:NEW2 1055:look1 | 16:REVISED1 83:REVISED1 100:look0
+glance 1 revise   turned and back 4001  rules 2 places 5 judged  232 | - | 190:REVISED0 | 71:REVISED0 228:NEW1 232:look0
+glance 1 revise   turned and back 4002  rules 4 places 4 judged  251 | 2675:REVISED0 | 29:NEW1 30:look0 99:NEW2 1265:NEW3 1272:look1 1295:look2 1395:fits3 1396:look2 1612:look3 | 36:fits0 38:look3 42:look0 44:look3 46:look0 48:look3 53:look0 55:look3 57:look0 ... 11 in all
+glance 1 revise   turned and back 4003  rules 4 places 4 judged  250 | - | 23:REVISED0 89:NEW1 90:look0 127:NEW2 146:look0 217:fits2 218:look0 407:NEW3 455:look0 ... 67 in all | 0:look2 12:look0 16:look2 24:look0 27:look2 41:look0 134:fits1 146:look0 254:look1 ... 78 in all
+glance 1 revise   turned and back 4004  rules 2 places 3 judged  179 | - | 37:REVISED0 | 161:REVISED0 326:NEW1 335:look0
+glance 1 revise   turned and back 4005  rules 2 places 5 judged  226 | - | 101:REVISED0 216:NEW1 217:look0 | 28:REVISED0
+glance 0 separate moves           4000  rules 3 places 5 judged  226 | - | 74:NEW1 575:look0 695:look1 | 25:NEW2 51:look0
+glance 0 separate moves           4001  rules 2 places 7 judged  246 | - | 7:NEW1 | 7:look0
+glance 0 separate moves           4002  rules 3 places 4 judged  228 | 2675:NEW1 | 52:NEW2 1002:look0 1120:look2 | 4:look1 104:look0
+glance 0 separate moves           4003  rules 1 places 8 judged  255 | - | - | -
+glance 0 separate moves           4004  rules 3 places 7 judged  244 | - | 19:NEW1 382:NEW2 | 5:look0
+glance 0 separate moves           4005  rules 2 places 4 judged  274 | - | 130:NEW1 | 3:look0
