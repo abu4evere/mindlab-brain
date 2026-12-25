@@ -223,3 +223,30 @@ Folder `portable/studies/practice/` (its own copy of the engine; `check_practice
 - **Is it the practice of each wire?** Not shown. The twin, who is only slower, does nearly as well. The same as in V2-3 (November).
 - **Longer away (asked by the creator):** today's Bob falls on, slower: home 75 at the start, 26 after 1,000 steps, 12 after 3,000, 7 after 6,000.
 - Guesses: home +20 (came +13), there -10 (came -1), deaths +1 (came +1.1), not clearly better than the twin (yes), soft falls further but less (yes).
+
+## Look 21: is the old knowledge wrong, or does it simply not apply here? (24 Dec, 23:39, to 25 Dec, 01:27; the creator's question and the creator's rule, beside mine)
+Folder `portable/studies/context/` (its own copy of the engine; `check_context.py`: the learning rule by hand, everything switched off = the old life, all ok). Plan, settings and guesses were committed before the first exam (aabac87a). Fly's cells, 48 old Bobs, 3,000 steps at home, then two lives of the same grown Bob: **MOVES** (other walls and the other rule: home is not wrong, it does not apply) and **TURNED** (his own walls, the rule itself turned: home is wrong now).
+- **SOFTENS (the creator's rule):** a wire gets harder while the pushes on it cancel each other, and softer when experience keeps pushing it one way.
+- **GROWS (mine):** a wire only gets harder; when he is strongly surprised and the wires that spoke are hard, a silent spare cell takes this picture and learns the new thing.
+- Controls: **hard** (only harder, no spare cells) and **spare** (spare cells, nothing hard).
+- **Step 1, how strong (Bobs 4000-4023; mean of three exams after 3,000 steps: home when moved, the new house, the turned rule):** soft 37.4; SOFTENS 10,000 / 2,000 / 400: 42.2 / 35.8 / 35.1; GROWS: 35.3 / 35.3 / 23.6. The gentlest was taken for both; for GROWS 10,000 and 2,000 were level (to one decimal). Again it is the edge of what I tried.
+- **Step 2, Bobs 4024-4047, who were not used for choosing (exams: 100 = always the good food first):**
+
+| | soft (today) | SOFTENS | GROWS | hard | SOFTENS - soft | GROWS - soft |
+|---|---|---|---|---|---|---|
+| home, 1,000 away | 33.1 | 33.3 | 42.3 | 42.3 | +0.2 [-9.2, 9.9] | +9.2 [-1.7, 20.0] |
+| home, 3,000 away | 10.2 | 20.7 | 20.2 | 23.6 | +10.5 [-4.0, 25.5] | +10.0 [-4.4, 23.5] |
+| home, 6,000 away | 3.5 | 0.8 | 15.3 | 16.7 | -2.7 [-15.6, 10.6] | +11.8 [-2.5, 26.4] |
+| new house, 3,000 | 54.3 | 59.8 | 54.1 | 57.6 | +5.5 [-4.4, 16.1] | -0.2 [-10.4, 10.0] |
+| turned rule, after 1,000 | -10.9 | -16.2 | -20.1 | -16.9 | -5.3 [-20.1, 9.9] | -9.2 [-21.7, 2.9] |
+| turned rule, after 3,000 | 36.9 | 42.7 | 23.0 | 26.4 | +5.8 [-4.1, 15.9] | **-13.9 [-24.8, -4.0]** (worse) |
+| **mean of the three at 3,000** | 33.8 | 41.1 | 32.4 | 35.9 | **+7.3 [1.0, 13.6]** | -1.4 [-7.3, 4.3] |
+| hunger, home again | 21.9 | 28.0 | 24.6 | 25.9 | **+6.0 [3.0, 9.3]** (worse) | +2.7 [-1.3, 6.5] |
+| deaths, home again | 0.8 | 1.6 | 1.2 | 1.4 | **+0.8 [0.2, 1.3]** (worse) | +0.4 [-0.2, 1.0] |
+
+All 48 (half of them chose the strength): mean of the three SOFTENS - soft +6.0 [1.5, 10.6], GROWS - soft -1.7 [-6.5, 2.8]; home after 6,000 away 7.4 / 5.6 / 13.1 / 13.2 (soft, SOFTENS, GROWS, hard).
+- **So, the creator's rule is the better one, a little.** It is above today's Bob on the mean of the three, and no single exam is clear alone. What softening does is seen beside "hard": with a turned rule he learns the new one much better (+16.4 [4.8, 28.6] after 3,000 steps). But it does not protect home: after 6,000 steps away nothing is left, and back at home he is hungrier and dies more often.
+- **Mine did not work.** It is the same as "hard": the spare cells add nothing (GROWS - hard: home -3.4, new house -3.5, turned rule -3.3, none clear). At this strength the wires need so long to get hard that no spare cell wakes in the first 1,000 steps, and only about 6 after 3,000. At the stronger settings 44 to 49 wake, and he is still not better than today's Bob on the mean. "hard 2,000" and "hard 400" were not run, so at those strengths the part of the spare cells alone is not known.
+- **The creator's question stays open.** Neither rule tells the two cases apart. When he moves, the wires of the creator's rule go soft (need head 106% to 78%, seen before the exams), nearly as when the rule is turned (87%): for a wire both look like "I was wrong".
+- **Guesses:** GROWS home +20 (came +10, on all 48 +5: wrong), new house -5 (came -0), turned rule after 1,000 -10 (came -9), after 3,000 -3 (came -14: wrong). SOFTENS home +8 (came +10), new house 0 (came +5, not clear), turned rule 0 (came -5 and +6, not clear). GROWS keeps more of home than SOFTENS, 75%: wrong after 3,000 steps (20 and 21), right after 6,000. SOFTENS better when the rule is turned, 65%: right after 3,000. Spare cells help in the new house, 70%: wrong.
+- A look, not a test: old Bobs, no rule for pass or fail, many exams side by side. Both rules are known ideas (see `PRIOR_WORK.md`).
