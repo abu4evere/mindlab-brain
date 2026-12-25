@@ -481,3 +481,20 @@ Written after look 29 was read, because one thing in it did not fit: with the ru
 - **So the numbers before this one must be read with care:** for the newest Bob, 80 "before" and 61 / 57 / 54 / 50 "after" are not the same exam; the fair "before" is about 74. Today's Bob is not touched by this (his head is never emptied).
 - **Guesses:** door 80 and empty head 73: right (80, 74). Everything given back is the door in 40 or more: right. Wires cost 3 when he notices, not clear: **wrong** (9, clear). 8 after 2,000, clear: right (6.5).
 - Look 29 had new Bobs and a rule; 29b is a look on old Bobs, made after the result was seen. Both in one small world.
+
+## Look 29c: how can both be true? (25 Dec, 12:41 to 12:50)
+29b: the wires of the home rule are harmed when he notices. 29: putting them back then does not help later. **My idea:** he relives old days at home while he is away; they repair the harm and wear down what we put back. Then the difference must stay when the home rule rests (old days do not teach it while he is away). `repair_look.py`, plan, guesses and what would count cd5c534c, before the first life. 48 other OLD Bobs, 4192-4239. Exam at home, always the fair one: he begins with the home rule and the head of the door, so only what the wires know is measured. Counted a second time with separate code: the same.
+
+| exam at home (door 80) | as he is | put back (rule and senses) | difference | the same two, home rule rests | difference |
+|---|---|---|---|---|---|
+| when he noticed | 73 | 80 | +6.6 [1.4, 11.8] | 73 / 80 | +6.5 [1.5, 11.6] |
+| 100 steps later | 75 | 78 | +2.7 [-1.2, 6.7] | 75 / 79 | +4.8 [0.1, 9.7] |
+| 1,000 later | 75 | 74 | -0.9 [-5.2, 3.3] | 72 / 73 | +0.7 [-5.3, 6.8] |
+| 2,000 later | 74 | 76 | +1.6 [-2.2, 5.5] | 71 / 72 | +1.7 [-3.4, 6.9] |
+
+- **My idea is NOT SHOWN.** Two of my three marks failed: the difference seems to shrink with reliving, but not clearly (-4.9 [-10.3, 0.7]), and at rest it shrinks just as much (-4.7 [-9.6, 0.0]). So reliving is not what wears it down.
+- **What held, now in other Bobs too:** when he notices, the home rule is already harmed (6.6 of 100 here, 9.1 in 29b).
+- **Looked at afterwards, and this is a clue, not a test:** in about half of the Bobs the home rule comes back into use while he is still in the other house, about 200 of the 2,000 steps on average. In "put back, rests" nothing but use can change the home rule. The 23 Bobs who never took it again lost exactly nothing (the same exam, room by room). The 25 who took it again lost 14.2 points [7.5, 20.9]. So there **all of the wear comes from putting on the home rule in the wrong house: in those steps it learns the wrong house.** Before he notices it is the same thing, only the first time.
+- This also explains look 29: we mended the rule once, and half of the Bobs harmed it again.
+- **Guesses:** 71 / 80 when he notices: near (73 / 80). 74 / 74 at the end: near (74 / 76). At rest 71 / 78 at the end: **wrong** for the one put back (72). "All three hold" (45%): **wrong**.
+- **The problem that is left:** what may a rule learn while he is not sure where he is?

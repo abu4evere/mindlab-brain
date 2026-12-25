@@ -1,0 +1,23 @@
+48 of 48 old Bobs noticed; noticed after the same steps in all ways: True | middle Bob 109.5
+check: put back = the door, room by room, in put back: 48 put back, rests: 48 of 48
+check: put back, rests, home rule never used again: 23 Bobs, the last exam is still the door in 23
+steps with the home rule after noticing, of 2,000 (mean): {'as he is': 214, 'put back': 248, 'as he is, rests': 212, 'put back, rests': 178}
+
+what the wires know, exam at home; door 79.8 [75.7, 83.9]
+            as he is              put back              as he is, rests       put back, rests       d, reliving           d, rests              
+noticed     73.3 [68.8, 77.6]     79.8 [75.7, 83.9]     73.4 [68.6, 77.7]     79.8 [75.7, 83.9]     6.6 [1.4, 11.8]       6.5 [1.5, 11.6]       
+100 later   75.3 [71.1, 79.1]     77.9 [74.1, 81.7]     74.6 [69.9, 78.9]     79.4 [75.3, 83.4]     2.7 [-1.2, 6.7]       4.8 [0.1, 9.7]        
+300 later   71.8 [68.0, 75.4]     74.9 [70.4, 78.9]     74.4 [69.7, 78.8]     77.6 [73.1, 81.8]     3.2 [-1.6, 8.0]       3.2 [-1.8, 8.1]       
+1,000 later 75.4 [71.6, 79.1]     74.4 [71.0, 77.8]     72.0 [67.2, 76.5]     72.7 [67.3, 77.7]     -0.9 [-5.2, 3.3]      0.7 [-5.3, 6.8]       
+2,000 later 73.9 [69.7, 77.7]     75.5 [72.1, 78.8]     70.7 [66.3, 74.8]     72.4 [66.9, 77.7]     1.6 [-2.2, 5.5]       1.7 [-3.4, 6.9]       
+change of d, reliving: -4.9 [-10.3, 0.7] | rests: -4.7 [-9.6, 0.0] | as he is, from noticing to the end: 0.6 [-4.3, 5.1] | at rest: -2.7 [-6.1, 0.6]
+(1) harmed when he notices: True (2) the difference shrinks: False (3) at rest it stays: False -> NOT SHOWN
+=== looked at afterwards: who takes the home rule again while away?
+as     never again: 21 Bobs, door   77.7 [  71.2,   84.3] noticed   70.2 [  63.3,   77.2] end   73.9 [  68.5,   79.4] | again: 27 Bobs, door   81.5 [  76.0,   87.0] noticed   75.6 [  69.6,   81.7] end   73.8 [  67.7,   79.9], door - end    7.7 [   0.6,   14.8]
+        never again, door - end    3.8 [  -5.0,   12.7] | noticing - end   -3.7 [ -10.5,    3.1] | again, noticing - end    1.9 [  -5.2,    8.9] | steps again: middle 201 most 1988 | by 100/300/1,000/2,000: [14, 54, 126, 214]
+put    never again: 25 Bobs, door   78.1 [  71.7,   84.5] noticed   78.1 [  71.7,   84.5] end   75.6 [  70.0,   81.2] | again: 23 Bobs, door   81.7 [  76.3,   87.2] noticed   81.7 [  76.3,   87.2] end   75.3 [  71.3,   79.3], door - end    6.4 [   0.4,   12.5]
+        never again, door - end    2.5 [  -3.0,    8.0] | noticing - end    2.5 [  -3.0,    8.0] | again, noticing - end    6.4 [   0.4,   12.5] | steps again: middle 222 most 1977 | by 100/300/1,000/2,000: [11, 47, 141, 248]
+as_r   never again: 21 Bobs, door   77.3 [  70.9,   83.6] noticed   75.0 [  69.6,   80.4] end   75.0 [  69.6,   80.4] | again: 27 Bobs, door   81.9 [  76.2,   87.5] noticed   72.1 [  64.7,   79.5] end   67.4 [  60.9,   73.9], door - end   14.4 [   8.3,   20.6]
+        never again, door - end    2.3 [  -5.6,   10.1] | noticing - end    0.0 [   0.0,    0.0] | again, noticing - end    4.7 [  -1.4,   10.8] | steps again: middle 231 most 1948 | by 100/300/1,000/2,000: [12, 51, 142, 212]
+put_r  never again: 23 Bobs, door   79.6 [  73.1,   86.1] noticed   79.6 [  73.1,   86.1] end   79.6 [  73.1,   86.1] | again: 25 Bobs, door   80.1 [  74.5,   85.7] noticed   80.1 [  74.5,   85.7] end   65.9 [  57.7,   74.1], door - end   14.2 [   7.5,   20.9]
+        never again, door - end    0.0 [   0.0,    0.0] | noticing - end    0.0 [   0.0,    0.0] | again, noticing - end   14.2 [   7.5,   20.9] | steps again: middle 156 most 1849 | by 100/300/1,000/2,000: [12, 44, 132, 178]
