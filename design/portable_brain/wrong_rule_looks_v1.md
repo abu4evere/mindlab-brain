@@ -499,3 +499,20 @@ Written after look 29 was read, because one thing in it did not fit: with the ru
 - **Guesses:** 71 / 80 when he notices: near (73 / 80). 74 / 74 at the end: near (74 / 76). At rest 71 / 78 at the end: **wrong** for the one put back (72). "All three hold" (45%): **wrong**.
 - **How does the home rule come back? (12:53, counted from the saved files of look 29, no new life; `back_to_home.py`.)** By a look: in 51 of 52 returns he took the other house for a place where the home rule holds. Mostly it is short (the middle return lasts 13 steps), but a few last hundreds, and the ten longest hold 79% of all these steps. In those 48 Bobs it was rarer than here: 17 of 47 Bobs, 73 steps on average.
 - **The problem that is left:** what may a rule learn while he is not sure where he is?
+
+## Look 28c: how much of home does he still KNOW? (25 Dec, 12:54 to 13:13)
+Look 28 measured again with the fair exam of look 29b: he begins every room with the home rule and with the head he had at the door; only the wires are his own of that day. The head of the door is lent to the copy who takes the exam, nothing in his life is changed. The same lives of the same 48 old Bobs (4240-4287), checked step by step against the files of look 28. `fair_long_look.py`, plan and guesses 8c33ebf8. Counted a second time with separate code: the same.
+
+| steps away | newest Bob, look 28 | newest Bob, **what he knows** | today's Bob, look 28 | today's Bob, **what he knows** |
+|---|---|---|---|---|
+| 0 (the door) | 80 | 80 [78, 83] | 81 | 81 [78, 83] |
+| 2,000 | 61 | 73 [68, 78] | 23 | 47 [41, 52] |
+| 6,000 | 57 | 68 [62, 74] | 12 | 35 [28, 41] |
+| 12,000 | 54 | 67 [61, 72] | 3 | 25 [19, 30] |
+| **20,000** | 50 | **61 [55, 66]** | 1 | **13 [7, 20]** |
+
+- **Both Bobs know more of home than look 28 said.** After 20,000 steps the newest Bob still knows three quarters of what he knew at the door, today's Bob about a sixth. The rest of the old number was how they begin: the newest with an empty head and sometimes the wrong rule (10.6 [4.5, 17.6]), today's with a head full of the other house (12.2 [6.3, 18.1]).
+- **The newest Bob still forgets, slowly:** from 6,000 to 20,000 steps 7.6 more points [2.7, 12.3]. Today's Bob loses 21 in the same time.
+- **Look 28's numbers stay true for what they measure:** how he does when he suddenly stands in a room at home. The new ones say what is left in the wires. They need our help (a lent head and rule), so they are never "how good he is".
+- **Guesses:** newest 73 / 71 / 69 / 66: near, the last one too high (61). Still sinks, clear (55%): right. Today's Bob 35 / 18 / 10 / 5 and "not clearly above 0 at the end" (60%): **wrong**, he knows more than I thought.
+- One small world, old Bobs. Not measured: how much a head of the door alone could tell him.
