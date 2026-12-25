@@ -12,6 +12,9 @@ Reading the code can miss something, so here Bob is put on trial. Only Bobs whos
   mixed wires      his 32 senses come in an order thrown by dice, and his 3 moves are dealt anew, once for his whole life. If some code knew which wire is food or which move is ahead, he would be lost. GIVEN if he is clearly worse than with straight wires (whole interval of the difference below 0).
   random moves     the exam taken by dice: the exam itself must not hand out points. WRONG EXAM if its interval does not hold 0.
   Also: does he do as well when food X is the good one as when food Y is? (both kinds of Bobs are in the files of look 28); and does the word "this life is over" tell him more than his hunger does?
+3 MORE BOBS (added 25 Dec, 11:52, after 2 was read). Two numbers of trial 2 pass the rule and still are not clean: lying hunger 8.9 [-0.4, 19.4] and newborn -7.7 [-13.4, -2.3], below chance. With 24 Bobs that can be luck or a leak. So the same once more with other old Bobs:
+  lying hunger with 96 (4144-4239), newborn with all 264 old Bobs who were not in trial 2 (4000-4239, 4264-4287). The rule: only the other Bobs count. GIVEN if one of the two is above 0 with its whole interval. No third time.
+  python own_work.py more [workers]
 GUESSES (before the first run): 1 all the same. 2 newborn 0, lying hunger 0 (interval about +-8), mixed wires as good as straight ones (about 80), random 0."""
 import json
 import sys
@@ -159,6 +162,14 @@ def trial(j):
     return r
 
 
+def newborn(seed):
+    sys.path.insert(0, str(HERE.parent / "head"))
+    import back_look as Q
+    L = Q.born("alone, clear", seed)
+    x = L.test_in(Q.K.HOME)[:, 0]
+    return {"seed": seed, "newborn": 100 * float((x == 1).mean() - (x == 0).mean()), "good": int(L.houses[0][1])}
+
+
 def show():
     sys.path.insert(0, str(HERE.parent / "head"))
     import long_look as Q
@@ -177,8 +188,11 @@ def show():
             print(f"   {'':14s} hunger, last 1,000: " + "".join(f"{k} {ok(get(w, k, 'hunger, last 1,000')):22s}" for k in KINDS))
         print("   random moves  ", ok([x["random"] for x in d if "random" in x]))
         print("   steps where 'this life is over' told him more than his hunger:", sum(x["end says more than hunger"] for x in d))
+    if (OUT / "more.json").exists():
+        a, b = json.loads((OUT / "more.json").read_text())
+        print(f"\n3 MORE BOBS: lying hunger {ok([x['grown'] for x in a])} ({len(a)} other Bobs), newborn {ok([x['newborn'] for x in b])} ({len(b)} other Bobs; food X good {ok([x['newborn'] for x in b if x['good'] == 0])}, food Y good {ok([x['newborn'] for x in b if x['good'] == 1])})")
     bal = lambda d, n: (lambda b: 100 * ((b == 1).mean() - (b == 0).mean()))(np.array(d["exams"][n])[:, 0])
-    print("\n3 Is one food liked from birth? Look 28's 48 Bobs, exam at home before they moved, and after 20,000 steps away")
+    print("\n4 Is one food liked from birth? Look 28's 48 Bobs, exam at home before they moved, and after 20,000 steps away")
     for w in ("alone, clear", "today"):
         for n in ("home, before", "home, 20,000 away"):
             v = {g: [bal(json.loads(Q.file(w, s).read_text()), n) for s in Q.SEEDS if Q.H.R.homes(s)[0][1] == g] for g in (0, 1)}
@@ -190,6 +204,14 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     if what == "show":
         show()
+    elif what == "more":
+        t = time.time()
+        with ProcessPoolExecutor(n, max_tasks_per_child=8) as ex:
+            b = list(ex.map(newborn, [s for s in range(4000, 4288) if s not in SEEDS]))
+        with ProcessPoolExecutor(n, max_tasks_per_child=1) as ex:
+            a = list(ex.map(trial, [("alone, clear", "lying hunger", s) for s in range(4144, 4240)]))
+        (OUT / "more.json").write_text(json.dumps([a, b]))
+        print("ALL DONE", round((time.time() - t) / 60, 1), "min", flush=True)
     else:
         t, jobs = time.time(), lot() if what == "blind" else [(w, k, s) for s in SEEDS for w in ("alone, clear", "today") for k in KINDS]
         print(time.strftime("%H:%M:%S"), len(jobs), "lives", flush=True)
