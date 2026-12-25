@@ -1,0 +1,49 @@
+4048 rule now 1 of 6 | 1000 times: 5/5 -> 4/5  81 times: 3/3 -> ?
+4049 rule now 1 of 2 | 1000 times: 5/5 -> 4/5  776 times: 5/5 -> 5/5
+4050 rule now 1 of 2 | 518 times: 5/5 -> 5/5  107 times: 4/5 -> 4/5  1000 times: 3/5 -> 2/5
+4051 rule now 4 of 5 | 1000 times: 5/5 -> ?  516 times: 5/5 -> 5/5  663 times: 5/5 -> 5/5
+4052 rule now 1 of 2 | 1000 times: 3/5 -> 3/5  79 times: 5/5 -> 5/5  38 times: 3/3 -> ?
+4053 rule now 1 of 3 | 1000 times: 4/5 -> 4/5  155 times: 1/2 -> ?  551 times: 5/5 -> 5/5
+4054 rule now 2 of 4 | 1000 times: 5/5 -> 4/5  254 times: 5/5 -> 5/5
+4055 rule now 1 of 5 | 1000 times: 5/5 -> 4/5  553 times: 4/5 -> 4/5  42 times: 4/5 -> 4/5
+4056 rule now 3 of 4 | 290 times: 5/5 -> 5/5  1000 times: 4/5 -> 4/5
+4057 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  308 times: 4/5 -> 4/5  321 times: 4/5 -> 4/5
+4058 rule now 1 of 2 | 1000 times: 4/5 -> 3/5  413 times: 5/5 -> 5/5  11 times: 0/0 -> ?
+4059 rule now 1 of 2 | 1000 times: 4/5 -> 4/5  44 times: 5/5 -> 5/5  391 times: 0/0 -> ?
+4060 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  162 times: 5/5 -> 5/5
+4061 rule now 1 of 2 | 1000 times: 4/5 -> 4/5  174 times: 5/5 -> 5/5  23 times: 0/0 -> ?  32 times: 1/1 -> ?
+4062 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  86 times: 3/3 -> ?
+4063 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  1000 times: 5/5 -> 5/5
+4064 rule now 2 of 3 | 1000 times: 2/5 -> 2/5  478 times: 3/5 -> 3/5  9 times: 0/0 -> ?
+4065 rule now 1 of 4 | 1000 times: 5/5 -> 5/5  167 times: 4/5 -> 4/5  45 times: 4/5 -> 4/5
+4066 rule now 1 of 2 | 1000 times: 5/5 -> 4/5  331 times: 4/5 -> 4/5  160 times: 3/5 -> 3/5  14 times: 0/0 -> ?
+4067 rule now 4 of 5 | 1000 times: 5/5 -> 5/5  98 times: 4/5 -> 4/5  62 times: 4/4 -> 4/4
+4068 rule now 2 of 3 | 1000 times: 5/5 -> 5/5  775 times: 5/5 -> 5/5  18 times: 0/0 -> ?  9 times: 1/1 -> ?
+4069 rule now 1 of 2 | 1000 times: 4/5 -> 4/5  762 times: 5/5 -> 5/5  15 times: 0/1 -> ?
+4070 rule now 2 of 4 | 1000 times: 5/5 -> 4/5  329 times: 5/5 -> 5/5  60 times: 1/2 -> ?  30 times: 0/0 -> ?
+4071 rule now 3 of 4 | 1000 times: 5/5 -> 5/5  328 times: 5/5 -> 5/5  46 times: 5/5 -> 5/5
+4072 rule now 2 of 4 | 1000 times: 4/5 -> 4/5  94 times: 0/0 -> ?
+4073 rule now 2 of 3 | 1000 times: 4/5 -> 2/5  74 times: 5/5 -> 5/5  398 times: 4/5 -> 4/5
+4074 rule now 1 of 2 | 1000 times: 5/5 -> 4/5  654 times: 5/5 -> 5/5
+4075 rule now 1 of 2 | 1000 times: 4/5 -> 2/5  205 times: 0/0 -> ?  402 times: 5/5 -> 5/5  60 times: 0/0 -> ?
+4076 rule now 1 of 4 | 1000 times: 5/5 -> 4/5  307 times: 4/5 -> 4/5  145 times: 5/5 -> 5/5  98 times: 5/5 -> 5/5
+4077 rule now 1 of 2 | 1000 times: 3/5 -> 2/5  473 times: 3/5 -> 3/5  169 times: 4/5 -> 4/5
+4078 rule now 1 of 3 | 1000 times: 4/5 -> 4/5  788 times: 5/5 -> 3/5  129 times: 5/5 -> 5/5
+4079 rule now 0 of 2 | 1000 times: 4/5 -> 4/5  289 times: 4/5 -> 4/5  78 times: 2/2 -> ?
+4080 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  40 times: 5/5 -> 5/5  71 times: 2/2 -> ?
+4081 rule now 1 of 3 | 1000 times: 5/5 -> 5/5  1000 times: 5/5 -> 5/5
+4082 rule now 6 of 8 | 922 times: 4/5 -> 4/5  1000 times: 4/5 -> 4/5  541 times: 5/5 -> 2/5  38 times: 5/5 -> 5/5
+4083 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  140 times: 5/5 -> 5/5  65 times: 5/5 -> 5/5
+4084 rule now 0 of 1 | 1000 times: 5/5 -> 5/5  487 times: 5/5 -> 5/5
+4085 rule now 1 of 2 | 1000 times: 5/5 -> 5/5
+4086 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  264 times: 5/5 -> 5/5
+4087 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  165 times: 4/5 -> 4/5  500 times: 5/5 -> 5/5  12 times: 0/0 -> ?
+4088 rule now 1 of 2 | 1000 times: 5/5 -> 5/5  460 times: 5/5 -> 5/5  112 times: 0/0 -> ?  96 times: 5/5 -> 5/5
+4089 rule now 2 of 4 | 1000 times: 4/5 -> 4/5  628 times: 5/5 -> 5/5  354 times: 5/5 -> 5/5  10 times: 1/1 -> ?
+4090 rule now 0 of 2 | 1000 times: 5/5 -> 5/5  1000 times: 5/5 -> 4/5
+4091 rule now 1 of 2 | 1000 times: 4/5 -> 4/5  183 times: 4/4 -> 4/4  541 times: 4/5 -> 4/5  15 times: 0/0 -> ?
+4092 rule now 1 of 3 | 109 times: 2/3 -> ?  1000 times: 5/5 -> 5/5  182 times: 5/5 -> 5/5
+4093 rule now 1 of 2 | 1000 times: 5/5 -> 3/5  90 times: 4/4 -> 4/4  44 times: 5/5 -> 5/5  10 times: 0/0 -> ?
+4094 rule now 2 of 3 | 1000 times: 5/5 -> 5/5  490 times: 4/5 -> 4/5  8 times: 1/1 -> ?  55 times: 5/5 -> 5/5
+4095 rule now 2 of 3 | 1000 times: 5/5 -> 5/5  1000 times: 4/5 -> 2/5
+share of his home places, by how many of the last 5 bites the old rule had right: {'not known': 3, 2: 8, 3: 8, 4: 35, 5: 46}
