@@ -1,0 +1,8 @@
+school, apples per life, blocks of 5 lives
+ today   0.83  1.69  2.47  3.08  3.72  4.32  4.73  5.17 | steps in school 4851 | exam 4.21
+ own     0.72  1.39  1.92  2.38  2.75  3.06  3.39  3.69 | steps in school 3990 | exam 3.88
+ new     0.75  1.43  1.95  2.35  2.67  3.04  3.38  3.54 | steps in school 4040 | exam 3.60
+ small   0.75  1.43  1.95  2.35  2.67  3.04  3.38  3.54 | steps in school 4040 | exam 3.60
+ big     0.85  1.51  2.04  2.44  2.79  3.04  3.33  3.59 | steps in school 3908 | exam 3.61
+own - today, school lives 31-40 -1.42 [-1.65, -1.18] | exam after school -0.33 [-0.63, -0.04]
+small - own (refreshing alone), school 31-40 -0.08 [-0.20, +0.05] | exam -0.27 [-0.54, -0.02]
