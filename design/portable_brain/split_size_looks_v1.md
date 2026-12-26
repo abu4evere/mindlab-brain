@@ -65,3 +65,56 @@ For each new kind of Bob, 24 of them (3000-3023): the same 22 boards on the day 
 - **How to split the reliving:** picking by surprise, and mixing it with picking evenly, is Schaul et al. 2016 (*Prioritized Experience Replay*, arXiv 1511.05952). Always keeping a share of fresh moments: Zhang & Sutton 2017 (arXiv 1712.01275). By surprise, by reward, or evenly against forgetting: Isele & Cosgun 2018 (arXiv 1802.10269), where even keeping was best. Half new, half old against forgetting: Rolnick et al. 2019 (CLEAR, arXiv 1811.11682). So no way of mixing here is new; only what it does in this small brain with two bodies.
 - **Size and forgetting:** Mirzadeh et al. 2022 (ICML, arXiv 2110.11526): wider networks forget less, deeper ones do not. Ramasesh et al. 2022 (ICLR): bigger networks that were trained on much before forget less. But a 2025 paper (arXiv 2506.16884) finds that this hangs on how the learning step is scaled with width, and another (arXiv 2310.00137) that width helps only if each task is not learned to the end. (Abstracts and search summaries only.)
 - **An own part for each task:** Progressive Networks (Rusu et al. 2016, arXiv 1606.04671) and many since.
+
+# Results (25 Dec 2026, 22:37)
+864 lives and 288 newborn / lying-hunger trials, all done, none left out. Counted with `show.py` as committed before the first result was read; outputs `show_1_out.txt`, `show_2_out.txt`, `show_trial_out.txt` in `portable/studies/split_size/`. Look 1 was read at 20:51, while look 2 was still running; nothing was changed after it. Nobody else has recounted these looks.
+
+## Nothing given
+In all six new kinds the lying-hunger Bob eats no more than random moves (0.11 to 0.23 against 0.31) and no more than the newborn (0.17 to 0.33). All clean by the rule.
+
+## Look 1, 240 old Bobs, apples a life
+| Bob | school 31-40 | exam after school | after the trip | home, ten lives |
+|---|---|---|---|---|
+| TODAY | 5.17 [4.66, 5.69] | 4.33 | 1.22 [1.07, 1.39] | 3.47 [3.10, 3.87] |
+| EVEN (= NEW) | 3.51 [3.26, 3.79] | 3.99 | 2.43 [2.14, 2.77] | 3.26 [3.06, 3.48] |
+| HALF | 5.80 [5.30, 6.34] | 4.98 | 2.18 [1.93, 2.47] | 4.47 [4.06, 4.89] |
+| SURPRISE | 5.30 [4.78, 5.87] | 4.55 | 1.87 [1.67, 2.09] | 4.00 [3.61, 4.41] |
+| random moves | | 0.34 | 0.33 | 0.33 |
+
+| | school | after the trip | home |
+|---|---|---|---|
+| HALF minus EVEN | +2.29 [+1.75, +2.85] | -0.25 [-0.66, +0.15] | +1.21 [+0.77, +1.65] |
+| HALF minus TODAY | +0.64 [-0.02, +1.28] | +0.96 [+0.66, +1.28] | +1.00 [+0.45, +1.54] |
+| SURPRISE minus EVEN | +1.79 [+1.27, +2.34] | -0.56 [-0.91, -0.23] | +0.73 [+0.31, +1.16] |
+| SURPRISE minus TODAY | +0.14 [-0.49, +0.77] | +0.65 [+0.39, +0.91] | +0.53 [+0.03, +1.02] |
+
+**By the rule written before: neither is worth a real test.** Both pass points 1 and 3 and fail point 2 (lower end above -0.5): HALF with -0.66, SURPRISE with -0.91.
+- SURPRISE is clearly worse than EVEN after the trip. That miss is real.
+- HALF's miss is a "not known": he may be as good as EVEN after the trip, or up to 0.66 apples worse. With 240 Bobs the interval is 0.4 wide to each side, so a Bob who is truly equal would have failed this point about one time in three. I did not work that out before setting the rule. **Said after seeing the result**, so it is no reason to call it passed; it is a reason to ask it again with more, new Bobs and a rule fixed before.
+- The rule's last sentence ("if neither does, learning fast and keeping are a real either-or") goes further than these numbers for HALF. For SURPRISE it holds in part: more keeping than TODAY, less than EVEN.
+
+## Look 2, 96 old Bobs, apples a life
+| Bob | school 31-40 | after the trip | share kept | home, ten lives |
+|---|---|---|---|---|
+| x1 | 3.41 | 1.30 [1.09, 1.54] | 35% [27, 46] | 2.42 |
+| x2 | 3.46 | 1.71 [1.43, 2.01] | 48% [38, 60] | 2.81 |
+| x4 | 3.52 | 1.45 [1.18, 1.80] | 34% [28, 42] | 2.87 |
+| x8 | 3.12 | 1.72 [1.37, 2.14] | 57% [43, 75] | 2.70 |
+| x16 | 3.28 | 1.72 [1.47, 2.00] | 55% [45, 67] | 2.60 |
+| split x2 (= NEW) | 3.41 | 2.32 [1.85, 2.89] | 62% [49, 79] | 3.29 |
+| split x8 | 3.52 | 2.05 [1.75, 2.39] | 49% [40, 59] | 3.48 |
+| TODAY | 5.36 | 1.22 [1.03, 1.43] | 27% [22, 34] | 3.50 |
+
+- **More room helps: not shown, by a hair.** +0.09 apples per doubling [-0.00, +0.17]. x16 minus x1 is +0.42 [+0.10, +0.74], but x2 minus x1 is the same +0.41 [+0.07, +0.77]: what room gives came with the first doubling, and eight times more on top added nothing that can be seen.
+- **Room alone is not enough; keeping apart does more.** x16 minus split x2: -0.60 [-1.22, -0.08], with an eighth of the know-how numbers on the split side.
+- **Does keeping apart still help when there is room?** split x8 minus x8 after the trip: +0.34 [-0.19, +0.84], open. Over the ten lives back home: +0.78 [+0.38, +1.19], yes.
+- **Size does not make him learn faster:** school -0.06 per doubling [-0.17, +0.05].
+- x1 and split x2 have the same school lives, and so have x4 and split x8, as they must (one body, same brain).
+- "x16" is the know-how only; the whole brain with two bodies goes from about 10,150 to about 62,300 numbers, six times.
+
+## The guesses
+Right or near: HALF learns faster (85%); school of EVEN, SURPRISE, TODAY; after the trip all four of look 1; share kept of x1, x2, split x2; room alone not enough (I gave 8%); keeping apart does more than x16 (55%); x16 does not learn faster (35%).
+Wrong: HALF in school (4.3, came out 5.8, above TODAY); HALF passes all three (50%, no); slope above 0 (55%, no); share kept of x4 (47%, came out 34%), x8 and x16 (48%, came out 57 and 55%), split x8 (63%, came out 49%); split x8 above x8 after the trip (60%, not shown).
+
+## What stays open
+Whether HALF keeps as much as EVEN. That needs new Bobs (from 4336), more of them, and the creator's yes. `portable/core` is not changed.
