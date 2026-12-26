@@ -12,6 +12,8 @@ import numpy as np
 
 from portable.agent import Agent
 from portable.body import felt
+from portable.core.replay import WAYS
+from portable.fast import build
 from portable.fast.build import LIB
 
 D, I64 = C.c_double, C.c_int64
@@ -21,7 +23,7 @@ _lib = None
 def lib():
     global _lib
     if _lib is None:
-        if not LIB.exists() or LIB.stat().st_mtime < (Path(__file__).parent / "core.cpp").stat().st_mtime:
+        if not LIB.exists() or LIB == build.LIB and LIB.stat().st_mtime < (Path(__file__).parent / "core.cpp").stat().st_mtime:  # a study checks its own engine
             raise RuntimeError("build the C++ engine first: python portable/fast/build.py")
         L, V, i = C.CDLL(str(LIB)), C.c_void_p, C.c_int
         for name, res, args in (("pb_new", V, [V] * 6), ("pb_free", None, [V]), ("pb_body", i, [V, i, i, i] + [V] * 5), ("pb_clear_window", None, [V]),
@@ -29,6 +31,10 @@ def lib():
                                 ("pb_learn2", None, [V, i, i, i, D, D] + [V] * 7), ("pb_learn3", None, [V, i] + [V] * 4), ("pb_memory", I64, [V] * 4)):
             f = getattr(L, name)
             f.restype, f.argtypes = res, args
+        for name, args in (("pb_ways", [V, i, i]), ("pb_own", [V, i, V, V])):  # the engines of older studies do not have them
+            if hasattr(L, name):
+                f = getattr(L, name)
+                f.restype, f.argtypes = None, args
         _lib = L
     return _lib
 
@@ -66,6 +72,8 @@ class FastAgent(Agent):
         value, keys = _with_opt(self.value.opt)
         assert keys == ["0.W", "0.b", "1.W", "1.b"]
         self._c = C.c_void_p(self._L.pb_new(ints, reals, gru, slow, model, value))
+        if cfg.relive != "surprise" or cfg.refresh:
+            self._L.pb_ways(self._c, WAYS.index(cfg.relive), int(cfg.refresh))
         self._hn, self._hsn, self._za = (np.zeros(cfg.d_z) for _ in range(3))
         self._errs, self._sizes = np.zeros(3), np.zeros(2, np.int64)
         self.plan_fn = self.fast_plan
@@ -89,6 +97,8 @@ class FastAgent(Agent):
             assert k1 == ["inp.W", "inp.b", "act_emb", "dec.0.W", "dec.0.b", "dec.1.W", "dec.1.b"] and k2 == ["lin_on.W", "lin_on.b", "lin_sn.W", "lin_sn.b"]
             assert k3 == [f"{s}.{x}" for s in ("lin_z", "lin_a", "lin_o", "lin_s") for x in "Wb"] and k4 == ["0.W", "0.b", "1.W", "1.b"]
             self._cbody[i] = self._L.pb_body(self._c, body.n_senses, body.n_needs, b.n_actions, ad, _table([b.adapter.slow_inp["W"], b.adapter.slow_inp["b"]]), hd, ha, hb)
+            if b.model is not self.model:
+                self._L.pb_own(self._c, self._cbody[i], _with_opt(b.model.opt)[0], _with_opt(b.value.opt)[0])
         if before is not None and before != i:
             self._L.pb_clear_window(self._c)
         return i

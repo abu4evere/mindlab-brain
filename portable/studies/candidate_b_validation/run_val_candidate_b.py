@@ -33,7 +33,7 @@ REPOS = {
 def run_buttons_seed(seed: int) -> dict:
     from portable.agent import Agent
     from portable.body import check_obs, felt
-    from portable.config import Config
+    from portable.config import before_here as Config
     from portable.worlds.buttons import ButtonWorld
 
     agent = Agent(Config(), np.random.default_rng(seed))
@@ -84,7 +84,7 @@ def run_buttons_seed(seed: int) -> dict:
 def run_snake_seed(seed: int) -> dict:
     from portable.agent import Agent
     from portable.body import check_obs
-    from portable.config import Config
+    from portable.config import before_here as Config
     from portable.worlds.snake import SnakeWorld
 
     agent = Agent(Config(), np.random.default_rng(seed))

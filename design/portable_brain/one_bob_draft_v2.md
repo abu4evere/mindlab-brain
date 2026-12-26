@@ -1,6 +1,6 @@
 # One Bob from the best parts (DRAFT v2, 26 Dec 2026)
 
-**Status:** second sketch, after the council (`roundtable_one_bob_v1_2026-12-26.md`) and the coin check below. Nothing built, nothing locked, `portable/core` not changed. Nothing is built before the test on the 720 new Bobs is read.
+**Status:** second sketch, after the council (`roundtable_one_bob_v1_2026-12-26.md`) and the coin check below. Nothing built, nothing locked, `portable/core` not changed. Nothing is built before the test on the 720 new Bobs is read. (Read on 26 Dec, 18:04: HERE passed and is Bob since then, `findings_who_lives_best.md`.)
 **The creator's order, 26 Dec, about 03:00:** "ok so we should try on new Bob and then put all best Bobs in one brain and try it together." The first half runs now (`study_who_lives_best_frozen.md`). This is for the second half.
 
 ## The parts on the table

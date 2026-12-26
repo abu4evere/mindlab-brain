@@ -2,6 +2,9 @@
 // follows its Python twin line by line (named beside it). What stays in Python: learning progress and situations, the worlds, the
 // starting weights, every random draw. The weights are the Python agent's own numpy arrays, changed in place.
 // Rows of a weight matrix are inputs: y = x @ W. Sums run in order, so results differ from numpy's only by rounding (about 1e-16).
+// Since 26 Dec 2026 (design/portable_brain/findings_who_lives_best.md): pb_ways says how the older moments are picked (`even` = place in
+// replay.WAYS) and whether inner states are refreshed; pb_own gives a body its own predictor and scorer. Without these calls it is Bob before
+// that day. pb_store and pb_picked only read; checks use them.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -97,7 +100,7 @@ struct Win { Vec s, d; int a; };
 struct Body {
     int S, N, A; P inpW, inpb, emb; Net dec; double *slowW, *slowb; std::vector<P *> ps; long long step = 0;   // Adapter
     P on[2], sn[2]; std::vector<P *> hp; long long hstep = 0; Vec rel; std::vector<char> has;                  // NeedHead
-    Fac act; Net blind;                                                                                        // ProgressHeads
+    Fac *model = nullptr; Net *value = nullptr; Fac act; Net blind;                                                                                        // ProgressHeads
 };
 struct Core {
     int I, Z, Ad, F, bptt, cap, depth, topk, budget; double lr, slow, oldshare, scale, gamma;
@@ -105,6 +108,7 @@ struct Core {
     std::vector<Win> win; Vec h0;
     std::vector<Entry> pool; std::vector<int> freel, recent; size_t head = 0; std::vector<int> heap; long long seq = 0;   // recent: queue from `head`
     std::vector<int> relM, relV;                                                                               // only counted, never read: how often moment `seq` was relived by the model, by Value
+    std::vector<int> where, picked; int even = 0; long long turn = 0; bool fresh = false;                                                  // where: moment `seq` -> its place in the store; the two ways of reliving
     Vec z, za; int pb = 0;                                                                                     // kept from learn1 to learn2
     size_t nrec() const { return recent.size() - head; }
     bool less(int a, int b) const { const Entry &x = pool[a], &y = pool[b]; return x.pri < y.pri || (x.pri == y.pri && x.seq < y.seq); }
@@ -141,15 +145,15 @@ static double learn_window(Core &c, Body &b) {                                  
     adam(c.gps, c.gstep, c.lr); adam(b.ps, b.step, c.lr); c.win.clear(); return n > 1 ? loss / (n - 1) : 0.0;
 }
 static double model_learn(Core &c, Body &b, const double *z, int a, const double *zt, const double *dt) {      // ActionModel.learn
-    const int Z = c.Z, N = b.N, F = c.F, S = Z + c.Ad; Fac &m = c.model; double zn[256], dn[64], s[64]; for (P *p : m.ps) p->zero(); for (P *p : b.hp) p->zero();
+    Fac &m = *b.model; const int Z = c.Z, N = b.N, F = m.F, S = Z + c.Ad; double zn[256], dn[64], s[64]; for (P *p : m.ps) p->zero(); for (P *p : b.hp) p->zero();
     m.factors(z, b.emb.p + a * c.Ad); m.out(zn); lin(b.on[0], b.on[1], m.f.data(), F, N, dn); lin(b.sn[0], b.sn[1], m.za.data(), S, N, s); add(dn, s, N);
     for (int j = 0; j < Z; j++) zn[j] -= zt[j]; for (int j = 0; j < N; j++) dn[j] -= dt[j];
     const double err = (dot(zn, zn, Z) + dot(dn, dn, N)) / (Z + N), k = 2.0 / (Z + N); for (int j = 0; j < Z; j++) zn[j] *= k; for (int j = 0; j < N; j++) dn[j] *= k;
     m.outback(zn); back(b.on[0], b.on[1], m.f.data(), dn, F, N); addmv(dn, b.on[0].p, F, N, m.df.data()); back(b.sn[0], b.sn[1], m.za.data(), dn, S, N); m.facback();
     adam(m.ps, m.step, c.lr); adam(b.hp, b.hstep, c.lr); b.rel[a] = b.has[a] ? 0.98 * b.rel[a] + 0.02 * err : err; b.has[a] = 1; return err;
 }
-static void td(Core &c, const double *z, double r, const double *zn, bool term) {                              // Value.td_update
-    double v = 0, p = 0; if (!term) c.value.fwd(zn, &v); const double target = r + c.gamma * v; c.value.zero(); c.value.fwd(z, &p); const double d = -(target - p); c.value.bwd(&d, nullptr); adam(c.value.ps, c.value.step, c.lr);
+static void td(Core &c, Body &b, const double *z, double r, const double *zn, bool term) { Net &V = *b.value;                              // Value.td_update
+    double v = 0, p = 0; if (!term) V.fwd(zn, &v); const double target = r + c.gamma * v; V.zero(); V.fwd(z, &p); const double d = -(target - p); V.bwd(&d, nullptr); adam(V.ps, V.step, c.lr);
 }
 
 API Core *pb_new(const int *i, const double *d, double **g, double **gslow, double **mo, double **va) {
@@ -157,14 +161,16 @@ API Core *pb_new(const int *i, const double *d, double **g, double **gslow, doub
     const int X = c->I + c->Ad, Z = c->Z, n[3] = {X * Z, Z * Z, Z}; for (int k = 0; k < 9; k++) { c->g[k] = mk(g, 9, k, n[k % 3]); c->gp[k] = g[k]; c->gs[k] = gslow[k]; c->gps.push_back(&c->g[k]); }
     c->model.init(mo, Z, c->Ad, c->F, Z); c->value.init(va, Z, c->F, 1); return c;
 }
-API void pb_free(Core *c) { for (Body *b : c->bodies) delete b; delete c; }
+API void pb_free(Core *c) { for (Body *b : c->bodies) { if (b->model != &c->model) { delete b->model; delete b->value; } delete b; } delete c; }
 API int pb_body(Core *c, int S, int N, int A, double **ad, double **slow, double **hd, double **ha, double **hb) {
     Body *b = new Body; b->S = S; b->N = N; b->A = A; const int O = S + N; b->inpW = mk(ad, 7, 0, O * c->I); b->inpb = mk(ad, 7, 1, c->I); b->emb = mk(ad, 7, 2, A * c->Ad);
     double *q[12]; for (int k = 0; k < 4; k++) for (int j = 0; j < 3; j++) q[j * 4 + k] = ad[j * 7 + 3 + k]; b->dec.init(q, c->Z, c->F, O); b->slowW = slow[0]; b->slowb = slow[1];
     b->ps = {&b->inpW, &b->inpb, &b->emb, &b->dec.W0, &b->dec.b0, &b->dec.W1, &b->dec.b1};
-    b->on[0] = mk(hd, 4, 0, c->F * N); b->on[1] = mk(hd, 4, 1, N); b->sn[0] = mk(hd, 4, 2, (c->Z + c->Ad) * N); b->sn[1] = mk(hd, 4, 3, N); b->hp = {&b->on[0], &b->on[1], &b->sn[0], &b->sn[1]}; b->rel.assign(A, 0); b->has.assign(A, 0);
+    b->model = &c->model; b->value = &c->value; b->on[0] = mk(hd, 4, 0, c->model.F * N); b->on[1] = mk(hd, 4, 1, N); b->sn[0] = mk(hd, 4, 2, (c->Z + c->Ad) * N); b->sn[1] = mk(hd, 4, 3, N); b->hp = {&b->on[0], &b->on[1], &b->sn[0], &b->sn[1]}; b->rel.assign(A, 0); b->has.assign(A, 0);
     b->act.init(ha, c->Z, c->Ad, c->F, O); b->blind.init(hb, c->Z, c->F, O); c->bodies.push_back(b); return (int)c->bodies.size() - 1;
 }
+API void pb_own(Core *c, int body, double **mo, double **va) { Body &b = *c->bodies[body]; b.model = new Fac; b.model->init(mo, c->Z, c->Ad, c->model.F, c->Z); b.value = new Net; b.value->init(va, c->Z, c->model.F, 1); }
+API void pb_ways(Core *c, int even, int fresh) { c->even = even; c->fresh = fresh != 0; }
 API void pb_clear_window(Core *c) { c->win.clear(); }
 API double pb_act(Core *c, int body, int train, int prev, const double *s, const double *d, const double *h, const double *hs, double *hn, double *hsn) {   // Encoder.step, code_slow
     Flush fz;
@@ -175,7 +181,7 @@ API double pb_act(Core *c, int body, int train, int prev, const double *s, const
 struct Node { double z[128], n[16], acc, score; int first, depth; };
 API int pb_plan(Core *c, int body, const double *z, const double *needs, const double *bonus, double *best) {   // imagine.plan, all but the draw among equals
     Flush fz;
-    Body &b = *c->bodies[body]; Fac &m = c->model; const int Z = c->Z, F = c->F, N = b.N, A = b.A, Ad = c->Ad; int calls = 0; Vec al(A * F), zl(F), sz(Z), sn(N), f(F); std::vector<Node> fr, ch;
+    Body &b = *c->bodies[body]; Fac &m = *b.model; const int Z = c->Z, F = m.F, N = b.N, A = b.A, Ad = c->Ad; int calls = 0; Vec al(A * F), zl(F), sz(Z), sn(N), f(F); std::vector<Node> fr, ch;
     for (int a = 0; a < A; a++) lin(m.q[2], m.q[3], b.emb.p + a * Ad, Ad, F, &al[a * F]);
     auto expand = [&](const double *pz, const double *pn, int first, int depth, double acc, std::vector<Node> &to) -> bool {
         lin(m.q[0], m.q[1], pz, Z, F, zl.data()); vm(pz, m.q[6].p, Z, Z, sz.data()); vm(pz, b.sn[0].p, Z, N, sn.data());
@@ -183,7 +189,7 @@ API int pb_plan(Core *c, int body, const double *z, const double *needs, const d
             lin(m.q[4], m.q[5], f.data(), F, Z, k.z); std::copy(sz.begin(), sz.end(), t); addvm(e, m.q[6].p + Z * Z, Ad, Z, t); add(t, m.q[7].p, Z); add(k.z, t, Z);
             lin(b.on[0], b.on[1], f.data(), F, N, dn); std::copy(sn.begin(), sn.end(), u); addvm(e, b.sn[0].p + Z * N, Ad, N, u); add(u, b.sn[1].p, N); add(dn, u, N);
             for (int i = 0; i < N; i++) k.n[i] = std::min(std::max(pn[i] + dn[i], 0.0), 1.0);
-            k.first = first < 0 ? a : first; k.depth = depth + 1; k.acc = acc + std::pow(c->gamma, depth) * (c->scale * (dot(pn, pn, N) - dot(k.n, k.n, N))); c->value.fwd(k.z, &v);
+            k.first = first < 0 ? a : first; k.depth = depth + 1; k.acc = acc + std::pow(c->gamma, depth) * (c->scale * (dot(pn, pn, N) - dot(k.n, k.n, N))); b.value->fwd(k.z, &v);
             k.score = k.acc + bonus[k.first] + std::pow(c->gamma, k.depth) * v; calls++; if (first < 0 || k.score > best[k.first]) best[k.first] = k.score; to.push_back(k); }
         return false; };
     auto top = [&](std::vector<Node> &v) { std::stable_sort(v.begin(), v.end(), [](const Node &x, const Node &y) { return x.score > y.score; }); if ((int)v.size() > c->topk) v.resize(c->topk); };
@@ -201,10 +207,10 @@ API void pb_learn1(Core *c, int body, int a, const double *z, const double *s2, 
 }
 API void pb_learn2(Core *c, int a, int prev, int term, double r, double pri, const double *s, const double *d, const double *h, const double *n, const double *s2, const double *n2, int64_t *sizes) {   // Value.td_update, Replay.add
     Flush fz;
-    const Body &b = *c->bodies[c->pb]; td(*c, c->z.data(), r, c->za.data(), term != 0); int e;
+    Body &b = *c->bodies[c->pb]; td(*c, b, c->z.data(), r, c->za.data(), term != 0); int e;
     if ((int)(c->nrec() + c->heap.size()) >= c->cap) { if (!c->heap.empty()) c->freel.push_back(c->pop()); else c->freel.push_back(c->recent[c->head++]); }
     if (c->freel.empty()) { e = (int)c->pool.size(); c->pool.emplace_back(); } else { e = c->freel.back(); c->freel.pop_back(); }
-    Entry &x = c->pool[e]; x.s.assign(s, s + b.S); x.d.assign(d, d + b.N); x.h.assign(h, h + c->Z); x.needs.assign(n, n + b.N); x.s2.assign(s2, s2 + b.S); x.needs2.assign(n2, n2 + b.N); x.prev = prev; x.a = a; x.body = c->pb; x.term = term != 0; x.pri = pri; x.seq = c->seq++; c->relM.push_back(0); c->relV.push_back(0);
+    Entry &x = c->pool[e]; x.s.assign(s, s + b.S); x.d.assign(d, d + b.N); x.h.assign(h, h + c->Z); x.needs.assign(n, n + b.N); x.s2.assign(s2, s2 + b.S); x.needs2.assign(n2, n2 + b.N); x.prev = prev; x.a = a; x.body = c->pb; x.term = term != 0; x.pri = pri; x.seq = c->seq++; c->relM.push_back(0); c->relV.push_back(0); c->where.push_back(e);
     c->recent.push_back(e); if (c->nrec() > 500) c->push(c->recent[c->head++]); if (c->head > 4096) { c->recent.erase(c->recent.begin(), c->recent.begin() + c->head); c->head = 0; }
     sizes[0] = (int64_t)c->nrec(); sizes[1] = (int64_t)(c->nrec() + c->heap.size());
 }
@@ -215,12 +221,25 @@ API int64_t pb_memory(Core *c, int *m, int *v, uint8_t *kept) {                 
 API void pb_learn3(Core *c, int n, const uint8_t *old, const double *u, const int64_t *rec, const int64_t *uni) {   // Replay.sample and sample_uniform (drawn in Python), their updates, update_slow
     Flush fz;
     const size_t W = c->nrec() + c->heap.size(); Vec cum; std::vector<int> pick(n); int io = 0, ir = 0; Vec zt(c->Z), z1(c->Z), dn(64);
+    // even = 3: `here` adds up the surprise of the moments of the body he is in; `away`: is a moment of another body among his memories?
+    Vec here; bool away = false;
+    if (c->even == 3) { here.resize(W); double s = 0; for (size_t k = 0; k < W; k++) { const Entry &e = c->pool[c->whole(k)]; if (e.body == c->pb) s += e.pri; else away = true; here[k] = s; } }
     for (int i = 0; i < n; i++) { if (!old[i]) { pick[i] = c->recent[c->head + rec[ir++]]; continue; }
+        if (c->even == 1 || (c->even == 2 && c->turn++ % 2 == 0)) { pick[i] = c->whole(std::min(W - 1, (size_t)(u[io++] * W))); continue; }
+        if (c->even == 3) {
+            if (c->turn++ % 2 == 0) { pick[i] = c->whole(std::min(W - 1, (size_t)(u[io++] * W))); continue; }
+            double v = u[io++];
+            if (away) { const size_t j = std::min(W - 1, (size_t)(v * W)); if (c->pool[c->whole(j)].body != c->pb) { pick[i] = c->whole(j); continue; } v = v * W - (double)j; }   // what is left of the dice is as even as before
+            pick[i] = c->whole(std::min(W - 1, (size_t)(std::upper_bound(here.begin(), here.end(), v * here[W - 1]) - here.begin()))); continue; }
         if (cum.empty()) { cum.resize(W); double s = 0; for (size_t k = 0; k < W; k++) cum[k] = s += c->pool[c->whole(k)].pri; }
         pick[i] = c->whole(std::min(W - 1, (size_t)(std::upper_bound(cum.begin(), cum.end(), u[io++] * cum[W - 1]) - cum.begin()))); }
-    auto enc = [&](const Entry &e) -> Body & { Body &b = *c->bodies[e.body]; peek(*c, b, e.s.data(), e.prev, e.d.data(), e.h.data(), zt.data()); for (int j = 0; j < b.N; j++) dn[j] = e.needs2[j] - e.needs[j]; peek(*c, b, e.s2.data(), e.a, dn.data(), zt.data(), z1.data()); return b; };
+    c->picked.clear(); for (int i = 0; i < n; i++) c->picked.push_back((int)c->pool[pick[i]].seq);
+    auto enc = [&](const Entry &e) -> Body & { Body &b = *c->bodies[e.body]; peek(*c, b, e.s.data(), e.prev, e.d.data(), e.h.data(), zt.data());
+        if (c->fresh && e.seq + 1 < (long long)c->where.size()) { Entry &n = c->pool[c->where[e.seq + 1]]; if (n.seq == e.seq + 1 && n.body == e.body) n.h = zt; } for (int j = 0; j < b.N; j++) dn[j] = e.needs2[j] - e.needs[j]; peek(*c, b, e.s2.data(), e.a, dn.data(), zt.data(), z1.data()); return b; };
     for (int i = 0; i < n; i++) { const Entry &e = c->pool[pick[i]]; c->relM[e.seq]++; Body &b = enc(e); model_learn(*c, b, zt.data(), e.a, z1.data(), dn.data()); }
-    for (int i = 0; i < n; i++) { const Entry &e = c->pool[c->whole((size_t)uni[i])]; c->relV[e.seq]++; const int N = enc(e).N; td(*c, zt.data(), c->scale * (dot(e.needs.data(), e.needs.data(), N) - dot(e.needs2.data(), e.needs2.data(), N)), z1.data(), e.term); }
+    for (int i = 0; i < n; i++) { const Entry &e = c->pool[c->whole((size_t)uni[i])]; c->relV[e.seq]++; Body &B = enc(e); const int N = B.N; td(*c, B, zt.data(), c->scale * (dot(e.needs.data(), e.needs.data(), N) - dot(e.needs2.data(), e.needs2.data(), N)), z1.data(), e.term); }
     Body &b = *c->bodies[c->pb]; const double k = c->slow, q = 1.0 - k; for (int i = 0; i < b.inpW.n; i++) b.slowW[i] = q * b.slowW[i] + k * b.inpW.p[i]; for (int i = 0; i < b.inpb.n; i++) b.slowb[i] = q * b.slowb[i] + k * b.inpb.p[i];
     for (int g = 0; g < 9; g++) for (int i = 0; i < c->g[g].n; i++) c->gs[g][i] = q * c->gs[g][i] + k * c->gp[g][i];
 }
+API int pb_store(Core *c, double *pri, int64_t *seq) { const size_t W = c->nrec() + c->heap.size(); if (pri) for (size_t i = 0; i < W; i++) { pri[i] = c->pool[c->whole(i)].pri; seq[i] = c->pool[c->whole(i)].seq; } return (int)W; }   // read-only: his store, in the order he draws from
+API int pb_picked(Core *c, int64_t *seq) { std::copy(c->picked.begin(), c->picked.end(), seq); return (int)c->picked.size(); }                                                                                                       // read-only: the moments he relived last

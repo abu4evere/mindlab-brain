@@ -22,6 +22,9 @@ ruling R15 fixes the exact mechanism:
   `(priority, insertion_count)` over those older entries, so both the
   per-add eviction and the per-add aging-out of the recent deque's oldest
   member stay O(log N); the total stored never exceeds `cfg.replay_size`.
+- What follows about "old" draws is `Config.relive = "surprise"`, Bob until 26 Dec 2026. Since then he is "here": the old
+  draws take turns, one evenly over the whole store, one by priority, and priority only counts for the body he is in
+  (`_pick_old`).
 - `sample(n)`: each of the `n` draws independently picks the "old" pool
   with probability `cfg.replay_old_share` (from the `rng` passed to the
   constructor) -- an "old" draw comes from the *whole* store, with
@@ -45,6 +48,9 @@ from portable.config import Config
 # Controller ruling R15: "'recent' = the last 500 adds (a deque)". Named,
 # as the ruling asks, rather than left as a bare literal.
 RECENT_SIZE = 500
+
+# How the "old" draws are picked (`Config.relive`, explained there). The C++ engine knows them by their place in this row.
+WAYS = ("surprise", "even", "half", "here")
 
 # The step dict's exact keys (plan v1 Task 8: "the step dict holds raw
 # senses, action, needs, next senses, next needs and a body id"). Chosen
@@ -99,8 +105,12 @@ class Replay:
     """
 
     def __init__(self, cfg: Config, rng: np.random.Generator):
+        if cfg.relive not in WAYS:
+            raise ValueError(f"relive must be one of {WAYS}, got {cfg.relive!r}")
         self.cfg = cfg
         self.rng = rng
+        self._turn = 0  # "half" and "here": whose turn it is, evenly (even numbers) or by surprise
+        self._live: dict = {}  # moment (its `seq`) -> its entry, as long as it is stored
 
         self._recent: deque = deque()
         self._heap: list = []
@@ -150,21 +160,63 @@ class Replay:
 
         if len(self) >= self.cfg.replay_size:
             if self._heap:
-                heapq.heappop(self._heap)
+                del self._live[heapq.heappop(self._heap)[1]]
             elif self._recent:
                 # Only reachable if cfg.replay_size <= RECENT_SIZE, so
                 # there is no "older" pool yet to evict from -- fall back
                 # to the oldest recent entry rather than overflow.
-                self._recent.popleft()
+                del self._live[self._recent.popleft()["seq"]]
 
         self._recent.append(entry)
+        self._live[entry["seq"]] = entry
         if len(self._recent) > RECENT_SIZE:
             aged = self._recent.popleft()
             heapq.heappush(self._heap, (aged["priority"], aged["seq"], aged))
 
     # ------------------------------------------------------------------
+    # inner states (`Config.refresh`)
+    # ------------------------------------------------------------------
+
+    def inner_state(self, moment: int) -> np.ndarray:
+        """The inner state he is in at the start of a stored moment, as it is remembered now."""
+        return self._live[moment]["step"]["h_prev"]
+
+    def refresh_next(self, moment: int, h: np.ndarray) -> None:
+        """Write `h`, the inner state after reliving `moment`, into the moment that followed it in the same body, if it is
+        still stored.
+        """
+        here, after = self._live[moment], self._live.get(moment + 1)
+        if after is not None and after["step"]["body"] == here["step"]["body"]:
+            after["step"]["h_prev"] = np.array(h, copy=True)
+
+    # ------------------------------------------------------------------
     # sampling
     # ------------------------------------------------------------------
+
+    @staticmethod
+    def _out(entry: dict) -> dict:
+        """A copy of a stored step for the caller, with the number of the moment."""
+        return {**_copy_step(entry["step"]), "moment": entry["seq"]}
+
+    def _pick_old(self, whole: list, n: int) -> list:
+        """`n` older moments in the ways "even", "half" and "here". One number of the dice for each, as in the C++ engine."""
+        way, size, now = self.cfg.relive, len(whole), self._recent[-1]["step"]["body"]
+        elsewhere = [way == "here" and e["step"]["body"] != now for e in whole]
+        away = any(elsewhere)
+        surprise = np.cumsum([0.0 if x else e["priority"] for x, e in zip(elsewhere, whole)])
+        picks = []
+        for v in self.rng.random(n):
+            j = min(size - 1, int(v * size))
+            even = way == "even"
+            if not even:
+                even = self._turn % 2 == 0
+                self._turn += 1
+            if not even and not elsewhere[j]:
+                if away:
+                    v = v * size - j  # what is left of this number is as even as before
+                j = min(size - 1, int(np.searchsorted(surprise, v * surprise[-1], side="right")))
+            picks.append(whole[j])
+        return picks
 
     def sample(self, n: int) -> list:
         """`n` draws with replacement, each independently "old" (from the
@@ -194,7 +246,7 @@ class Replay:
 
         whole = self._all_entries()
         idx = self.rng.integers(0, len(whole), size=n)
-        return [_copy_step(whole[int(i)]["step"]) for i in idx]
+        return [self._out(whole[int(i)]) for i in idx]
 
     def _sample_tagged(self, n: int) -> list:
         """Like `sample`, but each draw is paired with which pool it came
@@ -230,7 +282,9 @@ class Replay:
         n_recent = n - n_old
 
         old_picks: list = []
-        if n_old > 0:
+        if n_old > 0 and self.cfg.relive != "surprise":
+            old_picks = self._pick_old(whole, n_old)
+        elif n_old > 0:
             weights = np.array([e["priority"] for e in whole], dtype=np.float64)
             probs = weights / weights.sum()
             idx = self.rng.choice(len(whole), size=n_old, replace=True, p=probs)
@@ -247,8 +301,8 @@ class Replay:
         for old in is_old:
             if old:
                 entry = next(old_iter)
-                tagged.append((_copy_step(entry["step"]), "old"))
+                tagged.append((self._out(entry), "old"))
             else:
                 entry = next(recent_iter)
-                tagged.append((_copy_step(entry["step"]), "recent"))
+                tagged.append((self._out(entry), "recent"))
         return tagged

@@ -18,7 +18,7 @@ elif what == "record":   # the recorder changes nothing
         print(arm, "with and without the recorder:", lives(a) == lives(b), lives(a), "alarms", a["alarms"], b["alarms"])
 else:                    # the shams do what they say
     import dataclasses
-    from portable.config import Config
+    from portable.config import before_here as Config
     cfg = dataclasses.replace(Config(), lp_wake="stale", lp_stale_t=100); p = W.StaleSham(cfg, 4, np.random.default_rng(0)); p.deal = np.random.default_rng(1)
     z = np.zeros(cfg.d_z); r = p.region(z)
     for a, n in ((0, 30), (1, 20), (2, 10)):

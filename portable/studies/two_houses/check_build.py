@@ -16,7 +16,7 @@ import run_houses as R  # first: it sets the threads
 import analyse_houses as A
 from brain import Bob
 from portable.agent import Agent
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.worlds.two_houses import TwoHouses
 
 sys.path.insert(0, str(R.OUT.parents[2] / "design" / "portable_brain"))

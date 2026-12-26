@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from portable import agent as agent_mod, checks
 from portable.body import check_obs
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.core import imagine
 from portable.worlds.buttons import ButtonWorld
 LAST = {}

@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from portable import agent as agent_mod  # noqa: E402
 from portable import checks  # noqa: E402
 from portable.body import check_obs, felt  # noqa: E402
-from portable.config import Config  # noqa: E402
+from portable.config import before_here as Config  # noqa: E402
 from portable.core.progress import LearningProgress  # noqa: E402
 from portable.fast.engine import FastAgent  # noqa: E402
 from portable.worlds.buttons import ButtonWorld  # noqa: E402

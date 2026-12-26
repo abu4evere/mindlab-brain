@@ -25,6 +25,11 @@ at the body's *raw* next senses and need changes, never the code. There
 is exactly one `ActionModel` left (`self.model`), used only to predict
 `z_next`/`dneeds` for planning and `Value`, same as always.
 
+Since 26 December 2026 (`Config.own_knowhow`, findings_who_lives_best.md)
+every body after his first also gets its own `ActionModel` and `Value`; the
+encoder stays shared. `self.model` and `self.value` are the pair he was born
+with and uses in his first body; what he uses now is on the bundle.
+
 Agent-level state that is never reset by `attach` or by a new life (R18):
 `h` (the fast code), `h_slow` (the slow reference code), `prev_action`,
 `prev_needs`, `z` (the fast code of the latest observation) and `region`.
@@ -72,7 +77,7 @@ class _BodyBundle:
     the same bookkeeping to keep in sync here.
     """
 
-    __slots__ = ("adapter", "head", "heads", "lp", "n_actions")
+    __slots__ = ("adapter", "head", "heads", "lp", "n_actions", "model", "value")
 
     def __init__(
         self,
@@ -81,12 +86,16 @@ class _BodyBundle:
         heads: ProgressHeads,
         lp: LearningProgress,
         n_actions: int,
+        model: ActionModel,
+        value: Value,
     ) -> None:
         self.adapter = adapter
         self.head = head
         self.heads = heads
         self.lp = lp
         self.n_actions = n_actions
+        self.model = model  # with `Config.own_knowhow` this body's own; else (and in his first body) the agent's
+        self.value = value
 
 
 class _ModelView:
@@ -208,13 +217,19 @@ class Agent:
             self._next_body_id += 1
             self._identity_to_id[key] = body_id
             self._body_refs[body_id] = body
-            self._bundles[body_id] = _BodyBundle(
+            first = not self._bundles
+            bundle = self._bundles[body_id] = _BodyBundle(
                 adapter=Adapter(body.n_senses, body.n_needs, body.n_actions, self.cfg, self.rng),
                 head=NeedHead(body.n_needs, self.cfg, self.rng),
                 heads=ProgressHeads(body.n_senses + body.n_needs, self.cfg, self.rng),
                 lp=LearningProgress(self.cfg, body.n_actions, self.rng),
                 n_actions=body.n_actions,
+                model=self.model,
+                value=self.value,
             )
+            if self.cfg.own_knowhow and not first:  # `spawn` leaves the brain's own dice where they are
+                g, = self.rng.spawn(1)
+                bundle.model, bundle.value = ActionModel(self.cfg, g), Value(self.cfg, g)
 
         if self._attached_id is not None and body_id != self._attached_id:
             self.encoder._window = []
@@ -323,13 +338,13 @@ class Agent:
             def lp_bonus(a: int) -> float:
                 return 0.0
 
-        model_view = _ModelView(self.model, bundle.head)
+        model_view = _ModelView(bundle.model, bundle.head)
         chosen, _calls = plan(
             h_new,
             adapter.n_actions,
             adapter.act_emb,
             model_view,
-            self.value,
+            bundle.value,
             needs,
             lp_bonus,
             cfg,
@@ -413,7 +428,7 @@ class Agent:
 
         a_emb = adapter.act_emb[a]
 
-        err_m = self.model.learn(z, a_emb, z_after, dneeds_true, a, head)
+        err_m = bundle.model.learn(z, a_emb, z_after, dneeds_true, a, head)
 
         # Curiosity (Task 3 brief): the raw target both progress heads
         # chase is the body's own next senses plus its true need change --
@@ -433,7 +448,7 @@ class Agent:
         felt_after = felt(needs_after)
         is_terminal = bool(obs_after.done and float(np.max(needs_after)) >= 1.0 - 1e-9)
         r = self.cfg.reward_scale * (felt_before - felt_after) + lp_sig
-        self.value.td_update(z, r, z_after, terminal=is_terminal)
+        bundle.value.td_update(z, r, z_after, terminal=is_terminal)
 
         priority = 1e-3 + err_m + abs(self.cfg.reward_scale * (felt_before - felt_after))
         step = {
@@ -470,9 +485,11 @@ class Agent:
                 "(this Agent never attached a body with that id)"
             )
         adapter_b = bundle.adapter
-        z_t = self.encoder.peek(
-            adapter_b, step["senses"], step["prev_action"], step["dneeds_in"], step["h_prev"]
-        )
+        fresh = self.cfg.refresh and "moment" in step
+        h_prev = self.replay.inner_state(step["moment"]) if fresh else step["h_prev"]
+        z_t = self.encoder.peek(adapter_b, step["senses"], step["prev_action"], step["dneeds_in"], h_prev)
+        if fresh:
+            self.replay.refresh_next(step["moment"], z_t)
         dneeds_step = step["next_needs"] - step["needs"]
         z_t1 = self.encoder.peek(
             adapter_b, step["next_senses"], step["action"], dneeds_step, z_t
@@ -483,13 +500,13 @@ class Agent:
         """Train `ActionModel` + `NeedHead` from one prioritized replay step."""
         bundle, z_t, z_t1, dneeds_step = self._replay_encode(step)
         a_emb = bundle.adapter.act_emb[step["action"]]
-        self.model.learn(z_t, a_emb, z_t1, dneeds_step, step["action"], bundle.head)
+        bundle.model.learn(z_t, a_emb, z_t1, dneeds_step, step["action"], bundle.head)
 
     def _replay_value_update(self, step: dict) -> None:
         """Train `Value` from one uniformly sampled replay step with terminal mask."""
-        _bundle, z_t, z_t1, _dneeds_step = self._replay_encode(step)
+        bundle, z_t, z_t1, _dneeds_step = self._replay_encode(step)
         r = self.cfg.reward_scale * (felt(step["needs"]) - felt(step["next_needs"]))
-        self.value.td_update(z_t, r, z_t1, terminal=bool(step.get("terminal", False)))
+        bundle.value.td_update(z_t, r, z_t1, terminal=bool(step.get("terminal", False)))
 
     def _replay_update(self, step: dict) -> None:
         """Combined model + value replay update from a sampled raw step."""
@@ -517,9 +534,8 @@ class Agent:
         here individually, exactly as `nn_mod.n_params` expects.
         """
 
-        modules = [self.encoder.gru, self.model, self.value]
         if self._attached_id is None:
             raise RuntimeError("Agent.n_params() called before Agent.attach(body)")
         bundle = self._bundles[self._attached_id]
-        modules += [bundle.adapter, bundle.head, bundle.heads.action, bundle.heads.blind]
+        modules = [self.encoder.gru, bundle.model, bundle.value, bundle.adapter, bundle.head, bundle.heads.action, bundle.heads.blind]
         return nn_mod.n_params(modules)

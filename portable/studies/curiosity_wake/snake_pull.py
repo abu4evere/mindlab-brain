@@ -6,7 +6,7 @@ import numpy as np
 sys.path.insert(0, "D:/mindlab-smell")
 from portable.agent import Agent
 from portable.body import check_obs
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.worlds.snake import SnakeWorld
 OUT = Path("D:/mindlab/portable/output/curiosity_wake"); SAVED = Path("D:/mindlab/portable/output/candidate_b_val/snake")
 for seed in map(int, sys.argv[1:]):

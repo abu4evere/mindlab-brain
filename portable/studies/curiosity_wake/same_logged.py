@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from portable import checks
 from portable.agent import Agent
 from portable.body import check_obs
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.worlds.buttons import ButtonWorld
 OUT = Path("D:/mindlab/portable/output/curiosity_wake"); OUT.mkdir(parents=True, exist_ok=True)
 for seed in map(int, sys.argv[1:]):

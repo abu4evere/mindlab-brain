@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from portable import checks  # noqa: E402
 from portable.agent import Agent  # noqa: E402
 from portable.body import check_obs, felt  # noqa: E402
-from portable.config import Config  # noqa: E402
+from portable.config import before_here as Config  # noqa: E402
 from portable.worlds.buttons import ButtonWorld  # noqa: E402
 
 OUT = Path(r"D:\mindlab\portable\output\button_random")

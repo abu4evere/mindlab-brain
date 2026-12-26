@@ -34,6 +34,19 @@ class Config:
     lp_wake: str = "stale"  # "off" | "stale" | "surprise"
     lp_stale_t: int = 300  # visits to a situation until an old test is fully stale
     lp_alarm_q: float = 5.0  # standard errors above what he is used to that ring the alarm
+    # Who lives best when he goes away and comes home (design/portable_brain/study_who_lives_best_frozen.md): adopted
+    # 26 Dec 2026 with the creator's yes (findings_who_lives_best.md). `before_here()` below is Bob before it.
+    # How the older half of the relived moments is picked: "surprise" (by surprise), "even" (one like the other), "half"
+    # (in turn, one evenly, one by surprise), "here" (as "half", but surprise only counts for the body he is in; a moment
+    # of another body comes up as often as if all were picked evenly).
+    relive: str = "here"
+    refresh: bool = True  # a relived moment leaves its fresh inner state in the moment that came after it
+    own_knowhow: bool = True  # every body after the first gets its own predictor and scorer; False: one pair for all
+
+
+def before_here() -> Config:
+    """Bob as he was until 26 Dec 2026. The studies made with him import this under the name `Config`."""
+    return Config(relive="surprise", refresh=False, own_knowhow=False)
 
 
 CONFIG = Config()

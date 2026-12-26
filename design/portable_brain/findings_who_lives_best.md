@@ -79,5 +79,5 @@ HERE = one half of his going back over old days evenly, the other half by surpri
 Not: "cured", "never forgets", "he lives best in different worlds" (two small worlds, one order), "he reacts to threats" (a wall stands still, nothing hunts him), "he remembers the game", "one universal mind".
 
 ## What comes next
-1. With the creator's yes HERE goes into `portable/core`, checked move by move against the engine of this test.
+1. **Done, 26 Dec 2026, with the creator's yes.** HERE is Bob now: `Config()` in `portable/config.py` (`relive="here"`, `refresh`, `own_knowhow`), in the plain Python Bob and in the C++ engine. Bob before it is `before_here()`; the old studies import that one by name, and the commit before the change has the tag `bob-before-here`. Checked by `portable/studies/half/check_adopted.py`: 12 of the 720 Bobs lived all their lives again with the main engine, and every move, the hunger and the last weights are those of the test; the same for 3 of today's Bobs, and for 3 Bobs with the engine of this test (the old studies still give what they gave). All 181 tests of Bob pass. The Python Bob and the C++ Bob make the same choices, also when he goes away and comes home and when his memory is full (`portable/tests/test_fast.py`).
 2. `one_bob_draft_v2.md`, step 1: the number that we fitted to our two houses comes out.

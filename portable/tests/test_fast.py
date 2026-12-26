@@ -7,7 +7,7 @@ import pytest
 
 from portable.agent import Agent
 from portable.body import check_obs
-from portable.config import Config
+from portable.config import Config, before_here
 from portable.core.imagine import plan
 from portable.fast import build
 from portable.worlds.buttons import ButtonWorld
@@ -44,7 +44,7 @@ def weights(ag):
     out = {**ag.encoder.gru.params, **{f"m.{k}": v for k, v in ag.model.params.items()}, **{f"v.{k}": v for k, v in ag.value.params.items()},
            **{f"s.{k}": v for k, v in ag.encoder.slow["gru"].items()}}
     for i, b in ag._bundles.items():
-        for name, part in (("a", b.adapter.params), ("as", b.adapter.slow_inp), ("h", b.head.params), ("pa", b.heads.action.params), ("pb", b.heads.blind.params)):
+        for name, part in (("a", b.adapter.params), ("as", b.adapter.slow_inp), ("h", b.head.params), ("m", b.model.params), ("v", b.value.params), ("pa", b.heads.action.params), ("pb", b.heads.blind.params)):
             out |= {f"{i}.{name}.{k}": v for k, v in part.items()}
     return out
 
@@ -53,6 +53,9 @@ def weights(ag):
     (lambda: [ButtonWorld()], Config()),
     (lambda: [SnakeWorld(life=60)], Config()),
     (lambda: [ButtonWorld(), SnakeWorld(life=60)], Config()),  # the same brain moved to a new body
+    (lambda: [ButtonWorld(), SnakeWorld(life=60)], before_here()),  # Bob until 26 Dec 2026
+    (lambda: [ButtonWorld(), SnakeWorld(life=60)], dataclasses.replace(Config(), relive="half")),
+    (lambda: [ButtonWorld(), SnakeWorld(life=60)], dataclasses.replace(Config(), relive="even", own_knowhow=False)),
     (lambda: [ButtonWorld()], dataclasses.replace(Config(), replay_size=120, lp_wake="stale", lp_stale_t=20)),  # a full small memory
     (lambda: [ButtonWorld()], dataclasses.replace(Config(), replay_size=540, budget=17, top_k=2)),  # memory with an old pool; budget runs out
 ])
@@ -63,6 +66,33 @@ def test_same_choices_and_same_weights(make, cfg):
     assert np.nanmax(np.abs(x - y)) < 1e-10
     p, q = weights(a), weights(f)
     assert p.keys() == q.keys() and max(np.abs(p[k] - q[k]).max() for k in p) < 1e-10
+
+
+@pytest.mark.parametrize("size", [5000, 560])  # a memory with room, and one that has to let old moments go
+def test_same_when_he_goes_away_and_comes_home(size):
+    cfg, out = dataclasses.replace(Config(), replay_size=size), []
+    for cls in (Agent, FastAgent):
+        a, b = SnakeWorld(life=60), ButtonWorld()
+        out.append(live(cls, [a, b, a], [260, 260, 260], cfg))
+    (a, x), (f, y) = out
+    assert np.array_equal(x[:, :2], y[:, :2]) and np.nanmax(np.abs(x - y)) < 1e-10
+    p, q = weights(a), weights(f)
+    assert p.keys() == q.keys() and max(np.abs(p[k] - q[k]).max() for k in p) < 1e-10
+    assert a._bundles[0].model is a.model and a._bundles[1].model is not a.model and a._bundles[1].value is not a.value
+
+
+def test_a_body_he_is_not_in_keeps_its_know_how_only_by_reliving():
+    a, b = SnakeWorld(life=60), ButtonWorld()
+    ag, _ = live(Agent, [a], [120], dataclasses.replace(Config(), replay_batch=0))
+    before = {k: v.copy() for k, v in ag._bundles[0].model.params.items()}
+    ag.attach(b)
+    obs = check_obs(b.reset(0), b)
+    for _ in range(40):
+        c = ag.act(obs)
+        nxt = check_obs(b.step(c), b)
+        ag.learn(obs, c, nxt)
+        obs = nxt
+    assert all(np.array_equal(before[k], v) for k, v in ag._bundles[0].model.params.items())
 
 
 def test_no_learning_changes_no_weight():

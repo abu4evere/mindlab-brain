@@ -7,22 +7,27 @@ minds were. So since November 2026 the world is frozen and a mind is being built
 
 **Bob** is that mind: a small neural network (no language model) that learns only from his own life. Nobody tells him
 what anything means. Since 19 December 2026 he is a **portable brain**: one shared core of 6,777 numbers that moves from
-body to body, with a small extra part for each new body. Only two things are built in: his body's feelings (like hunger)
+body to body, with a small extra part for each new body. Since 26 December the half of the core that reads his senses is
+shared by all his bodies, and every body after the first gets its own predictor and scorer. Only two things are built in: his body's feelings (like hunger)
 and a pull toward what he is still getting better at (curiosity). The design is in
 [`design/portable_brain/design.md`](design/portable_brain/design.md).
 
 Plain-words summary: **[Bob's brain](https://khudoyberdiev.com/bob.html)**.
 
-## What the portable Bob can and cannot do (23 December 2026)
+## What the portable Bob can and cannot do (26 December 2026)
+On 26 December he got a new way of going back over his memories (first row). The other rows were measured with the Bob
+before it and have not been run again (`before_here()` in `portable/config.py` is that Bob).
+
 | | result | record |
 |---|---|---|
+| Go away to another world and come home, four times (720 new Bobs, frozen plan, counted twice) | **lives longer at home (164 steps a life; the two Bobs before him 122 and 118) and eats more (5.2 apples; 3.4 and 3.2)**, with fewer crashes. He still forgets: 53% of his school apples are left after the first trip. Right after a trip he lives shorter and bites himself more often than the Bob who relives his days evenly | `design/portable_brain/findings_who_lives_best.md` |
 | Learn Snake | 7.83 apples per life (0.85 before a bug fix; random moves 0.33). No frozen plan; numbers recomputed blind | `portable/studies/candidate_b_validation` |
 | Learn 3D Snake | reaches an apple in 42-55% of lives (random moves 3-4%) | branch `pilot/snake-3d-transfer` |
 | Carry skill between worlds | **not shown:** flat Snake practice gave no clear gain in 3D; any earlier life may give a warm start (+7 points on the harder boards) | branch `pilot/snake-3d-transfer` |
 | Live in Button World, where the buttons get new jobs every life | **96.9% of lives** since his old tests go stale and pull him again (81.0% before), but **random presses still survive every life**. Most of the gain comes from trying things at all; no sign yet that he relearns the new jobs better | `portable/studies/curiosity_wake`, `button_random` |
 | Explore by curiosity | tries all five buttons in 96% of lives, 85% without curiosity (random presses try them all) | `portable/studies/curiosity_partB` |
 | Tell "lamp on" from "lamp off" in his curiosity | **not yet:** version 1.2 failed its frozen check and stays off | branch `curiosity-v1-2` |
-| Hidden states, new combinations, learning world A, then B, then A again | not tested yet | `design/portable_brain/design.md`, section 6 |
+| Hidden states, new combinations | not tested yet | `design/portable_brain/design.md`, section 6 |
 
 ## The first Bob (November to mid-December 2026): does not count until run again
 **An audit on 18 December 2026 ([`AUDIT_meanings_2026-12-18.md`](AUDIT_meanings_2026-12-18.md)), and a follow-up the

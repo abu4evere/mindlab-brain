@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
 
 from portable.agent import Agent
 from portable.checks import _run_curiosity_arm, check_curiosity_zeroed
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.worlds.buttons import ButtonWorld
 
 OUT_DIR = ROOT / "portable" / "output" / "curiosity_v1_1_partB_logged"

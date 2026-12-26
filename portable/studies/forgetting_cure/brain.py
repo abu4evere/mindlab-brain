@@ -11,7 +11,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
 from portable import agent as agent_mod  # noqa: E402
-from portable.config import Config  # noqa: E402
+from portable.config import before_here as Config  # noqa: E402
 from portable.core import model as model_mod, value as value_mod  # noqa: E402
 from portable.fast import build, engine  # noqa: E402
 

@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 
 from portable.agent import Agent, _ModelView
 from portable.body import Obs, check_obs, felt
-from portable.config import Config
+from portable.config import before_here as Config
 from portable.core.imagine import _Node, plan as _base_plan
 from portable.worlds.buttons import ButtonWorld
 from portable.worlds.snake import SnakeWorld
