@@ -44,3 +44,17 @@ Old Bobs whose other arms I know; look 30 on 48 of them (a difference of about 6
 - Cycles of the same tasks: Yang, Jones, Mozer & Ren 2024 (arXiv 2403.09613): big networks trained in a fixed cycle recover before an old task comes back, small ones do not. Lesort et al. 2022 (arXiv 2207.04543): when tasks come back again and again, plain networks slowly gather knowledge. arXiv 2504.12712 (2025): forgetting averaged over a cycle shrinks with the number of cycles. [search summaries only]
 - Mixing surprise and evenness: Schaul et al. 2016 (arXiv 1511.05952); evenly kept memories forget less: Isele & Cosgun 2018 (arXiv 1802.10269). I found no study of this mix on tasks that come back; that says little, I read summaries only.
 - For look 32: separate memories for each task, with old tasks gone over now and then: Kessler et al. (OWL, arXiv 2106.02940). A short memory for the new and an evenly filled one for the old: ARROW 2026 (arXiv 2603.11395), Multi-Timescale Replay 2020 (arXiv 2004.07530). Surprise for the present task and evenness for the old ones in one memory: two searches found no paper that does just this; it is a small step from these, and I would not call it new. [search summaries only]
+
+# Results
+## Look 30, another house with the same body (read 25 Dec, 23:18; `show_houses_out.txt`)
+| 48 old Bobs, right first bites | home before | second house, after 15,000 steps there | home after | learned both? |
+|---|---|---|---|---|
+| TODAY (saved) | 95.4% | 82.6% | 34.5% | yes |
+| NEW (saved) | 96.2% | 70.6% | 45.8% | **no** |
+| **HALF** | 95.3% | **80.4%** | 38.9% | **yes** |
+| SURPRISE | 95.8% | 81.3% | 42.1% | yes |
+
+- **HALF repairs it, by the rule:** he learns both houses, and in the second one he is above NEW by +9.8 points [4.8, 14.9]. The second half of "learned both" (more good food than random moves there) he passes only just: +1.5 [0.0, 3.1] pieces a room.
+- **None of them keeps home.** All four fall under 50%, so at home they use the other house's rule (HALF -56 points [-60, -53]). As expected: none of these ways was made against that. NEW keeps a little more than HALF (HALF minus NEW -6.9 [-12.2, -1.6]), again the same trade: who learns the new house better loses more of the old one.
+- The refreshing alone (SURPRISE minus TODAY, one body): the second house no better (-1.2 [-6.0, 3.3]), home after the trip a little better (+7.7 [2.4, 12.7]), and more good food at home before the trip (+7.4 pieces a room [3.6, 11.1]). Asked beside, not planned as a rule.
+- **Guesses:** second house HALF 78% (80), SURPRISE 82% (81); learns both HALF 55% (yes), SURPRISE 75% (yes); HALF clearly above NEW 60% (yes); home after HALF 40% (39), SURPRISE 35% (42); forgets 95% (yes).
