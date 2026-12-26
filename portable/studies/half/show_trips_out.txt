@@ -1,0 +1,23 @@
+LOOK 31, four times away and home again, 192 old Bobs, apples a life
+                            TODAY                   NEW                     HALF                    HALF minus NEW          HALF minus TODAY
+school 31-40                5.20 [4.63, 5.77]       3.52 [3.22, 3.84]       5.74 [5.16, 6.35]       +2.22 [+1.61, +2.87]    +0.54 [-0.18, +1.28]
+exam at the end of school   4.21 [3.67, 4.77]       3.76 [3.25, 4.31]       4.80 [4.22, 5.42]       +1.03 [+0.29, +1.82]    +0.59 [-0.15, +1.37]
+exam after trip 1           1.23 [1.06, 1.43]       2.46 [2.10, 2.85]       2.11 [1.83, 2.43]       -0.35 [-0.83, +0.13]    +0.88 [+0.55, +1.23]
+exam after trip 2           1.78 [1.51, 2.08]       2.15 [1.94, 2.37]       2.63 [2.25, 3.08]       +0.48 [+0.03, +0.97]    +0.84 [+0.38, +1.34]
+exam after trip 3           1.63 [1.40, 1.87]       2.33 [2.08, 2.60]       2.59 [2.29, 2.91]       +0.26 [-0.10, +0.63]    +0.96 [+0.58, +1.35]
+exam after trip 4           1.72 [1.51, 1.95]       2.46 [2.23, 2.72]       2.49 [2.22, 2.78]       +0.02 [-0.33, +0.36]    +0.77 [+0.43, +1.11]
+home 1                      3.49 [3.08, 3.92]       3.29 [3.06, 3.55]       4.43 [3.97, 4.92]       +1.14 [+0.65, +1.65]    +0.95 [+0.31, +1.57]
+home 2                      3.56 [3.17, 3.98]       3.07 [2.87, 3.27]       4.41 [3.97, 4.89]       +1.34 [+0.88, +1.84]    +0.85 [+0.29, +1.41]
+home 3                      3.89 [3.46, 4.35]       3.14 [2.94, 3.37]       4.59 [4.13, 5.09]       +1.45 [+0.95, +1.96]    +0.70 [+0.10, +1.30]
+home 4                      3.66 [3.20, 4.15]       3.22 [3.03, 3.43]       4.53 [4.09, 4.98]       +1.31 [+0.87, +1.77]    +0.87 [+0.29, +1.47]
+Button World 1, % survived  87.70 [85.83, 89.48]    89.52 [87.69, 91.31]    90.42 [88.84, 91.95]    +0.89 [-1.48, +3.22]    +2.72 [+0.44, +5.00]
+Button World 2, % survived  94.25 [92.84, 95.62]    96.49 [95.41, 97.51]    95.85 [94.70, 96.95]    -0.64 [-2.12, +0.79]    +1.60 [-0.16, +3.37]
+Button World 3, % survived  96.49 [95.39, 97.53]    97.74 [96.96, 98.52]    97.36 [96.43, 98.23]    -0.38 [-1.55, +0.81]    +0.86 [-0.45, +2.24]
+Button World 4, % survived  97.19 [96.13, 98.14]    97.99 [97.11, 98.78]    97.75 [96.83, 98.59]    -0.24 [-1.38, +0.87]    +0.56 [-0.70, +1.88]
+all 80 normal Snake lives   3.52 [3.24, 3.81]       2.79 [2.66, 2.94]       4.03 [3.73, 4.35]       +1.23 [+0.93, +1.55]    +0.51 [+0.15, +0.87]
+the new part, trips 2 to 4 together
+  exam after the trip   TODAY 1.71 [1.53, 1.90]  NEW 2.31 [2.15, 2.49]  HALF 2.57 [2.33, 2.83]   HALF minus NEW +0.25 [-0.02, +0.53]   HALF minus TODAY +0.86 [+0.56, +1.16]   NEW minus TODAY +0.60 [+0.36, +0.83]
+  home                  TODAY 3.70 [3.34, 4.10]  NEW 3.14 [2.98, 3.32]  HALF 4.51 [4.12, 4.92]   HALF minus NEW +1.37 [+0.97, +1.78]   HALF minus TODAY +0.81 [+0.31, +1.30]   NEW minus TODAY -0.56 [-0.96, -0.18]
+  1 better at home than NEW: True   2 not clearly worse than NEW after a trip: True   3 at home not below TODAY: True   -> HALF is the better Bob for coming and going: True
+does coming and going get easier? exam after trip 4 minus after trip 1: TODAY +0.49 [+0.22, +0.76]  NEW +0.01 [-0.37, +0.38]  HALF +0.38 [+0.02, +0.73]
+what a trip costs: exam after trip r+1 minus the ten lives at home just before it, trips 2 to 4: TODAY -1.94 [-2.19, -1.70]  NEW -0.86 [-1.00, -0.71]  HALF -1.91 [-2.18, -1.66]   (exam: learning off, so only the arms can be compared)

@@ -58,3 +58,19 @@ Old Bobs whose other arms I know; look 30 on 48 of them (a difference of about 6
 - **None of them keeps home.** All four fall under 50%, so at home they use the other house's rule (HALF -56 points [-60, -53]). As expected: none of these ways was made against that. NEW keeps a little more than HALF (HALF minus NEW -6.9 [-12.2, -1.6]), again the same trade: who learns the new house better loses more of the old one.
 - The refreshing alone (SURPRISE minus TODAY, one body): the second house no better (-1.2 [-6.0, 3.3]), home after the trip a little better (+7.7 [2.4, 12.7]), and more good food at home before the trip (+7.4 pieces a room [3.6, 11.1]). Asked beside, not planned as a rule.
 - **Guesses:** second house HALF 78% (80), SURPRISE 82% (81); learns both HALF 55% (yes), SURPRISE 75% (yes); HALF clearly above NEW 60% (yes); home after HALF 40% (39), SURPRISE 35% (42); forgets 95% (yes).
+
+## Look 31, four times away and home again (read 26 Dec, 02:31; `show_trips_out.txt`)
+192 old Bobs, 576 lives of coming and going. Apples a life, trips 2 to 4 together, paired by Bob:
+
+| | TODAY | NEW | HALF | HALF minus NEW | HALF minus TODAY |
+|---|---|---|---|---|---|
+| exam after a trip | 1.71 | 2.31 | **2.57** | +0.25 [-0.02, +0.53] | +0.86 [+0.56, +1.16] |
+| ten lives at home | 3.70 | 3.14 | **4.51** | +1.37 [+0.97, +1.78] | +0.81 [+0.31, +1.30] |
+
+- **HALF passes all three rules: he is the better Bob for coming and going.** At home he eats more than NEW, after a trip he is not clearly worse than NEW (from the second trip on his mean is even a little higher, not clearly), and at home he is above today's Bob, clearly.
+- **What he missed after the first trip (-0.35 [-0.83, +0.13] here) does not come back** in the later ones (+0.48, +0.26, +0.02). So the real test can use one trip or a few; the number of trips does not turn the answer around in these Bobs.
+- **Nobody keeps it all.** HALF still falls by about 1.9 apples at every trip, as much as today's Bob (-1.94); NEW falls by 0.9, from a lower place. So HALF does not lose less. He has more to begin with, and at home he is above both again. (The exam is played with learning off and the lives at home with learning on, so only the arms can be compared.)
+- **Does it get easier with every trip?** Exam after trip 4 minus after trip 1: TODAY +0.49 [+0.22, +0.76], HALF +0.38 [+0.02, +0.73], NEW +0.01 [-0.37, +0.38]. NEW does not get better at coming back.
+- NEW at home stays below today's Bob on every one of the four returns (trips 2 to 4 together -0.56 [-0.96, -0.18]). What he keeps better he pays for at home.
+- Button World: no clear difference between HALF and NEW in any round.
+- **Guesses:** exam TODAY 1.5 (1.71), NEW 3.0 (**2.31, wrong**), HALF 3.0 (2.57); home TODAY 4.6 (3.70), NEW 4.3 (3.14), HALF 5.6 (4.51): the order right, all three too high. HALF passes all three 60% (yes). Exam after trip 4 clearly better than after trip 1: NEW 85% (**no**), HALF 80% (yes), TODAY 50% (yes).
