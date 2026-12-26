@@ -1,7 +1,9 @@
 """A drawing of Bob's real brain at one moment of his life (24 Dec 2026, asked by the creator).   python draw.py 4024, and for the website, bigger words and fewer of them: python draw.py 4024 web
+For the moving picture on the website (26 Dec 2026): python draw.py 4024 web start  = the same drawing before anything runs through it, and bob_brain_4024_play.json = the same lines and cells as numbers.
 Everything in it is read from a living Bob with the fly's cells after 2,000 to 3,000 steps at home: his real wires and what his cells say at that moment. Nothing is made up and nothing is smoothed.
 What is drawn as one line: senses -> picture goes through 16 in-between numbers that only add up, so both steps are multiplied into one wire. Cells -> move is what the cell adds to the change of hunger he expects from that move
 (for one move this is one plain number per cell). His move itself comes from imagining 3 steps ahead with his scorer; that part is not drawn."""
+import json
 import sys
 from pathlib import Path
 import numpy as np
@@ -70,7 +72,8 @@ def check(m, want, fly):
     assert abs(err - m["err"]) < 1e-9 * max(1, abs(err))
 
 
-def draw(seed, out, web=False):
+def draw(seed, out, web=False, start=False):
+    """start: his wires only, nothing runs through them yet; everything that runs is written to a json file, in points of the picture (1560 wide), as the full drawing has it."""
     m, cells = moment(seed)
     inp, U, W, fly, toward, want = wires(m, cells)
     check(m, want, fly)
@@ -87,7 +90,10 @@ def draw(seed, out, web=False):
     left = np.c_[np.full(33, -2.95), y]
     right = np.array([[2.5 if web else 2.72, k] for k in (1.05, 0.0, -1.05)])
 
-    def lines(A, B, w, now, faint, bright, width, order, bend=0.0):
+    px = lambda q: np.c_[(q[:, 0] + 3.86) / 7.1 * 1560, (2.95 - q[:, 1]) / 6.05 * 1352].round().astype(int)
+    play = {}
+
+    def lines(A, B, w, now, faint, bright, width, order, bend=0.0, name=""):
         """w = the wire, now = what runs through it at this moment."""
         i, j = np.nonzero(np.abs(w) > 0)
         a, b = A[i], B[j]
@@ -101,22 +107,27 @@ def draw(seed, out, web=False):
             s = np.abs(v) / (np.percentile(np.abs(v[v != 0]), 98) if (v != 0).any() else 1)
             s = np.minimum(s, 1)
             keep = s > 0.04
+            if start and v is not w[i, j] and wide != 0.5:
+                play[name] = dict(alpha=bright, width=width, bend=bend, lines=np.c_[px(a[keep]), px(b[keep]), np.sign(v[keep]).astype(int) * (100 * s[keep]).round().astype(int)].tolist())
+                continue
             rgb = np.array([to_rgb(UP) if q > 0 else to_rgb(DOWN) for q in v[keep]]).reshape(-1, 3)
             ax.add_collection(LineCollection(seg[keep], colors=np.c_[rgb, top * s[keep]], linewidths=0.25 + wide * s[keep], zorder=order, capstyle="round"))
 
     x, z = m["x"], m["z"]
-    lines(ring, outer, W, W * z[:, None] * (fly > 0), 0.10, 0.75, 1.1, 1)
-    lines(left, ring, inp, inp * x[:, None], 0.16, 0.9, 1.9, 2)
-    lines(ring, ring, U * (1 - np.eye(24)), U * m["h"][:, None] * (1 - np.eye(24)), 0.10, 0.6, 1.1, 3, bend=0.55)
-    lines(ring, right, toward[:24], toward[:24] * z[:, None], 0.0, 0.8, 1.6, 4)
-    lines(outer, right, toward[24:] * (fly > 0)[:, None], toward[24:] * fly[:, None], 0.0, 0.9, 1.8, 4)
+    lines(ring, outer, W, W * z[:, None] * (fly > 0), 0.10, 0.75, 1.1, 1, name="picture to fly")
+    lines(left, ring, inp, inp * x[:, None], 0.16, 0.9, 1.9, 2, name="senses to picture")
+    lines(ring, ring, U * (1 - np.eye(24)), U * m["h"][:, None] * (1 - np.eye(24)), 0.10, 0.6, 1.1, 3, bend=0.55, name="picture before to picture")
+    lines(ring, right, toward[:24], toward[:24] * z[:, None], 0.0, 0.8, 1.6, 4, name="picture to moves")
+    lines(outer, right, toward[24:] * (fly > 0)[:, None], toward[24:] * fly[:, None], 0.0, 0.9, 1.8, 4, name="fly to moves")
 
-    ax.scatter(*outer.T, s=np.where(fly > 0, 95, 15), c=np.where(fly > 0, UP, "#c9c9c9"), edgecolors="white", linewidths=0.8, zorder=6)
-    ax.scatter(*ring.T, s=430, c=MAP((np.clip(z / np.abs(z).max(), -1, 1) + 1) / 2), edgecolors="white", linewidths=1.6, zorder=7)
+    speaks = (fly > 0) & (not start)
+    cell = MAP((np.clip(z / np.abs(z).max(), -1, 1) + 1) / 2)
+    ax.scatter(*outer.T, s=np.where(speaks, 95, 15), c=np.where(speaks, UP, "#c9c9c9"), edgecolors="white", linewidths=0.8, zorder=6)
+    ax.scatter(*ring.T, s=430, c="#e4e0d8" if start else cell, edgecolors="white", linewidths=1.6, zorder=7)
     v = np.clip(x / np.abs(x[:32]).max(), -1, 1)
     v[32] = np.sign(x[32])
     ax.scatter(*left.T, s=np.where(x != 0, 95, 34), c=np.where(x[:, None] != 0, MAP((v + 1) / 2), to_rgb("#e4e4e4") + (1,)), edgecolors="white", linewidths=0.7, zorder=7)
-    ax.scatter(*right.T, s=1500, c=["white" if a != m["a"] else GREEN for a in range(3)], edgecolors=INK, linewidths=1.8, zorder=7)
+    ax.scatter(*right.T, s=1500, c=["white" if a != m["a"] or start else GREEN for a in range(3)], edgecolors=INK, linewidths=1.8, zorder=7)
 
     say = lambda x, y, t, **k: ax.text(x, y, t, **{"fontsize": 23, "color": INK, "va": "center", "family": "Georgia", "zorder": 9, **k})
     pad = dict(boxstyle="round,pad=0.12", fc=paper, ec="none", alpha=0.88)
@@ -130,7 +141,7 @@ def draw(seed, out, web=False):
         say(-3.8, 2.68, "what he senses", weight="bold")
         say(2.5, 1.75, "his moves", ha="center", weight="bold")
         for a, name in enumerate(("go left", "go ahead", "go right")):
-            say(right[a, 0], right[a, 1] - 0.38, name, ha="center", weight="bold" if a == m["a"] else "normal", color=GREEN if a == m["a"] else INK, bbox=pad)
+            say(right[a, 0], right[a, 1] - 0.38, name, ha="center", weight="bold" if a == m["a"] and not start else "normal", color=GREEN if a == m["a"] and not start else INK, bbox=pad)
         say(0, 0, "24 cells: his picture\nof this moment", ha="center", bbox=pad)
         say(0, -2.34, f"200 cells wired like a fly's;\nonly the strongest {int((fly > 0).sum())} speak", ha="center")
         ax.scatter([-1.62, 0.3], [-2.82, -2.82], s=130, c=[UP, DOWN], zorder=9)
@@ -166,9 +177,19 @@ def draw(seed, out, web=False):
         say(0.5, -2.5, "orange: takes away (below zero)", fontsize=10.5, color=SOFT)
         say(-3.7, 2.96, "Real wires, real numbers. The names\nare for us: Bob only gets the numbers.", fontsize=9.5, color=SOFT, va="top")
     fig.savefig(out, facecolor=paper)
+    if start:
+        from matplotlib.colors import to_hex
+        dots = lambda q, size, colour: [[*xy, size, k] for xy, k in zip(px(q).tolist(), colour)]
+        play["cells"] = dots(ring, 430, [to_hex(k) for k in cell])
+        play["fly cells"] = dots(outer[fly > 0], 95, [UP] * int((fly > 0).sum()))
+        play["senses"] = dots(left[x != 0], 95, [to_hex(k) for k in MAP((v[x != 0] + 1) / 2)])
+        play["moves"] = dots(right, 1500, ["#ffffff" if k != m["a"] else GREEN for k in range(3)])
+        (HERE / f"bob_brain_{seed}_play.json").write_text(json.dumps(play, separators=(",", ":")), encoding="utf-8")
+        print({k: len(q["lines"]) if isinstance(q, dict) else len(q) for k, q in play.items()})
     print("step", m["step"], "chose", m["a"], "expects", want.round(3), "really", round(m["did"], 3), "speak", int((fly > 0).sum()), "senses", np.nonzero(x)[0], "wires drawn (not zero):", {"senses-picture": inp.size, "picture-picture": U.size - 24, "picture-fly": int((W != 0).sum()), "to the moves": toward.size})
 
 
 if __name__ == "__main__":
     web = "web" in sys.argv
-    draw(int(sys.argv[1]), HERE / f"bob_brain_{sys.argv[1]}{'_web' if web else ''}.png", web)
+    start = web and "start" in sys.argv
+    draw(int(sys.argv[1]), HERE / f"bob_brain_{sys.argv[1]}{'_web' if web else ''}{'_start' if start else ''}.png", web, start)
