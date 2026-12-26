@@ -118,3 +118,9 @@ Wrong: HALF in school (4.3, came out 5.8, above TODAY); HALF passes all three (5
 
 ## What stays open
 Whether HALF keeps as much as EVEN. That needs new Bobs (from 4336), more of them, and the creator's yes. `portable/core` is not changed.
+
+## Added at 22:50: what the table above does not say
+Counted by the six rules of the big test (`portable/studies/half/pretend.py`), HALF passes all six against TODAY. Against NEW, the plan's three points left out two things that speak against HALF:
+- **The share of his own school apples that he keeps: HALF 44% [38, 51], NEW 61% [52, 71]; -17 points [-28, -7].** He comes home with nearly the same number of apples, but he left with more, so he loses more.
+- **Walls after the trip, per 1,000 chances: HALF 40 [32, 52], NEW 24 [18, 31], TODAY 61 [49, 76]; HALF minus NEW +17 [5, 30].** Fewer than today's Bob, more than NEW.
+So "HALF keeps almost as much as NEW" is true for the apples and not for the share, and he is less careful at walls.
