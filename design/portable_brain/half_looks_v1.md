@@ -24,6 +24,16 @@ Why: the big test had one trip. Today's Bob overtook NEW after three or four liv
 If rule 2 fails and NEW is clearly better after each trip, NEW is the Bob for much travelling, and the real test must ask about the number of trips.
 **Guesses** (trips 2 to 4): exam TODAY 1.5, NEW 3.0, HALF 3.0; home TODAY 4.6, NEW 4.3, HALF 5.6; HALF passes all three 60%; the exam after trip 4 is clearly better than after trip 1: NEW 85%, HALF 80%, TODAY 50%.
 
+## Look 32 (added 22:57, before its first life; of looks 30 and 31 nothing had been read): surprise here, evenness there
+**A new way, mine.** HALF loses more than NEW during the trip. During the trip his Snake know-how lives only from the Snake moments he goes back over. HALF picks half of them by surprise, so again and again the same few strange ones; NEW picks all of them evenly. In the 240 old Bobs HALF's Snake predictor moved more during the trip than NEW's (0.68 of its size against 0.59). Surprise is good for learning what is in front of him; evenness is good for keeping what is far away. So:
+**HERE = HALF, but the surprise turn stays with the body he is in.** In that turn the dice first fall evenly on all his memories. A moment of another body is relived as it is. In place of a moment of this body, one of this body is picked by surprise. In school, with one body, HERE and HALF are the same Bob, move for move.
+**Is something given?** Every memory already carries the body it was lived in (his in-and-out part and his own know-how need it). That surprise counts only here is a rule we write, he does not learn it. It says nothing about food, walls or buttons. In a move without a new body (the two houses) it changes nothing.
+Files: `core.cpp` (the engine of `split_size` plus this one way), `here.py`, `check_here.py` (all ok, `check_here_out.txt`: the old ways live the saved lives; HERE is HALF until the trip; every relived moment counted again in numpy). 240 old Bobs (3000-3239), the life of look 31. Compared with the saved HALF, NEW and TODAY (first trip) and with look 31 (later trips, 192 Bobs).
+
+**How it will be read,** first trip, 240 Bobs. HERE takes HALF's place in the plan of the real test if all three hold: 1. after the trip he eats more than HALF (whole interval above 0); 2. over the ten lives at home he is not clearly worse than HALF (lower end above -0.5 apples); 3. Button World survival minus HALF's has its lower end above -5 points. Beside it: the rule HALF missed (after the trip minus NEW, lower end above -0.5), share kept, walls and bites, the later trips.
+**Guesses:** after the trip HERE 2.6 (HALF 2.18, NEW 2.43); passes all three 40%; passes the rule HALF missed 65%; share kept 52%; fewer walls than HALF 65%.
+**Limit:** this is the third way tried on the same 240 Bobs. Whoever looks often enough finds something. Only new Bobs can say if it is true.
+
 ## Nothing given?
 The newborn and the lying-hunger trial for HALF in Snake were clean (`split_size_looks_v1.md`). In the houses the newborn is the same Bob for every way of reliving (49.7% right, chance is 50).
 
@@ -33,3 +43,4 @@ Old Bobs whose other arms I know; look 30 on 48 of them (a difference of about 6
 ## Prior work
 - Cycles of the same tasks: Yang, Jones, Mozer & Ren 2024 (arXiv 2403.09613): big networks trained in a fixed cycle recover before an old task comes back, small ones do not. Lesort et al. 2022 (arXiv 2207.04543): when tasks come back again and again, plain networks slowly gather knowledge. arXiv 2504.12712 (2025): forgetting averaged over a cycle shrinks with the number of cycles. [search summaries only]
 - Mixing surprise and evenness: Schaul et al. 2016 (arXiv 1511.05952); evenly kept memories forget less: Isele & Cosgun 2018 (arXiv 1802.10269). I found no study of this mix on tasks that come back; that says little, I read summaries only.
+- For look 32: separate memories for each task, with old tasks gone over now and then: Kessler et al. (OWL, arXiv 2106.02940). A short memory for the new and an evenly filled one for the old: ARROW 2026 (arXiv 2603.11395), Multi-Timescale Replay 2020 (arXiv 2004.07530). Surprise for the present task and evenness for the old ones in one memory: two searches found no paper that does just this; it is a small step from these, and I would not call it new. [search summaries only]

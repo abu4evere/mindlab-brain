@@ -1,4 +1,5 @@
-"""Counts looks 30 and 31 of design/portable_brain/half_looks_v1.md from the raw files.   python show_looks.py houses | trips      (committed before any result was read)"""
+"""Counts looks 30, 31 and 32 of design/portable_brain/half_looks_v1.md from the raw files.   python show_looks.py houses | trips | here      (houses and trips committed
+before any life was lived, here before the first life of look 32)"""
 import sys
 
 import numpy as np
@@ -69,5 +70,66 @@ def trips(seeds=K.TRIPS, out=K.OUT / "trips"):
     print("what a trip costs: exam after trip r+1 minus the ten lives at home just before it, trips 2 to 4: " + "  ".join(f"{a.upper()} {s((Q[a][:, 3:6] - Q[a][:, 6:9]).mean(1))}" for a in arms) + "   (exam: learning off, so only the arms can be compared)")
 
 
+def first(job):
+    """Of one life: apples after school, after the first trip, at home, Button World survived %, and wall and bite crashes and chances after the first trip (the saved moves played again)."""
+    p, seed = job
+    with np.load(p) as f:
+        L, a = f["lives"], f["moves"]
+    m = lambda part, lo, hi: L[(L[:, 0] == part) & (L[:, 1] >= lo) & (L[:, 1] < hi), 4].mean()  # noqa: E731
+    i = np.r_[0, np.cumsum(L[:, 2])]
+    c = dict(wall=[0, 0], bite=[0, 0])
+    for q in np.flatnonzero((L[:, 0] == 3) & (L[:, 1] >= 2)):
+        w = K.W.SnakeWorld(size=10, n_apples=2, life=600)
+        w.reset(K.R.board(seed, 2, int(L[q, 1])))
+        for x in a[i[q]:i[q + 1]]:
+            F = K.R.fates(w)
+            for n, kind in (("wall", 1), ("bite", 2)):
+                if kind in F and 0 in F:
+                    c[n][1] += 1
+                    c[n][0] += F[x] == kind
+            w.step(int(x))
+        assert w.apples_eaten == L[q, 4]
+    return [m(1, 2, 22), m(3, 2, 22), m(4, 0, 10), 100 * (L[L[:, 0] == 2, 3] == 0).mean(), *c["wall"], *c["bite"]]
+
+
+def here(seeds=range(3000, 3240), rounds=K.TRIPS, out=K.OUT / "trips"):
+    from concurrent.futures import ProcessPoolExecutor
+    seeds, where = list(seeds), {"today": K.W.OLD, "new": K.W.OLD, "half": K.W.OUT, "here": out}
+    with ProcessPoolExecutor(6) as ex:
+        Q = {a: np.array(list(ex.map(first, [(K.R.path(d, a, x), x) for x in seeds], chunksize=10)), float) for a, d in where.items()}
+    assert np.array_equal(Q["here"][:, 0], Q["half"][:, 0]), "HERE and HALF must have the same school"
+    D = np.random.default_rng(0).integers(0, len(seeds), (10_000, len(seeds)))
+    W = np.stack([np.bincount(d, minlength=len(seeds)) for d in D]).astype(float)
+
+    def risk(a, k):
+        x = Q[a][:, k:k + 2]
+        return np.r_[1000 * x[:, 0].sum() / x[:, 1].sum(), 1000 * (W @ x[:, 0]) / (W @ x[:, 1])]
+
+    def kept(a):
+        x = Q[a]
+        return np.r_[100 * x[:, 1].sum() / x[:, 0].sum(), 100 * (W @ x[:, 1]) / (W @ x[:, 0])]
+    r = lambda x, f=".1f": "{:{f}} [{:{f}}, {:{f}}]".format(x[0], *np.quantile(x[1:], [.025, .975]), f=f)  # noqa: E731
+    print(f"LOOK 32, the first trip, {len(seeds)} old Bobs")
+    for i, (n, f) in enumerate((("exam after school", ".2f"), ("exam after the trip", ".2f"), ("home, ten lives", ".2f"), ("Button World, % survived", ".1f"))):
+        print(f"  {n:26s}" + "  ".join(f"{a.upper()} {s(Q[a][:, i], f)}" for a in Q) + "   HERE minus " + "  ".join(f"{b.upper()} {s(Q['here'][:, i] - Q[b][:, i], '+' + f)}" for b in ("half", "new", "today")))
+    for n, g in (("share kept, %", kept), ("walls per 1,000 chances", lambda a: risk(a, 4)), ("bites per 1,000 chances", lambda a: risk(a, 6))):
+        v = {a: g(a) for a in Q}
+        print(f"  {n:26s}" + "  ".join(f"{a.upper()} {r(v[a])}" for a in Q) + "   HERE minus " + "  ".join(f"{b.upper()} {r(v['here'] - v[b], '+.1f')}" for b in ("half", "new", "today")))
+    d = Q["here"] - Q["half"]
+    ok = ci(d[:, 1])[1] > 0, ci(d[:, 2])[1] > -0.5, ci(d[:, 3])[1] > -5
+    print(f"  1 keeps more than HALF: {ok[0]}   2 at home not clearly worse than HALF: {ok[1]}   3 Button World no worse than 5 points: {ok[2]}   -> HERE goes into the real test in place of HALF: {all(ok)}")
+    print(f"  the rule HALF missed, after the trip not clearly worse than NEW (lower end above -0.5): {ci(Q['here'][:, 1] - Q['new'][:, 1])[1] > HALFMARGIN}")
+    print(f"the later trips, {len(rounds)} Bobs, trips 2 to 4 together")
+    P = {a: [] for a in ("today", "new", "half", "here")}
+    for a in P:
+        for x in rounds:
+            with np.load(K.R.path(out, a, x)) as f:
+                L = f["lives"]
+            P[a].append([np.mean([L[(L[:, 0] == 10 * q + 3) & (L[:, 1] >= 2), 4].mean() for q in (1, 2, 3)]), np.mean([L[L[:, 0] == 10 * q + 4, 4].mean() for q in (1, 2, 3)]), L[(L[:, 0] == 0) | (L[:, 0] % 10 == 4), 4].mean()])
+        P[a] = np.array(P[a])
+    for i, n in enumerate(("exam after the trip", "home", "all 80 normal Snake lives")):
+        print(f"  {n:26s}" + "  ".join(f"{a.upper()} {s(P[a][:, i], '.2f')}" for a in P) + "   HERE minus " + "  ".join(f"{b.upper()} {s(P['here'][:, i] - P[b][:, i])}" for b in ("half", "new", "today")))
+
+
 if __name__ == "__main__":
-    {"houses": houses, "trips": trips}[sys.argv[1]]()
+    {"houses": houses, "trips": trips, "here": here}[sys.argv[1]]()
