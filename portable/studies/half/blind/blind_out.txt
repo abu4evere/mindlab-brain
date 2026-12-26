@@ -1,0 +1,278 @@
+==============================================================================
+CHECK OF THE FILES
+files played again: 2880  steps: 184665006
+problems found: 0
+lived twice: 96 files of 24 Bobs, the same: 96, not the same: 0; the Bobs are those of default_rng(3).choice(720, 24): True
+least steps in one stay in Button World: {'here': 15000, 'new': 15000, 'today': 15000}
+==============================================================================
+THE SEVEN RULES (HERE), 720 Bobs, 10,000 draws, own seed 881726
+  rule 1  home         steps     HERE    164.4  TODAY    122.1  diff +42.3 [+36.1, +48.4]         whole interval above 0             PASSED
+  rule 1  home         steps     HERE    164.4  NEW      117.5  diff +46.9 [+41.6, +52.4]         whole interval above 0             PASSED
+  rule 2  home         apples    HERE    5.165  TODAY    3.417  diff +1.748 [+1.520, +1.984]      whole interval above 0             PASSED
+  rule 2  home         apples    HERE    5.165  NEW      3.191  diff +1.974 [+1.764, +2.189]      whole interval above 0             PASSED
+  rule 3  home         walls     HERE    23.98  TODAY    41.69  diff -17.71 [-20.99, -14.69]      diff <= 0, upper end < 14          PASSED
+  rule 3  home         walls     HERE    23.98  NEW      37.44  diff -13.47 [-15.46, -11.38]      diff <= 0, upper end < 14          PASSED
+  rule 3  home         bites     HERE    48.88  TODAY    78.89  diff -30.00 [-36.56, -24.04]      diff <= 0, upper end < 14          PASSED
+  rule 3  home         bites     HERE    48.88  NEW      92.30  diff -43.42 [-48.39, -38.47]      diff <= 0, upper end < 14          PASSED
+  rule 4  exams        walls     HERE    31.47  TODAY    48.64  diff -17.17 [-22.32, -12.08]      diff <= 0, upper end < 14          PASSED
+  rule 4  exams        bites     HERE    82.72  TODAY   108.40  diff -25.69 [-36.48, -15.75]      diff <= 0, upper end < 14          PASSED
+  rule 5  exams        apples    HERE    2.544  TODAY    1.503  diff +1.042 [+0.928, +1.155]      whole interval above 0             PASSED
+  rule 5  exams        apples    HERE    2.544  NEW      2.382  diff +0.162 [+0.048, +0.275]      lower end above -0.5               PASSED
+  rule 6  school31-40  apples    HERE    5.335  NEW      3.318  diff +2.017 [+1.732, +2.317]      whole interval above 0             PASSED
+  rule 7  button       survived% HERE    94.27  TODAY    92.73  diff +1.54 [+0.98, +2.08]         lower end above -5 points          PASSED
+  rule 7  button       survived% HERE    94.27  NEW      94.57  diff -0.30 [-0.83, +0.23]         lower end above -5 points          PASSED
+  RULE 1: PASSED
+  RULE 2: PASSED
+  RULE 3: PASSED
+  RULE 4: PASSED
+  RULE 5: PASSED
+  RULE 6: PASSED
+  RULE 7: PASSED
+  ALL SEVEN: True -> HERE becomes Bob
+==============================================================================
+TOLD, WHATEVER IT SAYS: right after a trip (four exams together), HERE minus NEW
+  steps   HERE    122.4 NEW    138.1  diff -15.7 [-19.6, -11.8]           CLEARLY WORSE
+  walls   HERE    31.47 NEW    28.91  diff +2.56 [-1.07, +6.27]           not clear
+  bites   HERE    82.72 NEW    72.82  diff +9.90 [+3.05, +16.90]          CLEARLY WORSE
+  apples  HERE    2.544 NEW    2.382  diff +0.162 [+0.048, +0.275]        clearly better
+  trip 1: steps -20.4 [-26.8, -14.1]  walls +4.34 [-3.55, +12.36]  bites +17.10 [+3.64, +31.26]  apples +0.123 [-0.067, +0.306]
+  trip 2: steps -14.0 [-20.2, -7.9]  walls -0.65 [-6.65, +6.01]  bites +10.06 [-0.58, +21.07]  apples +0.193 [+0.020, +0.363]
+  trip 3: steps -15.2 [-21.8, -8.3]  walls +2.13 [-3.77, +8.49]  bites +9.07 [-0.73, +18.75]  apples +0.210 [+0.013, +0.412]
+  trip 4: steps -13.3 [-19.8, -6.8]  walls +4.04 [-2.37, +10.28]  bites +5.23 [-4.40, +15.22]  apples +0.122 [-0.068, +0.320]
+==============================================================================
+NEWBORN AND LYING HUNGER (first 48 Bobs, exam boards 3 to 22, apples a life)
+  newborn            0.165 [0.118, 0.217]
+  liar               0.161 [0.101, 0.235]
+  random             0.312 [0.279, 0.347]
+  here after school  4.122 [3.294, 5.062]
+  newborn minus random: -0.148 [-0.205, -0.086]
+  liar minus random: -0.151 [-0.218, -0.075]
+  newborn minus liar: +0.003 [-0.085, +0.084]
+  here after school minus random: +3.809 [+2.981, +4.752]
+  here after school minus liar: +3.960 [+3.136, +4.905]
+  newborn clearly more than random AND than the liar: False
+  liar clearly more than random AND than the newborn: False
+  THE TEST IS NOT VOID
+==============================================================================
+THE NUMBERS, per arm
+  school 1-10  here   steps 94.4 [92.7, 96.1]  apples 1.215 [1.168, 1.263]  walls 78.13 [74.13, 82.41]  bites 199.07 [182.47, 217.73]
+  school 1-10  new    steps 86.5 [84.8, 88.2]  apples 1.063 [1.026, 1.100]  walls 93.59 [88.81, 98.67]  bites 328.21 [302.22, 357.14]
+  school 1-10  today  steps 93.2 [91.4, 95.1]  apples 1.220 [1.169, 1.275]  walls 80.89 [76.95, 84.98]  bites 186.75 [170.45, 205.39]
+  school31-40  here   steps 167.7 [160.9, 174.7]  apples 5.335 [5.048, 5.636]  walls 23.14 [21.33, 25.09]  bites 45.87 [42.32, 49.65]
+  school31-40  new    steps 109.9 [106.5, 113.3]  apples 3.318 [3.197, 3.443]  walls 35.22 [33.07, 37.45]  bites 105.69 [99.21, 112.62]
+  school31-40  today  steps 142.8 [136.9, 149.0]  apples 4.617 [4.366, 4.881]  walls 28.46 [26.24, 30.92]  bites 59.85 [55.30, 65.02]
+  exam0        here   steps 185.9 [179.3, 192.6]  apples 4.389 [4.108, 4.681]  walls 19.95 [17.70, 22.52]  bites 37.95 [34.47, 41.93]
+  exam0        new    steps 169.8 [164.0, 175.7]  apples 3.342 [3.136, 3.555]  walls 14.62 [12.51, 17.16]  bites 57.46 [52.49, 62.92]
+  exam0        today  steps 166.2 [160.0, 172.6]  apples 4.047 [3.779, 4.331]  walls 22.70 [20.22, 25.48]  bites 50.82 [46.03, 56.26]
+  exam0        random steps 20.0 [19.8, 20.2]  apples 0.336 [0.326, 0.345]  walls 348.50 [344.05, 353.09]  bites 330.37 [299.58, 363.33]
+  exam1        here   steps 112.8 [108.2, 117.7]  apples 2.315 [2.183, 2.452]  walls 32.76 [26.98, 39.63]  bites 97.45 [87.39, 109.21]
+  exam1        new    steps 133.3 [128.7, 138.0]  apples 2.192 [2.061, 2.335]  walls 28.42 [23.84, 33.97]  bites 80.35 [72.45, 89.42]
+  exam1        today  steps 101.0 [97.1, 104.9]  apples 1.134 [1.050, 1.221]  walls 56.00 [49.13, 63.77]  bites 107.51 [93.42, 124.69]
+  exam2        here   steps 123.3 [118.8, 127.9]  apples 2.435 [2.314, 2.563]  walls 29.78 [25.30, 35.17]  bites 83.91 [75.90, 92.81]
+  exam2        new    steps 137.3 [132.8, 141.9]  apples 2.242 [2.118, 2.374]  walls 30.43 [26.56, 34.60]  bites 73.86 [66.86, 81.62]
+  exam2        today  steps 111.5 [107.4, 115.7]  apples 1.509 [1.408, 1.616]  walls 49.22 [43.83, 55.28]  bites 94.83 [83.60, 108.51]
+  exam3        here   steps 126.0 [121.1, 131.1]  apples 2.722 [2.574, 2.881]  walls 32.35 [27.79, 37.75]  bites 75.81 [68.79, 83.94]
+  exam3        new    steps 141.2 [136.7, 145.9]  apples 2.512 [2.368, 2.663]  walls 30.22 [26.82, 34.05]  bites 66.74 [60.55, 73.93]
+  exam3        today  steps 110.6 [106.6, 114.9]  apples 1.601 [1.485, 1.722]  walls 48.10 [42.71, 54.19]  bites 112.88 [99.65, 128.15]
+  exam4        here   steps 127.6 [122.9, 132.4]  apples 2.705 [2.553, 2.873]  walls 30.93 [26.18, 36.23]  bites 77.86 [70.65, 85.75]
+  exam4        new    steps 140.8 [136.1, 145.7]  apples 2.583 [2.453, 2.716]  walls 26.89 [22.71, 31.70]  bites 72.62 [66.27, 79.64]
+  exam4        today  steps 111.7 [107.3, 116.3]  apples 1.766 [1.632, 1.904]  walls 42.21 [34.74, 50.59]  bites 119.31 [106.02, 134.90]
+  exams        here   steps 122.4 [119.5, 125.4]  apples 2.544 [2.453, 2.638]  walls 31.47 [28.56, 34.63]  bites 82.72 [77.42, 88.37]
+  exams        new    steps 138.1 [135.2, 141.2]  apples 2.382 [2.291, 2.478]  walls 28.91 [26.52, 31.53]  bites 72.82 [68.22, 77.91]
+  exams        today  steps 108.7 [106.0, 111.5]  apples 1.503 [1.425, 1.581]  walls 48.64 [44.58, 52.94]  bites 108.40 [99.60, 118.16]
+  home1        here   steps 155.4 [149.8, 161.3]  apples 4.883 [4.649, 5.129]  walls 25.78 [23.88, 27.86]  bites 50.68 [46.94, 54.85]
+  home1        new    steps 113.3 [109.9, 116.8]  apples 3.115 [3.017, 3.221]  walls 38.24 [35.78, 40.83]  bites 98.55 [92.10, 105.67]
+  home1        today  steps 121.4 [115.6, 127.3]  apples 3.405 [3.192, 3.627]  walls 42.24 [38.77, 45.97]  bites 70.80 [64.20, 78.41]
+  home1        random steps 20.0 [19.7, 20.3]  apples 0.329 [0.316, 0.342]  walls 347.62 [341.40, 353.97]  bites 325.68 [286.04, 368.64]
+  home2        here   steps 166.9 [160.3, 173.5]  apples 5.252 [4.991, 5.520]  walls 23.58 [21.69, 25.69]  bites 47.00 [43.44, 50.98]
+  home2        new    steps 116.9 [113.5, 120.3]  apples 3.118 [3.018, 3.218]  walls 37.27 [34.90, 39.87]  bites 93.37 [87.79, 99.40]
+  home2        today  steps 124.1 [118.2, 130.3]  apples 3.504 [3.294, 3.720]  walls 40.66 [36.97, 44.81]  bites 74.68 [67.26, 83.20]
+  home2        random steps 20.0 [19.7, 20.3]  apples 0.331 [0.318, 0.345]  walls 350.68 [344.50, 356.86]  bites 337.84 [295.26, 383.93]
+  home3        here   steps 169.4 [162.8, 176.3]  apples 5.296 [5.036, 5.567]  walls 23.26 [21.49, 25.28]  bites 49.35 [45.66, 53.45]
+  home3        new    steps 117.9 [114.2, 121.7]  apples 3.197 [3.092, 3.307]  walls 38.49 [35.92, 41.20]  bites 90.55 [84.52, 97.14]
+  home3        today  steps 119.5 [113.7, 125.8]  apples 3.412 [3.198, 3.636]  walls 41.30 [37.30, 45.59]  bites 86.48 [78.23, 96.05]
+  home3        random steps 19.8 [19.5, 20.1]  apples 0.339 [0.326, 0.352]  walls 351.99 [345.56, 358.49]  bites 328.03 [287.55, 373.59]
+  home4        here   steps 165.8 [159.3, 172.4]  apples 5.229 [4.974, 5.493]  walls 23.33 [21.31, 25.48]  bites 48.66 [44.80, 52.84]
+  home4        new    steps 121.8 [118.0, 125.9]  apples 3.332 [3.217, 3.453]  walls 35.81 [33.08, 38.67]  bites 87.68 [82.19, 93.56]
+  home4        today  steps 123.5 [117.7, 129.3]  apples 3.347 [3.149, 3.547]  walls 42.63 [38.72, 47.04]  bites 85.53 [77.87, 94.27]
+  home4        random steps 20.0 [19.7, 20.3]  apples 0.334 [0.321, 0.347]  walls 347.48 [341.25, 353.81]  bites 328.43 [284.38, 376.66]
+  home         here   steps 164.4 [159.1, 169.8]  apples 5.165 [4.946, 5.391]  walls 23.98 [22.54, 25.59]  bites 48.88 [45.68, 52.34]
+  home         new    steps 117.5 [114.8, 120.2]  apples 3.191 [3.108, 3.274]  walls 37.44 [35.84, 39.13]  bites 92.30 [87.84, 97.01]
+  home         today  steps 122.1 [117.2, 127.2]  apples 3.417 [3.237, 3.600]  walls 41.69 [38.67, 44.91]  bites 78.89 [72.78, 85.76]
+  home         random steps 20.0 [19.8, 20.1]  apples 0.333 [0.327, 0.340]  walls 349.43 [346.36, 352.50]  bites 329.88 [309.21, 351.79]
+  button1      here   survived% 88.86 [87.87, 89.89]   lives 4049
+  button1      new    survived% 88.29 [87.34, 89.26]   lives 4074
+  button1      today  survived% 86.41 [85.35, 87.50]   lives 4165
+  button2      here   survived% 95.26 [94.59, 95.92]   lives 3779
+  button2      new    survived% 96.03 [95.39, 96.64]   lives 3749
+  button2      today  survived% 94.07 [93.34, 94.79]   lives 3827
+  button3      here   survived% 96.33 [95.77, 96.88]   lives 3737
+  button3      new    survived% 97.09 [96.54, 97.61]   lives 3708
+  button3      today  survived% 95.16 [94.44, 95.87]   lives 3783
+  button4      here   survived% 97.09 [96.57, 97.61]   lives 3708
+  button4      new    survived% 97.48 [96.96, 97.96]   lives 3693
+  button4      today  survived% 95.92 [95.28, 96.54]   lives 3751
+  button       here   survived% 94.27 [93.90, 94.65]   lives 15273
+  button       new    survived% 94.57 [94.19, 94.93]   lives 15224
+  button       today  survived% 92.73 [92.30, 93.16]   lives 15526
+  differences in the tables above:
+  school31-40  HERE-TODAY steps +24.9 [+17.4, +32.4]  apples +0.718 [+0.406, +1.031]  walls -5.32 [-7.97, -2.68]  bites -13.97 [-19.33, -9.04]
+  school31-40  HERE-NEW   steps +57.8 [+50.9, +64.8]  apples +2.017 [+1.732, +2.317]  walls -12.08 [-14.79, -9.38]  bites -59.82 [-66.79, -53.12]
+  exam0        HERE-TODAY steps +19.7 [+11.6, +27.9]  apples +0.342 [-0.016, +0.699]  walls -2.75 [-6.14, +0.65]  bites -12.87 [-18.55, -7.43]
+  exam0        HERE-NEW   steps +16.1 [+7.7, +24.3]  apples +1.047 [+0.716, +1.374]  walls +5.33 [+1.92, +8.66]  bites -19.50 [-25.54, -13.63]
+  exam1        HERE-TODAY steps +11.9 [+5.8, +18.0]  apples +1.181 [+1.023, +1.337]  walls -23.24 [-32.94, -13.57]  bites -10.06 [-29.31, +8.34]
+  exam1        HERE-NEW   steps -20.4 [-26.8, -14.1]  apples +0.123 [-0.067, +0.306]  walls +4.34 [-3.55, +12.36]  bites +17.10 [+3.64, +31.26]
+  exam2        HERE-TODAY steps +11.8 [+5.8, +17.9]  apples +0.927 [+0.768, +1.083]  walls -19.44 [-27.04, -11.68]  bites -10.91 [-26.44, +3.18]
+  exam2        HERE-NEW   steps -14.0 [-20.2, -7.9]  apples +0.193 [+0.020, +0.363]  walls -0.65 [-6.65, +6.01]  bites +10.06 [-0.58, +21.07]
+  exam3        HERE-TODAY steps +15.4 [+9.0, +21.7]  apples +1.121 [+0.936, +1.312]  walls -15.75 [-23.31, -8.15]  bites -37.07 [-53.81, -21.70]
+  exam3        HERE-NEW   steps -15.2 [-21.8, -8.3]  apples +0.210 [+0.013, +0.412]  walls +2.13 [-3.77, +8.49]  bites +9.07 [-0.73, +18.75]
+  exam4        HERE-TODAY steps +15.9 [+9.4, +22.4]  apples +0.939 [+0.743, +1.146]  walls -11.28 [-20.81, -2.01]  bites -41.46 [-58.75, -25.91]
+  exam4        HERE-NEW   steps -13.3 [-19.8, -6.8]  apples +0.122 [-0.068, +0.320]  walls +4.04 [-2.37, +10.28]  bites +5.23 [-4.40, +15.22]
+  home1        HERE-TODAY steps +34.1 [+26.7, +41.6]  apples +1.478 [+1.200, +1.758]  walls -16.46 [-20.32, -12.74]  bites -20.12 [-28.01, -12.95]
+  home1        HERE-NEW   steps +42.2 [+35.8, +48.7]  apples +1.768 [+1.527, +2.013]  walls -12.45 [-15.67, -9.18]  bites -47.87 [-55.33, -40.68]
+  home2        HERE-TODAY steps +42.7 [+35.1, +50.6]  apples +1.747 [+1.458, +2.045]  walls -17.07 [-21.34, -12.99]  bites -27.67 [-35.92, -20.26]
+  home2        HERE-NEW   steps +50.0 [+43.0, +57.0]  apples +2.134 [+1.869, +2.406]  walls -13.69 [-16.78, -10.62]  bites -46.36 [-52.69, -40.27]
+  home3        HERE-TODAY steps +49.8 [+41.8, +58.0]  apples +1.884 [+1.592, +2.187]  walls -18.05 [-22.58, -13.86]  bites -37.13 [-46.39, -28.88]
+  home3        HERE-NEW   steps +51.5 [+44.4, +58.7]  apples +2.098 [+1.831, +2.370]  walls -15.23 [-18.36, -12.08]  bites -41.20 [-48.19, -34.51]
+  home4        HERE-TODAY steps +42.3 [+34.6, +50.2]  apples +1.883 [+1.595, +2.172]  walls -19.30 [-23.98, -15.09]  bites -36.86 [-45.51, -29.05]
+  home4        HERE-NEW   steps +44.0 [+36.7, +51.2]  apples +1.898 [+1.647, +2.155]  walls -12.48 [-15.80, -9.03]  bites -39.02 [-45.64, -32.55]
+  home         HERE-TODAY steps +42.3 [+36.1, +48.4]  apples +1.748 [+1.520, +1.984]  walls -17.71 [-20.99, -14.69]  bites -30.00 [-36.56, -24.04]
+  home         HERE-NEW   steps +46.9 [+41.6, +52.4]  apples +1.974 [+1.764, +2.189]  walls -13.47 [-15.46, -11.38]  bites -43.42 [-48.39, -38.47]
+  exams        HERE-TODAY steps +13.7 [+9.8, +17.6]  apples +1.042 [+0.928, +1.155]  walls -17.17 [-22.32, -12.08]  bites -25.69 [-36.48, -15.75]
+  exams        HERE-NEW   steps -15.7 [-19.6, -11.8]  apples +0.162 [+0.048, +0.275]  walls +2.56 [-1.07, +6.27]  bites +9.90 [+3.05, +16.90]
+  share of his own school exam apples that is left (all Bobs together):
+   here   after trip 1: 52.74 [48.70, 57.21] %   (mean of each Bob's own share 103.4 %, 4 Bobs with 0 apples at school left out)
+   here   after trip 2: 55.49 [51.45, 59.85] %   (mean of each Bob's own share 113.9 %, 4 Bobs with 0 apples at school left out)
+   here   after trip 3: 62.02 [57.42, 67.23] %   (mean of each Bob's own share 125.6 %, 4 Bobs with 0 apples at school left out)
+   here   after trip 4: 61.63 [57.09, 66.69] %   (mean of each Bob's own share 121.6 %, 4 Bobs with 0 apples at school left out)
+   new    after trip 1: 65.60 [60.57, 70.98] %   (mean of each Bob's own share 136.0 %, 1 Bobs with 0 apples at school left out)
+   new    after trip 2: 67.09 [62.10, 72.55] %   (mean of each Bob's own share 137.4 %, 1 Bobs with 0 apples at school left out)
+   new    after trip 3: 75.17 [69.63, 81.21] %   (mean of each Bob's own share 166.3 %, 1 Bobs with 0 apples at school left out)
+   new    after trip 4: 77.29 [71.86, 83.30] %   (mean of each Bob's own share 168.6 %, 1 Bobs with 0 apples at school left out)
+   today  after trip 1: 28.03 [25.64, 30.58] %   (mean of each Bob's own share 55.2 %, 1 Bobs with 0 apples at school left out)
+   today  after trip 2: 37.28 [34.43, 40.37] %   (mean of each Bob's own share 75.2 %, 1 Bobs with 0 apples at school left out)
+   today  after trip 3: 39.55 [36.37, 43.04] %   (mean of each Bob's own share 72.4 %, 1 Bobs with 0 apples at school left out)
+   today  after trip 4: 43.64 [39.96, 47.62] %   (mean of each Bob's own share 83.1 %, 1 Bobs with 0 apples at school left out)
+   HERE minus TODAY after trip 1: +24.72 [+19.90, +29.78] points
+   HERE minus NEW after trip 1: -12.86 [-19.60, -6.02] points
+==============================================================================
+HOW THE LIVES END, % of lives; and what the danger count leaves out
+  home   here   survived 1.82 starved 5.02 wall 37.16 bite 56.00 full 0.00 | per 1,000 steps: wall chances 93.0, bite chances 65.8, no way out 0.221 | died with no way out 3.64% of lives | deaths by wall+bite per 1,000 steps 5.668
+  home   new    survived 0.24 starved 5.50 wall 34.29 bite 59.97 full 0.00 | per 1,000 steps: wall chances 77.5, bite chances 54.6, no way out 0.080 | died with no way out 0.94% of lives | deaths by wall+bite per 1,000 steps 8.025
+  home   today  survived 0.99 starved 5.44 wall 46.22 bite 47.34 full 0.00 | per 1,000 steps: wall chances 90.3, bite chances 47.2, no way out 0.175 | died with no way out 2.14% of lives | deaths by wall+bite per 1,000 steps 7.662
+  home   random survived 0.00 starved 0.00 wall 97.89 bite 2.11 full 0.00 | per 1,000 steps: wall chances 140.4, bite chances 3.2, no way out 0.017 | died with no way out 0.03% of lives | deaths by wall+bite per 1,000 steps 50.113
+  exams  here   survived 0.42 starved 24.79 wall 28.32 bite 46.47 full 0.00 | per 1,000 steps: wall chances 73.3, bite chances 45.2, no way out 0.063 | died with no way out 0.77% of lives | deaths by wall+bite per 1,000 steps 6.109
+  exams  new    survived 0.44 starved 31.93 wall 22.70 bite 44.94 full 0.00 | per 1,000 steps: wall chances 56.5, bite chances 44.1, no way out 0.053 | died with no way out 0.73% of lives | deaths by wall+bite per 1,000 steps 4.896
+  exams  today  survived 0.18 starved 32.77 wall 43.26 bite 23.78 full 0.00 | per 1,000 steps: wall chances 81.6, bite chances 19.8, no way out 0.053 | died with no way out 0.58% of lives | deaths by wall+bite per 1,000 steps 6.168
+  exam0  here   survived 2.02 starved 30.51 wall 29.72 bite 37.75 full 0.00 | per 1,000 steps: wall chances 79.0, bite chances 49.9, no way out 0.158 | died with no way out 2.94% of lives | deaths by wall+bite per 1,000 steps 3.629
+  exam0  new    survived 1.19 starved 38.15 wall 18.46 bite 42.21 full 0.00 | per 1,000 steps: wall chances 74.1, bite chances 42.1, no way out 0.068 | died with no way out 1.16% of lives | deaths by wall+bite per 1,000 steps 3.574
+  exam0  today  survived 1.45 starved 25.62 wall 32.17 bite 40.76 full 0.00 | per 1,000 steps: wall chances 84.1, bite chances 45.4, no way out 0.170 | died with no way out 2.83% of lives | deaths by wall+bite per 1,000 steps 4.387
+  exam0  random survived 0.00 starved 0.00 wall 97.92 bite 2.08 full 0.00 | per 1,000 steps: wall chances 140.4, bite chances 3.1, no way out 0.028 | died with no way out 0.06% of lives | deaths by wall+bite per 1,000 steps 49.991
+==============================================================================
+MORE CHECKS A CRITIC WOULD ASK FOR
+bites per 1,000 chances by length of the snake (chances in brackets); same length mix = NEW's mix
+  home   here   5-6: 72.4 (100803)  7-9: 39.8 (98153)  10-14: 34.6 (72806)  15-100: 37.7 (39627)
+  home   new    5-6: 108.5 (103750)  7-9: 71.4 (59361)  10-14: 70.1 (18810)  15-100: 85.6 (2885)
+  home   today  5-6: 120.3 (67500)  7-9: 55.8 (49263)  10-14: 42.5 (32430)  15-100: 50.5 (16856)
+  home   HERE minus TODAY at TODAY's mix of lengths: -27.05 [-33.12, -21.50]
+  home   HERE minus NEW at NEW's mix of lengths: -34.74 [-39.83, -29.85]
+  exams  here   5-6: 104.6 (174052)  7-9: 60.2 (93016)  10-14: 48.0 (41041)  15-100: 54.8 (10646)
+  exams  new    5-6: 89.3 (199200)  7-9: 52.9 (101905)  10-14: 46.1 (38981)  15-100: 53.4 (10434)
+  exams  today  5-6: 131.7 (74129)  7-9: 80.6 (31841)  10-14: 64.3 (13314)  15-100: 53.2 (4587)
+  exams  HERE minus TODAY at TODAY's mix of lengths: -23.12 [-32.81, -14.03]
+  exams  HERE minus NEW at NEW's mix of lengths: +11.12 [+5.06, +17.36]
+medians per Bob and how many Bobs are better (HERE against the other)
+  home        steps  vs TODAY median diff +35.70, better 71.9%, same 0.0%, spread (sd) 83.14, mean/se 13.6
+  home        steps  vs NEW   median diff +36.61, better 72.4%, same 0.0%, spread (sd) 73.79, mean/se 17.1
+  home        apples vs TODAY median diff +1.45, better 75.1%, same 0.6%, spread (sd) 3.17, mean/se 14.8
+  home        apples vs NEW   median diff +1.43, better 72.8%, same 0.3%, spread (sd) 2.88, mean/se 18.4
+  exams       steps  vs TODAY median diff +13.42, better 59.6%, same 0.0%, spread (sd) 54.21, mean/se 6.8
+  exams       steps  vs NEW   median diff -13.64, better 37.9%, same 0.0%, spread (sd) 53.88, mean/se -7.8
+  exams       apples vs TODAY median diff +0.98, better 81.0%, same 0.0%, spread (sd) 1.56, mean/se 17.9
+  exams       apples vs NEW   median diff +0.15, better 56.4%, same 0.0%, spread (sd) 1.56, mean/se 2.8
+  school31-40 apples vs TODAY median diff +0.30, better 56.8%, same 1.2%, spread (sd) 4.22, mean/se 4.6
+  school31-40 apples vs NEW   median diff +0.95, better 67.9%, same 1.7%, spread (sd) 3.97, mean/se 13.6
+the two halves of the Bobs on their own (first 360, last 360)
+  Bobs 1-360 home   steps   vs TODAY +46.58  vs NEW +51.01
+  Bobs 1-360 home   apples  vs TODAY +1.77  vs NEW +2.03
+  Bobs 1-360 exams  apples  vs TODAY +0.96  vs NEW +0.13
+  Bobs 1-360 exams  steps   vs TODAY +10.86  vs NEW -18.13
+  Bobs 1-360 exams  walls   vs TODAY -14.31  vs NEW +4.19
+  Bobs 1-360 exams  bites   vs TODAY -25.07  vs NEW +15.56
+  Bobs 361-720 home   steps   vs TODAY +37.93  vs NEW +42.81
+  Bobs 361-720 home   apples  vs TODAY +1.73  vs NEW +1.92
+  Bobs 361-720 exams  apples  vs TODAY +1.12  vs NEW +0.19
+  Bobs 361-720 exams  steps   vs TODAY +16.60  vs NEW -13.32
+  Bobs 361-720 exams  walls   vs TODAY -19.83  vs NEW +1.17
+  Bobs 361-720 exams  bites   vs TODAY -25.86  vs NEW +4.82
+Bobs that hardly eat: share of Bobs with under 1 apple a life
+  school31-40 here 2.1%  new 0.0%  today 2.4%
+  exam0       here 10.7%  new 12.8%  today 10.6%  random 100.0%
+  exam1       here 15.8%  new 20.7%  today 56.5%
+  exams       here 2.6%  new 4.3%  today 35.7%
+  home        here 0.4%  new 0.0%  today 4.3%  random 100.0%
+against random moves (same boards)
+  here   home apples +4.832 [+4.612, +5.059]  steps +144.4 [+139.2, +149.8]  walls -325.5 [-328.8, -322.0]  bites -281.0 [-302.9, -259.9]
+  new    home apples +2.857 [+2.774, +2.942]  steps +97.5 [+94.8, +100.3]  walls -312.0 [-315.5, -308.5]  bites -237.6 [-259.8, -216.1]
+  today  home apples +3.084 [+2.904, +3.266]  steps +102.2 [+97.2, +107.2]  walls -307.7 [-311.9, -303.5]  bites -251.0 [-273.1, -229.3]
+steps lived in Button World and learning steps in Snake, per Bob
+  here   Button 60338  school 5222  home 6575
+  new    Button 60384  school 3930  home 4698
+  today  Button 60528  school 4747  home 4885
+the first two exam boards counted too: apples right after a trip
+  HERE minus TODAY: +1.038
+  HERE minus NEW: +0.161
+==============================================================================
+CRASHES COUNTED WITHOUT 'CHANCES' (wall and bite deaths together, also those with no way out)
+  home   per 1,000 steps lived:  HERE 5.67  TODAY 7.66 (HERE minus TODAY -1.99 [-2.34, -1.66])  NEW 8.02 (HERE minus NEW -2.36 [-2.61, -2.10])
+  home   % of lives that end so:  HERE 93.16  TODAY 93.57 (HERE minus TODAY -0.41 [-1.16, +0.35])  NEW 94.26 (HERE minus NEW -1.10 [-1.72, -0.51])
+  home   % of lives that starve:  HERE 5.02  TODAY 5.44 (HERE minus TODAY -0.42 [-1.07, +0.22])  NEW 5.50 (HERE minus NEW -0.48 [-0.99, +0.04])
+  exams  per 1,000 steps lived:  HERE 6.11  TODAY 6.17 (HERE minus TODAY -0.06 [-0.38, +0.26])  NEW 4.90 (HERE minus NEW +1.21 [+0.97, +1.46])
+  exams  % of lives that end so:  HERE 74.79  TODAY 67.05 (HERE minus TODAY +7.74 [+5.92, +9.58])  NEW 67.64 (HERE minus NEW +7.15 [+5.64, +8.67])
+  exams  % of lives that starve:  HERE 24.79  TODAY 32.77 (HERE minus TODAY -7.98 [-9.82, -6.15])  NEW 31.93 (HERE minus NEW -7.14 [-8.66, -5.63])
+  exam0  per 1,000 steps lived:  HERE 3.63  TODAY 4.39 (HERE minus TODAY -0.76 [-1.04, -0.48])  NEW 3.57 (HERE minus NEW +0.06 [-0.21, +0.33])
+  exam0  % of lives that end so:  HERE 67.47  TODAY 72.92 (HERE minus TODAY -5.46 [-8.33, -2.60])  NEW 60.67 (HERE minus NEW +6.80 [+3.83, +9.80])
+  exam0  % of lives that starve:  HERE 30.51  TODAY 25.62 (HERE minus TODAY +4.89 [+2.12, +7.72])  NEW 38.15 (HERE minus NEW -7.63 [-10.60, -4.68])
+apples per 1,000 steps lived
+  home    HERE 31.42  TODAY 27.98 (HERE minus TODAY +3.44 [+2.57, +4.31])  NEW 27.16 (HERE minus NEW +4.26 [+3.55, +4.98])
+  exams   HERE 20.78  TODAY 13.82 (HERE minus TODAY +6.96 [+6.17, +7.76])  NEW 17.25 (HERE minus NEW +3.54 [+2.80, +4.27])
+  exam0   HERE 23.61  TODAY 24.35 (HERE minus TODAY -0.74 [-2.29, +0.80])  NEW 19.69 (HERE minus NEW +3.92 [+2.61, +5.25])
+at home, by the place of the life within the ten (four homes together): HERE minus the others
+  life 1-1 steps   HERE 131.4  NEW 109.4  TODAY 91.2   vs TODAY +40.2 [+33.8, +46.6]  vs NEW +22.1 [+16.1, +28.1]
+  life 1-1 apples  HERE 4.119  NEW 2.883  TODAY 2.206   vs TODAY +1.914 [+1.690, +2.134]  vs NEW +1.236 [+1.031, +1.447]
+  life 1-1 walls   HERE 34.08  NEW 43.71  TODAY 71.54   vs TODAY -37.46 [-43.91, -31.36]  vs NEW -9.64 [-13.79, -5.35]
+  life 1-1 bites   HERE 66.11  NEW 105.10  TODAY 111.61   vs TODAY -45.50 [-59.94, -32.60]  vs NEW -38.99 [-48.55, -29.63]
+  life 2-2 steps   HERE 150.6  NEW 115.9  TODAY 101.9   vs TODAY +48.7 [+41.6, +55.8]  vs NEW +34.7 [+28.1, +41.4]
+  life 2-2 apples  HERE 4.680  NEW 3.007  TODAY 2.735   vs TODAY +1.945 [+1.685, +2.199]  vs NEW +1.673 [+1.438, +1.918]
+  life 2-2 walls   HERE 27.47  NEW 39.52  TODAY 56.22   vs TODAY -28.75 [-34.29, -23.44]  vs NEW -12.05 [-16.04, -8.07]
+  life 2-2 bites   HERE 56.29  NEW 96.68  TODAY 94.44   vs TODAY -38.14 [-49.35, -27.96]  vs NEW -40.39 [-49.08, -32.30]
+  life 3-5 steps   HERE 162.2  NEW 115.4  TODAY 117.1   vs TODAY +45.1 [+38.7, +51.5]  vs NEW +46.8 [+41.1, +52.6]
+  life 3-5 apples  HERE 5.019  NEW 3.117  TODAY 3.192   vs TODAY +1.826 [+1.587, +2.065]  vs NEW +1.902 [+1.687, +2.121]
+  life 3-5 walls   HERE 24.55  NEW 37.77  TODAY 44.92   vs TODAY -20.38 [-24.24, -16.76]  vs NEW -13.23 [-15.82, -10.55]
+  life 3-5 bites   HERE 49.96  NEW 94.28  TODAY 81.52   vs TODAY -31.56 [-38.93, -24.69]  vs NEW -44.33 [-50.48, -38.32]
+  life 6-10 steps   HERE 175.0  NEW 120.6  TODAY 135.4   vs TODAY +39.6 [+32.6, +46.7]  vs NEW +54.4 [+48.0, +60.8]
+  life 6-10 apples  HERE 5.559  NEW 3.333  TODAY 3.931   vs TODAY +1.628 [+1.364, +1.901]  vs NEW +2.226 [+1.984, +2.477]
+  life 6-10 walls   HERE 21.74  NEW 35.99  TODAY 33.98   vs TODAY -12.25 [-15.17, -9.52]  vs NEW -14.25 [-16.41, -12.07]
+  life 6-10 bites   HERE 44.76  NEW 88.10  TODAY 72.53   vs TODAY -27.77 [-34.09, -21.99]  vs NEW -43.34 [-48.43, -38.34]
+home against his own last ten school lives, apples (all Bobs together)
+  here   96.8 [92.8, 101.2] %;  fourth home minus first home +0.346 [+0.119, +0.578]
+  new    96.1 [92.9, 99.6] %;  fourth home minus first home +0.217 [+0.095, +0.340]
+  today  74.0 [70.5, 77.7] %;  fourth home minus first home -0.058 [-0.272, +0.159]
+are boards and dice the same in the arms?
+  first 20 moves of the life the same in HERE, NEW and TODAY: 210 of 720 Bobs
+  second trip starts on another Button board in some arm: 573 of 720 Bobs (boards are numbered on, and the number of lives differs)
+what is in the info of the files
+   {('here', 4, '[5000, 5000, 5000, 5000]'): 720, ('new', 4, '[5000, 5000, 5000, 5000]'): 720, ('today', 4, '[5000, 5000, 5000, 5000]'): 720, ('random', 4, 'None'): 720}  different last weights: 2160 of 2160
+Button World with random presses (my own extra, not in the plan; boards 0 to 4 of the first 200 Bobs, own dice)
+   random presses survive 100.0 [100.0, 100.0] % of lives; steps played 3000000 (1000 lives x 3000 = 3000000), mean hunger 0.040, highest ever 0.583
+   the same boards 0 to 4 of the first 200 Bobs, lives that Bob lived there on his first trip:
+     here   survived 89.1 % of 1000
+     new    survived 88.1 % of 1000
+     today  survived 86.0 % of 1000
+   very first life in Button World survived: {'here': '73.9%', 'new': '66.9%', 'today': '70.7%'}
+where the first move differs between the arms (same Bob, first life on)
+   HERE and NEW: earliest at move 3, middle Bob 16, latest 554
+   HERE and TODAY: earliest at move 3, middle Bob 17, latest 554
+newborn and lying hunger, Bob by Bob: more than the random moves of the same Bob in
+   newborn  8 of 48, the best has 0.80 apples a life, 7 have none
+   liar     8 of 48, the best has 1.25 apples a life, 17 have none

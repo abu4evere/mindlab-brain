@@ -1,0 +1,59 @@
+IS SOMETHING GIVEN TO HIM? 48 Bobs, the exam at the end of school, apples a life: newborn 0.16 [0.12, 0.22]   liar 0.16 [0.10, 0.23]   random 0.31 [0.28, 0.35]   here 4.12 [3.30, 5.06]
+  newborn minus random moves -0.15 [-0.21, -0.09], minus liar +0.00 [-0.08, +0.08]
+  liar minus random moves -0.15 [-0.22, -0.07], minus newborn -0.00 [-0.08, +0.08]
+  -> nothing is given
+720 Bobs. THE RULES for HERE
+  1 lives longer at home (steps a life)                              passed
+      minus TODAY                +42.3 [+36.2, +48.4]         yes
+      minus NEW                  +46.9 [+41.5, +52.2]         yes
+  2 eats more at home (apples a life)                                passed
+      minus TODAY                +1.75 [+1.52, +1.98]         yes
+      minus NEW                  +1.97 [+1.77, +2.19]         yes
+  3 danger at home (per 1,000 chances)                               passed
+      walls, minus TODAY         -17.7 [-21.0, -14.7]         yes
+      walls, minus NEW           -13.5 [-15.5, -11.4]         yes
+      bites, minus TODAY         -30.0 [-36.7, -24.1]         yes
+      bites, minus NEW           -43.4 [-48.5, -38.6]         yes
+  4 danger right after a trip (per 1,000 chances)                    passed
+      walls, minus TODAY         -17.2 [-22.4, -12.0]         yes
+      bites, minus TODAY         -25.7 [-36.3, -15.7]         yes
+  5 comes back well (exams after the trips, apples a life)           passed
+      minus TODAY                +1.04 [+0.93, +1.15]         yes
+      minus NEW                  +0.16 [+0.05, +0.27]         yes
+  6 learns faster than NEW (school lives 31 to 40, apples a life)    passed
+      minus NEW                  +2.02 [+1.73, +2.31]         yes
+  7 can live in the other world (% of lives survived)                passed
+      minus TODAY                +1.5 [+1.0, +2.1]            yes
+      minus NEW                  -0.3 [-0.8, +0.2]            yes
+WHO BECOMES BOB: HERE
+MUST BE SAID, whatever the rules say: right after a trip (the four exams), HERE minus NEW
+  steps  -15.7 [-19.7, -11.8]   CLEARLY WORSE THAN NEW: this goes into the findings and into every telling of the result
+  walls  +2.6 [-1.0, +6.3]
+  bites  +9.9 [+3.1, +16.7]   CLEARLY WORSE THAN NEW: this goes into the findings and into every telling of the result
+TOLD BESIDE (no rule hangs on it)
+  school, lives 31-40, apples         HERE 5.34 [5.05, 5.64]  NEW 3.32 [3.20, 3.44]  TODAY 4.62 [4.37, 4.87]   HERE minus NEW +2.02 [+1.73, +2.31], minus TODAY +0.72 [+0.41, +1.03]
+  exam at the end of school, apples   HERE 4.39 [4.10, 4.68]  NEW 3.34 [3.14, 3.56]  TODAY 4.05 [3.78, 4.32]   HERE minus NEW +1.05 [+0.72, +1.38], minus TODAY +0.34 [-0.01, +0.68]
+  exam at the end of school, steps    HERE 185.9 [179.4, 192.5]  NEW 169.8 [164.0, 175.7]  TODAY 166.2 [160.1, 172.5]   HERE minus NEW +16.1 [+7.8, +24.3], minus TODAY +19.7 [+11.8, +27.6]
+  exam after trip 1, apples           HERE 2.31 [2.19, 2.45]  NEW 2.19 [2.06, 2.34]  TODAY 1.13 [1.05, 1.22]   HERE minus NEW +0.12 [-0.06, +0.31], minus TODAY +1.18 [+1.03, +1.34]
+  exam after trip 2, apples           HERE 2.44 [2.31, 2.56]  NEW 2.24 [2.12, 2.38]  TODAY 1.51 [1.41, 1.62]   HERE minus NEW +0.19 [+0.02, +0.36], minus TODAY +0.93 [+0.77, +1.08]
+  exam after trip 3, apples           HERE 2.72 [2.57, 2.88]  NEW 2.51 [2.37, 2.66]  TODAY 1.60 [1.48, 1.73]   HERE minus NEW +0.21 [+0.02, +0.41], minus TODAY +1.12 [+0.93, +1.31]
+  exam after trip 4, apples           HERE 2.70 [2.55, 2.87]  NEW 2.58 [2.45, 2.72]  TODAY 1.77 [1.63, 1.91]   HERE minus NEW +0.12 [-0.07, +0.31], minus TODAY +0.94 [+0.74, +1.15]
+  home 1, apples                      HERE 4.88 [4.65, 5.13]  NEW 3.12 [3.01, 3.22]  TODAY 3.41 [3.19, 3.62]   HERE minus NEW +1.77 [+1.53, +2.01], minus TODAY +1.48 [+1.20, +1.76]
+  home 2, apples                      HERE 5.25 [4.99, 5.52]  NEW 3.12 [3.02, 3.22]  TODAY 3.50 [3.29, 3.72]   HERE minus NEW +2.13 [+1.87, +2.40], minus TODAY +1.75 [+1.46, +2.04]
+  home 3, apples                      HERE 5.30 [5.04, 5.56]  NEW 3.20 [3.09, 3.31]  TODAY 3.41 [3.19, 3.64]   HERE minus NEW +2.10 [+1.84, +2.36], minus TODAY +1.88 [+1.59, +2.19]
+  home 4, apples                      HERE 5.23 [4.98, 5.48]  NEW 3.33 [3.22, 3.45]  TODAY 3.35 [3.16, 3.55]   HERE minus NEW +1.90 [+1.65, +2.15], minus TODAY +1.88 [+1.60, +2.17]
+  home 1, steps                       HERE 155.4 [149.7, 161.2]  NEW 113.3 [109.9, 116.7]  TODAY 121.4 [115.4, 127.3]   HERE minus NEW +42.2 [+35.7, +48.6], minus TODAY +34.1 [+26.5, +41.6]
+  home 2, steps                       HERE 166.9 [160.3, 173.5]  NEW 116.9 [113.4, 120.5]  TODAY 124.1 [118.1, 130.0]   HERE minus NEW +50.0 [+43.1, +56.8], minus TODAY +42.7 [+35.3, +50.5]
+  home 3, steps                       HERE 169.4 [162.8, 176.0]  NEW 117.9 [114.2, 121.7]  TODAY 119.5 [113.6, 125.5]   HERE minus NEW +51.5 [+44.6, +58.6], minus TODAY +49.8 [+41.9, +57.8]
+  home 4, steps                       HERE 165.8 [159.3, 172.3]  NEW 121.8 [117.9, 125.9]  TODAY 123.5 [117.8, 129.3]   HERE minus NEW +44.0 [+36.7, +51.2], minus TODAY +42.3 [+34.6, +50.3]
+  exams after the trips, steps        HERE 122.4 [119.5, 125.4]  NEW 138.1 [135.2, 141.2]  TODAY 108.7 [105.9, 111.4]   HERE minus NEW -15.7 [-19.7, -11.8], minus TODAY +13.7 [+9.8, +17.6]
+  exams after the trips, apples       HERE 2.54 [2.45, 2.64]  NEW 2.38 [2.29, 2.48]  TODAY 1.50 [1.42, 1.58]   HERE minus NEW +0.16 [+0.05, +0.27], minus TODAY +1.04 [+0.93, +1.15]
+  exams after the trips, walls        HERE 31.5 [28.6, 34.7]  NEW 28.9 [26.5, 31.5]  TODAY 48.6 [44.6, 52.8]   HERE minus NEW +2.6 [-1.0, +6.3], minus TODAY -17.2 [-22.4, -12.0]
+  exams after the trips, bites        HERE 82.7 [77.5, 88.3]  NEW 72.8 [68.3, 77.9]  TODAY 108.4 [99.7, 118.1]   HERE minus NEW +9.9 [+3.1, +16.7], minus TODAY -25.7 [-36.3, -15.7]
+  home, steps                         HERE 164.4 [159.1, 169.6]  NEW 117.5 [114.7, 120.3]  TODAY 122.1 [117.1, 127.1]   HERE minus NEW +46.9 [+41.5, +52.2], minus TODAY +42.3 [+36.2, +48.4]
+  home, apples                        HERE 5.17 [4.95, 5.39]  NEW 3.19 [3.11, 3.28]  TODAY 3.42 [3.24, 3.60]   HERE minus NEW +1.97 [+1.77, +2.19], minus TODAY +1.75 [+1.52, +1.98]
+  home, walls                         HERE 24.0 [22.5, 25.6]  NEW 37.4 [35.8, 39.1]  TODAY 41.7 [38.8, 44.9]   HERE minus NEW -13.5 [-15.5, -11.4], minus TODAY -17.7 [-21.0, -14.7]
+  home, bites                         HERE 48.9 [45.7, 52.3]  NEW 92.3 [87.8, 97.2]  TODAY 78.9 [72.7, 85.8]   HERE minus NEW -43.4 [-48.5, -38.6], minus TODAY -30.0 [-36.7, -24.1]
+  Button World, % survived            HERE 94.3 [93.9, 94.6]  NEW 94.6 [94.2, 94.9]  TODAY 92.7 [92.3, 93.2]   HERE minus NEW -0.3 [-0.8, +0.2], minus TODAY +1.5 [+1.0, +2.1]
+  share of his own school apples kept after trip 1: HERE 52.7 [48.6, 57.2]  NEW 65.6 [60.5, 71.0]  TODAY 28.0 [25.7, 30.6]   HERE minus NEW -12.9 [-19.7, -6.0]
+  random moves: exam steps 20.0 [19.8, 20.2], exam apples 0.34 [0.33, 0.35], exam walls 348.5 [344.1, 353.2], exam bites 330.4 [300.1, 363.9], home steps 20.0 [19.8, 20.1], home apples 0.33 [0.33, 0.34], home walls 349.4 [346.5, 352.6], home bites 329.9 [308.5, 351.3]
