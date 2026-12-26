@@ -55,7 +55,7 @@ Whole Bobs are drawn again 10,000 times; "clearly" means the whole 95% interval.
 **Who becomes Bob:** HALF, if he passes all seven. If not, Bob stays as he is, and the rule he failed is the next problem. In both cases nothing goes into `portable/core` without the creator's yes.
 
 ## How many Bobs, how long
-Counted by drawing from the 192 old Bobs. If HALF is as good as he looks, every rule passes nearly always with 480 Bobs. Old results usually shrink with new Bobs. If the lead is only half as big, rule 1 against TODAY is seen in 58% of tests with 480 Bobs and in 77% with 720; rule 2 in 77% and 93%. So 720.
+Counted by drawing from the 192 old Bobs. If HALF is as good as he looks, rules 1 and 2 pass nearly always with 480 Bobs (the other rules are not counted this way yet). Old results usually shrink with new Bobs. If the lead is only half as big, rule 1 against TODAY is seen in 58% of tests with 480 Bobs and in 77% with 720; rule 2 in 77% and 93%. So 720.
 **Time:** the look needed 193 minutes for 576 lives of coming and going with 6 workers. 720 Bobs with three learning arms are 2,160, so **about 12 hours on this PC** (a night and a morning). The rented machine is not needed.
 
 ## Guesses (written before the test)
