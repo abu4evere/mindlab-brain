@@ -1,0 +1,17 @@
+ok    half 1905: the right moments stay, looked 130 times in 13180 steps, wrong 0 times (older moments never seen: 0)
+ok    keep 1905: the right moments stay, looked 154 times in 14666 steps, wrong 0 times (older moments never seen: 0)
+ok    both 1905: the right moments stay, looked 127 times in 13015 steps, wrong 0 times (older moments never seen: 0)
+ok    half 4000: the house life already saved
+ok    today 3003: the life already saved
+ok    half 3005: the life already saved
+ok    keep 3006: as HALF for the first 500 steps, another after it
+ok    both 3007: as HALF for the first 2750 steps, another after it
+ALL OK 66 s
+When he comes home from the first trip, mean of 3 practice Bobs: of all his steps so far | of his 5,000 memories: from Snake | from how many of the 40 school lives | Snake memories with the moment before them still there | Snake's share of all surprise
+  half  22% Snake steps of 19183 | 58% | 40 | 96% | 79%
+  keep  21% Snake steps of 20198 | 19% | 31 | 95% | 65%
+  both  22% Snake steps of 19369 | 37% | 40 | 93% | 77%
+
+real	4m17.463s
+user	0m0.000s
+sys	0m0.030s
