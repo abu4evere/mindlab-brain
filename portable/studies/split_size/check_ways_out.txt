@@ -1,0 +1,20 @@
+ok    the copied engine = the engine of the big test, 5 kinds of Bob x 2, every move and the last weights 
+told  this PC against the rented machine, same moves in 12 of 12 lives
+ok    surprise: every relived moment is the one it should be (from the last 500 steps, evenly, by surprise: [6681, 0, 6503])
+ok    half: every relived moment is the one it should be (from the last 500 steps, evenly, by surprise: [5313, 2576, 2575])
+ok    new: every relived moment is the one it should be (from the last 500 steps, evenly, by surprise: [5014, 4858, 0])
+ok    small: 32 inner cells know-how for two bodies 3393 numbers = 1.0 x small, shared
+ok    big: 73 inner cells know-how for two bodies 6755 numbers = 2.0 x small, shared
+ok    surprise: 32 inner cells know-how for two bodies 6786 numbers = 2.0 x small, apart
+ok    half: 32 inner cells know-how for two bodies 6786 numbers = 2.0 x small, apart
+ok    x4: 156 inner cells know-how for two bodies 13561 numbers = 4.0 x small, shared
+ok    x8: 322 inner cells know-how for two bodies 27173 numbers = 8.0 x small, shared
+ok    x16: 653 inner cells know-how for two bodies 54315 numbers = 16.0 x small, shared
+ok    split x8: 156 inner cells know-how for two bodies 27122 numbers = 8.0 x small, apart
+told  surprise: one life alone 10 s
+told  half: one life alone 10 s
+told  x4: one life alone 20 s
+told  x8: one life alone 37 s
+told  x16: one life alone 69 s
+told  split x8: one life alone 19 s
+ALL OK
