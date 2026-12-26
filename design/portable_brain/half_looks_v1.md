@@ -1,0 +1,35 @@
+# Two looks at HALF before a real test: a move without a new body, and a life of coming and going (night of 25 to 26 Dec 2026)
+
+**Looks, not tests.** Old Bobs only, so whatever comes out is a hint. Bob himself (`portable/core`) is not changed, no new Bob is born.
+The creator, going to sleep: "You can go ahead I'm about to sleep so you can keep working till morning 9am." The question before was whether to write the plan for a real test of HALF against NEW. These two looks are for that plan: they ask what one trip with a change of body could not show.
+HALF = NEW (own predictor and scorer for each body, refreshed memories), but the older half of what his predictor relives is picked in turn evenly and by surprise (`split_size_looks_v1.md`).
+Folder `portable/studies/half/`: `looks.py` (runner), `check_looks.py` (all ok, `check_looks_out.txt`: cut after the first homecoming, look 31 lives the saved lives of TODAY, NEW and HALF move for move; the houses too), `show_looks.py` (the counting; tried on stand-ins, it gives the numbers of the locked test back; committed with this plan before any result is read).
+
+## Known before this plan
+On his 240 old Bobs HALF passes all six rules of the big test against today's Bob (`pretend.py`, `pretend_out.txt`, counted at 22:45). **But against NEW he pays in two places I had not told:** the share of his own school apples that he keeps is 44% and not 61% (-17 points [-28, -7]), because he has more to lose; and after the trip he runs into a wall more often (40 of 1,000 chances against 24, +17 [5, 30]; today's Bob 61). In apples after the trip the two are close (-0.25 [-0.66, +0.15]).
+
+## Look 30: the same body, another house
+Why: NEW could not learn both of the two small houses, in two tries (71% right first bites in the second house, 75 needed), today's Bob could (83%). There the body stays the same, so an own know-how per body changes nothing, and the slow learning is all that is left of NEW. If HALF repairs the slow learning, he should learn the second house.
+48 old Bobs (4000-4047), 15,000 steps in each house, everything as in the locked test (`study_two_houses_frozen.md`). New: HALF and SURPRISE, each as the one who moves and the one who stays. Saved: TODAY, NEW, newborns, random moves.
+In one body SURPRISE differs from TODAY in one thing only, the refreshing.
+
+**How it will be read:** by the rules of the locked test (learned both: at least 75% in both and more good food than random moves; then: does he forget home). Beside them, paired by Bob: HALF minus NEW in the second house. *HALF repairs it* if he learns both by the rule and the whole interval of HALF minus NEW in the second house is above 0. *He does not* if he fails the rule.
+**Guesses:** right first bites in the second house HALF 78%, SURPRISE 82%; HALF learns both 55%, SURPRISE 75%; HALF clearly above NEW there 60%; home after the trip HALF 40%, SURPRISE 35%; HALF forgets home 95%. (None of these ways was made against that forgetting.)
+
+## Look 31: four times away and home again
+Why: the big test had one trip. Today's Bob overtook NEW after three or four lives back home, and nobody knows what happens when he goes away again and again. That is closer to a life.
+192 old Bobs (3000-3191), TODAY, NEW and HALF. School (40 lives of Snake) and the exam, then four rounds: Button World (whole lives, at least 15,000 steps), the exam (22 boards, always the same ones, the first 2 not counted, learning off, always from the head and the dice of the day he left school), ten lives at home on new boards. The first round is the life already saved.
+
+**How it will be read,** trips 2 to 4 together (the first is known), paired by Bob, 95% intervals. HALF is *the better Bob for coming and going* if all three hold: 1. at home he eats more than NEW (whole interval above 0); 2. after a trip he is not clearly worse than NEW (lower end above -0.5 apples); 3. at home his mean is not below TODAY's. Told beside: each round alone, all 80 normal Snake lives, Button World survival, and whether coming and going gets easier (exam after trip 4 minus after trip 1).
+If rule 2 fails and NEW is clearly better after each trip, NEW is the Bob for much travelling, and the real test must ask about the number of trips.
+**Guesses** (trips 2 to 4): exam TODAY 1.5, NEW 3.0, HALF 3.0; home TODAY 4.6, NEW 4.3, HALF 5.6; HALF passes all three 60%; the exam after trip 4 is clearly better than after trip 1: NEW 85%, HALF 80%, TODAY 50%.
+
+## Nothing given?
+The newborn and the lying-hunger trial for HALF in Snake were clean (`split_size_looks_v1.md`). In the houses the newborn is the same Bob for every way of reliving (49.7% right, chance is 50).
+
+## What it cannot say
+Old Bobs whose other arms I know; look 30 on 48 of them (a difference of about 6 points stays unseen). The first two arms of look 31 were first lived on the rented machine and are lived anew here. Always the same two worlds, in one order. The exam starts from a head of the day he left school, so it shows what the wires know, not how he feels on arrival.
+
+## Prior work
+- Cycles of the same tasks: Yang, Jones, Mozer & Ren 2024 (arXiv 2403.09613): big networks trained in a fixed cycle recover before an old task comes back, small ones do not. Lesort et al. 2022 (arXiv 2207.04543): when tasks come back again and again, plain networks slowly gather knowledge. arXiv 2504.12712 (2025): forgetting averaged over a cycle shrinks with the number of cycles. [search summaries only]
+- Mixing surprise and evenness: Schaul et al. 2016 (arXiv 1511.05952); evenly kept memories forget less: Isele & Cosgun 2018 (arXiv 1802.10269). I found no study of this mix on tasks that come back; that says little, I read summaries only.

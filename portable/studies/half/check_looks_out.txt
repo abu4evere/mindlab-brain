@@ -1,0 +1,10 @@
+ok    today 3000 as saved
+ok    new 3001 as saved
+ok    half 3002 as saved
+ok    houses today bob 4000 as saved
+ok    houses new bob 4001 as saved
+ok    houses new stayed 4002 as saved
+ok    today 3000 two rounds
+ok    new 3001 two rounds
+ok    half 3002 two rounds
+ALL OK 69 s

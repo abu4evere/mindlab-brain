@@ -1,0 +1,41 @@
+240 OLD BOBS, the six rules of the big test, each minus TODAY
+  half     1 he eats more after the trip (apples per life)                +0.96 [+0.66, +1.28]         passed
+  half     2 he forgets less (points of the share kept)                   +15.6 [+7.9, +23.5]          passed
+  half     3 not bought with walls (per 1,000 chances)                    -20.1 [-37.8, -3.5]          passed
+  half     4 not bought with bites (per 1,000 chances)                    -36.6 [-70.9, -7.6]          passed
+  half     5 a limited price in school (% of TODAY's apples)              +15.1 [-1.1, +34.1]          passed
+  half     6 a small price in the new world (points of lives survived)    +3.0 [+0.7, +5.4]            passed
+  surprise 1 he eats more after the trip (apples per life)                +0.65 [+0.39, +0.91]         passed
+  surprise 2 he forgets less (points of the share kept)                   +13.0 [+6.1, +19.8]          passed
+  surprise 3 not bought with walls (per 1,000 chances)                    -12.6 [-29.5, +2.7]          passed
+  surprise 4 not bought with bites (per 1,000 chances)                    -19.1 [-55.5, +12.2]         passed
+  surprise 5 a limited price in school (% of TODAY's apples)              +5.0 [-9.1, +21.9]           passed
+  surprise 6 a small price in the new world (points of lives survived)    +2.9 [+0.5, +5.4]            passed
+  new      1 he eats more after the trip (apples per life)                +1.21 [+0.89, +1.56]         passed
+  new      2 he forgets less (points of the share kept)                   +32.7 [+23.3, +43.0]         passed
+  new      3 not bought with walls (per 1,000 chances)                    -36.9 [-53.3, -22.7]         passed
+  new      4 not bought with bites (per 1,000 chances)                    -35.5 [-69.3, -8.7]          passed
+  new      5 a limited price in school (% of TODAY's apples)              -7.9 [-20.8, +7.4]           passed
+  new      6 a small price in the new world (points of lives survived)    +2.6 [+0.1, +5.1]            passed
+HALF minus NEW
+  apples school  +1.00 [+0.30, +1.69]
+  apples after   -0.25 [-0.66, +0.15]
+  kept   after   -17.2 [-28.4, -6.6]
+  apples home    +1.21 [+0.77, +1.65]
+  wall   after   +16.7 [+5.2, +30.0]
+  bite   after   -1.2 [-19.6, +18.1]
+  world  after   +0.5 [-2.0, +2.9]
+  half      Button World survived 88.6 [87.0, 90.2]   walls 40.5 [31.6, 52.1]   bites 74.2 [61.6, 89.9]   kept 43.8 [38.0, 50.7]
+  surprise  Button World survived 88.4 [86.7, 90.2]   walls 48.0 [40.2, 57.5]   bites 91.7 [77.3, 109.4]   kept 41.2 [36.5, 46.5]
+  new       Button World survived 88.1 [86.3, 90.0]   walls 23.7 [18.3, 30.9]   bites 75.4 [64.6, 89.1]   kept 61.0 [52.4, 70.9]
+  today     Button World survived 85.5 [83.7, 87.4]   walls 60.6 [48.6, 75.7]   bites 110.8 [85.4, 144.4]   kept 28.3 [24.0, 33.5]
+  random    Button World survived 100.0 [100.0, 100.0]   walls 352.3 [344.5, 360.4]   bites 347.3 [297.9, 401.2]   kept 98.3 [92.0, 105.0]
+one Bob's difference, mean and spread: {'late school': (np.float64(2.29), np.float64(4.36)), 'after': (np.float64(-0.25), np.float64(3.2)), 'home': (np.float64(1.0), np.float64(4.39)), 'after over today': (np.float64(0.96), np.float64(2.45)), 'school exam over today': (np.float64(0.65), np.float64(5.69))}
+PRETEND TESTS (2,000 each): HALF minus NEW after the trip, lower end above -0.5, if the truth were ...
+    480 Bobs   +0.10:  98%   +0.00:  92%   -0.10:  78%   -0.20:  56%   -0.25:  43%   -0.30:  29%   -0.40:  12%   -0.50:   3%   half width 0.29
+    720 Bobs   +0.10: 100%   +0.00:  98%   -0.10:  90%   -0.20:  72%   -0.25:  56%   -0.30:  38%   -0.40:  15%   -0.50:   3%   half width 0.23
+    960 Bobs   +0.10: 100%   +0.00: 100%   -0.10:  96%   -0.20:  82%   -0.25:  67%   -0.30:  51%   -0.40:  18%   -0.50:   3%   half width 0.20
+   1200 Bobs   +0.10: 100%   +0.00: 100%   -0.10:  99%   -0.20:  89%   -0.25:  75%   -0.30:  59%   -0.40:  20%   -0.50:   2%   half width 0.18
+   1440 Bobs   +0.10: 100%   +0.00: 100%   -0.10: 100%   -0.20:  94%   -0.25:  83%   -0.30:  67%   -0.40:  24%   -0.50:   3%   half width 0.17
+   1920 Bobs   +0.10: 100%   +0.00: 100%   -0.10: 100%   -0.20:  98%   -0.25:  93%   -0.30:  77%   -0.40:  28%   -0.50:   2%   half width 0.14
+... the other two rules at 960 Bobs, if the 240 are typical: {'late school': '100%', 'home': '100%'}
