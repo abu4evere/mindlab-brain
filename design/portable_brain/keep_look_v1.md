@@ -67,3 +67,22 @@ Checks, all ok (`check_keep_out.txt`): the old ways live the saved lives move fo
 - **He came home with twice as many moments from home in his memory, and he knew less of home.** So in this case the number of old moments he carries is not what is missing. Why it even hurts was not tested.
 - KEEP is above NEW in the second house (+11.4 [6.1, 16.8]) and far below NEW at home (-16.7 [-22.3, -11.0]).
 - **Guesses, mostly wrong:** home after KEEP 48% (29), BOTH 44% (33); second house KEEP 74% (82), BOTH 77% (81); clearly better at home 45% / 25% (no, no; clearly worse); learns both 45% / 60% (yes, no); helps by both rules 25% / 15% (no, no); still forgets 90% (yes, all).
+
+## Look 34, another body, four times away and home again (read 26 Dec, 06:07; `show_trips_out.txt`, `show_trial_out.txt`)
+192 old Bobs, all four trips together:
+
+| | TODAY | NEW | HALF | **KEEP** | **BOTH** |
+|---|---|---|---|---|---|
+| exams after the trips, apples | 1.59 | 2.35 | 2.45 | 1.65 | 2.52 |
+| at home, apples | 3.65 | 3.18 | 4.49 | 3.87 | 4.75 |
+| Button World, % survived | 93.9 | 95.4 | 95.3 | 96.4 | 95.4 |
+| exams after the trips, walls of 1,000 chances | 50 | 30 | 44 | 65 | 37 |
+| exams after the trips, bites of 1,000 chances | 117 | 73 | 71 | 130 | 69 |
+
+- **KEEP does not take HALF's place.** After the trips he knows clearly less than HALF (-0.80 [-1.06, -0.56]), at home he eats clearly less (-0.62 [-0.99, -0.24]), and he runs into walls and into himself clearly more often. An even sample of his whole life throws away most of his Snake days, because by then most of his life was Button World. The count before the look (19% Snake memories against 58%) had said so.
+- **BOTH does not take HALF's place either.** He is about as good as HALF everywhere (after the trips +0.06 [-0.19, 0.32], at home +0.26 [-0.11, 0.62]); the rule asked for clearly more after the trips.
+- **The old rule, "the least surprising goes", stays.** What helps him here is that the surprising days of the harder world stay by themselves.
+- **Nothing is given:** newborn 0.20 apples for both, lying hunger 0.14 and 0.20, random moves 0.31.
+- **Guesses:** exams after the trips minus HALF: KEEP -0.5 (-0.80), BOTH -0.1 (+0.06); home: KEEP -0.4 (-0.62), BOTH -0.1 (+0.26); takes HALF's place 5% / 12% (no, no); KEEP clearly worse after the trips 60% (yes).
+
+**What both looks say together:** changing what he keeps does not clearly help him, in neither of the two journeys. Changing what he goes back over does (HERE, look 32 in `half_looks_v1.md`).

@@ -1,5 +1,6 @@
 # Who lives best when he goes away and comes home? (DRAFT v1, 26 Dec 2026)
 
+**Replaced 26 Dec, 06:16 by `study_who_lives_best_frozen.md`** (locked; the candidate is HERE, by the rule of look 32).
 **Status:** a draft for the creator. Not locked. No new Bob was used, and Bob himself (`portable/core`) is not changed.
 **[OPEN until the night's looks 32 to 34 are read: is the candidate HALF, HERE, KEEP or BOTH? The rules for that were written before those looks. The text below says HALF.]**
 **The creator, 26 Dec, about 03:00:** "ok so we should try on new Bob and then put all best Bobs in one brain and try it together." So the test on new Bobs is wanted. The plan is locked only when the night's looks are read and the creator has said how it goes on (council or not).

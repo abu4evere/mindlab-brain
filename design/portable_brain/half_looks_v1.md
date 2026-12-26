@@ -88,3 +88,22 @@ The same 192 old Bobs, all four trips together. Walls and bites are counted per 
 
 - **At home HALF lives longer, eats more and is in less trouble than NEW.** Against today's Bob he lives longer and bites himself less; the walls there are not clearly fewer.
 - **Right after a trip he hits walls more often than NEW.** This is his weak place, and the plan of the real test says so. In his first life back the two live equally long (-1.0 steps [-11.6, 10.2]); from the second life on HALF lives longer.
+
+## Look 32, surprise here, evenness there (read 26 Dec, 06:07; `show_here_out.txt`, and `check_test_out.txt` for danger)
+240 old Bobs, the first trip:
+
+| | TODAY | NEW | HALF | **HERE** | HERE minus HALF |
+|---|---|---|---|---|---|
+| exam after the trip, apples | 1.22 | 2.43 | 2.18 | **2.88** | +0.69 [0.29, 1.10] |
+| ten lives at home, apples | 3.47 | 3.26 | 4.47 | **5.42** | +0.95 [0.56, 1.35] |
+| Button World, % survived | 87.8 | 90.1 | 90.2 | 89.8 | -0.4 [-2.0, 1.3] |
+| share of his school apples kept | 28% | 61% | 44% | 58% | +13.9 [5.6, 22.8] |
+| walls after the trip, of 1,000 chances | 61 | 24 | 41 | 27 | -13.9 [-27.1, -0.1] |
+| bites after the trip, of 1,000 chances | 111 | 75 | 74 | 88 | +14.0 [-5.8, 34.0] |
+
+- **HERE takes HALF's place, by all three rules.** He also passes the one HALF had missed: after the trip he is not clearly worse than NEW (+0.44 [-0.00, 0.88]).
+- **The later trips** (192 Bobs, trips 2 to 4): right after a trip no better than HALF (+0.06 [-0.16, 0.27]), at home clearly better (+0.97 [0.62, 1.32]); at home against TODAY +1.77 [1.27, 2.29], against NEW +2.33 [1.88, 2.80].
+- **Danger, all four trips, 192 Bobs:** at home he lives 171 steps a life (TODAY 127, NEW 118) and hits walls and himself clearly less than both. Right after a trip against NEW: walls the same, but bites +12.2 [0.9, 24.0] and a life 11.7 steps shorter [-18.8, -4.4].
+- **Why better at home?** I had expected the gain after the trip. That he is so much better at home, was not foreseen. A likely reason, not tested: at home HALF's surprise also goes to strange moments of Button World, and that time is lost for Snake.
+- **Guesses:** after the trip 2.6 (2.88); all three rules 40% (yes); the rule HALF missed 65% (yes); share kept 52% (58); fewer walls than HALF 65% (yes, only just).
+- **The limit stands:** the third way on the same 240 Bobs, and only the first trip with all of them. The real test on 720 new Bobs was locked at 06:16 with HERE as the candidate (`study_who_lives_best_frozen.md`).
