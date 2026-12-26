@@ -1,4 +1,4 @@
-"""The analysis of the real test of the draft design/portable_brain/half_draft_v1.md. To be locked and committed before any new Bob is born.
+"""The analysis of the real test (design/portable_brain/study_who_lives_best_frozen.md). Committed before any new Bob is born.
 
   python analyse_half.py sound 6    plays every saved move again (own look at what each move would do), compares 24 Bobs who lived twice, writes the counts of every life
   python analyse_half.py            the rules, who becomes Bob, what we may say, what is told beside (only after `sound` said yes)
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from portable.worlds.buttons import ButtonWorld  # noqa: E402
 from portable.worlds.snake import SnakeWorld  # noqa: E402
 
-KEEP, WALLS, WORLD = -0.5, 14.0, -5.0      # apples a life; crashes per 1,000 chances; points of lives survived
+KEEP, DANGER, WORLD = -0.5, 14.0, -5.0     # apples a life; crashes per 1,000 chances; points of lives survived
 ENDS = ("survived", "starved", "wall", "self", "full")
 D4 = ((-1, 0), (0, 1), (1, 0), (0, -1))
 
@@ -84,9 +84,9 @@ class Table:
         return np.r_[x.sum(), self.W @ x]
 
     def __call__(self, arm, what, parts):
-        """apples a life; walls or bites per 1,000 chances; lives survived in %."""
+        """steps or apples a life; walls or bites per 1,000 chances; lives survived in %."""
         parts = [parts] if isinstance(parts, str) else parts
-        top, low, k = {"apples": ("apples", "lives", 1), "walls": ("walls", "wall_ch", 1000), "bites": ("bites", "bite_ch", 1000), "world": ("survived", "lives", 100)}[what]
+        top, low, k = {"steps": ("steps", "lives", 1), "apples": ("apples", "lives", 1), "walls": ("walls", "wall_ch", 1000), "bites": ("bites", "bite_ch", 1000), "world": ("survived", "lives", 100)}[what]
         with np.errstate(all="ignore"):
             return k * self.total(arm, parts, top) / self.total(arm, parts, low)
 
@@ -99,37 +99,73 @@ def show(v, f="+.2f"):
     return f"{v[0]:{f}} [{v[1]:{f}}, {v[2]:{f}}]"
 
 
+def parts(rounds):
+    return tuple([f"{q}{r}" for r in range(1, rounds + 1)] for q in ("exam", "home", "world"))
+
+
 def rules(t, c, rounds):
-    """The eight rules for the candidate c."""
-    exam, home, world = ([f"{q}{r}" for r in range(1, rounds + 1)] for q in ("exam", "home", "world"))
-    d = lambda b, what, parts: ci(t(c, what, parts) - t(b, what, parts))  # noqa: E731
-    a = {"1 learns faster than NEW (school lives 31-40, apples)": (d("new", "apples", "school"), "+.2f", lambda v: v[1] > 0),
-         "2 keeps no clearly less than NEW (exams after the trips, apples)": (d("new", "apples", exam), "+.2f", lambda v: v[1] > KEEP),
-         "3 eats more than NEW at home (apples)": (d("new", "apples", home), "+.2f", lambda v: v[1] > 0),
-         "4 forgets less than TODAY (exams after the trips, apples)": (d("today", "apples", exam), "+.2f", lambda v: v[1] > 0),
-         "5 eats more than TODAY at home (apples)": (d("today", "apples", home), "+.2f", lambda v: v[1] > 0),
-         "6 not bought with walls (after the trips, minus TODAY)": (d("today", "walls", exam), "+.1f", lambda v: v[0] <= 0 and v[2] < WALLS),
-         "7 not bought with bites (after the trips, minus TODAY)": (d("today", "bites", exam), "+.1f", lambda v: v[0] <= 0 and v[2] < WALLS),
-         "8 a small price in Button World (points survived, minus TODAY)": (d("today", "world", world), "+.1f", lambda v: v[1] > WORLD)}
-    return {k: (v, f, bool(ok(v))) for k, (v, f, ok) in a.items()}
+    """The seven rules for the candidate c. Each is a list of conditions, and all of them must hold."""
+    exam, home, world = parts(rounds)
+    d = lambda b, what, p: ci(t(c, what, p) - t(b, what, p))  # noqa: E731
+    more, danger = (lambda v: v[1] > 0), (lambda v: v[0] <= 0 and v[2] < DANGER)
+    both = ("today", "new")
+    a = {"1 lives longer at home (steps a life)": [("minus " + b.upper(), d(b, "steps", home), "+.1f", more) for b in both],
+         "2 eats more at home (apples a life)": [("minus " + b.upper(), d(b, "apples", home), "+.2f", more) for b in both],
+         "3 danger at home (per 1,000 chances)": [(f"{w}, minus {b.upper()}", d(b, w, home), "+.1f", danger) for w in ("walls", "bites") for b in both],
+         "4 danger right after a trip (per 1,000 chances)": [(f"{w}, minus TODAY", d("today", w, exam), "+.1f", danger) for w in ("walls", "bites")],
+         "5 comes back well (exams after the trips, apples a life)": [("minus TODAY", d("today", "apples", exam), "+.2f", more), ("minus NEW", d("new", "apples", exam), "+.2f", lambda v: v[1] > KEEP)],
+         "6 learns faster than NEW (school lives 31 to 40, apples a life)": [("minus NEW", d("new", "apples", "school"), "+.2f", more)],
+         "7 can live in the other world (% of lives survived)": [("minus " + b.upper(), d(b, "world", world), "+.1f", lambda v: v[1] > WORLD) for b in both]}
+    return {k: [(n, v, f, bool(ok(v))) for n, v, f, ok in x] for k, x in a.items()}
+
+
+def verdict(R):
+    return {k: all(x[3] for x in v) for k, v in R.items()}
+
+
+def controls(c, out, seeds, S, all_seeds):
+    """The same exam boards: a newborn, one whose hunger lied through school, random moves. If one of the first two eats clearly more than random moves AND more than the other, something is given and the test is void."""
+    X = {w: np.array([np.mean(json.loads((Path(out) / "trial" / f"{c}_{w}_{s}.json").read_text())[2:]) for s in seeds], float) for w in ("newborn", "liar")}
+    k = [all_seeds.index(s) for s in seeds]
+    X["random"], X[c] = (np.array([S[a][i]["exam0"]["apples"] / S[a][i]["exam0"]["lives"] for i in k]) for a in ("random", c))
+    D = np.random.default_rng(0).integers(0, len(seeds), (10_000, len(seeds)))
+    v = lambda x: ci(np.r_[x.mean(), x[D].mean(1)])  # noqa: E731
+    print(f"IS SOMETHING GIVEN TO HIM? {len(seeds)} Bobs, the exam at the end of school, apples a life: " + "   ".join(f"{a} {show(v(x), '.2f')}" for a, x in X.items()))
+    void = False
+    for a, b in (("newborn", "liar"), ("liar", "newborn")):
+        r, o = v(X[a] - X["random"]), v(X[a] - X[b])
+        void |= r[1] > 0 and o[1] > 0
+        print(f"  {a} minus random moves {show(r)}, minus {b} {show(o)}")
+    print("  -> " + ("SOMETHING IS GIVEN: THE TEST IS VOID" if void else "nothing is given"))
+    return not void
 
 
 def main(S, c, rounds):
     t, arms = Table(S), [a for a in S if a != "random"]
     R = rules(t, c, rounds)
+    V = verdict(R)
     print(f"{t.n} Bobs. THE RULES for {c.upper()}")
-    for k, (v, f, ok) in R.items():
-        print(f"  {k:66s} {show(v, f):28s} {'passed' if ok else 'NOT PASSED'}")
-    who = c if all(x[2] for x in R.values()) else "new"
+    for k, x in R.items():
+        print(f"  {k:66s} {'passed' if V[k] else 'NOT PASSED'}")
+        for n, v, f, ok in x:
+            print(f"      {n:26s} {show(v, f):28s} {'yes' if ok else 'NO'}")
+    who = c if all(V.values()) else "bob stays as he is"
     print(f"WHO BECOMES BOB: {who.upper()}")
-    exam, home, world = ([f"{q}{r}" for r in range(1, rounds + 1)] for q in ("exam", "home", "world"))
+    exam, home, world = parts(rounds)
+    print(f"MUST BE SAID, whatever the rules say: right after a trip (the four exams), {c.upper()} minus NEW")
+    for q, f, bad in (("steps", "+.1f", lambda v: v[2] < 0), ("walls", "+.1f", lambda v: v[1] > 0), ("bites", "+.1f", lambda v: v[1] > 0)):
+        v = ci(t(c, q, exam) - t("new", q, exam))
+        print(f"  {q:6s} {show(v, f)}" + ("   CLEARLY WORSE THAN NEW: this goes into the findings and into every telling of the result" if bad(v) else ""))
     print("TOLD BESIDE (no rule hangs on it)")
-    for name, what, parts, f in [("school, lives 31-40, apples", "apples", "school", ".2f"), ("exam at the end of school, apples", "apples", "exam0", ".2f")] + [(f"exam after trip {r}, apples", "apples", f"exam{r}", ".2f") for r in range(1, rounds + 1)] + \
-            [(f"home {r}, apples", "apples", f"home{r}", ".2f") for r in range(1, rounds + 1)] + [("exams after the trips, apples", "apples", exam, ".2f"), ("home, apples", "apples", home, ".2f"), ("walls after the trips", "walls", exam, ".1f"), ("bites after the trips", "bites", exam, ".1f"), ("Button World, % survived", "world", world, ".1f")]:
-        print(f"  {name:36s}" + "  ".join(f"{a.upper()} {show(ci(t(a, what, parts)), f)}" for a in arms) + f"   {c.upper()} minus NEW {show(ci(t(c, what, parts) - t('new', what, parts)), '+' + f)}")
+    rows = [("school, lives 31-40, apples", "apples", "school", ".2f"), ("exam at the end of school, apples", "apples", "exam0", ".2f"), ("exam at the end of school, steps", "steps", "exam0", ".1f")]
+    rows += [(f"exam after trip {r}, apples", "apples", f"exam{r}", ".2f") for r in range(1, rounds + 1)] + [(f"home {r}, apples", "apples", f"home{r}", ".2f") for r in range(1, rounds + 1)] + [(f"home {r}, steps", "steps", f"home{r}", ".1f") for r in range(1, rounds + 1)]
+    rows += [(f"{n}, {q}", q, p, f) for n, p in (("exams after the trips", exam), ("home", home)) for q, f in (("steps", ".1f"), ("apples", ".2f"), ("walls", ".1f"), ("bites", ".1f"))] + [("Button World, % survived", "world", world, ".1f")]
+    for name, what, p, f in rows:
+        print(f"  {name:36s}" + "  ".join(f"{a.upper()} {show(ci(t(a, what, p)), f)}" for a in arms) + f"   {c.upper()} minus NEW {show(ci(t(c, what, p) - t('new', what, p)), '+' + f)}, minus TODAY {show(ci(t(c, what, p) - t('today', what, p)), '+' + f)}")
     k = lambda a, r: 100 * t(a, "apples", f"exam{r}") / t(a, "apples", "exam0")  # noqa: E731
     print("  share of his own school apples kept after trip 1: " + "  ".join(f"{a.upper()} {show(ci(k(a, 1)), '.1f')}" for a in arms) + f"   {c.upper()} minus NEW {show(ci(k(c, 1) - k('new', 1)), '+.1f')}")
-    print("  random moves, apples: exam " + show(ci(t("random", "apples", "exam0")), ".2f") + ", home " + show(ci(t("random", "apples", "home")), ".2f"))
+    if "random" in S:
+        print("  random moves: " + ", ".join(f"{n} {q} {show(ci(t('random', q, p)), f)}" for n, p in (("exam", "exam0"), ("home", "home")) for q, f in (("steps", ".1f"), ("apples", ".2f"), ("walls", ".1f"), ("bites", ".1f"))))
     return R, who
 
 
@@ -148,10 +184,12 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["sound"]:
         S, bad = gather(H.OUT, H.ARMS, H.SEEDS, H.ROUNDS, int(sys.argv[2]))
         twice = H.OUT.with_name("half_test_again")
+        bad += [f"trial {x.name}: not 22 boards" for x in (H.trial_path(H.OUT, w, s) for s in H.TRIAL for w in ("newborn", "liar")) if not x.exists() or len(json.loads(x.read_text())) != 22]
         bad += [f"{a} {s}: lived a second time he is not the same" for s in H.lot() for a in H.ARMS if not H.same(H.R.path(H.OUT, a, s), H.R.path(twice, a, s))]
         (H.OUT / "counts.json").write_text(json.dumps({"ok": not bad, "bad": bad, "counts": S}))
         print("THE RECORD IS SOUND" if not bad else f"NOT SOUND, no analysis: {bad[:20]}")
     else:
         J = json.loads((H.OUT / "counts.json").read_text())
         assert J["ok"] and all(len(J["counts"][a]) == len(H.SEEDS) for a in H.ARMS), "first `python analyse_half.py sound 6`; it must say that the record is sound"
-        main(J["counts"], H.CAND, H.ROUNDS)
+        if controls(H.CAND, H.OUT, list(H.TRIAL), J["counts"], list(H.SEEDS)):
+            main(J["counts"], H.CAND, H.ROUNDS)

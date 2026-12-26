@@ -1,0 +1,91 @@
+12 old Bobs, a true record is sound: True
+  spoiled (one move changed in school): found True
+  spoiled (one move changed in the last life): found True
+  spoiled (one hunger changed): found True
+  spoiled (one apple more): found True
+  spoiled (another end): found True
+  spoiled (the last life is missing): found True
+  spoiled (another Bob's name): found True
+  spoiled (one move too many): found True
+  a missing Bob: 32 lives are missing: no analysis before every Bob is done
+  made-up Bobs, better in everything: rules not passed none
+  made-up Bobs, the same as the others: rules not passed ['1', '2', '4', '5', '6']
+  made-up Bobs, steps no better: rules not passed ['1']
+  made-up Bobs, apples no better: rules not passed ['2', '5', '6']
+  made-up Bobs, more walls: rules not passed ['3', '4']
+  made-up Bobs, many more bites: rules not passed ['3', '4']
+  made-up Bobs, dies in Button World: rules not passed ['7']
+  the void rule, both like random moves: clean
+  the void rule, the liar eats well: void
+  the void rule, the newborn eats well: void
+192 old Bobs, sound: True []
+newborns and lying hunger are the saved ones of HALF: True
+IS SOMETHING GIVEN TO HIM? 24 Bobs, the exam at the end of school, apples a life: newborn 0.20 [0.10, 0.33]   liar 0.20 [0.12, 0.28]   random 0.31 [0.25, 0.37]   here 5.24 [3.51, 7.14]
+  newborn minus random moves -0.11 [-0.22, +0.02], minus liar +0.00 [-0.12, +0.13]
+  liar minus random moves -0.11 [-0.18, -0.03], minus newborn -0.00 [-0.13, +0.12]
+  -> nothing is given
+192 Bobs. THE RULES for HERE
+  1 lives longer at home (steps a life)                              passed
+      minus TODAY                +44.1 [+31.7, +56.9]         yes
+      minus NEW                  +53.8 [+43.3, +64.5]         yes
+  2 eats more at home (apples a life)                                passed
+      minus TODAY                +1.79 [+1.32, +2.29]         yes
+      minus NEW                  +2.26 [+1.83, +2.71]         yes
+  3 danger at home (per 1,000 chances)                               passed
+      walls, minus TODAY         -13.8 [-19.8, -8.7]          yes
+      walls, minus NEW           -15.7 [-20.3, -11.4]         yes
+      bites, minus TODAY         -29.4 [-42.3, -18.0]         yes
+      bites, minus NEW           -43.2 [-52.1, -34.5]         yes
+  4 danger right after a trip (per 1,000 chances)                    passed
+      walls, minus TODAY         -21.0 [-30.4, -11.3]         yes
+      bites, minus TODAY         -31.4 [-53.1, -12.5]         yes
+  5 comes back well (exams after the trips, apples a life)           passed
+      minus TODAY                +1.09 [+0.85, +1.33]         yes
+      minus NEW                  +0.33 [+0.10, +0.55]         yes
+  6 learns faster than NEW (school lives 31 to 40, apples a life)    passed
+      minus NEW                  +2.22 [+1.61, +2.87]         yes
+  7 can live in the other world (% of lives survived)                passed
+      minus TODAY                +1.4 [+0.4, +2.5]            yes
+      minus NEW                  -0.4 [-1.4, +0.7]            yes
+WHO BECOMES BOB: HERE
+MUST BE SAID, whatever the rules say: right after a trip (the four exams), HERE minus NEW
+  steps  -11.7 [-18.8, -4.4]   CLEARLY WORSE THAN NEW: this goes into the findings and into every telling of the result
+  walls  -0.3 [-8.0, +8.0]
+  bites  +12.2 [+0.9, +24.0]   CLEARLY WORSE THAN NEW: this goes into the findings and into every telling of the result
+TOLD BESIDE (no rule hangs on it)
+  school, lives 31-40, apples         HERE 5.74 [5.16, 6.35]  NEW 3.52 [3.22, 3.84]  TODAY 5.20 [4.63, 5.77]   HERE minus NEW +2.22 [+1.61, +2.87], minus TODAY +0.54 [-0.18, +1.28]
+  exam at the end of school, apples   HERE 4.80 [4.22, 5.42]  NEW 3.76 [3.25, 4.31]  TODAY 4.21 [3.67, 4.77]   HERE minus NEW +1.03 [+0.29, +1.82], minus TODAY +0.59 [-0.15, +1.37]
+  exam at the end of school, steps    HERE 198.0 [184.5, 212.1]  NEW 178.8 [167.3, 190.6]  TODAY 165.5 [153.4, 177.9]   HERE minus NEW +19.2 [+1.7, +37.2], minus TODAY +32.5 [+15.9, +49.9]
+  exam after trip 1, apples           HERE 2.84 [2.49, 3.23]  NEW 2.46 [2.10, 2.85]  TODAY 1.23 [1.06, 1.43]   HERE minus NEW +0.38 [-0.11, +0.87], minus TODAY +1.61 [+1.21, +2.02]
+  exam after trip 2, apples           HERE 2.50 [2.25, 2.78]  NEW 2.15 [1.94, 2.37]  TODAY 1.78 [1.51, 2.08]   HERE minus NEW +0.35 [+0.02, +0.70], minus TODAY +0.72 [+0.32, +1.10]
+  exam after trip 3, apples           HERE 2.77 [2.48, 3.07]  NEW 2.33 [2.08, 2.60]  TODAY 1.63 [1.40, 1.87]   HERE minus NEW +0.44 [+0.12, +0.75], minus TODAY +1.14 [+0.76, +1.51]
+  exam after trip 4, apples           HERE 2.60 [2.36, 2.87]  NEW 2.46 [2.23, 2.72]  TODAY 1.72 [1.51, 1.95]   HERE minus NEW +0.14 [-0.21, +0.49], minus TODAY +0.88 [+0.54, +1.23]
+  home 1, apples                      HERE 5.34 [4.83, 5.89]  NEW 3.29 [3.06, 3.55]  TODAY 3.49 [3.08, 3.92]   HERE minus NEW +2.05 [+1.53, +2.59], minus TODAY +1.86 [+1.24, +2.50]
+  home 2, apples                      HERE 5.50 [4.98, 6.07]  NEW 3.07 [2.87, 3.27]  TODAY 3.56 [3.17, 3.98]   HERE minus NEW +2.43 [+1.92, +2.97], minus TODAY +1.93 [+1.33, +2.56]
+  home 3, apples                      HERE 5.61 [5.09, 6.16]  NEW 3.14 [2.94, 3.37]  TODAY 3.89 [3.46, 4.35]   HERE minus NEW +2.47 [+1.93, +3.04], minus TODAY +1.72 [+1.13, +2.34]
+  home 4, apples                      HERE 5.32 [4.83, 5.83]  NEW 3.22 [3.03, 3.43]  TODAY 3.66 [3.20, 4.15]   HERE minus NEW +2.10 [+1.61, +2.60], minus TODAY +1.66 [+1.04, +2.30]
+  home 1, steps                       HERE 167.8 [155.4, 180.8]  NEW 114.7 [108.4, 121.2]  TODAY 114.0 [103.2, 125.3]   HERE minus NEW +53.1 [+39.6, +66.7], minus TODAY +53.7 [+38.6, +68.9]
+  home 2, steps                       HERE 169.9 [157.7, 182.2]  NEW 118.1 [111.3, 125.1]  TODAY 127.9 [116.4, 140.0]   HERE minus NEW +51.8 [+39.3, +64.7], minus TODAY +42.0 [+26.4, +57.5]
+  home 3, steps                       HERE 178.1 [165.0, 191.7]  NEW 117.3 [110.9, 123.9]  TODAY 136.6 [125.0, 148.9]   HERE minus NEW +60.8 [+47.0, +74.7], minus TODAY +41.4 [+25.4, +58.3]
+  home 4, steps                       HERE 170.0 [156.1, 184.4]  NEW 120.4 [113.8, 127.0]  TODAY 130.8 [118.4, 143.9]   HERE minus NEW +49.6 [+35.9, +64.0], minus TODAY +39.2 [+20.9, +58.1]
+  exams after the trips, steps        HERE 124.9 [119.4, 130.9]  NEW 136.6 [131.6, 141.6]  TODAY 108.1 [102.9, 113.4]   HERE minus NEW -11.7 [-18.8, -4.4], minus TODAY +16.9 [+9.5, +24.5]
+  exams after the trips, apples       HERE 2.68 [2.49, 2.88]  NEW 2.35 [2.17, 2.54]  TODAY 1.59 [1.44, 1.75]   HERE minus NEW +0.33 [+0.10, +0.55], minus TODAY +1.09 [+0.85, +1.33]
+  exams after the trips, walls        HERE 29.2 [23.1, 36.6]  NEW 29.5 [25.0, 34.9]  TODAY 50.3 [44.1, 57.7]   HERE minus NEW -0.3 [-8.0, +8.0], minus TODAY -21.0 [-30.4, -11.3]
+  exams after the trips, bites        HERE 85.4 [76.9, 95.1]  NEW 73.2 [65.5, 82.1]  TODAY 116.8 [101.0, 136.2]   HERE minus NEW +12.2 [+0.9, +24.0], minus TODAY -31.4 [-53.1, -12.5]
+  home, steps                         HERE 171.4 [160.7, 182.4]  NEW 117.6 [112.9, 122.4]  TODAY 127.3 [118.0, 137.0]   HERE minus NEW +53.8 [+43.3, +64.5], minus TODAY +44.1 [+31.7, +56.9]
+  home, apples                        HERE 5.44 [5.00, 5.91]  NEW 3.18 [3.02, 3.36]  TODAY 3.65 [3.30, 4.02]   HERE minus NEW +2.26 [+1.83, +2.71], minus TODAY +1.79 [+1.32, +2.29]
+  home, walls                         HERE 24.1 [21.4, 27.2]  NEW 39.8 [36.4, 43.9]  TODAY 38.0 [32.9, 43.9]   HERE minus NEW -15.7 [-20.3, -11.4], minus TODAY -13.8 [-19.8, -8.7]
+  home, bites                         HERE 47.8 [42.3, 54.4]  NEW 91.0 [82.8, 100.0]  TODAY 77.2 [66.6, 89.9]   HERE minus NEW -43.2 [-52.1, -34.5], minus TODAY -29.4 [-42.3, -18.0]
+  Button World, % survived            HERE 94.0 [93.3, 94.7]  NEW 94.3 [93.6, 95.0]  TODAY 92.5 [91.6, 93.4]   HERE minus NEW -0.4 [-1.4, +0.7], minus TODAY +1.4 [+0.4, +2.5]
+  share of his own school apples kept after trip 1: HERE 59.1 [50.1, 69.9]  NEW 65.3 [54.4, 77.9]  TODAY 29.2 [24.3, 35.4]   HERE minus NEW -6.1 [-21.3, +8.4]
+  random moves: exam steps 20.6 [20.1, 21.0], exam apples 0.33 [0.31, 0.35], exam walls 339.6 [331.3, 348.3], exam bites 317.8 [264.6, 381.8], home steps 20.2 [19.9, 20.5], home apples 0.34 [0.32, 0.35], home walls 347.8 [342.3, 353.3], home bites 349.0 [307.0, 392.1]
+
+400 PRETEND TESTS with 720 Bobs, if the 192 old ones were typical (old results usually shrink with new Bobs): passed in %
+  1 lives longer at home (steps a life)                              100
+  2 eats more at home (apples a life)                                100
+  3 danger at home (per 1,000 chances)                               100
+  4 danger right after a trip (per 1,000 chances)                    100
+  5 comes back well (exams after the trips, apples a life)           100
+  6 learns faster than NEW (school lives 31 to 40, apples a life)    100
+  7 can live in the other world (% of lives survived)                100
+  all seven                                                          100
