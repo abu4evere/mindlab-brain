@@ -2,6 +2,8 @@
 
 **Status:** a draft for the creator. Not locked. No new Bob was used, and Bob himself (`portable/core`) is not changed.
 **[OPEN until the night's looks 32 to 34 are read: is the candidate HALF, HERE, KEEP or BOTH? The rules for that were written before those looks. The text below says HALF.]**
+**The creator, 26 Dec, about 03:00:** "ok so we should try on new Bob and then put all best Bobs in one brain and try it together." So the test on new Bobs is wanted. The plan is locked only when the night's looks are read and the creator has said how it goes on (council or not).
+**After it (their second half):** one Bob from the parts that proved themselves on new Bobs, one part added at a time. Look 33 shows why one at a time: an even memory put on top of HALF made him worse at home (29% instead of 39%). That Bob then takes the worm exam.
 
 ## In one paragraph
 The big test showed that NEW forgets less than today's Bob, but learns more slowly. HALF goes back over old memories half by surprise and half evenly. On old Bobs he learns fast, comes home better than today's Bob, and lives better at home than both. Old Bobs were used many times, so this can be luck. This test asks 720 new Bobs: does HALF really live better, also when danger counts?

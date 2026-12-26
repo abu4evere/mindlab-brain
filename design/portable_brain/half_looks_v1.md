@@ -74,3 +74,17 @@ Old Bobs whose other arms I know; look 30 on 48 of them (a difference of about 6
 - NEW at home stays below today's Bob on every one of the four returns (trips 2 to 4 together -0.56 [-0.96, -0.18]). What he keeps better he pays for at home.
 - Button World: no clear difference between HALF and NEW in any round.
 - **Guesses:** exam TODAY 1.5 (1.71), NEW 3.0 (**2.31, wrong**), HALF 3.0 (2.57); home TODAY 4.6 (3.70), NEW 4.3 (3.14), HALF 5.6 (4.51): the order right, all three too high. HALF passes all three 60% (yes). Exam after trip 4 clearly better than after trip 1: NEW 85% (**no**), HALF 80% (yes), TODAY 50% (yes).
+
+## Beside look 31: danger (asked after the look, not planned as a rule; read 26 Dec, 02:50)
+The same 192 old Bobs, all four trips together. Walls and bites are counted per 1,000 steps in which he could have done it.
+
+| | TODAY | NEW | HALF | HALF minus NEW | HALF minus TODAY |
+|---|---|---|---|---|---|
+| at home, steps a life | 127 | 118 | **144** | +26.7 [16.7, 37.2] | +17.0 [5.1, 29.0] |
+| at home, walls | 38 | 40 | **32** | -7.8 [-12.9, -2.5] | not clear |
+| at home, bites | 77 | 91 | **58** | -33.5 [-43.8, -23.0] | -19.7 [-32.8, -7.4] |
+| exam after a trip, walls | 50 | **30** | 44 | **+14.2 [5.8, 23.1]** | -6.6 [-16.4, 3.8] |
+| exam after a trip, bites | 117 | 73 | 71 | -1.8 [-12.9, 9.9] | -45.4 [-64.9, -27.4] |
+
+- **At home HALF lives longer, eats more and is in less trouble than NEW.** Against today's Bob he lives longer and bites himself less; the walls there are not clearly fewer.
+- **Right after a trip he hits walls more often than NEW.** This is his weak place, and the plan of the real test says so. In his first life back the two live equally long (-1.0 steps [-11.6, 10.2]); from the second life on HALF lives longer.

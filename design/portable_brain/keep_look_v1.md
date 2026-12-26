@@ -53,3 +53,17 @@ Checks, all ok (`check_keep_out.txt`): the old ways live the saved lives move fo
 - The same in world models: Kessler et al. 2022 ([arXiv 2211.15944](https://arxiv.org/abs/2211.15944)), five rules compared on DreamerV2, the even sample was chosen; Yang et al. 2024, WMAR ([arXiv 2401.16650](https://arxiv.org/abs/2401.16650)), a DreamerV3 with one memory for the newest moments and one with an even sample of **whole stretches** (512 steps): about nine times less forgetting in Atari, but what it knew helped less in new games. **Nearest to KEEP.** [first half of each read for me, the rest as a summary]
 - Two memories, a short and a long one: Isele & Cosgun 2018; ARROW 2026 ([arXiv 2603.11395](https://arxiv.org/abs/2603.11395)); Multi-Timescale Replay 2020 ([arXiv 2004.07530](https://arxiv.org/abs/2004.07530)). [parts, summaries]
 - For BOTH (surprising ones in one half, an even sample of the rest in the other) one search found nothing that does just this. That says little; I do not call it new. Keeping the most surprising ones against an even sample, in language models: SuRe 2025 ([arXiv 2511.22367](https://arxiv.org/abs/2511.22367)). [search summary]
+
+# Results
+## Look 33, the same body, another house (read 26 Dec, 03:29; `show_houses_out.txt`)
+| 48 old Bobs, right first bites | home before | second house | home after | moments from home in his memory when he comes back | learned both? |
+|---|---|---|---|---|---|
+| TODAY (saved) | 95.4% | 82.6% | 34.5% | 23% | yes |
+| HALF (saved) | 95.3% | 80.4% | **38.9%** | 22% | yes |
+| **KEEP** | 96.3% | 82.0% | 29.2% | **46%** | yes |
+| **BOTH** | 96.9% | 80.8% | 32.5% | 37% | no (in the second house not clearly more good food than random moves: +1.2 [-0.3, 2.9]) |
+
+- **Neither helps here, by the rule. Both keep less of home than HALF, clearly:** KEEP -9.8 points [-14.3, -4.7], BOTH -6.4 [-11.2, -1.5].
+- **He came home with twice as many moments from home in his memory, and he knew less of home.** So in this case the number of old moments he carries is not what is missing. Why it even hurts was not tested.
+- KEEP is above NEW in the second house (+11.4 [6.1, 16.8]) and far below NEW at home (-16.7 [-22.3, -11.0]).
+- **Guesses, mostly wrong:** home after KEEP 48% (29), BOTH 44% (33); second house KEEP 74% (82), BOTH 77% (81); clearly better at home 45% / 25% (no, no; clearly worse); learns both 45% / 60% (yes, no); helps by both rules 25% / 15% (no, no); still forgets 90% (yes, all).
