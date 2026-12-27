@@ -21,6 +21,22 @@ The main Bob (HERE) lives as he is; what he sees is written down, and the ways a
 
 **My guesses (26 Dec, 20:14, before the first life):** OLD is good enough in the body it was made for and breaks in at least two of the other three bodies (85%). WIDE is good enough everywhere (50%; the other house may lie just at three times the usual). JUMP is good enough everywhere (45%). In Snake WIDE finds more places than OLD (60%). The harder house is missed by all ways by most Bobs (60%).
 
+## What look 35 showed (26 Dec, 20:15; `portable/studies/new_place/look35_out.txt`)
+| Bobs (of 12) who notice the other house within 30 steps; places the middle Bob knows in the end | OLD (1.2, ours) | WIDE (3 times his usual) | JUMP (one usual step) |
+|---|---|---|---|
+| his own eyes | 12; 6 | 10; 2 | 12; 9 |
+| every sense twice | 12; **14** | 10; 2 | 12; 9 |
+| all senses half as strong | **3**; 1 | 10; 2 | 12; 9 |
+| every second ray | **6**; 2 | 8; 3 | 11; 11 |
+
+- **The coin was real.** Our 1.2 is good enough only in the body it was made for. In all three other bodies it fails: with weaker senses 9 of 12 Bobs do not notice within 30 steps that they are in another house; with every sense twice he sees twice as many places as before.
+- **WIDE and JUMP do not care how strong or how many times the same senses speak** (the same numbers in three rows; so it must be, by how they are made). But neither is good enough by the rule written above: WIDE misses the other house in 2 to 4 of 12 Bobs, JUMP sees too many places (up to 36, and in Button World as many as he may have, 50).
+- WIDE with 2 or 4 instead of 3 behaves quite differently (18 places, or 3 of 12 Bobs). So much hangs on the 3: a WIDE with a better number would be the next coin.
+- The harder house (walls only half different): 4, 1 and 4 of 12 notice in time.
+- My guesses: OLD right; WIDE wrong; JUMP wrong; more places for WIDE than for OLD in Snake wrong (1 against 2); harder house right.
+
+**So by the rule nothing is built, and I think again.** The question for the creator: how does a mind know that it is somewhere new, without being told how different "new" must look?
+
 ## After look 35 (only if a way is good enough)
 Look 36: the rule part is written once, cleanly, into the engine of the main Bob: this way instead of 1.2, places and rules belonging **to a body**, the leftover switch `food` gone. Check first: with 1.2 and the old settings he must live the lives of `studies/head` again, move by move. Then 48 old Bobs: does he still keep his home?
 
