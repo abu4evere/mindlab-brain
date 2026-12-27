@@ -17,3 +17,6 @@ Not in it: his twin who never leaves (so what he loses by the other place is not
 - Worlds where the average of his Bobs is 0 or less: under 3%.
 
 What was read: the worm exam's Prior work (`worm_exam_draft_v2.md`) and `PRIOR_WORK.md`; testing one agent over a whole grid of worlds is common practice, nothing new is claimed.
+
+## Notes
+- 17:24: the map began on Azure, 4 lives at a time, 8 rounds (2,688 Bobs). Before it, four Bobs of the exam (5056-5059) lived again there: every answer in every exam room the same as on the PC. So the line above about the processor is too careful for this Bob, as far as four Bobs can show it.
