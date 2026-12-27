@@ -196,6 +196,11 @@ Every piece exists already. Closest, and how much was read:
   - **When a smell turns around, animals lose the old lesson too:** in flies, learning the opposite pushes the first memory down on purpose, which is something else than fading (Wu, Ren, Li & Guo 2012, PubMed, 10.1101/lm.025726.112) [abstract]; old and new memories can also stand side by side (Felsenberg 2021, PubMed, 10.1016/j.conb.2020.12.003) [abstract]. There it is the very same smell that turns; in our turned-around worlds it is a smell that is only much alike.
   - Three searches found nobody who shows the harm we see (help for a nose, harm in a world where the rare senses are the quiet ones, in one small learner that never stops learning). "Not found" is not "new".
 
+- **Acting with a slow average of what one has learned (the night of 27 Dec 2026, looks 57 and 58): known. Not ours.**
+  - **Closest:** Soutif-Cormerais et al. 2023, *Improving Online Continual Learning Performance and Stability with Temporal Ensembles* (CoLLAs 2023, arXiv 2306.16817): a net that learns one thing after another, tested with a running average of its wires, does much better [search summary]. The same finding as our look 57, in picture tasks. The average is put on for the test; in our look 58 he also lives with it.
+  - In agents: Nikishin et al. 2018, *Improving Stability in Deep Reinforcement Learning with Weight Averaging* (a workshop paper), and Averaged-DQN (arXiv 1611.01929) [search summaries]. The idea itself is old (Polyak & Juditsky 1992) [from memory, to check].
+  - In brains: memories that begin in fast parts of a connection and move on into slower ones keep far more (Benna & Fusi 2016, PubMed, 10.1038/nn.4401) [abstract]. Agents with such connections: Kaplanis et al. 2018, in section 3.
+
 ## First reading order (Claude's suggestion)
 1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
 (emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).
