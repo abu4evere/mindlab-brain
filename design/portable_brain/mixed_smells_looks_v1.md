@@ -136,5 +136,19 @@ Claude's idea (not built; told to the creator at about 23:20): he already guesse
 **What it changes in Claude's idea:** louder and quieter from moment to moment, not once for a world; and guessing how he will feel (his hunger) counts too.
 **What is known [PubMed, abstracts]:** people weigh sight and touch by how sure each is at that moment ([Ernst and Banks 2002](https://doi.org/10.1038/415429a)); monkeys change these weights from trial to trial ([Fetsch and others 2009](https://doi.org/10.1523/JNEUROSCI.2574-09.2009)), and cells of an area that joins the two senses fit that ([Fetsch and others 2011](https://doi.org/10.1038/nn.2983)). So the idea is known for senses; it is not ours. Blind people: several studies found better hearing of places in people blind from early on ([Despres and others 2005](https://doi.org/10.1016/j.neuropsychologia.2005.03.002)), but a review found no difference in smelling ([Sorokowska and others 2019](https://doi.org/10.1007/s00426-018-1035-2)).
 
-## Look 46 (begun, with the creator's yes): does the way that guesses better also help him to live? `look46.py`
-A check before anything is built. Rule and guesses stand in the script and were saved before the first life.
+## Look 46, with the creator's yes: does the way that guesses better also help him to live? OPEN. (`look46.py`; 24 old Bobs, rule and guesses before the first life)
+Share explained (100 = every guess right, 0 = always guessing the average), taken apart minus plain:
+
+| | what helps him | the whole guess (decides) | only the next senses | only his hunger |
+|---|---|---|---|---|
+| smells | taken apart | **+6.3 [5.4, 7.3]** right | +6.5 [5.7, 7.3] | +6.1 [4.7, 7.8] |
+| eyes | plain | **-2.9 [-3.5, -2.3]** right | -1.6 [-2.1, -1.2] | -4.1 [-5.1, -3.2] |
+| Snake | plain | -0.7 [-1.7, 0.6] not clear | +0.5 [-0.1, 1.1] | -1.8 [-3.4, 0.2] |
+| Button World | plain | -0.5 [-1.2, 0.3] not clear | +0.2 [-0.3, 0.8] | -1.2 [-2.3, 0.0] |
+
+- In no world the wrong way, in two clearly the right way, in two too close to tell. Guessed: falls 65%, open 23%, lives 12%. The fear (a small net guesses better from numbers that are taken apart, everywhere) was wrong.
+- **Seen afterwards:** the part about his own hunger points the right way in all four, the part about the next senses does not. That is the creator's "emotion".
+- **Whole brains (told, do not decide):** two new brains that had to do what he did guessed the change of hunger WORSE than always guessing the average (-40 to -249), and the difference pointed the wrong way in Button World and with eyes. So his own predictor, as it is, cannot be the judge. Why it guesses hunger so badly was not looked at.
+- **A real worm** ([Ghosh and others 2016](https://doi.org/10.1016/j.neuron.2016.10.030)) [PubMed, abstract]: between a smell of food and a dangerous barrier, one cell makes the sense for the danger louder, and hunger turns that down. So hunger as a judge between senses is known in nature.
+
+## Look 47 (begun): can his hunger alone be the judge? 48 other old Bobs, the last try for this judge. `look47.py`

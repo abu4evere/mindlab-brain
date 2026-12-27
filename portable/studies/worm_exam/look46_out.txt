@@ -1,0 +1,22 @@
+share explained, 100 = every guess right, 0 = always guessing the average; taken apart minus plain, 95% interval
+the whole number
+   smells        plain   29.1   taken apart   35.4   6.3 [5.4, 7.3]            taken apart guesses better  helps him: taken apart
+   Snake         plain   22.8   taken apart   22.1   -0.7 [-1.7, 0.6]          not clear                   helps him: plain
+   Button World  plain   38.8   taken apart   38.3   -0.5 [-1.2, 0.3]          not clear                   helps him: plain
+   eyes          plain   27.2   taken apart   24.3   -2.9 [-3.5, -2.3]         plain guesses better        helps him: plain
+the next senses
+   smells        plain   46.6   taken apart   53.1   6.5 [5.7, 7.3]            taken apart guesses better  helps him: taken apart
+   Snake         plain   33.0   taken apart   33.5   0.5 [-0.1, 1.1]           not clear                   helps him: plain
+   Button World  plain   71.9   taken apart   72.1   0.2 [-0.3, 0.8]           not clear                   helps him: plain
+   eyes          plain   32.3   taken apart   30.6   -1.6 [-2.1, -1.2]         plain guesses better        helps him: plain
+his hunger
+   smells        plain   11.7   taken apart   17.8   6.1 [4.7, 7.8]            taken apart guesses better  helps him: taken apart
+   Snake         plain   12.5   taken apart   10.7   -1.8 [-3.4, 0.2]          not clear                   helps him: plain
+   Button World  plain    5.7   taken apart    4.6   -1.2 [-2.3, 0.0]          not clear                   helps him: plain
+   eyes          plain   22.1   taken apart   18.0   -4.1 [-5.1, -3.2]         plain guesses better        helps him: plain
+his hunger, whole brain
+   smells        plain  -70.5   taken apart  -39.7   30.9 [26.2, 36.2]         taken apart guesses better  helps him: taken apart
+   Snake         plain -222.8   taken apart -235.8   -12.9 [-21.0, -4.0]       plain guesses better        helps him: plain
+   Button World  plain -249.0   taken apart -192.4   56.6 [36.7, 77.0]         taken apart guesses better  helps him: plain
+   eyes          plain  -91.7   taken apart  -70.6   21.1 [15.5, 27.1]         taken apart guesses better  helps him: plain
+THE IDEA is OPEN {'smells': 1, 'Snake': 0, 'Button World': 0, 'eyes': 1}
