@@ -38,6 +38,7 @@ ARMS.update({"olb 32": dict(OLB, relived=32), "olb 64": dict(OLB, relived=64), "
 SB = ARMS["soft big"]
 ARMS.update({"soft big calm": dict(SB, calm=3_000.0), "soft big 32": dict(SB, relived=32), "soft bigger": dict(SB, size=(16, 48)),
              "soft big fine": dict(SB, floor=1e-4), "soft big long": dict(SB, memory=20_000), "soft big old": dict(SB, old=.75)})
+ARMS["soft big wide"] = dict(front="in", parts="soft", cfg=brain.replace(brain.Config(), d_in=16, d_z=36, hidden=64))
 file = lambda part, arm, seed: OUT / arm.replace(" ", "_") / f"{part}_{seed}.json"
 
 

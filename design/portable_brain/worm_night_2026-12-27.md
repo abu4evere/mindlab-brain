@@ -263,3 +263,28 @@ Home before he leaves / home after living elsewhere / the other place / alone (3
 - Harm (Snake, Button World, eyes; same 144, soft big against the main Bob) is told next to the result whatever it is. It does not decide about sitting this exam; it does matter for ever making him the main Bob.
 **Order:** rules first, harm after.
 **Guesses:** good bites 65 (random moves about 20); home 82, after 66, kept 81%, other place 76, alone 69% (bar 67%). So I expect 1 to 4 to hold and give rule 5 seven chances in ten.
+
+## Result of the one check (read 04:45, harm 05:13; `check_out.txt`): 4 of 5, so NO new Bob
+| rule | soft big, 144 old Bobs | bar | |
+|---|---|---|---|
+| 1 finds food by smell | 71 good bites of 1,000 steps; random moves 28, ghost nose 21 | clearly more | holds |
+| 2 knows the bad smell | 81 [79, 83] | 60 | holds |
+| 3 still knows it | 68 [64, 72], twin 82: 84% [79, 88]; 67 more than one who never lived at home | 75% | holds |
+| 4 the other place | 78 [75, 80] | 45 | holds |
+| 5 alone | **93 of 144 = 65% [57, 72]** | 96 of 144 | **fails, by 3 Bobs** |
+
+Nothing is given: newborn 1, only nose -1, lying hunger 1, stranger 1, all with zero inside the interval.
+**What follows was written before: a miss of rule 5 alone also means no new Bob.** So the exam stays unlocked and I go on repairing.
+My guess was good (82 / 66 / 81% / 76 / 69%); the seven chances in ten did not come.
+
+**Harm, now on 144 Bobs, is bigger than I had said:** Snake after school 2.6 apples against 4.4, that is **41% fewer** [28%, 52%], not "about a third"; after Button World 2.2 against 2.7 (17% fewer, no harm not shown). Button World: a little hungrier (+1.2 [+0.6, +1.9]), clearly, but within the limit written before. Eyes: no harm, house B clearly better (+4.8).
+
+**A wrong story of mine.** After 24 Bobs I wrote (and told the creator and the council) that what is left of the forgetting sits mostly in the turned-around worlds. With 144 Bobs that is not so: of the 23 turned-around ones 65% manage it alone, exactly as many as of all. It was chance in 5 Bobs. Looking at the 144 afterwards (hints only): 30 of the 51 who fail have 25 to 29 rooms right when they come home, so they miss narrowly; and of those who were away 8,000 or 9,000 steps 51% manage it, of the others 71%. The line about turned-around worlds stays in "told", as it decides nothing.
+
+## Look 57: the narrow misses (written 05:16, before the lives, except two practice lives of part 1 to see that the script runs)
+The 144 Bobs of the check are spent as a check. They serve now to repair on; their old lives are the "as he is" beside every try, Bob by Bob, which shows small differences better than 24 did.
+1. **Is it wobble?** (`steady.py`) He never stops learning, so the last few lessons push what he knows to and fro. Beside the same lives runs a slow copy: the average of his wires over his last 300, 1,000 or 3,000 steps, of his know-how alone or of everything. Only at the exam it is put in. If it helps at home before AND after and does no harm in the other place, he could always act with the slow copy. Known: averaging weights (Polyak & Juditsky 1992; "mean teacher"), slow and fast synapses in brain models.
+2. **More room in his know-how** ("soft big wide"): 64 cells instead of 32 in predictor, need head and scorer. More room, less overlap.
+3. **Nothing from home thrown out** ("soft big long", already tried on 48: after +3 [-3, +9]): he keeps 20,000 moments, not 5,000. The long absences are the ones that fail.
+**Guesses** (after living elsewhere, against as he is / alone against 65%): slow copy of the know-how, 300 steps +2 / 68%, 1,000 steps +3 / 69%, 3,000 steps +4 but the other place clearly worse; of everything about the same; wide +3 / 69%; long +3 / 68%.
+**What may follow:** at most one or two of these together become the next Bob. He then needs a check of his own on 144 OTHER old Bobs (4448-4591, never in a world of smells), same five rules, same bars. It is then the second check of the night, and that will be said.
