@@ -133,6 +133,8 @@ from general knowledge; to read before citing in a paper).
   (arXiv 2207.05742); Chartouny et al. 2025 (10.1111/ejn.16635); Collins & Koechlin 2012 (PMC3313946); Gerogiannis et al.
   2026, *DARLING* (arXiv 2604.16684).
 
+- **Which sense to trust, and trying to find out** (26 Dec 2026, for `design/portable_brain/try_senses_draft_v1.md`, which says how much of each was read): Ernst & Banks 2002 (10.1038/415429a); Fetsch et al. 2009 (10.1523/JNEUROSCI.2574-09.2009); Weisswange et al. 2011 (10.1371/journal.pone.0021575); Ghosh et al. 2016 (a hungry worm, 10.1016/j.neuron.2016.10.030); Stahl & Feigenson 2015 (10.1126/science.aaa3799); Pathak et al. 2019 (arXiv 1906.04161); Jacobs et al. 1991 (10.1162/neco.1991.3.1.79); Misic & Horii 2026 (arXiv 2609.15065, the closest found); Reichlin et al. 2026 (arXiv 2602.12087).
+
 ## 7. Emotions (the new research line)
 - **Survey:** Moerland, Broekens & Jonker, *Emotion in reinforcement learning agents and robots: a survey*, *Machine
   Learning* (online 2017), 10.1007/s10994-017-5666-0 (DOI checked). Read first: what has been tried and failed.
