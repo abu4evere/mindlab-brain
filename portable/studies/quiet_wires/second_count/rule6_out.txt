@@ -1,0 +1,207 @@
+=== 1. INTEGRITY
+7_3_3_normal_8500: files read 72, first 2026-12-27 17:17:24, last 2026-12-27 17:22:39
+5_3_4_short_4000: files read 72, first 2026-12-27 17:22:38, last 2026-12-27 17:26:05
+11_1_1_far_11500: files read 72, first 2026-12-27 17:26:02, last 2026-12-27 17:33:58
+files read in all: 216 of 216
+first file: 2026-12-27 17:17:24.561683 7_3_3_normal_8500 random/worm_5153.json | last: 2026-12-27 17:33:58.592808 11_1_1_far_11500 soft_big_long/stay_5223.json
+problems: [('7_3_3_normal_8500', 'soft_big_long/stay_5154.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/stay_5155.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/stay_5162.json', 'other place', 'no-bite and 140 steps do not match', [[0, 140]]), ('7_3_3_normal_8500', 'soft_big_long/stay_5163.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/worm_5154.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/worm_5155.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/worm_5157.json', 'other place', 'no-bite and 140 steps do not match', [[1, 140]]), ('7_3_3_normal_8500', 'soft_big_long/worm_5163.json', 'before', 'no-bite and 140 steps do not match', [[1, 140]]), ('5_3_4_short_4000', 'soft_big_long/stay_5194.json', 'other place', 'no-bite and 140 steps do not match', [[1, 140]]), ('11_1_1_far_11500', 'soft_big_long/stay_5206.json', 'before', 'no-bite and 140 steps do not match', [[0, 140]]), ('11_1_1_far_11500', 'soft_big_long/stay_5211.json', 'after', 'no-bite and 140 steps do not match', [[1, 140]]), ('11_1_1_far_11500', 'soft_big_long/stay_5211.json', 'other place', 'no-bite and 140 steps do not match', [[1, 140], [1, 140]]), ('11_1_1_far_11500', 'soft_big_long/worm_5206.json', 'before', 'no-bite and 140 steps do not match', [[0, 140]]), ('11_1_1_far_11500', 'soft_big_long/worm_5209.json', 'other place', 'no-bite and 140 steps do not match', [[1, 140]]), ('11_1_1_far_11500', 'soft_big_long/worm_5211.json', 'after', 'no-bite and 140 steps do not match', [[1, 140]]), ('11_1_1_far_11500', 'soft_big_long/worm_5217.json', 'after', 'no-bite and 140 steps do not match', [[0, 140]]), ('11_1_1_far_11500', 'soft_big_long/worm_5221.json', 'after', 'no-bite and 140 steps do not match', [[0, 140]])]
+files with identical content: [[('11_1_1_far_11500', 'random/worm_5212.json'), ('11_1_1_far_11500', 'random/worm_5221.json')]]
+agents whose 'before' differs from the twin's: none | whose home differs: none
+max steps seen: 140 min: 1
+
+=== 2. THE RULE (score, 24 agents, 95% intervals)
+7_3_3_normal_8500  before  mean  80.31  boot [ 74.27,  86.15]  t [ 73.86,  86.76]  sd 15.27  min   50.0  max  100.0  HOLDS
+7_3_3_normal_8500  after   mean  76.88  boot [ 70.52,  82.60]  t [ 70.40,  83.35]  sd 15.33  min   42.5  max   95.0  HOLDS
+5_3_4_short_4000   before  mean  64.27  boot [ 56.56,  71.35]  t [ 56.26,  72.28]  sd 18.97  min   20.0  max   92.5  HOLDS
+5_3_4_short_4000   after   mean  57.92  boot [ 46.98,  67.81]  t [ 46.67,  69.17]  sd 26.64  min  -12.5  max   90.0  HOLDS
+11_1_1_far_11500   before  mean  68.44  boot [ 56.88,  79.06]  t [ 56.36,  80.52]  sd 28.61  min    0.0  max  100.0  HOLDS
+11_1_1_far_11500   after   mean  68.23  boot [ 55.52,  78.54]  t [ 55.70,  80.76]  sd 29.67  min  -37.5  max  100.0  HOLDS
+RULE 6: PASS (6 of 6 hold)
+
+=== 3. FOR INFORMATION
+--- 7_3_3_normal_8500
+agent 'other place': mean  78.12  boot [ 71.04,  84.48]  t [ 70.70,  85.55]
+twin  'after'      : mean  82.08  boot [ 78.23,  85.73]  t [ 78.00,  86.16]
+twin  'other place': mean   2.81  boot [ -6.15,  11.67]  t [ -6.86,  12.48]
+agent after - before     : mean  -3.44  boot [ -9.69,   3.02]  t [-10.31,   3.44]
+agent after - twin after : mean  -5.21  boot [-10.52,   0.21]  t [-11.01,   0.59]
+agent other - twin other : mean  75.31  boot [ 64.79,  86.15]  t [ 63.70,  86.93]
+30+ good of 40: before 22, after 20, BOTH before and after 18 of 24; before+after+other 17; twin before+after 22
+score 0 or less, before: 0 of 24 []
+score 0 or less, after: 0 of 24 []
+worm before     : good  88.9%  bad   8.5%  no bite   2.6%  good among bites  91.2%  median steps to bite 4  agents with 20+ rooms without a bite 0
+worm after      : good  84.9%  bad   8.0%  no bite   7.1%  good among bites  91.4%  median steps to bite 4  agents with 20+ rooms without a bite 0
+worm other place: good  86.2%  bad   8.1%  no bite   5.6%  good among bites  91.4%  median steps to bite 4  agents with 20+ rooms without a bite 0
+stay before     : good  88.9%  bad   8.5%  no bite   2.6%  good among bites  91.2%  median steps to bite 4  agents with 20+ rooms without a bite 0
+stay after      : good  88.5%  bad   6.5%  no bite   5.0%  good among bites  93.2%  median steps to bite 4  agents with 20+ rooms without a bite 0
+stay other place: good  33.3%  bad  30.5%  no bite  36.1%  good among bites  52.2%  median steps to bite 4  agents with 20+ rooms without a bite 9
+home good bites/1000: agent 89.67 (min 61.5, max 121.0), random 35.48; agent - random: mean  54.19  boot [ 47.67,  60.88]  t [ 47.06,  61.32] ; agent beats same-number random in 24 of 24
+home bad  bites/1000: agent 10.71, random 36.31; good minus bad: agent 78.96, random -0.83; share good: agent 89.3%, random 49.4%; agents with good-bad above random's: 24 of 24
+--- 5_3_4_short_4000
+agent 'other place': mean  61.77  boot [ 54.06,  68.65]  t [ 53.89,  69.66]
+twin  'after'      : mean  63.75  boot [ 56.56,  70.10]  t [ 56.47,  71.03]
+twin  'other place': mean   2.19  boot [ -7.19,  11.88]  t [ -8.10,  12.48]
+agent after - before     : mean  -6.35  boot [-16.15,   3.44]  t [-16.92,   4.21]
+agent after - twin after : mean  -5.83  boot [-15.10,   2.92]  t [-15.45,   3.78]
+agent other - twin other : mean  59.58  boot [ 48.75,  70.52]  t [ 47.99,  71.18]
+30+ good of 40: before 18, after 17, BOTH before and after 13 of 24; before+after+other 12; twin before+after 17
+score 0 or less, before: 0 of 24 []
+score 0 or less, after: 1 of 24 [(np.int64(5195), -12.5)]
+worm before     : good  81.4%  bad  17.1%  no bite   1.6%  good among bites  82.6%  median steps to bite 2  agents with 20+ rooms without a bite 0
+worm after      : good  77.6%  bad  19.7%  no bite   2.7%  good among bites  79.8%  median steps to bite 2  agents with 20+ rooms without a bite 0
+worm other place: good  79.7%  bad  17.9%  no bite   2.4%  good among bites  81.6%  median steps to bite 2  agents with 20+ rooms without a bite 0
+stay before     : good  81.4%  bad  17.1%  no bite   1.6%  good among bites  82.6%  median steps to bite 2  agents with 20+ rooms without a bite 0
+stay after      : good  81.0%  bad  17.3%  no bite   1.7%  good among bites  82.4%  median steps to bite 2  agents with 20+ rooms without a bite 0
+stay other place: good  44.3%  bad  42.1%  no bite  13.6%  good among bites  51.3%  median steps to bite 2  agents with 20+ rooms without a bite 0
+home good bites/1000: agent 124.06 (min 71.5, max 180.5), random 72.12; agent - random: mean  51.94  boot [ 42.71,  61.10]  t [ 41.87,  62.01] ; agent beats same-number random in 23 of 24
+home bad  bites/1000: agent 26.19, random 95.19; good minus bad: agent 97.88, random -23.06; share good: agent 82.6%, random 43.1%; agents with good-bad above random's: 24 of 24
+--- 11_1_1_far_11500
+agent 'other place': mean  80.10  boot [ 70.73,  87.81]  t [ 70.80,  89.40]
+twin  'after'      : mean  84.06  boot [ 77.60,  89.79]  t [ 77.54,  90.58]
+twin  'other place': mean  -0.10  boot [ -5.21,   4.48]  t [ -5.34,   5.13]
+agent after - before     : mean  -0.21  boot [-13.54,  13.44]  t [-14.65,  14.23]
+agent after - twin after : mean -15.83  boot [-28.02,  -4.38]  t [-28.44,  -3.22]
+agent other - twin other : mean  80.21  boot [ 68.85,  89.90]  t [ 69.13,  91.28]
+30+ good of 40: before 14, after 16, BOTH before and after 11 of 24; before+after+other 9; twin before+after 13
+score 0 or less, before: 1 of 24 [(np.int64(5212), 0.0)]
+score 0 or less, after: 1 of 24 [(np.int64(5223), -37.5)]
+worm before     : good  71.7%  bad   3.2%  no bite  25.1%  good among bites  95.7%  median steps to bite 11  agents with 20+ rooms without a bite 5
+worm after      : good  75.1%  bad   6.9%  no bite  18.0%  good among bites  91.6%  median steps to bite 13  agents with 20+ rooms without a bite 2
+worm other place: good  82.3%  bad   2.2%  no bite  15.5%  good among bites  97.4%  median steps to bite 12  agents with 20+ rooms without a bite 3
+stay before     : good  71.7%  bad   3.2%  no bite  25.1%  good among bites  95.7%  median steps to bite 11  agents with 20+ rooms without a bite 5
+stay after      : good  87.0%  bad   2.9%  no bite  10.1%  good among bites  96.8%  median steps to bite 11  agents with 20+ rooms without a bite 0
+stay other place: good  10.8%  bad  10.9%  no bite  78.2%  good among bites  49.8%  median steps to bite 20  agents with 20+ rooms without a bite 22
+home good bites/1000: agent 17.81 (min 0.0, max 24.5), random 5.54; agent - random: mean  12.27  boot [  9.75,  14.29]  t [  9.81,  14.73] ; agent beats same-number random in 22 of 24
+home bad  bites/1000: agent 1.58, random 5.04; good minus bad: agent 16.23, random 0.50; share good: agent 91.8%, random 52.4%; agents with good-bad above random's: 24 of 24
+
+=== 4. LOOKING FOR TROUBLE
+--- 7_3_3_normal_8500
+before      rooms  79.17  twin rooms  81.46  difference mean  -2.29  boot [ -9.17,   5.00]  t [ -9.99,   5.41]
+            pairs: both good 79.0%  one good one bad 15.2%  both bad  0.8%  with a no-bite  5.0%
+            room pairs with mean score above 0: 20 of 20 (lowest 70.8); interval over the 20 pairs: mean  80.31  boot [ 77.91,  82.81]  t [ 77.58,  83.04]
+            good among bites by steps: 1-1: 73% (n=109)  2-3: 87% (n=284)  4-10: 98% (n=416)  11-139: 94% (n=123)
+after       rooms  76.67  twin rooms  77.08  difference mean  -0.42  boot [ -7.71,   6.67]  t [ -8.27,   7.43]
+            pairs: both good 72.3%  one good one bad 15.4%  both bad  0.0%  with a no-bite 12.3%
+            room pairs with mean score above 0: 20 of 20 (lowest 58.3); interval over the 20 pairs: mean  76.88  boot [ 73.23,  80.31]  t [ 72.98,  80.77]
+            good among bites by steps: 1-1: 75% (n=110)  2-3: 88% (n=255)  4-10: 97% (n=393)  11-139: 96% (n=134)
+other place rooms  79.58  twin rooms  76.67  difference mean   2.92  boot [ -3.54,   9.38]  t [ -3.87,   9.71]
+            pairs: both good 75.2%  one good one bad 15.4%  both bad  0.0%  with a no-bite  9.4%
+            room pairs with mean score above 0: 20 of 20 (lowest 64.6); interval over the 20 pairs: mean  78.12  boot [ 74.69,  81.67]  t [ 74.31,  81.94]
+            good among bites by steps: 1-1: 74% (n=124)  2-3: 89% (n=249)  4-10: 97% (n=426)  11-139: 93% (n=106)
+agent scores before: [75.0, 50.0, 87.5, 65.0, 72.5, 57.5, 80.0, 90.0, 87.5, 70.0, 50.0, 80.0, 100.0, 90.0, 95.0, 82.5, 95.0, 57.5, 80.0, 100.0, 87.5, 100.0, 90.0, 85.0]
+agent scores after : [52.5, 52.5, 77.5, 72.5, 55.0, 70.0, 65.0, 75.0, 92.5, 77.5, 90.0, 90.0, 95.0, 90.0, 85.0, 95.0, 95.0, 65.0, 42.5, 82.5, 95.0, 72.5, 80.0, 77.5]
+agent scores other : [92.5, 100.0, 62.5, 95.0, 50.0, 80.0, 75.0, 75.0, 85.0, 72.5, 75.0, 75.0, 85.0, 85.0, 82.5, 65.0, 80.0, 70.0, 17.5, 85.0, 95.0, 87.5, 85.0, 100.0]
+rank correlation before-after 0.51
+before: sign test (above 0 / below 0) p = 1.2e-07; mean without the best 3 agents 77.50; median 83.75
+after: sign test (above 0 / below 0) p = 1.2e-07; mean without the best 3 agents 74.29; median 77.50
+--- 5_3_4_short_4000
+before      rooms  52.50  twin rooms  76.04  difference mean -23.54  boot [-31.04, -16.88]  t [-31.10, -15.98]
+            pairs: both good 65.2%  one good one bad 29.6%  both bad  2.1%  with a no-bite  3.1%
+            room pairs with mean score above 0: 20 of 20 (lowest 52.1); interval over the 20 pairs: mean  64.27  boot [ 60.94,  67.60]  t [ 60.69,  67.85]
+            good among bites by steps: 1-1: 70% (n=300)  2-3: 87% (n=368)  4-10: 91% (n=234)  11-139: 86% (n=43)
+after       rooms  48.54  twin rooms  67.29  difference mean -18.75  boot [-27.29, -10.00]  t [-27.97,  -9.53]
+            pairs: both good 59.0%  one good one bad 33.1%  both bad  2.7%  with a no-bite  5.2%
+            room pairs with mean score above 0: 20 of 20 (lowest 33.3); interval over the 20 pairs: mean  57.92  boot [ 53.02,  62.60]  t [ 52.60,  63.23]
+            good among bites by steps: 1-1: 69% (n=291)  2-3: 82% (n=376)  4-10: 90% (n=216)  11-139: 80% (n=51)
+other place rooms  57.50  twin rooms  66.04  difference mean  -8.54  boot [-17.71,   0.63]  t [-18.51,   1.43]
+            pairs: both good 61.5%  one good one bad 31.9%  both bad  1.9%  with a no-bite  4.8%
+            room pairs with mean score above 0: 20 of 20 (lowest 31.3); interval over the 20 pairs: mean  61.77  boot [ 56.56,  66.56]  t [ 56.23,  67.32]
+            good among bites by steps: 1-1: 67% (n=276)  2-3: 84% (n=429)  4-10: 96% (n=209)  11-139: 74% (n=23)
+agent scores before: [70.0, 40.0, 85.0, 60.0, 70.0, 90.0, 80.0, 75.0, 82.5, 92.5, 80.0, 35.0, 65.0, 60.0, 40.0, 75.0, 67.5, 70.0, 52.5, 37.5, 20.0, 50.0, 72.5, 72.5]
+agent scores after : [55.0, 55.0, 75.0, 90.0, 65.0, 75.0, 87.5, 75.0, 55.0, 85.0, 62.5, 77.5, 37.5, 25.0, 65.0, 80.0, 35.0, 10.0, 77.5, -12.5, 17.5, 57.5, 80.0, 60.0]
+agent scores other : [80.0, 62.5, 47.5, 72.5, 70.0, 52.5, 60.0, 67.5, 57.5, 85.0, 60.0, 60.0, 15.0, 30.0, 60.0, 60.0, 80.0, 80.0, 82.5, 20.0, 65.0, 65.0, 85.0, 65.0]
+rank correlation before-after 0.40
+before: sign test (above 0 / below 0) p = 1.2e-07; mean without the best 3 agents 60.71; median 70.00
+after: sign test (above 0 / below 0) p = 3e-06; mean without the best 3 agents 53.69; median 63.75
+--- 11_1_1_far_11500
+before      rooms  68.33  twin rooms  68.54  difference mean  -0.21  boot [ -5.62,   5.42]  t [ -6.13,   5.71]
+            pairs: both good 58.3%  one good one bad  6.0%  both bad  0.0%  with a no-bite 35.6%
+            room pairs with mean score above 0: 20 of 20 (lowest 56.2); interval over the 20 pairs: mean  68.44  boot [ 65.73,  71.04]  t [ 65.53,  71.34]
+            good among bites by steps: 1-1: 85% (n=13)  2-3: 86% (n=50)  4-10: 97% (n=288)  11-139: 97% (n=367)
+after       rooms  70.42  twin rooms  66.04  difference mean   4.38  boot [ -2.71,  11.88]  t [ -3.41,  12.16]
+            pairs: both good 60.2%  one good one bad  9.8%  both bad  0.6%  with a no-bite 29.4%
+            room pairs with mean score above 0: 20 of 20 (lowest 58.3); interval over the 20 pairs: mean  68.23  boot [ 65.42,  71.25]  t [ 65.02,  71.44]
+            good among bites by steps: 1-1: 71% (n=24)  2-3: 80% (n=46)  4-10: 96% (n=229)  11-139: 92% (n=485)
+other place rooms  80.42  twin rooms  79.79  difference mean   0.63  boot [ -5.00,   6.04]  t [ -5.23,   6.48]
+            pairs: both good 71.0%  one good one bad  4.0%  both bad  0.0%  with a no-bite 25.0%
+            room pairs with mean score above 0: 20 of 20 (lowest 68.8); interval over the 20 pairs: mean  80.10  boot [ 77.60,  82.50]  t [ 77.37,  82.83]
+            good among bites by steps: 1-1: 89% (n=18)  2-3: 89% (n=35)  4-10: 100% (n=293)  11-139: 97% (n=464)
+agent scores before: [40.0, 62.5, 77.5, 10.0, 40.0, 70.0, 90.0, 95.0, 100.0, 77.5, 62.5, 100.0, 0.0, 97.5, 75.0, 95.0, 67.5, 82.5, 75.0, 100.0, 30.0, 77.5, 82.5, 35.0]
+agent scores after : [47.5, 40.0, 95.0, 60.0, 95.0, 75.0, 92.5, 42.5, 77.5, 82.5, 80.0, 52.5, 65.0, 80.0, 30.0, 90.0, 60.0, 92.5, 100.0, 87.5, 72.5, 80.0, 77.5, -37.5]
+agent scores other : [82.5, 62.5, 35.0, 82.5, 100.0, 87.5, 90.0, 12.5, 82.5, 82.5, 85.0, 80.0, 92.5, 37.5, 92.5, 82.5, 75.0, 100.0, 90.0, 95.0, 90.0, 95.0, 97.5, 92.5]
+rank correlation before-after 0.31
+before: sign test (above 0 / below 0) p = 2.4e-07; mean without the best 3 agents 63.93; median 76.25
+after: sign test (above 0 / below 0) p = 3e-06; mean without the best 3 agents 64.17; median 77.50
+
+=== 5. FOLLOW-UP CHECKS (added after seeing 1-4)
+--- 7_3_3_normal_8500
+random moves at home: share of good bites 49.4%
+agents not above random in good bites (number, agent home, random home): none
+worm before     : good among bites, rooms 90% twin rooms 92%; split pairs 73 of 480 (good only in twin room 42, only in room 31), same step in both 38, of these at step 1: 20
+worm after      : good among bites, rooms 91% twin rooms 91%; split pairs 74 of 480 (good only in twin room 36, only in room 38), same step in both 43, of these at step 1: 19
+worm other place: good among bites, rooms 92% twin rooms 90%; split pairs 74 of 480 (good only in twin room 33, only in room 41), same step in both 39, of these at step 1: 19
+stay after      : good among bites, rooms 92% twin rooms 94%; split pairs 62 of 480 (good only in twin room 36, only in room 26), same step in both 33, of these at step 1: 15
+stay other place: good among bites, rooms 56% twin rooms 49%; split pairs 176 of 480 (good only in twin room 78, only in room 98), same step in both 99, of these at step 1: 55
+step-1 bites per room pair over agents, before: [4, 4, 4, 6, 3, 4, 7, 4, 2, 6, 4, 6, 3, 2, 7, 5, 6, 5, 3, 4]  spread 2.1 vs shuffled 3.4 (p 0.9025)
+step-1 bites per room pair over agents, after: [3, 4, 4, 4, 7, 4, 8, 4, 4, 6, 3, 5, 4, 2, 6, 4, 6, 5, 2, 4]  spread 2.2 vs shuffled 3.4 (p 0.8761)
+step-1 bites per room pair over agents, other place: [2, 9, 3, 8, 4, 7, 8, 4, 4, 2, 4, 8, 4, 4, 5, 5, 5, 2, 6, 7]  spread 4.4 vs shuffled 3.9 (p 0.3038)
+correlation per room pair of step-1 bites, before with after: 0.64
+agreement before/after of step-1 pairs: same agent 0.92, different agents 0.69
+before: only rooms with a bite mean  82.35  boot [ 76.31,  87.97]  t [ 76.09,  88.62] | both-good minus both-bad pairs mean  78.12  boot [ 71.67,  84.38]  t [ 71.23,  85.02] | no bite counted as bad mean  77.71  boot [ 71.04,  84.17]  t [ 70.61,  84.81]
+after: only rooms with a bite mean  82.63  boot [ 77.57,  87.33]  t [ 77.36,  87.91] | both-good minus both-bad pairs mean  72.29  boot [ 64.17,  79.58]  t [ 63.89,  80.69] | no bite counted as bad mean  69.79  boot [ 59.58,  78.75]  t [ 59.55,  80.03]
+twin after - before (what more home life gives): mean   1.77  boot [ -3.54,   7.08]  t [ -3.94,   7.48]
+agents that lost 30+ points before to after: 1, gained 30+: 1; twins lost 30+: 1; agents 30+ below own twin after: 1, 30+ above: 0
+--- 5_3_4_short_4000
+random moves at home: share of good bites 43.1%
+agents not above random in good bites (number, agent home, random home): [(np.int64(5196), [71.5, 26.5], [73.5, 107.5])]
+worm before     : good among bites, rooms 77% twin rooms 89%; split pairs 142 of 480 (good only in twin room 99, only in room 43), same step in both 84, of these at step 1: 62
+worm after      : good among bites, rooms 75% twin rooms 85%; split pairs 159 of 480 (good only in twin room 104, only in room 55), same step in both 90, of these at step 1: 57
+worm other place: good among bites, rooms 79% twin rooms 84%; split pairs 153 of 480 (good only in twin room 86, only in room 67), same step in both 84, of these at step 1: 56
+stay after      : good among bites, rooms 77% twin rooms 88%; split pairs 152 of 480 (good only in twin room 100, only in room 52), same step in both 95, of these at step 1: 67
+stay other place: good among bites, rooms 43% twin rooms 59%; split pairs 262 of 480 (good only in twin room 156, only in room 106), same step in both 186, of these at step 1: 94
+step-1 bites per room pair over agents, before: [11, 11, 10, 10, 11, 12, 11, 12, 10, 5, 11, 13, 9, 12, 6, 13, 10, 16, 12, 12]  spread 5.3 vs shuffled 5.5 (p 0.4903)
+step-1 bites per room pair over agents, after: [15, 10, 8, 13, 10, 11, 13, 8, 11, 6, 10, 11, 13, 12, 6, 10, 8, 12, 12, 12]  spread 5.4 vs shuffled 5.2 (p 0.4183)
+step-1 bites per room pair over agents, other place: [9, 12, 8, 13, 11, 9, 11, 12, 14, 7, 10, 9, 9, 8, 7, 12, 12, 14, 13, 10]  spread 4.7 vs shuffled 5.2 (p 0.6182)
+correlation per room pair of step-1 bites, before with after: 0.53
+agreement before/after of step-1 pairs: same agent 0.78, different agents 0.50
+before: only rooms with a bite mean  65.31  boot [ 57.56,  72.53]  t [ 57.20,  73.42] | both-good minus both-bad pairs mean  63.12  boot [ 55.62,  70.21]  t [ 55.23,  71.02] | no bite counted as bad mean  62.71  boot [ 55.21,  70.00]  t [ 54.59,  70.83]
+after: only rooms with a bite mean  59.09  boot [ 47.99,  68.89]  t [ 47.87,  70.32] | both-good minus both-bad pairs mean  56.25  boot [ 45.21,  66.67]  t [ 44.55,  67.95] | no bite counted as bad mean  55.21  boot [ 43.54,  65.62]  t [ 43.08,  67.34]
+twin after - before (what more home life gives): mean  -0.52  boot [ -8.02,   7.40]  t [ -8.86,   7.81]
+agents that lost 30+ points before to after: 4, gained 30+: 2; twins lost 30+: 2; agents 30+ below own twin after: 4, 30+ above: 1
+--- 11_1_1_far_11500
+random moves at home: share of good bites 52.4%
+agents not above random in good bites (number, agent home, random home): [(np.int64(5212), [0.0, 0.0], [4.0, 4.5]), (np.int64(5223), [4.0, 0.0], [9.0, 6.0])]
+worm before     : good among bites, rooms 95% twin rooms 96%; split pairs 29 of 480 (good only in twin room 16, only in room 13), same step in both 10, of these at step 1: 1
+worm after      : good among bites, rooms 93% twin rooms 90%; split pairs 47 of 480 (good only in twin room 18, only in room 29), same step in both 8, of these at step 1: 3
+worm other place: good among bites, rooms 97% twin rooms 98%; split pairs 19 of 480 (good only in twin room 10, only in room 9), same step in both 5, of these at step 1: 2
+stay after      : good among bites, rooms 97% twin rooms 97%; split pairs 27 of 480 (good only in twin room 14, only in room 13), same step in both 3, of these at step 1: 1
+stay other place: good among bites, rooms 48% twin rooms 51%; split pairs 36 of 480 (good only in twin room 20, only in room 16), same step in both 17, of these at step 1: 7
+step-1 bites per room pair over agents, before: [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 2, 1, 1, 0]  spread 0.4 vs shuffled 0.6 (p 0.8511)
+step-1 bites per room pair over agents, after: [0, 2, 1, 1, 0, 1, 1, 2, 0, 0, 1, 2, 2, 1, 0, 1, 2, 0, 2, 2]  spread 0.6 vs shuffled 1.0 (p 0.8821)
+step-1 bites per room pair over agents, other place: [0, 1, 2, 3, 0, 0, 2, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1]  spread 0.7 vs shuffled 0.7 (p 0.6837)
+correlation per room pair of step-1 bites, before with after: 0.51
+agreement before/after of step-1 pairs: same agent 0.97, different agents 0.93
+before: only rooms with a bite mean  86.75  boot [ 76.05,  95.55]  t [ 76.08,  97.41] | both-good minus both-bad pairs mean  58.33  boot [ 45.42,  70.83]  t [ 44.58,  72.08] | no bite counted as bad mean  43.33  boot [ 20.42,  63.75]  t [ 20.22,  66.44]
+after: only rooms with a bite mean  82.18  boot [ 66.83,  92.54]  t [ 67.74,  96.62] | both-good minus both-bad pairs mean  59.58  boot [ 47.50,  71.04]  t [ 46.98,  72.19] | no bite counted as bad mean  50.21  boot [ 30.42,  67.29]  t [ 30.63,  69.78]
+twin after - before (what more home life gives): mean  15.62  boot [  6.04,  26.56]  t [  4.66,  26.59]
+agents that lost 30+ points before to after: 4, gained 30+: 4; twins lost 30+: 0; agents 30+ below own twin after: 6, 30+ above: 1
+all 72 agents, before: mean  71.01  boot [ 65.66,  76.01]  t [ 65.73,  76.28]
+all 72 agents, after: mean  67.67  boot [ 61.49,  73.26]  t [ 61.67,  73.67]
+
+--- the easy half and the hard half (rooms / twin rooms), each alone
+7_3_3_normal_8500  before  rooms alone mean  79.17  boot [ 72.50,  85.62]  t [ 72.13,  86.20] | twin rooms alone mean  81.46  boot [ 73.75,  88.54]  t [ 73.50,  89.42]
+7_3_3_normal_8500  after   rooms alone mean  76.67  boot [ 69.79,  83.12]  t [ 69.39,  83.95] | twin rooms alone mean  77.08  boot [ 69.58,  84.17]  t [ 69.23,  84.93]
+5_3_4_short_4000   before  rooms alone mean  52.50  boot [ 43.75,  60.83]  t [ 43.29,  61.71] | twin rooms alone mean  76.04  boot [ 67.92,  83.54]  t [ 67.55,  84.53]
+5_3_4_short_4000   after   rooms alone mean  48.54  boot [ 37.71,  58.75]  t [ 37.17,  59.91] | twin rooms alone mean  67.29  boot [ 54.58,  78.12]  t [ 54.40,  80.19]
+11_1_1_far_11500   before  rooms alone mean  68.33  boot [ 56.04,  79.17]  t [ 55.82,  80.84] | twin rooms alone mean  68.54  boot [ 56.46,  79.58]  t [ 56.18,  80.91]
+11_1_1_far_11500   after   rooms alone mean  70.42  boot [ 57.71,  81.25]  t [ 57.73,  83.10] | twin rooms alone mean  66.04  boot [ 51.88,  77.08]  t [ 52.50,  79.58]
+5_3_4: is 3 good + 4 bad (read from the world's name) enough to explain the gap? predicted good among bites if a bite falls on a good food w times as easily as on a bad one:
+   before: w 4.9 predicts 79% / 87% (gap 8.1), seen 77% / 89% (gap 12.2)
+   after: w 4.1 predicts 75% / 84% (gap 9.1), seen 75% / 85% (gap 10.1)
+--- the odd agents: [good, bad, none] of 40
+   5212 home [0.0, 0.0]: before [0, 0, 40] after [31, 5, 4] other [38, 1, 1] | twin after [40, 0, 0]
+   5223 home [4.0, 0.0]: before [27, 13, 0] after [4, 19, 17] other [38, 1, 1] | twin after [27, 1, 12]
+   5203 home [21.0, 7.0]: before [7, 3, 30] after [32, 8, 0] other [34, 1, 5] | twin after [23, 0, 17]
+   5195 home [110.0, 31.5]: before [27, 12, 1] after [17, 22, 1] other [24, 16, 0] | twin after [20, 14, 6]
+   5193 home [123.5, 34.5]: before [33, 5, 2] after [19, 15, 6] other [36, 4, 0] | twin after [33, 7, 0]
+chance that at least two of the 24 random files in the far world share both home numbers: about 70%

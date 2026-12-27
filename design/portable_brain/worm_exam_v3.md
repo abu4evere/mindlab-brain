@@ -49,3 +49,5 @@ Files with Windows line ends made plain first. `engine v3_libpbrain.dll` 8c887d7
 - He was repaired in worlds of the same kind as rules 1 to 5 (other Bobs, other dice). Only the cards go further, and they still speak our language.
 - The order in the first lessons, the room and the bars come from the same people who repaired him.
 - 36 numbers and taking apart were tried one by one only on 24 old Bobs (home before / home after / other place: size alone 58 / 32 / 41, taking apart alone 78 / 59 / 71, both 82 / 70 / 79).
+
+**Added after the last card was played (27 Dec, 17:38), nothing above changed:** rule 6 passed, so all six passed. `worm_exam_secret_worlds.md`.
