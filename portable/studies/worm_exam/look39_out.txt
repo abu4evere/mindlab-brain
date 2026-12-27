@@ -1,0 +1,13 @@
+short            balance 57.8 [51.5, 63.9]      good bites 51, bad 13 of 1,000 steps
+far              balance 38.1 [29.1, 47.2]      good bites 51, bad 21 of 1,000 steps
+far, stretched   balance 63.5 [55.7, 71.0]      good bites 68, bad 18 of 1,000 steps
+short, own       balance 83.3 [78.4, 87.9]      good bites 61, bad 6 of 1,000 steps
+far, own         balance 73.8 [67.8, 79.4]      good bites 69, bad 8 of 1,000 steps
+short minus far                   19.7 [9.4, 30.0]
+far, stretched minus far          25.4 [16.2, 35.2]
+far, own minus far                35.6 [25.9, 45.8]
+short, own minus short            25.5 [17.6, 34.1]
+short, own minus far, own         9.6 [2.4, 16.8]
+how much a smell number moves, short 0.252 | its middle 0.3
+how much a smell number moves, normal 0.213 | its middle 0.45
+how much a smell number moves, far 0.182 | its middle 0.62

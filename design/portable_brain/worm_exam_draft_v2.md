@@ -53,7 +53,7 @@ To Bob all of this is numbers. Nobody tells him what a smell is, that he moved, 
 | alone: 30 of 40 rooms before and after | 5 of 24 | 3 of 24 | 2 of 3 Bobs |
 Look 38, guessed before the first life: 45, 24, 50%, 38, and 4 Bobs. So he is about as good in many different worlds as in one room: what he can do was not made for that room. **But he would fail rules 2 to 5 today.**
 
-**Seen only afterwards, so a hint and no result (`by_smell.py`):** where smells carry short he scores 67 at home (10 Bobs), normal 48 (6), far 22 (8). The size of the room makes no clear difference. When smells carry far, the air is full of all of them at once and he can hardly tell the good food from the bad. His twin, who had more time there, does it a little better (34), so time alone does not seem to help much.
+**Seen only afterwards, so a hint and no result (`by_smell.py`):** where smells carry short he scores 67 at home (10 Bobs), normal 48 (6), far 22 (8). The size of the room makes no clear difference. The reason was found right after (look 39, `mixed_smells_looks_v1.md`): far smells give flat numbers, always high and hardly moving; the smells can still be told apart. His twin, who had more time there, does it a little better (34), so time alone does not seem to help much.
 
 ## The rules (all of them; new Bobs; "clearly" = the whole 95% interval, whole Bobs drawn 10,000 times)
 1. **He finds food by smell:** at home clearly more good bites than random moves and than a nose that smells food that is not there.
