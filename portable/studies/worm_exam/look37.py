@@ -4,7 +4,7 @@
 In look 36 every smell had a number of its own: "this number is bad" was all he had to learn. Real noses are not like that: one smell wakes many kinds of receptors, and different smells wake the same ones.
 Here he has six kinds of receptors at each side of his nose (12 numbers, and touch). Each of the four smells is a mixture over all six, by dice, Bob by Bob, all equally strong. So the good and the bad smell at home look alike to him, and the smells of the other place wake the same receptors as those of home: learning there can spoil what he knows.
 The same 24 old Bobs, rooms, foods and dice as in look 36.
-GUESSES (26 Dec, 20:46, before the first life in this world)
+GUESSES (26 Dec, 20:43, before the first life in this world)
   Balance at home after 6,000 steps: 45 (look 36: 80). After 6,000 steps in the other place: 15 (61). The twin who stayed: 55 (83). Clearly above 0 when he comes home: 65%.
   He still eats clearly more by his nose than with the ghost nose (90%)."""
 import os

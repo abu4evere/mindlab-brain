@@ -177,6 +177,14 @@ Every piece exists already. Closest, and how much was read:
 - **A new sensor makes a robot forget:** arXiv 2606.30988 (2026). **One policy, inner motivation, protected weights:** arXiv 2411.16532. [search summaries]
 - **Still to search:** one policy for many bodies (morphology-agnostic / cross-embodiment control); small brains (minimal cognition, artificial life).
 
+## 11. The worm step, and the ladder worm, insect, mouse, human (26 Dec 2026)
+- **The ladder itself is known:** Zador et al. 2023, *Catalyzing next-generation artificial intelligence through NeuroAI* (Nature Communications; arXiv 2210.08340) [the passages on species read in the arXiv PDF]. An "embodied Turing test" for each animal, a row of harder and harder ones "including worms, flies, fish, rodents and primates", and the belief that after one species is truly reproduced the step to others, even humans, may be straightforward. A proposal, no result. The creator came to the same thought by himself (26 Dec: "if we achieve at least worm level brain it could mean its our base brain").
+- **Worms copied cell by cell:** OpenWorm; BAAIWorm / MetaWorm (Nature Computational Science, Dec 2024): brain, body and surroundings of *C. elegans* in a closed loop, goes to food smells [search summary]. The other road: they copy the real wiring; whether that worm learns in its life was not checked.
+- **Learning in a worm model:** *Understanding plasticity of chemotaxis in C. elegans, a computational model of associative learning* (2012, conference abstract, PMC3403374) [search summary].
+- **A body need, food and poison:** Yoshida 2018, *Homeostatic Agent for General Environment* (10.1515/jagi-2017-0001): agents that learn to eat food and leave poison to keep their inner values steady [search summary]. So "learns what is bad from its need alone" is not new.
+- **Real worms** (PubMed, abstracts): learn to leave the smell of food that made them sick (Zhang, Lu & Bargmann 2005, 10.1038/nature04216); after pairing with food their liking of a smell rises by about 0.6 on a scale from -1 to 1, one lesson lasts about 2 hours, spaced lessons up to 40 (Kauffman et al. 2011, 10.3791/2490); what a newly hatched worm learns stays, what a grown one learns fades (Jin, Pokala & Bargmann 2016, 10.1016/j.cell.2016.01.007).
+- Two searches (26 Dec) found no paper with all of our worm exam in one agent in one life (smell only, bad smell, kept after living elsewhere). "Not found" is not "new".
+
 ## First reading order (Claude's suggestion)
 1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
 (emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).
