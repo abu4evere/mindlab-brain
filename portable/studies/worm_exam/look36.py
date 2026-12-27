@@ -8,7 +8,7 @@
   ghost     home 6,000 steps, but the smells belong to invisible foods that feed nobody
   random    random moves, home 6,000 steps
 Balance = 100 x (good first bites - bad first bites) / rooms: 100 always the good one, 0 = chance.
-GUESSES (26 Dec, 20:33, before the first life of any Bob in this world)
+GUESSES (26 Dec, 20:27, written before any Bob lived in this world; then one practice Bob, 1900, was tried for 1,500 steps to see that it runs: his first ten bites were good ones)
   He eats by his nose: in his last 2,000 steps at home clearly more good bites than random and than ghost (85%); hunger 25, ghost 38, random 41.
   Balance at home after 6,000 steps: 45 (it was 62 with walls to see); in the other place after 6,000 steps there: 45.
   Home after 6,000 steps in the other place: 22, about half; clearly above 0 (80%). The twin who stayed: 52. The stranger: 0."""
