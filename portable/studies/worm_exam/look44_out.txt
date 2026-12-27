@@ -1,0 +1,9 @@
+Snake: apples a life, after school        now 6.1 [4.1, 8.5]          white 3.1 [2.2, 4.3]          random    0.4  white - now -3.0 [-5.4, -0.9]       HARM
+Snake: steps a life, after school         now 204.4 [170.9, 239.4]    white 157.1 [134.1, 181.5]    random   22.1  white - now -47.3 [-85.2, -9.2]     HARM
+Button World: hunger (100 = starving)     now 10.6 [9.6, 11.8]        white 12.8 [11.7, 14.1]       random    4.0  white - now 2.2 [0.4, 4.0]          HARM
+Snake: apples a life, after Button World  now 3.0 [2.2, 3.9]          white 1.9 [1.6, 2.3]          random    0.4  white - now -1.1 [-2.0, -0.3]       HARM
+Snake: steps a life, after Button World   now 133.3 [99.3, 171.3]     white 94.1 [76.1, 113.2]      random   19.6  white - now -39.2 [-86.0, 4.0]      not clear
+Eyes, newborn                             now -0.4 [-9.5, 8.5]        white -0.4 [-9.5, 8.5]                       white - now 0.0 [0.0, 0.0]          -
+Eyes, house A                             now 81.6 [77.6, 85.4]       white 75.2 [68.8, 81.5]                      white - now -6.4 [-12.0, -0.6]      HARM
+Eyes, house A, after B                    now 25.8 [7.7, 43.6]        white 19.8 [3.6, 34.7]                       white - now -6.0 [-16.8, 3.9]       not clear
+Eyes, house B                             now 60.7 [50.2, 70.9]       white 51.2 [42.6, 60.0]                      white - now -9.5 [-20.3, 1.6]       not clear

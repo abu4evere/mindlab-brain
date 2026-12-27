@@ -90,5 +90,20 @@ Both parts would be wiring that we write; what is in them is his. Danger to look
 - **Nothing is given.** Good bites in 1,000 steps: 60 by his nose, 20 with a nose that smells foods that are not there (difference 41 [35, 46]).
 - What WE wrote: a part that takes apart what always moves together. What HE learned: which smell is good.
 
-## Still open for "white"
-Does it do harm in Button World, in Snake and with eyes? New Bobs. Only then the question whether it goes into the main Bob (needs the creator's yes).
+## Look 44: does "white" do harm in the worlds he already knows? Yes. (`look44.py`; the same 24 old Bobs, words and guesses before the first life)
+| | now | with "white" | difference | |
+|---|---|---|---|---|
+| Snake, apples a life after school | 6.1 | 3.1 | -3.0 [-5.4, -0.9] | HARM |
+| Snake, steps a life after school | 204 | 157 | -47 [-85, -9] | HARM |
+| Button World, hunger (100 = starving; random moves 4.0) | 10.6 | 12.8 | +2.2 [0.4, 4.0] | HARM |
+| Snake, apples a life after Button World | 3.0 | 1.9 | -1.1 [-2.0, -0.3] | HARM |
+| Snake, steps a life after Button World | 133 | 94 | -39 [-86, 4] | not clear |
+| eyes, house A | 82 | 75 | -6 [-12, -1] | HARM |
+| eyes, house A after living in B | 26 | 20 | -6 [-17, 4] | not clear |
+| eyes, house B | 61 | 51 | -10 [-20, 2] | not clear |
+
+- **"White" as it is does not go into the main Bob.** My guesses were too hopeful (Snake +0.5, eyes +10; any harm at all 35%).
+- What we think, not tested: his nose gives him twelve numbers that all say nearly the same, so taking them apart helps. His eyes give him numbers that each mean something already ("an apple, three steps ahead"). Taking those apart mixes them and makes rare, small things loud.
+- It would be a coin to say "use it for noses only": then WE would know what a nose is. He would have to find out himself where it helps.
+
+## Look 45 (begun): both, side by side, and he learns which to use. `look45.py`
