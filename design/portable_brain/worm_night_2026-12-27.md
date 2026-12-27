@@ -439,3 +439,20 @@ A fresh helper had only the exam page and the raw files, no script of the rules 
 3. **The Bob whose hunger lies did not "learn nothing".** He learns strong likes in a direction thrown by dice (from -90 up); only the average is 0. So: *without true hunger he does not find out what is good.* My sentence to the creator ("knows nothing") was not exact.
 4. **Forgetting is real.** He is clearly below his twin (5.4 points [1.4, 9.7]); 17 of 96 keep less than 75% of what their own twin knows, and three fell hard (5124: 88 to -5; 5082: 55 to -8; 5117: 85 to 23). The 93% is an average and is told with these.
 5. Rule 4 has no comparison on the page. There is one in the files: the twin who never saw the other place scores 0 there (-0.4 [-4.3, 3.4]), he 77. So he learned it by living there.
+
+### Harm and the told parts (read 08:46; `exam_harm_out.txt`, `exam_told_out.txt`)
+| 144 old Bobs (4120-4263) | soft big long | main Bob | by the limits written before |
+|---|---|---|---|
+| **Snake, apples after school** | **2.8** | **4.4** | **harm: 36% fewer [18%, 49%]** |
+| Snake, apples after Button World | 2.4 | 2.7 | no harm (89% [75, 107]) |
+| **Button World, hunger** | **11.7** | **10.2** | **clearly worse, +1.6 [+0.9, +2.2]; "no harm" (under 2) not shown** |
+| eyes, house A / house B | 81 / 65 | 79 / 61 | no harm |
+
+So he is the worm-exam Bob, **not a better Bob for everything, and not the main Bob.** The main Bob is unchanged; that is the creator's choice (my advice: not yet).
+
+**Told (96 new Bobs):**
+- When he comes home he is hardly hungrier than before he left (first 200 steps 13, before 10).
+- The good smell turns bad: at first he goes on eating it and suffers (hunger 55, 54 bad bites of 1,000 steps); after 6,000 steps he has turned round (from -78 to +54), but not as good as the first time (83).
+- With easy smells he does about the same (84 / 77 / 79): the mixing of smells is no longer what holds him back.
+- Turned-around worlds: 14 of 20 alone, the others 61 of 76.
+- Over all 384 Bobs of the three rounds as many manage it alone in turned-around worlds as elsewhere (69% and 72%), but the hard falls at home (below 25 after living elsewhere) are more often there: 8 of 71 against 7 of 313. Seen afterwards, so a hint only; I was wrong once tonight with a story about these worlds.
