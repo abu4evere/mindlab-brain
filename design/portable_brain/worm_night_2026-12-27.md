@@ -264,7 +264,7 @@ Home before he leaves / home after living elsewhere / the other place / alone (3
 **Order:** rules first, harm after.
 **Guesses:** good bites 65 (random moves about 20); home 82, after 66, kept 81%, other place 76, alone 69% (bar 67%). So I expect 1 to 4 to hold and give rule 5 seven chances in ten.
 
-## Result of the one check (read 04:45, harm 05:13; `check_out.txt`): 4 of 5, so NO new Bob
+## Result of the one check (rules ready 04:43, read 05:13; `check_out.txt`): 4 of 5, so NO new Bob
 | rule | soft big, 144 old Bobs | bar | |
 |---|---|---|---|
 | 1 finds food by smell | 71 good bites of 1,000 steps; random moves 28, ghost nose 21 | clearly more | holds |
@@ -281,10 +281,38 @@ My guess was good (82 / 66 / 81% / 76 / 69%); the seven chances in ten did not c
 
 **A wrong story of mine.** After 24 Bobs I wrote (and told the creator and the council) that what is left of the forgetting sits mostly in the turned-around worlds. With 144 Bobs that is not so: of the 23 turned-around ones 65% manage it alone, exactly as many as of all. It was chance in 5 Bobs. Looking at the 144 afterwards (hints only): 30 of the 51 who fail have 25 to 29 rooms right when they come home, so they miss narrowly; and of those who were away 8,000 or 9,000 steps 51% manage it, of the others 71%. The line about turned-around worlds stays in "told", as it decides nothing.
 
-## Look 57: the narrow misses (written 05:16, before the lives, except two practice lives of part 1 to see that the script runs)
+## Look 57: the narrow misses (written 05:15, before the lives, except two practice lives of part 1 to see that the script runs)
 The 144 Bobs of the check are spent as a check. They serve now to repair on; their old lives are the "as he is" beside every try, Bob by Bob, which shows small differences better than 24 did.
 1. **Is it wobble?** (`steady.py`) He never stops learning, so the last few lessons push what he knows to and fro. Beside the same lives runs a slow copy: the average of his wires over his last 300, 1,000 or 3,000 steps, of his know-how alone or of everything. Only at the exam it is put in. If it helps at home before AND after and does no harm in the other place, he could always act with the slow copy. Known: averaging weights (Polyak & Juditsky 1992; "mean teacher"), slow and fast synapses in brain models.
 2. **More room in his know-how** ("soft big wide"): 64 cells instead of 32 in predictor, need head and scorer. More room, less overlap.
 3. **Nothing from home thrown out** ("soft big long", already tried on 48: after +3 [-3, +9]): he keeps 20,000 moments, not 5,000. The long absences are the ones that fail.
 **Guesses** (after living elsewhere, against as he is / alone against 65%): slow copy of the know-how, 300 steps +2 / 68%, 1,000 steps +3 / 69%, 3,000 steps +4 but the other place clearly worse; of everything about the same; wide +3 / 69%; long +3 / 68%.
 **What may follow:** at most one or two of these together become the next Bob. He then needs a check of his own on 144 OTHER old Bobs (4448-4591, never in a world of smells), same five rules, same bars. It is then the second check of the night, and that will be said.
+
+### Result of look 57 (read 05:48; `look57_steady_out.txt`, `look57_out.txt`): it is the wobble
+The same 144 lives, move for move; only at the exam the slow copy sits in for him. In brackets: minus as he is.
+| | home before | home after | other place | alone |
+|---|---|---|---|---|
+| as he is | 81 | 68 | 78 | 65% |
+| know-how, average of 300 steps | 86 (+4.8 [+2.7, +7.0]) | 73 (+4.9 [+2.5, +7.2]) | 82 (+4.7 [+2.7, +6.8]) | 77% (+13 [+5, +20]) |
+| know-how, 1,000 steps | 87 (+5.6) | 74 (+5.7) | 82 (+4.3) | 79% (+15 [+8, +22]) |
+| know-how, 3,000 steps | 80 (-0.6) | 79 (+10.4) | **62 (-15.6)** | 82% |
+| everything, 300 steps | 86 (+4.7) | 73 (+5.2) | 83 (+5.3) | 79% (+14 [+7, +21]) |
+| **everything, 1,000 steps** | **87 (+5.8 [+3.7, +8.0])** | **75 (+6.9 [+4.4, +9.4])** | **82 (+4.0 [+1.6, +6.6])** | **85% (+20 [+13, +28])** |
+| everything, 3,000 steps | 82 (+1.0) | 78 (+9.6) | **57 (-20.2)** | 84% |
+
+He knows more than he shows: the last few lessons push him off what he has learned. The average over about 1,000 steps is better in all three places. Over 3,000 steps he still lives in the old place, as guessed; so the length is a trade.
+More room in his know-how: +1.3 [-2.8, +5.6] after, alone 72%, a few fewer good bites. Longer memory: +2.2 [-1.2, +5.7], alone 72%. Neither is shown to help. My guesses: right in direction for the slow copy, but too low (I said +3 and 69%).
+**This was an exam put on from outside, not yet a Bob:** he lived all his life with the quick wires.
+
+## Look 58: a Bob who always acts with the slow copy (written 05:50, before the first of these lives; one practice Bob, 1901, was used to see that it runs)
+Built into `brain.py` (`steady`, `whole`). The quick wires learn as before. All his choosing, in life and in exams alike, is done with the slow copy, an average over about his last 1,000 steps (while he is younger, over all he has lived). It is blind to food, hunger, place and time of exam. Checked: with an average over one step he is soft big, move for move.
+| arm | what is slow |
+|---|---|
+| soft big know | his know-how (predictor, need head, scorer) |
+| soft big steady | also his senses part; it is the slow copy he always had for his curiosity, now with 1,000 steps instead of 200 |
+
+Only 1,000 steps is tried, no other number. The same 144 old Bobs (4120-4263), worm lives.
+**Guesses** (home / after / other / alone): know 84 / 72 / 79 / 75%; steady 84 / 73 / 79 / 78%. In life he may lose something: he learns later that a place has changed, and he tries fewer things by accident.
+**What follows, fixed now:** the arm with more Bobs who manage it alone; if they are less than 5 points apart, "know", because it changes less. It is taken only if it is over 67% here and not clearly worse than soft big on any line of the nose. Then the second check of the night: 144 other old Bobs (4448-4591), the same five rules and bars; all must hold.
+It fits what the creator said on 25 Dec: "One bad outcome is evidence, not proof."

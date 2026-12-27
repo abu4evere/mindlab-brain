@@ -15,6 +15,7 @@
   step=x                           the step with which his senses part learns, times x
   every=k                          besides, his senses part relives every k steps (the stretches named by dream and run)
   parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far; "used soft": Used, as loud as before; "middle": only the middle is taken away; "soft, own middle": soft, but the middle stays; "even k": as soft, but a direction counts as at least k x the mean loudness, so what is very quiet stays quiet
+  steady=t, whole=True/False       he acts with a slow copy of what he knows: the average of his know-how (predictor, need head, scorer) over about his last t steps (as long as he is younger, over all he has lived). Learning goes on in the quick one as before. whole: his senses part too, then his old slow copy (which his curiosity uses to know a situation again) is the one with t
 The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
 import ctypes as C
 import sys
@@ -76,10 +77,19 @@ def lib():
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, relived=None, memory=None, old=None, cfg=None):
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, relived=None, memory=None, old=None, cfg=None, steady=0, whole=False):
         cfg = cfg or (replace(Config(), d_in=size[0], d_z=size[1]) if size else Config())
         cfg = replace(cfg, replay_batch=relived or cfg.replay_batch, replay_size=memory or cfg.replay_size, replay_old_share=old or cfg.replay_old_share)
+        if whole:
+            cfg = replace(cfg, slow_rate=0.0)                               # the slow copy is moved here, see learn
         super().__init__(cfg, np.random.default_rng(seed))
+        self.know, self.mean = {}, {}
+        self.steady, self.whole, self.quick, self.slow, self.age = steady, whole, {}, {}, {}
+        if steady:
+            self.plan_fn = self.calm_plan
+            if whole:
+                e = self.encoder
+                self.quick["core"], self.slow["core"], self.age["core"] = [e.gru.params[k] for k in e.slow["gru"]], [e.slow["gru"][k] for k in e.slow["gru"]], 0
         self.front, self.kind, self.parts, self.floor, self.ways, self.seed = FRONTS[front], front, parts, floor, {}, seed
         if dream:
             lib().pb_dream(self._c, dream, run, seed)
@@ -104,7 +114,34 @@ class Bob(engine.FastAgent):
                 b.slow_inp["W"][:n, k // 2:] = 0
             lib().pb_front(self._c, self._cbody[i], self.front, engine._p(a.felt), engine._p(a.T), engine._table(a.wires), engine._p(a.slow))
             self.ways[i] = a
+        if self.steady and i not in self.know:
+            b = self._bundles[i]
+            own = [m.params[n] for o in (b.model.opt, b.head.opt, b.value.opt) for m in o.modules for n in m.params] + ([b.adapter.act_emb] if self.whole else [])
+            self.know[i], self.mean[i] = own, [x.copy() for x in own]
+            self.quick[i], self.slow[i], self.age[i] = list(own), list(self.mean[i]), 0
+            if self.whole:
+                self.quick[i] += [b.adapter.inp.params[k] for k in b.adapter.slow_inp]
+                self.slow[i] += [b.adapter.slow_inp[k] for k in b.adapter.slow_inp]
         return i
+
+    def calm_plan(self, z, n_actions, act_emb, model, value, needs, lp_bonus, cfg, rng):
+        now, mean = self.know[self._attached_id], self.mean[self._attached_id]
+        own = [x.copy() for x in now]
+        for x, m in zip(now, mean):
+            x[...] = m
+        try:
+            return self.fast_plan(self._hsn.copy() if self.whole else z, n_actions, act_emb, model, value, needs, lp_bonus, cfg, rng)
+        finally:
+            for x, m in zip(now, own):
+                x[...] = m
+
+    def learn(self, obs_before, a, obs_after):
+        super().learn(obs_before, a, obs_after)
+        for i in self.quick:
+            self.age[i] += 1
+            f = max(1 / self.steady, 1 / self.age[i])
+            for m, x in zip(self.slow[i], self.quick[i]):
+                m += f * (x - m)
 
     def act(self, obs):
         assert self.h.shape == self.h_slow.shape == (self.cfg.d_z,), 'a head of another size'
