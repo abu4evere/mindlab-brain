@@ -167,7 +167,7 @@ First worm and twin for all; Snake and eyes afterwards for the two that know mos
 - **Soft big is the first Bob who would reach every bar of rules 2 to 5 on these 24:** 82, 88%, 79, and 16 of 24 alone. The plainest of all: one way in, taken apart, as loud as before, and 36 numbers behind it. The lines of their own were not needed.
 - **Look 49: home is not only out of practice.** Reliving his own memories, as many as in 12,000 steps, brings nothing back (50, 46, 50). And a senses part that relives does not help either (57%). So more practice is not the main cure.
 - **What the arms say together about forgetting.** Kept, against his twin: plain 49, only partly apart 42 to 54 (even 1, even 3), side by side with the plain senses 62 to 69, all the way apart 72 (in), 75 (soft), 88 (soft big). **The further apart his smells are, the more he keeps.** A reason that fits: if two smells share most of what they say, what he learns about one in the other place is written over the other one from home. This is an idea after the fact, from 24 Bobs, not a result. (Known in the field: overlap causes forgetting, French 1999.)
-- Guessed for soft big: 57 after; it was 70. For the others I was within 13.
+- Guessed for soft big: 57 after; it was 70. For the others I was within 14. (Not looked at yet for him: whether he is clearly above a Bob who never lived at home, and above random moves Bob by Bob.)
 
 ## Look 54: does soft big do harm, and does anything more help? (written 02:40, before the first of these lives)
 | arm | parts |
@@ -178,3 +178,18 @@ First worm and twin for all; Snake and eyes afterwards for the two that know mos
 | soft bigger (48 numbers) | all |
 **Guesses.** Snake apples after school (now 4.8): soft big 3.0, clearly less 45%; soft big calm 3.0; soft big 32 3.3; soft bigger 3.5; olb 32 3.8; olb calm 3.4. Home after living elsewhere: soft big calm 71, soft big 32 72, soft bigger 70. Eyes: no clear harm for any (90% each).
 **Then I choose ONE Bob.** The order of reasons: (1) every bar of rules 2 to 5 reached on these 24, (2) least harm in Snake, Button World and with eyes, (3) the plainest. The council is asked, then the one check on 144 other old Bobs.
+
+## A mistake of mine, found at 03:16, put right at 03:21
+Look 54 stopped: in 4 of 144 lives with eyes his numbers were no numbers any more. The same life lived twice did not come out the same. The cause: before every exam room in Snake and with eyes (`look44.py`) he gets an empty head, and that empty head was always one for the main Bob, 24 numbers. A Bob with 36 or 48 numbers read the missing ones from whatever lay in the computer's memory.
+- **Wrong, not to be used:** Snake and eyes of every Bob with a bigger brain: own lines big and big in look 52 (also my sentences "no clear harm anywhere" and "with eyes even better in house B" about own lines big) and the first Snake and eyes lives of look 54. Those 380 files are put aside (`_wrong_empty_head`), all of them are lived again.
+- **Not touched by it:** everything about the nose (that exam takes the empty head from the Bob himself), everything with 24 numbers, and how he lived and learned (only the exam rooms were wrong).
+- Put right in one line; the engine now refuses a head of another size. Checked: the saved lives of the main Bob come out the same, exam by exam; lives of big and soft big come out the same twice.
+
+### Look 54, the nose part (03:21)
+| | now | soft big | soft big calm | soft big 32 | soft bigger |
+|---|---|---|---|---|---|
+| nose: home / after / other place | 55 / 28 / 42 | 82 / 70 / 79 | 81 / 62 / 74 | 80 / 65 / 73 | 77 / 59 / 81 |
+| kept, against his twin | 49% | 88% | 80% | 79% | 73% |
+| alone, 30 of 40 before and after | 17% | 67% | 54% | 75% | 54% |
+
+Nothing helps on top of soft big. The four are the same within luck; together they say what to expect of him on new Bobs: home 80, after 64, kept 80%, alone 62%. **So rule 5 (two of three alone) would be a toss-up, more likely missed than reached.** Snake and eyes for the six bigger brains are lived again now; olb 32 and olb calm are left out (own lines know less of home than soft big and are not plainer).

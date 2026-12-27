@@ -106,6 +106,7 @@ class Bob(engine.FastAgent):
         return i
 
     def act(self, obs):
+        assert self.h.shape == self.h_slow.shape == (self.cfg.d_z,), 'a head of another size'
         if self.front and self.learning:
             self.ways[self._attached_id].feel(np.asarray(obs.senses, float))
         return super().act(obs)

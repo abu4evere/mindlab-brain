@@ -78,7 +78,7 @@ class Bob:
             return [r() for r in rooms]
         ag = self.ag
         own = {q: copy.deepcopy(getattr(ag, q)) for q in L.STATE}, copy.deepcopy(ag.rng.bit_generator.state)
-        empty, ag.learning, out = FastAgent(Config(), np.random.default_rng(0)), False, []
+        empty, ag.learning, out = FastAgent(ag.cfg, np.random.default_rng(0)), False, []  # ag.cfg since 27 Dec 2026: before, a Bob with a bigger brain got the empty head of a small one
         for k, r in enumerate(rooms):
             for q in L.STATE:
                 setattr(ag, q, copy.deepcopy(getattr(empty, q)))
