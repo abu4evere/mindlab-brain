@@ -401,3 +401,20 @@ Long 32 needed more than 104 alone and nothing clearly worse: he misses both. Lo
 **Rules 1 to 5 by `rules.py` as it stands in history, same bars**, nothing given, turned-around worlds count. Hunger and starving at home are told beside it.
 **What follows:** all five hold: the exam is locked and 96 new Bobs (5056-5151) sit it once; the text says that this was the second check of the night, after about 36 kinds of Bob tried on old Bobs. Any rule fails, a near miss too: no new Bob, and **no third check this night**; the untouched old Bobs would run out, and checking until one passes is no check.
 **Guesses:** home 82, after 69, kept 84%, other place 76, alone 69% (bar 96 of 144 = 67%). Rules 1 to 4 hold; rule 5 two chances in three.
+
+## Result of the second check (read 07:43; `check2_rules_out.txt`): ALL FIVE hold
+| rule | soft big long, 144 other old Bobs (4448-4591) | bar |
+|---|---|---|
+| 1 finds food by smell | 73 good bites of 1,000 steps; random moves 29, ghost nose 23 | clearly more |
+| 2 knows the bad smell | 81 [79, 84] | 60 |
+| 3 still knows it | 73 [70, 77], twin 82: **89% [84, 93]**; 72 more than one who never lived at home | 75% |
+| 4 the other place | 75 [72, 78] | 45 |
+| 5 alone | **106 of 144 = 74% [66, 81]** | 96 of 144 |
+
+Nothing is given: newborn 0, only nose 0, lying hunger -5, stranger 1, all with zero inside the interval. Beside it: hunger at home 9.7, starved 0.1 of 1,000 steps; turned-around worlds 20 of 28 alone. My guess (82 / 69 / 84% / 76 / 69%) was a little low.
+Before the lock `secret.py` and `told.py` were tried on two of these old Bobs with cards I made up: both run, and the exam life in `told.py` is the saved life.
+
+## The exam, rules 1 to 5 (written 07:47, before the first new Bob is born)
+As written before: the exam is locked (`worm_exam_v3.md`, tag `worm-exam-v3-locked`), and 96 new Bobs, 5056-5151, live it once.
+**Guesses:** home 81, after 71, kept 87%, other place 75, alone 71% (bar 64 of 96). All five hold: 8 chances in 10; rule 5 is again the one that can miss.
+**After it:** a second count by somebody who has seen neither my scripts of the rules nor the result; the told parts; then harm (Snake, Button World, eyes) on 4120-4263 against the main Bob.
