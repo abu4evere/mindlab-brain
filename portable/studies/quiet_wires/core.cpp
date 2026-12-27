@@ -110,7 +110,7 @@ struct Core {
     std::vector<Entry> pool; std::vector<int> freel, recent; size_t head = 0; std::vector<int> heap; long long seq = 0;   // recent: queue from `head`
     std::vector<int> relM, relV;                                                                               // only counted, never read: how often moment `seq` was relived by the model, by Value
     std::vector<int> where, picked; int even = 0; long long turn = 0; bool fresh = false;                                                  // where: moment `seq` -> its place in the store; the two ways of reliving
-    int dream = 0, run = 1; uint64_t dice = 1; int dreamt = 0;                                                  // the senses part relives too
+    int dream = 0, run = 1; double dw = 1, calm = 0, sl = 1; int every = 0; long long tick = 0; uint64_t dice = 1; int dreamt = 0;                                                  // the senses part relives too
     Vec z, za; int pb = 0;                                                                                     // kept from learn1 to learn2
     size_t nrec() const { return recent.size() - head; }
     bool less(int a, int b) const { const Entry &x = pool[a], &y = pool[b]; return x.pri < y.pri || (x.pri == y.pri && x.seq < y.seq); }
@@ -157,12 +157,12 @@ static double dreams(Core &c, std::vector<char> &met) {                         
         for (int j = 0; j < c.run; j++) { Vec d2(b.N); for (int q = 0; q < b.N; q++) d2[q] = e->needs2[q] - e->needs[q]; w.push_back({e->s2, d2, e->a}); steps++;
             const long long nx = e->seq + 1; if (nx >= (long long)c.where.size()) break; const Entry &f = c.pool[c.where[nx]]; if (f.seq != nx || f.body != body || f.prev < 0 || f.s != e->s2) break; e = &f; }
         all.push_back({w, h0, body}); met[body] = 1; }
-    double loss = 0; for (auto &x : all) loss += window_grads(c, *c.bodies[x.body], x.w, x.h, (double)(x.w.size() - 1) / steps); c.dreamt += steps; return loss;
+    double loss = 0; for (auto &x : all) loss += window_grads(c, *c.bodies[x.body], x.w, x.h, c.dw * (double)(x.w.size() - 1) / steps); c.dreamt += steps; return loss;
 }
 static double learn_window(Core &c, Body &b, int body) {                                                      // Encoder._learn_window
     for (P *p : c.gps) p->zero(); for (Body *q : c.bodies) for (P *p : q->ps) p->zero(); std::vector<char> met(c.bodies.size(), 0); met[body] = 1;
     const double loss = window_grads(c, b, c.win, c.h0, 1.0); if (c.dream) dreams(c, met);
-    adam(c.gps, c.gstep, c.lr); for (size_t q = 0; q < c.bodies.size(); q++) if (met[q]) adam(c.bodies[q]->ps, c.bodies[q]->step, c.lr); c.win.clear(); return loss;
+    const double f = c.sl * (c.calm > 0 ? std::max(0.05, 1 / (1 + c.gstep * 16 / c.calm)) : 1.0); adam(c.gps, c.gstep, f * c.lr); for (size_t q = 0; q < c.bodies.size(); q++) if (met[q]) adam(c.bodies[q]->ps, c.bodies[q]->step, f * c.lr); c.win.clear(); return loss;
 }
 static double model_learn(Core &c, Body &b, const double *z, int a, const double *zt, const double *dt) {      // ActionModel.learn
     Fac &m = *b.model; const int Z = c.Z, N = b.N, F = m.F, S = Z + c.Ad; double zn[256], dn[64], s[64]; for (P *p : m.ps) p->zero(); for (P *p : b.hp) p->zero();
@@ -194,6 +194,7 @@ API void pb_ways(Core *c, int even, int fresh) { c->even = even; c->fresh = fres
 API void pb_front(Core *c, int body, int kind, const double *m, const double *T, double **x, double *slow) { Body &b = *c->bodies[body]; b.front = kind; b.fm = m; b.fT = T; if (kind == 2) { b.xW = mk(x, 1, 0, b.S * c->I); b.slowX = slow; b.ps.push_back(&b.xW); } }
 API void pb_dream(Core *c, int n, int run, int seed) { c->dream = n; c->run = run; c->dice = 0x9E3779B97F4A7C15ull * (uint64_t)(seed + 1); }
 API int pb_dreamt(Core *c) { return c->dreamt; }
+API void pb_grown(Core *c, double dw, double calm, double sl, int every) { c->dw = dw; c->calm = calm; c->sl = sl; c->every = every; }
 API void pb_clear_window(Core *c) { c->win.clear(); }
 API double pb_act(Core *c, int body, int train, int prev, const double *s, const double *d, const double *h, const double *hs, double *hn, double *hsn) {   // Encoder.step, code_slow
     Flush fz;
@@ -261,6 +262,8 @@ API void pb_learn3(Core *c, int n, const uint8_t *old, const double *u, const in
         if (c->fresh && e.seq + 1 < (long long)c->where.size()) { Entry &n = c->pool[c->where[e.seq + 1]]; if (n.seq == e.seq + 1 && n.body == e.body) n.h = zt; } for (int j = 0; j < b.N; j++) dn[j] = e.needs2[j] - e.needs[j]; peek(*c, b, e.s2.data(), e.a, dn.data(), zt.data(), z1.data()); return b; };
     for (int i = 0; i < n; i++) { const Entry &e = c->pool[pick[i]]; c->relM[e.seq]++; Body &b = enc(e); model_learn(*c, b, zt.data(), e.a, z1.data(), dn.data()); }
     for (int i = 0; i < n; i++) { const Entry &e = c->pool[c->whole((size_t)uni[i])]; c->relV[e.seq]++; Body &B = enc(e); const int N = B.N; td(*c, B, zt.data(), c->scale * (dot(e.needs.data(), e.needs.data(), N) - dot(e.needs2.data(), e.needs2.data(), N)), z1.data(), e.term); }
+    if (c->every && ++c->tick % c->every == 0) { for (P *p : c->gps) p->zero(); for (Body *q : c->bodies) for (P *p : q->ps) p->zero(); std::vector<char> met(c->bodies.size(), 0); dreams(*c, met);
+        adam(c->gps, c->gstep, c->sl * c->lr); for (size_t q = 0; q < c->bodies.size(); q++) if (met[q]) adam(c->bodies[q]->ps, c->bodies[q]->step, c->sl * c->lr); }
     Body &b = *c->bodies[c->pb]; const double k = c->slow, q = 1.0 - k; for (int i = 0; i < b.inpW.n; i++) b.slowW[i] = q * b.slowW[i] + k * b.inpW.p[i]; for (int i = 0; i < b.inpb.n; i++) b.slowb[i] = q * b.slowb[i] + k * b.inpb.p[i]; if (b.front == 2) for (int i = 0; i < b.xW.n; i++) b.slowX[i] = q * b.slowX[i] + k * b.xW.p[i];
     for (int g = 0; g < 9; g++) for (int i = 0; i < c->g[g].n; i++) c->gs[g][i] = q * c->gs[g][i] + k * c->gp[g][i];
 }

@@ -4,6 +4,10 @@ New, all switched off unless asked for (pb_front, pb_dream):
   front 1  his senses are taken apart on the way in (m, T: worked out in brain.py from what he feels); what he guesses and what he stores are the plain senses
   front 2  the plain way in stays; beside it wires from the taken-apart senses, which start at 0
   dream n  when his senses part learns (every 16 steps), it also relives: n stretches of his stored moments, each up to `run` steps long as far as the moments that follow are still there; they count together as much as the 16 new steps
+  weight   how much the relived stretches count against the new steps (1 = as much)
+  calm t   his senses part learns with step 1 / (1 + steps lived / t), never under a twentieth; 0 = always the same step
+  sl       the step of his senses part, times this
+  every k  besides, his senses part relives (and learns only from that) every k steps
   python build_core.py"""
 import sys
 from pathlib import Path
@@ -12,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
 from portable.fast import build  # noqa: E402
 
-LIB = HERE.parents[1] / "output" / "quiet_wires_engine" / build.LIB.name
+LIB = HERE.parents[1] / "output" / "quiet_wires_engine" / ("v3_" + build.LIB.name)
 S = (HERE.parents[1] / "fast" / "core.cpp").read_text(encoding="utf-8")
 
 
@@ -24,7 +28,7 @@ def put(old, new, n=1):
 
 put("struct Tape { Vec x, h, r, z, n; };", "struct Tape { Vec x, h, r, z, n, in, u; };")
 put("    Fac *model = nullptr; Net *value = nullptr; Fac act; Net blind;", "    int front = 0; const double *fm = nullptr, *fT = nullptr; P xW; double *slowX = nullptr;                    // the way in: 0 plain, 1 taken apart, 2 both\n    Fac *model = nullptr; Net *value = nullptr; Fac act; Net blind;")
-put("    Vec z, za; int pb = 0; ", "    int dream = 0, run = 1; uint64_t dice = 1; int dreamt = 0;                                                  // the senses part relives too\n    Vec z, za; int pb = 0; ")
+put("    Vec z, za; int pb = 0; ", "    int dream = 0, run = 1; double dw = 1, calm = 0, sl = 1; int every = 0; long long tick = 0; uint64_t dice = 1; int dreamt = 0;                                                  // the senses part relives too\n    Vec z, za; int pb = 0; ")
 put("static void code(const Core &c, const Body &b, const double *W, const double *bb, double *const *w, const double *s, int prev, const double *d, const double *h, double *out, Tape *tp) {   // Encoder.peek / code_slow\n"
     "    double in[512], x[256]; std::copy(s, s + b.S, in); std::copy(d, d + b.N, in + b.S); vm(in, W, b.S + b.N, c.I, x); add(x, bb, c.I);",
     "static void apart(const Body &b, const double *s, double *u) {                                                // T (s - m), never louder than 4\n"
@@ -58,16 +62,21 @@ put("        std::copy(c.win[i].s.begin(), c.win[i].s.end(), in.begin()); std::c
     "        for (int j = 0; j < c.run; j++) { Vec d2(b.N); for (int q = 0; q < b.N; q++) d2[q] = e->needs2[q] - e->needs[q]; w.push_back({e->s2, d2, e->a}); steps++;\n"
     "            const long long nx = e->seq + 1; if (nx >= (long long)c.where.size()) break; const Entry &f = c.pool[c.where[nx]]; if (f.seq != nx || f.body != body || f.prev < 0 || f.s != e->s2) break; e = &f; }\n"
     "        all.push_back({w, h0, body}); met[body] = 1; }\n"
-    "    double loss = 0; for (auto &x : all) loss += window_grads(c, *c.bodies[x.body], x.w, x.h, (double)(x.w.size() - 1) / steps); c.dreamt += steps; return loss;\n}\n"
+    "    double loss = 0; for (auto &x : all) loss += window_grads(c, *c.bodies[x.body], x.w, x.h, c.dw * (double)(x.w.size() - 1) / steps); c.dreamt += steps; return loss;\n}\n"
     "static double learn_window(Core &c, Body &b, int body) {                                                      // Encoder._learn_window\n"
     "    for (P *p : c.gps) p->zero(); for (Body *q : c.bodies) for (P *p : q->ps) p->zero(); std::vector<char> met(c.bodies.size(), 0); met[body] = 1;\n"
     "    const double loss = window_grads(c, b, c.win, c.h0, 1.0); if (c.dream) dreams(c, met);\n"
-    "    adam(c.gps, c.gstep, c.lr); for (size_t q = 0; q < c.bodies.size(); q++) if (met[q]) adam(c.bodies[q]->ps, c.bodies[q]->step, c.lr); c.win.clear(); return loss;\n}")
+    "    const double f = c.sl * (c.calm > 0 ? std::max(0.05, 1 / (1 + c.gstep * 16 / c.calm)) : 1.0); adam(c.gps, c.gstep, f * c.lr); for (size_t q = 0; q < c.bodies.size(); q++) if (met[q]) adam(c.bodies[q]->ps, c.bodies[q]->step, f * c.lr); c.win.clear(); return loss;\n}")
 put("loss = learn_window(*c, b);", "loss = learn_window(*c, b, body);")
 put("for (int i = 0; i < b.inpb.n; i++) b.slowb[i] = q * b.slowb[i] + k * b.inpb.p[i];", "for (int i = 0; i < b.inpb.n; i++) b.slowb[i] = q * b.slowb[i] + k * b.inpb.p[i]; if (b.front == 2) for (int i = 0; i < b.xW.n; i++) b.slowX[i] = q * b.slowX[i] + k * b.xW.p[i];")
+put("    Body &b = *c->bodies[c->pb]; const double k = c->slow, q = 1.0 - k;",
+    "    if (c->every && ++c->tick % c->every == 0) { for (P *p : c->gps) p->zero(); for (Body *q : c->bodies) for (P *p : q->ps) p->zero(); std::vector<char> met(c->bodies.size(), 0); dreams(*c, met);\n"
+    "        adam(c->gps, c->gstep, c->sl * c->lr); for (size_t q = 0; q < c->bodies.size(); q++) if (met[q]) adam(c->bodies[q]->ps, c->bodies[q]->step, c->sl * c->lr); }\n"
+    "    Body &b = *c->bodies[c->pb]; const double k = c->slow, q = 1.0 - k;")
 put("API void pb_clear_window(Core *c)", "API void pb_front(Core *c, int body, int kind, const double *m, const double *T, double **x, double *slow) { Body &b = *c->bodies[body]; b.front = kind; b.fm = m; b.fT = T; if (kind == 2) { b.xW = mk(x, 1, 0, b.S * c->I); b.slowX = slow; b.ps.push_back(&b.xW); } }\n"
     "API void pb_dream(Core *c, int n, int run, int seed) { c->dream = n; c->run = run; c->dice = 0x9E3779B97F4A7C15ull * (uint64_t)(seed + 1); }\n"
     "API int pb_dreamt(Core *c) { return c->dreamt; }\n"
+    "API void pb_grown(Core *c, double dw, double calm, double sl, int every) { c->dw = dw; c->calm = calm; c->sl = sl; c->every = every; }\n"
     "API void pb_clear_window(Core *c)")
 
 if __name__ == "__main__":

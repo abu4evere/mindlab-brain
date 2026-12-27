@@ -13,7 +13,8 @@ All three: **go with changes; try the simple way first.** The creator's idea (fi
 - **The simple way ("quiet wires"):** his plain way in stays as it is. Beside it lie wires from the taken-apart senses, and they start at zero. He still guesses his plain next senses and stores plain senses. So whatever these wires come to say, he has learned himself.
 - Is "plain first" a hidden hint? ChatGPT, Gemini and DeepSeek: no; it is the same for every body and knows nothing. DeepSeek: it becomes one if we tune it on the worm exam.
 - **For the forgetting:** his senses part should relive too, on the plain stored moments (ChatGPT, Gemini). Not pinned to how a moment once felt: that would hold him to how he saw things as a baby (all three).
-- 45 for the other place is fair (ChatGPT, Gemini).
+- DeepSeek against the others on the forgetting: rather let his senses part learn slowly, or stop, after his early life.
+- 45 for the other place: fair (ChatGPT, Gemini); a round number without a reason, better taken from what the twin keeps (DeepSeek).
 
 ## How tonight goes, so that we do not fool ourselves
 1. **Look around** with 24 old Bobs (4400-4423, never in the worm's world before), all four worlds. Many things may be tried here, so whatever looks good here may be luck. Every arm that is tried stands in this file.
@@ -32,3 +33,34 @@ Folder: `portable/studies/quiet_wires/`. With all switches off the engine lives 
 | still, used in (Snake only, to find the reason) | "in", but it stops changing after 2,000 steps; "in", but every sense only against its own usual |
 
 **Guesses (00:10, before the first of these lives).** At home / after living elsewhere / other place: in 80 / 52 / 70; quiet 70 / 38 / 62; dream 47 / 34 / 32; quiet dream 70 / 48 / 60. Clear harm in at least one line of the other worlds: in 75%, quiet 35%, dream 25%, quiet dream 40%. In Snake "still" does as badly as "in" 65%, "used in" does harm 50%.
+
+### Result of look 48 (00:11 to 00:38; `look48_out.txt`)
+| 24 old Bobs | now | quiet | in | dream | quiet dream |
+|---|---|---|---|---|---|
+| nose: home, before he leaves | 55 | 50 | **81** + | 54 | 51 |
+| nose: home, after living elsewhere | 28 | 18 | **59** + | 23 | 26 |
+| nose: the other place | 42 | 39 | **68** + | 39 | 43 |
+| kept, against his twin | 49% | 32% | **72% [61, 82]** | 50% | 47% |
+| Snake, apples after school | 4.8 | 3.5 | 2.3 ! | 6.7 | 3.2 |
+| Button World, hunger | 10.3 | 10.1 | 14.3 ! | 10.1 | 10.8 |
+| eyes, house A / house B | 78 / 61 | 77 / 51 | 69 ! / 51 ! | 83 / 59 | 75 / 58 |
+
++ clearly better, ! clearly worse than now.
+- **The quiet wires do nothing for his nose.** The council and I were wrong (I guessed 70). They stayed quiet: about 0.02 after 3,000 steps.
+- **"In" does all that "white" did, and he keeps more** (72% of his twin; "white" 61%, other Bobs). So guessing and storing the plain senses is fine. The harm stays, so the harm sits in the way in.
+- **A senses part that relives does nothing by itself** in this dose.
+- **Snake, to find the reason:** "still" (stops changing after 2,000 steps) does harm in the same places, so it is not the changing. "Used in" (every sense only against its own usual) does harm as well (steps -46 [-87, -6], Button World +3.7 [2.0, 5.5]). So it is not the taking apart either.
+- **What is left: loudness.** Measured with random moves: his plain senses move by 0.2 each (nose 0.23, Snake 0.20, eyes 0.20, Button World 0.50). Taken apart, each moves by 1. That is 2 to 5 times louder. In Button World the six lamps have nothing in common, so there "taking apart" does hardly anything except make them louder, and it does harm.
+- **Why the quiet wires stay quiet:** his senses part learns in one small step every 16 steps, about 375 of them in 6,000 steps of life. So how he takes in the world is mostly the chance wiring he was born with. If the difference between two smells is not loud in it from the start, he hardly ever makes it loud himself.
+
+## Look 50: the same loudness as before; and a senses part that learns more (written 00:40, before the first of these lives)
+Two reasons, two repairs, the same 24 Bobs and four worlds:
+| arm | what it is | the reason |
+|---|---|---|
+| soft | senses taken apart, but all together exactly as loud as his plain senses are | if loudness does the harm, the harm goes; if hearing the difference is what helps, the help stays |
+| half | the same, but only half as far apart | something between plain and soft |
+| fast | plain senses; his senses part learns in steps four times as big | he makes the difference loud himself |
+| busy | plain senses; his senses part learns every 4 steps, from 16 stored moments | the same, with more practice and not bigger steps |
+| soft busy | both | |
+Nothing here knows a smell, a food or a world.
+**Guesses.** At home / after / other place: soft 72 / 48 / 60; half 62 / 38 / 50; fast 62 / 32 / 48; busy 68 / 45 / 55; soft busy 80 / 60 / 70. Clear harm in at least one line of the other worlds: soft 30%, half 25%, fast 35%, busy 35%, soft busy 40%. (Look 49, `why.py`, about what he relives, comes after this one.)

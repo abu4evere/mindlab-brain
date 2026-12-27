@@ -5,6 +5,11 @@
   parts="white"/"used"             how they are taken apart: White (each against its own usual, and those that move together apart), Used (only against its own usual)
   parts="white, then still"        White, but it stops changing after 2,000 steps (to find reasons)
   dream=n, run=k                   his senses part relives too: n stretches of up to k steps every 16 steps
+  weight=w                         how much what the senses part relives counts against the new steps
+  calm=t                           his senses part learns ever more slowly: step / (1 + steps lived / t)
+  step=x                           the step with which his senses part learns, times x
+  every=k                          besides, his senses part relives every k steps (the stretches named by dream and run)
+  parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far
 The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
 import ctypes as C
 import sys
@@ -39,7 +44,11 @@ class Apart:
                 self.T[...] = np.diag(1 / np.sqrt(np.diag(self.C) + self.floor))
             else:
                 e, V = np.linalg.eigh(self.C)
-                self.T[...] = V @ np.diag(1 / np.sqrt(np.maximum(e, 0) + self.floor)) @ V.T
+                e = np.maximum(e, 0)
+                g = (e + self.floor) ** (-.25 if self.how == "half" else -.5)
+                if self.how in ("soft", "half"):                            # the volume stays what it was
+                    g = g * np.sqrt(e.sum() / (g ** 2 * e).sum())
+                self.T[...] = V @ np.diag(g) @ V.T
 
 
 def lib():
@@ -48,17 +57,19 @@ def lib():
         V, i = C.c_void_p, C.c_int
         L.pb_front.restype, L.pb_front.argtypes = None, [V, i, i, V, V, V, V]
         L.pb_dream.restype, L.pb_dream.argtypes = None, [V, i, i, i]
+        L.pb_grown.restype, L.pb_grown.argtypes = None, [V, C.c_double, C.c_double, C.c_double, i]
         L.pb_dreamt.restype, L.pb_dreamt.argtypes = i, [V]
         L.quiet = True
     return L
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, floor=1e-3, cfg=None):
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, cfg=None):
         super().__init__(cfg or Config(), np.random.default_rng(seed))
         self.front, self.parts, self.floor, self.ways = FRONTS[front], parts, floor, {}
         if dream:
             lib().pb_dream(self._c, dream, run, seed)
+        lib().pb_grown(self._c, weight, calm, step, every)
 
     def attach(self, body):
         i = super().attach(body)

@@ -27,7 +27,8 @@ OUT = HERE.parents[1] / "output" / "quiet_wires"
 PARTS = ("worm", "stay", "snake", "eyes")
 ARMS = {"now": {}, "random": None,
         "in": dict(front="in"), "quiet": dict(front="quiet"), "used in": dict(front="in", parts="used"), "still": dict(front="in", parts="white, then still"),
-        "dream": dict(dream=16), "quiet dream": dict(front="quiet", dream=16), "in dream": dict(front="in", dream=16)}
+        "dream": dict(dream=16), "quiet dream": dict(front="quiet", dream=16), "in dream": dict(front="in", dream=16),
+        "soft": dict(front="in", parts="soft"), "half": dict(front="in", parts="half"), "fast": dict(step=4.0), "busy": dict(dream=16, every=4), "soft busy": dict(front="in", parts="soft", dream=16, every=4), "soft fast": dict(front="in", parts="soft", step=4.0)}
 file = lambda part, arm, seed: OUT / arm.replace(" ", "_") / f"{part}_{seed}.json"
 
 
