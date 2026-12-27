@@ -153,3 +153,28 @@ All with "own lines big" (olb), the same 24 Bobs.
 And look 49 at last (`why.py`), with own lines big: when he is home again, is home gone, or only not practised? He lies still and relives his own memories (as many as in 3,000 and in 12,000 steps), then sits the exam again.
 First worm and twin for all; Snake and eyes afterwards for the two that know most of home after living elsewhere (and for any other I argue for, said so here).
 **Guesses.** After living elsewhere (own lines big 51): olb 32 58, olb 64 62, olb dream 55, olb calm 57, olb even 1 45, soft big 57. Look 49: as he is 50, after 3,000 steps of reliving 60, after 12,000 65.
+
+### Result of looks 49 and 53 (`look53_out.txt`; the same 24 old Bobs)
+| | own lines big | olb 32 | olb 64 | olb dream | olb calm | olb even 1 | **soft big** |
+|---|---|---|---|---|---|---|---|
+| nose: home, before he leaves | 78 | 80 | 74 | 76 | 77 | 66 ! | **82** |
+| nose: home, after living elsewhere | 51 | 60 | 56 | 44 | 62 | 31 ! | **70** + |
+| nose: the other place | 72 | 75 | 76 | 75 | 71 | 53 ! | **79** |
+| kept, against his twin | 69% | 81% | 71% | 57% | 79% | 47% | **88% [77, 97]** |
+| alone, 30 of 40 before and after | 46% | 54% | 46% | 29% | 50% | 25% | **67%** |
+
+(+ and ! against own lines big.)
+- **Soft big is the first Bob who would reach every bar of rules 2 to 5 on these 24:** 82, 88%, 79, and 16 of 24 alone. The plainest of all: one way in, taken apart, as loud as before, and 36 numbers behind it. The lines of their own were not needed.
+- **Look 49: home is not only out of practice.** Reliving his own memories, as many as in 12,000 steps, brings nothing back (50, 46, 50). And a senses part that relives does not help either (57%). So more practice is not the main cure.
+- **What the arms say together about forgetting.** Kept, against his twin: plain 49, only partly apart 42 to 54 (even 1, even 3), side by side with the plain senses 62 to 69, all the way apart 72 (in), 75 (soft), 88 (soft big). **The further apart his smells are, the more he keeps.** A reason that fits: if two smells share most of what they say, what he learns about one in the other place is written over the other one from home. This is an idea after the fact, from 24 Bobs, not a result. (Known in the field: overlap causes forgetting, French 1999.)
+- Guessed for soft big: 57 after; it was 70. For the others I was within 13.
+
+## Look 54: does soft big do harm, and does anything more help? (written 02:40, before the first of these lives)
+| arm | parts |
+|---|---|
+| soft big, olb 32, olb calm | Snake and eyes (the ones that know most of home) |
+| soft big calm (his senses part learns more slowly with age) | all |
+| soft big 32 (relives 32) | all |
+| soft bigger (48 numbers) | all |
+**Guesses.** Snake apples after school (now 4.8): soft big 3.0, clearly less 45%; soft big calm 3.0; soft big 32 3.3; soft bigger 3.5; olb 32 3.8; olb calm 3.4. Home after living elsewhere: soft big calm 71, soft big 32 72, soft bigger 70. Eyes: no clear harm for any (90% each).
+**Then I choose ONE Bob.** The order of reasons: (1) every bar of rules 2 to 5 reached on these 24, (2) least harm in Snake, Button World and with eyes, (3) the plainest. The council is asked, then the one check on 144 other old Bobs.

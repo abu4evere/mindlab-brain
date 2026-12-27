@@ -35,6 +35,8 @@ ARMS = {"now": {}, "random": None,
         "own lines": dict(front="own lines", parts="soft", size=(32, 24)), "own lines big": dict(front="own lines", parts="soft", size=(32, 36)), "big": dict(size=(16, 36))}
 OLB = ARMS["own lines big"]
 ARMS.update({"olb 32": dict(OLB, relived=32), "olb 64": dict(OLB, relived=64), "olb dream": dict(OLB, dream=16, run=4), "olb calm": dict(OLB, calm=3_000.0), "olb even 1": dict(OLB, parts="even 1"), "soft big": dict(front="in", parts="soft", size=(16, 36))})
+SB = ARMS["soft big"]
+ARMS.update({"soft big calm": dict(SB, calm=3_000.0), "soft big 32": dict(SB, relived=32), "soft bigger": dict(SB, size=(16, 48))})
 file = lambda part, arm, seed: OUT / arm.replace(" ", "_") / f"{part}_{seed}.json"
 
 
