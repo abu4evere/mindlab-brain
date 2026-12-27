@@ -14,6 +14,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 
 import look36 as L
+import look37
 import worm as W
 from dial import Dial, by_dice
 
@@ -21,7 +22,7 @@ OUT, SEEDS, ARMS, HOME_STAY = L.OUT.with_name("worm_look_dice"), range(4096, 412
 file = lambda arm, seed: OUT / f"{arm}_{seed}.json"
 
 
-class Life(L.Life):
+class Life(look37.Life.__bases__[0]):                                        # the life of look 36, not look 37's, which puts its own world in
     def __init__(self, seed, arm):
         real, places = W.Worm, by_dice(seed)[0]
         W.Worm = lambda goods, ghost: Dial(seed, places, ghost=ghost)
