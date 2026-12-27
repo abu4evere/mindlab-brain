@@ -33,11 +33,25 @@ class Beside(White):
 
 class Bob(look44.Bob):
     def body(self, World, *a, **k):
-        front = Beside(World(*a, **k).n_senses, None)
-        both = [look44.through(World, front, learns, *a, **k) for learns in (True, False)]
-        for w in both:
-            w.n_senses += front.extra
-        return both
+        n = World(*a, **k).n_senses
+        front = Beside(n, None)
+
+        def wide(w):                                                        # the world makes its n numbers, he gets n + extra
+            class Wide(type(w)):
+                def reset(self, seed):
+                    return self._wide(super().reset, seed)
+
+                def step(self, a):
+                    return self._wide(super().step, a)
+
+                def _wide(self, f, x):
+                    self.n_senses = n
+                    o = f(x)
+                    self.n_senses = n + front.extra
+                    return o
+            w.__class__, w.n_senses = Wide, n + front.extra
+            return w
+        return [wide(look44.through(World, front, learns, *a, **k)) for learns in (True, False)]
 
 
 def one(part, seed):
