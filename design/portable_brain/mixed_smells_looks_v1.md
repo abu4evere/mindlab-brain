@@ -54,4 +54,28 @@ Both parts would be wiring that we write; what is in them is his. Danger to look
 - It learns from what comes in, for all senses alike, and sees neither food nor hunger. It is an old and well-known tool (whitening), nothing of ours. Brains seem to do something like it: the first smell station of the brain makes similar smells less alike, and networks can do it by taking channels apart that go together and making them equally loud ([Wick and others 2010](https://doi.org/10.1007/s10827-009-0183-1), a model; [Chow and others 2012](https://doi.org/10.1371/journal.pcbi.1002398), a model). [PubMed, abstracts]
 - **Not checked yet:** a newborn and a Bob whose hunger lies with it; Button World, Snake, eyes; new Bobs. It is not in the main Bob.
 
-## Look 41 (begun): why does he still lose a third on the way home? `look41.py`
+## Look 41: why does he still lose a third on the way home? (`look41.py`, `diary.py`, `by_away.py`; 24 old Bobs with "white")
+| | home, before he leaves | home, after living elsewhere |
+|---|---|---|
+| he goes away | 83 [79, 88] | 55 [45, 65] |
+| his twin who stays home | 83 | 90 [86, 93] |
+| he goes away, but "white" stops changing (we tell it when: only to find the reason) | 83 | 56 [43, 67] |
+
+- **Guessed: 65 with "white" held. Wrong: 56.** So the loss is not that home smells different to him when he comes back. His brain loses it.
+- Kept against his twin: 61% [50, 72]. The exam wants 75%. Without "white" it was 55% [40, 70], so nearly all of the gain is in learning, not in keeping.
+- **The days themselves are not gone** (12 of the 24, `diary.py`): when he comes home he still has 82 of 100 of his bites from there among his stored moments, and while he was away 34 of 100 relived moments were from home.
+- Seen afterwards, small groups: away 3,000 to 5,000 steps 67 [57, 77], 6,000 to 7,000 43 [22, 62], 8,000 to 9,000 45 [26, 66].
+
+## Look 42: which part of him loses home? (`look42.py`; parts of the day he left are put back for one exam)
+| put back | home |
+|---|---|
+| nothing | 55 [45, 65] |
+| his senses part | 48 [39, 58] |
+| his know-how (predictor, need head, scorer) | 57 [48, 65] |
+| everything (check: the exam before he left, room by room) | 83 |
+
+- **Guessed: senses 72, know-how 62. Wrong again.** No single part has lost it. The senses part and the know-how changed together, and an old one does not fit beside a new one, like an old key in a new lock.
+- As written before the run: a "no" here is weaker than a "yes". It does not say that both parts forgot equally.
+- Reliving teaches only his know-how, never his senses part. So while he is away, nothing holds his senses part to home. Letting it relive too was tried once in Snake and Button World (forgetting_cure_draft_v1.md, 15 Bobs: -23 [-73, +36], unclear), not here.
+
+## Look 43 (begun): is anything given to him by "white"? `look43.py`
