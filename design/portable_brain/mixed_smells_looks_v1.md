@@ -36,3 +36,22 @@ If one knows the pure smells, the whole air names the nearest food (1 or 2 steps
 2. **He knows things again** (the creator's idea): his brain keeps, by itself, a small set of patterns he has met, and feels how much the present one is like each of them. For all senses, no word about which pattern matters.
 3. Both together. Beside them: Bob as he is.
 Both parts would be wiring that we write; what is in them is his. Danger to look for: "against its usual" can hide a thing that is always there and matters (hunger is not touched). Whatever helps must also do no harm in Button World, Snake and with eyes, before it goes into the main Bob.
+
+## Look 40: both ideas inside his brain (24 old Bobs, each in his practice world; plan and guesses before the first life; run 26 Dec 21:36 to 21:44)
+| | home, before he leaves | home, after living elsewhere | the other place | alone, 30 of 40 before and after |
+|---|---|---|---|---|
+| Bob as he is | 47 [37, 57] | 28 [19, 38] | 31 [23, 38] | 3 of 24 |
+| he gets used to things (mine) | **66 [59, 74]** | 25 [16, 34] | 43 [33, 53] | 1 |
+| he knows things again (the creator's) | 55 [44, 66] | 23 [9, 38] | 40 [31, 48] | 4 |
+| both | 62 [55, 68] | 14 [5, 23] | 27 [16, 38] | 1 |
+| **a third way: senses that always move together are taken apart** | **83 [79, 88]** | **55 [45, 65]** | **75 [69, 81]** | **12** |
+| the bar of the exam | 60 | 75% of his twin | 45 | 16 of 24 |
+
+- **Mine** helps him learn (+19 [9, 30]) and he forgets more: nothing is left of the gain when he comes home. As feared before: "his usual" moves when he moves.
+- **The creator's**, built as twelve patterns, helps a little and not for sure (+8 [-3, 18]). That is this one way of building it. If he knew every smell perfectly he would score 74 to 83 (look 39), so the idea is worth more than what I built of it.
+- **Both together** is worse at home than either alone after a trip. Two good parts do not add up by themselves.
+- **The third way** was only there to compare. Guessed 65 / 34 / 52. What it does: the six receptors nearly always rise and fall together, because every smell wakes all of them. It takes away what they have in common and makes the small differences as loud as the big ones. So the good and the bad smell stop feeling alike. That is close to the first words of the creator's answer: "because our nose can feel different smells". With it, it does not matter any more how far smells carry (83, 82, 86).
+- It learns from what comes in, for all senses alike, and sees neither food nor hunger. It is an old and well-known tool (whitening), nothing of ours.
+- **Not checked yet:** a newborn and a Bob whose hunger lies with it; Button World, Snake, eyes; new Bobs. It is not in the main Bob.
+
+## Look 41 (begun): why does he still lose a third on the way home? `look41.py`

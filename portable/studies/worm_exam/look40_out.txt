@@ -1,0 +1,13 @@
+now    before 47.2 [37.3, 56.9] | after 27.8 [18.6, 37.5] | other place 30.5 [22.9, 38.4] | kept of his own 59% | alone 3 of 24 | good bites 60, bad 22
+used   before 66.4 [58.6, 73.5] | after 25.0 [16.4, 34.2] | other place 43.3 [33.2, 53.1] | kept of his own 38% | alone 1 of 24 | good bites 54, bad 13
+known  before 55.2 [44.0, 65.8] | after 23.1 [8.5, 37.5] | other place 40.0 [31.4, 48.4] | kept of his own 42% | alone 4 of 24 | good bites 59, bad 19
+both   before 61.5 [54.5, 68.3] | after 14.0 [4.6, 23.3] | other place 27.0 [15.7, 38.0] | kept of his own 23% | alone 1 of 24 | good bites 53, bad 12
+white  before 83.4 [79.2, 87.6] | after 54.5 [44.5, 64.5] | other place 74.7 [68.6, 80.7] | kept of his own 65% | alone 12 of 24 | good bites 60, bad 7
+minus now, the same Bobs:
+used   before 19.2 [9.0, 30.0] | after -2.8 [-12.6, 6.7] | other place 12.8 [3.9, 21.8]
+known  before 8.0 [-3.2, 18.4] | after -4.7 [-21.1, 11.9] | other place 9.5 [-0.7, 20.3]
+both   before 14.3 [3.6, 25.1] | after -13.9 [-28.8, 0.8] | other place -3.5 [-17.7, 9.4]
+white  before 36.2 [25.3, 47.6] | after 26.7 [13.5, 39.7] | other place 44.2 [35.7, 52.6]
+smells carry short   at home, before he leaves: now 66, used 71, known 73, both 69, white 83
+smells carry normal  at home, before he leaves: now 48, used 59, known 41, both 58, white 82
+smells carry far     at home, before he leaves: now 22, used 66, known 43, both 54, white 86
