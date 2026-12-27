@@ -384,3 +384,20 @@ Not the slow copy. The same finding (the last lessons push him) from the other s
 **Guess** (long 32: home / after / other / alone / good bites / hunger): 84 / 71 / 76 / 73% / 70 / 10.5.
 **The choice, fixed now:** long 32 if he has more than 104 of 144 alone and is not clearly worse than soft big on any line (hunger and starving too). If not, long, if his hunger and starving are not clearly worse. If neither, no second check tonight.
 **Then the second check** on 144 other old Bobs (4448-4591), same five rules, same bars, once. It is told as the second check of the night, after about 36 kinds of Bob on old Bobs. I expect a true "alone" of about 69%, so the check itself is no sure thing (about 7 in 10).
+
+### Result of look 61 (read 07:08; `look61_out.txt`): by the rule, "long" is the one
+| 144 old Bobs (4120-4263) | soft big | long | long 32 |
+|---|---|---|---|
+| home, before / after / other place | 81 / 68 / 78 | 83 / 70 / 76 | 81 / 72 / 79 |
+| alone | 93 = 65% | **104 = 72%** (+7.6 [-2.1, +17.4]) | 97 = 67% (+2.8 [-7.6, +13.2]) |
+| good bites / bad bites | 71 / 7.2 | 71 / 7.1 | **67 (-4.3 [-6.8, -1.9])** / 7.3 |
+| hunger / starved | 10.4 / 0.1 | 10.5 / 0.1 | 10.6 / 0.2 |
+
+Long 32 needed more than 104 alone and nothing clearly worse: he misses both. Long is clearly worse in nothing (hunger +0.1 [-0.3, +0.5]). My guess for long 32 was too high (73%). **Not shown: that long is better than soft big.** Every difference has zero inside its interval; he is chosen by a rule, not by a proof.
+
+## The second check of the night (written 07:09, before the first of these lives)
+**The Bob: soft big long, exactly as he is** (`night.py`, arm "soft big long": senses taken apart at the same loudness, 36 numbers, 20,000 moments).
+**The Bobs: 144 other old ones, 4448-4591**, never in a world of smells before (looked: no file of theirs in this folder). They live once.
+**Rules 1 to 5 by `rules.py` as it stands in history, same bars**, nothing given, turned-around worlds count. Hunger and starving at home are told beside it.
+**What follows:** all five hold: the exam is locked and 96 new Bobs (5056-5151) sit it once; the text says that this was the second check of the night, after about 36 kinds of Bob tried on old Bobs. Any rule fails, a near miss too: no new Bob, and **no third check this night**; the untouched old Bobs would run out, and checking until one passes is no check.
+**Guesses:** home 82, after 69, kept 84%, other place 76, alone 69% (bar 96 of 144 = 67%). Rules 1 to 4 hold; rule 5 two chances in three.
