@@ -128,4 +128,13 @@ Alone, 30 of 40 before and after: 4 of 24 (now 3, "white" 12).
 
 ## Where this stands, and a stop
 Five ways to treat the senses were tried on the same 24 Bobs (used, known, both of them, "white", beside). Trying more until one looks good on these 24 would be fooling ourselves. So no sixth one before there is a reason for it that is written down first. The problem is now a clearer one: **how does a brain find out, by itself and in every world anew, which way of taking in the world helps there?**
-Claude's idea (not built, not told to the creator yet): he already guesses at every step what comes next. The way of sensing with which he guesses better, also his own hunger, becomes louder; the other one quieter. General, and it sees no food.
+Claude's idea (not built; told to the creator at about 23:20): he already guesses at every step what comes next. The way of sensing with which he guesses better, also his own hunger, becomes louder; the other one quieter. General, and it sees no food.
+
+## The creator's answer (26 Dec, about 23:15, asked how a brain finds out which sense to trust in a new place)
+"I think a part of brain associated with decision making, memory, and emotion tell us which sense to trust. Also I think brain does not choose one sense to trust all the time too. It changes depends on situation i guess. I feels like brain divide works into these sensors and brain can you any of these as alternative. For example during day if i have to get coffee brain mostly relys on eyes. If this happens night time, brain mostly relys on sounds and smells for example. Also those people who lost eye they hearing and smell abilities go up as brain more relys on those."
+
+**What it changes in Claude's idea:** louder and quieter from moment to moment, not once for a world; and guessing how he will feel (his hunger) counts too.
+**What is known [PubMed, abstracts]:** people weigh sight and touch by how sure each is at that moment ([Ernst and Banks 2002](https://doi.org/10.1038/415429a)); monkeys change these weights from trial to trial ([Fetsch and others 2009](https://doi.org/10.1523/JNEUROSCI.2574-09.2009)), and cells of an area that joins the two senses fit that ([Fetsch and others 2011](https://doi.org/10.1038/nn.2983)). So the idea is known for senses; it is not ours. Blind people: several studies found better hearing of places in people blind from early on ([Despres and others 2005](https://doi.org/10.1016/j.neuropsychologia.2005.03.002)), but a review found no difference in smelling ([Sorokowska and others 2019](https://doi.org/10.1007/s00426-018-1035-2)).
+
+## Look 46 (begun, with the creator's yes): does the way that guesses better also help him to live? `look46.py`
+A check before anything is built. Rule and guesses stand in the script and were saved before the first life.
