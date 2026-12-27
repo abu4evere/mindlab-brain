@@ -1,0 +1,7 @@
+raw          short 0.95  normal 0.90  far 0.81
+used         short 0.98  normal 0.99  far 0.99
+known        short 0.96  normal 0.91  far 0.83
+parts        short 0.99  normal 0.97  far 0.94
+white        short 1.00  normal 1.00  far 1.00
+used+known   short 0.97  normal 0.98  far 0.99
+used+parts   short 0.97  normal 0.98  far 0.99
