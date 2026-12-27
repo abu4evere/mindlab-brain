@@ -187,6 +187,13 @@ Every piece exists already. Closest, and how much was read:
 - **Real worms** (PubMed, abstracts): learn to leave the smell of food that made them sick (Zhang, Lu & Bargmann 2005, 10.1038/nature04216); after pairing with food their liking of a smell rises by about 0.6 on a scale from -1 to 1, one lesson lasts about 2 hours, spaced lessons up to 40 (Kauffman et al. 2011, 10.3791/2490); what a newly hatched worm learns stays, what a grown one learns fades (Jin, Pokala & Bargmann 2016, 10.1016/j.cell.2016.01.007).
 - Two searches (26 Dec) found no paper with all of our worm exam in one agent in one life (smell only, bad smell, kept after living elsewhere). "Not found" is not "new".
 
+- **Taking senses apart (the night of 27 Dec 2026, looks 39 to 52): known, in brains and in machines. Nothing of it is ours.**
+  - In a real nose: the smell part of a fish larva's brain does just this, it takes smells that look alike apart ("whitening"), by cells that quiet those with the same taste (Wanner & Friedrich 2020, PubMed, 10.1038/s41593-019-0576-z) [abstract]. A fly's smell part holds the whole loudness steady: each cell is divided by what all of them say together (Olsen, Bhandawat & Wilson 2010, PubMed, 10.1016/j.neuron.2010.04.009) [abstract]. That is close to our "soft": taken apart, the whole as loud as before.
+  - Models that do it while they live, by turning cells up and down: Duong, Lipshutz, Heeger, Chklovskii & Simoncelli 2023 (arXiv 2301.11955), and with fast gains and slow wires (arXiv 2308.13633) [search summaries].
+  - "Only as far apart as needed" (our "even k") is known as regularised or Soft-ZCA whitening (arXiv 2411.17538; which whitening stays nearest to the plain senses: Kessy et al., arXiv 1512.00809) [search summaries]. That very quiet directions become loud noise is the known danger of it.
+  - Taking the inputs of every layer apart makes nets learn faster: Dalm et al. 2024 (arXiv 2405.02385), Ahmad (arXiv 2407.10780) [search summaries].
+  - Three searches found nobody who shows the harm we see (help for a nose, harm in a world where the rare senses are the quiet ones, in one small learner that never stops learning). "Not found" is not "new".
+
 ## First reading order (Claude's suggestion)
 1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
 (emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).

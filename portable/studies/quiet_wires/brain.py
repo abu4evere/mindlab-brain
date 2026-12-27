@@ -5,6 +5,7 @@
   front="beside"                   like quiet, but these wires start by chance, like all his others; "beside, same": and both ways in start at .71, so that the whole is as loud as before
   front="own lines"                like beside, but each way in has lines of its own into the senses part: the plain senses the first half of d_in, the taken-apart ones the second half
   size=(d_in, d_z)                 how many lines into the senses part, how many numbers in it (main Bob 16, 24)
+  relived=n                        how many stored moments his know-how relives at every step (main Bob 16)
   parts="white"/"used"             how they are taken apart: White (each against its own usual, and those that move together apart), Used (only against its own usual)
   parts="white, then still"        White, but it stops changing after 2,000 steps (to find reasons)
   dream=n, run=k                   his senses part relives too: n stretches of up to k steps every 16 steps
@@ -74,8 +75,9 @@ def lib():
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, cfg=None):
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, relived=None, cfg=None):
         cfg = cfg or (replace(Config(), d_in=size[0], d_z=size[1]) if size else Config())
+        cfg = replace(cfg, replay_batch=relived) if relived else cfg
         super().__init__(cfg, np.random.default_rng(seed))
         self.front, self.kind, self.parts, self.floor, self.ways, self.seed = FRONTS[front], front, parts, floor, {}, seed
         if dream:

@@ -122,3 +122,34 @@ One frozen chance layer like his, then the best straight guess of what matters. 
 | big | the main Bob with 36 numbers | control: does size alone do it? |
 First worm and Snake for all five, then the twin and eyes. The three questions stay the same for every Bob and every world; nothing knows a smell or a food.
 **Guesses.** Home / after / other place: even 1 72 / 50 / 64; even 3 66 / 42 / 56; own lines 68 / 45 / 63; own lines big 72 / 52 / 66; big 57 / 33 / 45. Snake apples clearly less than now: even 1 45%, even 3 25%, own lines 45%, own lines big 35%, big 5%.
+
+### Result of look 52 (`look52_out.txt`; the same 24 old Bobs)
+| | now | even 1 | even 3 | own lines | own lines big | big |
+|---|---|---|---|---|---|---|
+| nose: home / after / other place | 55 / 28 / 42 | 71 / 32 / 58 | 68 / 35 / 55 | 73 / 49 / 54 | **78 / 51 / 72** | 58 / 32 / 41 |
+| kept, against his twin | 49% | 42% | 54% | 66% | 69% [51, 86] | 51% |
+| alone, 30 of 40 before and after | 17% | 33% | 33% | 42% | 46% | 21% |
+| Snake, apples after school | 4.8 | 4.5 | 3.5 | 3.7 | 3.4 | 6.7 |
+| Snake, apples after Button World | 2.2 | 2.5 | 2.3 | 2.4 | 2.9 | 4.0 |
+| Button World, hunger | 10.3 | 11.1 | 11.3 | 9.7 | 10.3 | 9.9 |
+| eyes, house A / B | 78 / 61 | 81 / 68 | 79 / 58 | 83 / 59 | 84 / **76** + | 81 / 57 |
+
+- **Own lines big: the nose learns as well as with soft (78 at home, 72 in the other place), and no clear harm anywhere;** with eyes even better in house B. In Snake after school it is still a little lower (3.4 against 4.8 [-4.0, +0.8]): not clear, not gone.
+- **Even 1:** no harm in Snake at all, good at home (71), but he forgets like before (32 after). So hearing better and keeping are two things.
+- **A bigger brain alone does nothing for the nose.** For Snake perhaps something (6.7, not clear).
+- 24 Bobs are few: differences between these arms of 10 points can be luck. That is what the one check with 144 is for.
+- **What he lacks now is keeping:** 51 after living elsewhere, his twin 74.
+
+## Look 53: keeping (written 02:09, before the first of these lives)
+All with "own lines big" (olb), the same 24 Bobs.
+| arm | what it is | the reason |
+|---|---|---|
+| olb 32, olb 64 | his know-how relives 32 or 64 stored moments at every step, not 16 | the simplest cure for forgetting: more practice of old days |
+| olb dream | his senses part relives too (16 stretches of 4 steps, each time it learns) | how he takes in the world drifts away from home |
+| olb calm | his senses part learns ever more slowly with age, half as fast after 3,000 steps | the same reason, the other way round; worms keep best what they learn young |
+| olb even 1 | only as far apart as needed, with own lines | spares Snake more? |
+| soft big | one way in (soft), 36 numbers | are the own lines needed at all? |
+
+And look 49 at last (`why.py`), with own lines big: when he is home again, is home gone, or only not practised? He lies still and relives his own memories (as many as in 3,000 and in 12,000 steps), then sits the exam again.
+First worm and twin for all; Snake and eyes afterwards for the two that know most of home after living elsewhere (and for any other I argue for, said so here).
+**Guesses.** After living elsewhere (own lines big 51): olb 32 58, olb 64 62, olb dream 55, olb calm 57, olb even 1 45, soft big 57. Look 49: as he is 50, after 3,000 steps of reliving 60, after 12,000 65.
