@@ -64,3 +64,35 @@ Two reasons, two repairs, the same 24 Bobs and four worlds:
 | soft busy | both | |
 Nothing here knows a smell, a food or a world.
 **Guesses.** At home / after / other place: soft 72 / 48 / 60; half 62 / 38 / 50; fast 62 / 32 / 48; busy 68 / 45 / 55; soft busy 80 / 60 / 70. Clear harm in at least one line of the other worlds: soft 30%, half 25%, fast 35%, busy 35%, soft busy 40%. (Look 49, `why.py`, about what he relives, comes after this one.)
+(00:50: the PC went off, its battery was nearly empty; on again at 01:06, on the charger. All 767 saved lives can be read, none was cut. Look 50 goes on where it stopped, 01:09.)
+
+### Result of look 50 (`look50_out.txt`; the same 24 old Bobs)
+| | now | soft | half | fast | busy | soft busy |
+|---|---|---|---|---|---|---|
+| nose: home, before he leaves | 55 | **78** + | **73** + | 55 | 52 | **76** + |
+| nose: home, after living elsewhere | 28 | **59** + | **48** + | 27 | 15 ! | **48** + |
+| nose: the other place | 42 | **71** + | **66** + | 50 | 40 | **71** + |
+| kept, against his twin | 49% | **75% [64, 86]** | - | 51% | 28% | 59% |
+| alone, 30 of 40 before and after | 17% | **54%** | 46% | 29% | 8% | 38% |
+| Snake, apples after school | 4.8 | 2.1 ! | 2.5 ! | 5.0 | 5.7 | 2.5 ! |
+| Snake, steps after school | 196 | 141 ! | 164 | 199 | 217 | 149 ! |
+| Button World, hunger | 10.3 | 12.0 | 10.9 | 10.6 | 10.1 | 11.7 |
+| eyes, house A / house B | 78 / 61 | 80 / 65 | 80 / 61 | 81 / 67 | 81 / 62 | 77 / 57 |
+
+- **Loudness was the harm with eyes, and most of it in Button World.** With the same loudness as before both are gone or not clear any more, and his nose keeps all of the help (78, 59, 71). Guessed 72 / 48 / 60.
+- **He keeps 75% of what his twin knows.** That is the bar of the exam, but only just.
+- **Snake still suffers.** So loudness is not the whole reason.
+- **Learning more in his senses part does not teach him to hear** (fast, busy): my second reason was wrong, or this dose is too small. And "busy" forgets more.
+- Rules 2, 4 and nearly 3 of the exam draft would hold with "soft"; rule 5 (alone) not yet (54%, needs 67%).
+
+## Look 51: why Snake? And both ways side by side at the right loudness (written 01:24, before the first of these lives)
+In look 45 "beside" (plain and taken apart, side by side, chance wires for both) did harm everywhere. But there the second half was 2 to 5 times too loud. So that look has to be done again, properly.
+| arm | what it is |
+|---|---|
+| beside soft | his plain senses as now, and beside them the taken-apart ones, just as loud, with chance wires |
+| beside same | the same, but both ways a little quieter, so that the whole is as loud as before |
+| only Snake and Button World, to find the reason: middle | plain senses, only their middle is taken away |
+| used soft | every sense against its own usual, the whole as loud as before |
+| soft own middle | soft, but the middle stays |
+
+**Guesses.** Beside soft: home 70 / after 45 / other place 62; harm in Snake apples clear 30%. Beside same: 68 / 45 / 60; clear 30%. Which of the three does the Snake harm: used soft 60%, middle 15%, soft own middle 70%.

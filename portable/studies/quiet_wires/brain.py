@@ -2,6 +2,7 @@
   Bob(seed)                        the main Bob, move for move
   front="in"                       his senses are taken apart on the way in; he still guesses and stores the plain ones
   front="quiet"                    the plain way in stays; beside it wires from the taken-apart senses, which start at 0
+  front="beside"                   like quiet, but these wires start by chance, like all his others; "beside, same": and both ways in start at .71, so that the whole is as loud as before
   parts="white"/"used"             how they are taken apart: White (each against its own usual, and those that move together apart), Used (only against its own usual)
   parts="white, then still"        White, but it stops changing after 2,000 steps (to find reasons)
   dream=n, run=k                   his senses part relives too: n stretches of up to k steps every 16 steps
@@ -9,7 +10,7 @@
   calm=t                           his senses part learns ever more slowly: step / (1 + steps lived / t)
   step=x                           the step with which his senses part learns, times x
   every=k                          besides, his senses part relives every k steps (the stretches named by dream and run)
-  parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far
+  parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far; "used soft": Used, as loud as before; "middle": only the middle is taken away; "soft, own middle": soft, but the middle stays
 The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
 import ctypes as C
 import sys
@@ -24,13 +25,14 @@ from portable.fast import engine  # noqa: E402
 from portable.studies.quiet_wires import build_core  # noqa: E402
 
 engine.LIB, engine._lib = build_core.LIB, None
-FRONTS = {"plain": 0, "in": 1, "quiet": 2}
+FRONTS = {"plain": 0, "in": 1, "quiet": 2, "beside": 2, "beside, same": 2}
 
 
 class Apart:
     """m and T, changed in place (the engine reads them): what he feels is T (s - m)."""
     def __init__(self, n, how, floor=1e-3):
         self.n, self.how, self.floor, self.m, self.C, self.T = 10, how, floor, np.zeros(n), np.eye(n), np.eye(n)
+        self.felt = np.zeros(n)                                             # what the engine takes away
 
     def feel(self, x):
         if self.how == "white, then still" and self.n > 2_000:
@@ -38,15 +40,20 @@ class Apart:
         self.n += 1
         d = x - self.m
         self.m += d / self.n
+        self.felt[...] = 0 if self.how == "soft, own middle" else self.m
         self.C += (np.outer(d, x - self.m) - self.C) / self.n
         if self.n % 50 == 0:
-            if self.how == "used":
-                self.T[...] = np.diag(1 / np.sqrt(np.diag(self.C) + self.floor))
+            if self.how == "middle":
+                pass
+            elif self.how in ("used", "used soft"):
+                v = np.diag(self.C)
+                g = 1 / np.sqrt(v + self.floor)
+                self.T[...] = np.diag(g * (np.sqrt(v.sum() / (g ** 2 * v).sum()) if self.how == "used soft" else 1))
             else:
                 e, V = np.linalg.eigh(self.C)
                 e = np.maximum(e, 0)
                 g = (e + self.floor) ** (-.25 if self.how == "half" else -.5)
-                if self.how in ("soft", "half"):                            # the volume stays what it was
+                if self.how in ("soft", "half", "soft, own middle"):                            # the volume stays what it was
                     g = g * np.sqrt(e.sum() / (g ** 2 * e).sum())
                 self.T[...] = V @ np.diag(g) @ V.T
 
@@ -66,7 +73,7 @@ def lib():
 class Bob(engine.FastAgent):
     def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, cfg=None):
         super().__init__(cfg or Config(), np.random.default_rng(seed))
-        self.front, self.parts, self.floor, self.ways = FRONTS[front], parts, floor, {}
+        self.front, self.kind, self.parts, self.floor, self.ways, self.seed = FRONTS[front], front, parts, floor, {}, seed
         if dream:
             lib().pb_dream(self._c, dream, run, seed)
         lib().pb_grown(self._c, weight, calm, step, every)
@@ -77,7 +84,13 @@ class Bob(engine.FastAgent):
             n, k = body.n_senses, self.cfg.d_in
             a = Apart(n, self.parts, self.floor)
             a.wires, a.slow = [np.zeros((n, k)) for _ in range(3)], np.zeros((n, k))   # the wires, and what the optimiser remembers of them
-            lib().pb_front(self._c, self._cbody[i], self.front, engine._p(a.m), engine._p(a.T), engine._table(a.wires), engine._p(a.slow))
+            if self.kind.startswith("beside"):                              # chance wires, from dice of their own, as his other wires into the senses part are made
+                f = .5 ** .5 if "same" in self.kind else 1.0
+                b = self._bundles[i].adapter
+                a.wires[0][...] = a.slow[...] = f * b.inp.params["W"].std() * np.random.default_rng([self.seed, 61, i]).standard_normal((n, k))
+                b.inp.params["W"][:n] *= f
+                b.slow_inp["W"][:n] *= f
+            lib().pb_front(self._c, self._cbody[i], self.front, engine._p(a.felt), engine._p(a.T), engine._table(a.wires), engine._p(a.slow))
             self.ways[i] = a
         return i
 
