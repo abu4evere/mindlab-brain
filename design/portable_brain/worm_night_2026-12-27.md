@@ -227,3 +227,39 @@ Soft big was picked because it was the best on 4400-4423, so its number there is
 | soft big long | he can keep 20,000 moments (was 5,000) | nothing from home is thrown out |
 | soft big old | three quarters of what he relives is from his whole memory (was half) | more home, less of yesterday |
 Worm and twin only. **Guesses** (all 48; home / after / alone): soft big on the new 24: 79 / 63 / 60%; fine 80 / 68 / 68%; long 80 / 66 / 63%; old 79 / 68 / 66%.
+
+## The council, second question (`council_night_2_2026-12-27.txt`, sent 03:46 to 03:51, before look 56 was read)
+ChatGPT and DeepSeek answered. Gemini said twice "I'm having a hard time fulfilling your request", so it has no voice here.
+| | ChatGPT | DeepSeek | what I do |
+|---|---|---|---|
+| A. turned-around worlds | keep them; taking them out after seeing bad results would bend the exam; tell both groups, border fixed before | keep them; telling the groups apart does not turn a miss into a pass | **they stay and count. Border: below -0.5, fixed now** |
+| B. Snake a third lower | may sit the nose exam, but is not a better Bob for everything | may sit it, if Snake is told in the same sentence | **so; the main Bob stays the creator's** |
+| C. the check misses "two of three alone" | go on all the same, but decide it now; "a clean failure is worth more than a contaminated success" | do not go on; repair and check on fresh old Bobs | **they do not agree. I take the stricter: no new Bob before all five rules hold in the check** |
+| D. hidden hint? | no, if it uses only his own senses and nothing switches when the world changes (so it is); look at how far old moments change under it | no script, but it was tuned on old Bobs, and the way a place smells is in it | nothing to change; told |
+| E. idea | relive first what felt like the present moment, beside evenly picked old ones | keep the first lesson harder to change, and new contrary ones beside it, called up by what the place smells like | for later looks |
+
+Both warn: if two smells cannot be told apart, nobody can know which rule holds before the first bite. Here they can (the most alike pair is 97% alike, not the same, and nothing is noisy), but it is hard.
+
+### Result of look 56 (`look56_out.txt`)
+Home before he leaves / home after living elsewhere / the other place / alone (30 of 40 rooms before and after) / kept, against his twin:
+| | the 24 new to him (4424-4447) | all 48 |
+|---|---|---|
+| **soft big** | **85 / 67 / 75 / 75% / 79% [67, 90]** | **83 / 68 / 77 / 71% / 83% [75, 91]** |
+| fine | 80 / 65 / 77 / 63% / 81% | 80 / 66 / 76 / 65% / 82% |
+| long | 83 / 73 / 77 / 67% / 88% | 82 / 71 / 76 / 65% / 87% |
+| old | 77 / 70 / 76 / 67% / 84% | 80 / 68 / 74 / 67% / 82% |
+
+- The number was not only luck: on 24 Bobs that had no part in choosing him, soft big is over every bar again. My guess for him was too low (79 / 63 / 60%).
+- None of the three small things helps clearly (on 48: after -2, +3, 0, all with zero inside the interval; "old" was clearly worse before he leaves on the 24, not on the 48). My guesses for them were too high. Long memory is the best of them (after +3.2 [-2.7, +9.3]), not shown.
+- Turned-around worlds are 8 of the 48: soft big alone in 1 of 8 there (after 43), in 33 of 40 others (after 73).
+
+## The one check of the one Bob (written 04:09, before the first of these lives)
+**The Bob: soft big, exactly as he is** (`night.py`, arm "soft big"): over every bar on 48, harm known, and the plainest of those that are. Nothing about him changes between here and the exam.
+**The Bobs: 144 old ones, 4120-4263.** None of them had any part in tonight's choosing. They live once.
+**The rules: 1 to 5 of the exam draft, by `rules.py` as it stands in history**; "clearly" = the whole 95% interval; void if the newborn or the lying-hunger Bob is clearly above 0. Turned-around worlds (below -0.5) count, and are told apart in a line of their own that decides nothing.
+**What follows:**
+- All five hold: the exam is locked as drafted and soft big is frozen in history, then 96 new Bobs (5056-5151) live it once. Rule 6 waits for the creator's three secret worlds.
+- Any rule fails: no new Bob. Back to repairing on old Bobs. This includes a near miss of rule 5.
+- Harm (Snake, Button World, eyes; same 144, soft big against the main Bob) is told next to the result whatever it is. It does not decide about sitting this exam; it does matter for ever making him the main Bob.
+**Order:** rules first, harm after.
+**Guesses:** good bites 65 (random moves about 20); home 82, after 66, kept 81%, other place 76, alone 69% (bar 67%). So I expect 1 to 4 to hold and give rule 5 seven chances in ten.
