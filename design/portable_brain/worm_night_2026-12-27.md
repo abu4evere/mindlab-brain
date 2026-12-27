@@ -316,3 +316,24 @@ Only 1,000 steps is tried, no other number. The same 144 old Bobs (4120-4263), w
 **Guesses** (home / after / other / alone): know 84 / 72 / 79 / 75%; steady 84 / 73 / 79 / 78%. In life he may lose something: he learns later that a place has changed, and he tries fewer things by accident.
 **What follows, fixed now:** the arm with more Bobs who manage it alone; if they are less than 5 points apart, "know", because it changes less. It is taken only if it is over 67% here and not clearly worse than soft big on any line of the nose. Then the second check of the night: 144 other old Bobs (4448-4591), the same five rules and bars; all must hold.
 It fits what the creator said on 25 Dec: "One bad outcome is evidence, not proof."
+
+### Result of look 58 (read 06:10; `look58_out.txt`): alone much better, but one line is clearly worse
+| 144 old Bobs (4120-4263) | soft big | know | steady |
+|---|---|---|---|
+| home, before he leaves | 81 | 85 (+4.4 [+1.5, +7.3]) | 85 (+4.0 [+1.1, +7.0]) |
+| home, after living elsewhere | 68 | 66 (-2.5 [-7.0, +1.8]) | 69 (+0.8 [-3.3, +4.9]) |
+| the other place | 78 | 76 (-2.0) | 76 (-1.8) |
+| **alone** | 93 = 65% | 107 = 74% | **114 = 79%** (+15 [+5, +24]) |
+| **good bites of 1,000 steps** | **71** | **59 (-12.2 [-16.2, -8.3])** | **64 (-6.7 [-10.7, -2.8])** |
+| bad bites | 7.2 | 6.0 (-1.2, clearly) | 6.1 (-1.1, clearly) |
+
+Guesses: steady 84 / 73 / 79 / 78%: right for home and alone, too high after coming home. So when he lives with it himself, the slow copy brings less than when it is only put on for the exam (after +0.8, not +6.9).
+**By the rule I wrote before, neither is taken:** "not clearly worse than soft big on any line of the nose", and good bites are such a line. That stands. No second check yet.
+
+## Look 59: why does he eat less when he knows more? (written 06:13, before the first of these lives; `fewer_bites.py`)
+Only watching: the same lives at home once more, with his hunger beside every bite. One good bite in 70 steps is all he needs (14 of 1,000 steps); he eats 64 or 71. So most bites fill nothing.
+**Two stories, and what each must show:**
+1. *He is full and leaves it.* Then his mean hunger and his starving are the same or lower than soft big's, and the missing bites are bites at hunger near 0.
+2. *He really does worse in life* (slower, stuck, too set in his ways). Then his hunger is higher, and he eats less when he is hungry.
+**Guess:** story 1, 65 to 35.
+**What may follow:** story 1 does not undo the rule above by itself: I wrote "any line". It would mean that the line was a poor one, and changing a rule after seeing the result is what we do not do. Then the question goes to the council, with this said first. Story 2: steady is out as he is.
