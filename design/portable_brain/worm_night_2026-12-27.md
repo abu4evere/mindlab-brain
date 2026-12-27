@@ -430,3 +430,12 @@ As written before: the exam is locked (`worm_exam_v3.md`, tag `worm-exam-v3-lock
 
 Nothing is given: newborn 2, only nose 1, lying hunger -1, stranger -3, all with zero inside the interval. Guess: 81 / 71 / 87% / 75 / 71%.
 In the words written before: **passed in the worlds by dice, the secret worlds are still to come.**
+
+### The second count (08:11, `second_count/`): the same, rule by rule, so rules 1 to 5 are FINAL
+A fresh helper had only the exam page and the raw files, no script of the rules and no result. Same numbers, same passes, 75 of 96. It also counted rule 5 in other fair ways: more than 30 rooms, not "at least 30": 71; also 30 of 40 in the other place: 66; bar 64. Only a bar the page does not have (33 of 40 rooms) would make it a miss (54).
+**What it found weak, and what I did:**
+1. **The newborn was close** (+2.1 [-0.5, 4.7]). All 384 newborns of the night together: **+0.8 [-0.5, 2.1]**. Nothing given.
+2. **Home before and home after are the same 40 rooms; does something of the exam stay in him?** No. Proved on three practice Bobs (`exam_leaves.py`): 80 exam rooms, or in their place one single blind step that sees nothing, give the same later life, move for move, 2,500 steps long, and the same last exam. The only trace of an exam is that the last steps before it (at most 15) are dropped from one lesson.
+3. **The Bob whose hunger lies did not "learn nothing".** He learns strong likes in a direction thrown by dice (from -90 up); only the average is 0. So: *without true hunger he does not find out what is good.* My sentence to the creator ("knows nothing") was not exact.
+4. **Forgetting is real.** He is clearly below his twin (5.4 points [1.4, 9.7]); 17 of 96 keep less than 75% of what their own twin knows, and three fell hard (5124: 88 to -5; 5082: 55 to -8; 5117: 85 to 23). The 93% is an average and is told with these.
+5. Rule 4 has no comparison on the page. There is one in the files: the twin who never saw the other place scores 0 there (-0.4 [-4.3, 3.4]), he 77. So he learned it by living there.
