@@ -49,9 +49,9 @@ Both parts would be wiring that we write; what is in them is his. Danger to look
 
 - **Mine** helps him learn (+19 [9, 30]) and he forgets more: nothing is left of the gain when he comes home. As feared before: "his usual" moves when he moves.
 - **The creator's**, built as twelve patterns, helps a little and not for sure (+8 [-3, 18]). That is this one way of building it. If he knew every smell perfectly he would score 74 to 83 (look 39), so the idea is worth more than what I built of it.
-- **Both together** is worse at home than either alone after a trip. Two good parts do not add up by themselves.
+- **Both together:** after a trip he knows less of home than with either one alone. Two good parts do not add up by themselves.
 - **The third way** was only there to compare. Guessed 65 / 34 / 52. What it does: the six receptors nearly always rise and fall together, because every smell wakes all of them. It takes away what they have in common and makes the small differences as loud as the big ones. So the good and the bad smell stop feeling alike. That is close to the first words of the creator's answer: "because our nose can feel different smells". With it, it does not matter any more how far smells carry (83, 82, 86).
-- It learns from what comes in, for all senses alike, and sees neither food nor hunger. It is an old and well-known tool (whitening), nothing of ours.
+- It learns from what comes in, for all senses alike, and sees neither food nor hunger. It is an old and well-known tool (whitening), nothing of ours. Brains seem to do something like it: the first smell station of the brain makes similar smells less alike, and networks can do it by taking channels apart that go together and making them equally loud ([Wick and others 2010](https://doi.org/10.1007/s10827-009-0183-1), a model; [Chow and others 2012](https://doi.org/10.1371/journal.pcbi.1002398), a model). [PubMed, abstracts]
 - **Not checked yet:** a newborn and a Bob whose hunger lies with it; Button World, Snake, eyes; new Bobs. It is not in the main Bob.
 
 ## Look 41 (begun): why does he still lose a third on the way home? `look41.py`
