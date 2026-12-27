@@ -193,3 +193,37 @@ Look 54 stopped: in 4 of 144 lives with eyes his numbers were no numbers any mor
 | alone, 30 of 40 before and after | 17% | 67% | 54% | 75% | 54% |
 
 Nothing helps on top of soft big. The four are the same within luck; together they say what to expect of him on new Bobs: home 80, after 64, kept 80%, alone 62%. **So rule 5 (two of three alone) would be a toss-up, more likely missed than reached.** Snake and eyes for the six bigger brains are lived again now; olb 32 and olb calm are left out (own lines know less of home than soft big and are not plainer).
+
+### Look 54, Snake and eyes, lived again with the right empty head (`look54_out.txt`)
+| | now | soft big | soft big calm | soft big 32 | soft bigger | own lines big | big |
+|---|---|---|---|---|---|---|---|
+| Snake, apples after school | 4.8 | 3.0 | 3.5 | 2.8 ! | 3.0 | 3.5 | 6.8 |
+| Snake, apples after Button World | 2.2 | 2.7 | 3.1 | 1.5 | 3.0 | 2.7 | 3.9 |
+| Button World, hunger | 10.3 | 10.5 | 10.9 | 9.5 | 11.5 | 10.3 | 9.9 |
+| eyes, house A | 78 | 84 + | 82 | 80 | 84 + | 88 + | 88 + |
+| eyes, house B | 61 | 58 | 64 | 66 | 70 + | 72 + | 62 |
+
+- **Snake after school: about a third fewer apples** (the five taken-apart ones together 3.2 against 4.8). For one arm alone it is mostly not clear, but all five point the same way, so I count it as real. After Button World nothing is lost.
+- With eyes and in Button World no harm. (What I had written about own lines big from the wrong exams, eyes better, comes back with the right ones: 88 and 72.)
+- **The five turned-around worlds.** For each world the line from bad to good smell at home against the same line in the other place: from -1 (what smells good at home smells bad there) to +1. It goes along with what he keeps (0.62 over 24 Bobs, after the fact). Five of the 24 are below -0.5.
+
+### Look 55: which part of him loses home (`which_part.py`, `look55_out.txt`)
+| put back from the day he left | all | turned-around worlds (5) | the others (19) |
+|---|---|---|---|
+| nothing | 70 | 43 | **77** |
+| how his senses are taken apart | 55 | 14 | 66 |
+| the wires of his senses part | 60 | 10 | 72 |
+| his know-how | 54 | 50 | 55 |
+| know-how and senses | 56 | 58 | 55 |
+| everything (= before he left) | 82 | 76 | 84 |
+
+Putting back one part makes him worse: the parts have moved on together. So in most worlds nothing is lost that one could give back (77 of 84); **what is left of the forgetting is mostly the turned-around worlds** (43 of 76).
+
+## Look 56: a fair number for soft big, and three small things (written 03:43, before the first of these lives)
+Soft big was picked because it was the best on 4400-4423, so its number there is too good. **24 more old Bobs (4424-4447)** say what it is worth. And three arms, on all 48:
+| arm | what | the reason |
+|---|---|---|
+| soft big fine | very alike smells are taken apart further (floor 0.0001, was 0.001) | in the turned-around worlds two smells are up to 97% alike |
+| soft big long | he can keep 20,000 moments (was 5,000) | nothing from home is thrown out |
+| soft big old | three quarters of what he relives is from his whole memory (was half) | more home, less of yesterday |
+Worm and twin only. **Guesses** (all 48; home / after / alone): soft big on the new 24: 79 / 63 / 60%; fine 80 / 68 / 68%; long 80 / 66 / 63%; old 79 / 68 / 66%.
