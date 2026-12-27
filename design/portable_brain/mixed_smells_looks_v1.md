@@ -151,4 +151,15 @@ Share explained (100 = every guess right, 0 = always guessing the average), take
 - **Whole brains (told, do not decide):** two new brains that had to do what he did guessed the change of hunger WORSE than always guessing the average (-40 to -249), and the difference pointed the wrong way in Button World and with eyes. So his own predictor, as it is, cannot be the judge. Why it guesses hunger so badly was not looked at.
 - **A real worm** ([Ghosh and others 2016](https://doi.org/10.1016/j.neuron.2016.10.030)) [PubMed, abstract]: between a smell of food and a dangerous barrier, one cell makes the sense for the danger louder, and hunger turns that down. So hunger as a judge between senses is known in nature.
 
-## Look 47 (begun): can his hunger alone be the judge? 48 other old Bobs, the last try for this judge. `look47.py`
+## Look 47: can his hunger alone be the judge? TOO WEAK, so it is not built. (`look47.py`; 48 other old Bobs, 4000-4047, rule and guesses before the first life)
+| | what helps him | share of his hunger explained, taken apart minus plain | right for | |
+|---|---|---|---|---|
+| smells | taken apart | +5.7 [4.8, 6.8] | 98% of the Bobs | right |
+| eyes | plain | -4.5 [-5.2, -3.8] | 98% | right |
+| Snake | plain | -2.7 [-3.6, -1.8] | 83% | right, clear now |
+| Button World | plain | -0.3 [-1.1, 0.6] | 60% | **not clear** |
+
+- Three of four came again with other Bobs. The fourth did not. The rule said all four, and no third try. **So it is not built.** Guessed: can judge 55%, too weak 43%.
+- **Why Button World (seen afterwards):** there both guessers explain almost nothing of his hunger (plain 2.5, taken apart 2.2 of 100; in the other worlds 10 to 24). Who does not understand what fills him cannot use the feeling to choose a sense. It is also the world in which random moves do better than he does.
+- Told, not deciding: the guess about the next senses does choose right in Button World here (-0.5 [-0.8, -0.2]), but not in Snake (+0.2 [-0.2, 0.6]). Joining the two now, because it would fit these results, would be the third try we said we would not make.
+- **What stays:** the creator's point, that feeling helps to choose the sense, holds in three worlds of four. The open problem is what to do in a world he does not understand yet.
