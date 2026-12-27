@@ -1,0 +1,76 @@
+"""The Bobs of this study: the main Bob (Config()) with switches. The engine is this folder's (build_core.py). Bob himself (portable/core) is not changed.
+  Bob(seed)                        the main Bob, move for move
+  front="in"                       his senses are taken apart on the way in; he still guesses and stores the plain ones
+  front="quiet"                    the plain way in stays; beside it wires from the taken-apart senses, which start at 0
+  parts="white"/"used"             how they are taken apart: White (each against its own usual, and those that move together apart), Used (only against its own usual)
+  parts="white, then still"        White, but it stops changing after 2,000 steps (to find reasons)
+  dream=n, run=k                   his senses part relives too: n stretches of up to k steps every 16 steps
+The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
+import ctypes as C
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2]))
+from portable.config import Config  # noqa: E402
+from portable.fast import engine  # noqa: E402
+from portable.studies.quiet_wires import build_core  # noqa: E402
+
+engine.LIB, engine._lib = build_core.LIB, None
+FRONTS = {"plain": 0, "in": 1, "quiet": 2}
+
+
+class Apart:
+    """m and T, changed in place (the engine reads them): what he feels is T (s - m)."""
+    def __init__(self, n, how, floor=1e-3):
+        self.n, self.how, self.floor, self.m, self.C, self.T = 10, how, floor, np.zeros(n), np.eye(n), np.eye(n)
+
+    def feel(self, x):
+        if self.how == "white, then still" and self.n > 2_000:
+            return
+        self.n += 1
+        d = x - self.m
+        self.m += d / self.n
+        self.C += (np.outer(d, x - self.m) - self.C) / self.n
+        if self.n % 50 == 0:
+            if self.how == "used":
+                self.T[...] = np.diag(1 / np.sqrt(np.diag(self.C) + self.floor))
+            else:
+                e, V = np.linalg.eigh(self.C)
+                self.T[...] = V @ np.diag(1 / np.sqrt(np.maximum(e, 0) + self.floor)) @ V.T
+
+
+def lib():
+    L = engine.lib()
+    if not hasattr(L, "quiet"):
+        V, i = C.c_void_p, C.c_int
+        L.pb_front.restype, L.pb_front.argtypes = None, [V, i, i, V, V, V, V]
+        L.pb_dream.restype, L.pb_dream.argtypes = None, [V, i, i, i]
+        L.pb_dreamt.restype, L.pb_dreamt.argtypes = i, [V]
+        L.quiet = True
+    return L
+
+
+class Bob(engine.FastAgent):
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, floor=1e-3, cfg=None):
+        super().__init__(cfg or Config(), np.random.default_rng(seed))
+        self.front, self.parts, self.floor, self.ways = FRONTS[front], parts, floor, {}
+        if dream:
+            lib().pb_dream(self._c, dream, run, seed)
+
+    def attach(self, body):
+        i = super().attach(body)
+        if self.front and i not in self.ways:
+            n, k = body.n_senses, self.cfg.d_in
+            a = Apart(n, self.parts, self.floor)
+            a.wires, a.slow = [np.zeros((n, k)) for _ in range(3)], np.zeros((n, k))   # the wires, and what the optimiser remembers of them
+            lib().pb_front(self._c, self._cbody[i], self.front, engine._p(a.m), engine._p(a.T), engine._table(a.wires), engine._p(a.slow))
+            self.ways[i] = a
+        return i
+
+    def act(self, obs):
+        if self.front and self.learning:
+            self.ways[self._attached_id].feel(np.asarray(obs.senses, float))
+        return super().act(obs)
