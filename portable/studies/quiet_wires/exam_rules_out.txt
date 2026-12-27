@@ -1,0 +1,11 @@
+soft big long: 96 Bobs (5056-5151)
+  nothing given  newborn: 2.1 [-0.5, 4.7]
+  nothing given  only nose: 1.1 [-3.1, 5.4]
+  nothing given  liar: -0.8 [-7.7, 5.8]
+  nothing given  stranger: -3.2 [-7.0, 0.6]
+  PASS  1 finds food by smell: good bites of 1,000 steps 71, random moves 29, ghost nose 23; more than random by 42.4 [38.8, 46.1], than ghost by 48.4 [44.6, 52.3]
+  PASS  2 learned which smell is bad: home before he leaves 82.5 [79.6, 85.3], bar 60
+  PASS  3 still knows it: 74.1 [69.9, 77.9], his twin who never left 79.5 [76.4, 82.4]: 93% [88, 98], bar 75%; more than one who never lived at home by 77.3 [72.0, 82.2]
+  PASS  4 also learned the other place: 76.9 [73.5, 80.0], bar 45
+  PASS  5 one Bob, one life: 75 of 96 (78% 78.1 [69.8, 85.4]), bar two of three; before 90, after 79, more good food than random moves 96
+  ALL FIVE

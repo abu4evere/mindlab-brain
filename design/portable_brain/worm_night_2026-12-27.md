@@ -418,3 +418,15 @@ Before the lock `secret.py` and `told.py` were tried on two of these old Bobs wi
 As written before: the exam is locked (`worm_exam_v3.md`, tag `worm-exam-v3-locked`), and 96 new Bobs, 5056-5151, live it once.
 **Guesses:** home 81, after 71, kept 87%, other place 75, alone 71% (bar 64 of 96). All five hold: 8 chances in 10; rule 5 is again the one that can miss.
 **After it:** a second count by somebody who has seen neither my scripts of the rules nor the result; the told parts; then harm (Snake, Button World, eyes) on 4120-4263 against the main Bob.
+
+### Result of the exam, rules 1 to 5 (read 08:09; `exam_rules_out.txt`): ALL FIVE hold; not final before the second count
+| rule | 96 new Bobs (5056-5151) | bar |
+|---|---|---|
+| 1 finds food by smell | 71 good bites of 1,000 steps; random moves 29, ghost nose 23 | clearly more |
+| 2 knows the bad smell | 83 [80, 85] | 60 |
+| 3 still knows it | 74 [70, 78], twin 80: **93% [88, 98]**; 77 more than one who never lived at home | 75% |
+| 4 the other place | 77 [74, 80] | 45 |
+| 5 alone | **75 of 96 = 78% [70, 85]** | 64 of 96 |
+
+Nothing is given: newborn 2, only nose 1, lying hunger -1, stranger -3, all with zero inside the interval. Guess: 81 / 71 / 87% / 75 / 71%.
+In the words written before: **passed in the worlds by dice, the secret worlds are still to come.**
