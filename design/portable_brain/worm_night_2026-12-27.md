@@ -377,7 +377,7 @@ Both are clearly hungrier, so by the rule written before both are out, and there
 **ChatGPT: no. DeepSeek: no.** Both: a rule that can be talked over after a miss is no rule; telling it does not undo it; he may come back in a later study with limits written before. **So "two" is out tonight.** The 432 lives I had begun for him (twin, Snake, eyes) were stopped; the few that were done stay on disk and are not used.
 For a later study, to be fixed before any life: how much more hunger is real harm (the 2 points of `rules.py` are the natural choice), and the exam should look at hunger too.
 
-## Look 61: longer memory, and more of it in every lesson (written 06:50, before the first of these lives)
+## Look 61: longer memory, and more of it in every lesson (written 06:48, before the first of these lives)
 Not the slow copy. The same finding (the last lessons push him) from the other side: make each lesson itself less one-sided.
 - **soft big long** (look 57): keeps 20,000 moments, not 5,000. There: alone 104 of 144 = 72%, nothing clearly worse on any line of the nose; better than soft big is NOT shown (+7.6 [-2.1, +17.4]; on the 48 of look 56 it was 65%). Look 57 allowed it to become the next Bob. His hunger was not looked at; that is done now (`fewer_bites.py`).
 - **soft big long 32**: the same, and he relives 32 moments at every step, not 16. ("Soft big 32" without the long memory did nothing clear on 24 Bobs.)
