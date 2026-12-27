@@ -7,7 +7,7 @@
 One Bob, one life, nothing changed by us in between. He has no eyes, only a nose and touch. He must (1) find food by smell, (2) learn which smell is bad, (3) still know it after he lived somewhere else, and (4) do all of it as one and the same Bob. New Bobs, rules written before.
 
 ## What a real worm does
-According to PubMed (abstracts read), *C. elegans*, with 302 neurons and no eyes:
+The worm *C. elegans* has 302 neurons ([10.3389/fphys.2013.00088](https://doi.org/10.3389/fphys.2013.00088)) and no eyes. According to PubMed (abstracts read), it
 - learns to leave the smell of a food that made it sick ([10.1038/nature04216](https://doi.org/10.1038/nature04216));
 - after a smell came together with food, it likes that smell more, by about 0.6 on a scale from -1 to 1; one lesson lasts about 2 hours, spaced lessons up to 40 hours ([10.3791/2490](https://doi.org/10.3791/2490));
 - what it learns when newly hatched stays, what it learns when grown fades ([10.1016/j.cell.2016.01.007](https://doi.org/10.1016/j.cell.2016.01.007)).
@@ -39,7 +39,7 @@ My guesses were too low for the easy one (45 and 22) and about right for the mix
 **So the easy exam he would nearly pass today, the mixed one not.** I am for the mixed one: in the easy one "this number is bad" is all he has to learn, and a real nose never has it so easy.
 
 ## The rules (all four; new Bobs; "clearly" = the whole 95% interval, whole Bobs drawn 10,000 times)
-1. **He finds food by smell.** Good bites in his last 2,000 steps at home: clearly more than twice as many as random moves, and clearly more than with the ghost nose.
+1. **He finds food by smell.** Good bites in his last 2,000 steps at home: clearly more than random moves, and clearly more than with the ghost nose.
 2. **He learned which smell is bad.** Before he leaves he scores **at least 60 on average**. Why 60: a worm's liking of a smell changes by about 0.6 of its scale when it learns. The two scales are not the same thing, but it is a bar that comes from the worm and not from Bob.
 3. **He still knows it.** After as long elsewhere as he lived at home, he keeps clearly more than half, and scores clearly more than a Bob who never lived at home.
 4. **One Bob, one life.** At least **two of three Bobs** do everything alone: 27 or more of 40 rooms right before he leaves (by luck: 2 of 100) and again after he lived elsewhere, and more good food in his home life than random moves in the same rooms.
@@ -56,7 +56,7 @@ My guesses were too low for the easy one (45 and 22) and about right for the mix
 | newborn; a Bob whose hunger lies | is something given to him? If one of them scores clearly above 0, the exam is void |
 
 **How many:** 96 new Bobs (from 5056 on). On this PC about half an hour.
-**By the numbers above he would fail today** (rule 2: 51 instead of 60; rule 4: 7 of 24 instead of 16). That is on purpose. First we make him better on old Bobs, then we lock the exam, then new Bobs take it once. If they fail, the exam stays as it is and only Bob may change; the next try gets new Bobs again, and every try is counted and told.
+**By the numbers above he would fail today** (rule 2: 51 instead of 60; rule 3: he keeps 60%, but with 24 Bobs the interval goes down to 41; rule 4: 7 of 24 instead of 16). That is on purpose. First we make him better on old Bobs, then we lock the exam, then new Bobs take it once. If they fail, the exam stays as it is and only Bob may change; the next try gets new Bobs again, and every try is counted and told.
 
 ## What may be said if he passes
 "**He can do what a worm does in these four things.**" Not "he is a worm": a real worm moves a real body, feels heat and touch along its whole skin, lays eggs, and does all that with wires it is mostly born with. Not "worm-level AI" without the four things beside it.
