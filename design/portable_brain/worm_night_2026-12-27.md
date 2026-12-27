@@ -358,3 +358,29 @@ My guess (he is full and leaves it) was wrong; story 2 is right. When he is full
 The same 144 old Bobs, worm lives; hunger and starving are saved with them from now on.
 **Guesses** (home / after / other / alone / good bites / hunger): two 84 / 71 / 78 / 75% / 69 / 11; steady 300 84 / 70 / 78 / 73% / 67 / 13.
 **Taken only if** over 67% alone and not clearly worse than soft big on any line: the three exams, good bites, bad bites, hunger, starving. If both are, "two". If neither is, no more variants of the slow copy tonight. Then, as before, the second check on 4448-4591.
+
+### Result of look 60 (read 06:43; `look60_out.txt`): neither is taken
+| 144 old Bobs (4120-4263) | soft big | two | steady 300 |
+|---|---|---|---|
+| home, before he leaves | 81 | 86 (+5.0 [+2.2, +7.9]) | 86 (+4.8, clearly) |
+| home, after living elsewhere | 68 | 68 (+0.1) | 71 (+3.2 [-0.5, +7.0]) |
+| the other place | 78 | 79 (+1.5) | 80 (+2.9 [0.0, +6.0]) |
+| alone | 65% | 74% (+9.7 [+0.7, +18.8]) | 83% (+18.8 [+9.7, +27.8]) |
+| good bites / bad bites | 71 / 7.2 | 72 / **5.9** | 68 / **6.1** |
+| **hunger** | 10.4 | **11.4 (+1.0 [+0.2, +1.8])** | **14.1 (+3.8 [+2.8, +4.8])** |
+| **starved, of 1,000 steps** | 0.1 | **0.3 (+0.1 [+0.1, +0.2])** | **0.5 (+0.4 [+0.3, +0.5])** |
+
+Both are clearly hungrier, so by the rule written before both are out, and there are no more variants of the slow copy tonight. (Hunger measured before or after a step makes no difference: 10.38 and 10.35.)
+
+## The council, third question (`council_night_3_2026-12-27.txt`, sent 06:46, both answers read 06:47)
+"Two" is only 1 point hungrier, and an older limit of ours for another world was 2 points. I saw that after the result, so I did not choose myself. I asked whether he may sit the second check, with my broken rule told.
+**ChatGPT: no. DeepSeek: no.** Both: a rule that can be talked over after a miss is no rule; telling it does not undo it; he may come back in a later study with limits written before. **So "two" is out tonight.** The 432 lives I had begun for him (twin, Snake, eyes) were stopped; the few that were done stay on disk and are not used.
+For a later study, to be fixed before any life: how much more hunger is real harm (the 2 points of `rules.py` are the natural choice), and the exam should look at hunger too.
+
+## Look 61: longer memory, and more of it in every lesson (written 06:50, before the first of these lives)
+Not the slow copy. The same finding (the last lessons push him) from the other side: make each lesson itself less one-sided.
+- **soft big long** (look 57): keeps 20,000 moments, not 5,000. There: alone 104 of 144 = 72%, nothing clearly worse on any line of the nose; better than soft big is NOT shown (+7.6 [-2.1, +17.4]; on the 48 of look 56 it was 65%). Look 57 allowed it to become the next Bob. His hunger was not looked at; that is done now (`fewer_bites.py`).
+- **soft big long 32**: the same, and he relives 32 moments at every step, not 16. ("Soft big 32" without the long memory did nothing clear on 24 Bobs.)
+**Guess** (long 32: home / after / other / alone / good bites / hunger): 84 / 71 / 76 / 73% / 70 / 10.5.
+**The choice, fixed now:** long 32 if he has more than 104 of 144 alone and is not clearly worse than soft big on any line (hunger and starving too). If not, long, if his hunger and starving are not clearly worse. If neither, no second check tonight.
+**Then the second check** on 144 other old Bobs (4448-4591), same five rules, same bars, once. It is told as the second check of the night, after about 36 kinds of Bob on old Bobs. I expect a true "alone" of about 69%, so the check itself is no sure thing (about 7 in 10).

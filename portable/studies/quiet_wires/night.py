@@ -39,6 +39,7 @@ SB = ARMS["soft big"]
 ARMS.update({"soft big calm": dict(SB, calm=3_000.0), "soft big 32": dict(SB, relived=32), "soft bigger": dict(SB, size=(16, 48)),
              "soft big fine": dict(SB, floor=1e-4), "soft big long": dict(SB, memory=20_000), "soft big old": dict(SB, old=.75)})
 ARMS.update({"soft big know": dict(SB, steady=1_000), "soft big steady": dict(SB, steady=1_000, whole=True), "soft big steady 300": dict(SB, steady=300, whole=True), "soft big two": dict(SB, steady=1_000, whole=True, two=True)})
+ARMS["soft big long 32"] = dict(SB, memory=20_000, relived=32)
 ARMS["soft big wide"] = dict(front="in", parts="soft", cfg=brain.replace(brain.Config(), d_in=16, d_z=36, hidden=64))
 file = lambda part, arm, seed: OUT / arm.replace(" ", "_") / f"{part}_{seed}.json"
 
