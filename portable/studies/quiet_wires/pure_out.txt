@@ -1,0 +1,10 @@
+                     Snake: wall beside         Snake: body beside          Snake: apple seen  Snake: wall beside, noise     nose: good, which side          nose: good or bad   nose: good or bad, noise
+plain                                79                         78                         87                         69                        100                        100                         69
+used                                 78                         77                         88                         71                        100                        100                         94
+k 10                                 80                         79                         88                         74                        100                        100                         92
+k 3                                  79                         79                         87                         73                        100                        100                         95
+k 1                                  77                         77                         86                         72                        100                        100                         96
+k .3                                 74                         73                         82                         68                        100                        100                         97
+k .1                                 71                         70                         78                         64                        100                        100                         97
+k .03                                68                         68                         74                         61                        100                        100                         97
+soft (k 0)                           67                         67                         74                         61                        100                        100                         97

@@ -96,3 +96,29 @@ In look 45 "beside" (plain and taken apart, side by side, chance wires for both)
 | soft own middle | soft, but the middle stays |
 
 **Guesses.** Beside soft: home 70 / after 45 / other place 62; harm in Snake apples clear 30%. Beside same: 68 / 45 / 60; clear 30%. Which of the three does the Snake harm: used soft 60%, middle 15%, soft own middle 70%.
+
+### Result of look 51 (`look51_out.txt`; the same 24 old Bobs)
+| | now | beside soft | beside same | soft | middle | used soft | soft own middle |
+|---|---|---|---|---|---|---|---|
+| nose: home / after / other place | 55 / 28 / 42 | 65 / 43 / 65 | 68 / 43 / 63 | **78 / 59 / 71** | - | - | - |
+| kept, against his twin | 49% | 62% | 68% | **75%** | - | - | - |
+| Snake, apples after school | 4.8 | 3.0 | 2.4 ! | 2.1 ! | 5.6 | 2.7 ! | 1.5 ! |
+| Snake, steps after school | 196 | 140 ! | 130 ! | 141 ! | 214 | 140 ! | 146 ! |
+| eyes, house A / B | 78 / 61 | 77 / 58 | 77 / 61 | 80 / 65 | - | - | - |
+
+- **Side by side is worse than soft for his nose and does not save Snake.** Guessed 70 / 45 / 62 for his nose, that was about right; that it might spare Snake was wrong.
+- **Why Snake: whatever makes the rare, quiet senses louder than they come in** (soft, used soft, soft own middle) does the harm. Taking only the middle away does none.
+
+### Without any Bob (`snake_pure.py`, `pure.py`)
+One frozen chance layer like his, then the best straight guess of what matters. All the way apart, walls and his own body right beside him are read worse (79 -> 67). If a direction counts as at least as loud as the mean direction ("even 1") Snake loses almost nothing (77), and the difference between good and bad smell is as loud as with soft (96 of 97; plain 69). **But this measure does not see everything:** it calls "used soft" harmless for Snake (77), and real Bobs lose apples with it. So it is a hint, not a reason.
+
+## Look 52: only as far apart as is needed; lines of their own; a bigger brain (written 01:39, before the first of these lives)
+| arm | what it is | the reason |
+|---|---|---|
+| even 1 | as soft, but every direction counts as at least as loud as the mean one; gains differ at most about 3 times | what is very quiet stays quiet |
+| even 3 | the same with three times the mean; at most about 2 times | milder |
+| own lines | side by side, but each way in has 16 lines of its own into his senses part, so they do not crowd each other | his plain way in stays whole |
+| own lines big | the same with 36 numbers in his senses part (now 24) | and there is room behind it |
+| big | the main Bob with 36 numbers | control: does size alone do it? |
+First worm and Snake for all five, then the twin and eyes. The three questions stay the same for every Bob and every world; nothing knows a smell or a food.
+**Guesses.** Home / after / other place: even 1 72 / 50 / 64; even 3 66 / 42 / 56; own lines 68 / 45 / 63; own lines big 72 / 52 / 66; big 57 / 33 / 45. Snake apples clearly less than now: even 1 45%, even 3 25%, own lines 45%, own lines big 35%, big 5%.

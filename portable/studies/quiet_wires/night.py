@@ -30,7 +30,9 @@ ARMS = {"now": {}, "random": None,
         "dream": dict(dream=16), "quiet dream": dict(front="quiet", dream=16), "in dream": dict(front="in", dream=16),
         "soft": dict(front="in", parts="soft"), "half": dict(front="in", parts="half"), "fast": dict(step=4.0), "busy": dict(dream=16, every=4), "soft busy": dict(front="in", parts="soft", dream=16, every=4), "soft fast": dict(front="in", parts="soft", step=4.0),
         "beside soft": dict(front="beside", parts="soft"), "beside same": dict(front="beside, same", parts="soft"),
-        "middle": dict(front="in", parts="middle"), "used soft": dict(front="in", parts="used soft"), "soft own middle": dict(front="in", parts="soft, own middle")}
+        "middle": dict(front="in", parts="middle"), "used soft": dict(front="in", parts="used soft"), "soft own middle": dict(front="in", parts="soft, own middle"),
+        "even 1": dict(front="in", parts="even 1"), "even 3": dict(front="in", parts="even 3"),
+        "own lines": dict(front="own lines", parts="soft", size=(32, 24)), "own lines big": dict(front="own lines", parts="soft", size=(32, 36)), "big": dict(size=(16, 36))}
 file = lambda part, arm, seed: OUT / arm.replace(" ", "_") / f"{part}_{seed}.json"
 
 

@@ -3,6 +3,8 @@
   front="in"                       his senses are taken apart on the way in; he still guesses and stores the plain ones
   front="quiet"                    the plain way in stays; beside it wires from the taken-apart senses, which start at 0
   front="beside"                   like quiet, but these wires start by chance, like all his others; "beside, same": and both ways in start at .71, so that the whole is as loud as before
+  front="own lines"                like beside, but each way in has lines of its own into the senses part: the plain senses the first half of d_in, the taken-apart ones the second half
+  size=(d_in, d_z)                 how many lines into the senses part, how many numbers in it (main Bob 16, 24)
   parts="white"/"used"             how they are taken apart: White (each against its own usual, and those that move together apart), Used (only against its own usual)
   parts="white, then still"        White, but it stops changing after 2,000 steps (to find reasons)
   dream=n, run=k                   his senses part relives too: n stretches of up to k steps every 16 steps
@@ -10,10 +12,11 @@
   calm=t                           his senses part learns ever more slowly: step / (1 + steps lived / t)
   step=x                           the step with which his senses part learns, times x
   every=k                          besides, his senses part relives every k steps (the stretches named by dream and run)
-  parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far; "used soft": Used, as loud as before; "middle": only the middle is taken away; "soft, own middle": soft, but the middle stays
+  parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far; "used soft": Used, as loud as before; "middle": only the middle is taken away; "soft, own middle": soft, but the middle stays; "even k": as soft, but a direction counts as at least k x the mean loudness, so what is very quiet stays quiet
 The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
 import ctypes as C
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +28,7 @@ from portable.fast import engine  # noqa: E402
 from portable.studies.quiet_wires import build_core  # noqa: E402
 
 engine.LIB, engine._lib = build_core.LIB, None
-FRONTS = {"plain": 0, "in": 1, "quiet": 2, "beside": 2, "beside, same": 2}
+FRONTS = {"plain": 0, "in": 1, "quiet": 2, "beside": 2, "beside, same": 2, "own lines": 2}
 
 
 class Apart:
@@ -52,8 +55,8 @@ class Apart:
             else:
                 e, V = np.linalg.eigh(self.C)
                 e = np.maximum(e, 0)
-                g = (e + self.floor) ** (-.25 if self.how == "half" else -.5)
-                if self.how in ("soft", "half", "soft, own middle"):                            # the volume stays what it was
+                g = (e + (float(self.how[5:]) * e.mean() if self.how.startswith("even") else self.floor)) ** (-.25 if self.how == "half" else -.5)
+                if self.how in ("soft", "half", "soft, own middle") or self.how.startswith("even"):                            # the volume stays what it was
                     g = g * np.sqrt(e.sum() / (g ** 2 * e).sum())
                 self.T[...] = V @ np.diag(g) @ V.T
 
@@ -71,8 +74,9 @@ def lib():
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, cfg=None):
-        super().__init__(cfg or Config(), np.random.default_rng(seed))
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, cfg=None):
+        cfg = cfg or (replace(Config(), d_in=size[0], d_z=size[1]) if size else Config())
+        super().__init__(cfg, np.random.default_rng(seed))
         self.front, self.kind, self.parts, self.floor, self.ways, self.seed = FRONTS[front], front, parts, floor, {}, seed
         if dream:
             lib().pb_dream(self._c, dream, run, seed)
@@ -90,6 +94,11 @@ class Bob(engine.FastAgent):
                 a.wires[0][...] = a.slow[...] = f * b.inp.params["W"].std() * np.random.default_rng([self.seed, 61, i]).standard_normal((n, k))
                 b.inp.params["W"][:n] *= f
                 b.slow_inp["W"][:n] *= f
+            if self.kind == "own lines":
+                b = self._bundles[i].adapter
+                a.wires[0][:, k // 2:] = a.slow[:, k // 2:] = b.inp.params["W"].std() * np.random.default_rng([self.seed, 61, i]).standard_normal((n, k - k // 2))
+                b.inp.params["W"][:n, k // 2:] = 0
+                b.slow_inp["W"][:n, k // 2:] = 0
             lib().pb_front(self._c, self._cbody[i], self.front, engine._p(a.felt), engine._p(a.T), engine._table(a.wires), engine._p(a.slow))
             self.ways[i] = a
         return i
