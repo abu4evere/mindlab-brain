@@ -78,4 +78,17 @@ Both parts would be wiring that we write; what is in them is his. Danger to look
 - As written before the run: a "no" here is weaker than a "yes". It does not say that both parts forgot equally.
 - Reliving teaches only his know-how, never his senses part. So while he is away, nothing holds his senses part to home. Letting it relive too was tried once in Snake and Button World (forgetting_cure_draft_v1.md, 15 Bobs: -23 [-73, +36], unclear), not here.
 
-## Look 43 (begun): is anything given to him by "white"? `look43.py`
+## Look 43: is anything given to him by "white"? (`look43.py`; the rule was written before: GIVEN if one of the first four is above 0 with its whole interval)
+| the exam at home | balance |
+|---|---|
+| newborn, not one step lived | 2 [-3, 7] |
+| only his nose has learned (6,000 random steps), the brain is newborn | 2 [-4, 9] |
+| his hunger lied to him for 6,000 steps | -7 [-19, 5] |
+| he lived only in the other place | 0 [-8, 8] |
+| *he himself (look 40)* | *83 [79, 88]* |
+
+- **Nothing is given.** Good bites in 1,000 steps: 60 by his nose, 20 with a nose that smells foods that are not there (difference 41 [35, 46]).
+- What WE wrote: a part that takes apart what always moves together. What HE learned: which smell is good.
+
+## Still open for "white"
+Does it do harm in Button World, in Snake and with eyes? New Bobs. Only then the question whether it goes into the main Bob (needs the creator's yes).
