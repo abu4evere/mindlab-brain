@@ -1,0 +1,34 @@
+24 old Bobs, a world of his own for each; balance, 100 = always the good food, 0 = guessing
+  home, before he leaves          47.2 [37.3, 56.9]
+  home, after living elsewhere    27.8 [18.6, 37.5]
+  home, his twin who stayed       50.3 [41.6, 58.9]
+  the other place                 30.5 [22.9, 38.4]
+  kept, against his twin          55% [40, 70]
+  good bites of 1,000 steps: nose 60, random moves 29, difference 30.7 [24.0, 37.9]
+  27 of 40 rooms: before 15, after 9, both and more food than random moves 6, the other place too 3 of 24
+  30 of 40 rooms: before 9, after 5, both and more food than random moves 3, the other place too 0 of 24
+Bob by Bob: home (size, good, bad, smell) | steps away | before / after / his twin / other place
+  4096 (6, 3, 3, 'short')        4000     55   25   32   25
+  4097 (8, 3, 2, 'normal')       7000     68   12   48   42
+  4098 (6, 2, 3, 'short')        9000     60    3   57   52
+  4099 (8, 2, 2, 'normal')       4000     45   10   30   12
+  4100 (9, 2, 2, 'short')        9000     52   62   68   18
+  4101 (6, 2, 2, 'short')        7000     85   65   88   25
+  4102 (7, 2, 3, 'far')          8000     43   40   60   60
+  4103 (6, 3, 2, 'short')        7000     62    5   55    5
+  4104 (9, 3, 3, 'far')          4000      0    5   25   40
+  4105 (8, 2, 3, 'normal')       5000     57   62   60   20
+  4106 (8, 2, 3, 'short')        7000     85   62   95   45
+  4107 (6, 3, 2, 'far')          6000     25   32   48   30
+  4108 (8, 3, 2, 'short')        9000     82   42   78   55
+  4109 (8, 3, 3, 'far')          8000     42   25   40   55
+  4110 (8, 2, 2, 'far')          4000     15    3   20   10
+  4111 (7, 2, 3, 'normal')       9000     60   10   62    0
+  4112 (6, 2, 3, 'normal')       5000     20   -5   32   12
+  4113 (8, 2, 3, 'far')          3000     45   45   42   45
+  4114 (7, 3, 3, 'short')        9000     65   12   65    0
+  4115 (7, 3, 3, 'normal')       7000     38   50   35   60
+  4116 (8, 3, 2, 'short')        5000     72   25   70   60
+  4117 (7, 3, 3, 'short')        3000     45   70   62   25
+  4118 (7, 2, 2, 'far')          3000     10    5    3   30
+  4119 (8, 3, 3, 'far')          5000      0    0   32    5
