@@ -106,4 +106,26 @@ Both parts would be wiring that we write; what is in them is his. Danger to look
 - What we think, not tested: his nose gives him twelve numbers that all say nearly the same, so taking them apart helps. His eyes give him numbers that each mean something already ("an apple, three steps ahead"). Taking those apart mixes them and makes rare, small things loud.
 - It would be a coin to say "use it for noses only": then WE would know what a nose is. He would have to find out himself where it helps.
 
-## Look 45 (begun): both, side by side, and he learns which to use. `look45.py`
+## Look 45: both, side by side, and he learns which to use (`look45.py`; the same 24 old Bobs, words and guesses before the first life)
+| | now | "white" | both beside each other | against now | |
+|---|---|---|---|---|---|
+| worm, home before he leaves | 47 | 83 | 72 [64, 79] | +24 [15, 34] | HELP |
+| worm, home after living elsewhere | 28 | 55 | 36 [24, 46] | +8 [-4, 19] | not clear |
+| worm, the other place | 31 | 75 | 67 [60, 75] | +37 [29, 44] | HELP |
+| Snake, apples a life after school | 6.1 | 3.1 | 3.9 [3.0, 4.8] | -2.2 [-4.5, -0.4] | HARM |
+| Snake, steps a life after school | 204 | 157 | 164 [140, 188] | -41 [-82, -4] | HARM |
+| Button World, hunger | 10.6 | 12.8 | 12.9 [11.8, 14.1] | +2.3 [0.7, 3.8] | HARM |
+| Snake, apples a life after Button World | 3.0 | 1.9 | 1.6 [1.4, 1.9] | -1.4 [-2.3, -0.6] | HARM |
+| Snake, steps a life after Button World | 133 | 94 | 93 [77, 110] | -40 [-84, 1] | not clear |
+| eyes, house A | 82 | 75 | 73 [67, 79] | -8 [-16, -1] | HARM |
+| eyes, house A after living in B | 26 | 20 | 20 [5, 34] | -6 [-18, 5] | not clear |
+| eyes, house B | 61 | 51 | 50 [40, 61] | -10 [-18, -3] | HARM |
+
+Alone, 30 of 40 before and after: 4 of 24 (now 3, "white" 12).
+- Guessed right for his nose at home (72), wrong for the rest: the harm is nearly as big as with "white" alone. **He does not learn to leave aside what does not help him.** The fear written before (the loud half drowns the quiet one) fits, but it was not tested by itself.
+- It keeps less of home than "white" alone. So it is not better anywhere than one of the two.
+- **Not adopted.** The main Bob stays as he is.
+
+## Where this stands, and a stop
+Five ways to treat the senses were tried on the same 24 Bobs (used, known, both of them, "white", beside). Trying more until one looks good on these 24 would be fooling ourselves. So no sixth one before there is a reason for it that is written down first. The problem is now a clearer one: **how does a brain find out, by itself and in every world anew, which way of taking in the world helps there?**
+Claude's idea (not built, not told to the creator yet): he already guesses at every step what comes next. The way of sensing with which he guesses better, also his own hunger, becomes louder; the other one quieter. General, and it sees no food.

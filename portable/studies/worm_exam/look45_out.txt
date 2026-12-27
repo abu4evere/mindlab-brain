@@ -1,0 +1,12 @@
+Worm: before                              now   47.2   white   83.4   beside 71.5 [63.5, 78.5]       beside - now 24.3 [14.9, 33.8]       HELP
+Worm: after                               now   27.8   white   54.5   beside 35.5 [23.6, 46.3]       beside - now 7.7 [-3.9, 19.1]        not clear
+Worm: other place                         now   30.5   white   74.7   beside 67.4 [59.9, 74.6]       beside - now 36.9 [29.3, 44.4]       HELP
+Worm: alone, 30 of 40 before and after: 4 of 24 (now 3, white 12)
+Snake: apples a life, after school        now    6.1   white    3.1   beside 3.9 [3.0, 4.8]          beside - now -2.2 [-4.5, -0.4]       HARM
+Snake: steps a life, after school         now  204.4   white  157.1   beside 163.6 [139.7, 187.5]    beside - now -40.8 [-81.9, -3.8]     HARM
+Button World: hunger (100 = starving)     now   10.6   white   12.8   beside 12.9 [11.8, 14.1]       beside - now 2.3 [0.7, 3.8]          HARM
+Snake: apples a life, after Button World  now    3.0   white    1.9   beside 1.6 [1.4, 1.9]          beside - now -1.4 [-2.3, -0.6]       HARM
+Snake: steps a life, after Button World   now  133.3   white   94.1   beside 93.2 [77.3, 109.7]      beside - now -40.1 [-84.0, 0.9]      not clear
+Eyes, house A                             now   81.6   white   75.2   beside 73.3 [66.7, 79.2]       beside - now -8.2 [-15.7, -1.0]      HARM
+Eyes, house A, after B                    now   25.8   white   19.8   beside 19.5 [5.0, 34.0]        beside - now -6.4 [-17.5, 5.0]       not clear
+Eyes, house B                             now   60.7   white   51.2   beside 50.3 [39.5, 60.5]       beside - now -10.4 [-17.7, -3.3]     HARM
