@@ -330,10 +330,31 @@ It fits what the creator said on 25 Dec: "One bad outcome is evidence, not proof
 Guesses: steady 84 / 73 / 79 / 78%: right for home and alone, too high after coming home. So when he lives with it himself, the slow copy brings less than when it is only put on for the exam (after +0.8, not +6.9).
 **By the rule I wrote before, neither is taken:** "not clearly worse than soft big on any line of the nose", and good bites are such a line. That stands. No second check yet.
 
-## Look 59: why does he eat less when he knows more? (written 06:13, before the first of these lives; `fewer_bites.py`)
+## Look 59: why does he eat less when he knows more? (written 06:11, before the first of these lives; `fewer_bites.py`)
 Only watching: the same lives at home once more, with his hunger beside every bite. One good bite in 70 steps is all he needs (14 of 1,000 steps); he eats 64 or 71. So most bites fill nothing.
 **Two stories, and what each must show:**
 1. *He is full and leaves it.* Then his mean hunger and his starving are the same or lower than soft big's, and the missing bites are bites at hunger near 0.
 2. *He really does worse in life* (slower, stuck, too set in his ways). Then his hunger is higher, and he eats less when he is hungry.
 **Guess:** story 1, 65 to 35.
 **What may follow:** story 1 does not undo the rule above by itself: I wrote "any line". It would mean that the line was a poor one, and changing a rule after seeing the result is what we do not do. Then the question goes to the council, with this said first. Story 2: steady is out as he is.
+
+### Result of look 59 (read 06:21; `look59_out.txt`): he really lives worse. "Steady" is out as he is
+| 144 old Bobs, the last 2,000 steps at home | soft big | steady |
+|---|---|---|
+| hunger (0 to 100) | 10.4 | **15.4** (+5.0 [+3.9, +6.2]) |
+| starved, of 1,000 steps | 0.1 | **0.6** (+0.5 [+0.4, +0.6]) |
+| time with a hunger over 50 | 3% | **9%** |
+| good bites of 1,000 steps when so hungry | 26 | **11** |
+| stopped by a wall | 20% | 24% (+4.3 [+2.0, +6.7]) |
+
+My guess (he is full and leaves it) was wrong; story 2 is right. When he is full both eat the same. The difference is when things go badly: the steady one gets stuck, goes on doing what he always does, and starves more. The quick one's newest lessons get him out: what fails now is worth less at the next step. **So the wobble that costs him rooms in the exam is also what gets him out of trouble in life.** The rule about "any line of the nose" caught it; the exam alone would not have. And no rule of the exam looks at how hungry he is; that is a hole in the exam, told here, and hunger goes into what the exam tells.
+
+## Look 60: ask both (written 06:22, before the first of these lives; checked: with an average over one step both arms are soft big, move for move)
+| arm | how he chooses |
+|---|---|
+| **soft big two** | he asks both, the quick wires and the slow copy (1,000 steps), and goes by the middle of what they expect of each move. When all is well they agree, and half of the wobble is gone; when he is stuck the quick one changes its mind and pulls him out |
+| soft big steady 300 | only the slow copy, but over 300 steps: less steady, sooner out |
+
+The same 144 old Bobs, worm lives; hunger and starving are saved with them from now on.
+**Guesses** (home / after / other / alone / good bites / hunger): two 84 / 71 / 78 / 75% / 69 / 11; steady 300 84 / 70 / 78 / 73% / 67 / 13.
+**Taken only if** over 67% alone and not clearly worse than soft big on any line: the three exams, good bites, bad bites, hunger, starving. If both are, "two". If neither is, no more variants of the slow copy tonight. Then, as before, the second check on 4448-4591.

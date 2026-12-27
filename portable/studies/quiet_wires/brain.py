@@ -16,6 +16,7 @@
   every=k                          besides, his senses part relives every k steps (the stretches named by dream and run)
   parts="soft"/"half"              White, but as loud all together as his plain senses are; half: only half as far; "used soft": Used, as loud as before; "middle": only the middle is taken away; "soft, own middle": soft, but the middle stays; "even k": as soft, but a direction counts as at least k x the mean loudness, so what is very quiet stays quiet
   steady=t, whole=True/False       he acts with a slow copy of what he knows: the average of his know-how (predictor, need head, scorer) over about his last t steps (as long as he is younger, over all he has lived). Learning goes on in the quick one as before. whole: his senses part too, then his old slow copy (which his curiosity uses to know a situation again) is the one with t
+  two=True                         with steady: he asks both, the quick one and the slow copy, and goes by the middle of what they expect of each move
 The taking apart is learned from what comes in, for all senses alike; it sees no hunger and no food."""
 import ctypes as C
 import sys
@@ -77,14 +78,14 @@ def lib():
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, relived=None, memory=None, old=None, cfg=None, steady=0, whole=False):
+    def __init__(self, seed, front="plain", parts="white", dream=0, run=1, weight=1.0, calm=0.0, step=1.0, every=0, floor=1e-3, size=None, relived=None, memory=None, old=None, cfg=None, steady=0, whole=False, two=False):
         cfg = cfg or (replace(Config(), d_in=size[0], d_z=size[1]) if size else Config())
         cfg = replace(cfg, replay_batch=relived or cfg.replay_batch, replay_size=memory or cfg.replay_size, replay_old_share=old or cfg.replay_old_share)
         if whole:
             cfg = replace(cfg, slow_rate=0.0)                               # the slow copy is moved here, see learn
         super().__init__(cfg, np.random.default_rng(seed))
         self.know, self.mean = {}, {}
-        self.steady, self.whole, self.quick, self.slow, self.age = steady, whole, {}, {}, {}
+        self.two, self.steady, self.whole, self.quick, self.slow, self.age = two, steady, whole, {}, {}, {}
         if steady:
             self.plan_fn = self.calm_plan
             if whole:
@@ -125,15 +126,20 @@ class Bob(engine.FastAgent):
         return i
 
     def calm_plan(self, z, n_actions, act_emb, model, value, needs, lp_bonus, cfg, rng):
+        bonus = [lp_bonus(a) for a in range(n_actions)]
+        best = self.scores(z, needs, bonus) if self.two else 0
         now, mean = self.know[self._attached_id], self.mean[self._attached_id]
         own = [x.copy() for x in now]
         for x, m in zip(now, mean):
             x[...] = m
         try:
-            return self.fast_plan(self._hsn.copy() if self.whole else z, n_actions, act_emb, model, value, needs, lp_bonus, cfg, rng)
+            slow = self.scores(self._hsn.copy() if self.whole else z, needs, bonus)
         finally:
             for x, m in zip(now, own):
                 x[...] = m
+        best = .5 * (best + slow) if self.two else slow
+        ties = np.flatnonzero(best == best.max())                           # as fast_plan does
+        return int(ties[0] if len(ties) == 1 else ties[int(rng.integers(len(ties)))]), self.calls
 
     def learn(self, obs_before, a, obs_after):
         super().learn(obs_before, a, obs_after)
