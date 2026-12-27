@@ -1,4 +1,4 @@
-# When is a place new? Taking coin 1 out (looks from 35 on, begun 26 Dec 2026, 20:25)
+# When is a place new? Taking coin 1 out (looks from 35 on, begun 26 Dec 2026, 20:14)
 
 **Why:** step 1 of `one_bob_draft_v2.md`. The rule part calls a place new when his calm view is further than **1.2** from every place he knows. We measured our two houses and put the number between them (`keep_rule/scale_look.py`). That is a coin in his pocket. The creator, 26 Dec, about 13:35: "we cannot give coin for him so if you saying its general not specific one that would be fine"; 26 Dec, about 20:10, asked whether the coin shall come out now: "yes".
 **These are looks on old Bobs, not a test.** Nothing here may be claimed. Bob himself (`portable/core`) is not changed.
@@ -19,7 +19,7 @@ The main Bob (HERE) lives as he is; what he sees is written down, and the ways a
 
 **A way is good enough when**, in the houses and through all three other bodies: at least 11 of 12 Bobs notice the other house within 30 steps, fewer than 5% of the later steps there (from step 500 on) are taken for home, and the middle Bob knows at most 8 places in the end. If WIDE is good enough, it is taken. If only JUMP is, JUMP. If neither, nothing is built and I think again. The harder house and the two other worlds are only looked at.
 
-**My guesses (26 Dec, 20:25, before the first life):** OLD is good enough in the body it was made for and breaks in at least two of the other three bodies (85%). WIDE is good enough everywhere (50%; the other house may lie just at three times the usual). JUMP is good enough everywhere (45%). In Snake WIDE finds more places than OLD (60%). The harder house is missed by all ways by most Bobs (60%).
+**My guesses (26 Dec, 20:14, before the first life):** OLD is good enough in the body it was made for and breaks in at least two of the other three bodies (85%). WIDE is good enough everywhere (50%; the other house may lie just at three times the usual). JUMP is good enough everywhere (45%). In Snake WIDE finds more places than OLD (60%). The harder house is missed by all ways by most Bobs (60%).
 
 ## After look 35 (only if a way is good enough)
 Look 36: the rule part is written once, cleanly, into the engine of the main Bob: this way instead of 1.2, places and rules belonging **to a body**, the leftover switch `food` gone. Check first: with 1.2 and the old settings he must live the lives of `studies/head` again, move by move. Then 48 old Bobs: does he still keep his home?
