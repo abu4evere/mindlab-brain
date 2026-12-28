@@ -201,6 +201,13 @@ Every piece exists already. Closest, and how much was read:
   - In agents: Nikishin et al. 2018, *Improving Stability in Deep Reinforcement Learning with Weight Averaging* (a workshop paper), and Averaged-DQN (arXiv 1611.01929) [search summaries]. The idea itself is old (Polyak & Juditsky 1992) [from memory, to check].
   - In brains: memories that begin in fast parts of a connection and move on into slower ones keep far more (Benna & Fusi 2016, PubMed, 10.1038/nn.4401) [abstract]. Agents with such connections: Kaplanis et al. 2018, in section 3.
 
+- **What was kept, how fast it is learned again, and the life after coming back (28 Dec 2026): the parts are known; we add little.**
+  - **Closest on measuring:** Ashley, Ghiassian & Sutton 2021 (arXiv 2102.07686) [main text and appendix C read]: retention and relearning rank four optimizers differently, on two image tasks, every method trained to the same accuracy first. Their reinforcement learning tests have a fixed behaviour and one phase, so retention and relearning are not measured there; they leave the control case open.
+  - **Closest on the design:** Yang, Thompson & Konidaris 2026 (arXiv 2609.18167) [most of it read through a tool]: learning agents copied from one checkpoint get different replay rules in worlds that change back, and which rule wins is predicted from how strong and how frequent the changes are. One rule for the whole run; no test at the return with learning off; no length of stay.
+  - Zhou 2026 (arXiv 2610.22381) [first half]: relearning measured from fixed checkpoints in a language model, with what was left over taken into account.
+  - **The general idea:** Kumar et al. 2025 (arXiv 2307.04345) [sections 2.3 and 6.1]: remembering is not a goal in itself; quick relearning can be enough. De Lange et al. 2023 (arXiv 2205.13452) [partly]: a loss followed by recovery is hidden if one looks late.
+  - Checked and different: Wolczyk et al. 2024 (arXiv 2402.02868), Wolczyk et al. 2022 (arXiv 2209.13900), Graham 2026 (arXiv 2608.08673) [partly summaries].
+
 ## First reading order (Claude's suggestion)
 1. Hung et al. 2019 (the delay wall's closest work, now). 2. Galef et al. 1999 (before V2-31). 3. Moerland et al.
 (emotions). 4. Kirkpatrick et al. 2017 and CLEAR (forgetting).
