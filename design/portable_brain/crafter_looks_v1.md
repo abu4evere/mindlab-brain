@@ -51,3 +51,24 @@ Prior work: the older entries in `exam_crafter/CX1/questions.md`; the game's pap
 - **He does not act on it.** Beside a zombie he does about the same moves as elsewhere: walks 36, 30, 27% (elsewhere 29, 24, 26), hits 7, 1, 5% (6, 3, 5).
 - One reason we know of: with 17 moves his 60 thoughts a step do not even reach to the end of his second move (17 + 3 x 17 = 68); in his other worlds with 3 to 5 moves they reach all three. And a zombie has 5 health, a hit without a sword takes 1.
 - Three Bobs and one look: a hint, no result.
+
+## Look 67: is it pain that he lacks, or thinking far enough? (the creator's "yes", 27 Dec; written 20:18, before the first of these lives)
+`portable/studies/crafter_bob/think.py`. 48 old Bobs, 4120-4167, 30,000 steps each, the worlds of look 64 in the same order. Nothing else is changed in the game or in Bob.
+
+| | |
+|---|---|
+| now | the main Bob |
+| far | the main Bob with 120 thoughts a step, not 60: with 17 moves that is just enough for all three moves ahead. In his other worlds he never uses more than 60, so there he is the same Bob, move for move (checked in Snake and Button World) |
+| pain | the main Bob in a body where lost health is a need like hunger. **Only to compare; the creator does not want pain put into Bob, and he will not be made from this one** |
+| random | random moves |
+
+Known beside it: the game itself pays its usual learners for health (0.1 for every point won or lost) and for each of the 22 things done the first time (Hafner 2021, and `env.py` line 97). Our Bob gets neither.
+
+**What counts, as in look 64:** steps lived for every death in the last 10,000 steps. Clear = the whole 95% interval on one side of 0.
+- far clearly longer than now: thinking further helps.
+- pain clearly longer than now: feeling the loss helps.
+- far against pain: only if one is clearly longer do I say which helps more; "he does not need pain" only if far is clearly longer than now and not clearly shorter than pain.
+- Neither: then it is something else (too few steps, or he cannot find out what helps against a zombie), and I say so.
+Beside it, told only: how they die, zombies beaten, what he does beside a zombie, drinks, hunger, thirst.
+
+**Guesses.** Steps at the end: now 170, far 174, pain 177, random 166. far clearly longer than now: 40%. pain clearly longer than now: 50%. far longer than pain on average: 45% (I told the creator my bet is on thinking further; written down in numbers I am less sure). Somebody reaches 200: 7%.
