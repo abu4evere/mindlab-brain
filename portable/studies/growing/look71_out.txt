@@ -1,0 +1,40 @@
+
+price 0: 24 lands, 1152 first ones, lived 2242 steps in the middle, had a child 9%; bodies every 1,000 steps [27.8, 19.7, 11.3, 5.5, 6.5, 9.8, 8.0, 4.2]; limit reached 0
+  steps lived: what a doubling does [99 of 100, over lands]
+    cells     +201.02 [+15.64, +372.99]  clear
+    memory    +153.40 [-28.41, +353.53]
+    speed     +182.56 [+10.87, +357.37]  clear
+    curious   -121.62 [-316.61, +92.35]
+    nothing    +35.61 [-134.32, +182.88]
+  children: what a doubling does [99 of 100, over lands]
+    cells       +0.03 [-0.02, +0.08]
+    memory      +0.04 [-0.01, +0.08]
+    speed       -0.06 [-0.16, -0.00]  clear
+    curious     -0.01 [-0.06, +0.05]
+    nothing     -0.03 [-0.08, +0.02]
+  steps lived by thirds, small / middle / big
+    cells   2080 / 2217 / 2429
+    memory  2041 / 2333 / 2353
+    speed   2072 / 2351 / 2303
+    curious 2316 / 2239 / 2172
+    nothing 2262 / 2190 / 2273
+
+price 0.2: 24 lands, 1152 first ones, lived 2115 steps in the middle, had a child 9%; bodies every 1,000 steps [26.7, 18.1, 11.1, 5.2, 5.7, 9.0, 7.5, 4.2]; limit reached 0
+  steps lived: what a doubling does [99 of 100, over lands]
+    cells     -289.03 [-514.40, -102.57]  clear
+    memory    -426.62 [-565.45, -292.74]  clear
+    speed     +471.81 [+204.84, +736.30]  clear
+    curious   -105.38 [-303.96, +80.04]
+    nothing   -142.65 [-358.32, +77.05]
+  children: what a doubling does [99 of 100, over lands]
+    cells       -0.03 [-0.08, +0.01]
+    memory      -0.06 [-0.10, -0.02]  clear
+    speed       +0.03 [-0.01, +0.07]
+    curious     -0.03 [-0.09, +0.02]
+    nothing     -0.00 [-0.06, +0.06]
+  steps lived by thirds, small / middle / big
+    cells   2260 / 2265 / 1821
+    memory  2469 / 2073 / 1804
+    speed   1710 / 2134 / 2502
+    curious 2243 / 2028 / 2075
+    nothing 2295 / 1958 / 2093
