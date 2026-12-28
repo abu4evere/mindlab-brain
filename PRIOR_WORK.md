@@ -161,6 +161,8 @@ from general knowledge; to read before citing in a paper).
 ## 9. Worlds like ACL
 - Polyworld (Yaeger 1994, Artificial Life III): evolving creatures with simple brains, food and others, decades ago.
 - Newer many-agent worlds: Neural MMO (Suarez et al. 2019), Melting Pot (Leibo et al. 2021). To check.
+- **Brains that change size over generations** (28 Dec 2026, for `design/portable_brain/long_look_v1.md`). Heesom-Green, Shock & Nitschke 2026, *Big Brains and Changing Environments: Cause or Consequence?* (arXiv 2609.15569) [read for me in full]: networks evolve and also learn within a life, bigger ones cost energy, 1,100 generations of 150, a written score and no free births and deaths. Changing worlds did not make brains bigger; big ones mostly came from quiet times before and then helped. No check against luck was found in it, and the agents do not change their own world. Their 2025 paper (arXiv 2511.20018): strong seasons kept brains small.
+- **Telling luck from selection:** "neutral shadows" (Bedau, Snyder & Packard 1998; made general by Rechtsteiner & Bedau 1999) [search summary]; a family tree on which the dice are thrown again is "gene dropping" (MacCluer, VandeBerg, Read & Ryder 1986, Zoo Biology 5:147-160) [search summary]. Our way of counting is theirs, not ours.
 
 ## 10. Has anybody done the whole thing? (23 Dec 2026, after the creator was advised to check the literature)
 **The full check is in `LITERATURE_CHECK.md`** (37 papers: 6 read whole or mostly, 24 in the parts that matter, 7 only as abstracts). In short: every piece is known, also most of our cure; the whole mix was not found, which is not proof.
