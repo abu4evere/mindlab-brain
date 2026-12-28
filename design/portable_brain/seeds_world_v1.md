@@ -63,3 +63,51 @@ If there is no garden, the next question is the creator's: **what would make him
 - Changing one's own surroundings and then living under the change: niche construction (Laland, Odling-Smee, Feldman); as a drive toward more complex creatures in simulations: Taylor 2004 [see `roundtable_growing_bobs_v1_2026-12-27.md`]. Seeds thicker where animals go is ordinary ecology.
 - A bird said to grow a garden around its bower by accident (spotted bowerbird): looked for, could not be confirmed; do not cite.
 - Not found in two searches: a creature that LEARNS in its life, with nothing told, in such a land. "Not found" is not "new".
+
+## Staying (the creator's answer, 27 Dec, about 22:12, pasted into the chat)
+> A place that becomes more valuable the longer he lives there. Early humans settled where food, water, shelter and accumulated resources made staying worthwhile. Some settled even before agriculture. Bob doesn't need a built-in concept of home. Staying should simply become more beneficial than leaving.
+
+Whose words these are first is not known (pasted). Checked: people who settled before they farmed are well known (the Natufians in the Levant, about 14,500 to 11,500 years ago: dense wild cereals, storage pits; how settled they were is debated) [search summaries].
+
+**What must not be done:** a law that says "a place gets better the longer you stay", or a number that grows for him there. That would be home, written by us.
+**What may be done:** plain nature from which it follows. Of the two we have, the garden already makes a place better by living there; but wandering still pays more. Why? In this land every move is a step: he cannot rest, so staying saves him nothing. And with one or four bodies there is fruit everywhere.
+So two plain things are looked at with walkers, before any Bob: resting is possible and costs less than walking (every animal), and more bodies. `portable/studies/growing/staying.py`, guesses in it, written before the first run. The land's other numbers are not changed. New in `seeds.py`: `rest`, off unless asked for; look 68 was lived without it.
+
+## Result of look 68 (27 Dec, 22:19; `look68_out.txt`; 24 old Bobs of every kind, 21,000 steps, last third)
+| | good bites of 1,000 steps | bad bites | starved | hunger | near him / near any cell | bad plants left, % of all plants, at the end |
+|---|---|---|---|---|---|---|
+| **here** (his seeds fall where he is) | 90 | 0.7 | 0 | 6 | **1.19** | 2 |
+| dice (anywhere) | 103 | 0.2 | 0 | 5 | 1.02 | 0 |
+| main Bob, here | 72 | 3.1 | 0.01 | 7 | 1.14 | 6 |
+| his hunger lies | 31 | 32 | 4.3 | 36 | 1.19 | 47 |
+| never learns | 11 | 8 | 6.2 | 56 | 1.14 | 47 |
+| random moves | 30 | 17 | 2.6 | 33 | 1.13 | 34 |
+
+**By the rules written before:**
+1. *He lives there:* yes, clearly, against all three. Good minus bad bites +76 [+67, +85] over random moves.
+2. *A garden by accident:* **no.** Plants stand clearly a little thicker where he goes than under `dice` (+0.17 [+0.12, +0.22]), but 1.19 is far from 1.5. Random moves have about the same (1.13; difference +0.06 [-0.01, +0.12]), so it takes no skill.
+3. *It pays:* no. He is a little hungrier than under `dice` (+1.0 [+0.3, +1.7]).
+
+**Seen, not asked for before (so only a hint): he changed the whole land.** It began with as many bad plants as good ones. At the end 2 of 100 are bad; in 8 of 24 lands none is left. He leaves the bad fruit alone, so only good seeds go through him, and the good plants take the room. Where his hunger lies or he never learns, it stays at half. Nobody told him, and he cannot know. It is the plants' side of the old story of farming (see Marriott & Chebib above).
+The other side of it: his world is solved then. Nothing bad is left to know. Seeds alone do not keep a world interesting.
+
+**Guesses:** he lives there 90%: yes, better than guessed (good 60, bad 15, hunger 20). near/any 1.2 and 1.05: 1.19 and 1.02. Clearly higher 60%: yes. A garden 10%: no. It pays 15%: no. Main Bob fewer good, more bad bites 70%: yes. Hunger lies, eats both alike: yes. Never learns, starves more than random: yes.
+
+## Result of `staying.py` (27 Dec, 22:21; `staying_out.txt`; walkers, 6 lands each)
+Hunger, settlers | wanderers, and the smallest and largest difference of the six lands:
+
+| bodies | resting costs as much as a step | resting costs a third |
+|---|---|---|
+| 4 | 39 / 45 (-13 to 0) | 24 / 21 (-1 to +7) |
+| 16 | 53 / 51 (-2 to +6) | 37 / 35 (0 to +3) |
+| 32 | 57 / 55 (+1 to +4) | 50 / 45 (+3 to +9) |
+
+**Neither cheap resting nor a crowded land makes staying pay.** In the fullest land the settlers are hungrier in all six. My guesses: 4 bodies, wanderers less hungry whatever resting costs (75%): half wrong. 32 and "third", settlers better (45%): wrong. "third" helps the settlers more (65%): wrong.
+Why, as we read it (not tested): the garden belongs to nobody. Whoever comes by eats it. It gets better for everybody, not for him who lives there.
+
+## A next piece, proposed, waits for the creator: food in the ground
+What is missing is something in a place that is worth more to the one who LIVED there. A fence or "his" plants would be written by us. But one plain thing does it: **what is buried does not smell.** Only he who knows where it lies can find it again.
+- Nature: a body can carry one fruit, put it into the ground, dig it up. In the ground it does not smell and keeps for a while. If nobody digs it up, it may sprout.
+- What would follow by itself, if he finds out: a place gets worth more the longer he lives there; the lazy one cannot use it by nose; a forgotten fruit becomes a plant; and **a longer memory feeds him**, so a bigger brain could pay for its cost.
+- Nobody tells him what it is for. Probably today's Bob fails: he has no feeling for where he is, only smells, touch and a short memory. That would be the point.
+- Known, nothing of it is ours: storing pays only if the owner finds his food more often than others do (Andersson & Krebs 1978), or if all steal from each other alike (Vander Wall & Jenkins 2003); simulated squirrels that store, steal or search: long memory is favoured most when nobody steals (a dissertation, UC Berkeley) [all search summaries]. Birds that store food have a larger hippocampus for their brain (1989, two groups); that it gives them a better memory for places is disputed in later reviews [search summaries].

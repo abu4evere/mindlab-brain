@@ -1,0 +1,9 @@
+6 lands each, 9000 steps, last third; settlers | wanderers, and settlers minus wanderers with the smallest and largest of the lands
+bodies, resting         hunger       starved    good bites     rests %   good near him  near any  plants %   hunger, difference
+  4  same             39 |  45    2.28 |3.94      12 |   9     40 | 32       2.2 | 1.2       0.7        11   -5.8 (-12.9 to +0.0)
+  4  third            24 |  21    0.44 |0.42       7 |   6     78 | 86       2.1 | 1.9       0.8         9   +3.3 (-0.9 to +6.8)
+ 16  same             53 |  51    4.72 |4.50       9 |   8     16 | 22       2.5 | 2.1       1.8        19   +2.7 (-2.2 to +6.0)
+ 16  third            37 |  35    2.45 |2.62       7 |   5     50 | 57       2.7 | 2.2       1.2        15   +2.0 (-0.2 to +3.4)
+ 32  same             57 |  55    5.13 |4.99       7 |   6     10 | 15       3.1 | 2.8       2.6        22   +2.2 (+1.0 to +4.2)
+ 32  third            50 |  45    4.51 |3.84       5 |   5     26 | 38       2.7 | 2.5       2.1        21   +5.6 (+3.1 to +8.9)
+114 s

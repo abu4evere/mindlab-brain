@@ -141,3 +141,21 @@ def test_a_wild_land_neither_dies_nor_fills_up(seed):
         land._pass()
     full = [(land.kind == k).mean() for k in (0, 1)]
     assert .03 < sum(full) < .3
+
+
+def test_rest_costs_less_and_moves_nothing():
+    land = Land(2, "here", 1, replace(CALM, rest=1 / 600))
+    b, = land.bodies
+    assert b.n_actions == 4 and Land(2).bodies[0].n_actions == 3
+    b.reset(1)
+    was = b.at, b.heading, b.hunger
+    b.step(3)
+    assert (b.at, b.heading) == was[:2] and b.hunger == pytest.approx(was[2] + 1 / 600) and b.stopped == 0
+    b.at, b.heading = (7, 7), 0
+    land._plant((7, 7), land.good, 0, 10_000)                                # a fruit under him: one eats by stepping onto it, not by resting
+    b.step(3)
+    assert b.ate == -1
+    old, = Land(2).bodies
+    old.reset(1)
+    with pytest.raises(ValueError):
+        old.step(3)

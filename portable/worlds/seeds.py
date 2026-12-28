@@ -38,6 +38,7 @@ class Laws:
     hunger_rate: float = 1 / 200    # the next three as in the two houses
     meal: float = 0.35
     bad: float = 0.2
+    rest: float | None = None       # a fourth move, to stay where he is, and what it costs in hunger; None: he cannot, every move is a step (looks until 68)
 
 
 class Land:
@@ -120,6 +121,7 @@ class Dweller(Body):
 
     def __init__(self, land: Land, k: int):
         self.land, self.k, self.at, self.ended = land, k, None, True
+        self.n_actions = 3 if land.laws.rest is None else 4
 
     def reset(self, seed: int) -> Obs:
         dice = self._dice = np.random.default_rng([seed, self.k, 3])
@@ -140,13 +142,14 @@ class Dweller(Body):
         """`ate` afterwards: -1 nothing, 1 good, 0 bad; `sower`: from whose belly the eaten plant once fell (-1 the wind). Both only for counting."""
         if self.ended:
             raise RuntimeError("this life is over: reset first")
-        if a not in (0, 1, 2):
+        if a not in range(self.n_actions):
             raise ValueError(f"no such move: {a}")
-        land, L = self.land, self.land.laws
-        self.heading = (self.heading + a - 1) % 4
+        land, L, rests = self.land, self.land.laws, a == 3
+        if not rests:
+            self.heading = (self.heading + a - 1) % 4
         to = (self.at[0] + STEPS[self.heading][0], self.at[1] + STEPS[self.heading][1])
-        free = 0 <= to[0] < L.size and 0 <= to[1] < L.size and all(b.at != to for b in land.bodies)
-        self.t, self.hunger, self.ate, self.stopped = self.t + 1, self.hunger + L.hunger_rate, -1, float(not free)
+        free = not rests and 0 <= to[0] < L.size and 0 <= to[1] < L.size and all(b.at != to for b in land.bodies)
+        self.t, self.hunger, self.ate, self.stopped = self.t + 1, self.hunger + (L.rest if rests else L.hunger_rate), -1, float(not free and not rests)
         if free:
             self.at = to
             kind = int(land.kind[to])
