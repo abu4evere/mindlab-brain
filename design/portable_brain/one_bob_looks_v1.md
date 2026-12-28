@@ -124,3 +124,22 @@ He notices a new land by himself only after some 400 to 800 steps, the old one a
 
 **Goes on to the nose and the eyes by the rule written before:** told small, told 5k, big long. After look 66, the same 48 Bobs. (written 19:48, before the first of these lives)
 **Guesses.** told small: nose at home 78, after living elsewhere 70, other place 75, alone 62%; eyes 86 and 74. He passes both reasons: 40%. told 5k passes both: 35%. big long fails with the nose: 95%.
+
+## Result of look 66 (27 Dec, 20:22; `look66_out.txt`, `pairs66_out.txt`; the same 48 old Bobs)
+| | main Bob | told | when | when soft |
+|---|---|---|---|---|
+| Button World, hunger | 10.5 | 12.6 ! | 12.5 ! | 13.3 ! |
+| Snake, apples after school | 4.7 | 5.7 | 6.5 | 6.8 |
+| Snake, apples after Button World | 3.1 | 4.0 | 5.3 + | 4.9 + |
+| eyes, house A / B | 81 / 64 | 87 + / 78 + | 90 + / 77 + | 85 / 77 + |
+| nose: home / after living elsewhere / other place | - | 82 / 76 / 79 | 81 / **66** / 79 | 83 / 75 / 80 |
+| nose, alone, 30 of 40 before and after | - | 75% | 62% | 81% |
+
+(! clearly worse, + clearly better than the main Bob)
+
+- **Both are out by the order of reasons:** clearly hungrier in Button World than the main Bob (+2.0 [+0.8, +3.3] and +2.8 [+1.5, +4.0]).
+- **Against "told" nothing is clearly better.** Snake looks a little better in both, but every interval holds 0.
+- **"when" clearly forgets more at home:** after living elsewhere 66 against 76 (-9.3 [-17.8, -1.1]). This was the weak spot known before: in the exam he cannot notice that he is home again. "when soft", which keeps half of all he ever lived, does not lose it (75).
+- So in Button World he turned his ears faster in the sum, and yet he was not less hungry. The ears were not what made him hungry there; look 65 points to the long memory together with the rule. All of look 66 was lived with the long memory.
+- Guesses: hunger when 12.0 (12.5), when soft 12.2 (13.3); nose after living elsewhere 71 (66) and 74 (75); Snake 5.5 (6.5, 6.8); clearly less hungry than told 30%: no; one passes 12%: no.
+- Left open, not started: "when soft" on the small Bob (24 numbers, 5,000 moments). Worth it only if "told small" passes with the nose and the eyes, and he would have to beat "told small", not only the main Bob.
