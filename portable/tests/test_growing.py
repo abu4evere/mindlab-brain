@@ -93,7 +93,14 @@ def test_what_lies_in_the_ground_can_be_dug_up_where_it_lies_and_smelled_only_fr
     assert b.did == ""                                                       # digging elsewhere finds nothing
     b.at, b.hunger = (7, 7), .8
     land.step([3])
-    assert b.did == "dig" and b.ate == 1 and b.dug == 1 and b.hunger == pytest.approx(.8 + land.laws.hunger_rate - .35) and not land.buried
+    assert b.did == "dig" and b.ate == 1 and b.dug == 1 and b.late == 0 and b.hunger == pytest.approx(.8 + land.laws.hunger_rate - .35) and not land.buried
+
+
+def test_counted_apart_is_what_he_digs_up_after_he_was_away():
+    land, b = take_and_bury("hides")
+    land.t += 100
+    land.step([3])
+    assert b.did == "dig" and b.dug == b.late == 1
 
 
 def test_in_the_other_land_it_is_lost_as_food():

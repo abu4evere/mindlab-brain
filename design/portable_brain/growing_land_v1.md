@@ -65,5 +65,26 @@ Their dice are numbers of their own (1,000,000 and up): none of the new Bobs kep
 - Lives on: the child gets the parent's build (sizes, length of memory, speed of learning, strength of curiosity) with small changes by dice, a bigger brain costs hunger, and the two lands are compared. Beside it, as promised in the sketch: smells that mean nothing (dice), parents by lot, brains that cannot change, several prices with zero among them. That is a plan of its own.
 - Dies out: first look at who died, how old and of what; then one change at a time, each told. Nothing that a Bob would have to learn may be given to him.
 
+### Result of look 69 (27 Dec, 23:18 to 23:31; `look69_out.txt`, who died when: `look69_who_out.txt`, asked after the result)
+**By the rule it does not hold: a people lives on in 3 of 6 lands ("hides"), the bar was 4.** "rots" 0 of 6, no scent 1 of 6. Not void: no learning, lying and random died out everywhere, the last at step 4,430.
+
+- **But where they get through, they stay.** The four peoples that were alive at step 10,000 were all alive at 48,000: twelve winters, 10 to 13 generations. Every land that died out was empty before step 10,000.
+- **It is decided at the beginning.** About two of three first ones starve in the first summer, before they know which smell is good. After the first winter 0 to 3 of 12 are left. In all four peoples everybody alive at the end comes from one single first one.
+- **Later the winter kills:** 96 to 100% of those who starve after step 8,000 starve in winter. The peoples stay small: 1 to 6 bodies at the end of a winter, at most 11 at the end of a summer.
+- **Does he use the ground? Not shown.** He digs up less than random moves do (2.1 against 3.3 of 1,000 steps). Of what he buries 93 to 95% is dug up again (random moves 67%), but how long it lay there was not counted: he may dig it up at once.
+- **"rots" is no fair twin, my mistake:** every fruit he takes by accident is lost there, about 3 of 1,000 steps where he eats 14. That alone may have killed them. Nothing about storing follows from 3 against 0.
+- **Smelling others: nothing seen.** Children who starve early: 18% of 160, without scent 12% of 60 (nearly all from one land). Distance to the parent 20.7 cells, to somebody by lot 22.4; without scent 21.3 and 23.0.
+- Guesses: hides 45%, no. rots 45%, no. The three controls die out 90%, yes. Digs more than random 30%, no. More bodies in hides 50%, yes, but the twin was not fair. Fewer children starve 35%, no. Nearer to the parent 40%, no.
+
+## Look 70: the same land, four times as big (written 27 Dec, 23:35, before its first Bob)
+**One change, and why:** so few get through the first winter that luck decides. And with 5 bodies nothing could ever be selected: luck would be stronger than any better brain. So 62 x 62 cells and 48 first ones: the same number of first ones for each cell, all laws and numbers as before, nothing given to a Bob.
+**A fairer twin:** "spoils soon" instead of "rots": what is buried can be dug up again and eaten, but keeps only 50 steps, not 3,000. So an accident costs nothing, and only the winter store is missing.
+**Counted now:** what he digs up himself after 100 steps or more. He cannot stand still, so he was away and came back.
+6 lands, 24,000 steps (six winters; in look 69 everything was decided by step 10,000). Arms: hides, spoils soon, no scent, no learning, random. `LOOK=70 python survive.py run 6 0 6 24000`.
+
+**Lives on:** alive at step 24,000 in at least 4 of 6 lands. Void as before.
+
+**Guesses:** hides lives on in at least 4 of 6: 85%; in all 6: 60%. spoils soon at least 4 of 6: 80%. Bodies at the end, hides: 25. He digs up after 100 steps or more a larger part of what he buried than random moves do (3.8% in a try of three lands): 40%. More bodies in hides than in spoils soon in at least 5 of 6 lands: 20%. Fewer children starve early with scent than without, in at least 5 of 6 lands: 20%.
+
 ## Prior work
 Nothing here is claimed as new. Life in a grid with energy, children and inherited brains is old: Polyworld (Yaeger 1994), Echo (Holland), Avida and many more; learning within a life beside evolution: Hinton & Nowlan 1987, Ackley & Littman 1991 [known by name, not read again for this page]. Young animals that find food by going where others are, and rats that take over a food from the smell of another rat's breath (Galef and others, since the 1980s) [known by name, not read for this page; to read before anything is claimed]. Storing food: `seeds_world_v1.md`, last part. Prices for brains: `growing_bobs_sketch_v1.md`.

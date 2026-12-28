@@ -121,7 +121,7 @@ class Mortal(Dweller):
         super().__init__(land, name)
         p = land.everybody / np.linalg.norm(land.everybody) + (own := np.random.default_rng([land.seed, 8, name]).random(KINDS)) / np.linalg.norm(own)
         self.scent = p / np.linalg.norm(p)
-        self.n_actions, self.children, self.stored, self.dug, self.stolen = 4, 0, 0, 0, 0
+        self.n_actions, self.children, self.stored, self.dug, self.stolen, self.late = 4, 0, 0, 0, 0, 0
 
     def reset(self, seed):
         raise RuntimeError("a body lives once")
@@ -172,10 +172,11 @@ class Mortal(Dweller):
                 self.pouch, self.did = -1, "bury"
                 self.stored += 1
         elif self.at in land.buried and L.ground == "hides":
-            kind, _, who = land.buried.pop(self.at)
+            kind, end, who = land.buried.pop(self.at)
             self.did = "dig"
             self.dug += who == self.k
             self.stolen += who != self.k
+            self.late += who == self.k and land.t - (end - L.keep) >= 100    # his own, and he was away for a while: he cannot stand still
             self._swallow(kind)
         elif inside(to) and land.kind[to] >= 0 and land.wait[to] <= 0:
             self.pouch, land.wait[to], self.did = int(land.kind[to]), L.ripen, "take"

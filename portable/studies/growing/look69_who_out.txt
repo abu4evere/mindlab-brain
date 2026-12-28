@@ -1,0 +1,22 @@
+learning arms: the first ones (12 in each land)
+  hides     of 72: starved in the first summer 65%, in the first winter 21%, died later 14%; had a child 11%
+  rots      of 72: starved in the first summer 60%, in the first winter 33%, died later 7%; had a child 6%
+  no scent  of 72: starved in the first summer 68%, in the first winter 26%, died later 6%; had a child 6%
+bodies after the first winter (step 4,000) and what became of the land
+  hides     1 -> lives on; 2 -> lives on; 1 -> dead at 7400; 1 -> dead at 7199; 3 -> dead at 8153; 3 -> lives on
+  rots      1 -> dead at 7804; 2 -> dead at 7634; 1 -> dead at 7502; 1 -> dead at 9841; 0 -> dead at 3614; 0 -> dead at 3961
+  no scent  1 -> dead at 6275; 1 -> lives on; 1 -> dead at 8225; 1 -> dead at 7433; 0 -> dead at 3963; 0 -> dead at 3669
+the lands that live on
+  hides land 0: generations 10, children 43, starved in winter 96% of 24; children who starve early: first half 20% of 15, later 16% of 19
+      dug of 1,000 steps, years 1-3 1.8, years 10-12 2.3; 94% of 453 dug up again, 82 by another; good bites summer 31, winter 13
+      everybody alive at the end comes from 1 of the 12 first ones
+  hides land 1: generations 10, children 48, starved in winter 100% of 30; children who starve early: first half 14% of 14, later 26% of 19
+      dug of 1,000 steps, years 1-3 1.8, years 10-12 2.7; 94% of 512 dug up again, 105 by another; good bites summer 31, winter 13
+      everybody alive at the end comes from 1 of the 12 first ones
+  hides land 5: generations 13, children 63, starved in winter 100% of 42; children who starve early: first half 24% of 25, later 20% of 25
+      dug of 1,000 steps, years 1-3 2.4, years 10-12 1.6; 95% of 504 dug up again, 108 by another; good bites summer 32, winter 12
+      everybody alive at the end comes from 1 of the 12 first ones
+  no scent land 1: generations 10, children 58, starved in winter 97% of 38; children who starve early: first half 19% of 21, later 8% of 24
+      dug of 1,000 steps, years 1-3 1.6, years 10-12 1.8; 93% of 457 dug up again, 104 by another; good bites summer 32, winter 12
+      everybody alive at the end comes from 1 of the 12 first ones
+random moves: 67% of 350 dug up again

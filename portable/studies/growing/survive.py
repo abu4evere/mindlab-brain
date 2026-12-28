@@ -24,9 +24,11 @@ sys.path[:0] = [str(HERE.parents[2]), str(HERE.parent / "one_bob")]
 from portable.worlds import growing  # noqa: E402
 from portable.worlds.growing import Ground, More, Mortal  # noqa: E402
 
-FIRST, PART = 12, 2_000
-OUT = HERE.parents[1] / "output" / "growing_look69"
-ARMS = {"hides": "hides", "rots": "rots", "no scent": "hides", "no learning": "hides", "lying": "hides", "random": "hides"}
+PART, LOOK = 2_000, os.environ.get("LOOK", "69")                             # LOOK=70 python survive.py ...
+OUT = HERE.parents[1] / "output" / f"growing_look{LOOK}"
+FIRST, SIZE, MOST = (12, 31, 60) if LOOK == "69" else (48, 62, 240)          # look 70: four times the land and four times the first ones, all else the same
+ARMS = {"hides": "hides", "rots": "rots", "no scent": "hides", "no learning": "hides", "lying": "hides", "random": "hides"} if LOOK == "69" else {
+    "hides": "hides", "spoils soon": "hides", "no scent": "hides", "no learning": "hides", "random": "hides"}   # spoils soon: buried food keeps 50 steps, not 3,000
 file = lambda arm, s: OUT / arm.replace(" ", "_") / f"{s}.json"
 
 
@@ -39,7 +41,7 @@ def one(arm, seed, steps):
     growing.Mortal = Lying if arm == "lying" else Mortal
     if arm != "random":
         import repair                                                       # first of all it sets the paths and the engine
-    t0, land, dice, brains, now = time.time(), Ground(seed, FIRST, replace(More(), ground=ARMS[arm], scent=0.0 if arm == "no scent" else More().scent)), np.random.default_rng([seed, 99]), {}, {}
+    t0, land, dice, brains, now = time.time(), Ground(seed, FIRST, replace(More(), ground=ARMS[arm], scent=0.0 if arm == "no scent" else More().scent, keep=50 if arm == "spoils soon" else More().keep, size=SIZE, most=MOST)), np.random.default_rng([seed, 99]), {}, {}
 
     def wake(b):
         if arm != "random":
@@ -65,7 +67,7 @@ def one(arm, seed, steps):
                     close.setdefault(b.k, np.zeros(3))
                     close[b.k] += (*(abs(b.at[0] - q.at[0]) + abs(b.at[1] - q.at[1]) for q in (b.parent, o)), 1)
             if b.ended:
-                lives.append(dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=t, why=b.why, children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, close=how(b)))
+                lives.append(dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=t, why=b.why, children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, late=b.late, close=how(b)))
                 brains.pop(b.k, None)
                 now.pop(b.k)
             else:
@@ -79,7 +81,7 @@ def one(arm, seed, steps):
             c = np.zeros(8)
         if not land.bodies:
             break
-    lives += [dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=None, why="", children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, close=how(b)) for b in land.bodies]
+    lives += [dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=None, why="", children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, late=b.late, close=how(b)) for b in land.bodies]
     return dict(parts=parts, lives=lives, end=t, alive=len(land.bodies), births=land.births, full=land.full, seconds=time.time() - t0)
 
 
@@ -112,6 +114,12 @@ def show(seeds):
         if K:
             early, q = [x["why"] == "hunger" and x["died"] - x["born"] < 1_000 for x in K], np.array([x["close"][:2] for x in K if x["close"] and x["close"][2] >= 100])
             print(f"  {arm:12s}{len(K):5d} children, starved early {100 * np.mean(early):3.0f}%" + (f", from the parent {q[:, 0].mean():.1f}, from another {q[:, 1].mean():.1f}" if len(q) else ""))
+    print()
+    for arm in ARMS:
+        X = [x for s in seeds if file(arm, s).exists() for x in json.loads(file(arm, s).read_text())["lives"]]
+        if X and "late" in X[0]:
+            n, t = sum(x["stored"] for x in X), sum((x["died"] or 0) - x["born"] for x in X if x["died"])
+            print(f"  {arm:12s}buried {n}, dug up again by himself {100 * sum(x['dug'] for x in X) / max(1, n):.0f}%, by himself after 100 steps or more {100 * sum(x['late'] for x in X) / max(1, n):.1f}%, by another {100 * sum(x['stolen'] for x in X) / max(1, n):.0f}%")
     print()
     for arm in ARMS:
         for s in seeds:
