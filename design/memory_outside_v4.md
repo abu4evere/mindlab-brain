@@ -7,7 +7,7 @@ In the first three looks there were only 1,297 small pictures to learn from, so 
 
 ## The look (`portable/studies/outside/mnist.py`)
 `rivals.py` as it was: the same worlds (turned, many), ways, lengths and **the same numbers** (days of 100, last 40 moments, a quarter, 100 lessons, room for 1,000). Only the first layer of the net is wider (784 - 128 - 10). 8 nets of each kind.
-**Seen in the practice net, and left as it is:** in the first 1,000 steps it takes the world for changed about 19 times when nothing changed, and with the small memory also later. Later every real change was noticed within 10 to 60 steps. The twins (all+) take their lessons at the same steps, so false signs do not favour catch over them.
+**Seen in the practice net, and left as it is:** in the first 1,000 steps it takes the world for changed about 19 times when nothing changed, and with the small memory also later. The first real change got its sign only 350 steps later, the other four within 10 to 20 steps. The twins (all+) take their lessons at the same steps, so false signs do not favour catch over them.
 
 **The same two lines as in v3** (whole time after the first change; steps 10 to 100 back in a known world; both worlds):
 - **"One net and its memories are as good as a whole net for each situation"** only if catch is not clearly worse than swap in any of the four.
