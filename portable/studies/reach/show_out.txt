@@ -1,0 +1,22 @@
+48 lands with both kinds; 6 with newborns who never learn, 6 with random moves; computer's limit reached in 0
+                                                 16      128   128 minus 16 [99 of 100, over lands]   never learns   random
+steps lived, first ones                     2331.86  2221.68    -110.19 [-331.55, +111.63]                802.72  1136.80
+children of a first one                        0.19     0.18      -0.01 [-0.08, +0.06]                  0.00     0.00
+hunger, of 100                                55.81    56.82      +1.01 [-1.26, +3.30]                 89.60    75.35
+good bites of 1,000 steps                     16.86    16.53      -0.32 [-1.17, +0.55]                  2.39    11.62
+buried of 1,000 steps                          2.56     2.55      -0.01 [-0.25, +0.23]                  0.34     5.54
+old hiding places                             63.00    58.08      -4.92 [-14.42, +5.25]                  2.17   155.00
+of 100 old ones, dug up by himself             8.73     6.98      -1.75 [-4.11, +0.81]                 11.11     8.17
+comes back there, 1,000 steps                  0.73     0.70      -0.03 [-0.13, +0.06]                  0.84     1.47
+  to places on his way                         0.69     0.73      +0.04 [-0.07, +0.15]                  1.22     1.51
+  to where he ate                              0.93     0.92      -0.02 [-0.13, +0.11]                  0.12     1.56
+where was he 20 steps ago, numbers            -0.05    -0.04      +0.00 [-0.02, +0.03]                 -2.83      nan
+where was he 50 steps ago, numbers            -0.09    -0.10      -0.00 [-0.03, +0.02]                 -0.96      nan
+where was he 100 steps ago, numbers           -0.11    -0.10      +0.00 [-0.02, +0.03]                 -0.45      nan
+where was he 200 steps ago, numbers           -0.11    -0.11      +0.00 [-0.02, +0.03]                 -0.90      nan
+where was he 20 steps ago, senses             -0.06    -0.06      +0.00 [-0.01, +0.01]                 -0.19      nan
+where was he 50 steps ago, senses             -0.06    -0.06      -0.00 [-0.02, +0.01]                 -0.06      nan
+where was he 100 steps ago, senses            -0.06    -0.06      -0.00 [-0.02, +0.02]                 -0.04      nan
+where was he 200 steps ago, senses            -0.06    -0.06      -0.00 [-0.02, +0.02]                 -0.04      nan
+bodies of kind 16 / 128 at the end, land by land: 4/3, 1/0, 4/1, 4/0, 0/2, 0/6, 6/2, 0/1, 0/7, 6/1, 3/5, 5/1, 2/0, 1/0, 2/0, 6/0, 5/3, 0/1, 0/2, 3/2, 3/7, 6/2, 0/4, 4/0, 3/4, 6/1, 8/0, 0/4, 2/1, 1/0, 2/3, 7/1, 0/6, 2/1, 4/0, 0/2, 4/0, 2/3, 4/3, 1/4, 1/2, 4/3, 1/0, 3/2, 0/3, 0/7, 4/2, 2/7
+all together: 126 / 109

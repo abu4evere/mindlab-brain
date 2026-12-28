@@ -50,3 +50,18 @@ Reason for the low numbers: he learns by guessing what he will sense in the next
 
 ## Prior work
 Nothing here is claimed as new. Learning from stretches cut short is truncated backpropagation through time (Williams & Peng 1990) [from memory]. A net that only guesses its next senses can come to hold where it is: Recanatesi et al. 2021, Nature Communications [search summary]. Nets that are taught to keep track of their own moves grow maps of their own: Cueva & Wei 2018, Banino et al. 2018 [from memory]; there the place itself was the lesson, here it is not. Models of birds that hide food: Fang et al. 2025, eLife; a caching model in Nature Communications 2023 [search summaries]; both are built to remember hiding places, Bob is not. Hiding pays only for the one who finds it again more often than others: Andersson & Krebs 1978 [search summary].
+
+## What came out (lives done 17:17, read 17:18)
+`portable/studies/reach/show_out.txt`. 48 of 48 lands, the computer's limit never reached. The three numbers of the words, counted a second time with separate code: the same.
+
+| | 16 steps (today) | 128 steps | difference, 99 of 100 | random moves |
+|---|---|---|---|---|
+| where was he 100 steps ago, from his numbers (1 = known, 0 = not) | -0.11 | -0.10 | 0.00 [-0.02, 0.03] | - |
+| of 100 old hiding places, dug up by himself | 8.7 | 7.0 | -1.8 [-4.1, 0.8] | 8.2 |
+| steps lived, first ones | 2,332 | 2,222 | -110 [-332, 112] | 1,137 |
+| children of a first one | 0.19 | 0.18 | -0.01 [-0.08, 0.06] | 0 |
+
+- **"We saw nothing."** None of the four is clear. By the words set before: this change is wrong, not yet the thought of hidden food.
+- **The more important thing is the left column:** neither Bob holds in his 24 numbers where he was, not even 20 steps ago (-0.05 and -0.04). There is nothing for a longer reach to make longer. He digs his old fruit up about as often as one who moves by dice. He comes back to a hiding place (0.73) no more often than to where he ate (0.93).
+- **Guesses:** none clear was the most likely in every row but the first (40% there, did not come); "comes back no more often than to where he ate" 80%: right.
+- **So not longer and longer stretches.** As written before: the next thought is *what he has to guess*. He guesses what he will sense in one step, and that never asks him where he is. A change of what he guesses is a change of Bob and the creator's to decide. The main Bob, the land and the big run are as they were.
