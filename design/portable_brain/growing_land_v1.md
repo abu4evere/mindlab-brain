@@ -1,6 +1,6 @@
 # The growing land: children and food in the ground (v1, 27 Dec 2026)
 
-**Status: built; look 69 done, look 70 running since 23:34.** Old rules hold: a look is a hint, no test.
+**Status: built; looks 69 and 70 done: a people of Bobs lives on in 5 of 6 lands.** Old rules hold: a look is a hint, no test.
 The creator's yes, 27 Dec, about 22:31: "yes go ahead build children and buried food". The question behind it: `growing_bobs_sketch_v1.md`.
 
 ## In plain words
@@ -85,6 +85,16 @@ Their dice are numbers of their own (1,000,000 and up): none of the new Bobs kep
 **Lives on:** alive at step 24,000 in at least 4 of 6 lands. Void as before.
 
 **Guesses:** hides lives on in at least 4 of 6: 85%; in all 6: 60%. spoils soon at least 4 of 6: 80%. Bodies at the end, hides: 25. He digs up after 100 steps or more a larger part of what he buried than random moves do (3.8% in a try of three lands): 40%. More bodies in hides than in spoils soon in at least 5 of 6 lands: 20%. Fewer children starve early with scent than without, in at least 5 of 6 lands: 20%.
+
+### Result of look 70 (27 Dec 23:34 to 28 Dec 00:15; `look70_out.txt`; the main counts made a second time with other code, the same)
+**By the rule: a people of Bobs lives on, in 5 of 6 lands (the bar was 4).** With "spoils soon" 6 of 6, without body smell 5 of 6. Not void: no learning and random moves died out everywhere, the last at step 3,774.
+
+- 10 to 17 Bobs are alive at the end where they live on, 5 or 6 generations. They come from 1 to 4 of the 48 first ones, no longer always from one. The peoples still grow: 16 to 40 bodies at the end of the last summer, 10 to 17 after the last winter.
+- **The beginning is as hard as before:** 55% of the first ones starve in the first summer, 11% have a child. Later 96% of those who starve do so in winter.
+- **He does not store.** He digs up 67% of what he buries, but only 2.9% after 100 steps or more, not more than random moves do (4.4%). Where a store cannot last ("spoils soon") just as many live. So what he buries is an accident that he undoes at once.
+- **Smelling others: again nothing seen.** 20% of the children starve early, without scent 17%; fewer with scent in 2 of 6 lands. They are nearer to the parent than to somebody by lot (33 against 43 cells), but just as much without scent (33 against 43): they are born there.
+- Guesses: at least 4 of 6, 85%: yes. All 6, 60%: no. spoils soon 80%: yes. 25 bodies: no, 14 where they live on. Digs up later more than random 40%: no. More bodies than in spoils soon in 5 of 6 lands, 20%: no (3 of 6). Fewer children starve in 5 of 6 lands, 20%: no (2 of 6).
+- **To be said with it:** the land was made bigger after look 69 had missed its bar. The laws and all numbers stayed, nothing was given to a Bob, and it was told before the first life; still, whoever changes a land until it works finds one that works. From here on this land is not changed any more without the creator.
 
 ## Prior work
 Nothing here is claimed as new. Life in a grid with energy, children and inherited brains is old: Polyworld (Yaeger 1994), Echo (Holland), Avida and many more; learning within a life beside evolution: Hinton & Nowlan 1987, Ackley & Littman 1991 [known by name, not read again for this page]. Young animals that find food by going where others are, and rats that take over a food from the smell of another rat's breath (Galef and others, since the 1980s) [known by name, not read for this page; to read before anything is claimed]. Storing food: `seeds_world_v1.md`, last part. Prices for brains: `growing_bobs_sketch_v1.md`.
