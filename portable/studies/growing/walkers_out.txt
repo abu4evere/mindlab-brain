@@ -1,0 +1,52 @@
+All tables made 27 Dec 2026 between 21:46 and 21:55 with walkers.py; the lands of the first three are the older numbers (see OLD in walkers.py).
+
+== 15 x 15, ripen 800, one walker (cut off by a time limit after the homebody's first row)
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+random    here  1 bodies                           16.6   7.8     2.88      43        19      14          71           2.88           2.80
+random    dice  1 bodies                           18.3   6.8     2.34      37        19      14          72           2.73           2.98
+random    none  1 bodies                            0.5   1.5     7.28      64         1       1           0           0.11           0.12
+nose      here  1 bodies                           36.3   2.6     0.38      20        22      20          86           3.62           3.79
+nose      dice  1 bodies                           45.7   0.8     0.00      12        23      22          94           4.04           4.54
+nose      none  1 bodies                            0.0   2.5     7.69      65         3       0           0           0.00           0.00
+homebody  here  1 bodies                           10.3   1.0     4.25      48        14      11          49           3.46           2.38
+
+== sizes 23 and 31, ripen 800
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+random    here  23 x 23                            16.2  12.3     3.89      45        15       9          45           2.18           2.03
+random    dice  23 x 23                            20.9  11.4     2.44      40        17      10          51           2.28           2.29
+nose      here  23 x 23                            58.8   3.2     0.22      15        18      15          71           3.43           3.10
+nose      dice  23 x 23                            77.3   2.1     0.00       9        20      18          83           3.78           4.05
+homebody  here  23 x 23                             8.2   1.4     4.94      51        11       7          21           2.72           1.52
+homebody  dice  23 x 23                            10.6   0.4     4.11      49        13      10          28           3.11           2.16
+66 s
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+random    here  31 x 31                            16.9  14.4     4.44      44        14       8          33           1.97           1.78
+random    dice  31 x 31                            21.5   9.6     2.50      35        14       9          38           2.10           2.11
+nose      here  31 x 31                            83.6   3.1     0.11      10        15      13          63           3.37           2.84
+nose      dice  31 x 31                           110.3   2.1     0.00       6        20      18          74           4.16           4.14
+homebody  here  31 x 31                             7.3   0.9     4.83      52        10       5          11           1.97           1.21
+homebody  dice  31 x 31                             9.6   1.1     4.56      49        12       7          16           2.11           1.59
+73 s
+
+== gardens: 31 x 31, ripen 400, wind 1/1500, one walker
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+settler   here  1 bodies                           30.0   0.8     0.04      21         9       6          22           5.17           1.36
+settler   dice  1 bodies                           19.7   0.6     0.00      26        12      10          27           3.50           2.35
+nose      here  1 bodies                          168.8   1.5     0.00       4        18      17          71           4.50           3.91
+nose      dice  1 bodies                          231.3   0.2     0.00       1        24      24          83           5.70           5.47
+random    here  1 bodies                           26.9  22.2     4.33      38        16       9          40           2.37           2.13
+random    dice  1 bodies                           32.3  20.7     2.62      32        15      10          46           2.18           2.29
+
+== four in one land
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+settler   here  4 bodies                           26.5   1.4     0.17      23        10       8          64           5.10           1.78
+settler   dice  4 bodies                           22.4   0.3     0.00      25        19      18          59           4.36           4.14
+91 s
+of 1,000 steps, the last third               good bites   bad  starved  hunger  plants %  good %  by belly %  good near him  near any cell
+half      here  4 bodies                           74.4   1.0     0.00      13        23      23          88           5.77           5.08
+   the settlers                                    27.2           0.00      21
+   the others, by nose                            121.5           0.00       5
+half      dice  4 bodies                           91.4   0.2     0.00      11        27      27          92           6.04           6.12
+   the settlers                                    27.2           0.00      20
+   the others, by nose                            155.6           0.00       3
+97 s
