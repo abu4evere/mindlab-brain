@@ -1,0 +1,174 @@
+"""The catching-up net against its strongest rival, with more situations and a small memory (design/memory_outside_v3.md). Net, pictures and asking as in days.py. A look, no test.
+  python rivals.py same           with an endless memory and the world "turned", catch must be the catch of days.py letter for letter
+  python rivals.py run 4 16       workers, how many nets of each kind
+  python rivals.py show 16
+Worlds:
+  turned   home, away, home, away, home, away (as before)
+  many     home, A, B, home, C, A, B, C, home, A: in A, B and C five digits each have each other's names, every time other five
+Ways:
+  all+     relives everything evenly, with the 100 extra lessons at the steps of catch
+  catch    one net; whole days that do not fit are passed over; 100 extra lessons from the fitting days when most days change their verdict
+  swap     THE RIVAL: a whole net kept for each situation. It notices at the same sign as catch. Then the net as it was 50 to 100 steps ago is put away, and of the nets put away the one that gets most of the last 40 moments right is taken out, if it gets 70 of 100; else the present one goes on as a new one. Relives the fitting days like catch
+  both     swap, and the 100 extra lessons too
+  catch1k, swap1k, all1k    the same with room for 1,000 old moments only; when it is full a moment chosen by dice goes. Neighbouring old days that together have not more than 100 moments left and have the same verdict become one day"""
+import json
+import os
+import sys
+import time
+
+os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+from concurrent.futures import ProcessPoolExecutor  # noqa: E402
+from copy import deepcopy  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+from ask import Net, usual  # noqa: E402
+from sklearn.datasets import load_digits  # noqa: E402
+
+OUT = Path(__file__).resolve().parents[2] / "output" / "outside_rivals"
+WORLDS, WAYS = ("turned", "many"), ("all+", "catch", "swap", "both", "all1k", "catch1k", "swap1k")
+PLAN = {"turned": "HAHAHA", "many": "HABHCABCHA"}
+NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA = 2, 32, 200, 10, 100, 40, 10, 100
+file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
+
+
+def life(world, way, seed):
+    d = load_digits()
+    dice, start, relive = (np.random.default_rng([seed, k, 2]) for k in range(3))
+    others, drop = np.random.default_rng([seed, 7, 2]), np.random.default_rng([seed, 8, 2])
+    order = dice.permutation(len(d.data))
+    X, y = d.data[order] / 16, d.target[order]
+    names = {"H": np.arange(10)}
+    for k in "ABC":
+        five = dice.permutation(10)[:5] if k == "A" else others.permutation(10)[:5]
+        names[k] = np.arange(10)
+        names[k][five] = np.roll(five, 1)
+    plan = PLAN[world]
+    ends = np.cumsum(dice.integers(80, 121, len(plan)) * LOOK)
+    net, S, room = Net(start), int(ends[-1]), 1_000 if way.endswith("1k") else 10 ** 9
+    mx, my, md = np.zeros((min(S * NEW, room + NEW), 64)), np.zeros(min(S * NEW, room + NEW), int), np.zeros(min(S * NEW, room + NEW), int)
+    lx, ly = np.zeros((LAST, 64)), np.zeros(LAST, int)                      # the last 200 moments, always whole
+    n, seen, right, near, fits, before, caught = 0, 0, [], None, np.ones(0, bool), None, []
+    borrowed = json.loads(file(world, "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else []
+    shelf, me, shots, used = {}, 0, [], [0]
+
+    def old_moments(m):
+        if way.startswith("all"):
+            return relive.integers(0, n, m)
+        verdict = np.append(fits, np.ones(max(0, seen // DAY + 1 - len(fits)), bool))
+        return relive.choice(np.flatnonzero(verdict[md[:n]]), m)
+
+    for t in range(S):
+        name = names[plan[int(np.searchsorted(ends, t, "right"))]]
+        if t % LOOK == 0:
+            right.append(100 * float((net.says(X[:500]) == name[y[:500]]).mean()))
+        i = dice.integers(500, len(X), NEW)
+        x1, y1 = X[i], name[y[i]]
+        x, a, w, extra = x1, y1, np.full(NEW, 1 / NEW), False
+        if t % 50 == 0 and way[:4] in ("swap", "both"):
+            shots = (shots + [(t, deepcopy(net))])[-3:]
+        if seen >= LAST:
+            if near is None or t % 20 == 0:
+                near = usual(lx)
+            if not way.startswith("all") and t % EVERY == 0:
+                D, Q, A = seen // DAY, lx[-HEAR:], ly[-HEAR:]
+                here = int(np.searchsorted(md[:n], D))                      # moments of whole days
+                M, day = mx[:here], md[:here]
+                dist = (Q ** 2).sum(1)[:, None] - 2 * Q @ M.T + (M ** 2).sum(1)
+                have, first = np.unique(day, return_index=True)
+                low = np.minimum.reduceat(dist, first, 1)
+                hit = dist == np.repeat(low, np.diff(np.append(first, here)), 1)
+                nearest = np.minimum.reduceat(np.where(hit, np.arange(here), here), first, 1)
+                other = my[nearest] != A[:, None]
+                close = low <= near
+                cnt, bad = np.zeros(D, int), np.zeros(D, int)
+                cnt[have], bad[have] = close.sum(0), (close & other).sum(0)
+                fits = (cnt < 4) | (bad <= .25 * cnt)
+                fits[-1] |= (D * DAY > seen - HEAR)
+                if before is None:
+                    before = fits
+                old = have[have < len(before) - 1]
+                if len(old) >= 5 and (fits[old] != before[old]).mean() > .5:
+                    before = fits
+                    caught.append(t)
+                    extra = way[:4] != "swap"
+                    if way[:4] in ("swap", "both"):
+                        score = {k: (v.says(Q) == A).mean() for k, v in shelf.items() if k != me}
+                        shelf[me] = [v for s, v in shots if s <= t - 50][-1]
+                        best = max(score, key=score.get) if score else None
+                        if best is not None and score[best] >= .7:
+                            me, net = best, deepcopy(shelf[best])
+                        else:
+                            me = max(used) + 1
+                        used.append(me)
+                        shots = [(t - 50, deepcopy(net))]
+                elif len(fits) > len(before):
+                    before = np.append(before, fits[len(before):])
+                if room < 10 ** 9 and t % DAY == 0:                         # neighbouring old days that have become thin and say the same are joined
+                    size = np.diff(np.append(first, here))
+                    k = 0
+                    for b in range(1, len(have) - 1):
+                        A1, B1 = have[k], have[b]
+                        if size[k] + size[b] <= DAY and fits[A1] == fits[B1] and before[A1] == before[B1]:
+                            md[:n][md[:n] == B1] = A1
+                            size[k] += size[b]
+                        else:
+                            k = b
+            if extra or t in borrowed:
+                for _ in range(EXTRA):
+                    j = old_moments(OLD)
+                    net.learn(mx[j], my[j], np.full(OLD, 1 / OLD))
+            j = old_moments(OLD)
+            x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
+        net.learn(x, a, w)
+        mx[n:n + NEW], my[n:n + NEW], md[n:n + NEW] = x1, y1, seen // DAY
+        lx, ly = np.vstack([lx[NEW:], x1]), np.append(ly[NEW:], y1)
+        n, seen = n + NEW, seen + NEW
+        if n > room:
+            keep = np.delete(np.arange(n), drop.choice(n, n - room, replace=False))
+            mx[:room], my[:room], md[:room], n = mx[keep], my[keep], md[keep], room
+    p = file(world, way, seed)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(dict(right=np.round(right, 2).tolist(), ends=ends.tolist(), caught=caught, used=used)))
+
+
+def parts(world, way, seed):
+    j = json.loads(file(world, way, seed).read_text())
+    r, e, plan = np.array(j["right"]), [0] + [v // LOOK for v in j["ends"]], PLAN[world]
+    known = [p for p in range(1, len(plan)) if plan[p] in plan[:p]]
+    fresh = [p for p in range(1, len(plan)) if plan[p] not in plan[:p]]
+    f = lambda phases, a, b: np.mean([r[e[p] + a:e[p] + b].mean() for p in phases])
+    return [r[e[1]:].mean(), f(known, 1, 11), f(known, 1, 4), f(fresh, 1, 11), np.mean([r[e[p + 1] - 10:e[p + 1]].mean() for p in range(1, len(plan))])]
+
+
+def show(n):
+    pick = np.random.default_rng(0).integers(n, size=(10_000, n))
+    names = ["whole time after the first change", "back in a known world, 10-100 steps", "back in a known world, 10-30 steps", "in a new world, 10-100 steps", "last 100 steps of every stay"]
+    for world in WORLDS:
+        R = {w: np.array([parts(world, w, s) for s in range(n)]) for w in WAYS}
+        print(f"\n{world}: right of 100 pictures never learned from, {n} nets\n{'':38s}" + "".join(f"{w:>9s}" for w in WAYS))
+        for i, name in enumerate(names):
+            print(f"{name:38s}" + "".join(f"{R[w][:, i].mean():9.1f}" for w in WAYS))
+        for a, b in (("catch", "all+"), ("catch", "swap"), ("both", "catch"), ("both", "swap"), ("catch1k", "all1k"), ("catch1k", "swap1k"), ("catch1k", "catch")):
+            print(f"  {a + ' minus ' + b:24s}" + "   ".join(f"{(R[a][:, i] - R[b][:, i]).mean():+5.1f} [{np.percentile((R[a][:, i] - R[b][:, i])[pick].mean(1), .5):+.1f}, {np.percentile((R[a][:, i] - R[b][:, i])[pick].mean(1), 99.5):+.1f}]" for i in (0, 1)) + "   (whole time; back in a known world)")
+        for w in ("catch", "swap", "catch1k", "swap1k"):
+            J = [json.loads(file(world, w, s).read_text()) for s in range(n)]
+            print(f"  {w}: noticed {np.mean([len(j['caught']) for j in J]):.1f} times ({len(PLAN[world]) - 1} changes), nets kept {np.mean([len(set(j['used'])) for j in J]):.1f}")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "run":
+        t, n = time.time(), int(sys.argv[3])
+        with ProcessPoolExecutor(int(sys.argv[2])) as ex:
+            for some in ([w for w in WAYS if w[:3] != "all"], ["all+", "all1k"]):
+                jobs = [(w, y, s) for s in range(n) for w in WORLDS for y in some if not file(w, y, s).exists()]
+                list(ex.map(life, *zip(*jobs))) if jobs else None
+                print(f"{len(jobs)} nets, {time.time() - t:.0f} s", flush=True)
+        print("ALL DONE")
+    elif sys.argv[1] == "same":
+        OUT = OUT.parent / "outside_rivals_same"
+        life("turned", "catch", 0)
+        a, b = json.loads(file("turned", "catch", 0).read_text()), json.loads((OUT.parent / "outside_days" / "turned" / "catch" / "0.json").read_text())
+        print("same life as in days.py:", a["right"] == b["right"] and a["caught"] == b["caught"])
+    else:
+        show(int(sys.argv[2]))
