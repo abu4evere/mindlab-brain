@@ -14,3 +14,23 @@ Program: `portable/studies/outside/rivals.py`. With endless memory in the old wo
 
 ## Guesses (16:13; seen before, practice net, back in a known world: turned catch 89, swap 86, catch1k 83, swap1k 90; many 77, 72, 71, 76)
 As good as a net for each: 70% (endless memory). With the small memory swap1k better than catch1k when back: 75%. "It works with a small memory": 65%, weakest in many, back in a known world. both better than catch when back: 75%.
+
+## What came out (16:22)
+`portable/studies/outside/rivals_out.txt`; 224 nets on Azure; the numbers of the table counted a second time with separate code: the same. Right of 100 pictures never learned from:
+
+| | all+ | **catch** | swap | both | all1k | **catch1k** | swap1k |
+|---|---|---|---|---|---|---|---|
+| turned, whole time after the first change | 88.3 | **94.0** | 93.5 | 93.8 | 88.6 | 93.2 | 93.0 |
+| turned, back in a known world, steps 10 to 100 | 80.1 | 87.0 | 87.3 | 87.2 | 68.1 | 82.4 | 84.6 |
+| many, whole time | 84.2 | **92.4** | 91.1 | 91.7 | 85.7 | 91.5 | 90.9 |
+| many, back in a known world | 72.8 | **77.0** | 70.9 | 73.2 | 55.3 | 70.6 | 71.4 |
+
+- **"One net and its memories are as good as a whole net for each situation": yes, by the line written before.** Catch minus swap: turned +0.4 [0.1, 0.8] and -0.4 [-1.8, 1.5]; many +1.2 [1.0, 1.5] and +6.1 [4.4, 8.2]. In many worlds the rival suffers when a change goes unnoticed (2 of 9 were, in the middle of all nets): then a kept net is spoiled.
+- **"It works with a small memory": yes.** Catch1k minus all1k: +4.6, +14.3, +5.8, +15.3, all clear. The small memory costs catch 0.8 to 0.9 over the whole time and 4.6 to 6.4 when back.
+- **The rival is built by me** and hangs on the same sign for "the world has changed". A rival made by its own authors may be better.
+- **Guesses:** as good as a net for each 70%: came. swap1k better than catch1k when back 75%: **wrong**, not clear in either world (-2.2 [-5.0, 0.9], -0.7 [-3.8, 1.8]). Small memory 65%: came. both better than catch when back 75%: **wrong**, in many it is worse (-3.8).
+- **The weak place:** changes it does not notice (many: 6.9 signs for 9 changes; with the small memory 9.7).
+
+## Next, on Azure: how much hangs on the numbers I chose? (`settings.py`, written before it ran)
+One number changed at a time (length of a day, moments asked, the share that speaks against a day, lessons), eight new nets (100 to 107), both worlds, beside swap and all+ as they were. It chooses nothing; it says how fragile the recipe is.
+*Guess:* over the whole time every setting stays above all+ in both worlds: 85%. Above swap too: 45%.

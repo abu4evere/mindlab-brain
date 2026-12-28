@@ -28,7 +28,7 @@ from sklearn.datasets import load_digits  # noqa: E402
 OUT = Path(__file__).resolve().parents[2] / "output" / "outside_rivals"
 WORLDS, WAYS = ("turned", "many"), ("all+", "catch", "swap", "both", "all1k", "catch1k", "swap1k")
 PLAN = {"turned": "HAHAHA", "many": "HABHCABCHA"}
-NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA = 2, 32, 200, 10, 100, 40, 10, 100
+NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA, AGAINST = 2, 32, 200, 10, 100, 40, 10, 100, .25
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 
 
@@ -83,7 +83,7 @@ def life(world, way, seed):
                 close = low <= near
                 cnt, bad = np.zeros(D, int), np.zeros(D, int)
                 cnt[have], bad[have] = close.sum(0), (close & other).sum(0)
-                fits = (cnt < 4) | (bad <= .25 * cnt)
+                fits = (cnt < 4) | (bad <= AGAINST * cnt)
                 fits[-1] |= (D * DAY > seen - HEAR)
                 if before is None:
                     before = fits

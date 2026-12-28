@@ -1,0 +1,38 @@
+
+turned: right of 100 pictures never learned from, 16 nets
+                                           all+    catch     swap     both    all1k  catch1k   swap1k
+whole time after the first change          88.3     94.0     93.5     93.8     88.6     93.2     93.0
+back in a known world, 10-100 steps        80.1     87.0     87.3     87.2     68.1     82.4     84.6
+back in a known world, 10-30 steps         65.5     69.1     70.2     69.2     54.0     62.7     67.1
+in a new world, 10-100 steps               51.3     66.6     59.0     66.6     51.8     65.7     58.5
+last 100 steps of every stay               93.1     96.4     96.2     96.3     95.7     96.2     96.0
+  catch minus all+         +5.7 [+5.3, +6.1]    +6.9 [+5.8, +7.7]   (whole time; back in a known world)
+  catch minus swap         +0.4 [+0.1, +0.8]    -0.4 [-1.8, +1.5]   (whole time; back in a known world)
+  both minus catch         -0.1 [-0.3, +0.0]    +0.3 [-0.2, +0.8]   (whole time; back in a known world)
+  both minus swap          +0.3 [+0.1, +0.6]    -0.1 [-1.4, +1.4]   (whole time; back in a known world)
+  catch1k minus all1k      +4.6 [+4.2, +5.0]   +14.3 [+13.1, +15.7]   (whole time; back in a known world)
+  catch1k minus swap1k     +0.2 [-0.2, +0.6]    -2.2 [-5.0, +0.9]   (whole time; back in a known world)
+  catch1k minus catch      -0.8 [-0.9, -0.6]    -4.6 [-5.6, -3.6]   (whole time; back in a known world)
+  catch: noticed 5.9 times (5 changes), nets kept 1.0
+  swap: noticed 5.9 times (5 changes), nets kept 2.5
+  catch1k: noticed 5.3 times (5 changes), nets kept 1.0
+  swap1k: noticed 5.3 times (5 changes), nets kept 2.6
+
+many: right of 100 pictures never learned from, 16 nets
+                                           all+    catch     swap     both    all1k  catch1k   swap1k
+whole time after the first change          84.2     92.4     91.1     91.7     85.7     91.5     90.9
+back in a known world, 10-100 steps        72.8     77.0     70.9     73.2     55.3     70.6     71.4
+back in a known world, 10-30 steps         55.1     52.2     49.2     51.1     40.2     47.1     53.1
+in a new world, 10-100 steps               49.0     61.6     54.5     61.5     47.8     62.6     54.0
+last 100 steps of every stay               90.5     96.4     96.0     96.1     95.4     96.1     95.8
+  catch minus all+         +8.2 [+7.8, +8.6]    +4.2 [+2.7, +5.7]   (whole time; back in a known world)
+  catch minus swap         +1.2 [+1.0, +1.5]    +6.1 [+4.4, +8.2]   (whole time; back in a known world)
+  both minus catch         -0.6 [-0.8, -0.4]    -3.8 [-4.6, -3.1]   (whole time; back in a known world)
+  both minus swap          +0.6 [+0.5, +0.8]    +2.3 [+1.0, +4.0]   (whole time; back in a known world)
+  catch1k minus all1k      +5.8 [+5.5, +6.1]   +15.3 [+14.8, +15.9]   (whole time; back in a known world)
+  catch1k minus swap1k     +0.6 [+0.2, +0.9]    -0.7 [-3.8, +1.8]   (whole time; back in a known world)
+  catch1k minus catch      -0.9 [-1.1, -0.7]    -6.4 [-7.9, -4.8]   (whole time; back in a known world)
+  catch: noticed 6.9 times (9 changes), nets kept 1.0
+  swap: noticed 6.9 times (9 changes), nets kept 4.2
+  catch1k: noticed 9.7 times (9 changes), nets kept 1.0
+  swap1k: noticed 9.7 times (9 changes), nets kept 6.4
