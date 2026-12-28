@@ -105,3 +105,22 @@ He notices a new land by himself only after some 400 to 800 steps, the old one a
 **The lives:** old Bobs 4120-4167, all four worlds. **Order of reasons:** the two of look 63, word for word; then "when" against "told". Whoever passes gets the check on 96 other old Bobs.
 **A weak spot known before:** in the exams learning is off, so he cannot notice there that he is home again; he sits the exam at home with the ears of the other place.
 **Guesses.** Hunger in Button World: when 12.0, when soft 12.2 (told 12.6, main Bob 10.5, and "even" 12.3 without any old habits, so more than this rule is needed). Nose after living elsewhere: when 71, when soft 74 (told 76). Snake after school: as told, 5.5. Less hungry than told, clearly: 30%. One of the two passes both reasons: 12%.
+
+## Result of look 65, Snake and Button World (27 Dec, 19:47; `look65_snake_out.txt`; the same 48 old Bobs)
+| | main Bob | told | told 5k | **told small** | told fresh | told fresh 5k | big long |
+|---|---|---|---|---|---|---|---|
+| Button World, hunger | 10.5 | 12.6 ! | 11.4 | **10.9** | 13.1 ! | 12.3 ! | 10.0 |
+| minus main Bob | | +2.1 [+0.9, +3.2] | +0.9 [-0.1, +1.9] | +0.4 [-0.7, +1.5] | +2.6 [+1.3, +3.8] | +1.8 [+0.3, +3.2] | -0.5 [-1.7, +0.7] |
+| Snake, apples after school | 4.7 | 5.7 | 5.1 | **6.3** | 5.4 | 5.1 | 5.3 |
+| Snake, steps after school | 179 | 222 + | 206 | **251 +** | 224 + | 220 + | 198 |
+| Snake, apples after Button World | 3.1 | 4.0 | 3.3 | 2.9 | 4.5 | 3.2 | 3.6 |
+
+(! clearly worse, + clearly better than the main Bob)
+
+- **"told small" is the main Bob with nothing changed but the rule for his ears** (24 numbers, 5,000 moments): not clearly hungrier, and he lives clearly longer in Snake.
+- The extra hunger came with the long memory together with the rule: 20,000 moments 12.6, 5,000 moments 11.4 (clearly less, -1.2 [-2.3, -0.1]). The long memory alone, without the rule, does no harm (big long 10.0). Why the two together are bad is not known.
+- **My guess that he listens to old habits is not supported:** letting them fade did not make him less hungry (13.1 and 12.3). So for the hunger in Button World I expect little from look 66 as well.
+- Guesses: told 5k 11.8 (11.4), told small 11.5 (10.9), told fresh 12.0 (13.1), told fresh 5k 11.4 (12.3), big long 11.5 (10.0). At least one not clearly worse: yes.
+
+**Goes on to the nose and the eyes by the rule written before:** told small, told 5k, big long. After look 66, the same 48 Bobs. (written 19:49, before the first of these lives)
+**Guesses.** told small: nose at home 78, after living elsewhere 70, other place 75, alone 62%; eyes 86 and 74. He passes both reasons: 40%. told 5k passes both: 35%. big long fails with the nose: 95%.
