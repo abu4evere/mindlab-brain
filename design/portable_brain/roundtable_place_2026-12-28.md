@@ -32,3 +32,12 @@ Asked by the creator ("ask council about this question too"). Questions: `counci
 
 ## Prior work named by the council [from their answers, not read by me]
 Tolman 1948; O'Keefe & Dostrovsky 1971; Dayan 1993; Littman, Sutton & Singh 2001; Clayton et al. 2001; Stachenfeld et al. 2017; Banino et al. 2018; Cueva & Wei 2018; Chen et al. 2024.
+
+## After the council: why he does not dig (17:56)
+**He uses the pouch move less when good food lies under him, not more** (`nose.py`, land 79, 2,000 steps, today's Bobs, pouch empty, the fruit 3 steps or longer in the ground): 13 of 135 moments, 10 of 100; where nothing lies in the ground 26 of 100. His pouch is not the reason, it is empty 94 of 100 times.
+
+**The reason may be in the nose, and a sentence of mine to the council was wrong.** I told them "whether a dig will feed him his nose tells him on the spot". It does not. A fruit in the ground under him smells **the same to the last digit** as a ripe fruit right ahead of him (`python alike.py nose`): both lie 0.71 cells from each side of his nose. In the first case digging feeds him, in the second a step. Ripe fruits are far more common, so to step is the good bet, and it carries him away from his own food. What could tell them apart is only that the smell stays after the step.
+
+Nobody chose this. It came out of how the nose was drawn on the grid (half a cell ahead, half a cell to the side). It holds for every look in the growing land so far, for all kinds of Bobs alike, so comparisons between them stand; but "Bob does not remember what he hid" was never really tested.
+
+**Being checked now** (`alike.py do`, land 80): what do they do in the two cases? My guess, before the result: on good food in the ground they go straight on about as often as before a ripe good fruit (within 15 of 100): 75%.
