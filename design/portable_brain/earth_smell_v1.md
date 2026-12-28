@@ -1,0 +1,38 @@
+# What lies in the ground smells of earth (v1, 28 Dec 2026)
+
+**Status: written before the first Bob of these lands. A look, no test.** A copy of the growing land with one law more; the growing land itself, the big run in it and Bob are as they were. The creator, 28 Dec, asked whether to test this in a copy: "Yea why not".
+
+## The question
+A fruit in the ground under Bob smells the same to the last digit as a ripe fruit right ahead of him (`roundtable_place_2026-12-28.md`). In the first case digging feeds him, in the second a step. On buried good food he uses the pouch move 10 to 12 of 100 moments, elsewhere 25. **If the two smell different, does he find out by himself to dig, and does he then use what he hid?**
+
+## The law (`portable/studies/reach/earth.py`)
+Whatever lies in the ground smells half of what it is and half of earth, as strong as before. It is the same rule by which a body smells half of bodies and half of itself. What earth smells like is thrown by dice for every land, over the same six receptors, and it is the same for good and bad fruits. Nobody is told what it means.
+**What it does not mend, said openly:** a fruit in the ground right ahead still smells like one under him (0.71 cells from each side of his nose, both). So "earth and fruit" can mean dig or first one step. He can find out by trying.
+
+## The lands
+24 lands (700 to 723), 12,000 steps, each lived three times: as it is, with earth, and by bodies that move by dice. 48 first ones each, all today's Bob ("told small", 16 steps), newborn, the same ones in the first two. Bobs' dice: 5,000,000 + 10,000 x land + name.
+
+## What is read (`earth.py show 700 724`), differences inside each land, 99 of 100 intervals over lands
+1. Pouch empty, a good fruit under him that has lain there 3 steps or more: of 100 such moments, how often the pouch move. Beside it the same where nothing lies under him, and where a bad one lies.
+2. Of 100 of his own hiding places still there after 100 steps: how many he digs up himself. Beside it random moves in the same land.
+3. How often he comes back to them, beside places on his way and where he ate.
+4. Steps lived, children.
+
+**The words that go with it:**
+- **"He finds out what the earth smell means"** only if 1 is clearly more with earth than as it is, and with earth clearly more on good food than on nothing. If the pouch move goes up everywhere, it is no finding out.
+- **"He uses what he hid"** only if 2 is clearly more than as it is and clearly more than random moves.
+- **"He comes back for it"** only if 3 is clearly more than as it is.
+- **"It pays"** only if steps lived or children are clearly more.
+- 1 not clear: "the smell was not what kept him from digging, or he meets it too seldom to learn it" (he stands on buried good food about once in 500 steps).
+
+**When nothing may be read:** fewer than 20 of the 24 lands done; the computer's limit of bodies reached in more than 3. About 20 rows, so one can look clear by luck; only the four above are used for the words.
+
+## Guesses (18:36, before the first Bob; the first three were told to the creator before their yes)
+Finds out what it means 60%. Uses what he hid 35%. Comes back for it 5%. It pays 10%.
+Against me: he meets it seldom. For me: whoever buries a fruit smells earth and fruit under him at once, and digging then feeds him; that lesson comes often.
+
+## Checks before the start
+Without the law the land is the old one: counting changes nothing (land 77, 150 steps, the same lives). With it, a ripe fruit smells as before and a buried one differently (`earth.py check`).
+
+## What comes after
+If he finds out: the creator decides whether the growing land gets this law for the next big run. If not: what he expects from the dig when he stands there is looked at next, nothing is changed.
