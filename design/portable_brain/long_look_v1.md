@@ -1,0 +1,60 @@
+# The long look: a people of Bobs over many generations (v1, 28 Dec 2026)
+
+**Status: written before its first Bob. A look is a hint, no test.**
+The creator, 28 Dec, about 14:03: "i want you to fully lock in with putting our brain in world and grow it through generational evolution just like we discussed yesterday bro".
+It is the step that `growing_brains_v1.md` names for the answer look 71 gave ("cells or memory pay"). Look 71 also said: only just, and not through more children. So this look can well end in a no.
+
+## The question
+When children are built like their parents, moved a little by dice, and nobody chooses who lives: **does the brain of a people grow, more than luck alone would make it, and is a late Bob then better at living than the first parent was?**
+
+## The world and the Bobs
+- The growing land of looks 70 and 71, unchanged: 62 x 62 cells, 48 first ones, summers and winters, old age, buried food, smells of others. No law is changed.
+- **All first ones are built like the first parent.** Every body has a brain of its own that starts knowing nothing.
+- A child gets the four numbers of its parent's build (cells, memory, speed, curious), each moved by dice, as often up as down (spread 15%, not the 10% of look 71's children: with so few bodies small changes drown in luck). What the parent knows is not passed on.
+- Nobody scores a Bob. Who has a child is decided by food alone.
+- **Price of a brain,** as in look 71, three side by side: 0, 0.05, 0.2 (at 0.2 a brain twice as big makes him hungry 20% faster). Size is half wires, half memory, against the first parent's.
+- Beside them lands called **same**: every child is built exactly like the first parent.
+- 16 lands each (200-215, the same lands for all), 400,000 steps, that is about 90 generations if one takes about 4,400 steps as in look 70.
+
+**What we write in, said plainly:** which four numbers can change, the dice, the limits (4 to 96 cells, 600 to 40,000 moments, speed and curious up to 20 times), the price, and the land's laws. The land has no reward for being smart. But whether a better brain gets more food is for the land to say.
+
+## Luck
+A small people changes by luck alone, much and in one direction for a long time. Two ways of telling luck apart:
+1. **The same family tree, new dice.** For every land we know who was whose child. On that tree the builds are thrown again 2,000 times by the same rule. There no build ever did anything, so this is exactly what luck can do in this family.
+   The earlier plan had lands where a child gets the build of somebody taken by lot. This replaces them: it answers the same question, for the same family and not for another one, and costs no lives. What it cannot tell is how a people lives when nothing is selected. For that there are the lands "same" and the last part below.
+2. **A fifth number, "nothing",** passed on in the lands like the other four and never read by anybody.
+
+## What is read
+`long.py show 200 216`. Lands that still have bodies at the end. How the bodies of the last tenth of the time were built, in doublings against the first parent, the middle over lands, beside the middle 99 of 100 of the dice. **First of all the SIZE of the brain, at each price.** Then the four numbers. How many bodies there are, by tenths of the time, also in the lands "same".
+
+**Then the newborns** (`long.py newborns 10 400 496 8000`, `long.py compare 400 496`): 96 new lands (400-495) at each price. In each, 48 first ones: 16 built like late Bobs taken by lot, 16 like the first parent, 16 thrown by dice on the same places of the same trees. All newborn, all knowing nothing, side by side in the same land. Steps lived, and how many had a child; differences inside each land, 99 of 100 intervals over lands.
+
+**The words that go with it:**
+- "**The brain grew because it paid**" only if at a price SIZE is above what dice do *and* the late ones live longer there than the first parent, both clear.
+- SIZE above the dice, newborns not better: "brains became bigger, more than by luck, and we cannot say what for".
+- Newborns better, SIZE not above: "late Bobs are built better, not bigger".
+- SIZE below the dice: "in this land small brains win at this price".
+- Nothing clear: "we saw no growth". Not: "there is none". Then this land does not ask for it strongly enough to be seen in 90 generations.
+
+**When nothing may be read:** "nothing" is clear at a price (then the count is broken); fewer than 6 of the 16 lands live on (no answer for that price); the computer's limit of 240 bodies was reached in more than 2 lands of a price (no answer for that price). A land lost by a power cut is begun again with the same dice. No build is read before all lands are done; until then only the steps and the bodies are looked at.
+
+## Guesses (28 Dec, 14:18, before the first Bob)
+| | price 0 | 0.05 | 0.2 |
+|---|---|---|---|
+| SIZE clear upwards | 25% | 8% | 1% |
+| SIZE clear downwards | 8% | 30% | 80% |
+| speed clear upwards | 35% | 35% | 45% |
+| late newborns live longer than the first parent, clear | 20% | 20% | 45% |
+| "the brain grew because it paid" | 10% | 3% | under 1% |
+
+At least 12 of 16 lands live on at price 0: 65%. "nothing" clear somewhere: 3%. More bodies at the end than in the lands "same", at price 0.2: 60%; at price 0: 30%.
+
+## What comes after
+- **It grew because it paid:** the same land, and which part is connected to which may change too from parent to child (the order the creator agreed to on 27 Dec).
+- **Anything else:** no more generations of the same, and Bob is not changed to get another answer. Then it is the world that has to ask more of him, out of its own dynamics, and that is talked over with the creator first. The open question from 27 Dec stands there: if a garden feeds everybody, why would the gardener have more children than a lazy one?
+
+## The machine
+The land's nose is computed faster than before (`Quick` in `long.py`); a land of look 71 comes out the same, move for move, on this PC and on the second one (Windows, Ryzen 5 5600). So lands may run on either. The checks: `long.py check 1` to `4`.
+
+## Prior work
+Nothing here is claimed as new. A world without a score where only births and deaths choose: Polyworld (Yaeger 1994). Selection switched off to see luck: Yaeger, Griffith & Sporns 2008, and the "neutral shadows" of Bedau, Snyder and Packard, made general by Rechtsteiner & Bedau 1999 [search summary]. Throwing dice again down a known family tree is "gene dropping" (MacCluer, VandeBerg, Read & Ryder 1986, Zoo Biology) [search summary]. Networks that change size with and without a price: Heesom-Green, Shock & Nitschke 2025; there strong seasons kept brains small. Offspring that inherit how they learn, with a learning life of their own: Kozielska & Weissing. How much of each was read: `growing_bobs_sketch_v1.md`, and here where it says so.

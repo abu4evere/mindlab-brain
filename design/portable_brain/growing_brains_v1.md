@@ -62,7 +62,7 @@ They lived 2,242 steps on average without a price and 2,115 with it (half of the
 - **Guesses:** cells up at price 0 (I gave 15%), at least one of cells and memory clear upwards (25%): came, against my guess. Speed up (45%): came. The fifth number clear (1%): no. Cells or memory down at 0.2 (35%): came, both.
 
 **What may be said:** "In this land a Bob with more cells may live a little longer if they cost nothing. If they cost something, smaller Bobs live longer." **Not:** "brains will grow here."
-**Next by the plan:** the long look over many generations, with children built by lot beside it. It takes the PC for long, so it waits until it is settled whether the paper's test goes first.
+**Next by the plan:** the long look over many generations, with children built by lot beside it. It takes the PC for long, so it waits until it is settled whether the paper's test goes first. *(28 Dec, 14:03: the creator wants this now. Plan: `long_look_v1.md`.)*
 
 ## Prior work
 Nothing here is claimed as new. Networks that change size over generations, with and without a price: Heesom-Green, Shock & Nitschke 2025. Learning speed and other settings passed on and changed by dice are old in evolutionary computing. The control by lot is the idea of Yaeger, Griffith & Sporns 2008 (selection switched off). How much of each was read: `growing_bobs_sketch_v1.md`.
