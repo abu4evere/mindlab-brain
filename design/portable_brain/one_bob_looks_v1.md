@@ -75,6 +75,33 @@ All five Bobs with the bigger memory or the changed ears are hungrier there, als
 - Forgetting repairs the new land and loses the old one. The creator's rule does both, but in the new land not quite as well as an empty start (69 against 86 at the end).
 - "Button by button" was added after the first 80 lands (`when_pure_out.txt`) had shown that plain "when" notices too slowly in a new land, and was then counted on 50 others.
 - **It cannot be the whole reason for the hunger in Button World:** "even" has no such ears and was hungrier too (12.3 against 10.5). Look 65 asks for the rest.
-- What we give here: that a new life may be a new world (he feels that a life ended). A world that changes in the middle of a life is not covered.
+- **Wrong in this sum, seen at 19:12:** it told him when a new life began. Bob is never told that a life ended (our rule since design v2). So look 66 has to do without it, see below; these numbers are too good for that.
 
 **Known before us:** priority for what foretells well (Mackintosh 1975), for what matters (Le Pelley and others 2016, 10.1037/bul0000064); keeping old lessons under a guessed cause and asking which cause holds now (Gershman, Blei, Niv 2010, 10.1037/a0017808; Gershman and others 2017, 10.7554/eLife.23763). On the machine side: mixtures of experts, still to be looked up. Nothing new is claimed.
+
+## Look 66: the creator's rule in a Bob (their "Yes", 27 Dec; written 19:17, before the first of these lives)
+`when.py`. As "told" of look 63 (half of the volume plain, 36 numbers, 20,000 moments), but he keeps several ways of listening for a body, and **nobody tells him that a life ended or the world changed; he has to notice it:**
+- every way foresees how his hunger changes at the next step; every 50 steps their misses are counted, what is long ago fades;
+- the way that foresees best is the one he is in, and only this one goes on learning;
+- a young way that knows only the last while runs beside them; when it foresees clearly better than all kept ones, he is somewhere new and it is kept as a new way;
+- every way is as loud as it foresees well now.
+
+| arm | |
+|---|---|
+| when | that |
+| when soft | half of it goes by the ways, half by all he ever lived |
+
+**The sum again, without telling him** (`when_sum_out.txt`, 10 lands that were not used for choosing the rule's numbers; five others were: `tune` runs at 19:14, where "how much his need itself changed" and "never more than 6 behind" were chosen). Loudness of the lamp that matters, % of all six; 17 = like the others, about 55 is the most:
+
+| | new land, step 100 / 400 / 800 / 3,000 | old land again, step 100 / 200 / 800 / 3,000 |
+|---|---|---|
+| told | 23 / 24 / 25 / 37 | 36 / 37 / 39 / 45 |
+| fade | 23 / 26 / 32 / 51 | 26 / 27 / 34 / 52 |
+| when | 23 / 27 / 39 / 54 | 33 / 52 / 54 / 54 |
+| when soft | 23 / 25 / 32 / 46 | 35 / 44 / 46 / 50 |
+
+He notices a new land by himself only after some 400 to 800 steps, the old one after 200. Snake and the nose in the sum: as "told".
+
+**The lives:** old Bobs 4120-4167, all four worlds. **Order of reasons:** the two of look 63, word for word; then "when" against "told". Whoever passes gets the check on 96 other old Bobs.
+**A weak spot known before:** in the exams learning is off, so he cannot notice there that he is home again; he sits the exam at home with the ears of the other place.
+**Guesses.** Hunger in Button World: when 12.0, when soft 12.2 (told 12.6, main Bob 10.5, and "even" 12.3 without any old habits, so more than this rule is needed). Nose after living elsewhere: when 71, when soft 74 (told 76). Snake after school: as told, 5.5. Less hungry than told, clearly: 30%. One of the two passes both reasons: 12%.
