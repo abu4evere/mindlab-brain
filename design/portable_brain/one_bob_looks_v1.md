@@ -143,3 +143,21 @@ He notices a new land by himself only after some 400 to 800 steps, the old one a
 - So in Button World he turned his ears faster in the sum, and yet he was not less hungry. The ears were not what made him hungry there; look 65 points to the long memory together with the rule. All of look 66 was lived with the long memory.
 - Guesses: hunger when 12.0 (12.5), when soft 12.2 (13.3); nose after living elsewhere 71 (66) and 74 (75); Snake 5.5 (6.5, 6.8); clearly less hungry than told 30%: no; one passes 12%: no.
 - Left open, not started: "when soft" on the small Bob (24 numbers, 5,000 moments). Worth it only if "told small" passes with the nose and the eyes, and he would have to beat "told small", not only the main Bob.
+
+## Result of look 65, the nose and the eyes (27 Dec, counted 20:59; `look65_all_out.txt`; the same 48 old Bobs)
+| | main Bob | worm Bob | **told small** | told 5k | big long |
+|---|---|---|---|---|---|
+| nose: home / after living elsewhere / other place | not lived here | 83 / 73 / 78 | **80 / 76 / 78** | 82 / 76 / 81 | 55 / 36 / 45 ! |
+| nose, alone, 30 of 40 before and after | - | 75% | 71% | 88% | 17% ! |
+| nose, kept against his twin who stayed | - | - | 99% [91, 108] | 93% [87, 100] | 55% [44, 66] |
+| eyes, house A / A after B / B | 81 / 26 / 64 | 79 / 23 / 63 | **88 + / 33 / 73 +** | 88 + / 36 + / 76 + | 84 / 31 / 61 |
+
+(! clearly worse than the worm Bob, + clearly better than the main Bob; Snake and Button World stand above)
+
+- **"told small" and "told 5k" stay in by both reasons of look 63, "big long" is out.** Nothing about "told small" is clearly worse than the worm Bob with the nose, or than the main Bob in Snake, Button World and with the eyes.
+- **It is the rule for the ears that gives him the nose, not the bigger brain or the longer memory:** "big long" has both and not the rule, and fails; "told small" has the rule and neither, and keeps it.
+- **He goes on: "told small".** The rule for more than one was least hunger in Button World (10.9 against 11.4); more apples after school (6.3 against 5.1) says the same.
+- **He is not the one Bob yet.** He was picked as one of five on these 48 Bobs, so part of this can be luck. Next is the check on 96 other old Bobs (4168-4263), plan and guesses saved first; then the creator decides.
+- He still forgets a house he saw with his eyes (88 to 33), like all the others.
+- Guesses: nose 78 / 70 / 75 (was 80 / 76 / 78), alone 62% (71%), eyes 86 and 74 (88 and 73). He passes both reasons, 40%: yes. told 5k passes, 35%: yes. big long fails with the nose, 95%: yes.
+- The account that planned this look hit its limit at 20:47; the count was started again with its own command, nothing changed.

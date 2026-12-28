@@ -1,0 +1,95 @@
+48 old Bobs (4120-4167); in brackets: minus 'now', 95% interval; + clearly better, ! clearly worse
+                                                now                  soft big long                     told small                        told 5k                       big long
+Snake: apples a life, after school              4.7      2.3 ( -2.4 [ -3.8, -1.1]!)      6.3 ( +1.6 [ -0.0, +3.3] )      5.1 ( +0.4 [ -1.3, +2.1] )      5.3 ( +0.6 [ -1.2, +2.4] )
+Snake: steps a life, after school             178.5    142.0 (-36.5 [-68.5, -3.6]!)    251.2 (+72.7 [+30.8,+115.1]+)    206.1 (+27.6 [-11.7,+68.4] )    197.7 (+19.2 [-22.1,+60.8] )
+Button World: hunger (100 = starving)          10.5     11.7 ( +1.2 [ -0.0, +2.4] )     10.9 ( +0.4 [ -0.7, +1.5] )     11.4 ( +0.9 [ -0.1, +1.9] )     10.0 ( -0.5 [ -1.7, +0.7] )
+Snake: apples, after Button World               3.1      2.2 ( -0.9 [ -1.8, +0.0] )      2.9 ( -0.2 [ -1.2, +0.9] )      3.3 ( +0.2 [ -0.9, +1.2] )      3.6 ( +0.5 [ -0.5, +1.5] )
+Snake: steps, after Button World              139.0    140.2 ( +1.2 [-31.3,+33.6] )    142.4 ( +3.4 [-29.9,+36.6] )    136.3 ( -2.7 [-35.7,+29.1] )    138.0 ( -1.0 [-30.4,+28.2] )
+eyes: house A                                  80.9     79.4 ( -1.5 [ -7.0, +4.0] )     87.8 ( +6.9 [ +2.8,+11.4]+)     88.4 ( +7.5 [ +3.4,+11.8]+)     83.8 ( +2.9 [ -1.6, +7.8] )
+eyes: house A, after B                         25.8     23.1 ( -2.7 [-11.5, +5.9] )     32.9 ( +7.0 [ -1.0,+14.8] )     35.8 ( +9.9 [ +1.3,+19.0]+)     30.8 ( +5.0 [ -1.9,+12.6] )
+eyes: house B                                  63.6     62.7 ( -1.0 [ -8.0, +5.6] )     73.4 ( +9.8 [ +3.8,+15.6]+)     75.8 (+12.1 [ +7.1,+17.0]+)     61.4 ( -2.3 [ -8.8, +3.7] )
+nose: home, before he leaves                      -     82.9                           80.2                           81.6                           55.1                      
+nose: home, after living elsewhere                -     72.9                           76.5                           76.2                           36.3                      
+nose: the other place                             -     77.8                           78.4                           81.1                           45.1                      
+nose: alone, 30 of 40 before and after            -     75.0                           70.8                           87.5                           16.7                      
+nose: good bites of 1,000 steps                   -     69.3                           65.9                           69.2                           56.4                      
+nose: bad bites of 1,000 steps                    -      6.7                            5.9                            6.9                           13.7                      
+nose: his twin who stayed                         -                              -     77.0                           81.8                           66.3                      
+told small: kept, against his twin 99% [91, 108]
+told 5k: kept, against his twin 93% [87, 100]
+big long: kept, against his twin 55% [44, 66]
+
+told small, 48 old Bobs
+  against worm Bob: nose: home, before he leaves                 80.2 against   82.9    -2.7 [-8.4, +2.8]
+  against worm Bob: nose: home, after living elsewhere           76.5 against   72.9    +3.5 [-4.4, +11.4]
+  against worm Bob: nose: the other place                        78.4 against   77.8    +0.6 [-6.2, +7.8]
+  against worm Bob: nose: alone, 30 of 40 before and after       70.8 against   75.0    -4.2 [-20.8, +12.5]
+  against worm Bob: nose: good bites of 1,000 steps              65.9 against   69.3    -3.4 [-7.4, +0.4]
+  against worm Bob: nose: bad bites of 1,000 steps                5.9 against    6.7    -0.8 [-2.1, +0.4]
+  against main Bob: Snake: apples a life, after school            6.3 against    4.7    +1.6 [-0.0, +3.3]
+  against main Bob: Snake: steps a life, after school           251.2 against  178.5   +72.7 [+30.8, +115.1]  better
+  against main Bob: Button World: hunger (100 = starving)        10.9 against   10.5    +0.4 [-0.7, +1.5]
+  against main Bob: Snake: apples, after Button World             2.9 against    3.1    -0.2 [-1.2, +0.9]
+  against main Bob: Snake: steps, after Button World            142.4 against  139.0    +3.4 [-29.9, +36.6]
+  against main Bob: eyes: house A                                87.8 against   80.9    +6.9 [+2.8, +11.4]  better
+  against main Bob: eyes: house A, after B                       32.9 against   25.8    +7.0 [-1.0, +14.8]
+  against main Bob: eyes: house B                                73.4 against   63.6    +9.8 [+3.8, +15.6]  better
+  against worm Bob (told): Snake: apples a life, after school            6.3 against    2.3    +4.0 [+2.7, +5.4]  better
+  against worm Bob (told): Snake: steps a life, after school           251.2 against  142.0  +109.2 [+71.3, +147.4]  better
+  against worm Bob (told): Button World: hunger (100 = starving)        10.9 against   11.7    -0.7 [-1.9, +0.5]
+  against worm Bob (told): Snake: apples, after Button World             2.9 against    2.2    +0.7 [+0.0, +1.4]  better
+  against worm Bob (told): Snake: steps, after Button World            142.4 against  140.2    +2.2 [-30.0, +33.9]
+  against worm Bob (told): eyes: house A                                87.8 against   79.4    +8.4 [+4.3, +12.3]  better
+  against worm Bob (told): eyes: house A, after B                       32.9 against   23.1    +9.7 [+1.6, +18.0]  better
+  against worm Bob (told): eyes: house B                                73.4 against   62.7   +10.8 [+5.0, +16.7]  better
+  -> stays in
+
+told 5k, 48 old Bobs
+  against worm Bob: nose: home, before he leaves                 81.6 against   82.9    -1.3 [-5.7, +3.1]
+  against worm Bob: nose: home, after living elsewhere           76.2 against   72.9    +3.3 [-3.0, +9.7]
+  against worm Bob: nose: the other place                        81.1 against   77.8    +3.3 [-1.6, +8.3]
+  against worm Bob: nose: alone, 30 of 40 before and after       87.5 against   75.0   +12.5 [-4.2, +29.2]
+  against worm Bob: nose: good bites of 1,000 steps              69.2 against   69.3    -0.1 [-4.3, +4.0]
+  against worm Bob: nose: bad bites of 1,000 steps                6.9 against    6.7    +0.2 [-1.1, +1.4]
+  against main Bob: Snake: apples a life, after school            5.1 against    4.7    +0.4 [-1.3, +2.1]
+  against main Bob: Snake: steps a life, after school           206.1 against  178.5   +27.6 [-11.7, +68.4]
+  against main Bob: Button World: hunger (100 = starving)        11.4 against   10.5    +0.9 [-0.1, +1.9]
+  against main Bob: Snake: apples, after Button World             3.3 against    3.1    +0.2 [-0.9, +1.2]
+  against main Bob: Snake: steps, after Button World            136.3 against  139.0    -2.7 [-35.7, +29.1]
+  against main Bob: eyes: house A                                88.4 against   80.9    +7.5 [+3.4, +11.8]  better
+  against main Bob: eyes: house A, after B                       35.8 against   25.8    +9.9 [+1.3, +19.0]  better
+  against main Bob: eyes: house B                                75.8 against   63.6   +12.1 [+7.1, +17.0]  better
+  against worm Bob (told): Snake: apples a life, after school            5.1 against    2.3    +2.8 [+1.5, +4.2]  better
+  against worm Bob (told): Snake: steps a life, after school           206.1 against  142.0   +64.0 [+34.1, +93.1]  better
+  against worm Bob (told): Button World: hunger (100 = starving)        11.4 against   11.7    -0.3 [-1.4, +0.8]
+  against worm Bob (told): Snake: apples, after Button World             3.3 against    2.2    +1.0 [+0.3, +1.8]  better
+  against worm Bob (told): Snake: steps, after Button World            136.3 against  140.2    -3.9 [-34.2, +24.9]
+  against worm Bob (told): eyes: house A                                88.4 against   79.4    +9.0 [+4.5, +13.6]  better
+  against worm Bob (told): eyes: house A, after B                       35.8 against   23.1   +12.7 [+3.9, +20.4]  better
+  against worm Bob (told): eyes: house B                                75.8 against   62.7   +13.1 [+6.9, +19.4]  better
+  -> stays in
+
+big long, 48 old Bobs
+  against worm Bob: nose: home, before he leaves                 55.1 against   82.9   -27.8 [-35.6, -20.4]  CLEARLY WORSE
+  against worm Bob: nose: home, after living elsewhere           36.3 against   72.9   -36.6 [-45.2, -27.8]  CLEARLY WORSE
+  against worm Bob: nose: the other place                        45.1 against   77.8   -32.8 [-41.8, -23.5]  CLEARLY WORSE
+  against worm Bob: nose: alone, 30 of 40 before and after       16.7 against   75.0   -58.3 [-72.9, -43.8]  CLEARLY WORSE
+  against worm Bob: nose: good bites of 1,000 steps              56.4 against   69.3   -13.0 [-18.3, -7.7]  CLEARLY WORSE
+  against worm Bob: nose: bad bites of 1,000 steps               13.7 against    6.7    +7.0 [+4.7, +9.3]  CLEARLY WORSE
+  against main Bob: Snake: apples a life, after school            5.3 against    4.7    +0.6 [-1.2, +2.4]
+  against main Bob: Snake: steps a life, after school           197.7 against  178.5   +19.2 [-22.1, +60.8]
+  against main Bob: Button World: hunger (100 = starving)        10.0 against   10.5    -0.5 [-1.7, +0.7]
+  against main Bob: Snake: apples, after Button World             3.6 against    3.1    +0.5 [-0.5, +1.5]
+  against main Bob: Snake: steps, after Button World            138.0 against  139.0    -1.0 [-30.4, +28.2]
+  against main Bob: eyes: house A                                83.8 against   80.9    +2.9 [-1.6, +7.8]
+  against main Bob: eyes: house A, after B                       30.8 against   25.8    +5.0 [-1.9, +12.6]
+  against main Bob: eyes: house B                                61.4 against   63.6    -2.3 [-8.8, +3.7]
+  against worm Bob (told): Snake: apples a life, after school            5.3 against    2.3    +3.0 [+1.8, +4.2]  better
+  against worm Bob (told): Snake: steps a life, after school           197.7 against  142.0   +55.7 [+26.8, +85.3]  better
+  against worm Bob (told): Button World: hunger (100 = starving)        10.0 against   11.7    -1.7 [-2.9, -0.5]  better
+  against worm Bob (told): Snake: apples, after Button World             3.6 against    2.2    +1.4 [+0.5, +2.3]  better
+  against worm Bob (told): Snake: steps, after Button World            138.0 against  140.2    -2.2 [-36.1, +30.6]
+  against worm Bob (told): eyes: house A                                83.8 against   79.4    +4.4 [-0.1, +9.1]
+  against worm Bob (told): eyes: house A, after B                       30.8 against   23.1    +7.7 [-1.0, +16.8]
+  against worm Bob (told): eyes: house B                                61.4 against   62.7    -1.3 [-9.0, +5.8]
+  -> out
