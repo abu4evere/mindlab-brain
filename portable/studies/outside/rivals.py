@@ -29,6 +29,7 @@ OUT = Path(__file__).resolve().parents[2] / "output" / "outside_rivals"
 WORLDS, WAYS = ("turned", "many"), ("all+", "catch", "swap", "both", "all1k", "catch1k", "swap1k")
 PLAN = {"turned": "HAHAHA", "many": "HABHCABCHA"}
 NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA, AGAINST = 2, 32, 200, 10, 100, 40, 10, 100, .25
+OWN = False                                                                 # True (cifar.py): the bar begins at how often near moments disagree inside one day
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 
 
@@ -49,12 +50,14 @@ def life(world, way, seed):
     mx, my, md = np.zeros((min(S * NEW, room + NEW), X.shape[1]), X.dtype), np.zeros(min(S * NEW, room + NEW), int), np.zeros(min(S * NEW, room + NEW), int)
     lx, ly = np.zeros((LAST, X.shape[1]), X.dtype), np.zeros(LAST, int)                      # the last 200 moments, always whole
     n, seen, right, near, fits, before, caught = 0, 0, [], None, np.ones(0, bool), None, []
-    borrowed = json.loads(file(world, "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else []
-    shelf, me, shots, used = {}, 0, [], [0]
+    borrowed = json.loads(file(world, "quick" if way == "allq" else "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else json.loads(file(world, "catch", seed).read_text())["caught"] if way == "recent+" else []
+    shelf, me, shots, used, inner = {}, 0, [], [0], []
 
     def old_moments(m):
         if way.startswith("all"):
             return relive.integers(0, n, m)
+        if way.startswith("recent"):
+            return relive.integers(n - LAST, n, m)
         verdict = np.append(fits, np.ones(max(0, seen // DAY + 1 - len(fits)), bool))
         return relive.choice(np.flatnonzero(verdict[md[:n]]), m)
 
@@ -70,7 +73,7 @@ def life(world, way, seed):
         if seen >= LAST:
             if near is None or t % 20 == 0:
                 near = usual(lx)
-            if not way.startswith("all") and t % EVERY == 0:
+            if not way.startswith(("all", "recent")) and t % EVERY == 0:
                 D, Q, A = seen // DAY, lx[-HEAR:], ly[-HEAR:]
                 here = int(np.searchsorted(md[:n], D))                      # moments of whole days
                 M, day = mx[:here], md[:here]
@@ -83,12 +86,17 @@ def life(world, way, seed):
                 close = low <= near
                 cnt, bad = np.zeros(D, int), np.zeros(D, int)
                 cnt[have], bad[have] = close.sum(0), (close & other).sum(0)
-                fits = (cnt < 4) | (bad <= AGAINST * cnt)
+                usually = float(np.median(inner)) if OWN and inner else 0.
+                fits = (cnt < 4) | (bad <= (usually + AGAINST * (1 - usually)) * cnt)
                 fits[-1] |= (D * DAY > seen - HEAR)
                 if before is None:
                     before = fits
                 old = have[have < len(before) - 1]
-                if len(old) >= 5 and (fits[old] != before[old]).mean() > .5:
+                if way == "quick":                                          # the sign from cifar.py on: most of the last five days fitted and do not fit any more
+                    changed = (before[old[-5:]] & ~fits[old[-5:]]).sum() > 2
+                else:
+                    changed = (fits[old] != before[old]).mean() > .5 if len(old) else False
+                if len(old) >= 5 and changed:
                     before = fits
                     caught.append(t)
                     extra = way[:4] != "swap"
@@ -124,6 +132,9 @@ def life(world, way, seed):
         mx[n:n + NEW], my[n:n + NEW], md[n:n + NEW] = x1, y1, seen // DAY
         lx, ly = np.vstack([lx[NEW:], x1]), np.append(ly[NEW:], y1)
         n, seen = n + NEW, seen + NEW
+        if OWN and seen % DAY == 0:                                         # a day is over: how often does a moment of it disagree with the one most like it on the same day?
+            P, q = lx[-DAY:], (lx[-DAY:] ** 2).sum(1)
+            inner.append(float((ly[-DAY:][(q[:, None] - 2 * P @ P.T + q + 1e9 * np.eye(DAY)).argmin(1)] != ly[-DAY:]).mean()))
         if n > room:
             keep = np.delete(np.arange(n), drop.choice(n, n - room, replace=False))
             mx[:room], my[:room], md[:room], n = mx[keep], my[keep], md[keep], room
