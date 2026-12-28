@@ -20,7 +20,8 @@ LIB = HERE.parents[1] / "output" / "keep_and_return_engine" / build.LIB.name
 engine.LIB, engine._lib = LIB, None
 ALPHA, BETA, EPS = 0.6, 0.4, 1e-5  # the published starting values for picking in proportion (eps: small against his usual error, about 0.001); the study's own are fixed on old Bobs before the lock
 STATE = ("h", "h_slow", "prev_action", "prev_needs", "z", "region")  # his short-term state
-RULES = {"E": 4, "S": 5}
+RULES = {"E": 4, "S": 5, "X": 6, "K": 4, "L": 4, "M": 4}  # X, a control: as S, but every moment picked by surprise is exchanged for one picked evenly
+# K, L and M pick evenly, as E; only the share differs: K relives share[0] from his whole life, L share[1], M half
 
 
 def make():
@@ -35,7 +36,7 @@ def lib():
     L = engine.lib()
     if not hasattr(L, "study"):
         V, D, I = C.c_void_p, C.c_double, C.c_int
-        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
+        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_dial", None, [V, D]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
                                 ("pb_store", I, [V, V, V]), ("pb_picked", I, [V, V])):
             f = getattr(L, name)
             f.restype, f.argtypes = res, args
@@ -44,9 +45,11 @@ def lib():
 
 
 class Bob(engine.FastAgent):
-    def __init__(self, seed, rule="E", alpha=ALPHA, beta=BETA, eps=EPS, share=(.5, .5), **settings):
-        """`share`: which part of what he relives comes from his whole life, under E and under S; the rest from his last 500 moments."""
-        self.made, self.share = (seed, rule, alpha, beta, eps, share, settings), dict(zip("ES", share))
+    def __init__(self, seed, rule="E", alpha=ALPHA, beta=BETA, eps=EPS, share=(.5, .5), dial=False, **settings):
+        """`share`: which part of what he relives comes from his whole life, under E and under S; the rest from his last 500 moments.
+        `dial`: the scorer follows this share too (else its moments come evenly from the whole life, as in today's Bob)."""
+        self.dial = dial
+        self.made, self.share = (seed, rule, alpha, beta, eps, share, dial, settings), {"E": share[0], "S": share[1], "X": share[1], "K": share[0], "L": share[1], "M": .5}
         self.arrays, self.curious = [], True  # every array the engine works on, in the order it got them; curious: with learning off, does his curiosity stay as it was
         with self._written():
             super().__init__(dataclasses.replace(Config(), relive="even", **settings), np.random.default_rng(seed))
@@ -75,6 +78,8 @@ class Bob(engine.FastAgent):
         self._rule = r
         self._L.pb_ways(self._c, RULES[r], 1)
         self.cfg = dataclasses.replace(self.cfg, replay_old_share=self.share[r])
+        if self.dial:
+            self._L.pb_dial(self._c, self.share[r])
 
     def attach(self, body):
         with self._written():

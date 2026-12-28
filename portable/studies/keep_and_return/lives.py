@@ -24,7 +24,8 @@ from portable.worlds.two_houses import TwoHouses  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "output" / "keep_and_return"
 #            old task, other task, steps of school, away, home
-SETTINGS = {"snake-house-snake": ("snake", "house A", 5000, 15000, 5000), "house-snake-house": ("house A", "snake", 15000, 5000, 15000), "house-house-house": ("house A", "house B", 15000, 15000, 15000)}
+SETTINGS = {"snake-house-snake": ("snake", "house A", 5000, 15000, 5000), "house-snake-house": ("house A", "snake", 15000, 5000, 15000), "house-house-house": ("house A", "house B", 15000, 15000, 15000),
+            "house-like-house": ("house A", "house C", 15000, 15000, 15000)}
 POINTS = (.05, .1, .2, .4, .7, 1.)  # the six exams during school, as parts of school
 EXAM, SETTLE = 3000, 200
 BOARDS = {"old": 1, "away": 2, "home": 3, "exam": 4, "settle": 5}  # every kind of stay has its own boards
@@ -50,9 +51,9 @@ def done(p):
 
 
 def homes(seed):
-    """House A and house B of this Bob, each (wall look, good food); the four kinds take turns (as in the study of the two houses)."""
+    """House A, house B and house C of this Bob, each (wall look, good food); the four kinds take turns (as in the study of the two houses). B has the other look and the other food rule; C has the other look and the same food rule."""
     a = seed % 2, seed // 2 % 2
-    return {"house A": a, "house B": (1 - a[0], 1 - a[1])}
+    return {"house A": a, "house B": (1 - a[0], 1 - a[1]), "house C": (1 - a[0], a[1])}
 
 
 class Story:
@@ -135,17 +136,17 @@ def shares(rel, cuts):
     return [[round(float(x[a:b].sum() / x.sum()), 5) for a, b in zip((0, *cuts), (*cuts, len(x)))] for x in rel]
 
 
-def tree(setting, seed, how, out=OUT):
-    """The whole tree of one Bob. `how`: the settings of the two rules (`bob.Bob`)."""
+def tree(setting, seed, how, out=OUT, pair="ES", first="E"):
+    """The whole tree of one Bob. `how`: the settings of the rules (`bob.Bob`); `pair`: the two rules compared; `first`: the rule of the school all of them come from (the other schools are only for exams)."""
     p, t0 = Path(out) / setting / f"{seed}.npz", time.time()
     if done(p):
         return
     old, other, school, away, home = SETTINGS[setting]
-    s, info, counts = Story(seed), {"setting": setting, "how": how, "relived": {}, "end": {}}, {}
-    for r in "SE":                                                                            # E last: he is the one who goes on
+    s, info, counts = Story(seed), {"setting": setting, "how": how, "pair": pair, "first": first, "relived": {}, "end": {}}, {}
+    for r in [q for q in reversed(pair) if q != first] + [first]:                             # `first` last: he is the one who goes on
         b = Bob(seed, r, **how)
         s.attach(b, old)
-        if r == "E":
+        if r == first:
             empty = b.state()
             s.exam(b, old, "newborn, exam")
         line, at = s.line(b, old, "old", school, f"school {r}"), 0
@@ -157,9 +158,9 @@ def tree(setting, seed, how, out=OUT):
                 s.exam(b, old, f"school {r}, exam after {at}")
         assert next(line, "over") == "over"
         s.exam(b, old, f"school {r}, exam after {at}")
-    s.others(b, old, f"school E, exam after {at}", empty)
+    s.others(b, old, f"school {first}, exam after {at}", empty)
     end, before = b.state(), relived(b)
-    for r in "ES":
+    for r in pair:
         d = b.twin()
         d.rule = r
         s.stay(d, other, "away", away, f"away {r}")
@@ -170,7 +171,7 @@ def tree(setting, seed, how, out=OUT):
         s.exam(d, old, f"door {r}, exam")
         s.others(d, old, f"door {r}, exam", empty, end)
         at_door = relived(d)
-        for q in ("E", "S", "frozen"):
+        for q in (*pair, "frozen"):
             h = d.twin()
             if q == "frozen":
                 h.learning = False
@@ -184,7 +185,7 @@ def tree(setting, seed, how, out=OUT):
 
 
 def whole(setting, seed, name, rule, how, out):
-    """One rule from the first to the last step: school, away, home; no exams (for the tuning). rule "stayed": E, and all of it in the old task, then all of it in the other; "random": random moves."""
+    """One rule from the first to the last step: school, away, home; two exams (for the tuning, whose score does not use them). rule "stayed": E, and all of it in the old task, then all of it in the other; "random": random moves."""
     p, t0 = Path(out) / setting / name / f"{seed}.npz", time.time()
     if done(p):
         return
@@ -192,8 +193,13 @@ def whole(setting, seed, name, rule, how, out):
     s, info = Story(seed), {"setting": setting, "name": name, "rule": rule, "how": how}
     if rule in RULES:
         b = Bob(seed, rule, **how)
-        s.stay(b, old, "old", school, "school"), s.stay(b, other, "away", away, "away"), s.stay(b, old, "home", home, "home")
-        info["end"] = b.fingerprint()
+        s.stay(b, old, "old", school, "school")
+        s.exam(b, old, "end of school, exam")
+        s.stay(b, other, "away", away, "away")
+        s.attach(b, old)
+        s.exam(b, old, "door, exam")
+        s.stay(b, old, "home", home, "home")
+        info["end"], info["relived"] = b.fingerprint(), shares(relived(b), (school, school + away))
     else:
         for w, n in ((old, school + away + home), (other, away)):
             s.stay(Bob(seed, "E", **how) if rule == "stayed" else None, w, "old", n, w)
@@ -212,8 +218,30 @@ def work(jobs, n):
     print("ALLDONE", flush=True)
 
 
+def tries():
+    """The 9 tries of each rule (section 8 of the plan). What belongs to a rule: which part of the relived moments comes from his whole life (`share`) and, for S, alpha and beta.
+    E has one number, so nine values of it. S has three: three values each, laid out so that every pair of values meets once (a Latin square). The speed of learning and all else are the same."""
+    t = {f"E{i}": ("E", {"share": (round(i / 10, 1),) * 2}) for i in range(1, 10)}
+    for i, a in enumerate((.4, .7, 1.)):
+        for j, b in enumerate((.4, .7, 1.)):
+            t[f"S{3 * i + j + 1}"] = "S", {"alpha": a, "beta": b, "share": ((.25, .5, .75)[(i + j) % 3],) * 2}
+    return t
+
+
 if __name__ == "__main__":
-    # python lives.py try 6 first last [settings]: whole trees of OLD Bobs (seeds 3000-5223, they lived in earlier studies) with the published starting values of the surprise rule
+    # OLD Bobs only (seeds 3000-5223, they lived in earlier studies):
+    # python lives.py try 6 first last [settings]     whole trees with the published starting values of the surprise rule
+    # python lives.py dial 6 first last [settings]
+    # python lives.py ends 6 first last [settings]
+    # python lives.py tune 6 first last               the 9 tries of each rule, one rule for a whole life of the main setting; beside them a Bob who never left, and random moves
     what, n, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-    assert what == "try" and (a >= 3000 or b <= 1999) and b <= 5223, "no new Bob before the plan is locked"
-    work([(tree, (g, s, {}, OUT / "try")) for g in (sys.argv[5:] or SETTINGS) for s in range(a, b + 1)], n)
+    assert a >= 3000 and b <= 5223, "no new Bob before the plan is locked"
+    if what == "try":
+        work([(tree, (g, s, {}, OUT / "try")) for g in (sys.argv[5:] or list(SETTINGS)[:3]) for s in range(a, b + 1)], n)
+    elif what == "dial":                               # how much of his whole life he relives, from nothing (only the last 500 moments) to all; predictor and scorer alike
+        work([(whole, (g, s, f"D{q}", "K", {"share": (q, q), "dial": True}, OUT / "dial")) for g in (sys.argv[5:] or ("house-house-house", "snake-house-snake")) for s in range(a, b + 1) for q in (0., .1, .25, .5, .75, 1.)], n)
+    elif what == "ends":                               # whole trees with the two ends of the dial: K relives his whole life evenly, L only his last 500 moments; both come from a school with half and half
+        work([(tree, (g, s, {"share": (1., 0.), "dial": True}, OUT / "ends", "KL", "M")) for g in (sys.argv[5:] or ("house-like-house", "house-house-house", "snake-house-snake")) for s in range(a, b + 1)], n)
+    elif what == "tune":
+        more = {"stayed": ("stayed", {}), "random": ("random", {})}
+        work([(whole, ("snake-house-snake", s, k, r, how, OUT / "tune")) for s in range(a, b + 1) for k, (r, how) in (tries() | more).items()], n)

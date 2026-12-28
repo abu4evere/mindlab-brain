@@ -4,6 +4,7 @@
   python check_build.py new       the new parts against a slow Bob in plain Python that is written from the formulas, copies, frozen copies, removed memories
 Any difference stops the study."""
 import copy
+import hashlib
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -38,16 +39,16 @@ def old(job):
             b = self._bundles[i]
             return {"senses": self.encoder.gru.params, "predictor": b.model.params, "scorer": b.value.params, "need head": b.head.params, "in-and-out part": b.adapter.params}
     engine.LIB, engine._lib, H.K.B.Bob = bob.LIB, None, Main
-    out = bob.LIB.parents[1] / "keep_and_return_check" / "old"
+    out = bob.LIB.parents[1] / "keep_and_return_check" / hashlib.sha256(bob.LIB.read_bytes()).hexdigest()[:12]  # every engine lives them itself
     if not H.R.done(H.R.path(out, arm, seed)):
         H.K.trips(arm, seed, out, H.ROUNDS)
-    assert Path(engine._lib._name) == bob.LIB
+    assert engine._lib is None or Path(engine._lib._name) == bob.LIB
     with np.load(H.R.path(out, arm, seed)) as x, np.load(H.R.path(H.OUT, arm, seed)) as y:
         return arm, seed, all(np.array_equal(x[q], y[q]) for q in ("lives", "moves", "need")), json.loads(str(x["info"]))["weights"] == json.loads(str(y["info"]))["weights"], len(x["moves"])
 
 
 # --------------------------------------------------------------------------------------------------------------------- the slow Bob, from the formulas
-def slow(seed, rule, alpha, beta, eps):
+def slow(seed, rule, alpha, beta, eps, share=(.5, .5), dial=False):
     from portable.agent import Agent
     from portable.config import Config
     import dataclasses
@@ -68,7 +69,7 @@ def slow(seed, rule, alpha, beta, eps):
 
                 def sample(self, n):
                     N, dice = len(bob.steps) - bob.first, bob.rng
-                    is_old = dice.random(n) < bob.cfg.replay_old_share
+                    is_old = dice.random(n) < bob.part()
                     m = int(is_old.sum())
                     u = iter(dice.random(m)) if m else iter(())
                     recent = min(500, N)
@@ -79,17 +80,27 @@ def slow(seed, rule, alpha, beta, eps):
                     for k in range(n):
                         if not is_old[k]:
                             pick.append(len(bob.steps) - recent + int(next(rec)))
-                        elif bob.rule == "E":
+                        elif bob.rule in "EKL":
                             pick.append(bob.first + int(next(u) * N))
                         else:
-                            j = int(np.searchsorted(np.cumsum(chance), next(u), side="right"))
-                            pick.append(bob.first + j)
+                            v, cum = next(u), np.cumsum(chance)
+                            j = int(np.searchsorted(cum, v, side="right"))
                             w[k] = (N * chance[j]) ** -beta
-                    if bob.rule == "S" and m:
+                            if bob.rule == "X":                                                # what is left of the dice, spread evenly over all moments
+                                j = int((v - (cum[j - 1] if j else 0.0)) / chance[j] * N)
+                            pick.append(bob.first + j)
+                    if bob.rule in "SX" and m:
                         w[is_old] /= w[is_old].max()
                     return [{**self._moment(i), "w": w[k]} for k, i in enumerate(pick)]
 
                 def sample_uniform(self, n):
+                    if dial:                                                                  # the same share of old and new for the scorer
+                        N, q, out = len(bob.steps) - bob.first, bob.part(), []
+                        for u in bob.rng.integers(0, N, size=n):
+                            v = (int(u) + 0.5) / N
+                            last = min(500, N)
+                            out.append(bob.first + int(v / q * N) if v < q else len(bob.steps) - last + int((v - q) / (1 - q) * last))
+                        return [self._moment(i) for i in out]
                     return [self._moment(bob.first + int(i)) for i in bob.rng.integers(0, len(bob.steps) - bob.first, size=n)]
 
                 def inner_state(self, i):
@@ -99,6 +110,9 @@ def slow(seed, rule, alpha, beta, eps):
                     if i + 1 < len(bob.steps) and bob.steps[i + 1]["body"] == bob.steps[i]["body"]:
                         bob.steps[i + 1]["h_prev"] = h.copy()
             self.replay = Book()
+
+        def part(self):
+            return share["ESKLX".index(self.rule) % 2] if self.rule != "X" else share[1]
 
         def attach(self, body):
             i = super().attach(body)
@@ -169,20 +183,20 @@ def new():
     import bob
     from bob import Bob
     A, B, E = 0.7, 0.5, 1e-4
-    for rule in "ES":                                                                         # 1. the fast Bob against the slow one; the rule changes on the way
-        f, s, L = Bob(1900, rule, A, B, E), slow(1900, rule, A, B, E), Life(1900)
+    for rule, share, dial in (("E", (.5, .5), False), ("S", (.3, .8), False), ("X", (.5, .5), False), ("K", (.9, 0.), True), ("L", (1., .1), True)):  # 1. the fast Bob against the slow one; the rule changes on the way
+        f, s, L = Bob(1900, rule, A, B, E, share, dial), slow(1900, rule, A, B, E, share, dial), Life(1900)
         same = []
-        for where, n, r in (("snake", 900, rule), ("house", 500, rule), ("snake", 400, "SE"["ES".index(rule)])):
+        for where, n, r in (("snake", 900, rule), ("house", 500, rule), ("snake", 400, {"E": "S", "S": "E", "X": "X", "K": "L", "L": "K"}[rule])):
             f.rule = s.rule = r
             x, y = L.go([f, s], where, n)
             same.append(x == y)
         m, w, p = f.notes()
         far = max(float(np.abs(x - y).max()) for x, y in zip(numbers(f), numbers(s)))
-        say(f"{rule}, then the other rule: 1,800 moves of the fast and the slow Bob", all(same))
+        say(f"{rule} {share}, then the other rule: 1,800 moves of the fast and the slow Bob", all(same))
         say("  how often each moment was relived (predictor, scorer)", np.array_equal(m, s.relM) and np.array_equal(f.memory()[1], s.relV), f"{m.sum()} and {f.memory()[1].sum()} times")
         say("  surprise notes, summed weights, all learned numbers", np.abs(p - s.p).max() < 1e-9 and np.abs(w - s.sumw).max() < 1e-6 and far < 1e-9, f"farthest apart {np.abs(p - s.p).max():.0e} {np.abs(w - s.sumw).max():.0e} {far:.0e}")
-    for rule, after in (("E", "E"), ("E", "S"), ("S", "E"), ("S", "S")):                      # 2. two copies live the same life, also when the rule changes at the split
-        b, L = Bob(1901, rule), Life(1901)
+    for rule, after in (("E", "E"), ("E", "S"), ("S", "E"), ("S", "S"), ("K", "L"), ("L", "K")):  # 2. two copies live the same life, also when the rule changes at the split
+        b, L = Bob(1901, rule, share=(.9, .1) if rule in "KL" else (.5, .5), dial=rule in "KL"), Life(1901)
         L.go([b], "snake", 1500), L.go([b], "house", 700)
         c, d = b.twin(), b.twin()
         was = b.fingerprint(), b.notes()[0].sum()
