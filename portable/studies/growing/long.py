@@ -9,6 +9,7 @@ The land is that of looks 70 and 71 (62 x 62 cells, 48 first ones). All first on
 By dice alone: every family tree is kept, who was whose child. On the same tree the builds are thrown again, by the same rule and new dice, 2,000 times: there nobody's build ever did anything, so that is what luck can do.
 A fifth number, "nothing", is passed on in the lands like the others and never read.
 Beside the prices the lands "same": every child is built exactly like the first parent, so no brain can change."""
+import gc
 import json
 import os
 import platform
@@ -109,6 +110,7 @@ def live(price, seed, steps, first, numbers, change=CHANGE, laws=None, note=None
             wake(b)
         if t % 1_000 == 0:
             bodies.append(len(land.bodies))
+            gc.collect()                                                    # the dead Bobs' memories are given back to the computer
             if note:
                 note(t, bodies)
         if not land.bodies:
