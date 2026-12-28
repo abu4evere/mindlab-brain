@@ -18,3 +18,21 @@ All else as before: worlds turned and many, lengths, days of 100, last 40, a qua
 
 ## Guesses (17:00; practice net, whole time and back: turned catch 76.8 and 71.5, all+ 73.4 and 68.2, recent+ 75.0 and 58.6, swap 76.8 and 71.3, catch1k 75.6 and 65.8, quick 76.9 and 71.6; many catch 75.7 and 66.4, quick 75.9 and 67.9)
 The seeing part of the practice net names 78.6 of 100 unseen photos right, so about 78 is the ceiling. Holds on photos: 65% (weakest: many, back, against all+). As good as a net for each: 75%. Small memory: 65%. Quicker sign better: 55%.
+
+## What came out (18:27)
+`portable/studies/outside/cifar_out.txt`; 8 schools (78.2 to 79.0 of 100 unseen photos named right, so about 78 is the ceiling) and 144 lives on Azure; all numbers below counted a second time with separate code: the same. (After the run the table program stumbled over a kind of net that is not in this race; mended, no number touched.)
+
+| Right of 100 photos never learned from | recent+ | all+ | **catch** | swap | all1k | **catch1k** | swap1k | allq | quick |
+|---|---|---|---|---|---|---|---|---|---|
+| turned, whole time after the first change | 73.8 | 72.2 | **75.5** | 75.2 | 71.5 | 74.3 | 74.6 | 71.9 | 75.5 |
+| turned, back in a known world, steps 10 to 100 | 57.1 | 65.9 | **70.1** | 67.3 | 56.8 | 64.1 | 63.1 | 65.6 | 68.7 |
+| many, whole time | 73.1 | 69.0 | **74.6** | 74.2 | 69.5 | 73.7 | 73.6 | 68.5 | 74.8 |
+| many, back in a known world | 50.3 | 59.4 | **62.8** | 61.2 | 46.8 | 56.8 | 55.3 | 60.9 | 65.8 |
+
+- **"It holds on photos": yes.** Catch is clearly better than all+ in all four (+3.3, +4.2, +5.6, +3.4) and than recent+ in all four (+1.7, +13.0, +1.5, +12.4). Over the whole time it is little against recent+: most of the time nothing changes, and then the last 200 moments are enough.
+- **"One net and its memories are as good as a whole net for each situation": yes,** a little better in all four (+0.3, +2.8, +0.4, +1.6; two of them only just). It keeps one net, the rival 6 to 8.
+- **"It works with a small memory": yes** (+2.8, +7.3, +4.3, +10.0 against all1k).
+- **"The quicker sign is better": no, by the line.** In many it is (back +3.1 [1.2, 5.1]), but in turned it is clearly worse there (-1.4 [-2.1, -0.7]). It gives more false signs (15 for 5 changes, 23 for 9).
+- **Right after coming back (steps 10 to 30) in many** all+ is still ahead of catch (45.8 against 41.1); in turned not any more (54.6 against 56.5).
+- **Guesses:** holds on photos 65%, as good as a net for each 75%, small memory 65%: came. Quicker sign 55%: did not.
+- **The weak place:** the eyes were schooled with the true names. How much of this hangs on good eyes is not known.

@@ -161,6 +161,8 @@ def show(n):
         for i, name in enumerate(names):
             print(f"{name:38s}" + "".join(f"{R[w][:, i].mean():9.1f}" for w in WAYS))
         for a, b in (("catch", "all+"), ("catch", "swap"), ("both", "catch"), ("both", "swap"), ("catch1k", "all1k"), ("catch1k", "swap1k"), ("catch1k", "catch")):
+            if a not in WAYS or b not in WAYS:                                 # cifar.py runs without "both"
+                continue
             print(f"  {a + ' minus ' + b:24s}" + "   ".join(f"{(R[a][:, i] - R[b][:, i]).mean():+5.1f} [{np.percentile((R[a][:, i] - R[b][:, i])[pick].mean(1), .5):+.1f}, {np.percentile((R[a][:, i] - R[b][:, i])[pick].mean(1), 99.5):+.1f}]" for i in (0, 1)) + "   (whole time; back in a known world)")
         for w in ("catch", "swap", "catch1k", "swap1k"):
             J = [json.loads(file(world, w, s).read_text()) for s in range(n)]
