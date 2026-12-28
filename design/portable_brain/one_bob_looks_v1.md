@@ -56,7 +56,7 @@ All five Bobs with the bigger memory or the changed ears are hungrier there, als
 **Order of reasons:** who is not clearly worse than the main Bob in Snake and Button World goes on to the nose and the eyes, with the two reasons of look 63. Whoever passes gets the check on 96 other old Bobs (4168-4263), because he was picked here. If more than one: least hunger in Button World.
 **Guesses.** Hunger in Button World: told 5k 11.8, told small 11.5, told fresh 12.0, told fresh 5k 11.4, big long 11.5 (main Bob 10.5, told 12.6). At least one not clearly worse than the main Bob: 65%. One passes everything on these 48: 40%.
 
-## Idea for look 66: when it matters, not just whether (27 Dec, 19:07; a sum only, no Bob lived it, waits for the creator's yes)
+## Idea for look 66: when it matters, not just whether (27 Dec, 19:06; a sum only, no Bob lived it, waits for the creator's yes)
 **The creator, 27 Dec:** "By noticing whether listening still helps him understand what happens next. If a sense was useful yesterday but no longer improves his predictions or decisions today, its priority should decrease. But he shouldn't forget its previous usefulness. He should learn when it matters, not just whether it matters."
 
 **As a rule:** he keeps the way of listening of every earlier life. In a new life each of them goes on foreseeing his hunger; the better one foresees it now, the more it counts. An empty one that learns from zero is always among them. The plain half of the volume stays, so nothing can be turned off and become impossible to notice again.

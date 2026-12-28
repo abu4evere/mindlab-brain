@@ -4,7 +4,7 @@ Button World, random moves: land A, land B (all meanings dealt anew), land A aga
   fade    what is long ago counts less (half in 1,400 steps; "told fresh" of look 65)
   new     every life begins with empty ears
   when    the creator, 27 Dec 2026: he keeps every old way of listening, and each counts as much as it still helps him to foresee his hunger now; an empty one is always among them
-  when, button by button   the same, but a miss counts against how sure things are with that button here: food where never any food comes is a clear miss. Added at 19:07 after the first 80 times (when_pure_out.txt), so it is counted on other lands
+  when, button by button   the same, but a miss counts against how sure things are with that button here: food where never any food comes is a clear miss. Added at 19:05 after the first 80 times (when_pure_out.txt), so it is counted on other lands
   python when_pure.py 80          python when_pure.py 50 200     how many, from which number
 """
 import sys
