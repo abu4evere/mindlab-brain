@@ -1,0 +1,9 @@
+D:\mindlab\portable\studies\growing\sickness.py:65: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(X, 0)
+4 lands, 12000 steps
+ sick         bad plants, % of all, six times             plants of 100 cells                      bodies  died out
+  0.0             38   31   18   19   11    9     22   14   20   16   22   16       8   2   9   4  12   5         0   bad at the end, land by land [8.0, 10.0, 6.0, 14.0]
+  0.3             36   39   25   27   13   19     17    9   13    9   17    8       8   1   4   2   8   2         0   bad at the end, land by land [10.0, 20.0, 26.0, 19.0]
+  1.0             38   40   25   40   27   31     13    7   10    5   10    7       6   1   2   0   1   0         3   bad at the end, land by land [31.0, nan, nan, nan]
+  3.0             40   44   41  nan  nan  nan     10    4    6  nan  nan  nan       4   0   0   0   0   0         4   bad at the end, land by land [nan, nan, nan, nan]
+213 s
