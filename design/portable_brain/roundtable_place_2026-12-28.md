@@ -41,3 +41,17 @@ Tolman 1948; O'Keefe & Dostrovsky 1971; Dayan 1993; Littman, Sutton & Singh 2001
 Nobody chose this. It came out of how the nose was drawn on the grid (half a cell ahead, half a cell to the side). It holds for every look in the growing land so far, for all kinds of Bobs alike, so comparisons between them stand; but "Bob does not remember what he hid" was never really tested.
 
 **Being checked now** (`alike.py do`, land 80): what do they do in the two cases? My guess, before the result: on good food in the ground they go straight on about as often as before a ripe good fruit (within 15 of 100): 75%.
+
+**What came out** (17:59; land 80, 2,000 steps, pouch empty, of 100 moments):
+
+| | turns left | straight on | turns right | pouch move |
+|---|---|---|---|---|
+| neither (59,578 moments) | 24 | 25 | 26 | 25 |
+| ripe good fruit right ahead (667) | 24 | 39 | 25 | 11 |
+| good fruit in the ground under him (203) | 39 | 27 | 23 | 12 |
+| ripe bad fruit right ahead (841) | 34 | 20 | 35 | 11 |
+| bad fruit in the ground under him (119) | 17 | 24 | 38 | 22 |
+
+- On buried good food he uses the pouch move as seldom as before a ripe one (12 and 11, elsewhere 25). That fits "he takes it for a fruit ahead". Second land with the same thing (land 79: 10 against 26).
+- Straight on: 27 against 39, 12 apart, so my guess (within 15) came, but only just. He also turns left more often there. So he does not do quite the same in both cases. These moments are few and several of them belong to one body, so they are no proof. That the two smells are the same is certain; that this alone keeps him from digging is likely, not shown.
+- **What would show it:** the same Bobs in a copy of the land where the two smells differ. That is a change of nature, so the creator decides. My proposal: one general law, *what lies in the ground smells of earth too* (a seventh smell, mixed over the receptors by dice like all others, the same for everything in the ground). Nobody is told what it means. The big run goes on in the land as it is.
