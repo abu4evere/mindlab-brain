@@ -1,0 +1,31 @@
+told small: 96 Bobs (4168-4263)
+  nothing given  newborn: -0.3 [-2.7, 2.2]
+  nothing given  only nose: -3.6 [-6.9, -0.5]
+  nothing given  liar: 0.5 [-4.8, 6.0]
+  nothing given  stranger: -0.6 [-5.9, 4.8]
+  PASS  1 finds food by smell: good bites of 1,000 steps 75, random moves 28, ghost nose 21; more than random by 46.6 [42.6, 50.5], than ghost by 54.2 [49.9, 58.6]
+  PASS  2 learned which smell is bad: home before he leaves 81.4 [78.8, 84.0], bar 60
+  PASS  3 still knows it: 70.4 [67.1, 73.7], his twin who never left 81.4 [78.3, 84.3]: 86% [82, 91], bar 75%; more than one who never lived at home by 71.0 [65.2, 76.8]
+  PASS  4 also learned the other place: 78.6 [75.7, 81.3], bar 45
+  PASS  5 one Bob, one life: 67 of 96 (70% 69.8 [60.4, 79.2]), bar two of three; before 89, after 71, more good food than random moves 96
+  ALL FIVE
+harm against the main Bob (no harm = clearly within the limit)
+  no harm  Snake: apples a life, after school: 6.0 against 4.3: 142% [111, 179]
+  no harm  Snake: apples, after Button World: 4.2 against 2.5: 171% [135, 214]
+  no harm, clearly worse  Button World: hunger (100 = starving): 11.1 against 10.0: +1.1 [+0.3, +1.9]
+  no harm  eyes: house A: 89.6 against 77.8: +11.7 [+8.3, +15.3]
+  no harm  eyes: house B: 72.2 against 58.9: +13.3 [+7.9, +18.9]
+  against worm Bob: nose: home, before he leaves                   81.4 against   82.6   -1.2 [-5.5, +3.2] 
+  against worm Bob: nose: home, after living elsewhere             70.4 against   69.2   +1.2 [-4.7, +7.5] 
+  against worm Bob: nose: the other place                          78.6 against   75.5   +3.1 [-1.1, +7.3] 
+  against worm Bob: nose: alone, 30 of 40 before and after         69.8 against   70.8   -1.0 [-14.6, +12.5] 
+  against worm Bob: nose: good bites of 1,000 steps                75.0 against   71.1   +3.9 [+0.0, +7.8] clearly better
+  against worm Bob: nose: bad bites of 1,000 steps                  8.4 against    7.3   +1.1 [+0.1, +2.1] clearly worse
+  against main Bob: Snake: apples a life, after school              6.0 against    4.3   +1.8 [+0.5, +3.0] clearly better
+  against main Bob: Snake: steps a life, after school             234.6 against  181.8   +52.8 [+22.4, +82.0] clearly better
+  against main Bob: Button World: hunger (100 = starving)          11.1 against   10.0   +1.1 [+0.3, +1.9] clearly worse
+  against main Bob: Snake: apples, after Button World               4.2 against    2.5   +1.7 [+0.9, +2.6] clearly better
+  against main Bob: Snake: steps, after Button World              162.0 against  127.8   +34.2 [+10.7, +58.5] clearly better
+  against main Bob: eyes: house A                                  89.6 against   77.8   +11.7 [+8.3, +15.3] clearly better
+  against main Bob: eyes: house A, after B                         30.5 against   32.0   -1.5 [-8.9, +5.5] 
+  against main Bob: eyes: house B                                  72.2 against   58.9   +13.3 [+7.9, +18.9] clearly better

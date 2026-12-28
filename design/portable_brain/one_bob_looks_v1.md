@@ -173,3 +173,19 @@ Bobs 4168-4263; none of them was used to choose him. `portable/studies/one_bob/c
 If he passes, the creator decides whether he becomes the one Bob. If not, I say which one failed; the rules are not moved. It is still a check on old Bobs, not the exam on new ones.
 
 **Guesses.** Home 79, after living elsewhere 73, other place 77, alone 68%. The five rules: 55% (rule 5, two of three, is the narrow one). No harm: 65%. Not clearly worse anywhere: 65%. All three: 35%.
+
+### Result (27 Dec, read 23:18; `check96_out.txt`)
+**He does not pass: conditions 1 and 2 hold, condition 3 does not.** The rules are not moved.
+
+1. **The worm exam's five rules: all five hold, nothing is given.** Home 81 [79, 84], after living elsewhere 70 [67, 74] (86% of his twin), the other place 79 [76, 81], alone 67 of 96 = 70% (the bar is 64, so by 3 Bobs).
+2. **No harm, all five lines.** Snake after school 6.0 apples against 4.3 of the main Bob, after Button World 4.2 against 2.5, with eyes 90 against 78 and 72 against 59.
+3. **Clearly worse in two lines, so this one fails:**
+   - Button World, hunger 11.1 against 10.0 of the main Bob: +1.1 [+0.3, +1.9]. Inside the harm limit of 2, but clearly worse. In look 65 it pointed the same way (10.9 against 10.5), not clearly.
+   - With the nose, bad bites 8.4 of 1,000 steps against 7.3 of the worm Bob: +1.1 [+0.1, +2.1], just clear.
+
+**Beside it, clearly better:** than the main Bob in 6 of the other 7 lines (Snake four, eyes two), and than the worm Bob in good bites (75 against 71, just clear). Home, after, other place and alone do not differ clearly from the worm Bob's.
+**Said openly:** 14 lines were compared, so one just clear line by luck alone would be no surprise; that holds for the good ones too. All are old Bobs; the exam on new Bobs has not been taken by him.
+
+**Guesses:** home 79 (81), after 73 (70), other place 77 (79), alone 68% (70%). Five rules 55%: held. No harm 65%: held. Not clearly worse anywhere 65%: wrong. All three 35%: no.
+
+**What it means:** one brain that smells about as well as the worm Bob and plays Snake better than the main Bob is there, at the price of a little more hunger in Button World and a few more bad bites. By the rule written before he may not be called the one Bob. Whether he is good enough as the first parent is for the creator to say.
