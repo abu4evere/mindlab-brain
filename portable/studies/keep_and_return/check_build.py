@@ -1,6 +1,7 @@
 """Step 2 of the plan (papers/forgetting_research_plan_v3_2026-12-28.md): is the separate copy built right? No new Bob: practice seeds (1900 on) and old Bobs whose lives are saved.
 
   python check_build.py old 6     the copied engine with the new switches off lives saved lives of the big test again: every move, hunger, end and the last weights
+  python check_build.py main 6    the main test and its second setting on six old Bobs: every stay must be, move for move, the one of the earlier looks; then every part of the test and its controls is lived again without any brain
   python check_build.py new       the new parts against a slow Bob in plain Python that is written from the formulas, copies, frozen copies, removed memories
 Any difference stops the study."""
 import copy
@@ -277,10 +278,109 @@ def new():
         q.rule = "K"
     L.go([f, f1, f2], "snake", 600), L.go([g, g1, g2], "snake", 600)
     say("  exchanged twice: he lives the life of one who never exchanged; exchanged once: another life", f.fingerprint() == f2.fingerprint() != f1.fingerprint() and g.fingerprint() == g2.fingerprint() != g1.fingerprint())
+    # 8. given another's experience: his own given back to him makes the same Bob; another's gives him the other's memories, and the other is not touched
+    from lives import Story
+    s, b = Story(3000), Bob(3000, "M", share=(1., 0.), dial=True)
+    s.stay(b, "house A", "old", 1500), s.stay(b, "house B", "away", 1500)
+    k, l, ways = b.twin(), b.twin(), {}
+    k.rule, l.rule = "K", "L"
+    s.stay(k, "house A", "home", 1200, "k"), s.stay(l, "house A", "home", 1200, "l")
+    ways = {"k": s.moves[:1200], "l": s.moves[1200:]}
+    was = k.fingerprint(), l.fingerprint()
+    own, other, back = b.twin(), b.twin(), b.twin()
+    own.rule = other.rule = "K"
+    back.rule = "L"
+    s.stay(own, "house A", "home", 1200, "own", ways["k"]), s.stay(other, "house A", "home", 1200, "other", ways["l"]), s.stay(back, "house A", "home", 1200, "back", ways["k"])
+    say("fed with his own experience he becomes the same Bob", own.fingerprint() == k.fingerprint() and ways["k"] != ways["l"])
+    m = {n: [q.moment(i) for i in range(4200)] for n, q in (("k", k), ("l", l), ("other", other), ("back", back))}
+    say("fed with another's: the other's memories, move for move and feeling for feeling, and still another brain", m["other"] == m["l"] and m["back"] == m["k"] and m["k"] != m["l"] and len({q.fingerprint() for q in (k, l, other, back)}) == 4)
+    say("  the ones who really lived it did not change", was == (k.fingerprint(), l.fingerprint()) and s.moves[2400:3600] == ways["k"] and s.moves[3600:4800] == ways["l"] and s.ev[2400:3600] == s.ev[:1200])
+    # 9. our main Bob in this engine: as in the engine without this study's parts, and his copies live his life
+    from bob import Here
+    from portable.config import Config
+    from portable.fast import engine
+    h, f, L = Here(1906), engine.FastAgent(Config(), np.random.default_rng(1906)), Life(1906)
+    x, y = L.go([h, f], "house", 6000)
+    x2, y2 = L.go([h, f], "snake", 1500)
+    c, d = h.twin(), h.twin(memory=False)
+    d.learning = d.curious = False
+    u, v, w = L.go([h, c, f], "house", 900)
+    say("our main Bob: 8,400 moves of him, of a copy made on the way, and of the untouched class", x == y and x2 == y2 and u == v == w and h.fingerprint() == c.fingerprint() and max(float(np.abs(p - q).max()) for p, q in zip(numbers(h), numbers(f))) == 0)
+    # 10. the hunger that lies: whether a bite helps is thrown by dice, whatever he bites; told the truth it is the true world
+    from main_test import LyingHouse, LyingSnake
+    from portable.worlds.snake import SnakeWorld
+    from portable.worlds.two_houses import TwoHouses
+    for name, lie, true in (("house", LyingHouse(), TwoHouses()), ("Snake", LyingSnake(size=10, n_apples=2, life=600), SnakeWorld(size=10, n_apples=2, life=600))):
+        lie.lies, dice, same, felt = False, np.random.default_rng(5), True, {}
+        for lies in (False, True):
+            lie.lies = lies
+            for k in range(400):
+                o = lie.reset(k)
+                q = None if lies else true.reset(k)
+                while not o.done:
+                    a, was, ate = int(dice.integers(3)), o.needs[0], getattr(lie, "apples_eaten", 0)
+                    o = lie.step(a)
+                    if not lies:
+                        q = true.step(a)
+                        same &= np.array_equal(o.senses, q.senses) and o.needs[0] == q.needs[0] and o.done == q.done
+                    bite = lie.ate if name == "house" else 0 if lie.apples_eaten > ate else -1
+                    if lies and bite >= 0 and was > .02:
+                        felt.setdefault(bite, []).append(o.needs[0] < was)
+        say(f"lying hunger, {name}: with the truth told the same world; with lies a bite helps in about half of the cases", same and all(abs(np.mean(v) - .5) < .06 for v in felt.values()) and len(felt) == (2 if name == "house" else 1), {k: (round(float(np.mean(v)), 3), len(v)) for k, v in felt.items()})
+
+
+# --------------------------------------------------------------------------------------------------------------------- the main test on old Bobs
+def one(job):
+    import main_test as M
+    import recount
+    what, seed, out = job
+    M.PARTS[what](seed, out)
+    return [(p.parent.name, seed, *recount.again(p)) for p in ([out / what / f"{seed}.npz"] + ([out / "here in snake" / f"{seed}.npz"] if what == "here" else []))]
+
+
+def main(n):
+    import bob
+    from lives import OUT
+    seeds, out = range(3144, 3150), bob.LIB.parents[1] / "keep_and_return_check" / hashlib.sha256(bob.LIB.read_bytes() + b"".join((HERE / f).read_bytes() for f in ("bob.py", "lives.py", "main_test.py"))).hexdigest()[:12]
+
+    def parts(p):
+        with np.load(p) as f:
+            i, at, d = json.loads(str(f["info"])), 0, {}
+            for name, _, k in i["parts"]:
+                d[name], at = (f["moves"][at:at + k], f["ev"][at:at + k]), at + k
+        return d, i
+    with ProcessPoolExecutor(n) as ex:
+        for r in ex.map(one, [(w, s, out) for w in ("houses", "snake", "stayed", "fed", "small", "here") for s in seeds]):
+            for what, seed, wrong, steps in r:
+                say(f"{what} {seed}: {steps} steps lived again without a brain", not wrong, wrong or "")
+    for s in seeds:
+        mine, info = parts(out / "houses" / f"{s}.npz")
+        seen = same = 0
+        for x, g in (("B", "house-house-house"), ("C", "house-like-house")):
+            for look, names in (("ends", {"school M": "school", "newborn, exam": "newborn, exam", "school M, exam after 15000": "school, exam"} | {a.format(r=r): b.format(r=r, x=x) for r in "KL" for a, b in (("away {r}", "away {r} in {x}"), ("door {r}, exam", "away {r} in {x}, exam"), ("door {r}, exam in the other task", "away {r} in {x}, exam there"),
+                                 ("door {r}, exam, settled state", "away {r} in {x}, exam, settled state"), ("door {r}, exam, state of the end of school", "away {r} in {x}, exam, state of the end of school"))} | {f"away {r}, home {q}": f"away {r} in {x}, home {q}" for r in "KL" for q in "KL"}),
+                                ("memories", {"away L, home K without away": f"away L in {x}, home K, taken away"})):
+                was, _ = parts(OUT / look / g / f"{s}.npz")
+                for a, b in names.items():
+                    seen, same = seen + 1, same + all(np.array_equal(p, q) for p, q in zip(was[a], mine[b]))
+        was, _ = parts(OUT / "cause" / "both houses" / f"{s}.npz")
+        for x in "BC":
+            for w in ("passed over", "exchanged"):
+                b = f"away L in {x}, home K, {w}"
+                seen, same = seen + 1, same + all(np.array_equal(p, q) for p, q in zip(was[b], mine[b]))
+        say(f"houses {s}: the same moves and bites as in the earlier looks", same == seen, f"{same} of {seen} parts; {info['seconds']:.0f} s")
+        was, mine = parts(OUT / "ends" / "snake-house-snake" / f"{s}.npz")[0], parts(out / "snake" / f"{s}.npz")[0]
+        names = {"school M": "school"} | {f"away {r}": f"away {r} in a house" for r in "KL"} | {f"door {r}, exam": f"away {r} in a house, exam" for r in "KL"} | {f"away {r}, home {q}": f"away {r} in a house, home {q}" for r in "KL" for q in "KL"}
+        say(f"snake {s}: the same moves and apples as in the earlier look", all(np.array_equal(p, q) for a, b in names.items() for p, q in zip(was[a], mine[b])), f"{len(names)} parts")
+        h, st, fe = (parts(out / w / f"{s}.npz")[0] for w in ("houses", "stayed", "fed"))
+        say(f"controls {s}: school as in the main test; the active ones of `fed` live the stays of the main test; the fed ones' moves are the other's", all(np.array_equal(h["school"][0], q["school"][0]) for q in (st, fe)) and all(np.array_equal(h[f"away L in {x}, home {q}"][0], fe[f"away L in {x}, home {q}"][0])
+            and np.array_equal(fe[f"away L in {x}, home {q} fed by {o}"][0], fe[f"away L in {x}, home {o}"][0]) for x in "BC" for q, o in ("KL", "LK")))
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "old":
+    if sys.argv[1] == "main":
+        main(int(sys.argv[2]))
+    elif sys.argv[1] == "old":
         S = [int(s) for s in np.random.default_rng(28).choice(np.arange(4336, 5056), 6, replace=False)]
         with ProcessPoolExecutor(int(sys.argv[2])) as ex:
             for a, s, x, y, n in ex.map(old, [("here", s) for s in S] + [("today", s) for s in S[:3]]):

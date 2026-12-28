@@ -70,8 +70,9 @@ class Story:
         for _ in self.line(*a, **k):
             pass
 
-    def line(self, bob, where, kind, steps, name=None):
-        """`steps` steps in `where` on the boards of `kind`, one at a time (between two steps he can be copied for an exam); bob None: random moves. Recorded only with a name."""
+    def line(self, bob, where, kind, steps, name=None, given=None):
+        """`steps` steps in `where` on the boards of `kind`, one at a time (between two steps he can be copied for an exam); bob None: random moves. Recorded only with a name.
+        `given`: the moves of another one on these boards. The world follows them; he senses, feels and learns all of it as if he had done it, and his own wishes are not asked."""
         w = copy.copy(self.body[where.split()[0]])
         if where != "snake":
             w.look, w.good = self.house[where]
@@ -83,6 +84,8 @@ class Story:
             if o is None:
                 o = check_obs(w.reset((self.seed * 10 + BOARDS[kind]) * 100_000 + k), w)
             a, fed = bob.act(o) if bob else int(dice.integers(3)), w.apples_eaten if where == "snake" else 0
+            if given is not None:
+                a = bob.prev_action = int(given[t])
             x = check_obs(w.step(a), w)
             if bob and bob.learning:
                 bob.learn(o, a, x)

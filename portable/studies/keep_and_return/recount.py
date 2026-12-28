@@ -19,6 +19,24 @@ def kind(name):
     return 2 if name.startswith("away") else 1
 
 
+def lying(w, where, a, dice):
+    """One step in the world whose hunger lies: a bite (an apple) lowers or raises his hunger by dice; a crash of the snake feels like nothing."""
+    if where == "snake":
+        was, ate, o = w._hunger, w.apples_eaten, w.step(a)
+        if w.apples_eaten > ate and not o.done:
+            h = was + 1 / 200
+            w._hunger = max(0.0, h + w.meal) if dice.random() < 0.5 else max(0.0, h - w.meal)
+            if w._hunger >= 1 - 1e-9:
+                w._done, w.death_reason = True, "starved"
+        return w._done
+    h = w.hunger + 1 / 200
+    w.step(a)
+    if w.ate >= 0:
+        w.hunger = min(1.0, max(0.0, h - 0.35)) if dice.random() < 0.5 else min(1.0, h + 0.2)
+        w.ended = w.hunger >= 1 - 1e-9 or w.t >= 600
+    return w.ended
+
+
 def again(p):
     with np.load(p) as f:
         info, moves, ev, lives = json.loads(str(f["info"])), f["moves"], f["ev"], f["lives"]
@@ -30,15 +48,17 @@ def again(p):
         t, ok = 0, mine[:, 2].sum() == steps
         for _, k, n, _ in mine:
             w.reset((seed * 10 + kind(name)) * 100_000 + int(k))
+            lies = name.startswith("lying") and "exam" not in name
+            dice = np.random.default_rng([(seed * 10 + kind(name)) * 100_000 + int(k), 7])
             for j in range(n):
                 was = w.apples_eaten if where == "snake" else 0
-                o = w.step(int(moves[at + t]))
+                over = lying(w, where, int(moves[at + t]), dice) if lies else w.step(int(moves[at + t])).done
                 if where == "snake":
-                    got.append(-1 if o.done and w.death_reason in ("wall", "self", "starved") else w.apples_eaten - was)
+                    got.append(-1 if over and w.death_reason in ("wall", "self", "starved") else w.apples_eaten - was)
                 else:
                     got.append(0 if w.ate < 0 else 1 if w.ate == w.good else -1)
                 t += 1
-                ok &= o.done == (j == n - 1) or t == steps
+                ok &= over == (j == n - 1) or t == steps
         if not ok or not np.array_equal(got, ev[at:at + steps]):
             wrong.append(name)
         at += steps

@@ -115,12 +115,16 @@ class Bob(engine.FastAgent):
     def dice(self):
         return copy.deepcopy(self.rng.bit_generator.state)
 
+    def newborn(self):
+        """Another one made just as he was."""
+        seed, _, *numbers, settings = self.made
+        return Bob(seed, self.rule, *numbers, **settings)
+
     def twin(self, memory=True):
         """A second Bob, the same in everything: weights, the state of the learning method, memory, notes of surprise, curiosity, short-term state, dice. Without `memory` only for an exam."""
         if self._pending is not None and self.learning:
             raise RuntimeError("a twin is made between two steps")
-        seed, _, *numbers, settings = self.made
-        t = Bob(seed, self.rule, *numbers, **settings)
+        t = self.newborn()
         for i in range(self._next_body_id):
             t.attach(self._body_refs[i])
         assert len(t.arrays) == len(self.arrays)
@@ -181,6 +185,19 @@ class Bob(engine.FastAgent):
             h.update(repr(v).encode() if v is None or np.isscalar(v) else np.ascontiguousarray(v).tobytes())
         h.update(repr(self.rng.bit_generator.state).encode())
         return h.hexdigest()
+
+
+class Here(Bob):
+    """Our main Bob, not changed in anything: only in this engine, with its switches off, so that he too can be copied (for the exams)."""
+    rule = "here"
+
+    def __init__(self, seed):
+        self.made, self.arrays, self.curious = (seed,), [], True
+        with self._written():
+            engine.FastAgent.__init__(self, Config(), np.random.default_rng(seed))
+
+    def newborn(self):
+        return Here(*self.made)
 
 
 if __name__ == "__main__":
