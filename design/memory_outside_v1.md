@@ -34,3 +34,8 @@ Turned, whole time: ask better than all: 90%; better than recent: 55%; better th
 
 ## What it cannot say
 Small net, small pictures, right answers given at every step, half of the names turned. No agent, no language, no big machine. If it works here, the next step is a harder and more usual test, with the best known ways built by their authors beside it.
+
+## Read more closely (added 15:49, while the nets still ran and before any result was seen)
+- **SAM-kNN is closer than I had written** (Losing, Hammer & Wersing, the IJCAI 2017 short version, main text read): its long memory is cleaned against its short one by nearly our own rule, an old example goes when it lies near a new one and has another label. It is taken out for good, and it is no net but a nearest-neighbour sorter. So the rule "contradict" is theirs, not ours. What is left to look at here is only: a net that relives, and **passing over against throwing away**.
+- **Adaptive Memory Realignment** (2507.02310, partly read for me): when a class has drifted, every stored moment of that class is replaced by new ones. As far as read, nothing is kept aside, and no old rule comes back with the same pictures and other names.
+- **Continuous Evolution Pool** (2506.14790, search summary): for forecasts, one forecaster for each situation, taken back when the situation returns. That is the other road, the one of Bob's looks 22 to 28: a separate rule, not a sorted memory.
