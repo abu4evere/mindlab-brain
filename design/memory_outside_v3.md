@@ -25,7 +25,7 @@ As good as a net for each: 70% (endless memory). With the small memory swap1k be
 | many, whole time | 84.2 | **92.4** | 91.1 | 91.7 | 85.7 | 91.5 | 90.9 |
 | many, back in a known world | 72.8 | **77.0** | 70.9 | 73.2 | 55.3 | 70.6 | 71.4 |
 
-- **"One net and its memories are as good as a whole net for each situation": yes, by the line written before.** Catch minus swap: turned +0.4 [0.1, 0.8] and -0.4 [-1.8, 1.5]; many +1.2 [1.0, 1.5] and +6.1 [4.4, 8.2]. In many worlds the rival suffers when a change goes unnoticed (2 of 9 were, in the middle of all nets): then a kept net is spoiled.
+- **"One net and its memories are as good as a whole net for each situation": yes, by the line written before.** Catch minus swap: turned +0.4 [0.1, 0.8] and -0.4 [-1.8, 1.5]; many +1.2 [1.0, 1.5] and +6.1 [4.4, 8.2]. In many worlds the rival suffers when a change goes unnoticed (about 2 of 9 on average, by the count of signs): then a kept net is spoiled.
 - **"It works with a small memory": yes.** Catch1k minus all1k: +4.6, +14.3, +5.8, +15.3, all clear. The small memory costs catch 0.8 to 0.9 over the whole time and 4.6 to 6.4 when back.
 - **The rival is built by me** and hangs on the same sign for "the world has changed". A rival made by its own authors may be better.
 - **Guesses:** as good as a net for each 70%: came. swap1k better than catch1k when back 75%: **wrong**, not clear in either world (-2.2 [-5.0, 0.9], -0.7 [-3.8, 1.8]). Small memory 65%: came. both better than catch when back 75%: **wrong**, in many it is worse (-3.8).
