@@ -20,3 +20,26 @@ What was read: the worm exam's Prior work (`worm_exam_draft_v2.md`) and `PRIOR_W
 
 ## Notes
 - 17:24: the map began on Azure, 4 lives at a time, 8 rounds (2,688 Bobs). Before it, four Bobs of the exam (5056-5059) lived again there: every answer in every exam room the same as on the PC. So the line above about the processor is too careful for this Bob, as far as four Bobs can show it.
+
+## What came out (28 Dec 2026, 07:50)
+All 2,688 lives finished (17:24 to 07:49, 14.4 hours on Azure); copied here, every file the same by checksum; Azure switched off (07:52). Counted twice: `world_map.py show 8`, and `more.py`, which reads the files by itself; the means are the same. 100 = always the good food, 0 = guessing; 8 new Bobs in each room.
+
+- **All rooms together:** before he leaves 74.9; back home after 3,000 steps 65.6, after 12,000 steps 61.0. The loss: 9.3 +- 0.9 after 3,000 steps, 13.9 +- 1.0 after 12,000. So most of the loss comes in the first 3,000 steps, and four times the time away adds only a little.
+- **No world in which he fails:** of 3,360 worlds none has an average of 25 or less; in 85% it is 50 or more, both before and after. Single Bobs do fail: 0.1% are at 0 or less before, 1.7% after 12,000 steps away.
+- **What matters most is how uneven the foods are.** Before / after (mean of all times away):
+
+| good foods | 1 bad | 2 bad | 3 bad | 4 bad |
+|---|---|---|---|---|
+| 1 | 81 / 66 | 78 / 63 | 71 / 53 | 65 / 47 |
+| 2 | 74 / 65 | 84 / 75 | 81 / 71 | 74 / 62 |
+| 3 | 65 / 55 | 78 / 69 | 83 / 72 | 78 / 69 |
+| 4 | 54 / 46 | 73 / 61 | 79 / 73 | 81 / 70 |
+
+  As many good as bad: easy. Four of one and one of the other: hard, both ways round. A likely reason, not tested: he meets the rare food too seldom to learn it well.
+- **Smell:** the farther the smells carry, the worse he does: after 3,000 steps away short 69, normal 67, far 61.
+- **Size:** little. Size 5 is the hardest before he leaves (68; all sizes from 7 on 76 to 78).
+- **The lists of the ten hardest and ten easiest rooms are partly luck,** as said before: a room's mark by four of its Bobs agrees with its mark by the other four only in part (correlation 0.58 before, 0.62 after).
+
+**The guesses:** all rooms before 72 (came 74.9), after 3,000 steps 66 (65.6), after 12,000 steps 58 (61.0): close. Smell less than 10 points between short and far: right (8 after 3,000 and 7,000 steps, 6 after 12,000). Worlds at 0 or less under 3%: right (none). Hardest = one good food in big rooms: wrong, it is uneven foods with far smells, small rooms among them. Easiest = small rooms with 3 or 4 good foods: wrong, it is even numbers of good and bad.
+
+The table of good against bad foods, the check on luck and the single Bobs were thought of after the map had been read; they are descriptions, not tests. Not in the map, as said above: a twin who never leaves, so the loss is not split into "the other place" and "time".
