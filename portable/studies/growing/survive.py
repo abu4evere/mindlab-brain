@@ -3,6 +3,7 @@
   python survive.py show 0 6
   hides        the Bob "told small" (one_bob/repair.py); what is buried stays food and smells only from very near
   rots         the same, but what is buried is lost as food
+  no scent     as "hides", but bodies do not smell: nobody can notice another one except by running into him
   no learning  as "hides", but no Bob ever learns
   lying        as "hides", but whether a bite helps or harms is by dice
   random       as "hides", random moves"""
@@ -25,7 +26,7 @@ from portable.worlds.growing import Ground, More, Mortal  # noqa: E402
 
 FIRST, PART = 12, 2_000
 OUT = HERE.parents[1] / "output" / "growing_look69"
-ARMS = {"hides": "hides", "rots": "rots", "no learning": "hides", "lying": "hides", "random": "hides"}
+ARMS = {"hides": "hides", "rots": "rots", "no scent": "hides", "no learning": "hides", "lying": "hides", "random": "hides"}
 file = lambda arm, s: OUT / arm.replace(" ", "_") / f"{s}.json"
 
 
@@ -38,7 +39,7 @@ def one(arm, seed, steps):
     growing.Mortal = Lying if arm == "lying" else Mortal
     if arm != "random":
         import repair                                                       # first of all it sets the paths and the engine
-    t0, land, dice, brains, now = time.time(), Ground(seed, FIRST, replace(More(), ground=ARMS[arm])), np.random.default_rng([seed, 99]), {}, {}
+    t0, land, dice, brains, now = time.time(), Ground(seed, FIRST, replace(More(), ground=ARMS[arm], scent=0.0 if arm == "no scent" else More().scent)), np.random.default_rng([seed, 99]), {}, {}
 
     def wake(b):
         if arm != "random":
@@ -48,7 +49,8 @@ def one(arm, seed, steps):
         now[b.k] = b._obs()
     for b in land.bodies:
         wake(b)
-    parts, lives, c = [], [], np.zeros(8)
+    parts, lives, c, close, lot = [], [], np.zeros(8), {}, np.random.default_rng([seed, 98])
+    how = lambda b: (lambda q: [q[0] / q[2], q[1] / q[2], q[2]])(close[b.k]) if b.k in close else None
     for t in range(1, steps + 1):
         who = list(land.bodies)
         a = [brains[b.k].act(now[b.k]) if arm != "random" else int(dice.integers(4)) for b in who]
@@ -56,8 +58,14 @@ def one(arm, seed, steps):
         obs = {b.k: o for b, o in zip(land.bodies, out)}
         for b, m in zip(who, a):
             c += (1, b.ate == 1, b.ate == 0, b.hunger, b.fat, b.did == "bury", b.did == "dig", b.did == "take")
+            if b.parent and not b.parent.ended and b.t <= 1_000:            # how far a child is from its parent, and from somebody taken by lot
+                others = [q for q in who if q is not b and q is not b.parent]
+                if others:
+                    o = others[int(lot.integers(len(others)))]
+                    close.setdefault(b.k, np.zeros(3))
+                    close[b.k] += (*(abs(b.at[0] - q.at[0]) + abs(b.at[1] - q.at[1]) for q in (b.parent, o)), 1)
             if b.ended:
-                lives.append(dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=t, why=b.why, children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen))
+                lives.append(dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=t, why=b.why, children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, close=how(b)))
                 brains.pop(b.k, None)
                 now.pop(b.k)
             else:
@@ -71,7 +79,7 @@ def one(arm, seed, steps):
             c = np.zeros(8)
         if not land.bodies:
             break
-    lives += [dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=None, why="", children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen) for b in land.bodies]
+    lives += [dict(name=b.k, parent=b.parent.k if b.parent else -1, generation=b.generation, born=t - b.t, died=None, why="", children=b.children, stored=b.stored, dug=b.dug, stolen=b.stolen, close=how(b)) for b in land.bodies]
     return dict(parts=parts, lives=lives, end=t, alive=len(land.bodies), births=land.births, full=land.full, seconds=time.time() - t0)
 
 
@@ -97,6 +105,14 @@ def show(seeds):
         print(f"{arm:12s}{len(R):6d}{sum(r['alive'] > 0 for r in R):7d}{np.mean([r['end'] for r in R]):8.0f}{np.mean([r['alive'] for r in R]):8.1f}{np.mean([r['births'] for r in R]):8.1f}{np.mean([sum(x['why'] == 'hunger' for x in r['lives']) for r in R]):9.1f}"
               f"{np.mean([sum(x['why'] == 'age' for x in r['lives']) for r in R]):5.1f}{life.mean():10.0f}{100 * (life < 1000).mean():9.0f}%{np.mean([x['children'] for x in L]) if L else np.nan:10.2f}{np.mean([max(x['generation'] for x in r['lives']) for r in R]):5.1f}{'':17s}"
               f"{1000 * w[0]:6.1f}{1000 * w[1]:6.1f}{100 * w[2]:8.0f}{1000 * w[6]:6.1f}{1000 * w[4]:8.1f}{1000 * w[5]:6.1f}{sum(r['full'] for r in R):7d}")
+    print("\nchildren (not the first ones) born at least 1,000 steps before the end: how many starved in their first 1,000 steps; in that time, how many cells from the parent, and from somebody taken by lot")
+    for arm in ARMS:
+        K = [(x, r["end"]) for s in seeds if file(arm, s).exists() for r in [json.loads(file(arm, s).read_text())] for x in r["lives"] if x["parent"] >= 0]
+        K = [x for x, end in K if x["born"] <= end - 1_000]
+        if K:
+            early, q = [x["why"] == "hunger" and x["died"] - x["born"] < 1_000 for x in K], np.array([x["close"][:2] for x in K if x["close"] and x["close"][2] >= 100])
+            print(f"  {arm:12s}{len(K):5d} children, starved early {100 * np.mean(early):3.0f}%" + (f", from the parent {q[:, 0].mean():.1f}, from another {q[:, 1].mean():.1f}" if len(q) else ""))
+    print()
     for arm in ARMS:
         for s in seeds:
             if file(arm, s).exists():

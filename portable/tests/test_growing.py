@@ -127,6 +127,23 @@ def test_winter_is_slower():
     assert slow.wait[5, 5] == 0                                              # slower, but it does get ripe
 
 
+def test_others_smell_each_a_little_different_and_nobody_smells_himself():
+    land = Ground(3, 3, CALM)
+    a, b, c = land.bodies
+    land.kind[:], land._near = -1, None
+    a.at, a.heading, b.at, c.at = (15, 15), 0, (13, 14), (0, 30)             # b ahead of him, a little to the left; c far away
+    s = a._obs().senses[:12].reshape(2, 6)
+    assert s[0].sum() > s[1].sum() > 0
+    far = a._obs().senses[:12].sum()
+    b.at = (30, 0)
+    assert a._obs().senses[:12].sum() < far / 5
+    assert .5 < a.scent @ b.scent < .9999 and a.scent @ a.scent == pytest.approx(1)
+    land.bodies = [a]
+    assert not a._obs().senses[:12].any()                                    # alone: nothing to smell, not even himself
+    land.bodies, land.laws = [a, b, c], replace(land.laws, scent=0.0)
+    assert not a._obs().senses[:12].any()
+
+
 def test_stones_smell_and_never_move():
     land = Ground(3, 1, replace(CALM, stones=4))
     b, = land.bodies

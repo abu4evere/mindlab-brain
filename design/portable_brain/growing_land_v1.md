@@ -15,10 +15,11 @@ Food can be put into the ground. There it hardly smells, so only somebody who re
 - **What lies in the ground smells only within one cell.** (To the creator I had said "it does not smell". From right beside it, it does a little: so a memory that is only roughly right already helps.)
 - **Four stones** that never move, each with its own smell, so that places can be told apart by nose at all. Today's Bob has no sense of where he is.
 - **Winter:** half of each year of 4,000 steps fruits ripen more slowly. No sense tells the season.
+- **Bodies smell** (added about 23:04, before the first Bob, after the creator's yes: "yes let the child smell other Bobs"). By the same law as fruits, as strong as one ripe fruit. Half of it is what every body smells like, half is his own, by dice. A child does not smell like its parent, nobody smells himself, and nothing tells a child whose smell it is or that a parent is worth following.
 - **The twin land "rots":** everything the same, also the pouch and the move, but what is buried is lost as food.
 
 **What nobody writes:** that storing is good, where he put it, that a child is his, that winter comes.
-**What we do write, openly:** all the numbers, the move, the stones, the smell within one cell.
+**What we do write, openly:** all the numbers, the move, the stones, the smell within one cell, and that bodies smell.
 
 ## How the numbers were chosen
 Only with walkers written by us (`studies/growing/people.py`, `people_out.txt`), before any Bob. The hoarder remembers perfectly and for free where his food lies: he shows the most that storing can be worth, not what a Bob can do. His child is a hoarder too.
@@ -43,6 +44,7 @@ Their dice are numbers of their own (1,000,000 and up): none of the new Bobs kep
 |---|---|
 | hides | as told |
 | rots | the twin land |
+| no scent | as hides, but bodies do not smell: nobody can notice another except by running into him |
 | no learning | as hides, but nobody ever learns |
 | lying | as hides, but whether a bite helps or harms is by dice |
 | random | as hides, random moves |
@@ -55,10 +57,13 @@ Their dice are numbers of their own (1,000,000 and up): none of the new Bobs kep
 - no learning, lying and random die out in all lands before step 12,000: 90%.
 - He uses the ground: in "hides" he digs up more in 1,000 steps than random moves do: 30%.
 - More bodies in "hides" than in "rots" at the end: 50%, I don't know.
+- Smelling others (hides against no scent), counted on children born at least 1,000 steps before the end: fewer of them starve in their first 1,000 steps: 35%. They stay nearer to the parent than to somebody taken by lot, more so than without scent: 40%.
+  Why I doubt it: where another Bob is, the fruit is often already eaten, and one more smell makes the air harder to read. A child finds out that others are worth following only if it lives long enough.
+  With 6 lands this can only be a hint, whichever way it comes out.
 
 **What comes after:**
 - Lives on: the child gets the parent's build (sizes, length of memory, speed of learning, strength of curiosity) with small changes by dice, a bigger brain costs hunger, and the two lands are compared. Beside it, as promised in the sketch: smells that mean nothing (dice), parents by lot, brains that cannot change, several prices with zero among them. That is a plan of its own.
 - Dies out: first look at who died, how old and of what; then one change at a time, each told. Nothing that a Bob would have to learn may be given to him.
 
 ## Prior work
-Nothing here is claimed as new. Life in a grid with energy, children and inherited brains is old: Polyworld (Yaeger 1994), Echo (Holland), Avida and many more; learning within a life beside evolution: Hinton & Nowlan 1987, Ackley & Littman 1991 [known by name, not read again for this page]. Storing food: `seeds_world_v1.md`, last part. Prices for brains: `growing_bobs_sketch_v1.md`.
+Nothing here is claimed as new. Life in a grid with energy, children and inherited brains is old: Polyworld (Yaeger 1994), Echo (Holland), Avida and many more; learning within a life beside evolution: Hinton & Nowlan 1987, Ackley & Littman 1991 [known by name, not read again for this page]. Young animals that find food by going where others are, and rats that take over a food from the smell of another rat's breath (Galef and others, since the 1980s) [known by name, not read for this page; to read before anything is claimed]. Storing food: `seeds_world_v1.md`, last part. Prices for brains: `growing_bobs_sketch_v1.md`.

@@ -11,6 +11,7 @@ Two lands to compare, all else equal, also the pouch and the fourth move:
   "rots"     what is put into the ground is lost for food at once (it may still sprout later)
   stones     the land has stones that never move, each with a smell of its own, so that places can be told apart by nose. In both lands
   year       in a part of the year fruits ripen more slowly
+  scent      bodies smell, by the same law as fruits: half of it is what every body smells like, half is his own, by dice (a child does not smell like its parent). Nobody smells himself, and nothing tells whose smell it is. The creator's yes, 27 Dec, about 23:01: "yes let the child smell other Bobs"
 
 The brain never reads anything here but the `Body` contract. Who a body's parent is, how old he is, how much fat he has: only for counting."""
 from __future__ import annotations
@@ -35,6 +36,7 @@ class More(Laws):
     birth: float = 6.0              # so much fat, counted in whole hungers (from full to starving), and a child is born
     gift: float = 3.0               # what the child gets of it
     lost: float = 1.0               # what a birth costs besides
+    scent: float = 1.0              # how strongly a body smells, against a ripe fruit; 0 = not at all
     old: tuple = (6000, 10000)      # how long a body can live
     year: int = 4000
     winter: float = 0.5             # part of the year that is winter
@@ -46,12 +48,14 @@ class Ground(Land):
     def __init__(self, seed: int, bodies: int = 8, laws: More = More(), rule: str = "here"):
         if laws.ground not in GROUNDS:
             raise ValueError(f"no such ground: {laws.ground}")
+        self.seed = seed
         self.buried: dict[tuple[int, int], tuple[int, int, int]] = {}       # cell -> kind, when it stops being food, who put it there
         super().__init__(seed, rule, 0, laws)
         d = np.random.default_rng([seed, 4])
         p = d.random((laws.stones, KINDS))
         self.stones = d.integers(laws.size, size=(laws.stones, 2))
         self.stone_smell = p / np.sqrt((p ** 2).sum(1, keepdims=True))
+        self.everybody = np.random.default_rng([seed, 7]).random(KINDS)      # what every body smells like
         self.births = self.full = self.names = 0
         self.dead: list[Mortal] = []                                        # who died in the last step
         self.born: list[Mortal] = []                                        # who was born in the last step
@@ -115,6 +119,8 @@ class Mortal(Dweller):
 
     def __init__(self, land: Ground, name: int):
         super().__init__(land, name)
+        p = land.everybody / np.linalg.norm(land.everybody) + (own := np.random.default_rng([land.seed, 8, name]).random(KINDS)) / np.linalg.norm(own)
+        self.scent = p / np.linalg.norm(p)
         self.n_actions, self.children, self.stored, self.dug, self.stolen = 4, 0, 0, 0, 0
 
     def reset(self, seed):
@@ -196,6 +202,9 @@ class Mortal(Dweller):
             y, x = r + .5 * dr + sg * .5 * dc, c + .5 * dc - sg * .5 * dr
             if len(land.stones):
                 air[side] += (1 / np.maximum(.5, np.hypot(land.stones[:, 0] - y, land.stones[:, 1] - x)) ** L.fall) @ land.stone_smell
+            for b in land.bodies if L.scent else ():
+                if b is not self and not b.ended:
+                    air[side] += L.scent * b.scent / max(.5, np.hypot(b.at[0] - y, b.at[1] - x)) ** L.fall
             if land.buried and L.ground == "hides":
                 for p in ((r + i, c + j) for i in (-1, 0, 1) for j in (-1, 0, 1)):
                     if p in land.buried and np.hypot(p[0] - r, p[1] - c) <= L.near:
