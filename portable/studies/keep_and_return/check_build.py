@@ -235,6 +235,21 @@ def new():
         gone = [int((x[:1200] - y[:1200]).sum()) for x, y in zip((c.notes()[0], c.memory()[1]), before)]
         kept = [int((x[1200:2000] - y[1200:2000]).sum()) for x, y in zip((c.notes()[0], c.memory()[1]), before)]
         say(f"school memories taken away under {rule}: relived again", gone == [0, 0] and min(kept) > 0, f"{gone} from school, {kept} from the time away")
+    b, L = Bob(1904, "K", share=(1., 0.), dial=True), Life(1904)                              # 5. a gap: a copy without the memories of the time away; the others come evenly
+    L.go([b], "snake", 1200), L.go([b], "house", 800)
+    c, d, e = b.twin(), b.twin(), b.twin()
+    c.forget_between(1200, 2000), d.forget_between(2000, 2000), e.forget_before(2000)
+    before = c.notes()[0], c.memory()[1]
+    L.go([b, c, d, e], "snake", 900)
+    say("a gap of no length changes nothing", b.fingerprint() == d.fingerprint() and b.fingerprint() != c.fingerprint())
+    for name, x, y in zip(("predictor", "scorer"), (c.notes()[0], c.memory()[1]), before):
+        x = x.astype(float)
+        x[:len(y)] -= y
+        n = np.array([x[:400].sum(), x[400:800].sum(), x[800:1200].sum()])
+        say(f"memories of the time away taken away, {name}: relived again", x[1200:2000].sum() == 0 and x[2000:].sum() > 0 and abs(n / n.mean() - 1).max() < .1, f"{int(x[1200:2000].sum())} from away; three parts of school {n.astype(int).tolist()}, home {int(x[2000:].sum())}")
+    x = e.notes()[0].astype(float)
+    x[:2000] -= before[0]
+    say("without both: only what he lives from now on", x[:2000].sum() == 0 and x[2000:].sum() == 900 * 16, f"{int(x[2000:].sum())}")
 
 
 if __name__ == "__main__":

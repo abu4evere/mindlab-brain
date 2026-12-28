@@ -36,7 +36,7 @@ def lib():
     L = engine.lib()
     if not hasattr(L, "study"):
         V, D, I = C.c_void_p, C.c_double, C.c_int
-        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_dial", None, [V, D]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
+        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_dial", None, [V, D]), ("pb_gap", I, [V, C.c_int64, C.c_int64]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
                                 ("pb_store", I, [V, V, V]), ("pb_picked", I, [V, V])):
             f = getattr(L, name)
             f.restype, f.argtypes = res, args
@@ -145,6 +145,10 @@ class Bob(engine.FastAgent):
     def forget_before(self, moment):
         """He has only the moments from number `moment` on."""
         self._L.pb_from(self._c, moment)
+
+    def forget_between(self, a, b):
+        """He does not have the moments from number `a` to `b` (without `b`). Only for one who relives his whole life evenly (rule K, share 1, dial)."""
+        assert self._L.pb_gap(self._c, a, b) == 0
 
     def notes(self):
         """Read-only: of every moment he ever learned from: how often his predictor relived it, with what summed weight, and its surprise."""

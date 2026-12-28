@@ -184,6 +184,37 @@ def tree(setting, seed, how, out=OUT, pair="ES", first="E"):
     write(p, info | {"seed": seed, "parts": s.parts, "seconds": round(time.time() - t0, 1)}, **s.arrays(), **counts)
 
 
+def memories(setting, seed, how, out, saved):
+    """The look "memories": school (rule M) and absence of the look "ends" again, move for move as saved there; at the door copies lose some memories and live the whole stay at home under rule K."""
+    p, t0 = Path(out) / setting / f"{seed}.npz", time.time()
+    if done(p):
+        return
+    old, other, school, away, home = SETTINGS[setting]
+    s, info, b = Story(seed), {"setting": setting, "how": how, "relived": {}, "end": {}}, Bob(seed, "M", **how)
+    s.stay(b, old, "old", school, "school M")
+    for r, losses in (("L", ("away", "school", "both")), ("K", ("away",))):
+        d = b.twin()
+        d.rule = r
+        s.stay(d, other, "away", away, f"away {r}")
+        s.attach(d, old)
+        at_door = relived(d)
+        for q in losses:
+            h, name = d.twin(), f"away {r}, home K without {q}"
+            h.rule = "K"
+            h.forget_between(school, school + away) if q == "away" else h.forget_before(school if q == "school" else school + away)
+            s.stay(h, old, "home", home, name)
+            info["relived"][name], info["end"][name] = shares(relived(h, at_door), (school, school + away)), h.fingerprint()
+    with np.load(Path(saved) / setting / f"{seed}.npz") as f:                                 # the first three parts must be the lives of "ends"
+        at, was = 0, {}
+        for n, _, k in json.loads(str(f["info"]))["parts"]:
+            was[n], at = f["moves"][at:at + k], at + k
+    at, moves = 0, np.array(s.moves, np.uint8)
+    for n, _, k in s.parts:
+        assert n not in was or np.array_equal(was[n], moves[at:at + k]), (seed, n, "is not the saved life")
+        at += k
+    write(p, info | {"seed": seed, "parts": s.parts, "seconds": round(time.time() - t0, 1)}, **s.arrays())
+
+
 def whole(setting, seed, name, rule, how, out):
     """One rule from the first to the last step: school, away, home; two exams (for the tuning, whose score does not use them). rule "stayed": E, and all of it in the old task, then all of it in the other; "random": random moves."""
     p, t0 = Path(out) / setting / name / f"{seed}.npz", time.time()
@@ -233,6 +264,7 @@ if __name__ == "__main__":
     # python lives.py try 6 first last [settings]     whole trees with the published starting values of the surprise rule
     # python lives.py dial 6 first last [settings]
     # python lives.py ends 6 first last [settings]
+    # python lives.py memories 6 first last [settings]   after "ends", the same Bobs
     # python lives.py tune 6 first last               the 9 tries of each rule, one rule for a whole life of the main setting; beside them a Bob who never left, and random moves
     what, n, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
     assert a >= 3000 and b <= 5223, "no new Bob before the plan is locked"
@@ -242,6 +274,8 @@ if __name__ == "__main__":
         work([(whole, (g, s, f"D{q}", "K", {"share": (q, q), "dial": True}, OUT / "dial")) for g in (sys.argv[5:] or ("house-house-house", "snake-house-snake")) for s in range(a, b + 1) for q in (0., .1, .25, .5, .75, 1.)], n)
     elif what == "ends":                               # whole trees with the two ends of the dial: K relives his whole life evenly, L only his last 500 moments; both come from a school with half and half
         work([(tree, (g, s, {"share": (1., 0.), "dial": True}, OUT / "ends", "KL", "M")) for g in (sys.argv[5:] or ("house-like-house", "house-house-house", "snake-house-snake")) for s in range(a, b + 1)], n)
+    elif what == "memories":                           # the same Bobs as in "ends": at the door they lose the memories of the time away, of school, or both
+        work([(memories, (g, s, {"share": (1., 0.), "dial": True}, OUT / "memories", OUT / "ends")) for s in range(a, b + 1) for g in (sys.argv[5:] or ("house-house-house", "house-like-house"))], n)
     elif what == "tune":
         more = {"stayed": ("stayed", {}), "random": ("random", {})}
         work([(whole, ("snake-house-snake", s, k, r, how, OUT / "tune")) for s in range(a, b + 1) for k, (r, how) in (tries() | more).items()], n)
