@@ -25,7 +25,7 @@ What was read: the worm exam's Prior work (`worm_exam_draft_v2.md`) and `PRIOR_W
 All 2,688 lives finished (17:24 to 07:49, 14.4 hours on Azure); copied here, every file the same by checksum; Azure switched off (07:52). Counted twice: `world_map.py show 8`, and `more.py`, which reads the files by itself; the means are the same. 100 = always the good food, 0 = guessing; 8 new Bobs in each room.
 
 - **All rooms together:** before he leaves 74.9; back home after 3,000 steps 65.6, after 12,000 steps 61.0. The loss: 9.3 +- 0.9 after 3,000 steps, 13.9 +- 1.0 after 12,000. So most of the loss comes in the first 3,000 steps, and four times the time away adds only a little.
-- **No world in which he fails:** of 3,360 worlds none has an average of 25 or less; in 85% it is 50 or more, both before and after. Single Bobs do fail: 0.1% are at 0 or less before, 1.7% after 12,000 steps away.
+- **No world in which he fails:** of 3,360 worlds none has an average of 0 or less (the lowest is 18), five have 25 or less, all with four of one food and one of the other; in 85% it is 50 or more, both before and after. (Corrected some minutes after the first writing, which said that none was at 25 or less: `show` had rounded five worlds to 0%.) Single Bobs do fail: 0.1% are at 0 or less before, 1.7% after 12,000 steps away.
 - **What matters most is how uneven the foods are.** Before / after (mean of all times away):
 
 | good foods | 1 bad | 2 bad | 3 bad | 4 bad |
