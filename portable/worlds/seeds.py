@@ -42,6 +42,8 @@ class Laws:
 
 
 class Land:
+    pace = 1.0                                                              # how fast fruits ripen now; a land with a year changes it (growing.py)
+
     def __init__(self, seed: int, rule: str = "here", bodies: int = 1, laws: Laws = Laws()):
         if rule not in RULES:
             raise ValueError(f"no such rule: {rule}")
@@ -106,7 +108,7 @@ class Land:
             self.kind[old], self._near = -1, None
             on = self.kind >= 0
         ripe = on & (self.wait <= 0)
-        self.wait = np.where(on & ~ripe, np.maximum(0, self.wait - 1 / (1 + L.shade * self.around())), self.wait)
+        self.wait = np.where(on & ~ripe, np.maximum(0, self.wait - self.pace / (1 + L.shade * self.around())), self.wait)
         luck = self._dice.random(self.kind.shape)
         for r, c in np.argwhere(ripe & (luck < L.wind)):                    # the wind
             self.wait[r, c] = L.ripen
