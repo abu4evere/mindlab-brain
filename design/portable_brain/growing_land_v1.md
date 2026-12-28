@@ -1,6 +1,6 @@
 # The growing land: children and food in the ground (v1, 27 Dec 2026)
 
-**Status: built, tried with walkers written by us; the first Bobs (look 69) have not lived yet.** Old rules hold: a look is a hint, no test.
+**Status: built; look 69 done, look 70 running since 23:34.** Old rules hold: a look is a hint, no test.
 The creator's yes, 27 Dec, about 22:31: "yes go ahead build children and buried food". The question behind it: `growing_bobs_sketch_v1.md`.
 
 ## In plain words
@@ -76,7 +76,7 @@ Their dice are numbers of their own (1,000,000 and up): none of the new Bobs kep
 - **Smelling others: nothing seen.** Children who starve early: 18% of 160, without scent 12% of 60 (nearly all from one land). Distance to the parent 20.7 cells, to somebody by lot 22.4; without scent 21.3 and 23.0.
 - Guesses: hides 45%, no. rots 45%, no. The three controls die out 90%, yes. Digs more than random 30%, no. More bodies in hides 50%, yes, but the twin was not fair. Fewer children starve 35%, no. Nearer to the parent 40%, no.
 
-## Look 70: the same land, four times as big (written 27 Dec, 23:35, before its first Bob)
+## Look 70: the same land, four times as big (written 27 Dec, 23:33, before its first Bob)
 **One change, and why:** so few get through the first winter that luck decides. And with 5 bodies nothing could ever be selected: luck would be stronger than any better brain. So 62 x 62 cells and 48 first ones: the same number of first ones for each cell, all laws and numbers as before, nothing given to a Bob.
 **A fairer twin:** "spoils soon" instead of "rots": what is buried can be dug up again and eaten, but keeps only 50 steps, not 3,000. So an accident costs nothing, and only the winter store is missing.
 **Counted now:** what he digs up himself after 100 steps or more. He cannot stand still, so he was away and came back.
