@@ -52,7 +52,7 @@ Reason for the low numbers: he learns by guessing what he will sense in the next
 Nothing here is claimed as new. Learning from stretches cut short is truncated backpropagation through time (Williams & Peng 1990) [from memory]. A net that only guesses its next senses can come to hold where it is: Recanatesi et al. 2021, Nature Communications [search summary]. Nets that are taught to keep track of their own moves grow maps of their own: Cueva & Wei 2018, Banino et al. 2018 [from memory]; there the place itself was the lesson, here it is not. Models of birds that hide food: Fang et al. 2025, eLife; a caching model in Nature Communications 2023 [search summaries]; both are built to remember hiding places, Bob is not. Hiding pays only for the one who finds it again more often than others: Andersson & Krebs 1978 [search summary].
 
 ## What came out (lives done 17:17, read 17:18)
-`portable/studies/reach/show_out.txt`. 48 of 48 lands, the computer's limit never reached. The three numbers of the words, counted a second time with separate code: the same.
+`portable/studies/reach/show_out.txt`. 48 of 48 lands, the computer's limit never reached. The three numbers of the words were counted a second time with separate code: the same. (The first try of that second count gave 6.7 and 5.1 dug up instead of 8.7 and 7.0. The fault was in the second count: it left out places by the number of steps after they had become old. Counted over all old places it gives 8.73 and 6.98.)
 
 | | 16 steps (today) | 128 steps | difference, 99 of 100 | random moves |
 |---|---|---|---|---|
