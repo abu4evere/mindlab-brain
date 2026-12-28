@@ -161,3 +161,15 @@ He notices a new land by himself only after some 400 to 800 steps, the old one a
 - He still forgets a house he saw with his eyes (88 to 33), like all the others.
 - Guesses: nose 78 / 70 / 75 (was 80 / 76 / 78), alone 62% (71%), eyes 86 and 74 (88 and 73). He passes both reasons, 40%: yes. told 5k passes, 35%: yes. big long fails with the nose, 95%: yes.
 - The account that planned this look hit its limit at 20:47; the count was started again with its own command, nothing changed.
+
+## The check of "told small" on 96 other old Bobs (written 27 Dec, 22:25, before the first of these lives)
+Bobs 4168-4263; none of them was used to choose him. `portable/studies/one_bob/check96.py`. The main Bob, the worm Bob and the random moves lived there before. Why now: the creator wants to begin with children, and the first parent should be ONE Bob.
+
+**He passes only if all three hold:**
+1. the five rules of the worm exam, word for word (`quiet_wires/rules.py`), and nothing is given to him (newborn, only nose, liar, stranger);
+2. no harm in his other worlds, the limits of the same file: clearly less than 25% of the apples lost (both lines), clearly less than 2 points more hunger, clearly less than 7 points lost with eyes (both houses);
+3. not clearly worse than the worm Bob in any line with the nose, nor than the main Bob in any line of Snake, Button World and eyes.
+
+If he passes, the creator decides whether he becomes the one Bob. If not, I say which one failed; the rules are not moved. It is still a check on old Bobs, not the exam on new ones.
+
+**Guesses.** Home 79, after living elsewhere 73, other place 77, alone 68%. The five rules: 55% (rule 5, two of three, is the narrow one). No harm: 65%. Not clearly worse anywhere: 65%. All three: 35%.
