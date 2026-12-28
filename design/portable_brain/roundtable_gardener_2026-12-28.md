@@ -1,4 +1,4 @@
-# Round table: why would the gardener have more children? (28 Dec 2026, 14:41 to 14:54, three rounds)
+# Round table: why would the gardener have more children? (28 Dec 2026, 14:40 to 14:52, three rounds)
 
 Asked by the creator ("ask council about the gardener question too"). Questions: `council_gardener_r1.txt`, `_r2.txt`, `_r3.txt`, the same text to all. ChatGPT, Gemini and DeepSeek answered; Grok was at its free limit. **Everything the council says is opinion, not sign-off.** Shortened from their answers.
 
