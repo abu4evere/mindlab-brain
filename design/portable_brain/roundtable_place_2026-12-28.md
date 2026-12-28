@@ -11,16 +11,16 @@ Asked by the creator ("ask council about this question too"). Questions: `counci
 (Percent: their chance that he then digs up his own old fruit clearly more often than dice.)
 
 ## What the checks said (`portable/studies/reach/worth.py`, `worth_still.py`; checks, no study)
-1. **Would places help to guess smells here? Hardly.** Today's Bobs, land 77, 2,000 steps, a strong learner (boosted trees) instead of Bob; only moments when he comes to a cell where he had been 50 steps ago or more. 1 = all, 0 = nothing:
+1. **Would places help to guess smells here? Hardly.** Today's Bobs, lands 77 and 78, 2,000 steps each, a strong learner (boosted trees) instead of Bob; only moments when he comes to a cell where he had been 50 steps ago or more. 1 = all, 0 = nothing:
 
 | | smell now and his own moves | the same and a perfect memory of the place |
 |---|---|---|
-| his land, 20 steps later | 0.25 | 0.28 |
-| his land, 50 steps later | 0.08 | 0.13 |
-| the same paths, a land that stands still, 20 steps | 0.38 | 0.53 |
-| the same, 50 steps | 0.23 | 0.46 |
+| his land, 20 steps later | 0.25 and 0.21 | 0.28 and 0.22 |
+| his land, 50 steps later | 0.08 and 0.05 | 0.13 and 0.07 |
+| the same paths, a land that stands still, 20 steps | 0.38 and 0.28 | 0.53 and 0.50 |
+| the same, 50 steps | 0.23 and 0.12 | 0.46 and 0.42 |
 
-   So the measuring sees places when there are any. In his land fruits are eaten and ripen, bodies walk about: for a nose almost nothing stays as it was. One land; a second is being counted.
+   So the measuring sees places when there are any. In his land fruits are eaten and ripen, bodies walk about: for a nose almost nothing stays as it was. Both lands say the same (the council saw only the first).
 2. **He gets almost no lesson about his own hiding places** (look 72, 16 steps, 3.5 million steps): back next to one of them once in 1,410 steps (a first one lives 2,332), digs one up once in 13,428.
 3. **Even there he does not dig:** of 100 such returns 10 end with the fruit dug up, with random moves 12.
 4. Round 2's idea (guess what the dig brings) is there already: he guesses the hunger one step after each of his moves, and his nose smells buried food on the spot and in the cells next to it. My first text to the council had left that out; said to them in round 3.
