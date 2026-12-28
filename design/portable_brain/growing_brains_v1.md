@@ -39,5 +39,7 @@ By the creator's words, "Larger brains should also cost energy." We do not pick 
 - **Only speed or curiosity matter:** the same long look, but then we do not call it a growing brain.
 - **Nothing matters:** then this land does not ask for a better brain, and no number of generations would change that. It would be the land that has to ask more of him, and that is talked over with the creator first. The brain is not changed to get another answer.
 
+**Order of the next steps** (the creator, 27 Dec, about 23:52: "ok i like your way"; nothing above is changed by it): size first; if size matters, then also which part is connected to which may change from parent to child; a sound that means nothing comes later, when a people survives.
+
 ## Prior work
 Nothing here is claimed as new. Networks that change size over generations, with and without a price: Heesom-Green, Shock & Nitschke 2025. Learning speed and other settings passed on and changed by dice are old in evolutionary computing. The control by lot is the idea of Yaeger, Griffith & Sporns 2008 (selection switched off). How much of each was read: `growing_bobs_sketch_v1.md`.
