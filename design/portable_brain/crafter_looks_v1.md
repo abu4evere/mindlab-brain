@@ -42,3 +42,12 @@ Prior work: the older entries in `exam_crafter/CX1/questions.md`; the game's pap
 - **What kills in Crafter is not hunger.** 100 lives of random moves in the same worlds, looked at afterwards: 88 ended by a zombie (34 of them asleep), 10 by an arrow, 2 by thirst or hunger. A zombie takes health bit by bit when he is awake. Health is only one of his 150 numbers, and nothing tells him that losing it is bad until he is dead. That was for random moves; how the Bobs die was not counted.
 - Guesses: one Bob clearly longer than random moves (50%): yes. No clear winner among the four (70%): the worm Bob is clear against two of the three others. Less thirsty than random moves (80%): **wrong, thirstier.** Random moves best in the game's score (60%): right.
 - Not yet known: whether a longer life would teach them (steps for a life by thirds, worm Bob 169, 173, 175; main Bob 169, 173, 170).
+
+## Is he afraid? A quick look inside (27 Dec, 20:13; `fear_out.txt`, `no_zombies.py`)
+**The creator, 27 Dec:** "So i think only problem with crafter is zoombies they cannot defend themselves i guess because it should feel pain so he can feel what is death feel like i guess"
+
+- **Zombies are the first problem, not the only one.** 40 lives of random moves in which zombies do no harm last 329 steps instead of about 170; then he is out of water or food at the end in 80%.
+- **He already expects the danger, without any pain.** Three practice Bobs (1900-1902, main Bob, 5,000 to 9,700 steps, second half looked at). What his own scorer expects from here on: no zombie -5.3, -5.0, -4.6; a zombie beside him -10.9, -8.4, -10.2; the last 5 steps of a life -11.3, -9.7, -9.7; low health (1-3) -10.4, -10.0, -9.2. He got this from dying (30 to 59 deaths), nothing else.
+- **He does not act on it.** Beside a zombie he does about the same moves as elsewhere: walks 36, 30, 27% (elsewhere 29, 24, 26), hits 7, 1, 5% (6, 3, 5).
+- One reason we know of: with 17 moves his 60 thoughts a step do not even reach to the end of his second move (17 + 3 x 17 = 68); in his other worlds with 3 to 5 moves they reach all three. And a zombie has 5 health, a hit without a sword takes 1.
+- Three Bobs and one look: a hint, no result.

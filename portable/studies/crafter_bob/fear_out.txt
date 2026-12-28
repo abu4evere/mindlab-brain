@@ -1,0 +1,18 @@
+main Bob, Bob 1900: 9691 steps, 59 deaths; second half looked at
+what he expects from here on, by health:    {'1-3': (-10.42, 301), '4-6': (-7.27, 372), '7-9': (-5.42, 4136)}
+by zombie:   {'beside him': (-10.86, 461), 'in sight': (-8.75, 54), 'none in sight': (-5.3, 4294)}
+by steps left to live:  {'1-5': -11.27, '6-20': -9.43, '21-60': -5.92, '61-1000': -5.02}
+moves in % (by dice 24, 6, 12, 59): zombie beside him {'walks': 36, 'hits or takes': 7, 'sleeps or waits': 8, 'builds or makes': 49}  no zombie {'walks': 29, 'hits or takes': 6, 'sleeps or waits': 12, 'builds or makes': 52}  he looks at the zombie (80 steps) {'walks': 46, 'hits or takes': 1, 'sleeps or waits': 15, 'builds or makes': 38}
+the same with equal needs: full health instead of none 3.09  zombie beside him -3.94  spread of what he expects 4.67  one death costs about 28.799999999999997
+main Bob, Bob 1901: 9598 steps, 56 deaths; second half looked at
+what he expects from here on, by health:    {'1-3': (-9.97, 247), '4-6': (-5.26, 348), '7-9': (-5.06, 4068)}
+by zombie:   {'beside him': (-8.41, 492), 'in sight': (-5.25, 61), 'none in sight': (-4.97, 4110)}
+by steps left to live:  {'1-5': -9.71, '6-20': -8.02, '21-60': -6.01, '61-1000': -4.47}
+moves in % (by dice 24, 6, 12, 59): zombie beside him {'walks': 30, 'hits or takes': 1, 'sleeps or waits': 1, 'builds or makes': 68}  no zombie {'walks': 24, 'hits or takes': 3, 'sleeps or waits': 5, 'builds or makes': 68}  he looks at the zombie (26 steps) {'walks': 0, 'hits or takes': 0, 'sleeps or waits': 8, 'builds or makes': 92}
+the same with equal needs: full health instead of none 0.86  zombie beside him -1.12  spread of what he expects 4.11  one death costs about 28.799999999999997
+main Bob, Bob 1902: 5121 steps, 30 deaths; second half looked at
+what he expects from here on, by health:    {'1-3': (-9.18, 138), '4-6': (-6.9, 174), '7-9': (-4.77, 2227)}
+by zombie:   {'beside him': (-10.19, 232), 'in sight': (-5.64, 61), 'none in sight': (-4.62, 2246)}
+by steps left to live:  {'1-5': -9.67, '6-20': -7.98, '21-60': -6.07, '61-1000': -4.26}
+moves in % (by dice 24, 6, 12, 59): zombie beside him {'walks': 27, 'hits or takes': 5, 'sleeps or waits': 11, 'builds or makes': 57}  no zombie {'walks': 26, 'hits or takes': 5, 'sleeps or waits': 15, 'builds or makes': 54}  he looks at the zombie (13 steps) {'walks': 23, 'hits or takes': 23, 'sleeps or waits': 0, 'builds or makes': 54}
+the same with equal needs: full health instead of none 1.32  zombie beside him -3.48  spread of what he expects 3.57  one death costs about 28.799999999999997

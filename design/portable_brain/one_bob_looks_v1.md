@@ -122,5 +122,5 @@ He notices a new land by himself only after some 400 to 800 steps, the old one a
 - **My guess that he listens to old habits is not supported:** letting them fade did not make him less hungry (13.1 and 12.3). So for the hunger in Button World I expect little from look 66 as well.
 - Guesses: told 5k 11.8 (11.4), told small 11.5 (10.9), told fresh 12.0 (13.1), told fresh 5k 11.4 (12.3), big long 11.5 (10.0). At least one not clearly worse: yes.
 
-**Goes on to the nose and the eyes by the rule written before:** told small, told 5k, big long. After look 66, the same 48 Bobs. (written 19:49, before the first of these lives)
+**Goes on to the nose and the eyes by the rule written before:** told small, told 5k, big long. After look 66, the same 48 Bobs. (written 19:48, before the first of these lives)
 **Guesses.** told small: nose at home 78, after living elsewhere 70, other place 75, alone 62%; eyes 86 and 74. He passes both reasons: 40%. told 5k passes both: 35%. big long fails with the nose: 95%.
