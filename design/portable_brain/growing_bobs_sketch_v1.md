@@ -35,6 +35,10 @@ Inherited networks of one fixed size with mutation, 600 years, about 20 generati
 ## Open, for the creator
 What keeps such a world from being solved once and for all?
 
+**Answered 27 Dec, about 21:10 to 21:20.** The creator: new challenges should come from the world's own dynamics, not from us, and even then it may come to a standstill, the unsolved problem of open-ended evolution (pasted text). Then, after a talk they liked: people make the world more complex themselves, so they change the world they must adapt to, a loop; and in their own words: "so everything once started simple and as intelligence growing and creating more complexity world and human brain itself changing and i think its causing human brain all the time to adapt thats why our brain changed so far".
+**The council (`roundtable_growing_bobs_v1_2026-12-27.md`) and a sum changed my mind:** food that evolves (my idea) ends either solved or impossible to learn. First comes the smallest way for a Bob to change his own world. My pick: seeds that fall where he goes.
+**Next problem, given to the creator:** if a garden feeds everybody, a lazy Bob eats from it without making it. Why would the gardener have more children?
+
 ## Prior work, and how much was read
 - Heesom-Green, Shock & Nitschke 2025, *Energy Costs and Neural Complexity Evolution in Changing Environments* (arXiv 2511.20018; ALIFE 2025) [abstract and about two thirds]. Their agents were picked by a score and had no memory; one price only was tried.
 - Kozielska & Weissing 2024, *A neural network model for the evolution of learning in changing environments* (10.1371/journal.pcbi.1011840) [abstract and about 40%]. The older rule is Stephens 1991 (Behavioral Ecology 2, 77) [search summary]: learning pays when things stay the same within a life and differ between lives.
