@@ -55,3 +55,26 @@ All five Bobs with the bigger memory or the changed ears are hungrier there, als
 
 **Order of reasons:** who is not clearly worse than the main Bob in Snake and Button World goes on to the nose and the eyes, with the two reasons of look 63. Whoever passes gets the check on 96 other old Bobs (4168-4263), because he was picked here. If more than one: least hunger in Button World.
 **Guesses.** Hunger in Button World: told 5k 11.8, told small 11.5, told fresh 12.0, told fresh 5k 11.4, big long 11.5 (main Bob 10.5, told 12.6). At least one not clearly worse than the main Bob: 65%. One passes everything on these 48: 40%.
+
+## Idea for look 66: when it matters, not just whether (27 Dec, 19:07; a sum only, no Bob lived it, waits for the creator's yes)
+**The creator, 27 Dec:** "By noticing whether listening still helps him understand what happens next. If a sense was useful yesterday but no longer improves his predictions or decisions today, its priority should decrease. But he shouldn't forget its previous usefulness. He should learn when it matters, not just whether it matters."
+
+**As a rule:** he keeps the way of listening of every earlier life. In a new life each of them goes on foreseeing his hunger; the better one foresees it now, the more it counts. An empty one that learns from zero is always among them. The plain half of the volume stays, so nothing can be turned off and become impossible to notice again.
+
+**The sum** (`when_pure.py`; Button World, random moves; land A, land B with all meanings dealt anew, land A again). Share of the told volume on the only lamp that tells about food, %, 17 = knows nothing. 50 lands (200-249), `when_pure2_out.txt`:
+
+| | new land, step 100 / 800 / 3,000 | old land again, step 100 / 800 / 3,000 |
+|---|---|---|
+| carry (look 63) | 12 / 17 / 47 | 53 / 60 / 74 |
+| fade ("told fresh", look 65) | 14 / 36 / 83 | 24 / 47 / 85 |
+| new (forgets all at every new life) | 39 / 67 / 86 | 39 / 67 / 85 |
+| when | 15 / 27 / 73 | 82 / 86 / 86 |
+| when, button by button | 32 / 56 / 69 | 76 / 82 / 86 |
+
+- In a new land the rule of look 63 is worse than knowing nothing for some 800 steps: he goes on listening to the old lamp.
+- Forgetting repairs the new land and loses the old one. The creator's rule does both, but in the new land not quite as well as an empty start (69 against 86 at the end).
+- "Button by button" was added after the first 80 lands (`when_pure_out.txt`) had shown that plain "when" notices too slowly in a new land, and was then counted on 50 others.
+- **It cannot be the whole reason for the hunger in Button World:** "even" has no such ears and was hungrier too (12.3 against 10.5). Look 65 asks for the rest.
+- What we give here: that a new life may be a new world (he feels that a life ended). A world that changes in the middle of a life is not covered.
+
+**Known before us:** priority for what foretells well (Mackintosh 1975), for what matters (Le Pelley and others 2016, 10.1037/bul0000064); keeping old lessons under a guessed cause and asking which cause holds now (Gershman, Blei, Niv 2010, 10.1037/a0017808; Gershman and others 2017, 10.7554/eLife.23763). On the machine side: mixtures of experts, still to be looked up. Nothing new is claimed.

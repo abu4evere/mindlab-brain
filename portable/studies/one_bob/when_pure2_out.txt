@@ -1,0 +1,17 @@
+50 times; share of the told volume on the lamp that matters, %; 17 = knows nothing; 37 s
+                    step 100    step 200    step 400    step 800   step 1600   step 3000
+A        carry            37          42          49          66          80          86
+A        fade             37          42          50          69          83          87
+A        new              37          42          49          66          80          86
+A        when             37          42          49          66          80          86
+A        when2            37          42          49          66          80          86
+B, new   carry            12          12          13          17          28          47
+B, new   fade             14          16          21          36          65          83
+B, new   new              39          42          53          67          79          86
+B, new   when             15          14          16          27          50          73
+B, new   when2            32          37          44          56          65          69
+A again  carry            53          54          56          60          66          74
+A again  fade             24          27          33          47          69          85
+A again  new              39          43          55          67          79          85
+A again  when             82          84          86          86          86          86
+A again  when2            76          79          80          82          86          86
