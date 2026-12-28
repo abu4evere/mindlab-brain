@@ -38,6 +38,23 @@ A small people changes by luck alone, much and in one direction for a long time.
 
 **When nothing may be read:** "nothing" is clear at a price (then the count is broken); fewer than 6 of the 16 lands live on (no answer for that price); the computer's limit of 240 bodies was reached in more than 2 lands of a price (no answer for that price). A land lost by a power cut is begun again with the same dice. No build is read before all lands are done; until then only the steps and the bodies are looked at.
 
+## Worlds they never lived in (added 28 Dec, 15:26, while the lands still ran and before any build was read)
+The creator, about 15:20, asked for it with a yes: test the late Bobs in Button World and Snake. Behind it stands the thought they had found: evolution in a computer likes shortcuts, tricks that work only in that one world. A trick should fail in a world the family never lived in.
+
+`elsewhere.py run 10 96`, `elsewhere.py show 96`. For each price 96 threes of newborns (dice from 6,000,000): built like a late Bob taken by lot, like the first parent, and by dice alone on the same place of the same tree. Each lives alone in the same worlds as the other two: 40 lives of Snake, a Snake exam, 6,000 steps of Button World, the Snake exam again. It is the life of looks 63 to 66, unchanged (checked, seed 4120, the same numbers). A brain has no price there.
+
+**Read first: late minus dice, in apples a life in Snake after school, and in hunger in Button World.** 99 of 100 intervals over the threes. The first parent stands beside it, but he is no fair judge here: we chose him by looks in these very worlds, so any change may well harm him there.
+
+**The words:**
+- Late ones live longer than dice in the land *and* are clearly better than dice in one of the two worlds, clearly worse in none: "**built better, not only for their own land**".
+- Longer in the land, and clearly worse in one of the two worlds: "built for their own land, and it costs them elsewhere".
+- Longer in the land, nothing clear elsewhere: "we cannot say whether it helps anywhere else". Not: "it is a trick".
+- Not longer in the land: then this part only tells what luck and the land did to them elsewhere.
+
+What is passed on is only how a brain is built, so no trick of behaviour can be handed down here. What can happen is a build that suits this land alone.
+
+**Guesses (15:26):** late clearly better than dice in Snake: 12% at price 0, 6% at 0.2; clearly worse in Snake: 5% and 25%. In Button World clearly better: 10% and 8%; clearly worse: 5% and 12%. "Built better, not only for their own land" at any price: 6%. Late clearly worse than the first parent in Snake at price 0.2: 60%.
+
 ## Guesses (28 Dec, 14:18, before the first Bob)
 | | price 0 | 0.05 | 0.2 |
 |---|---|---|---|
