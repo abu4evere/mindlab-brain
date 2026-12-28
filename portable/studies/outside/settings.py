@@ -4,8 +4,8 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import rivals as R  # first, because it tells numpy to use one core
 import numpy as np
-import rivals as R
 
 BASE = R.OUT.parent / "outside_settings"
 SETS = {"as chosen": {}, "days of 50": dict(DAY=50), "days of 200": dict(DAY=200), "last 20 asked": dict(HEAR=20), "last 80 asked": dict(HEAR=80), "a seventh": dict(AGAINST=.15), "a third": dict(AGAINST=.35), "25 lessons": dict(EXTRA=25), "300 lessons": dict(EXTRA=300)}

@@ -45,9 +45,9 @@ def life(world, way, seed):
         names[k][five] = np.roll(five, 1)
     plan = PLAN[world]
     ends = np.cumsum(dice.integers(80, 121, len(plan)) * LOOK)
-    net, S, room = Net(start), int(ends[-1]), 1_000 if way.endswith("1k") else 10 ** 9
-    mx, my, md = np.zeros((min(S * NEW, room + NEW), 64)), np.zeros(min(S * NEW, room + NEW), int), np.zeros(min(S * NEW, room + NEW), int)
-    lx, ly = np.zeros((LAST, 64)), np.zeros(LAST, int)                      # the last 200 moments, always whole
+    net, S, room = Net(start, (X.shape[1], 128, 10)), int(ends[-1]), 1_000 if way.endswith("1k") else 10 ** 9
+    mx, my, md = np.zeros((min(S * NEW, room + NEW), X.shape[1]), X.dtype), np.zeros(min(S * NEW, room + NEW), int), np.zeros(min(S * NEW, room + NEW), int)
+    lx, ly = np.zeros((LAST, X.shape[1]), X.dtype), np.zeros(LAST, int)                      # the last 200 moments, always whole
     n, seen, right, near, fits, before, caught = 0, 0, [], None, np.ones(0, bool), None, []
     borrowed = json.loads(file(world, "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else []
     shelf, me, shots, used = {}, 0, [], [0]
