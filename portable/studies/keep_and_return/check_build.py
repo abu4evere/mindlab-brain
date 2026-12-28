@@ -250,6 +250,33 @@ def new():
     x = e.notes()[0].astype(float)
     x[:2000] -= before[0]
     say("without both: only what he lives from now on", x[:2000].sum() == 0 and x[2000:].sum() == 900 * 16, f"{int(x[2000:].sum())}")
+    b, L = Bob(1905, "K", share=(1., 0.), dial=True), Life(1905)                              # 6. passed over: the others are relived as often as with all memories
+    L.go([b], "snake", 1200), L.go([b], "house", 800)
+    c, d, e = b.twin(), b.twin(), b.twin()
+    c.forget_between(1200, 2000, skip=True), d.forget_between(2000, 2000, skip=True)
+    before = c.notes()[0], c.memory()[1]
+    L.go([b, c, d], "snake", 900)
+    say("passed over, a gap of no length changes nothing", b.fingerprint() == d.fingerprint() and b.fingerprint() != c.fingerprint())
+    for name, x, y, z in zip(("predictor", "scorer"), (c.notes()[0], c.memory()[1]), (b.notes()[0], b.memory()[1]), before):
+        x, y = x.astype(float), y.astype(float)
+        x[:len(z)] -= z
+        y[:len(z)] -= z
+        say(f"memories of the time away passed over, {name}: none of them, the others exactly as with all", x[1200:2000].sum() == 0 and y[1200:2000].sum() > 0 and abs(x[:1200].sum() - y[:1200].sum()) == 0 and x[2000:].sum() == y[2000:].sum(),
+            f"with all {[int(y[i:j].sum()) for i, j in ((0, 1200), (1200, 2000), (2000, 2900))]}, passed over {[int(x[i:j].sum()) for i, j in ((0, 1200), (1200, 2000), (2000, 2900))]}")
+    f, g = e.twin(), e.twin()                                                                 # 7. exchanged: two copies who lived apart exchange the moments of that time, and only those
+    f.rule = g.rule = "L"
+    L.go([f], "house", 700), L.go([g], "house", 700)
+    x, y, w = [f.moment(i) for i in range(2700)], [g.moment(i) for i in range(2700)], (f.fingerprint(), g.fingerprint())
+    f1, g1 = f.twin(), g.twin()
+    f1.swap_moments(g1, 2000, 2700)
+    say("exchanged: each has the other's moments of that time and his own of before; weights and short-term state as they were", [f1.moment(i) for i in range(2700)] == x[:2000] + y[2000:] and [g1.moment(i) for i in range(2700)] == y[:2000] + x[2000:]
+        and x[:2000] == y[:2000] and x[2000:] != y[2000:] and w == (f1.fingerprint(), g1.fingerprint()) and [f.moment(i) for i in range(2700)] == x)
+    f2, g2 = f1.twin(), g1.twin()
+    f2.swap_moments(g2, 2000, 2700)
+    for q in (f, g, f1, g1, f2, g2):
+        q.rule = "K"
+    L.go([f, f1, f2], "snake", 600), L.go([g, g1, g2], "snake", 600)
+    say("  exchanged twice: he lives the life of one who never exchanged; exchanged once: another life", f.fingerprint() == f2.fingerprint() != f1.fingerprint() and g.fingerprint() == g2.fingerprint() != g1.fingerprint())
 
 
 if __name__ == "__main__":

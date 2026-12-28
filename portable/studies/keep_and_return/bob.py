@@ -36,7 +36,7 @@ def lib():
     L = engine.lib()
     if not hasattr(L, "study"):
         V, D, I = C.c_void_p, C.c_double, C.c_int
-        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_dial", None, [V, D]), ("pb_gap", I, [V, C.c_int64, C.c_int64]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
+        for name, res, args in (("pb_life", I, [V, D, D, D]), ("pb_dial", None, [V, D]), ("pb_gap", I, [V, C.c_int64, C.c_int64]), ("pb_skip", None, [V, I]), ("pb_swap", I, [V, V, C.c_int64, C.c_int64]), ("pb_moment", I, [V, C.c_int64, V, V, V]), ("pb_from", None, [V, C.c_int64]), ("pb_copy", I, [V, V, I]), ("pb_notes", C.c_int64, [V, V, V]), ("pb_weights", I, [V, V]),
                                 ("pb_store", I, [V, V, V]), ("pb_picked", I, [V, V])):
             f = getattr(L, name)
             f.restype, f.argtypes = res, args
@@ -146,9 +146,23 @@ class Bob(engine.FastAgent):
         """He has only the moments from number `moment` on."""
         self._L.pb_from(self._c, moment)
 
-    def forget_between(self, a, b):
-        """He does not have the moments from number `a` to `b` (without `b`). Only for one who relives his whole life evenly (rule K, share 1, dial)."""
+    def forget_between(self, a, b, skip=False):
+        """He does not have the moments from number `a` to `b` (without `b`). Only for one who relives his whole life evenly (rule K, share 1, dial).
+        `skip`: he draws as if he still had them, and a lost one is passed over: the others are relived exactly as often as with all memories."""
         assert self._L.pb_gap(self._c, a, b) == 0
+        self._L.pb_skip(self._c, int(skip))
+
+    def swap_moments(self, other, a, b):
+        """He and another copy of the same Bob exchange their moments from number `a` to `b` (without `b`). Weights and all else stay with each. A probe: nothing like this happens in a Bob's life."""
+        bad = self._L.pb_swap(self._c, other._c, a, b)
+        assert bad == 0, bad
+
+    def moment(self, i):
+        """Read-only: feelings before and after moment `i`, what he did, and whether that life ended there."""
+        x, y, a = np.zeros(16), np.zeros(16), np.zeros(2, np.int32)
+        n = self._L.pb_moment(self._c, i, engine._p(x), engine._p(y), a.ctypes.data)
+        assert n
+        return x[:n].tolist(), y[:n].tolist(), int(a[0]), bool(a[1])
 
     def notes(self):
         """Read-only: of every moment he ever learned from: how often his predictor relived it, with what summed weight, and its surprise."""

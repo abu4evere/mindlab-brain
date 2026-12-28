@@ -118,7 +118,7 @@ struct Core {
     std::vector<Entry> pool; std::vector<int> freel, recent; size_t head = 0; std::vector<int> heap; long long seq = 0;   // recent: queue from `head`
     std::vector<int> relM, relV;                                                                               // only counted, never read: how often moment `seq` was relived by the model, by Value
     std::vector<int> where, picked; int even = 0; long long turn = 0; bool fresh = false;                                                  // where: moment `seq` -> its place in the store; the two ways of reliving
-    bool life = false; double alpha = 0, beta = 0, eps = 0, err = 0, dial = -1; long long first = 0, gap0 = 0, gap1 = 0; size_t leaves = 0; Vec tree, note, relW, weights;    // whole life: note = p of every moment; tree = sums of p^alpha, moment i at leaves + i
+    bool life = false; double alpha = 0, beta = 0, eps = 0, err = 0, dial = -1; long long first = 0, gap0 = 0, gap1 = 0; bool skip = false; size_t leaves = 0; Vec tree, note, relW, weights;    // whole life: note = p of every moment; tree = sums of p^alpha, moment i at leaves + i
     void leaf(size_t i, double v) { size_t k = leaves + i; tree[k] = v; for (k >>= 1; k; k >>= 1) tree[k] = tree[2 * k] + tree[2 * k + 1]; }
     void mark(size_t i, double e) { note[i] = e + eps; leaf(i, std::pow(note[i], alpha)); }
     void grow() { const size_t n = leaves ? 2 * leaves : 1024; Vec t(2 * n, 0.0); for (size_t i = 0; i < leaves; i++) t[n + i] = tree[leaves + i]; for (size_t k = n - 1; k; k--) t[k] = t[2 * k] + t[2 * k + 1]; tree.swap(t); leaves = n; }
@@ -189,7 +189,9 @@ API void pb_clear_window(Core *c) { c->win.clear(); }
 API int pb_life(Core *c, double alpha, double beta, double eps) { if (c->seq) return 1; c->life = true; c->alpha = alpha; c->beta = beta; c->eps = eps; c->cap = 2000000000; return 0; }
 // the scorer's moment number u (evenly 0 to W - 1) under the dial: the part `dial` of them comes evenly from the whole life, the rest evenly from the last 500 moments
 static long long over(const Core &c, long long i) { return i >= c.gap0 ? i + (c.gap1 - c.gap0) : i; }            // moment i of those he still has -> its number
+static bool lost(const Core &c, long long i) { return i >= c.gap0 && i < c.gap1; }
 static long long dialled(const Core &c, int64_t u, size_t W) {
+    if (c.skip) { const long long i = c.first + std::min<long long>((long long)W - 1, (long long)u); return lost(c, i) ? -1 : i; }          // drawn as if he still had them all; a lost one is passed over
     const long long H = (long long)W - (c.gap1 - c.gap0);                                                       // H: how many he still has
     const long long last = std::min<long long>(500, (long long)W); const double v = (u + 0.5) / (double)W;
     if (v < c.dial) return over(c, c.first + std::min<long long>(H - 1, (long long)(v / c.dial * H)));
@@ -197,12 +199,19 @@ static long long dialled(const Core &c, int64_t u, size_t W) {
 }
 API void pb_dial(Core *c, double share) { c->dial = share; }
 API int pb_gap(Core *c, int64_t a, int64_t b) { if (c->dial < 1 || c->even != 4 || a < c->first || b < a || b > c->seq) return 1; c->gap0 = a; c->gap1 = b; return 0; }   // only for one who relives his whole life evenly
+API void pb_skip(Core *c, int on) { c->skip = on != 0; }                                                        // with a gap: he draws as if he still had all his moments, and a lost one is passed over, so the others are relived exactly as often as before
+API int pb_swap(Core *c, Core *d, int64_t a, int64_t b) {                                                       // two copies exchange their moments a to b (without b); all else stays with each
+    if (!c->life || !d->life || a < 0 || b < a || b > c->seq || b > d->seq || a < c->first || a < d->first || c->bodies.size() != d->bodies.size()) return 1;
+    for (int64_t i = a; i < b; i++) { if (c->pool[i].seq != i || d->pool[i].seq != i || c->pool[i].body != d->pool[i].body) return 2; std::swap(c->pool[i], d->pool[i]); const double x = c->note[i], y = d->note[i]; c->note[i] = y; d->note[i] = x; c->leaf(i, std::pow(y, c->alpha)); d->leaf(i, std::pow(x, d->alpha)); }
+    return 0;
+}
+API int pb_moment(Core *c, int64_t i, double *needs, double *needs2, int *a) { if (i < 0 || i >= c->seq || !c->life) return 0; const Entry &e = c->pool[i]; std::copy(e.needs.begin(), e.needs.end(), needs); std::copy(e.needs2.begin(), e.needs2.end(), needs2); a[0] = e.a; a[1] = e.term; return (int)e.needs.size(); }   // read-only: what he keeps of moment i
 API void pb_from(Core *c, int64_t first) { for (long long i = c->first; i < first; i++) c->leaf((size_t)i, 0.0); c->first = first; }
 API int pb_copy(Core *d, const Core *s, int memory) {                                                          // everything but the arrays of weights; without `memory` only for an exam, he cannot learn
     if (d->bodies.size() != s->bodies.size()) return 1;
     auto net = [](Net &a, const Net &b) { a.step = b.step; }; auto fac = [](Fac &a, const Fac &b) { a.step = b.step; };
     d->cap = s->cap; d->gstep = s->gstep; fac(d->model, s->model); net(d->value, s->value); d->win = s->win; d->h0 = s->h0; d->even = s->even; d->turn = s->turn; d->fresh = s->fresh; d->z = s->z; d->za = s->za; d->pb = s->pb;
-    d->life = s->life; d->alpha = s->alpha; d->beta = s->beta; d->eps = s->eps; d->err = s->err; d->dial = s->dial; d->gap0 = s->gap0; d->gap1 = s->gap1;
+    d->life = s->life; d->alpha = s->alpha; d->beta = s->beta; d->eps = s->eps; d->err = s->err; d->dial = s->dial; d->gap0 = s->gap0; d->gap1 = s->gap1; d->skip = s->skip;
     for (size_t i = 0; i < s->bodies.size(); i++) { Body &a = *d->bodies[i]; const Body &b = *s->bodies[i]; if (a.S != b.S || a.N != b.N || a.A != b.A || (a.model == &d->model) != (b.model == &s->model)) return 2;
         a.step = b.step; a.hstep = b.hstep; a.rel = b.rel; a.has = b.has; fac(a.act, b.act); net(a.blind, b.blind); fac(*a.model, *b.model); net(*a.value, *b.value); }
     if (memory) { d->pool = s->pool; d->freel = s->freel; d->recent = s->recent; d->head = s->head; d->heap = s->heap; d->seq = s->seq; d->relM = s->relM; d->relV = s->relV; d->where = s->where; d->picked = s->picked;
@@ -265,6 +274,7 @@ API void pb_learn3(Core *c, int n, const uint8_t *old, const double *u, const in
     Vec here; bool away = false;
     if (c->even == 3) { here.resize(W); double s = 0; for (size_t k = 0; k < W; k++) { const Entry &e = c->pool[c->whole(k)]; if (e.body == c->pb) s += e.pri; else away = true; here[k] = s; } }
     if (c->life) { const int lo = (int)c->first, now = (int)(c->seq - std::min<long long>(500, (long long)W)); double top = 0; for (int i = 0; i < n; i++) { if (!old[i]) { pick[i] = now + (int)rec[ir++]; continue; }
+            if (c->even == 4 && c->skip) { const long long m = lo + (long long)std::min(W - 1, (size_t)(u[io++] * W)); pick[i] = lost(*c, m) ? -1 : (int)m; continue; }
             if (c->even == 4) { const size_t H = W - (size_t)(c->gap1 - c->gap0); pick[i] = (int)over(*c, lo + (long long)std::min(H - 1, (size_t)(u[io++] * H))); continue; }
             double v = u[io++] * c->tree[1]; pick[i] = (int)c->find(v); const double q = c->tree[c->leaves + pick[i]]; c->weights[i] = std::pow((double)W * (q / c->tree[1]), -c->beta); top = std::max(top, c->weights[i]);
             if (c->even == 6) pick[i] = lo + (int)std::min(W - 1, (size_t)(v / q * W)); }                       // surprise shuffled: what is left of the dice picks any moment evenly; the weight stays
@@ -278,11 +288,11 @@ API void pb_learn3(Core *c, int n, const uint8_t *old, const double *u, const in
             pick[i] = c->whole(std::min(W - 1, (size_t)(std::upper_bound(here.begin(), here.end(), v * here[W - 1]) - here.begin()))); continue; }
         if (cum.empty()) { cum.resize(W); double s = 0; for (size_t k = 0; k < W; k++) cum[k] = s += c->pool[c->whole(k)].pri; }
         pick[i] = c->whole(std::min(W - 1, (size_t)(std::upper_bound(cum.begin(), cum.end(), u[io++] * cum[W - 1]) - cum.begin()))); }
-    c->picked.clear(); for (int i = 0; i < n; i++) c->picked.push_back((int)c->pool[pick[i]].seq);
+    c->picked.clear(); for (int i = 0; i < n; i++) if (pick[i] >= 0) c->picked.push_back((int)c->pool[pick[i]].seq);
     auto enc = [&](const Entry &e) -> Body & { Body &b = *c->bodies[e.body]; peek(*c, b, e.s.data(), e.prev, e.d.data(), e.h.data(), zt.data());
         if (c->fresh && e.seq + 1 < (long long)c->where.size()) { Entry &n = c->pool[c->where[e.seq + 1]]; if (n.seq == e.seq + 1 && n.body == e.body) n.h = zt; } for (int j = 0; j < b.N; j++) dn[j] = e.needs2[j] - e.needs[j]; peek(*c, b, e.s2.data(), e.a, dn.data(), zt.data(), z1.data()); return b; };
-    for (int i = 0; i < n; i++) { const Entry &e = c->pool[pick[i]]; c->relM[e.seq]++; Body &b = enc(e); const double err = model_learn(*c, b, zt.data(), e.a, z1.data(), dn.data(), c->weights[i]); if (c->life) { c->mark((size_t)e.seq, err); c->relW[e.seq] += c->weights[i]; } }
-    for (int i = 0; i < n; i++) { const Entry &e = c->pool[c->life ? (int)(c->dial < 0 ? c->first + uni[i] : dialled(*c, uni[i], W)) : c->whole((size_t)uni[i])]; c->relV[e.seq]++; Body &B = enc(e); const int N = B.N; td(*c, B, zt.data(), c->scale * (dot(e.needs.data(), e.needs.data(), N) - dot(e.needs2.data(), e.needs2.data(), N)), z1.data(), e.term); }
+    for (int i = 0; i < n; i++) { if (pick[i] < 0) continue; const Entry &e = c->pool[pick[i]]; c->relM[e.seq]++; Body &b = enc(e); const double err = model_learn(*c, b, zt.data(), e.a, z1.data(), dn.data(), c->weights[i]); if (c->life) { c->mark((size_t)e.seq, err); c->relW[e.seq] += c->weights[i]; } }
+    for (int i = 0; i < n; i++) { const int at = c->life ? (int)(c->dial < 0 ? c->first + uni[i] : dialled(*c, uni[i], W)) : c->whole((size_t)uni[i]); if (at < 0) continue; const Entry &e = c->pool[at]; c->relV[e.seq]++; Body &B = enc(e); const int N = B.N; td(*c, B, zt.data(), c->scale * (dot(e.needs.data(), e.needs.data(), N) - dot(e.needs2.data(), e.needs2.data(), N)), z1.data(), e.term); }
     Body &b = *c->bodies[c->pb]; const double k = c->slow, q = 1.0 - k; for (int i = 0; i < b.inpW.n; i++) b.slowW[i] = q * b.slowW[i] + k * b.inpW.p[i]; for (int i = 0; i < b.inpb.n; i++) b.slowb[i] = q * b.slowb[i] + k * b.inpb.p[i];
     for (int g = 0; g < 9; g++) for (int i = 0; i < c->g[g].n; i++) c->gs[g][i] = q * c->gs[g][i] + k * c->gp[g][i];
 }

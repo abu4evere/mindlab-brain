@@ -215,6 +215,47 @@ def memories(setting, seed, how, out, saved):
     write(p, info | {"seed": seed, "parts": s.parts, "seconds": round(time.time() - t0, 1)}, **s.arrays())
 
 
+def cause(seed, how, out, saved):
+    """The look "cause": school (rule M) and absence (rule L) in house B and in house C again, move for move as in "ends". At home rule K, and the memories of the time away are passed over, or exchanged with the copy who was in the other of the two houses."""
+    p, t0 = Path(out) / "both houses" / f"{seed}.npz", time.time()
+    if done(p):
+        return
+    s, info, b, n = Story(seed), {"setting": "both houses", "how": how, "relived": {}, "end": {}}, Bob(seed, "M", **how), 15000
+    s.stay(b, "house A", "old", n, "school M")
+    door = {}
+    for x in "BC":
+        d = door[x] = b.twin()
+        d.rule = "L"
+        s.stay(d, f"house {x}", "away", n, f"away L in {x}")
+        s.attach(d, "house A")
+    at_door = {x: relived(d) for x, d in door.items()}
+    for what in ("passed over", "exchanged"):
+        h = {x: d.twin() for x, d in door.items()}
+        for x in "BC":
+            h[x].rule = "K"
+            if what == "passed over":
+                h[x].forget_between(n, 2 * n, skip=True)
+        if what == "exchanged":
+            h["B"].swap_moments(h["C"], n, 2 * n)
+        for x in "BC":
+            name = f"away L in {x}, home K, {what}"
+            s.stay(h[x], "house A", "home", n, name)
+            r = relived(h[x], at_door[x])
+            info["relived"][name], info["end"][name] = shares(r, (n, 2 * n)) + [round(float(q.sum())) for q in r], h[x].fingerprint()
+    at, moves = 0, np.array(s.moves, np.uint8)
+    mine = {}
+    for name, _, k in s.parts:
+        mine[name], at = moves[at:at + k], at + k
+    for x, g in (("B", "house-house-house"), ("C", "house-like-house")):                      # school and absence must be the lives of "ends"
+        with np.load(Path(saved) / g / f"{seed}.npz") as f:
+            at = 0
+            for name, _, k in json.loads(str(f["info"]))["parts"]:
+                q = {"school M": "school M", "away L": f"away L in {x}"}.get(name)
+                assert q is None or np.array_equal(f["moves"][at:at + k], mine[q]), (seed, x, name, "is not the saved life")
+                at += k
+    write(p, info | {"seed": seed, "parts": s.parts, "seconds": round(time.time() - t0, 1)}, **s.arrays())
+
+
 def whole(setting, seed, name, rule, how, out):
     """One rule from the first to the last step: school, away, home; two exams (for the tuning, whose score does not use them). rule "stayed": E, and all of it in the old task, then all of it in the other; "random": random moves."""
     p, t0 = Path(out) / setting / name / f"{seed}.npz", time.time()
@@ -265,6 +306,7 @@ if __name__ == "__main__":
     # python lives.py dial 6 first last [settings]
     # python lives.py ends 6 first last [settings]
     # python lives.py memories 6 first last [settings]   after "ends", the same Bobs
+    # python lives.py cause 6 first last                 after "ends", the same Bobs
     # python lives.py tune 6 first last               the 9 tries of each rule, one rule for a whole life of the main setting; beside them a Bob who never left, and random moves
     what, n, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
     assert a >= 3000 and b <= 5223, "no new Bob before the plan is locked"
@@ -276,6 +318,8 @@ if __name__ == "__main__":
         work([(tree, (g, s, {"share": (1., 0.), "dial": True}, OUT / "ends", "KL", "M")) for g in (sys.argv[5:] or ("house-like-house", "house-house-house", "snake-house-snake")) for s in range(a, b + 1)], n)
     elif what == "memories":                           # the same Bobs as in "ends": at the door they lose the memories of the time away, of school, or both
         work([(memories, (g, s, {"share": (1., 0.), "dial": True}, OUT / "memories", OUT / "ends")) for s in range(a, b + 1) for g in (sys.argv[5:] or ("house-house-house", "house-like-house"))], n)
+    elif what == "cause":                              # the same Bobs: is it what the memories of the other house say, or the room they take?
+        work([(cause, (s, {"share": (1., 0.), "dial": True}, OUT / "cause", OUT / "ends")) for s in range(a, b + 1)], n)
     elif what == "tune":
         more = {"stayed": ("stayed", {}), "random": ("random", {})}
         work([(whole, ("snake-house-snake", s, k, r, how, OUT / "tune")) for s in range(a, b + 1) for k, (r, how) in (tries() | more).items()], n)
