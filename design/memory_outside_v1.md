@@ -39,3 +39,20 @@ Small net, small pictures, right answers given at every step, half of the names 
 - **SAM-kNN is closer than I had written** (Losing, Hammer & Wersing, the IJCAI 2017 short version, main text read): its long memory is cleaned against its short one by nearly our own rule, an old example goes when it lies near a new one and has another label. It is taken out for good, and it is no net but a nearest-neighbour sorter. So the rule "contradict" is theirs, not ours. What is left to look at here is only: a net that relives, and **passing over against throwing away**.
 - **Adaptive Memory Realignment** (2507.02310, partly read for me): when a class has drifted, every stored moment of that class is replaced by new ones. As far as read, nothing is kept aside, and no old rule comes back with the same pictures and other names.
 - **Continuous Evolution Pool** (2506.14790, search summary): for forecasts, one forecaster for each situation, taken back when the situation returns. That is the other road, the one of Bob's looks 22 to 28: a separate rule, not a sorted memory.
+
+## What came out (16:01)
+Output: `portable/studies/outside/show_out.txt`. The nets lived on Azure in the end (157 s); 182 of them had also lived on this PC, the same letter for letter. Main numbers counted a second time with separate code: the same. Right of 100 pictures never learned from:
+
+| | recent | all | delete | ask | told |
+|---|---|---|---|---|---|
+| **turned**, whole time after the first change | 91.2 | 88.1 | 90.2 | **91.1** | 92.0 |
+| turned, home again, first 100 steps | 66.6 | **82.8** | 64.5 | 74.7 | 75.8 |
+| turned, away, last 100 steps | 96.1 | 92.5 | 96.1 | 95.7 | 96.4 |
+| **looks**, whole time after the first change | **88.2** | 86.6 | 86.5 | 86.6 | 86.6 |
+| looks, home again, at the door | 54.6 | 96.7 | 96.4 | 96.6 | 96.7 |
+
+- **"It works outside of Bob": no, by the line written before.** In "turned" it does what was hoped (+2.9 [2.7, 3.1] over reliving everything, level with the last 200: -0.2 [-0.4, 0.0]). In "looks" it is 1.6 [1.2, 2.0] behind the last 200, and the line was 1. There no old memory is wrong, so choosing cannot help (told: 86.6 too); keeping home alive costs speed while away. What the last 200 pay for it: at the door of home they know 55, the others 97.
+- **"Do not throw away": yes.** Home again, first 100 steps: ask minus delete +10.2 [9.2, 11.0]. Kept and passed over beats deleted.
+- **Not expected:** who relives everything, the wrong ones too, is the quickest after every change (82.8 against 75.8 even for told), and the worst later. It holds both answers half ready. Sharp or ready: none of the six is both.
+- **How much is there to win by choosing at all?** Told is the most that passing over can give here: 0.9 above ask, 3.9 above all. The big loss is somewhere else, for everybody: the first 100 steps after a change (64 to 83, against 92 to 97 later).
+- **Guesses:** better than all (90%): right. Better than recent (55%): no. Better than delete over the whole time (40%): came, +0.9. Better than delete home again (60%): came. Looks, not worse than all (80%): right; better than recent (70%): **wrong**. "It works" (45%): no. "Do not throw away" (55%): yes.
