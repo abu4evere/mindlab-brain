@@ -34,3 +34,14 @@ As good as a net for each: 70% (endless memory). With the small memory swap1k be
 ## Next, on Azure: how much hangs on the numbers I chose? (`settings.py`, written before it ran)
 One number changed at a time (length of a day, moments asked, the share that speaks against a day, lessons), eight new nets (100 to 107), both worlds, beside swap and all+ as they were. It chooses nothing; it says how fragile the recipe is.
 *Guess:* over the whole time every setting stays above all+ in both worlds: 85%. Above swap too: 45%.
+
+## What the settings check said (16:35)
+`settings_out.txt`; nets 100 to 107, 152 lives; counted a second time with separate code: the same. (Started again once: the first start used too many cores at once; nothing of it was read.)
+
+| Whole time after the first change | catch, over all nine settings | as chosen | swap | all+ |
+|---|---|---|---|---|
+| turned | 93.3 to 94.1 | 93.8 | 93.6 | 88.1 |
+| many | 92.0 to 92.9 | 92.5 | 91.2 | 84.9 |
+
+- **It does not hang on my numbers:** every setting stays 5 points and more above all+ in both worlds (guess 85%: right). Above swap: in many always, in turned not always (93.3 with 25 lessons; guess 45%: did not come).
+- Back in a known world the numbers matter more: 82.5 to 90.3 in turned, 72.3 to 82.8 in many (all+ 79.5 and 73.6). Best with the last 20 moments asked, because the sign comes sooner; the price is more false signs (13 for 9 changes). Worst with the last 80, in many even below all+. **How quickly he notices is what counts.** My number stays as it was; it is not changed after looking.
