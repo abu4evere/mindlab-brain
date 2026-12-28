@@ -11,9 +11,9 @@ Last updated: 18 Dec 2026, 12:30
 5. **Later, near submission:** make a free Zenodo account (sign in with GitHub) and tell Claude.
 6. **Read the project overview draft** (`D:\mindlab\papers\project_overview\overview_draft.md`) and say what to change.
    It goes public only on the arXiv day, with your OK.
-7. **arXiv endorser needed** (tested 17 Dec: the CUNY email is NOT auto-endorsed for cs). When the paper is nearly
-   final, ask Dr. Pollard to point you to a CUNY CS professor who posts on arXiv; they use the code from arXiv's
-   "request endorsement" link. Your arXiv account is made (CUNY email).
+7. **arXiv endorser needed** (tested 17 Dec: the college email is NOT auto-endorsed for cs). When the paper is nearly
+   final, ask for a CS professor who posts on arXiv; they use the code from arXiv's
+   "request endorsement" link. Your arXiv account is made (college email).
 8. **Last step:** read the final paper and say OK before anything is sent anywhere.
 
 ## Running (nothing to do)
