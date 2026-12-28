@@ -72,3 +72,22 @@ Known beside it: the game itself pays its usual learners for health (0.1 for eve
 Beside it, told only: how they die, zombies beaten, what he does beside a zombie, drinks, hunger, thirst.
 
 **Guesses.** Steps at the end: now 170, far 174, pain 177, random 166. far clearly longer than now: 40%. pain clearly longer than now: 50%. far longer than pain on average: 45% (I told the creator my bet is on thinking further; written down in numbers I am less sure). Somebody reaches 200: 7%.
+
+## Result of look 67 (27 Dec, 22:06; `look67_out.txt`; 48 old Bobs of every kind, 30,000 steps each)
+| | main Bob | 120 thoughts | with pain | random moves |
+|---|---|---|---|---|
+| **steps for every death, last third** | 173 | **176** | 174 | 165 |
+| minus main Bob | | +3.0 [+0.3, +5.7] | +1.2 [-1.7, +4.2] | -7.8 [-10.5, -5.0] |
+
+**By the rules written before:**
+- **Thinking further helps: clear, but only just, and very little** (3 steps of 173, under 2%).
+- **Feeling the loss of health: not clearly longer.** That does not show it cannot help.
+- Which of the two helps more: not said, the difference is not clear (+1.9 [-0.8, +4.7]).
+- The sentence "he does not need pain" is allowed by the rule (far is clearly longer than the main Bob and not clearly shorter than pain). It means only this: here, pain gave nothing we could see.
+- **Neither solves Crafter.** Zombies are still behind 80% of late deaths with every kind of Bob (random moves 84%). Beside a zombie nobody walks away or hits clearly more than the main Bob does. So the few steps more do not visibly come from fighting or fleeing; where they come from is not known.
+- Told beside it: the one who thinks further is a little thirstier and hungrier and dies of it more often (3.9% against 2.7% of late deaths, clear). The one with pain is a little thirstier too, and dies of thirst or hunger more often (3.8%, clear).
+- 13 lines were compared three or four times each; a few of the small clear ones may be chance. The main line was named before.
+
+**Guesses:** now 170 (173), far 174 (176), pain 177 (174), random 166 (165). far clear 40%: yes. pain clear 50%: **no.** far longer than pain on average 45%: yes, not clear. Somebody reaches 200, 7%: no.
+
+**What it leaves open:** he expects the danger (see above) and does nothing about it, also when he thinks three moves ahead. Too few steps, or he never finds out what helps against a zombie. Old Bobs: a hint.
