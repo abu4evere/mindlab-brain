@@ -1,0 +1,15 @@
+old main Bob  deaths 4227, of thirst/hunger-long lives over 300 steps 1%, longest 436; mean life by thirds [168, 171, 170]
+              hunger/thirst/tired by 5,000 steps: [[33, 39, 17], [32, 39, 17], [33, 40, 17], [33, 41, 18], [33, 39, 17], [33, 40, 17]]  health [8.3, 8.2, 8.2, 8.2, 8.1, 8.2]
+              last 10,000 steps, moves in %: place_plant 9, noop 8, place_furnace 7, do 7, make_stone_pickaxe 7, make_iron_pickaxe 7
+main Bob      deaths 4214, of thirst/hunger-long lives over 300 steps 2%, longest 451; mean life by thirds [169, 173, 170]
+              hunger/thirst/tired by 5,000 steps: [[32, 40, 16], [33, 40, 17], [33, 40, 16], [33, 40, 15], [32, 39, 14], [33, 40, 14]]  health [8.2, 8.2, 8.2, 8.2, 8.2, 8.2]
+              last 10,000 steps, moves in %: move_up 8, place_furnace 8, make_iron_sword 7, make_iron_pickaxe 6, do 6, place_stone 6
+worm Bob      deaths 4163, of thirst/hunger-long lives over 300 steps 2%, longest 476; mean life by thirds [169, 173, 175]
+              hunger/thirst/tired by 5,000 steps: [[32, 38, 15], [33, 39, 16], [33, 40, 15], [34, 40, 16], [34, 39, 16], [33, 40, 15]]  health [8.2, 8.1, 8.2, 8.2, 8.2, 8.1]
+              last 10,000 steps, moves in %: move_left 9, make_stone_pickaxe 7, place_furnace 7, move_up 7, place_stone 6, move_right 6
+one Bob       deaths 4205, of thirst/hunger-long lives over 300 steps 1%, longest 436; mean life by thirds [170, 170, 172]
+              hunger/thirst/tired by 5,000 steps: [[32, 39, 14], [32, 39, 12], [32, 39, 13], [32, 39, 13], [33, 39, 13], [32, 38, 13]]  health [8.2, 8.2, 8.2, 8.2, 8.2, 8.2]
+              last 10,000 steps, moves in %: move_left 8, place_stone 7, make_stone_pickaxe 7, do 7, place_furnace 7, make_wood_pickaxe 6
+random        deaths 4356, of thirst/hunger-long lives over 300 steps 1%, longest 428; mean life by thirds [165, 164, 165]
+              hunger/thirst/tired by 5,000 steps: [[29, 36, 6], [30, 37, 6], [29, 37, 6], [30, 37, 6], [30, 37, 6], [30, 37, 6]]  health [8.2, 8.3, 8.2, 8.2, 8.2, 8.2]
+              last 10,000 steps, moves in %: place_stone 6, place_plant 6, make_stone_pickaxe 6, make_wood_sword 6, make_iron_pickaxe 6, move_up 6

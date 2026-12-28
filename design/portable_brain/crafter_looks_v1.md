@@ -26,3 +26,19 @@ old main Bob (until 26 Dec), main Bob, worm Bob, one Bob (look 63, "told"), rand
 - Crafter's score: random moves highest (60%), because it pays for doing many different things once.
 
 Prior work: the older entries in `exam_crafter/CX1/questions.md`; the game's paper and its published scores are named there. Nothing new is claimed.
+
+## Result of look 64 (27 Dec, 19:30; `look64_out.txt`, `why64_out.txt`, `deaths_out.txt`; 24 old Bobs of every kind, 30,000 steps each)
+| | worm Bob | one Bob | old main Bob | main Bob | random moves |
+|---|---|---|---|---|---|
+| **steps for every death, last third** | **176** | 173 | 171 | 170 | 166 |
+| minus random moves | +10 [+5, +15] | +7 [+4, +10] | +5 [+2, +9] | +4 [+1, +7] | |
+| hunger / thirst / tiredness, last third | 34 / 40 / 15 | 33 / 39 / 13 | 33 / 40 / 17 | 33 / 39 / 14 | 30 / 37 / 6 |
+| Crafter's score (he never sees it) | 1.38% | 1.36% | 1.26% | 1.32% | **1.53%** |
+
+- **By the rule written before: the worm Bob lives longest.** Clearly longer than the main Bob (+6 [+1, +11]), the old main Bob and random moves; **not clearly longer than the one Bob** (+3 [-2, +8]). The one Bob, too, is clearly longer than the main Bob (+3 [+0, +5], just so).
+- **All four live clearly longer than random moves, but only by 3 to 6%.** Nobody has learned to survive in Crafter. They are hungrier, thirstier and more tired than random moves. Part of that may come from living longer (needs grow with every step of a life); it was not taken apart.
+- Lives with a drink, for 1,000 steps: worm Bob 0.68, one Bob 0.61, random 0.52; the first is clearly more (+0.16 [+0.04, +0.29]), the second just so. Small signs, no more.
+- They sleep less often than random moves and do fewer different things, so the game's score is lower than random's.
+- **What kills in Crafter is not hunger.** 100 lives of random moves in the same worlds, looked at afterwards: 88 ended by a zombie (34 of them asleep), 10 by an arrow, 2 by thirst or hunger. A zombie takes health bit by bit when he is awake. Health is only one of his 150 numbers, and nothing tells him that losing it is bad until he is dead. That was for random moves; how the Bobs die was not counted.
+- Guesses: one Bob clearly longer than random moves (50%): yes. No clear winner among the four (70%): the worm Bob is clear against two of the three others. Less thirsty than random moves (80%): **wrong, thirstier.** Random moves best in the game's score (60%): right.
+- Not yet known: whether a longer life would teach them (steps for a life by thirds, worm Bob 169, 173, 175; main Bob 169, 173, 170).
