@@ -1,7 +1,7 @@
-# An animal that runs away (a sketch, 29 Dec 2026, about 12:30; nothing built, nothing decided)
+# An animal that runs away (a sketch, 29 Dec 2026, 12:15; nothing built, nothing decided)
 
 It answers the question at the end of `not_yet_v1.md`: which law of nature makes a thing go badly at first and well with practice?
-**The creator, 29 Dec, about 12:12:** "Hunting is a great example. A young predator may fail repeatedly, wasting energy and going hungry. But each attempt can teach it something about its prey's movements. Eventually, the same activity becomes much more rewarding. That's what I'd want in Bob's world: something difficult at first, but learnable, where repeated attempts gradually turn failure into success. The world doesn't need to reward practice directly. The reward comes from what practicing makes possible."
+**The creator, 29 Dec, about 12:13:** "Hunting is a great example. A young predator may fail repeatedly, wasting energy and going hungry. But each attempt can teach it something about its prey's movements. Eventually, the same activity becomes much more rewarding. That's what I'd want in Bob's world: something difficult at first, but learnable, where repeated attempts gradually turn failure into success. The world doesn't need to reward practice directly. The reward comes from what practicing makes possible."
 
 ## Why it fits better than the bicycle
 1. **No gift.** Nobody is paid for trying. A caught animal is a big meal, a lost one is nothing but hunger.

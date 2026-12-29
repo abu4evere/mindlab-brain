@@ -1,4 +1,4 @@
-# "Bad" or "not yet"? (a thought, 29 Dec 2026, about 12:10; nothing built, nothing decided)
+# "Bad" or "not yet"? (a thought, 29 Dec 2026, 12:06; nothing built, nothing decided)
 
 **The question I had put to the creator:** what makes you do something when you need nothing?
 **The creator, 29 Dec, about 12:05:** "Curiosity, bro. Sometimes we do something not because we lack anything, but because we want to see what happens next. Also i think there is one exception."
