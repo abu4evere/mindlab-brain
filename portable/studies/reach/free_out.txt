@@ -1,0 +1,129 @@
+16 lands. Freed bodies 325; full for the whole last third 324; steps after the turn until full for good, median 62. Goes on: 91 alive to the end
+last third; of 100 steps, but cells and coming back in 1,000 steps
+                            goes on    freed   silent     dice    never   before
+curiosity decides              4.04     6.28     0.00     0.00     0.00     3.37
+different cells              387.07   295.36   290.89   383.66    46.18   326.21
+in a small loop               28.61    40.49    41.08    26.47    91.26    32.45
+pushes in vain                 3.68     5.69     6.26     2.96    28.44     4.97
+eats good                      3.19     1.27     1.21     1.27     0.26     2.39
+takes                          0.36     0.34     0.26     0.53     0.02     0.38
+buries                         0.36     0.34     0.25     0.53     0.02     0.38
+digs                           0.26     0.26     0.20     0.37     0.01     0.29
+others within 3 cells          2.84    12.83    14.24    12.98    27.28    15.38
+goes straight on              24.16    26.43    27.71    25.05    33.80    24.17
+comes back to his place       -0.04     0.11    -0.03     0.06    -0.13      nan
+
+freed minus goes on, the same Bobs: 91 pairs in 16 lands
+  curiosity decides            +2.31 [+1.78, +2.83]*
+  different cells             -88.54 [-121.20, -52.96]*
+  in a small loop             +11.32 [+7.44, +15.53]*
+  pushes in vain               +1.34 [-0.76, +3.90]
+  eats good                    -1.88 [-2.20, -1.58]*
+  takes                        -0.08 [-0.16, -0.01]*
+  buries                       -0.08 [-0.17, -0.01]*
+  digs                         -0.05 [-0.11, +0.02]
+  others within 3 cells        +9.76 [+7.69, +11.71]*
+  goes straight on             +0.53 [-2.36, +3.28]
+  comes back to his place      +0.05 [-0.21, +0.31]
+
+silent minus goes on, the same Bobs: 91 pairs in 16 lands
+  curiosity decides            -4.07 [-4.40, -3.74]*
+  different cells             -93.67 [-137.64, -43.26]*
+  in a small loop             +11.78 [+6.87, +16.43]*
+  pushes in vain               +3.37 [+0.70, +6.56]*
+  eats good                    -1.84 [-2.12, -1.59]*
+  takes                        -0.11 [-0.21, -0.03]*
+  buries                       -0.11 [-0.21, -0.03]*
+  digs                         -0.09 [-0.16, -0.01]*
+  others within 3 cells       +12.35 [+9.39, +15.53]*
+  goes straight on             +3.73 [-0.48, +8.12]
+  comes back to his place      +0.18 [-0.33, +0.65]
+
+freed minus silent, the same Bobs: 322 pairs in 16 lands
+  curiosity decides            +6.30 [+6.02, +6.66]*
+  different cells              +3.99 [-17.23, +23.26]
+  in a small loop              -0.60 [-3.86, +2.54]
+  pushes in vain               -0.59 [-2.38, +0.87]
+  eats good                    +0.05 [-0.05, +0.16]
+  takes                        +0.08 [+0.04, +0.12]*
+  buries                       +0.09 [+0.04, +0.12]*
+  digs                         +0.07 [+0.04, +0.09]*
+  others within 3 cells        -1.33 [-3.78, +0.61]
+  goes straight on             -1.38 [-3.55, +0.79]
+  comes back to his place      +0.12 [-0.09, +0.35]
+
+freed minus dice, the same Bobs: 324 pairs in 16 lands
+  curiosity decides            +6.29 [+6.02, +6.64]*
+  different cells             -87.84 [-103.84, -70.34]*
+  in a small loop             +14.05 [+11.50, +16.41]*
+  pushes in vain               +2.67 [+1.77, +3.55]*
+  eats good                    +0.00 [-0.11, +0.11]
+  takes                        -0.19 [-0.25, -0.13]*
+  buries                       -0.19 [-0.25, -0.13]*
+  digs                         -0.11 [-0.15, -0.06]*
+  others within 3 cells        -0.23 [-1.90, +1.23]
+  goes straight on             +1.39 [-0.78, +3.44]
+  comes back to his place      +0.03 [-0.24, +0.32]
+
+freed minus never, the same Bobs: 129 pairs in 16 lands
+  curiosity decides            +6.42 [+6.02, +6.83]*
+  different cells            +255.05 [+202.38, +302.55]*
+  in a small loop             -51.22 [-58.18, -43.93]*
+  pushes in vain              -23.04 [-30.65, -15.49]*
+  eats good                    +0.96 [+0.68, +1.19]*
+  takes                        +0.32 [+0.25, +0.38]*
+  buries                       +0.32 [+0.25, +0.37]*
+  digs                         +0.26 [+0.21, +0.29]*
+  others within 3 cells       -13.56 [-20.08, -6.83]*
+  goes straight on             -7.95 [-18.00, +0.15]
+  comes back to his place      +0.15 [-0.13, +0.43]
+
+silent minus dice, the same Bobs: 323 pairs in 16 lands
+  curiosity decides            +0.00 [+0.00, +0.00]
+  different cells             -91.67 [-110.68, -73.10]*
+  in a small loop             +14.57 [+11.70, +17.48]*
+  pushes in vain               +3.26 [+2.20, +4.70]*
+  eats good                    -0.05 [-0.12, +0.04]
+  takes                        -0.28 [-0.34, -0.22]*
+  buries                       -0.28 [-0.35, -0.22]*
+  digs                         -0.17 [-0.22, -0.13]*
+  others within 3 cells        +1.18 [-1.23, +4.00]
+  goes straight on             +2.79 [-0.09, +5.65]
+  comes back to his place      -0.10 [-0.34, +0.16]
+
+silent minus never, the same Bobs: 128 pairs in 16 lands
+  curiosity decides            +0.00 [+0.00, +0.00]
+  different cells            +241.68 [+186.06, +287.31]*
+  in a small loop             -50.07 [-55.82, -43.74]*
+  pushes in vain              -23.43 [-31.39, -16.29]*
+  eats good                    +0.91 [+0.65, +1.15]*
+  takes                        +0.28 [+0.22, +0.33]*
+  buries                       +0.27 [+0.21, +0.32]*
+  digs                         +0.23 [+0.17, +0.28]*
+  others within 3 cells       -12.55 [-19.38, -5.81]*
+  goes straight on             -8.86 [-18.44, -0.21]*
+  comes back to his place      +0.02 [-0.25, +0.27]
+
+freed minus before, the same Bobs: 324 pairs in 16 lands
+  curiosity decides            +2.93 [+2.61, +3.29]*
+  different cells             -30.53 [-49.20, -11.98]*
+  in a small loop              +8.02 [+4.94, +10.71]*
+  pushes in vain               +0.71 [-0.50, +1.97]
+  eats good                    -1.12 [-1.24, -1.01]*
+  takes                        -0.04 [-0.09, +0.01]
+  buries                       -0.04 [-0.09, +0.01]
+  digs                         -0.03 [-0.07, +0.02]
+  others within 3 cells        -2.56 [-4.32, -0.88]*
+  goes straight on             +2.19 [+0.04, +4.03]*
+  comes back to his place       +nan [+nan, +nan]
+
+THE WORDS
+  readable: True
+  free, he does more: curiosity decides; his curiosity does it
+  free, he does less: different cells
+  free, he does more: in a small loop
+  free, he does less: eats good
+  free, he does less: takes
+  free, he does less: buries
+  free, he does more: others within 3 cells
+  he falls into empty loops: True

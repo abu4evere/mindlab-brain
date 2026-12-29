@@ -1,0 +1,108 @@
+{'goes on': 91, 'freed': 324, 'silent': 323, 'dice': 325, 'never': 129, 'before': 324}
+curiosity  goes on    4.04  freed    6.28  silent    0.00  dice    0.00  never    0.00  before    3.37
+cells      goes on  387.07  freed  295.36  silent  290.89  dice  383.66  never   46.18  before  326.21
+loop       goes on   28.61  freed   40.49  silent   41.08  dice   26.47  never   91.26  before   32.45
+vain       goes on    3.68  freed    5.69  silent    6.26  dice    2.96  never   28.44  before    4.97
+good       goes on    3.19  freed    1.27  silent    1.21  dice    1.27  never    0.26  before    2.39
+takes      goes on    0.36  freed    0.34  silent    0.26  dice    0.53  never    0.02  before    0.38
+buries     goes on    0.36  freed    0.34  silent    0.25  dice    0.53  never    0.02  before    0.38
+digs       goes on    0.26  freed    0.26  silent    0.20  dice    0.37  never    0.01  before    0.29
+others     goes on    2.84  freed   12.83  silent   14.24  dice   12.98  never   27.28  before   15.38
+straight   goes on   24.16  freed   26.43  silent   27.71  dice   25.05  never   33.80  before   24.17
+place      goes on   -0.04  freed    0.11  silent   -0.03  dice    0.06  never   -0.13  before     nan
+('freed', 'goes on') 91 pairs 16 lands
+   curiosity  +2.31 [+1.77, +2.82]*
+   cells      -88.54 [-120.87, -53.61]*
+   loop       +11.32 [+7.48, +15.80]*
+   vain       +1.34 [-0.74, +3.89]
+   good       -1.88 [-2.20, -1.57]*
+   takes      -0.08 [-0.16, -0.01]*
+   buries     -0.08 [-0.16, -0.01]*
+   digs       -0.05 [-0.12, +0.02]
+   others     +9.76 [+7.71, +11.73]*
+   straight   +0.53 [-2.45, +3.24]
+   place      +0.05 [-0.21, +0.31]
+('silent', 'goes on') 91 pairs 16 lands
+   curiosity  -4.07 [-4.41, -3.75]*
+   cells      -93.67 [-136.98, -43.74]*
+   loop       +11.78 [+6.90, +16.58]*
+   vain       +3.37 [+0.78, +6.43]*
+   good       -1.84 [-2.13, -1.58]*
+   takes      -0.11 [-0.21, -0.02]*
+   buries     -0.11 [-0.21, -0.03]*
+   digs       -0.09 [-0.16, -0.01]*
+   others     +12.35 [+9.35, +15.65]*
+   straight   +3.73 [-0.56, +8.33]
+   place      +0.18 [-0.32, +0.65]
+('freed', 'silent') 322 pairs 16 lands
+   curiosity  +6.30 [+6.03, +6.65]*
+   cells      +3.99 [-17.57, +23.02]
+   loop       -0.60 [-3.80, +2.53]
+   vain       -0.59 [-2.44, +0.89]
+   good       +0.05 [-0.05, +0.15]
+   takes      +0.08 [+0.04, +0.12]*
+   buries     +0.09 [+0.04, +0.13]*
+   digs       +0.07 [+0.04, +0.09]*
+   others     -1.33 [-3.78, +0.62]
+   straight   -1.38 [-3.52, +0.85]
+   place      +0.12 [-0.09, +0.35]
+('freed', 'dice') 324 pairs 16 lands
+   curiosity  +6.29 [+6.01, +6.66]*
+   cells      -87.84 [-103.43, -71.24]*
+   loop       +14.05 [+11.44, +16.40]*
+   vain       +2.67 [+1.75, +3.49]*
+   good       +0.00 [-0.10, +0.11]
+   takes      -0.19 [-0.25, -0.13]*
+   buries     -0.19 [-0.25, -0.14]*
+   digs       -0.11 [-0.15, -0.06]*
+   others     -0.23 [-1.83, +1.24]
+   straight   +1.39 [-0.71, +3.44]
+   place      +0.03 [-0.23, +0.32]
+('freed', 'never') 129 pairs 16 lands
+   curiosity  +6.42 [+6.01, +6.83]*
+   cells      +255.05 [+206.12, +302.54]*
+   loop       -51.22 [-58.14, -44.27]*
+   vain       -23.04 [-30.61, -15.47]*
+   good       +0.96 [+0.69, +1.19]*
+   takes      +0.32 [+0.25, +0.38]*
+   buries     +0.32 [+0.25, +0.37]*
+   digs       +0.26 [+0.21, +0.29]*
+   others     -13.56 [-19.82, -6.89]*
+   straight   -7.95 [-17.79, +0.35]
+   place      +0.15 [-0.14, +0.45]
+('silent', 'dice') 323 pairs 16 lands
+   curiosity  +0.00 [+0.00, +0.00]
+   cells      -91.67 [-110.34, -72.90]*
+   loop       +14.57 [+11.74, +17.53]*
+   vain       +3.26 [+2.20, +4.75]*
+   good       -0.05 [-0.12, +0.03]
+   takes      -0.28 [-0.34, -0.22]*
+   buries     -0.28 [-0.35, -0.22]*
+   digs       -0.17 [-0.22, -0.12]*
+   others     +1.18 [-1.22, +3.99]
+   straight   +2.79 [-0.14, +5.76]
+   place      -0.10 [-0.34, +0.14]
+('silent', 'never') 128 pairs 16 lands
+   curiosity  +0.00 [+0.00, +0.00]
+   cells      +241.68 [+187.02, +285.49]*
+   loop       -50.07 [-56.00, -43.81]*
+   vain       -23.43 [-30.92, -16.24]*
+   good       +0.91 [+0.65, +1.16]*
+   takes      +0.28 [+0.22, +0.33]*
+   buries     +0.27 [+0.21, +0.32]*
+   digs       +0.23 [+0.17, +0.28]*
+   others     -12.55 [-19.36, -5.62]*
+   straight   -8.86 [-19.00, -0.44]*
+   place      +0.02 [-0.24, +0.28]
+('freed', 'before') 324 pairs 16 lands
+   curiosity  +2.93 [+2.60, +3.27]*
+   cells      -30.53 [-49.12, -11.33]*
+   loop       +8.02 [+5.00, +10.76]*
+   vain       +0.71 [-0.49, +1.98]
+   good       -1.12 [-1.24, -1.01]*
+   takes      -0.04 [-0.09, +0.01]
+   buries     -0.04 [-0.09, +0.01]
+   digs       -0.03 [-0.07, +0.02]
+   others     -2.56 [-4.32, -0.89]*
+   straight   +2.19 [+0.03, +3.93]*
+   place      +nan [+nan, +nan]

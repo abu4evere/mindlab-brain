@@ -1,0 +1,21 @@
+freed: 325 Bobs; first, second, last 1,000 steps after the turn
+  in a small loop, of 100 steps                    41.290   39.867   40.544
+  curiosity decides, of 100                         5.051    6.311    6.295
+  eats good, of 100                                 0.739    0.487    1.270
+  how wrong his guess about the next moment is      0.005    0.004    0.005
+  the fourth move (pouch), of 100                  27.877   26.742   30.448
+  Bobs by their share of small loops at the end, tenths of the Bobs: [18, 24, 30, 35, 40, 44, 49, 56, 66] ; of steps in a loop, the last 12 steps on one cell 23, on two or fewer 29, on four or fewer 55 of 100
+silent: 325 Bobs; first, second, last 1,000 steps after the turn
+  in a small loop, of 100 steps                    41.137   40.838   41.288
+  curiosity decides, of 100                         0.000    0.000    0.000
+  eats good, of 100                                 0.702    0.504    1.207
+  how wrong his guess about the next moment is      0.005    0.004    0.005
+  the fourth move (pouch), of 100                  27.882   24.159   26.853
+  Bobs by their share of small loops at the end, tenths of the Bobs: [16, 24, 29, 34, 40, 46, 52, 59, 68] ; of steps in a loop, the last 12 steps on one cell 27, on two or fewer 31, on four or fewer 62 of 100
+dice: 325 Bobs; first, second, last 1,000 steps after the turn
+  in a small loop, of 100 steps                    26.343   26.473   26.495
+  curiosity decides, of 100                         0.000    0.000    0.000
+  eats good, of 100                                 0.696    0.481    1.268
+  how wrong his guess about the next moment is      0.000    0.000    0.000
+  the fourth move (pouch), of 100                  24.938   25.051   25.058
+  Bobs by their share of small loops at the end, tenths of the Bobs: [24, 25, 26, 26, 26, 27, 27, 28, 29] ; of steps in a loop, the last 12 steps on one cell 0, on two or fewer 1, on four or fewer 5 of 100
