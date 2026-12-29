@@ -18,6 +18,8 @@ By the rule written before (another length better than 200 by 0.5 or more in eit
 - If not, v8's "yes" for these eyes is taken back, wherever it stands.
 - Read beside it, no line: in a new world.
 
-**A check:** with 200 moments, the program used here must live the old life of recent+ to the last bit.
+**Lengths taken (13:32, before any life of the race was read):** named **20** (whole time, mean of both worlds 73.3; 10: 73.2, 5: 73.1, 50: 73.1), self **20** (51.55; 5: 51.52), blind **10** (44.41; 5: 44.40). Against 200 that is +0.5, +1.0 and +0.9.
+
+**A check:** with 200 moments, the program used here must live the old life of recent+ to the last bit. (13:23: it does, in both worlds.)
 
 **Guesses (13:22):** holds with named eyes 80%, self 75%, blind 40% (it was already not clear in one number there). In a new world the rival clearly better in both worlds, named: 85%.
