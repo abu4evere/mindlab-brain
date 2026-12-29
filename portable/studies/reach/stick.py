@@ -49,6 +49,10 @@ def run(seed, steps):
         q, z = ag._bundles[ag._attached_id], sees(ag, raw)
         return -100 * float(q.model.predict(z, q.adapter.act_emb[a], q.head)[1][0])
 
+    def ripe(land, b, a):                                                   # is there really good fruit where this move would take him?
+        p = (b.at[0] + int(DIR[(b.heading + a - 1) % 4][0]), b.at[1] + int(DIR[(b.heading + a - 1) % 4][1]))
+        return 0 <= p[0] < land.laws.size and 0 <= p[1] < land.laws.size and land.kind[p] == land.good and land.wait[p] <= 0
+
     def step(self, moves):
         asked = []
         for b, a in zip(self.bodies, moves):
@@ -73,7 +77,7 @@ def run(seed, steps):
                 m = meals.setdefault(b.k, [])
                 far = [i for i, (t, at) in enumerate(m) if b.t - t >= 50 and at != b.at]
                 same.append(float(np.abs(sees(ag, raw) - ag.h).max()))
-                stand.append([b.k, b.t, len(m), len(far), thinks(ag, raw, 3), int(a == 3), b.hunger, thinks(ag, last[b.k], 3) if b.k in last else None, weighs(ag, b.hunger)])
+                stand.append([b.k, b.t, len(m), len(far), thinks(ag, raw, 3), int(a == 3), b.hunger, thinks(ag, last[b.k], 3) if b.k in last else None, weighs(ag, b.hunger), int(any(ripe(self, b, m_) for m_ in range(3)))])
                 if a == 3:
                     what = "meal"
                     m.append((b.t, b.at))
@@ -119,6 +123,8 @@ def show(seeds):
             top = W[:, :3, 2].argmax(1)
             other = W[np.arange(len(W)), top]
             print(f"      in the currency he chooses by, dig against his best other move: this step {W[:, 3, 0].mean():+.2f} {other[:, 0].mean():+.2f}, the place after it {W[:, 3, 1].mean():+.2f} {other[:, 1].mean():+.2f}, all he sees ahead {W[:, 3, 2].mean():+.2f} {other[:, 2].mean():+.2f}; hunger {np.mean([x[6] for x in Q]):.2f}")
+            no = np.array([x[9] == 0 for x in Q])
+            print(f"      no good fruit on any of the three cells beside him: {no.sum()} moments; there he expects from his best other move in this step {other[no, 0].mean():+.2f}, from the dig {W[no, 3, 0].mean():+.2f}, digs {100 * np.mean([x[5] for x in Q if x[9] == 0]):.0f} of 100")
 
 
 if __name__ == "__main__":
