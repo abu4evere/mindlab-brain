@@ -1,5 +1,7 @@
 # How restless should a mind be? (written 29 Dec 2026, 05:47, before the first life; looks, no test)
 
+**Status: part 1 done and counted twice (29 Dec, 13:28), see the end. Part 2, many generations, is running.**
+
 **Why.** `earth_smell_v1.md` and `new_acl_v1.md` end at the same place: Bob learns from what happens to him, but the first time hardly ever comes. Asked how a mind gets its first lesson if nobody gives it, the creator answered: through the consequences of its own actions; "Knowledge can start empty. The ability to learn cannot." My addition: it also has to stumble, to do now and then something that makes no sense yet. Nobody should write when; children could be a little more or less restless than their parent, and life and death decide. The creator, 29 Dec, about 05:42: "Yes i like it".
 
 **This is a copy.** The growing land keeps its laws, the main Bob is not changed.
@@ -46,3 +48,23 @@ If the calm win, moves without a reason are not how a mind finds its first lesso
 
 ## Prior work
 Nothing here is claimed as new. Learning agents that move by dice now and then: the oldest way of exploring there is (textbook, from memory). Learning rules evolved in simulated bees, which gave different levels of trying: Niv, Joel, Meilijson & Ruppin 2002 [search summary]. Animals: persistence and trying different movements go with finding new ways to food (`acl/docs/research/first_lesson_2026-12-29.md`).
+
+## Part 1, what came out (29 Dec, 13:28)
+24 lands, 1,152 first ones, the limit of bodies never reached. `portable/studies/growing/restless_life_out.txt`; counted a second time with code written before any result (`restless_second.py`): the same numbers, the same words.
+
+| Stumbles of 100 moves | 0 | 2 | 6 | 18 | 18 against 0 |
+|---|---|---|---|---|---|
+| had a first lesson, of 100 Bobs | 35 | 36 | 42 | **54** | +19 [+8, +30] **clear** |
+| his age at it, steps | 1,413 | 1,294 | 1,293 | 1,017 | -396 [-722, -91] clear |
+| of 100 chances after the lesson, digs by his own choice | 11.6 | 11.8 | 12.8 | 16.1 | +4.5 [-1.0, +10.5] |
+| meals from the ground in a life | 0.9 | 0.9 | 1.2 | 1.7 | +0.8 [+0.3, +1.2] clear |
+| steps lived | 2,050 | 2,139 | 2,202 | 2,145 | +95 [-363, +544] |
+| had a child, of 100 | 9.7 | 8.0 | 8.3 | 6.3 | -3.5 [-9.7, +2.1] |
+
+- **"Stumbling brings the first lesson": yes,** with 18 stumbles of 100 moves. With 2 and 6 nothing is clear.
+- **"He uses it": no, open.** After his first lesson he digs a little more often by his own choice, but it is not clear.
+- **"It pays": no. "It costs him": no.** Nothing is clear in steps lived or in children. That surprised me: nearly one move in five thrown by dice, and he does not live clearly shorter. A loss or gain of about a fifth could hide here.
+
+**In plain words:** stumbling opens the door, sooner and for more of them. Hardly anybody walks through it. The first lesson was never the only thing missing: one good meal from the ground does not make digging a habit. (A meal must be found again at the right moment, with an empty pouch, on the right cell; he has about eleven such chances in a life.)
+
+**Guesses:** brings the first lesson at 18: 65% (yes), at 2: 5% (no). Uses it 15% (no). Pays 8% (no). Costs him at 18 / 6 / 2: 75, 30, 6% (no, no, no: wrong on the first).
