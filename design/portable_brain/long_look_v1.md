@@ -1,6 +1,6 @@
 # The long look: a people of Bobs over many generations (v1, 28 Dec 2026)
 
-**Status: written before its first Bob. A look is a hint, no test. The 64 lands are done and counted twice (29 Dec, 11:38), the newborns too (12:58), see the end. The late ones in Snake and Button World are running.**
+**Status: written before its first Bob. A look is a hint, no test. The 64 lands are done and counted twice (29 Dec, 11:38), the newborns too (12:58), see the end. The late ones in Snake and Button World too (13:21). All done.**
 The creator, 28 Dec, about 14:03: "i want you to fully lock in with putting our brain in world and grow it through generational evolution just like we discussed yesterday bro".
 It is the step that `growing_brains_v1.md` names for the answer look 71 gave ("cells or memory pay"). Look 71 also said: only just, and not through more children. So this look can well end in a no.
 
@@ -126,3 +126,25 @@ Had a child, of 100: late 11, 10, 11; first parent 11, 13, 14; dice 4, 3, 3. Lat
 **Guesses:** late newborns live longer than the first parent, clear (20, 20, 45%): no at all three. "Grew because it paid" (10, 3, under 1%): no.
 
 **What comes after** was written before: no more generations of the same, and Bob is not changed to get another answer. The world has to ask more of him, out of its own dynamics, and that is talked over with the creator first. (The land with animals, `hunting_sketch_v1.md`, is one such thought: there somebody who thinks ahead catches twice as much.)
+
+## What came out, third part: worlds they never lived in (29 Dec, 13:21)
+672 newborns, alone, in worlds without a price; `portable/studies/growing/elsewhere_out.txt`, counted a second time with code written before reading (`elsewhere_second.py`): the same numbers, the same words. One life was lived on both PCs: the same to the last digit.
+
+| | late | dice | first parent | late minus dice | late minus first |
+|---|---|---|---|---|---|
+| **Snake, apples a life:** price 0 | 7.2 | 4.8 | 5.9 | +2.4 [+0.3, +4.5] **clearly better** | +1.3 [-0.7, +3.3] |
+| price 0.05 | 6.2 | 3.6 | | +2.6 [+0.8, +4.5] **clearly better** | +0.3 [-1.8, +2.5] |
+| price 0.2 | 3.7 | 4.1 | | -0.4 [-1.8, +1.1] | -2.2 [-3.6, -0.8] **clearly worse** |
+| **Button World, hunger (less is better):** price 0 | 11.1 | 12.3 | 11.2 | -1.2 [-2.8, +0.3] | -0.1 [-1.3, +1.2] |
+| price 0.05 | 11.0 | 12.1 | | -1.1 [-3.1, +0.9] | -0.1 [-1.3, +1.0] |
+| price 0.2 | 10.3 | 12.4 | | -2.1 [-4.0, -0.3] **clearly better** | -0.9 [-2.1, +0.6] |
+
+**By the words written before, at all three prices: "built better, not only for their own land".** They live longer than dice in the land, are clearly better than dice in one of the two other worlds and clearly worse in none. My guess for this was 6%: far off.
+
+**What it means and what not**
+- **"Better" is against luck, not against the first parent.** Against him nothing is clearly better anywhere, and at the high price they are clearly worse in Snake (that I had guessed, 60%): there the land made brains small, and the small brain is dear elsewhere.
+- **It answers the worry about lazy shortcuts.** What the land kept in 90 generations is not a trick for that land. It is a brain that is good for learning, and that shows in worlds no ancestor ever saw.
+- Put together with the newborns: the land works like a guard, not like a teacher. It keeps general good brains from falling apart.
+- Two worlds, both of which helped us choose the first parent once. So it says "not only for its own land", not "for any world".
+
+**Guesses:** late clearly better than dice in Snake 12% at price 0 (yes), 6% at 0.2 (no); Button World clearly better 10% at 0 (no), 8% at 0.2 (yes); clearly worse nowhere (I had given 5 to 25%); worse than the first parent in Snake at 0.2, 60% (yes).

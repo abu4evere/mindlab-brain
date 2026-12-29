@@ -1,0 +1,16 @@
+Snake after school, apples a life: first parent 5.89
+  price 0: late 7.18, dice 4.78 | against dice +2.40 [+0.29, +4.49] clearly better | against first +1.29 [-0.78, +3.35]
+  price 0.05: late 6.19, dice 3.62 | against dice +2.57 [+0.85, +4.41] clearly better | against first +0.31 [-1.87, +2.57]
+  price 0.2: late 3.72, dice 4.09 | against dice -0.37 [-1.81, +1.02] | against first -2.17 [-3.64, -0.87] clearly worse
+Snake after school, steps a life: first parent 243.47
+  price 0: late 260.71, dice 209.05 | against dice +51.66 [+5.41, +96.96] clearly better | against first +17.24 [-28.57, +63.03]
+  price 0.05: late 230.44, dice 182.38 | against dice +48.06 [+6.20, +89.05] clearly better | against first -13.03 [-58.88, +35.72]
+  price 0.2: late 196.68, dice 202.99 | against dice -6.31 [-41.06, +30.44] | against first -46.79 [-77.13, -16.06] clearly worse
+Button World, hunger: first parent 11.18
+  price 0: late 11.11, dice 12.27 | against dice -1.16 [-2.78, +0.31] | against first -0.07 [-1.36, +1.22]
+  price 0.05: late 11.04, dice 12.11 | against dice -1.07 [-3.06, +0.90] | against first -0.14 [-1.32, +1.02]
+  price 0.2: late 10.31, dice 12.43 | against dice -2.11 [-3.99, -0.25] clearly better | against first -0.87 [-2.08, +0.54]
+Snake again, apples a life: first parent 3.31
+  price 0: late 4.15, dice 2.26 | against dice +1.89 [+0.90, +2.90] clearly better | against first +0.84 [-0.22, +1.96]
+  price 0.05: late 3.50, dice 2.27 | against dice +1.23 [+0.12, +2.50] clearly better | against first +0.19 [-1.05, +1.53]
+  price 0.2: late 2.68, dice 2.48 | against dice +0.20 [-0.72, +1.16] | against first -0.63 [-1.74, +0.53]

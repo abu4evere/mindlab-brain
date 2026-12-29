@@ -20,9 +20,10 @@ SEEN (12:39): with these numbers the animals are gone within 400 steps even wher
   8 lands, 12,000 steps, comes 1/50, lands 24 to 31. GUESSES: nose_short catches at least 1.5 times what nose_runner catches 65%; at least 10 in 1,000 steps 55%; more children than eaters beside them 65%.
   SEEN (13:11, prey_nose_out.txt): all three wrong. By the nose alone, with this simple guess, skill is worth almost nothing: 7.5 caught against 5.8, no more than eaters step on by accident, and no more children than eaters (0.67 and 0.66).
   Is it the nose, or my guess? The guess finds the cell in 4 of 10. "track" (13:11) has the same nose, but remembers: it carries along how likely the animal is in every cell and moves that by the law of its flight. It is about the best anybody could do with this nose.
-  Tried in single chases (13:13): with one animal about it finds the cell in 86 of 100 (the simple guess 74), with two 40, with four 25: all animals smell the same, so two are one blur. In this land bodies have half a smell of their own already.
-  "owned" (13:14) has the same nose and memory in a land where animals smell by that same law: it follows the one that smells strongest. GUESSES: owned_short at least 10 in 1,000 steps 70%, more children than eaters beside it 70%.
+  Tried in single chases (13:12): with one animal about it finds the cell in 86 of 100 (the simple guess 74), with two 40, with four 25: all animals smell the same, so two are one blur. In this land bodies have half a smell of their own already.
+  "owned" (13:12) has the same nose and memory in a land where animals smell by that same law: it follows the one that smells strongest. GUESSES: owned_short at least 10 in 1,000 steps 70%, more children than eaters beside it 70%.
   The same 8 lands: track_short (3 steps ahead), eater+track_short, owned_short, eater+owned_short. GUESSES: track_short catches at least 10 in 1,000 steps 60%; more children than eaters beside it 65%.
+  SEEN (13:20, prey_track_out.txt): track_short 13.1 caught, owned_short 13.0; beside eaters 0.79 children against 0.25, and 0.71 against 0.64. All guesses right. A nose that remembers can hunt; a smell of its own for each animal is not needed.
 GUESSES (before any run): animals live on in all lands beside eaters 75%, runners 65%, knowers 40%. Eaters' people live on in all lands 85%. In half and half land knowers have more children than eaters 75%, runners more than eaters 45%."""
 import ctypes
 import os

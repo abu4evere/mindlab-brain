@@ -87,4 +87,21 @@ My three guesses for this were right.
 
 It also shows why runners catch so little: two thirds of the animals they meet run out of the land.
 
-**So the land is ready, and it waits for the creator's clear yes.** What a Bob would be asked there: does he, after many failures, become better at catching than he was as a newborn, and than his twin who never met an animal? Plan, words and guesses come before the first Bob.
+**Until here the hunters saw the animal. A Bob only smells it.** So, before saying the land is ready:
+
+## Can one hunt by nose alone? (13:09 to 13:20, the same 8 lands, 24 to 31; `prey_nose_out.txt`, `prey_track_out.txt`)
+Two nostrils, as Bob has. All of these know how the animal runs; "straight" does not.
+| | caught in 1,000 steps | children a life beside eaters (eaters) |
+|---|---|---|
+| straight at the smell | 5.8 | 0.50 (0.76) |
+| guesses the place anew at every step, 3 steps ahead | 7.5 | 0.67 (0.66) |
+| **remembers: carries along where it can be, 3 steps ahead** | **13.1** | **0.79 (0.25)** |
+| the same, and every animal smells a little different | 13.0 | 0.71 (0.64) |
+| (for comparison, other lands: *sees* the animal, 3 steps ahead) | 14.5 | 0.80 (0.45) |
+
+- **By smell without memory, skill is worth almost nothing.** All three of my guesses for that were wrong, and I had already told the creator that the land was ready. It was not known.
+- **With memory it is nearly as good as seeing.** So the land is fair: somebody with Bob's nose, a memory and three steps of thinking can hunt, catching more than twice as much as one who runs straight.
+- A smell of its own for each animal changes nothing (13.0 against 13.1). It is not needed and is left out.
+- So hunting here asks for four things at once: knowing the animal, remembering where it was, foreseeing, and going where it will be. **Bob has a memory, but whether his can do this nobody knows.** It is hard for him. My guess that he becomes clearly better at it within one life: 20%.
+
+**So the land may be shown to a Bob now, if the creator says yes.** What he would be asked: does he, after many failures, become better at catching than he was as a newborn, and than his twin who never met an animal? Plan, words and guesses come before the first Bob.
