@@ -32,3 +32,26 @@ Signs of a change: self 27 and 17, blind 32 and 50 (true: 5 and 9). So the sign 
 ## Guesses (19:06)
 Holds with self: 45% (weakest: many, back, against all+). Holds with blind: 5%. As good as swap with self: 80%, with blind: 55%.
 What I expect to learn: the gain gets smaller as the eyes get worse, and nearly nothing is left with blind ones.
+
+## What came out (20:22)
+`portable/studies/outside/eyes_out.txt`; 16 schools and 64 lives on Azure; all numbers counted a second time with separate code: the same. Good eyes: self 60.1 to 62.7 of 100, blind 51.8 to 54.9.
+
+| Right of 100 photos never learned from | recent+ | all+ | **catch** | swap |
+|---|---|---|---|---|
+| **self**, turned, whole time after the first change | 53.4 | 51.7 | **53.9** | 54.2 |
+| self, turned, back in a known world, steps 10 to 100 | 36.7 | 45.6 | **46.6** | 41.7 |
+| self, many, whole time | 50.2 | 47.3 | **50.6** | 51.3 |
+| self, many, back | 29.9 | 39.0 | **40.2** | 37.5 |
+| **blind**, turned, whole time | 44.8 | 44.1 | **45.7** | 46.1 |
+| blind, turned, back | 32.3 | 39.9 | **40.3** | 36.6 |
+| blind, many, whole time | 41.6 | 39.7 | **42.1** | 42.9 |
+| blind, many, back | 26.0 | 33.7 | **34.5** | 31.3 |
+
+- **"It holds" with self: no, by the line.** Against all+ it is clearly better in all four (+2.2, +1.0, +3.3, +1.2). Against recent+ it is far ahead when a known world comes back (+9.8, +10.3), but over the whole time not clearly (+0.4 [-0.1, 1.0], +0.4 [-0.3, 1.0]).
+- **"It holds" with blind: no** (against all+ back in turned +0.3 [-0.2, 0.8]; against recent+ over the whole time not clear either).
+- **"As good as a whole net for each situation": no, for both.** Back in a known world catch is clearly ahead (+2.7 to +4.9), but over the whole time in many clearly a little behind (-0.6 [-1.1, -0.2] and -0.8 [-1.5, -0.2]).
+- **Signs of a change:** self 28 for 5 true ones and 31 for 9, blind 42 and 53. With eyes schooled with names it was far fewer.
+- **What is left of it:** no single way is good at both. recent+ is good while nothing changes and bad when an old world returns; all+ the other way round; catch is at or near the front in both, with one net. But the gain over all+ on return went from +4.2 and +3.4 (schooled eyes) to +1.0 and +1.2 (self) and +0.3 and +0.8 (blind).
+- **Guesses:** holds with self 45%: did not. With blind 5%: did not. As good as swap, self 80% and blind 55%: did not, both. That the gain shrinks with worse eyes: came.
+
+**So, said plainly: the recipe needs eyes that see what belongs together.** Where they do not, it cries wolf. Any paper has to say this.

@@ -1,0 +1,54 @@
+EYES=self (schools: 61.2, 62.7, 60.1, 60.6, 61.6, 60.4, 61.1, 62.6)
+turned: right of 100 pictures never learned from, 8 nets
+                                        recent+     all+    catch     swap
+whole time after the first change          53.4     51.7     53.9     54.2
+back in a known world, 10-100 steps        36.7     45.6     46.6     41.7
+back in a known world, 10-30 steps         34.3     41.7     40.4     37.5
+in a new world, 10-100 steps               33.4     32.9     33.1     33.0
+last 100 steps of every stay               58.7     55.7     57.8     59.3
+  catch minus all+         +2.2 [+1.6, +2.8]    +1.0 [+0.4, +1.5]   (whole time; back in a known world)
+  catch minus recent+      +0.4 [-0.1, +1.0]    +9.8 [+8.3, +11.3]   (whole time; back in a known world)
+  catch minus swap         -0.3 [-1.1, +0.4]    +4.9 [+2.8, +6.8]   (whole time; back in a known world)
+  catch: noticed 28.1 times (5 changes), nets kept 1.0
+  swap: noticed 28.1 times (5 changes), nets kept 27.0
+
+many: right of 100 pictures never learned from, 8 nets
+                                        recent+     all+    catch     swap
+whole time after the first change          50.2     47.3     50.6     51.3
+back in a known world, 10-100 steps        29.9     39.0     40.2     37.5
+back in a known world, 10-30 steps         27.5     34.5     32.9     31.4
+in a new world, 10-100 steps               29.9     31.1     31.9     31.1
+last 100 steps of every stay               57.6     52.6     56.4     57.9
+  catch minus all+         +3.3 [+2.7, +4.0]    +1.2 [+0.7, +1.7]   (whole time; back in a known world)
+  catch minus recent+      +0.4 [-0.3, +1.0]   +10.3 [+8.9, +11.5]   (whole time; back in a known world)
+  catch minus swap         -0.6 [-1.1, -0.2]    +2.7 [+1.3, +4.0]   (whole time; back in a known world)
+  catch: noticed 30.9 times (9 changes), nets kept 1.0
+  swap: noticed 30.9 times (9 changes), nets kept 29.0
+
+EYES=blind (schools: 51.8, 54.9, 54.5, 54.5, 54.8, 53.4, 53.7, 54.9)
+
+turned: right of 100 pictures never learned from, 8 nets
+                                        recent+     all+    catch     swap
+whole time after the first change          44.8     44.1     45.7     46.1
+back in a known world, 10-100 steps        32.3     39.9     40.3     36.6
+back in a known world, 10-30 steps         30.6     37.5     36.4     34.4
+in a new world, 10-100 steps               29.1     29.0     28.9     28.4
+last 100 steps of every stay               49.6     47.4     49.0     50.7
+  catch minus all+         +1.5 [+1.0, +2.0]    +0.3 [-0.2, +0.8]   (whole time; back in a known world)
+  catch minus recent+      +0.9 [-0.1, +1.9]    +7.9 [+6.6, +9.6]   (whole time; back in a known world)
+  catch minus swap         -0.4 [-1.1, +0.4]    +3.7 [+2.7, +4.7]   (whole time; back in a known world)
+  catch: noticed 41.5 times (5 changes), nets kept 1.0
+  swap: noticed 41.5 times (5 changes), nets kept 41.6
+
+many: right of 100 pictures never learned from, 8 nets
+                                        recent+     all+    catch     swap
+whole time after the first change          41.6     39.7     42.1     42.9
+back in a known world, 10-100 steps        26.0     33.7     34.5     31.3
+back in a known world, 10-30 steps         24.2     30.8     29.8     28.2
+in a new world, 10-100 steps               26.2     27.5     27.8     27.2
+last 100 steps of every stay               48.3     44.1     47.0     49.0
+  catch minus all+         +2.4 [+1.8, +3.1]    +0.8 [+0.2, +1.4]   (whole time; back in a known world)
+  catch minus recent+      +0.5 [-0.6, +1.3]    +8.5 [+8.0, +9.0]   (whole time; back in a known world)
+  catch minus swap         -0.8 [-1.5, -0.2]    +3.2 [+2.2, +4.0]   (whole time; back in a known world)
+  catch: noticed 52.9 times (9 changes), nets kept 1.0
+  swap: noticed 52.9 times (9 changes), nets kept 53.0
