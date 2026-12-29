@@ -1,0 +1,29 @@
+
+all moments: named right of 100, before it was learned
+                     long      all    plain    throw   recent      sam      nse  last name  most frequent
+from the first      80.18    77.76    77.96    79.91    80.56    77.94    74.96      40.45          45.33
+whole               80.36    77.97    78.18    80.12    80.82    78.05    75.14      40.50          45.52
+new                 77.08    75.84    76.02    78.16    78.35    75.43    75.39      43.13          48.69
+known again         81.87    78.95    79.17    81.02    81.96    79.25    75.03      39.29          44.07
+  long minus all    whole  +2.39 nets [+2.28, +2.47] stretches [+1.56, +3.38] CLEAR   new  +1.24 nets [+1.11, +1.36] stretches [+0.58, +1.75] CLEAR   known again  +2.92 nets [+2.82, +3.01] stretches [+1.80, +4.33] CLEAR
+  long minus plain  whole  +2.18 nets [+2.11, +2.24] stretches [+1.37, +3.15] CLEAR   new  +1.06 nets [+1.01, +1.11] stretches [+0.31, +1.64] CLEAR   known again  +2.70 nets [+2.59, +2.78] stretches [+1.60, +4.06] CLEAR
+  long minus throw  whole  +0.24 nets [+0.05, +0.37] stretches [-0.39, +0.90] -   new  -1.08 nets [-1.29, -0.87] stretches [-1.64, -0.51] CLEARLY WORSE   known again  +0.84 nets [+0.63, +0.99] stretches [+0.15, +1.61] CLEAR
+  long minus recent whole  -0.47 nets [-0.55, -0.38] stretches [-1.06, +0.23] -   new  -1.28 nets [-1.40, -1.17] stretches [-2.04, -0.52] CLEARLY WORSE   known again  -0.10 nets [-0.20, +0.01] stretches [-0.80, +1.00] -
+  long minus sam    whole  +2.31 nets [+2.25, +2.36] stretches [+1.29, +3.52] CLEAR   new  +1.65 nets [+1.59, +1.70] stretches [-0.35, +3.25] -   known again  +2.61 nets [+2.54, +2.68] stretches [+1.38, +4.75] CLEAR
+  long minus nse    whole  +5.21 nets [+5.10, +5.31] stretches [+2.11, +9.88] CLEAR   new  +1.69 nets [+1.57, +1.82] stretches [-0.06, +3.16] -   known again  +6.83 nets [+6.69, +6.96] stretches [+2.43, +14.64] CLEAR
+
+without the moments in rows of 20 or more: named right of 100, before it was learned
+                     long      all    plain    throw   recent      sam      nse  last name  most frequent
+from the first      77.73    75.12    75.30    77.36    78.07    75.02    71.74      32.49          39.50
+whole               77.87    75.28    75.47    77.53    78.30    75.06    71.85      32.31          39.55
+new                 73.13    71.71    71.90    74.18    74.42    70.89    70.91      32.59          41.16
+known again         79.92    76.83    77.02    78.98    79.99    76.87    72.26      32.20          38.86
+  long minus all    whole  +2.59 nets [+2.46, +2.68] stretches [+1.79, +3.84] CLEAR   new  +1.42 nets [+1.26, +1.56] stretches [+0.85, +2.34] CLEAR   known again  +3.10 nets [+2.98, +3.20] stretches [+2.00, +4.62] CLEAR
+  long minus plain  whole  +2.39 nets [+2.32, +2.46] stretches [+1.59, +3.59] CLEAR   new  +1.23 nets [+1.17, +1.27] stretches [+0.48, +2.24] CLEAR   known again  +2.90 nets [+2.79, +3.00] stretches [+1.83, +4.35] CLEAR
+  long minus throw  whole  +0.34 nets [+0.12, +0.48] stretches [-0.33, +1.31] -   new  -1.05 nets [-1.30, -0.80] stretches [-1.83, -0.46] CLEARLY WORSE   known again  +0.94 nets [+0.69, +1.11] stretches [+0.26, +2.09] CLEAR
+  long minus recent whole  -0.43 nets [-0.52, -0.34] stretches [-1.11, +0.58] -   new  -1.29 nets [-1.42, -1.16] stretches [-2.31, -0.44] CLEARLY WORSE   known again  -0.06 nets [-0.18, +0.04] stretches [-0.83, +1.29] -
+  long minus sam    whole  +2.81 nets [+2.74, +2.86] stretches [+1.60, +4.45] CLEAR   new  +2.24 nets [+2.18, +2.30] stretches [-0.09, +3.71] -   known again  +3.05 nets [+2.97, +3.13] stretches [+1.68, +5.33] CLEAR
+  long minus nse    whole  +6.02 nets [+5.88, +6.14] stretches [+2.35, +12.46] CLEAR   new  +2.22 nets [+2.07, +2.36] stretches [+0.24, +3.62] CLEAR   known again  +7.67 nets [+7.49, +7.82] stretches [+2.78, +16.74] CLEAR
+
+signs: [31, 30, 20, 17, 26, 22, 20, 28]  passed over, of 100 days, on the average: [58.7, 58.8, 59.1, 59.1, 59.0, 59.5, 58.8, 58.8]
+moments of the signs, first net: [920, 3740, 3880, 4020, 4040, 4260, 4300, 4720, 4820, 5620, 5660, 7720, 15120, 18540, 19260, 19340, 21680, 23020, 26600, 40960, 52380, 53320, 61080, 68480, 72240, 72720, 72920, 73100, 73160, 74340, 76620]

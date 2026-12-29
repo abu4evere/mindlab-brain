@@ -1,0 +1,54 @@
+
+ALL MOMENTS
+long    from the first 80.18  whole 80.36  new 77.08  known again 81.87
+all     from the first 77.76  whole 77.97  new 75.84  known again 78.95
+plain   from the first 77.96  whole 78.18  new 76.02  known again 79.17
+throw   from the first 79.91  whole 80.12  new 78.16  known again 81.02
+recent  from the first 80.56  whole 80.82  new 78.35  known again 81.96
+sam     from the first 77.94  whole 78.05  new 75.43  known again 79.25
+nse     from the first 74.96  whole 75.14  new 75.39  known again 75.03
+  long - all    whole        +2.39  nets +2.28 +2.47  stretches (39) +1.56 +3.38  clearly better
+  long - all    new          +1.24  nets +1.10 +1.36  stretches (13) +0.59 +1.76  clearly better
+  long - all    known again  +2.92  nets +2.81 +3.01  stretches (27) +1.81 +4.34  clearly better
+  long - plain  whole        +2.18  nets +2.11 +2.24  stretches (39) +1.36 +3.17  clearly better
+  long - plain  new          +1.06  nets +1.01 +1.11  stretches (13) +0.32 +1.65  clearly better
+  long - plain  known again  +2.70  nets +2.59 +2.78  stretches (27) +1.61 +4.07  clearly better
+  long - throw  whole        +0.24  nets +0.05 +0.37  stretches (39) -0.40 +0.93  open
+  long - throw  new          -1.08  nets -1.29 -0.87  stretches (13) -1.64 -0.51  clearly worse
+  long - throw  known again  +0.84  nets +0.63 +1.00  stretches (27) +0.16 +1.65  clearly better
+  long - recent whole        -0.47  nets -0.55 -0.38  stretches (39) -1.08 +0.21  open
+  long - recent new          -1.28  nets -1.41 -1.16  stretches (13) -2.05 -0.50  clearly worse
+  long - recent known again  -0.10  nets -0.20 +0.01  stretches (27) -0.81 +1.06  open
+  long - sam    whole        +2.31  nets +2.25 +2.36  stretches (39) +1.23 +3.46  clearly better
+  long - sam    new          +1.65  nets +1.59 +1.70  stretches (13) -0.31 +3.26  open
+  long - sam    known again  +2.61  nets +2.54 +2.68  stretches (27) +1.35 +4.87  clearly better
+  long - nse    whole        +5.21  nets +5.10 +5.31  stretches (39) +2.08 +9.70  clearly better
+  long - nse    new          +1.69  nets +1.57 +1.82  stretches (13) +0.01 +3.20  clearly better
+  long - nse    known again  +6.83  nets +6.68 +6.96  stretches (27) +2.44 +14.77  clearly better
+
+WITHOUT LONG ROWS
+long    from the first 77.73  whole 77.87  new 73.13  known again 79.92
+all     from the first 75.12  whole 75.28  new 71.71  known again 76.83
+plain   from the first 75.3  whole 75.47  new 71.9  known again 77.02
+throw   from the first 77.36  whole 77.53  new 74.18  known again 78.98
+recent  from the first 78.07  whole 78.3  new 74.42  known again 79.99
+sam     from the first 75.02  whole 75.06  new 70.89  known again 76.87
+nse     from the first 71.74  whole 71.85  new 70.91  known again 72.26
+  long - all    whole        +2.59  nets +2.46 +2.68  stretches (37) +1.79 +3.79  clearly better
+  long - all    new          +1.42  nets +1.26 +1.57  stretches (11) +0.84 +2.32  clearly better
+  long - all    known again  +3.10  nets +2.97 +3.20  stretches (26) +2.01 +4.62  clearly better
+  long - plain  whole        +2.39  nets +2.32 +2.45  stretches (37) +1.59 +3.56  clearly better
+  long - plain  new          +1.23  nets +1.17 +1.27  stretches (11) +0.50 +2.23  clearly better
+  long - plain  known again  +2.90  nets +2.79 +3.00  stretches (26) +1.83 +4.38  clearly better
+  long - throw  whole        +0.34  nets +0.12 +0.49  stretches (37) -0.34 +1.33  open
+  long - throw  new          -1.05  nets -1.31 -0.80  stretches (11) -1.82 -0.45  clearly worse
+  long - throw  known again  +0.94  nets +0.69 +1.11  stretches (26) +0.23 +2.10  clearly better
+  long - recent whole        -0.43  nets -0.52 -0.34  stretches (37) -1.12 +0.63  open
+  long - recent new          -1.29  nets -1.42 -1.17  stretches (11) -2.28 -0.42  clearly worse
+  long - recent known again  -0.06  nets -0.18 +0.05  stretches (26) -0.83 +1.30  open
+  long - sam    whole        +2.81  nets +2.74 +2.86  stretches (37) +1.57 +4.49  clearly better
+  long - sam    new          +2.24  nets +2.18 +2.30  stretches (11) -0.03 +3.74  open
+  long - sam    known again  +3.05  nets +2.97 +3.13  stretches (26) +1.66 +5.34  clearly better
+  long - nse    whole        +6.02  nets +5.88 +6.13  stretches (37) +2.32 +12.66  clearly better
+  long - nse    new          +2.22  nets +2.07 +2.36  stretches (11) +0.31 +3.63  clearly better
+  long - nse    known again  +7.67  nets +7.49 +7.82  stretches (26) +2.65 +16.73  clearly better
