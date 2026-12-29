@@ -1,0 +1,198 @@
+"""The growing land with animals that run away, a copy with walkers written by us, no Bob (design/portable_brain/hunting_sketch_v1.md): do the animals live on beside hunters, can people who only eat fruit live there too, and does skill pay?
+  python prey.py 4 4 12000        workers, lands, steps
+THE ANIMAL. It eats the ripe fruits that are bad for people, and their seeds fall where it goes. Full enough it has a young one. It dies of hunger or age. A body within 2 cells frightens it: it steps to the free cell farthest from him,
+  but it knows only where he was one step ago (prey_arena.cpp: only that makes hunting a skill). Not frightened it goes to a ripe fruit beside it, else stands or, one step in four, wanders. Whoever steps onto it has caught it and eats.
+Walkers: eater (never goes for an animal; if he steps onto one by chance he eats it), runner (an animal within 6 cells: straight at it), knower (the same, but knows the law and thinks 6 steps ahead). A child is what its parent was.
+THE AIM (hunting_sketch_v1.md, before this was written): the animals live on beside hunters, and so do people who only eat fruit. Here for `steps` steps, in every land; at the end once for 48,000.
+CHOSEN BY US, the first try (12:38, before any run): 20 animals to begin with, hunger 1/300 a step, a fruit gives .35, a young one at 2 gets 1, 3,000 to 6,000 steps of life, a caught animal is a meal of 1.0 (a fruit .35).
+SEEN (12:39): with these numbers the animals are gone within 400 steps even where nobody hunts: people step on them by accident (they react late), and who hunts kills them all. Finding fruit from farther, needing less, having young sooner only delays it.
+  Tried next (12:39): the land has an edge, and now and then an animal walks in from outside (`comes`), as the wind brings seeds. Beside eaters they live on; hunters catch every one that comes, whether they are skilled or not: in a closed land nobody escapes in the end.
+  So (12:43) the edge is open both ways: a frightened animal may run out over it. And it has a habit: of ways equally good it takes the one most to its right. In the arena running straight then catches 9 of 100, knowing the law 50.
+  SEEN (12:42, one land each, four rates from 1/200 to 1/25): people who only eat fruit live on; knowers catch about twice as many as runners under every rate. So the same once more with 8 lands (0 to 7, as in people.py) and 12,000 steps, nose=3 cost=1/600, comes 1/25 and 1/50.
+  GUESSES for that (12:43): knowers catch at least 1.5 times what runners catch 85%; beside eaters knowers have more children than runners do beside eaters 60%; eaters' people live on in 8 of 8 80%.
+GUESSES (before any run): animals live on in all lands beside eaters 75%, runners 65%, knowers 40%. Eaters' people live on in all lands 85%. In half and half land knowers have more children than eaters 75%, runners more than eaters 45%."""
+import ctypes
+import os
+import subprocess
+import sys
+import time
+
+os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+from concurrent.futures import ProcessPoolExecutor  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[2]), str(HERE.parent / "growing")]
+from portable.worlds import growing  # noqa: E402
+from portable.worlds.growing import Ground, More, Mortal  # noqa: E402
+from portable.worlds.seeds import STEPS  # noqa: E402
+from walkers import nose  # noqa: E402
+
+LIB = Path(os.environ.get("TEMP", "/tmp")) / ("prey_arena.dll" if sys.platform == "win32" else "prey_arena.so")
+SEE, NEAR, BEASTS = 2, 6, dict(first=20, cost=1 / 300, fruit=.35, birth=2.0, gift=1.0, old=(3000, 6000), meal=1.0, nose=1, comes=0.)
+
+
+def build():
+    gxx = "D:/msys64/ucrt64/bin/g++.exe" if sys.platform == "win32" else "g++"
+    env = dict(os.environ, PATH=str(Path(gxx).parent) + os.pathsep + os.environ.get("PATH", ""))
+    subprocess.run([gxx, "-O3", "-march=native", "-shared", *(["-static"] if sys.platform == "win32" else ["-fPIC"]), "-o", str(LIB), str(HERE / "prey_arena.cpp")], check=True, env=env)
+
+
+class Beast:
+    __slots__ = ("at", "fat", "dies", "belly", "dir")
+
+    def __init__(self, at, fat, dies):
+        self.at, self.fat, self.dies, self.belly, self.dir = at, fat, dies, [], 0
+
+
+class Wild(Ground):
+    def __init__(self, seed, bodies, laws):
+        self.beasts, self.wild, self.was, self.caught, self.gone = [], np.random.default_rng([seed, 31]), {}, 0, dict(hunger=0, age=0, out=0)
+        super().__init__(seed, bodies, laws)
+        for _ in range(BEASTS["first"]):
+            self.beasts.append(Beast(self.anywhere(self.wild), 1.0, int(self.wild.integers(1, BEASTS["old"][1]))))
+
+    def _new(self, parent, fat):
+        real, growing.Mortal = growing.Mortal, Hunter
+        try:
+            return super()._new(parent, fat)
+        finally:
+            growing.Mortal = real
+
+    def step(self, moves):
+        self.was = {b.k: b.at for b in self.bodies}                         # what an animal knows of the bodies when it moves: where they were before this step
+        return super().step(moves)
+
+    def _pass(self):
+        super()._pass()
+        L, g, n = self.laws, self.wild, self.laws.size
+        bodies, now = [self.was.get(b.k, b.at) for b in self.bodies], {b.at for b in self.bodies}
+        young, left = [], []
+        if g.random() < BEASTS["comes"]:                                    # the land has an edge, and outside there are animals too: now and then one walks in
+            k, side = int(g.integers(n)), int(g.integers(4))
+            at = ((0, k), (k, n - 1), (n - 1, k), (k, 0))[side]
+            if at not in now:
+                young.append(Beast(at, BEASTS["gift"], self.t + int(g.integers(*BEASTS["old"]))))
+        for x in self.beasts:
+            x.fat -= BEASTS["cost"]
+            if x.fat <= 0 or self.t >= x.dies:
+                self.gone["hunger" if x.fat <= 0 else "age"] += 1
+                continue
+            r, c = x.at
+            free = [(r + i, c + j) for i, j in STEPS if 0 <= r + i < n and 0 <= c + j < n and (r + i, c + j) not in now]
+            near = min(bodies, key=lambda b: abs(b[0] - r) + abs(b[1] - c), default=None)
+            if near is not None and abs(near[0] - r) + abs(near[1] - c) <= SEE:
+                best = (abs(r - near[0]) + abs(c - near[1]), 0, None)        # farther from him; of ways as good the one most to its right; over the edge it is out of the land
+                for k in range(4):
+                    to = (r + STEPS[k][0], c + STEPS[k][1])
+                    if to not in now:
+                        best = max(best, (abs(to[0] - near[0]) + abs(to[1] - near[1]), 4 - (k - x.dir - 1) % 4, k))
+                if best[2] is not None:
+                    x.dir, x.at = best[2], (r + STEPS[best[2]][0], c + STEPS[best[2]][1])
+                    if not (0 <= x.at[0] < n and 0 <= x.at[1] < n):
+                        self.gone["out"] += 1
+                        continue
+            else:
+                w = BEASTS["nose"]                                          # from how far away (steps to walk) it finds a ripe fruit
+                R, C = slice(max(0, r - w), r + w + 1), slice(max(0, c - w), c + w + 1)
+                ripe = np.argwhere((self.kind[R, C] == 1 - self.good) & (self.wait[R, C] <= 0)) + (R.start, C.start)
+                k = int(g.integers(16))
+                was = x.at
+                d = np.abs(ripe - x.at).sum(1) if len(ripe) else np.ones(1) * 99
+                if d.min() <= w and free:
+                    to = ripe[int(d.argmin())]
+                    x.at = min(free, key=lambda p: abs(p[0] - to[0]) + abs(p[1] - to[1]) + 1e-3 * g.random())
+                elif k < 4 and (to := (r + STEPS[k][0], c + STEPS[k][1])) in free:
+                    x.at = to
+                if x.at != was:
+                    x.dir = STEPS.index((x.at[0] - r, x.at[1] - c))
+            if self.kind[x.at] == 1 - self.good and self.wait[x.at] <= 0:
+                self.wait[x.at] = L.ripen
+                x.fat += BEASTS["fruit"]
+                x.belly.append(self.t + int(g.integers(*L.belly)))
+            for due in [d for d in x.belly if d <= self.t]:
+                x.belly.remove(due)
+                self.seed_falls(x.at, 1 - self.good)
+            if x.fat >= BEASTS["birth"]:
+                x.fat -= BEASTS["gift"]
+                young.append(Beast(x.at, BEASTS["gift"], self.t + int(g.integers(*BEASTS["old"]))))
+            left.append(x)
+        self.beasts = left + young
+
+
+class Hunter(Mortal):
+    prey = 0
+
+    def _move(self, a):
+        super()._move(a)
+        for x in self.land.beasts:
+            if x.at == self.at and not self.ended:
+                self.land.beasts.remove(x)
+                self.land.caught += 1
+                self.prey += 1
+                self.fat += (1 - self.land.laws.waste) * max(0.0, BEASTS["meal"] - self.hunger)
+                self.hunger = max(0.0, self.hunger - BEASTS["meal"])
+                break
+
+
+def walk(b, dice, kind, lib):
+    land = b.land
+    if kind != "eater" and land.beasts and not b.stopped:
+        r, c = b.at
+        x = min(land.beasts, key=lambda q: abs(q.at[0] - r) + abs(q.at[1] - c))
+        if abs(x.at[0] - r) + abs(x.at[1] - c) <= NEAR:
+            if kind == "knower":
+                return lib.next_move(*x.at, x.dir, r, c, b.heading, SEE, 6, int(dice.integers(1 << 62)))
+            far = []
+            for a in range(3):
+                i, j = STEPS[(b.heading + a - 1) % 4]
+                far.append(abs(x.at[0] - r - i) + abs(x.at[1] - c - j) + .01 * dice.random())
+            return int(np.argmin(far))
+    return nose(b, dice)
+
+
+def live(job):
+    seed, who, steps, change = job
+    BEASTS.update(change)
+    lib = ctypes.CDLL(str(LIB))
+    lib.next_move.argtypes = [ctypes.c_int] * 8 + [ctypes.c_uint64]
+    Mortal._obs = lambda self: None                                          # walkers feel nothing; saves time
+    land, dice = Wild(seed, 12, More()), np.random.default_rng([seed, 9])
+    kinds = who.split("+")
+    kind = {b.k: kinds[b.k % len(kinds)] for b in land.bodies}
+    people, beasts, done = [], [], {k: [0, 0, 0] for k in kinds}             # lives, children, animals caught
+    for t in range(steps):
+        if land.bodies:
+            land.step([walk(b, dice, kind[b.k], lib) for b in land.bodies])
+        for b in land.born:
+            kind[b.k] = kind[b.parent.k]
+        for b in land.dead:
+            for i, v in enumerate((1, b.children, b.prey)):
+                done[kind[b.k]][i] += v
+        if not land.bodies:
+            break
+        if (t + 1) % (steps // 6) == 0:
+            people.append([sum(kind[b.k] == k for b in land.bodies) for k in kinds])
+            beasts.append(len(land.beasts))
+    pad = 6 - len(people)
+    return dict(people=people + [[0] * len(kinds)] * pad, beasts=beasts + [0] * pad, done=done, caught=1000 * land.caught / max(1, land.t), full=land.full, good=100 * (land.kind == land.good).mean(), bad=100 * (land.kind == 1 - land.good).mean(), gone=land.gone)
+
+
+if __name__ == "__main__":
+    if not LIB.exists() or LIB.stat().st_mtime < (HERE / "prey_arena.cpp").stat().st_mtime:
+        build()
+    t, workers, lands, steps = time.time(), int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+    change = {k: eval(v) for k, v in (x.split("=") for x in sys.argv[5:])}    # other numbers for the animals, as nose=3 cost=1/600
+    arms = sys.argv[4].split(",") if len(sys.argv) > 4 else ["eater", "runner", "knower", "eater+runner", "eater+knower"]
+    print(f"{lands} lands, {steps} steps, 12 first ones; six counts on the way, means over lands   " + str({**BEASTS, **change}))
+    with ProcessPoolExecutor(workers) as ex:
+        R = iter(ex.map(live, [(s, who, steps, change) for who in arms for s in range(lands)]))
+        for who in arms:
+            X = [next(R) for _ in range(lands)]
+            P, B, ks = np.array([x["people"] for x in X]), np.array([x["beasts"] for x in X]), who.split("+")
+            print(f"{who:14s} animals " + " ".join(f"{v:4.0f}" for v in B.mean(0)) + f"  alive in {(B[:, -1] > 0).sum()} of {lands}   people " + "   ".join(f"{k} " + " ".join(f"{v:3.0f}" for v in P[:, :, i].mean(0)) for i, k in enumerate(ks))
+                  + f"  live on in {(P[:, -1].sum(1) > 0).sum()}   caught in 1,000 steps {np.mean([x['caught'] for x in X]):.1f}   children a life " + " ".join(f"{k} {np.sum([x['done'][k][1] for x in X]) / max(1, np.sum([x['done'][k][0] for x in X])):.2f}" for k in ks)
+                  + f"   good plants {np.mean([x['good'] for x in X]):.0f} bad {np.mean([x['bad'] for x in X]):.0f} of 100 cells   limit {sum(x['full'] for x in X)}", flush=True)
+    print(f"{time.time() - t:.0f} s")
