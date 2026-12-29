@@ -70,6 +70,6 @@ Weakest: at the sign itself there are only four questions for each answer, and i
 - So a better judge alone cannot pass a line that asks for both worlds. It would need a better sign too. My guess: 62 in the mean (it was 61.9), at least 5 better in both worlds 70% (no: 12.7 and 3.0).
 - **The place is left here,** as said. What is known: keeping costs nothing in a new world *if* one knows what still holds; the recipe does not know it early enough; five ways of guessing did not mend it.
 
-## A gap in our own comparison, found through the insects (13:09, before it runs)
+## A gap in our own comparison, found through the insects (13:08, before it runs)
 On the insects the simplest rival was the strongest: relive only the last moments. There its length was chosen in its favour (1,000). In our own photo worlds (v5 to v8) it always had 200, and **we never tried another length.** "Clearly better than recent+" stands on that. So: recent with 200, 500, 1,000 and 2,000 moments, the same extra lessons at long's signs, practice eyes 900, dice 920 to 923, named, both worlds. If another length is better than 200 over the whole time by 0.5 or more in either world, the race of v8 is owed a second one with the best length, and until then the sentence is marked as open.
 Guesses: 200 stays best or within 0.5 over the whole time in both worlds 60%; long ahead of the best length over the whole time in both worlds 80%, back in a known world 97%.
