@@ -37,3 +37,30 @@ New lives: eyes 0 to 7 as before, but new dice for the order of the photos, the 
 | the longer catching-up helps | 30% | 55% | 45% |
 
 Weakest: blind, many, back in a known world, against all+.
+
+## What came out (29 Dec, 00:15)
+`portable/studies/outside/catchup_out.txt`; 288 lives on Azure, no faults; all numbers counted a second time with separate code: the same.
+
+| Right of 100; whole time, back in a known world | **long** | swap long | mind | swap | all+ | recent+ |
+|---|---|---|---|---|---|---|
+| named, turned | **75.9, 70.8** | 76.0, 70.8 | 76.2, 70.5 | 75.8, 67.5 | 72.7, 67.0 | 74.2, 58.7 |
+| named, many | **75.2, 63.8** | 75.2, 63.9 | 75.4, 63.5 | 75.1, 62.3 | 70.1, 60.6 | 73.7, 52.0 |
+| self, turned | **55.4, 49.3** | 55.6, 49.8 | 55.6, 46.0 | 54.6, 41.5 | 52.3, 46.5 | 52.8, 37.1 |
+| self, many | **52.6, 42.1** | 52.9, 42.4 | 52.5, 38.7 | 52.2, 36.5 | 48.0, 39.3 | 50.1, 30.1 |
+| blind, turned | **47.0, 42.3** | 47.1, 42.4 | 47.5, 40.0 | 46.8, 36.5 | 45.0, 40.7 | 44.8, 32.6 |
+| blind, many | **43.4, 36.5** | 43.4, 36.7 | 44.2, 34.7 | 43.7, 30.6 | 40.6, 34.9 | 42.5, 27.6 |
+
+| | named | self | blind |
+|---|---|---|---|
+| "It holds" (all+ and recent+ beaten in all four) | **yes** | **yes** | no |
+| "As good as a whole net for each situation" | **yes** | no, by a hair | **yes** |
+| "The longer catching-up helps" | no | **yes** | **yes** |
+
+- **New: it holds with eyes that were never told a name.** That was "no" in v6 and v7. Against all+ back in a known world: +2.8 [+1.7, +3.8] and +2.8 [+0.5, +4.5].
+- **Blind:** seven of the eight numbers are clear. The one that is not: many, whole time, against recent+ (+0.9 [-0.3, +2.1]). Not the one I had named as weakest.
+- **Self, against swap long, the strongest rival:** in many, whole time, worse by 0.3 [-0.74, -0.01]. By the line that is "clearly worse", so the word is no. In the second count, with other dice for the interval, its edge lies at 0.00. In 4 of the 8 lives the two are the same life.
+- **Whole nets kept aside add next to nothing** once there are the extra lessons: swap long and long are within 0.5 of each other everywhere. Without the lessons (swap) they are 1.5 to 7.8 behind at a return.
+- **With good (named) eyes the longer catching-up buys nothing** (back +0.3, not clear) and costs a little over the whole time in turned (-0.3 [-0.5, -0.1]).
+- **Right after coming back (steps 10 to 30)** all+ is still ahead in many with all three kinds of eyes, by 1 to 5.
+- **Guesses:** holds 75 / 60 / 35%: yes, yes, no. As good 75 / 65 / 60%: yes, no, yes. Helps 30 / 55 / 45%: no, yes, yes.
+- **What it is not:** the 300 lessons are a number of ours, picked on one practice net. The worlds are ours. Eight pairs of eyes, the same ones as in v5 to v7, with new dice for everything else.
