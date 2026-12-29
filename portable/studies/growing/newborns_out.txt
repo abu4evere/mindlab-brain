@@ -1,0 +1,15 @@
+
+price 0: 96 new lands
+  steps lived late 2437.25, first 2312.81, dice 1631.46 | late - first +124.44 [-46.11, +297.62] | late - dice +805.78 [+643.57, +972.83] clear
+  had a child late 11.26, first 10.74, dice 3.97 | late - first +0.52 [-2.02, +2.99] | late - dice +7.29 [+5.47, +9.11] clear
+  children    late 0.16, first 0.17, dice 0.05 | late - first -0.01 [-0.06, +0.03] | late - dice +0.11 [+0.08, +0.14] clear
+
+price 0.05: 96 new lands
+  steps lived late 2221.21, first 2410.70, dice 1609.73 | late - first -189.49 [-390.49, +17.63] | late - dice +611.48 [+460.89, +755.09] clear
+  had a child late 9.64, first 12.89, dice 3.32 | late - first -3.26 [-5.99, -0.52] clear | late - dice +6.32 [+4.62, +8.07] clear
+  children    late 0.14, first 0.21, dice 0.05 | late - first -0.06 [-0.11, -0.01] clear | late - dice +0.09 [+0.06, +0.13] clear
+
+price 0.2: 96 new lands
+  steps lived late 2623.62, first 2435.52, dice 1398.37 | late - first +188.10 [-48.29, +410.16] | late - dice +1225.25 [+1043.15, +1402.57] clear
+  had a child late 11.26, first 13.54, dice 2.73 | late - first -2.28 [-5.34, +0.78] | late - dice +8.53 [+6.12, +11.07] clear
+  children    late 0.16, first 0.21, dice 0.04 | late - first -0.05 [-0.11, +0.00] | late - dice +0.12 [+0.08, +0.16] clear

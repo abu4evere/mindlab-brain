@@ -74,6 +74,17 @@ My three guesses for this were right.
 
 **The long check (12:53, 8 new lands, 48,000 steps, an animal every 50 steps; `prey_long_out.txt`).** Eaters alone live on in 8 of 8, knowers alone in 8 of 8. In shared lands the eaters are gone in 8 of 8, already at the first count (8,000 steps). Knowers catch twice what eaters step on by accident (15 and 7 in 1,000 steps). Beside knowers there was an animal at the end in 4 of 8 lands, and one at a time on the average. All four guesses right, the last one just so.
 
-**What I do not like yet:** the plants the animals eat are nearly gone at the end (less than 1 of 100 cells; the good ones 18). So the animals live on what walks in, not on the land. Whether that is the animals' doing or happens without them too is to be looked at.
+**The animals' plants die out, but not through the animals** (12:57, 24,000 steps, eaters only): without any animal the bad plants are gone too (0 of 100 cells in 3 of 3 lands). People eat the good fruit and drop its seeds, and in the end the good plants take the whole land. So the animals live on what walks in. That is the growing land as it is; its laws are not mine to change.
 
-**Before any Bob, still to be seen:** what a hunter gets who thinks only three steps ahead, as Bob does (running); and the creator's clear yes.
+## Is three steps enough for Bob? (12:55, 8 new lands, 12,000 steps, `prey_short_out.txt`)
+| | caught in 1,000 steps | animals frightened out of the land |
+|---|---|---|
+| runs straight at it | 6.8 | 1,358 |
+| knows how it runs, thinks **3** steps ahead | **14.5** | 629 |
+| knows how it runs, thinks 6 steps ahead | 16.5 | 426 |
+
+**Yes, nearly.** In one single chase three steps were hardly better than running. In the land there are always more chases, and he who thinks three steps ahead frightens fewer out. In shared lands he has 0.80 children a life, the eaters 0.45. So my warning above does not hold for the land: if a Bob fails here, it is not because he looks too short a way. Guesses: 1.3 to 2 times what runners catch: no, 2.1 times. Less than the one with six: yes. More children than eaters: yes.
+
+It also shows why runners catch so little: two thirds of the animals they meet run out of the land.
+
+**So the land is ready, and it waits for the creator's clear yes.** What a Bob would be asked there: does he, after many failures, become better at catching than he was as a newborn, and than his twin who never met an animal? Plan, words and guesses come before the first Bob.

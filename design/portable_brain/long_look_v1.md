@@ -1,6 +1,6 @@
 # The long look: a people of Bobs over many generations (v1, 28 Dec 2026)
 
-**Status: written before its first Bob. A look is a hint, no test. The 64 lands are done and counted twice (29 Dec, 11:38), see the end; the newborns, the second half of the answer, are running.**
+**Status: written before its first Bob. A look is a hint, no test. The 64 lands are done and counted twice (29 Dec, 11:38), the newborns too (12:58), see the end. The late ones in Snake and Button World are running.**
 The creator, 28 Dec, about 14:03: "i want you to fully lock in with putting our brain in world and grow it through generational evolution just like we discussed yesterday bro".
 It is the step that `growing_brains_v1.md` names for the answer look 71 gave ("cells or memory pay"). Look 71 also said: only just, and not through more children. So this look can well end in a no.
 
@@ -101,3 +101,28 @@ At the end against the first parent, in doublings (+1 = twice, -1 = half); in br
 **What may not be said yet:** that the brain grew *because it paid*. For that the late ones must live longer as newborns than the first parent. The newborns started at 11:39 on the second PC.
 
 **Guesses against it:** SIZE up at price 0 (25%): yes. SIZE down at 0.05 (30%): no. SIZE down at 0.2 (80%): yes. Speed up (35, 35, 45%): nowhere. At least 12 of 16 lands live on at price 0 (65%): yes, 14. "nothing" clear somewhere (3%): no. More bodies than in "same", at price 0.2 (60%) and 0 (30%): 30.7 and 29.3 against 28.4, no interval was planned for this, so it stays a look.
+
+## What came out, second half: the newborns (29 Dec, 12:58)
+288 new lands, 96 at each price; in each 16 built like late Bobs, 16 like the first parent, 16 by dice alone on the same places of the same trees; all newborn, side by side. `portable/studies/growing/newborns_out.txt`; counted a second time with the code written before (`long_second.py`, `newborns_second_out.txt`): the same middles, the same words.
+
+| Steps lived (99 of 100 over lands) | late | first parent | dice | late minus first | late minus dice |
+|---|---|---|---|---|---|
+| price 0 | 2,437 | 2,313 | 1,631 | +124 [-46, +298] | +806 [+644, +973] **clear** |
+| price 0.05 | 2,221 | 2,411 | 1,610 | -189 [-390, +18] | +611 [+461, +755] **clear** |
+| price 0.2 | 2,624 | 2,436 | 1,398 | +188 [-48, +410] | +1,225 [+1,043, +1,403] **clear** |
+
+Had a child, of 100: late 11, 10, 11; first parent 11, 13, 14; dice 4, 3, 3. Late against dice clear at every price; late against the first parent open at 0 and 0.2, **clearly fewer at 0.05** (-3.3 [-6.0, -0.5]).
+
+**By the words written before**
+- Price 0: "**brains became bigger, more than by luck, and we cannot say what for**". Not: "the brain grew because it paid".
+- Price 0.05: "we saw no growth". Not: "there is none".
+- Price 0.2: "**in this land small brains win at this price**". The smaller ones did not live clearly longer as newborns either.
+
+**In plain words**
+- **About 90 generations made nobody better than the first parent.** A gain of about 1 in 10 or less could have been missed; a large one is not there.
+- **But the land did choose, and strongly.** Where the same family trees are thrown by dice, the newborns live a third to a half shorter and a third as many have a child. So nearly every change harms, and the land throws the harmful ones out. It kept a good brain good. It did not make it better.
+- That fits the bodies too: as many live there as where nothing may change.
+
+**Guesses:** late newborns live longer than the first parent, clear (20, 20, 45%): no at all three. "Grew because it paid" (10, 3, under 1%): no.
+
+**What comes after** was written before: no more generations of the same, and Bob is not changed to get another answer. The world has to ask more of him, out of its own dynamics, and that is talked over with the creator first. (The land with animals, `hunting_sketch_v1.md`, is one such thought: there somebody who thinks ahead catches twice as much.)
