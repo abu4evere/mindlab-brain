@@ -6,8 +6,8 @@ import json
 import sys
 
 import numpy as np
+import shell                                                                # first: it says where `reach` is
 import reach
-import shell
 from reach import DIR
 
 OUT = shell.OUT.parent / "push"
