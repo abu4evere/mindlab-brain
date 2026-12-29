@@ -1,0 +1,34 @@
+prey_arena.cpp, 29 Dec 2026, 12:36 (after the repair of the dodge). First a scan of 384 laws with few chases (runs 400, knows 20): those with runs at most 15 and knows at least 40.
+ 60.0  knows    11.8 runs     2.0 dice   sees 2  slow 0.00  dash 1  late 
+ 60.0  knows    11.8 runs     2.0 dice   sees 2  slow 0.00  dash 1  late dodge 
+ 55.0  knows     9.8 runs     3.8 dice   sees 2  slow 0.00  dash 3  late habit
+ 55.0  knows     9.8 runs     3.8 dice   sees 2  slow 0.00  dash 3  late dodge habit
+ 50.0  knows    14.5 runs     2.0 dice   sees 2  slow 0.00  dash 2  late habit
+ 50.0  knows    11.5 runs     2.2 dice   sees 2  slow 0.00  dash 3  late 
+ 50.0  knows    14.5 runs     2.0 dice   sees 2  slow 0.00  dash 2  late dodge habit
+ 50.0  knows    11.5 runs     2.2 dice   sees 2  slow 0.00  dash 3  late dodge 
+ 45.0  knows     7.5 runs     1.8 dice   sees 2  slow 0.00  dash 5  late habit
+ 45.0  knows     7.5 runs     1.8 dice   sees 2  slow 0.00  dash 5  late dodge habit
+ 40.0  knows    11.0 runs     0.8 dice   sees 2  slow 0.00  dash 1  late habit
+ 40.0  knows    11.8 runs     2.2 dice   sees 2  slow 0.00  dash 2  late 
+ 40.0  knows     8.5 runs     1.2 dice   sees 2  slow 0.00  dash 5  late 
+ 40.0  knows     4.2 runs     0.0 dice   sees 3  slow 0.00  dash 2  late 
+ 40.0  knows    11.0 runs     0.8 dice   sees 2  slow 0.00  dash 1  late dodge habit
+ 40.0  knows    11.8 runs     2.2 dice   sees 2  slow 0.00  dash 2  late dodge 
+ 40.0  knows     8.5 runs     1.2 dice   sees 2  slow 0.00  dash 5  late dodge 
+ 40.0  knows     4.2 runs     0.0 dice   sees 3  slow 0.00  dash 2  late dodge 
+Laws of 384 under which running straight catches at most 15 of 100: 196. Of these with late: 80, 18 of them with knows at least 40; without late: 116, the best of them knows 30.
+
+Some of them once more with new dice (dice and runs 2,000 or 3,000 chases; knows 200 or 300, a quarter of that at 8 steps), by how many steps the hunter thinks ahead:
+sees 2 slow 0 dash 2 late 1 dodge 0 habit 1:  dice 1.4  runs 11.3  knows, steps ahead  1: 12.0  2: 20.5  3: 18.5  4: 42.5  6: 54.0  8: 54.0
+sees 2 slow 0 dash 2 late 1 dodge 1 habit 0:  dice 2.1  runs 11.5  knows, steps ahead  1: 12.0  2: 15.5  3: 24.5  4: 39.5  6: 49.0  8: 56.0
+sees 2 slow 0 dash 1 late 1 dodge 0 habit 0:  dice 2.5  runs 11.9  knows, steps ahead  1: 14.5  2: 20.5  3: 25.0  4: 52.0  6: 43.5  8: 62.0
+sees 2 slow 0 dash 1 late 1 dodge 1 habit 0:  dice 2.5  runs 11.9  knows, steps ahead  1: 14.5  2: 20.5  3: 25.0  4: 52.0  6: 43.5  8: 62.0
+sees 2 slow 0 dash 1 late 1 dodge 0 habit 1:  dice 2.3  runs 12.5  knows, steps ahead  1: 11.5  2: 17.5  3: 22.5  4: 49.5  6: 51.0  8: 54.0
+sees 2 slow 0 dash 1 late 1 dodge 1 habit 1:  dice 2.3  runs 12.5  knows, steps ahead  1: 11.5  2: 17.5  3: 22.5  4: 49.5  6: 51.0  8: 54.0
+sees 3 slow 0 dash 1 late 1 dodge 1 habit 0:  dice 0.1  runs 3.5  knows, steps ahead  1: 5.0  2: 11.5  3: 12.5  4: 17.5  6: 17.5  8: 20.0
+sees 2 slow 0 dash 1 late 0 dodge 1 habit 0:  dice 0.0  runs 0.0  knows, steps ahead  1: 0.0  2: 0.0  3: 0.0  4: 0.0  6: 0.0  8: 0.0
+sees 2 slow 0 dash 5 late 1 dodge 0 habit 1:  dice 1.5  runs 10.2  knows, steps ahead  1: 18.3  2: 16.3  3: 17.7  4: 28.0  6: 41.7  8: 49.3
+sees 2 slow 0 dash 5 late 1 dodge 0 habit 0:  dice 1.8  runs 11.7  knows, steps ahead  1: 11.7  2: 16.0  3: 22.0  4: 36.0  6: 38.7  8: 40.0
+sees 2 slow 0 dash 3 late 1 dodge 0 habit 1:  dice 1.6  runs 10.7  knows, steps ahead  1: 12.0  2: 13.0  3: 21.3  4: 36.7  6: 43.7  8: 40.0
+sees 3 slow 0 dash 2 late 1 dodge 0 habit 0:  dice 0.1  runs 2.7  knows, steps ahead  1: 5.7  2: 11.3  3: 13.7  4: 20.7  6: 22.3  8: 24.0

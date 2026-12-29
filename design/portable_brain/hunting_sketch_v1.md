@@ -1,4 +1,4 @@
-# An animal that runs away (a sketch, 29 Dec 2026, 12:15; nothing built, nothing decided)
+# An animal that runs away (a sketch, 29 Dec 2026, 12:15; no Bob has met it)
 
 It answers the question at the end of `not_yet_v1.md`: which law of nature makes a thing go badly at first and well with practice?
 **The creator, 29 Dec, about 12:13:** "Hunting is a great example. A young predator may fail repeatedly, wasting energy and going hungry. But each attempt can teach it something about its prey's movements. Eventually, the same activity becomes much more rewarding. That's what I'd want in Bob's world: something difficult at first, but learnable, where repeated attempts gradually turn failure into success. The world doesn't need to reward practice directly. The reward comes from what practicing makes possible."
@@ -38,3 +38,17 @@ Old ground, no invention. Young zebrafish that have met living prey catch clearl
 
 ## Next
 The creator's yes to a copy of the land with this law, beginning with the walkers. The land the growth test runs in stays as it is.
+
+## What the first walkers showed (29 Dec, 12:35; `portable/studies/new_acl/prey_arena.cpp`, `prey_out.txt`)
+The creator, asked whether to build a copy with such an animal and try it first with simple hunters, wrote at about 12:26: "ok bro keep working i gotta go now". I took that as yes to exactly this much: the animal and hunters written by us, apart from everything that runs. No Bob goes in before they say so.
+
+One hunter, one animal, an empty land, 25 steps for a chase. One hunter runs straight at it; the other knows the animal's law and thinks ahead: he shows the most that practice could ever give.
+1. **My animal of this morning was no bicycle.** It fled and hesitated now and then. Thinking ahead caught no more than running straight at it: without hesitating nobody ever catches it, with it whoever stays behind it long enough does. There was nothing to learn. Good that no Bob ever met it.
+2. So the animal was given what bodies have: it dashes, dodges, has a habit, **needs a moment to react**; 384 laws, all together and one by one.
+3. **Only the moment to react makes hunting a skill.** Where running straight mostly fails, thinking ahead catches 40 or more of 100 under 18 laws, and in all 18 the animal answers to where the hunter *was* one step ago. Without that the best is 30. It makes sense: only against somebody who reacts late can one be where he will be.
+4. **The simplest such law, with new dice:** frightened from 2 cells away, never hesitates, reacts one step late. **Running straight 12 of 100, knowing about 50, dice 2 to 3.** Said openly: the aim was at most 10 for running straight, so it misses that by a little; none of the eight laws tried again keeps both numbers strictly. Four times as much through skill is what counts here.
+5. **A warning for Bob:** the hunter must think **four** steps ahead. With one, two and three steps he catches 15, 21 and 25 of 100, with four 52. Bob imagines three. Beyond that he has only what he has learned a place to be worth. So he may fail here because he looks too short a way, not because he gives up too soon. That is to be kept apart when he is looked at.
+
+A mistake of mine on the way: at first the dodge knew where the hunter is now, while everything else in the animal was one step late. Repaired at 12:36, all numbers made anew; with that the dodge does nothing any more and is left out.
+
+Still open before any Bob: do the animals live on beside hunters, and can people who only eat fruit live there too (the last two points of the aim).
