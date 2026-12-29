@@ -1,6 +1,6 @@
 # The recipe beside the best known ways (v9, 29 Dec 2026)
 
-**Status: written before the first life of this race, and before the result of v8 was seen. A look, no test.** So far the recipe raced against rivals of our own making. A reader will ask how it does beside what is known. It goes on with `memory_outside_v8.md`.
+**Status: done, 29 Dec 01:52; the result stands at the end. Everything above it was written before the first life of this race, and before the result of v8 was seen. A look, no test.** So far the recipe raced against rivals of our own making. A reader will ask how it does beside what is known. It goes on with `memory_outside_v8.md`.
 
 ## Who runs (`portable/studies/outside/known.py`)
 All see the same photos through the same eyes, in the same order, with the same changes. The net, where there is one, is the same net.
@@ -40,3 +40,32 @@ What it cannot say: these known ways were made for other things (sam for streams
 | keeping beats replacing | 90% | 93% | 90% |
 
 Weakest: the whole time against amrsign, where most of the time nothing changes. With named eyes sam should come much nearer, because there near photos have the same name.
+
+## What came out (29 Dec, 01:52)
+`portable/studies/outside/known_out.txt`; 288 lives on Azure (240 new ones and long's 48), no faults; all numbers counted a second time with separate code: the same.
+
+| Right of 100; whole time, back in a known world | **long** | amrsign | amr (told) | keep (told, ruler) | sam | nse |
+|---|---|---|---|---|---|---|
+| named, turned | **76.3, 71.2** | 76.2, 68.4 | 76.2, 67.9 | 76.4, 70.6 | 65.2, 38.6 | 67.7, 39.7 |
+| named, many | **75.3, 63.9** | 73.3, 55.7 | 75.5, 65.4 | 75.5, 68.7 | 65.0, 33.6 | 65.2, 33.2 |
+| self, turned | **55.8, 49.6** | 54.8, 41.3 | 54.6, 41.4 | 56.6, 50.8 | 36.5, 28.8 | 43.6, 26.9 |
+| self, many | **53.1, 43.0** | 51.3, 34.2 | 52.5, 35.8 | 54.9, 47.1 | 34.9, 23.5 | 42.9, 24.0 |
+| blind, turned | **47.8, 42.8** | 47.3, 37.3 | 47.6, 37.8 | 49.4, 44.1 | 31.3, 26.0 | 36.4, 23.8 |
+| blind, many | **44.7, 37.5** | 44.0, 30.9 | 45.1, 32.5 | 47.6, 41.1 | 29.5, 20.8 | 35.6, 20.8 |
+
+| | named | self | blind |
+|---|---|---|---|
+| "Better than the best known ways" | no | no | no |
+| "It stands up even to one who is told" | no | **yes** | **yes** |
+| "Keeping beats replacing" | **yes** | **yes** | **yes** |
+
+- **The first line is "no" three times, each time only for the whole time against amrsign** (named, turned +0.2 [-0.2, +0.5]; self, turned +1.0 [-0.1, +1.8]; blind, turned +0.5 [-0.1, +1.0] and many +0.8 [-0.4, +1.8]). That is the place named as weakest. Against sam and nse everything is clear and wide: 9 to 19 over the whole time, 17 to 33 back in a known world.
+- **Back in a known world long beats amrsign, which gets the same signs, everywhere:** by 2.8 to 8.8. That is what keeping old memories is worth there.
+- **Named, many: long is worse than the told one back in a known world** (-1.5 [-2.5, -0.2]). The ruler, told as well, is 4.7 above long there. So what is lost there is lost in noticing the change or in finding the days that fit, not in keeping.
+- **A cost no line asked for, seen in the tables: in a world that is new, keeping is slower.** Steps 10 to 100 there, long against the told replacer: named -10.2 and -9.9, self -5.0 and -3.7, blind -4.7 and -3.0, all clear. The ruler has most of it with named eyes too (-9.0, -9.7). Replacing fills the memory with the new names' pictures at once; who keeps has only the few new ones among many old. This belongs in any paper beside the gain.
+- sam came nearer with named eyes, as thought (65 against 76), but not near.
+- **Sam and nse were made for other things** (streams of few numbers; and nse was built from memory). Their numbers say little about how good they are at home.
+
+**Guesses:** first line 50, 70, 55% (no, no, no); second 60, 80, 65% (no, yes, yes); third 90, 93, 90% (yes three times). For the first I was too sure, most of all with self-taught eyes.
+
+**In one sentence:** when an old world comes back, keeping the old memories and passing over those that do not fit beats throwing them away; when a world is new, throwing away is faster; over the whole time the two are nearly even here.
