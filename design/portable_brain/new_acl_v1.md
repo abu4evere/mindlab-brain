@@ -66,3 +66,15 @@ After the earth-smell test, whatever that says. If he did not learn to dig there
 - 93 fruits were opened together in 24 lands, by 157 of 1,470 bodies; 26 bodies did it more than once, the most three times. A lesson that comes once in a life has little chance.
 
 **What it says, as written before the start:** the earth-smell test was a no, so this no says less about others and more about how little he learns from things. Next question: he pushes against a thing that never gives. Does he expect it to give?
+
+## Next: why does he push what never gives? (written 29 Dec, 05:16, before looking; `portable/studies/new_acl/push.py`)
+Only looking, check lands 77 and 78, closed shells (a push never does anything), 6,000 steps; nothing in the land or in Bob is changed. Just before he moves, with a ripe hard fruit left, ahead or right, his own guesses are read out: does he foresee being stopped; how much hunger does the push take away; how much is the place after it worth; what does he see further ahead; what does curiosity add. Beside it the same for an ordinary good ripe fruit in the same place, and by how many pushes he has already made in vain.
+Two lands, no intervals: a hint, no word is tied to it.
+
+| My guesses, before | |
+|---|---|
+| Late in life he foresees being stopped (his guess for "stopped" is .5 or more on average at a push) | 55% |
+| He expects the push to take hunger away, a quarter or more of what he expects from an ordinary good fruit | 60% |
+| What carries the push is the place after it, not the meal in this step | 45% |
+| The more pushes in vain, the less he expects (after 50 less than half of his first 10) | 65% |
+| Curiosity decides less than 10 of 100 pushes | 80% |
