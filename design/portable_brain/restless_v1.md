@@ -1,6 +1,6 @@
 # How restless should a mind be? (written 29 Dec 2026, 05:47, before the first life; looks, no test)
 
-**Status: part 1 done and counted twice (29 Dec, 13:28), see the end. Part 2, many generations, is running.**
+**Status: both parts done and counted twice (29 Dec), see the end.** Stumbling brings the first lesson; over generations neither the calm nor the restless win.
 
 **Why.** `earth_smell_v1.md` and `new_acl_v1.md` end at the same place: Bob learns from what happens to him, but the first time hardly ever comes. Asked how a mind gets its first lesson if nobody gives it, the creator answered: through the consequences of its own actions; "Knowledge can start empty. The ability to learn cannot." My addition: it also has to stumble, to do now and then something that makes no sense yet. Nobody should write when; children could be a little more or less restless than their parent, and life and death decide. The creator, 29 Dec, about 05:42: "Yes i like it".
 
@@ -68,3 +68,20 @@ Nothing here is claimed as new. Learning agents that move by dice now and then: 
 **In plain words:** stumbling opens the door, sooner and for more of them. Hardly anybody walks through it. The first lesson was never the only thing missing: one good meal from the ground does not make digging a habit. (A meal must be found again at the right moment, with an empty pouch, on the right cell; he has about eleven such chances in a life.)
 
 **Guesses:** brings the first lesson at 18: 65% (yes), at 2: 5% (no). Uses it 15% (no). Pays 8% (no). Costs him at 18 / 6 / 2: 75, 30, 6% (no, no, no: wrong on the first).
+
+## Part 2, what came out (29 Dec, 16:47)
+32 lands, 29 live on, 23 to 30 generations, the limit of bodies never reached: readable. `restless_people_out.txt`, counted a second time by `restless_second.py` with its own dice (`restless_people_second_out.txt`): the same.
+
+| In doublings, mean over 29 lands | what came | by luck alone, 99 of 100 | lands above the middle of their luck |
+|---|---|---|---|
+| **restlessness** | -0.12 (2.9 of 100 moves; they began at 3.2) | -0.80 to +0.73 | 15 of 29 |
+| "nothing" (never read by anybody) | +0.19 | -0.79 to +0.76 | 16 of 29 |
+
+- **Neither word. "We cannot say".** It went no further than a number that nobody reads.
+- **How small a pull could hide here:** one that moves the mean by less than about 0.8 doublings (1.7 times as restless, or as calm) in 27 generations. A strong pull would have been seen. This is not "it does not matter".
+- It fits part 1: there too nothing was clear in steps lived or in children.
+- In single lands it went far both ways (from 11 times calmer to 4.6 times more restless). That is what luck does in a small people of about 19: one land alone would have told a story, and a false one.
+
+**Guesses:** the calm left more children 60%: no. The restless 8%: no. I had been fairly sure that senseless moves are dear. In this land they are not clearly so.
+
+**What the two parts say together:** dice bring the first good meal from the ground sooner. It becomes no habit, so it brings no children, so life has nothing to choose by. What is missing is not the first lesson. It is that one good meal stays and grows into something he can do. The hunting Bobs (`bob_hunts_v1.md`) ask that next. As said before: what comes after is talked over with the creator first.
