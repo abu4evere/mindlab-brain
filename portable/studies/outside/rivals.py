@@ -33,6 +33,8 @@ OWN = False                                                                 # Tr
 MIND = False                                                                # True (calm.py): nearness is taken in what the net itself makes of the pictures (its 128 inner numbers), not in what the eyes give it
 CALM = 0.                                                                   # (calm.py) a day changes its verdict only when it is so much beyond the bar
 STEADY = 0                                                                  # (steady.py) so many extra lessons on every step, sign or no sign
+NAMES = False                                                               # (fresh.py) from days that are passed over he still relives the answers that hold there: judged answer by answer, over all those days together
+EVEN = False                                                                # (fresh.py) every answer gets the same share of the relived moments
 ALSO = None                                                                 # (steady.py) a folder: the 100 extra lessons come at the steps of the catch in there too
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 
@@ -57,7 +59,7 @@ def life(world, way, seed):
     borrowed = json.loads(file(world, "quick" if way == "allq" else "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else json.loads(file(world, "catch", seed).read_text())["caught"] if way == "recent+" else []
     if ALSO:
         borrowed = borrowed + json.loads((ALSO / world / "catch" / f"{seed}.json").read_text())["caught"]
-    shelf, me, shots, used, inner = {}, 0, [], [0], []
+    shelf, me, shots, used, inner, holds = {}, 0, [], [0], [], np.zeros(10, bool)
 
     def old_moments(m):
         if way.startswith("all"):
@@ -65,7 +67,11 @@ def life(world, way, seed):
         if way.startswith("recent"):
             return relive.integers(n - LAST, n, m)
         verdict = np.append(fits, np.ones(max(0, seen // DAY + 1 - len(fits)), bool))
-        return relive.choice(np.flatnonzero(verdict[md[:n]]), m)
+        may = np.flatnonzero(verdict[md[:n]] | holds[my[:n]] if NAMES else verdict[md[:n]])
+        if EVEN:
+            size = np.bincount(my[may], minlength=10)
+            return relive.choice(may, m, p=1 / size[my[may]] / (size > 0).sum())
+        return relive.choice(may, m)
 
     for t in range(S):
         name = names[plan[int(np.searchsorted(ends, t, "right"))]]
@@ -101,6 +107,10 @@ def life(world, way, seed):
                     k = min(len(was), D)
                     fits[:k] = np.where(cnt[:k] < 4, was[:k], np.where(was[:k], bad[:k] <= (bar + CALM * (1 - usually)) * cnt[:k], bad[:k] <= (bar - CALM * (1 - usually)) * cnt[:k]))
                 fits[-1] |= (D * DAY > seen - HEAR)
+                if NAMES:
+                    over = ~fits[have]
+                    said, by, no = my[nearest][:, over], close[:, over], (close & other)[:, over]
+                    holds = np.array([(by & (said == k)).sum() >= 4 and (no & (said == k)).sum() <= bar * (by & (said == k)).sum() for k in range(10)])
                 if before is None:
                     before = fits
                 old = have[have < len(before) - 1]

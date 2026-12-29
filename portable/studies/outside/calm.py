@@ -15,7 +15,7 @@ HOME = R.OUT
 
 def one(job):
     how, *rest = job
-    R.MIND, R.HEAR, R.CALM, R.STEADY, R.ALSO, R.EXTRA = False, 40, 0., 0, None, 100
+    R.MIND, R.HEAR, R.CALM, R.STEADY, R.ALSO, R.EXTRA, R.NAMES, R.EVEN = False, 40, 0., 0, None, 100, False, False
     for k, v in HOW[how].items():
         setattr(R, k, v)
     R.OUT = HOME if how == "plain" else HOME.parent / f"{HOME.name}_{how}"
