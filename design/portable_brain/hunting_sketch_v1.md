@@ -51,4 +51,25 @@ One hunter, one animal, an empty land, 25 steps for a chase. One hunter runs str
 
 A mistake of mine on the way: at first the dodge knew where the hunter is now, while everything else in the animal was one step late. Repaired at 12:36, all numbers made anew; with that the dodge does nothing any more and is left out.
 
-Still open before any Bob: do the animals live on beside hunters, and can people who only eat fruit live there too (the last two points of the aim).
+## The copy of the land with animals (29 Dec, 12:47; `prey.py`, `prey_land_out.txt`; walkers only)
+The growing land as it is, and in it animals: they eat the fruit that is bad for people and drop its seeds, have young when full, die of hunger or age, and run away by the law above. Whoever steps on one has a meal nearly three times a fruit. Three kinds of people, all written by us: **eaters** never go for an animal, **runners** run straight at one, **knowers** know how it runs and think ahead. A child is what its parent was.
+
+**Three things had to be put right first:**
+1. With my first numbers the animals starved or were stepped on by accident within 400 steps. They now find fruit from 3 cells away and need less.
+2. In a closed land **everybody** catches every animal in the end, skilled or not, and then there are none. Skill was worth nothing. So the edge is open, both ways: a frightened animal can run out of the land, and now and then a new one walks in.
+3. It now has a habit: of ways equally good it takes the one most to its right. Something to be learned about it.
+
+| 8 lands, 12,000 steps | an animal comes every 25 steps | every 50 |
+|---|---|---|
+| caught in 1,000 steps: eaters (by accident), runners, knowers | 18, 13, **31** | 11, 7, **18** |
+| children a life in a shared land: eaters beside knowers | 0.04 beside **0.93** | 0.16 beside **0.93** |
+| the same: eaters beside runners | 0.53 beside 0.80 | 0.70 beside 0.66 |
+| lands where people who only eat fruit live on | 8 of 8 | 8 of 8 |
+
+My three guesses for this were right.
+
+- **With an animal every 50 steps this is the bicycle.** Running at animals without skill brings nothing over eating fruit; with skill it wins the whole land.
+- **Runners alone catch fewer than eaters who do not even try:** they frighten the animals out of the land, so few are left to have young. Failing costs something here.
+- **Said openly: the animals do not hold out by themselves.** Where people hunt there are one or two at a time; the open edge brings the new ones. The aim said "animals live on beside a hunter". They do, but only so.
+
+**Before any Bob, still to be seen:** the same over 48,000 steps (running now); what a hunter gets who thinks only three steps ahead, as Bob does; and the creator's clear yes.

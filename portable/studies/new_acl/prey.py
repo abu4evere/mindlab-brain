@@ -13,6 +13,7 @@ SEEN (12:39): with these numbers the animals are gone within 400 steps even wher
   SEEN (12:47, prey_land_out.txt): all three guesses right. Knowers catch 2.5 times what runners catch (31 against 13 and 18 against 7 in 1,000 steps). Beside eaters knowers have 0.93 children a life, the eaters 0.04 and 0.16; runners beside eaters 0.80 against 0.53 and 0.66 against 0.70. Eaters alone live on in 8 of 8.
   Said openly: the animals do not hold out by themselves; where people hunt there are one or two at a time, and it is the open edge that brings new ones.
   LAST CHECK of the aim, 48,000 steps in 8 new lands (8 to 15), eaters alone, knowers alone, half and half, comes 1/50 (there running gains nothing over eating, so only skill pays). GUESSES (12:48): people live on in 8 of 8 lands for eaters 75%, for knowers 75%; animals there at the end in at least 4 of 8 beside knowers 60%; in the mixed lands the eaters are gone in at least 6 of 8 80%.
+  ONE MORE (12:49): "short" knows the law too, but thinks only 3 steps ahead, as far as Bob imagines. 8 lands, 12,000 steps, comes 1/50, lands 16 to 23: runner, short, knower, eater+short. GUESSES: short catches 1.3 to 2 times what runners catch 60%, less than knowers 90%; beside eaters short have more children 80%.
 GUESSES (before any run): animals live on in all lands beside eaters 75%, runners 65%, knowers 40%. Eaters' people live on in all lands 85%. In half and half land knowers have more children than eaters 75%, runners more than eaters 45%."""
 import ctypes
 import os
@@ -33,6 +34,7 @@ from portable.worlds.growing import Ground, More, Mortal  # noqa: E402
 from portable.worlds.seeds import STEPS  # noqa: E402
 from walkers import nose  # noqa: E402
 
+AHEAD = dict(knower=6, short=3)                                             # how many steps they think ahead; Bob imagines 3
 LIB = Path(os.environ.get("TEMP", "/tmp")) / ("prey_arena.dll" if sys.platform == "win32" else "prey_arena.so")
 SEE, NEAR, BEASTS = 2, 6, dict(first=20, cost=1 / 300, fruit=.35, birth=2.0, gift=1.0, old=(3000, 6000), meal=1.0, nose=1, comes=0.)
 
@@ -146,8 +148,8 @@ def walk(b, dice, kind, lib):
         r, c = b.at
         x = min(land.beasts, key=lambda q: abs(q.at[0] - r) + abs(q.at[1] - c))
         if abs(x.at[0] - r) + abs(x.at[1] - c) <= NEAR:
-            if kind == "knower":
-                return lib.next_move(*x.at, x.dir, r, c, b.heading, SEE, 6, int(dice.integers(1 << 62)))
+            if kind in AHEAD:
+                return lib.next_move(*x.at, x.dir, r, c, b.heading, SEE, AHEAD[kind], int(dice.integers(1 << 62)))
             far = []
             for a in range(3):
                 i, j = STEPS[(b.heading + a - 1) % 4]
@@ -180,7 +182,7 @@ def live(job):
             people.append([sum(kind[b.k] == k for b in land.bodies) for k in kinds])
             beasts.append(len(land.beasts))
     pad = 6 - len(people)
-    return dict(people=people + [[0] * len(kinds)] * pad, beasts=beasts + [0] * pad, done=done, caught=1000 * land.caught / max(1, land.t), full=land.full, good=100 * (land.kind == land.good).mean(), bad=100 * (land.kind == 1 - land.good).mean(), gone=land.gone)
+    return dict(people=people + [[0] * len(kinds)] * pad, beasts=beasts + [0] * pad, done=done, n=land.caught, caught=1000 * land.caught / max(1, land.t), full=land.full, good=100 * (land.kind == land.good).mean(), bad=100 * (land.kind == 1 - land.good).mean(), gone=land.gone)
 
 
 if __name__ == "__main__":
@@ -198,5 +200,5 @@ if __name__ == "__main__":
             P, B, ks = np.array([x["people"] for x in X]), np.array([x["beasts"] for x in X]), who.split("+")
             print(f"{who:14s} animals " + " ".join(f"{v:4.0f}" for v in B.mean(0)) + f"  alive in {(B[:, -1] > 0).sum()} of {lands}   people " + "   ".join(f"{k} " + " ".join(f"{v:3.0f}" for v in P[:, :, i].mean(0)) for i, k in enumerate(ks))
                   + f"  live on in {(P[:, -1].sum(1) > 0).sum()}   caught in 1,000 steps {np.mean([x['caught'] for x in X]):.1f}   children a life " + " ".join(f"{k} {np.sum([x['done'][k][1] for x in X]) / max(1, np.sum([x['done'][k][0] for x in X])):.2f}" for k in ks)
-                  + f"   good plants {np.mean([x['good'] for x in X]):.0f} bad {np.mean([x['bad'] for x in X]):.0f} of 100 cells   limit {sum(x['full'] for x in X)}", flush=True)
+                  + f"   animals gone: hunger {sum(x['gone']['hunger'] for x in X)} age {sum(x['gone']['age'] for x in X)} out {sum(x['gone']['out'] for x in X)} caught {np.sum([x['n'] for x in X])}   good plants {np.mean([x['good'] for x in X]):.0f} bad {np.mean([x['bad'] for x in X]):.0f} of 100 cells   limit {sum(x['full'] for x in X)}", flush=True)
     print(f"{time.time() - t:.0f} s")
