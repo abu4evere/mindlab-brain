@@ -52,4 +52,24 @@ Weakest: at the sign itself there are only four questions for each answer, and i
 
 **That was the fifth try at one place, and the last of this kind.** But one thing should be known before the place is left: is there anything to be had at all by better judging?
 
-**Asked afterwards, decides nothing (13:06, before it runs): `evensign`.** Like keepeven (keeps everything, knows the truth answer by answer, even shares), but it learns the truth only at the recipe's own signs. So it judges perfectly and notices as late as the recipe. Beside it `amrsign`. If evensign stays near long, the loss is noticing late, and no better judging can mend it. If it comes near keepeven (65), judging is everything. My guess: about 62 in a new world; at least 5 better than long in both worlds 70%.
+**Asked afterwards, decides nothing (13:03, before it runs): `evensign`.** Like keepeven (keeps everything, knows the truth answer by answer, even shares), but it learns the truth only at the recipe's own signs. So it judges perfectly and notices as late as the recipe. Beside it `amrsign`. If evensign stays near long, the loss is noticing late, and no better judging can mend it. If it comes near keepeven (65), judging is everything. My guess: about 62 in a new world; at least 5 better than long in both worlds 70%.
+
+**The answer (13:07; 16 lives, `evensign_out.txt`; keepeven lives its old life to the last bit):**
+| Right of 100, 4 lives | whole time | back in a known world | in a new world |
+|---|---|---|---|
+| turned: long | 74.6 | 69.7 | 53.6 |
+| turned: **evensign (truth at the recipe's own signs)** | 75.5 | 71.2 | **66.3** |
+| turned: amrsign (the same signs, throws away) | 74.7 | 66.6 | 66.2 |
+| turned: keepeven (truth at once) | 75.6 | 70.0 | 65.6 |
+| many: long | 74.0 | 63.6 | 54.5 |
+| many: **evensign** | 71.0 | 57.9 | **57.5** |
+| many: amrsign | 72.0 | 55.7 | 56.2 |
+| many: keepeven | 75.4 | 68.4 | 65.0 |
+
+- **The two worlds fail for different reasons.** In "turned" the recipe notices in time; with perfect judging it would be as quick as one who is told at once. There all the loss is in judging. In "many" it misses changes; with perfect judging it gains only 3, and one who trusts the signs alone does worse over the whole time than long, which judges its days at every moment and so mends what the sign missed.
+- So a better judge alone cannot pass a line that asks for both worlds. It would need a better sign too. My guess: 62 in the mean (it was 61.9), at least 5 better in both worlds 70% (no: 12.7 and 3.0).
+- **The place is left here,** as said. What is known: keeping costs nothing in a new world *if* one knows what still holds; the recipe does not know it early enough; five ways of guessing did not mend it.
+
+## A gap in our own comparison, found through the insects (13:09, before it runs)
+On the insects the simplest rival was the strongest: relive only the last moments. There its length was chosen in its favour (1,000). In our own photo worlds (v5 to v8) it always had 200, and **we never tried another length.** "Clearly better than recent+" stands on that. So: recent with 200, 500, 1,000 and 2,000 moments, the same extra lessons at long's signs, practice eyes 900, dice 920 to 923, named, both worlds. If another length is better than 200 over the whole time by 0.5 or more in either world, the race of v8 is owed a second one with the best length, and until then the sentence is marked as open.
+Guesses: 200 stays best or within 0.5 over the whole time in both worlds 60%; long ahead of the best length over the whole time in both worlds 80%, back in a known world 97%.

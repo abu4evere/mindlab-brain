@@ -264,6 +264,8 @@ def life(world, way, seed, borrowed=None):
                 size = np.bincount(my[may], minlength=10)
                 return L.relive.choice(may, m, p=1 / size[my[may]] / (size > 0).sum())
             return L.relive.choice(may, m)
+        if way[:6] == "recent":                                               # recent200, recent1000 ...: only the last so many moments
+            return L.relive.integers(max(0, n - int(way[6:])), n, m)
         j = more(m)
         if way[:3] == "amr":                                                    # a place in the memory whose name changed holds a newer moment of that name now
             for i in np.flatnonzero(j < since[my[j]]):
@@ -294,9 +296,11 @@ def life(world, way, seed, borrowed=None):
             if t in borrowed if borrowed is not None else (told and t == told[-1] + SETTING["wait"]):
                 for _ in range(SETTING["extra"]):
                     j = old_moments(R.OLD)
-                    brain.learn(mx[j], my[j], np.full(len(j), 1 / len(j)))
+                    if len(j):                                              # a sign in the very step of a change that touched every answer: nothing of it is heard yet
+                        brain.learn(mx[j], my[j], np.full(len(j), 1 / len(j)))
             j = old_moments(R.OLD)
-            x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(R.NEW, .5 / R.NEW), np.full(len(j), .5 / len(j)))
+            if len(j):
+                x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(R.NEW, .5 / R.NEW), np.full(len(j), .5 / len(j)))
         brain.learn(x, a, w)
         mx[n:n + R.NEW], my[n:n + R.NEW], thing[n:n + R.NEW] = x1, y1, np.argsort(L.name[ph])[y1]
         n += R.NEW
@@ -310,7 +314,7 @@ def one(job):
         return job, r[5], r[1]
     SETTING.update(setting)
     borrowed = None
-    if way in ("amrsign", "evensign"):
+    if way in ("amrsign", "evensign") or way[:6] == "recent":
         R.OUT = calm.HOME.parent / f"{calm.HOME.name}_long"
         borrowed = json.loads(R.file(world, "catch", seed).read_text())["caught"]
     R.OUT = calm.HOME.parent / f"{calm.HOME.name}_{folder}"
