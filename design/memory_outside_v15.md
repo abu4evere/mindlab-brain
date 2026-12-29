@@ -96,3 +96,28 @@ Together has two nets, long has one. Two nets of any kind, asked together, are u
 - **"The gain over the whole time is more than having two nets"** only if together is clearly better than long twice over the whole time in both worlds.
 - **"In a new world it is more than having two nets"** the same, in a new world.
 - *Guesses:* whole time, named / self / blind: 15 / 20 / 20%. In a new world: 85 / 65 / 50%. I expect long twice to be the better one over the whole time.
+
+### What came (29 Dec, 17:05; `both_twice_out.txt`; second count `both_twice_second_out.txt`: the same)
+Long twice / together, and together minus long twice (99 of 100 over nets):
+
+| | whole time | back in a known world | in a new world |
+|---|---|---|---|
+| named, turned | 76.3 / 76.2, -0.04 [-0.18, +0.09] | 69.8 / 69.9, +0.10 [-0.31, +0.61] | 58.4 / 63.0, +4.63 [+0.82, +8.47] **clear** |
+| named, many | 75.4 / 75.4, +0.04 [-0.12, +0.20] | 64.0 / 63.2, -0.81 [-1.88, +0.15] | 55.2 / 60.3, +5.12 [+3.23, +7.05] **clear** |
+| self, turned | 56.7 / 56.6, -0.08 [-0.26, +0.07] | 50.0 / 49.2, -0.85 [-1.24, -0.51] clearly worse | 33.3 / 35.6, +2.23 [+0.52, +3.46] **clear** |
+| self, many | 53.8 / 54.3, +0.47 [+0.06, +0.93] **clear** | 42.5 / 41.9, -0.59 [-1.84, +0.44] | 31.6 / 32.8, +1.15 [+0.60, +1.64] **clear** |
+| blind, turned | 47.4 / 47.4, +0.01 [-0.74, +0.75] | 41.7 / 41.0, -0.70 [-1.63, +0.17] | 28.7 / 30.4, +1.69 [+0.62, +2.76] **clear** |
+| blind, many | 44.0 / 44.6, +0.63 [+0.32, +0.96] **clear** | 35.7 / 34.9, -0.79 [-1.49, -0.15] clearly worse | 28.2 / 28.8, +0.62 [-0.06, +1.47] |
+
+| By the lines written before | named | self | blind |
+|---|---|---|---|
+| the gain over the whole time is more than having two nets | **no** | **no** | **no** |
+| in a new world it is more than having two nets | **yes** | **yes** | **no** (clear in turned only) |
+
+- **The gain over the whole time in the race is mostly the gain of having two nets.** In four of six it is level with long twice; in "many" with the poorer eyes a little more (+0.5, +0.6), which is not both worlds. So "it has both strengths" above, with self and blind, says less than it sounds: its line against long over the whole time would have been met by any second net.
+- **In a new world the gain is its own** with named (+4.6, +5.1) and self (+2.2, +1.2).
+- **Back in a known world** long twice is up to 0.9 better: the second net by the recipe helps there, the last 20 do not.
+- *Guesses:* whole time 15 / 20 / 20%: no, no, no. New world 85 / 65 / 50%: yes, yes, no. That long twice would be the better one over the whole time: wrong, they are level.
+- The lives of the changed program are the old ones to the last bit (`shortest.py same`: True, True).
+
+**What stays, in plain words.** With the work of two nets one can choose: two of the recipe, better by up to a point when an old world comes back; or the recipe and one who only knows the last moments, better by 1 to 5 in a world never seen. Over the whole time it makes no difference. **This line of tries ends here:** no other H, no third net, on these dice.

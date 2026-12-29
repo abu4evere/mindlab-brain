@@ -1,0 +1,49 @@
+
+outside_cifar, turned, 8 nets: long | its twin alone | long twice | H 10
+  whole time                76.1   76.1   76.3   76.2   together minus long twice -0.04 [-0.18, +0.09]
+  back in a known world     69.5   70.0   69.8   69.9   together minus long twice +0.10 [-0.31, +0.61]
+  back, first 30 steps      52.7   53.9   53.2   54.1   together minus long twice +0.88 [-0.68, +2.19]
+  in a new world            57.6   58.5   58.4   63.0   together minus long twice +4.63 [+0.82, +8.47] CLEAR
+  end of every stay         77.8   77.9   78.0   77.8   together minus long twice -0.18 [-0.31, -0.02] WORSE
+
+outside_cifar, many, 8 nets: long | its twin alone | long twice | H 10
+  whole time                75.2   75.1   75.4   75.4   together minus long twice +0.04 [-0.12, +0.20]
+  back in a known world     63.2   63.2   64.0   63.2   together minus long twice -0.81 [-1.88, +0.15]
+  back, first 30 steps      40.4   40.9   41.0   40.5   together minus long twice -0.47 [-1.91, +1.15]
+  in a new world            54.8   54.6   55.2   60.3   together minus long twice +5.12 [+3.23, +7.05] CLEAR
+  end of every stay         77.9   77.8   78.0   77.8   together minus long twice -0.23 [-0.36, -0.10] WORSE
+  more than having two nets, whole time: False | in a new world: True
+TWICE DONE
+
+outside_cifar_self, turned, 8 nets: long | its twin alone | long twice | H 10
+  whole time                55.8   55.8   56.7   56.6   together minus long twice -0.08 [-0.26, +0.07]
+  back in a known world     49.4   49.4   50.0   49.2   together minus long twice -0.85 [-1.24, -0.51] WORSE
+  back, first 30 steps      40.5   40.4   40.7   40.4   together minus long twice -0.29 [-0.84, +0.31]
+  in a new world            33.2   32.7   33.3   35.6   together minus long twice +2.23 [+0.52, +3.46] CLEAR
+  end of every stay         59.8   59.7   60.7   60.4   together minus long twice -0.33 [-0.76, +0.05]
+
+outside_cifar_self, many, 8 nets: long | its twin alone | long twice | H 10
+  whole time                52.8   52.8   53.8   54.3   together minus long twice +0.47 [+0.06, +0.93] CLEAR
+  back in a known world     42.0   41.7   42.5   41.9   together minus long twice -0.59 [-1.84, +0.44]
+  back, first 30 steps      31.7   32.2   32.0   31.6   together minus long twice -0.41 [-1.05, +0.30]
+  in a new world            31.3   31.3   31.6   32.8   together minus long twice +1.15 [+0.60, +1.64] CLEAR
+  end of every stay         58.5   58.7   59.6   59.9   together minus long twice +0.31 [-0.25, +1.03]
+  more than having two nets, whole time: False | in a new world: True
+TWICE DONE
+
+outside_cifar_blind, turned, 8 nets: long | its twin alone | long twice | H 10
+  whole time                46.8   46.3   47.4   47.4   together minus long twice +0.01 [-0.74, +0.75]
+  back in a known world     41.2   41.0   41.7   41.0   together minus long twice -0.70 [-1.63, +0.17]
+  back, first 30 steps      35.8   35.4   36.0   35.7   together minus long twice -0.30 [-1.26, +0.61]
+  in a new world            28.5   28.1   28.7   30.4   together minus long twice +1.69 [+0.62, +2.76] CLEAR
+  end of every stay         50.3   49.7   50.9   50.8   together minus long twice -0.08 [-0.89, +0.67]
+
+outside_cifar_blind, many, 8 nets: long | its twin alone | long twice | H 10
+  whole time                42.9   42.8   44.0   44.6   together minus long twice +0.63 [+0.32, +0.96] CLEAR
+  back in a known world     35.0   34.8   35.7   34.9   together minus long twice -0.79 [-1.49, -0.15] WORSE
+  back, first 30 steps      28.8   28.3   28.9   28.6   together minus long twice -0.26 [-0.71, +0.21]
+  in a new world            27.7   27.3   28.2   28.8   together minus long twice +0.62 [-0.06, +1.47]
+  end of every stay         47.9   47.7   49.0   49.7   together minus long twice +0.70 [+0.26, +1.17] CLEAR
+  more than having two nets, whole time: False | in a new world: False
+TWICE DONE
+ALL TWICE DONE

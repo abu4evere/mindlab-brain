@@ -1,0 +1,21 @@
+named turned whole: together 76.21, even 76.25, -0.04 [-0.18, +0.09]
+named turned back: together 69.94, even 69.84, +0.10 [-0.31, +0.62]
+named turned new: together 63.04, even 58.40, +4.63 [+0.71, +8.52] clear
+named many whole: together 75.43, even 75.39, +0.04 [-0.12, +0.20]
+named many back: together 63.21, even 64.02, -0.81 [-1.87, +0.17]
+named many new: together 60.32, even 55.20, +5.12 [+3.22, +7.01] clear
+both strengths: False | the choosing helps: False | costs nothing where the old comes back: True
+self turned whole: together 56.59, even 56.67, -0.08 [-0.26, +0.08]
+self turned back: together 49.19, even 50.04, -0.85 [-1.25, -0.51] clearly worse
+self turned new: together 35.58, even 33.35, +2.23 [+0.61, +3.46] clear
+self many whole: together 54.31, even 53.84, +0.47 [+0.07, +0.92] clear
+self many back: together 41.92, even 42.50, -0.59 [-1.82, +0.45]
+self many new: together 32.79, even 31.64, +1.15 [+0.61, +1.64] clear
+both strengths: True | the choosing helps: False | costs nothing where the old comes back: False
+blind turned whole: together 47.37, even 47.36, +0.01 [-0.77, +0.74]
+blind turned back: together 41.03, even 41.73, -0.70 [-1.63, +0.16]
+blind turned new: together 30.41, even 28.72, +1.69 [+0.68, +2.74] clear
+blind many whole: together 44.59, even 43.96, +0.63 [+0.32, +0.96] clear
+blind many back: together 34.95, even 35.73, -0.79 [-1.47, -0.12] clearly worse
+blind many new: together 28.77, even 28.15, +0.62 [-0.04, +1.53]
+both strengths: True | the choosing helps: False | costs nothing where the old comes back: False
