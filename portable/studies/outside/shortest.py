@@ -1,6 +1,6 @@
 """The simplest rival, only the last moments, with its best length (design/memory_outside_v14.md). EYES= | self | blind
   python shortest.py same          with 200 moments it must live the old life of recent+ (v8)
-  python shortest.py practice 4    20 moments, eyes 900, dice 920 to 923
+  python shortest.py practice 4 20,10,5    so many moments, eyes 900, dice 920 to 923
   python shortest.py race 4 50     that length, eyes 0 to 7, the lives of v8 (dice 100 to 107)
   python shortest.py show 50"""
 import json
@@ -30,9 +30,10 @@ if __name__ == "__main__":
             print(w, "the same life:", old["right"] == new["right"] and old["ends"] == new["ends"], flush=True)
     elif a[0] == "practice":
         with ProcessPoolExecutor(int(a[1])) as ex:
-            out = list(ex.map(race, [("recent20", w, s) for w in W for s in range(920, 924)]))
-        for w in W:
-            print(calm.HOME.name, w, "recent20", dict(zip(NAMES, np.mean([p for j, p, _ in out if j[1] == w], 0).round(1).tolist())), flush=True)
+            out = list(ex.map(race, [(f"recent{m}", w, s) for m in a[2].split(",") for w in W for s in range(920, 924)]))
+        for m in a[2].split(","):
+            for w in W:
+                print(calm.HOME.name, w, f"recent{m}", dict(zip(NAMES, np.mean([p for j, p, _ in out if j[:2] == (f"recent{m}", w)], 0).round(1).tolist())), flush=True)
     elif a[0] == "race":
         with ProcessPoolExecutor(int(a[1])) as ex:
             list(ex.map(race, [(f"recent{a[2]}", w, s) for w in W for s in SEEDS]))

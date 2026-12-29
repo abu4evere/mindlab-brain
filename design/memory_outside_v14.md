@@ -13,7 +13,7 @@
 
 By the rule written before (another length better than 200 by 0.5 or more in either world), named alone would not have asked for a new race; self and blind do (+0.9 and +0.6 in "many"). **So 200 was unfair to the rival, and a second race is owed.** In a new world 50 is even better than the recipe (named 62.1 and 57.0 against 53.6 and 54.5).
 
-**The race.** First 20 moments are tried too, on the practice eyes. Then for each kind of eyes the length with the best whole time in practice (mean of both worlds) is taken. Eyes 0 to 7 of each kind, the very lives of v8's race (dice 100 to 107), both worlds. long and all+ stay as they were.
+**The race.** First 20 moments are tried too, on the practice eyes. (13:23, named: 20 is better still, 73.7 / 72.9; so 10 and 5 too, for all eyes, until it turns.) Then for each kind of eyes the length with the best whole time in practice (mean of both worlds) is taken. Eyes 0 to 7 of each kind, the very lives of v8's race (dice 100 to 107), both worlds. long and all+ stay as they were.
 - **"It holds, also against the best length"** (for each kind of eyes) only if long is clearly better (99 of 100, over nets) in all four numbers: whole time and back in a known world, in both worlds. That is v8's line, word for word, with the better rival.
 - If not, v8's "yes" for these eyes is taken back, wherever it stands.
 - Read beside it, no line: in a new world.
