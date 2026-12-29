@@ -72,4 +72,8 @@ My three guesses for this were right.
 - **Runners alone catch fewer than eaters who do not even try:** they frighten the animals out of the land, so few are left to have young. Failing costs something here.
 - **Said openly: the animals do not hold out by themselves.** Where people hunt there are one or two at a time; the open edge brings the new ones. The aim said "animals live on beside a hunter". They do, but only so.
 
-**Before any Bob, still to be seen:** the same over 48,000 steps (running now); what a hunter gets who thinks only three steps ahead, as Bob does; and the creator's clear yes.
+**The long check (12:53, 8 new lands, 48,000 steps, an animal every 50 steps; `prey_long_out.txt`).** Eaters alone live on in 8 of 8, knowers alone in 8 of 8. In shared lands the eaters are gone in 8 of 8, already at the first count (8,000 steps). Knowers catch twice what eaters step on by accident (15 and 7 in 1,000 steps). Beside knowers there was an animal at the end in 4 of 8 lands, and one at a time on the average. All four guesses right, the last one just so.
+
+**What I do not like yet:** the plants the animals eat are nearly gone at the end (less than 1 of 100 cells; the good ones 18). So the animals live on what walks in, not on the land. Whether that is the animals' doing or happens without them too is to be looked at.
+
+**Before any Bob, still to be seen:** what a hunter gets who thinks only three steps ahead, as Bob does (running); and the creator's clear yes.
