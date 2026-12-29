@@ -3,6 +3,7 @@
   python both.py try 4         practice: eyes 900, dice 920 to 923
   python both.py run 4 H       the race: eyes 0 to 7, dice 400 to 407
   python both.py show H
+  python both.py twice 4 H     asked after the race: against two nets that both live by the recipe
 A life leaves `told/<world>/<way>_<seed>.npz`: how likely the net held the true answer of every new moment before it learned it, and at every asking what it says of the 500 photos (likelihoods). Out of these two files everything here is reckoned."""
 import json
 import sys
@@ -39,17 +40,18 @@ def one(job):
             truth.append(name)
     R.TELL = tell
     try:
-        if way == "long":
-            calm.HOW["told_long"] = dict(MIND=True, EXTRA=300)
-            old = base("told_long") / w / "catch" / f"{s}.json"
+        if way in ("long", "longtwin"):
+            how, R.TWIN = f"told_{way}", way == "longtwin"
+            calm.HOW[how] = dict(MIND=True, EXTRA=300)
+            old = base(how) / w / "catch" / f"{s}.json"
             if again and old.exists():
                 old.unlink()                                                # only this program's own file
-            calm.one(("told_long", w, "catch", s))
+            calm.one((how, w, "catch", s))
             r = json.loads(old.read_text())
         else:
             r = known.life(w, way, s, json.loads((base("told_long") / w / "catch" / f"{s}.json").read_text())["caught"])
     finally:
-        R.TELL = None
+        R.TELL, R.TWIN = None, False
     p.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(p, heard=np.array(heard), asked=np.array(asked), truth=np.array(truth), right=np.array(r["right"]), ends=np.array(r["ends"]))
     return job
@@ -108,6 +110,27 @@ if __name__ == "__main__":
                 for k in X[0]:
                     print(f"{calm.HOME.name:20s}{w:8s}{k:24s}" + "  ".join(f"{n} {np.mean([x[k][i] for x in X]):.1f}" for i, n in enumerate(NAMES)), flush=True)
         print("BOTH DONE", flush=True)
+    if a[0] == "twice":
+        with ProcessPoolExecutor(int(a[1])) as ex:
+            list(ex.map(one, [("longtwin", w, s, False) for s in SEEDS for w in W]))
+        n, h, ok = len(SEEDS), int(a[2]), {}
+        pick = np.random.default_rng(0).integers(n, size=(10_000, n))
+        for w in W:
+            X, Y, Z = [ways(w, s, (h,)) for s in SEEDS], [], []
+            for s in SEEDS:
+                p, q = (np.load(told(k, w, s)) for k in ("long", "longtwin"))
+                assert (p["truth"] == q["truth"]).all()
+                Y.append(numbers(100 * ((p["asked"] + q["asked"]).argmax(2) == p["truth"]).mean(1), p["ends"], w))
+                Z.append(numbers(q["right"], p["ends"], w))
+            print(f"\n{calm.HOME.name}, {w}, {n} nets: long | its twin alone | long twice | H {h}")
+            for i, name in enumerate(NAMES):
+                v = [np.array([x["long"][i] for x in X]), np.array(Z)[:, i], np.array(Y)[:, i], np.array([x[f"H {h}"][i] for x in X])]
+                d = v[3] - v[2]
+                lo, hi = np.percentile(d[pick].mean(1), [.5, 99.5])
+                ok[w, i] = lo > 0
+                print(f"  {name:24s}" + " ".join(f"{x.mean():6.1f}" for x in v) + f"   together minus long twice {d.mean():+.2f} [{lo:+.2f}, {hi:+.2f}]{' CLEAR' if lo > 0 else ' WORSE' if hi < 0 else ''}")
+        print("  more than having two nets, whole time:", all(ok[w, 0] for w in W), "| in a new world:", all(ok[w, 3] for w in W))
+        print("TWICE DONE", flush=True)
     if a[0] in ("run", "show"):
         h = int(a[2] if a[0] == "run" else a[1])
         n, me, rows = len(SEEDS), f"H {h}", {}

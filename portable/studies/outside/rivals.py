@@ -36,6 +36,7 @@ STEADY = 0                                                                  # (s
 NAMES = False                                                               # (fresh.py) from days that are passed over he still relives the answers that hold there: judged answer by answer, over all those days together
 SINCE = False                                                               # (holds.py) the answers judged by everything heard since the last sign, up to 200 moments, and for every stay (the time between two signs) apart
 EVEN = False                                                                # (fresh.py) every answer gets the same share of the relived moments
+TWIN = False                                                                # (both.py) the same life with another beginning of the net and other dice for what it relives
 TELL = None                                                                 # (both.py) is shown the net before every asking and before every new moment is learned; it changes nothing
 ALSO = None                                                                 # (steady.py) a folder: the 100 extra lessons come at the steps of the catch in there too
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
@@ -44,6 +45,8 @@ file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 def life(world, way, seed):
     d = load_digits()
     dice, start, relive = (np.random.default_rng([seed, k, 2]) for k in range(3))
+    if TWIN:
+        start, relive = (np.random.default_rng([seed, k, 3]) for k in (1, 2))
     others, drop = np.random.default_rng([seed, 7, 2]), np.random.default_rng([seed, 8, 2])
     order = dice.permutation(len(d.data))
     X, y = d.data[order] / 16, d.target[order]

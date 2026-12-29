@@ -1,0 +1,49 @@
+BOTH DONE
+
+outside_cifar, turned, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                76.1   75.0   76.0   76.4   76.2   minus long +0.16 [-0.06, +0.35]  minus recent20 +1.22 [+0.95, +1.51] CLEAR  minus evenly +0.19 [+0.08, +0.30] CLEAR  
+  back in a known world     69.5   65.4   68.7   70.2   69.9   minus long +0.46 [+0.09, +0.87] CLEAR  minus recent20 +4.51 [+3.42, +5.49] CLEAR  minus evenly +1.24 [+0.66, +1.85] CLEAR  
+  back, first 30 steps      52.7   50.0   52.4   54.5   54.1   minus long +1.44 [+0.38, +2.51] CLEAR  minus recent20 +4.14 [+3.22, +4.85] CLEAR  minus evenly +1.69 [+0.81, +2.61] CLEAR  
+  in a new world            57.6   63.2   62.0   63.5   63.0   minus long +5.48 [+1.91, +9.20] CLEAR  minus recent20 -0.19 [-0.87, +0.61]  minus evenly +1.05 [-0.17, +2.40]  
+  end of every stay         77.8   76.9   77.7   78.0   77.8   minus long +0.01 [-0.30, +0.24]  minus recent20 +0.91 [+0.51, +1.51] CLEAR  minus evenly +0.08 [-0.02, +0.21]  
+
+outside_cifar, many, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                75.2   74.3   75.2   75.7   75.4   minus long +0.23 [+0.08, +0.37] CLEAR  minus recent20 +1.14 [+1.03, +1.26] CLEAR  minus evenly +0.21 [+0.17, +0.26] CLEAR  
+  back in a known world     63.2   57.8   61.4   63.4   63.2   minus long -0.02 [-0.16, +0.17]  minus recent20 +5.44 [+4.86, +6.03] CLEAR  minus evenly +1.86 [+1.60, +2.16] CLEAR  
+  back, first 30 steps      40.4   37.1   38.9   40.8   40.5   minus long +0.18 [-0.07, +0.71]  minus recent20 +3.41 [+2.50, +4.17] CLEAR  minus evenly +1.63 [+1.42, +1.84] CLEAR  
+  in a new world            54.8   60.3   59.4   60.7   60.3   minus long +5.48 [+3.09, +8.11] CLEAR  minus recent20 +0.01 [-0.35, +0.36]  minus evenly +0.92 [+0.11, +1.70] CLEAR  
+  end of every stay         77.9   77.1   77.7   78.0   77.8   minus long -0.10 [-0.22, +0.06]  minus recent20 +0.74 [+0.59, +0.85] CLEAR  minus evenly +0.07 [+0.02, +0.12] CLEAR  
+  both strengths: False | the choosing helps: True | costs nothing where the old comes back: True
+BOTH DONE
+
+outside_cifar_self, turned, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                55.8   54.1   56.2   56.7   56.6   minus long +0.77 [+0.48, +1.14] CLEAR  minus recent20 +2.50 [+1.93, +3.17] CLEAR  minus evenly +0.38 [+0.10, +0.67] CLEAR  
+  back in a known world     49.4   39.1   44.8   49.4   49.2   minus long -0.19 [-0.29, -0.10] WORSE  minus recent20 +10.07 [+7.66, +12.83] CLEAR  minus evenly +4.36 [+3.32, +5.39] CLEAR  
+  back, first 30 steps      40.5   34.6   37.5   40.6   40.4   minus long -0.10 [-0.22, +0.01]  minus recent20 +5.84 [+4.00, +7.86] CLEAR  minus evenly +2.87 [+1.90, +3.85] CLEAR  
+  in a new world            33.2   35.7   34.7   36.1   35.6   minus long +2.36 [+0.42, +3.67] CLEAR  minus recent20 -0.08 [-0.49, +0.65]  minus evenly +0.89 [-0.22, +1.97]  
+  end of every stay         59.8   59.2   60.6   60.2   60.4   minus long +0.58 [+0.11, +1.06] CLEAR  minus recent20 +1.18 [+0.84, +1.54] CLEAR  minus evenly -0.19 [-0.39, -0.04] WORSE  
+
+outside_cifar_self, many, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                52.8   51.8   53.8   54.4   54.3   minus long +1.50 [+0.96, +2.19] CLEAR  minus recent20 +2.47 [+1.64, +3.15] CLEAR  minus evenly +0.49 [+0.01, +0.83] CLEAR  
+  back in a known world     42.0   30.9   36.9   42.0   41.9   minus long -0.09 [-0.13, -0.06] WORSE  minus recent20 +11.01 [+8.66, +13.15] CLEAR  minus evenly +5.06 [+3.70, +6.10] CLEAR  
+  back, first 30 steps      31.7   26.6   28.9   31.7   31.6   minus long -0.08 [-0.17, -0.02] WORSE  minus recent20 +4.96 [+3.93, +6.33] CLEAR  minus evenly +2.70 [+2.06, +3.48] CLEAR  
+  in a new world            31.3   32.7   32.3   33.4   32.8   minus long +1.50 [+0.86, +2.14] CLEAR  minus recent20 +0.11 [-0.16, +0.47]  minus evenly +0.45 [+0.16, +0.77] CLEAR  
+  end of every stay         58.5   59.0   60.3   59.9   59.9   minus long +1.45 [+0.55, +2.63] CLEAR  minus recent20 +0.93 [+0.32, +1.45] CLEAR  minus evenly -0.33 [-0.66, -0.06] WORSE  
+  both strengths: True | the choosing helps: True | costs nothing where the old comes back: False
+BOTH DONE
+
+outside_cifar_blind, turned, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                46.8   45.1   47.4   47.5   47.4   minus long +0.59 [+0.35, +0.84] CLEAR  minus recent20 +2.28 [+1.95, +2.69] CLEAR  minus evenly -0.01 [-0.31, +0.21]  
+  back in a known world     41.2   33.6   38.3   41.2   41.0   minus long -0.19 [-0.55, +0.01]  minus recent20 +7.42 [+5.90, +9.01] CLEAR  minus evenly +2.72 [+1.85, +3.58] CLEAR  
+  back, first 30 steps      35.8   30.3   33.6   35.9   35.7   minus long -0.14 [-0.47, +0.01]  minus recent20 +5.43 [+4.54, +6.47] CLEAR  minus evenly +2.14 [+1.57, +2.66] CLEAR  
+  in a new world            28.5   30.3   30.0   30.8   30.4   minus long +1.87 [+1.18, +2.70] CLEAR  minus recent20 +0.14 [-0.21, +0.44]  minus evenly +0.40 [-0.16, +0.83]  
+  end of every stay         50.3   49.7   51.3   50.8   50.8   minus long +0.53 [+0.08, +1.00] CLEAR  minus recent20 +1.19 [+0.44, +1.94] CLEAR  minus evenly -0.47 [-0.72, -0.28] WORSE  
+
+outside_cifar_blind, many, 8 nets: long | recent20 | evenly | the better one, known | H 10
+  whole time                42.9   42.9   44.5   44.7   44.6   minus long +1.67 [+1.24, +2.08] CLEAR  minus recent20 +1.72 [+0.99, +2.39] CLEAR  minus evenly +0.06 [-0.36, +0.35]  
+  back in a known world     35.0   27.0   31.7   35.1   34.9   minus long -0.09 [-0.15, -0.05] WORSE  minus recent20 +7.91 [+6.13, +9.51] CLEAR  minus evenly +3.24 [+2.12, +4.24] CLEAR  
+  back, first 30 steps      28.8   24.0   26.6   28.9   28.6   minus long -0.20 [-0.34, -0.11] WORSE  minus recent20 +4.56 [+3.52, +5.75] CLEAR  minus evenly +2.03 [+1.25, +2.86] CLEAR  
+  in a new world            27.7   28.3   28.6   29.3   28.8   minus long +1.12 [+0.46, +1.81] CLEAR  minus recent20 +0.44 [-0.16, +1.19]  minus evenly +0.16 [-0.14, +0.45]  
+  end of every stay         47.9   49.2   50.2   49.9   49.7   minus long +1.88 [+1.23, +2.72] CLEAR  minus recent20 +0.54 [+0.08, +0.93] CLEAR  minus evenly -0.48 [-0.78, -0.20] WORSE  
+  both strengths: True | the choosing helps: False | costs nothing where the old comes back: False
+ALL RACES DONE

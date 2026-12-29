@@ -1,6 +1,6 @@
 # Two that foresee, and who foresaw better lately speaks louder (v15, 29 Dec 2026)
 
-**Status: thought, rule and guesses, written 16:21, before any life of it.**
+**Status: raced and counted twice (29 Dec), see the end.** Written 16:21, before any life of it.
 
 **Why.** v14 left a clear picture. The recipe (long: keeps everything, passes over days that do not fit) is far ahead where an old world comes back. Who relives only the last 20 moments is about 5 ahead in a new world. The creator, 29 Dec, about 16:10: "what is happening with memory itself why we stoped it". Five tries to make the recipe itself judge better in a new world failed (v10, v11, v13): at the first steps it has heard too little to know which old days fit.
 
@@ -59,3 +59,40 @@ Right of 100: whole time / back in a known world / in a new world.
 - That line could hardly be met: who always knows the better of the two gains 3.3 there. I had not looked at that before writing it.
 - **I race all the same, against my own gate, and say so.** The gate was there to save hours, not to carry a claim. The race has dice never used, H is fixed at 10, and its lines stay word for word as written before the practice. No second try after it with another H or another rule.
 - Guesses: passes the practice 60%: did not come. H 10 or 20, 60%: came.
+
+---
+
+# The race (29 Dec, 16:51; 8 nets of each kind, dice 400 to 407, H = 10; `both_out.txt`)
+
+Right of 100: whole time / back in a known world / in a new world.
+
+| | long | last 20 | evenly | **together** | the better one, known |
+|---|---|---|---|---|---|
+| named, turned | 76.1 / 69.5 / 57.6 | 75.0 / 65.4 / 63.2 | 76.0 / 68.7 / 62.0 | 76.2 / 69.9 / 63.0 | 76.4 / 70.2 / 63.5 |
+| named, many | 75.2 / 63.2 / 54.8 | 74.3 / 57.8 / 60.3 | 75.2 / 61.4 / 59.4 | 75.4 / 63.2 / 60.3 | 75.7 / 63.4 / 60.7 |
+| self, turned | 55.8 / 49.4 / 33.2 | 54.1 / 39.1 / 35.7 | 56.2 / 44.8 / 34.7 | 56.6 / 49.2 / 35.6 | 56.7 / 49.4 / 36.1 |
+| self, many | 52.8 / 42.0 / 31.3 | 51.8 / 30.9 / 32.7 | 53.8 / 36.9 / 32.3 | 54.3 / 41.9 / 32.8 | 54.4 / 42.0 / 33.4 |
+| blind, turned | 46.8 / 41.2 / 28.5 | 45.1 / 33.6 / 30.3 | 47.4 / 38.3 / 30.0 | 47.4 / 41.0 / 30.4 | 47.5 / 41.2 / 30.8 |
+| blind, many | 42.9 / 35.0 / 27.7 | 42.9 / 27.0 / 28.3 | 44.5 / 31.7 / 28.6 | 44.6 / 34.9 / 28.8 | 44.7 / 35.1 / 29.3 |
+
+| By the lines written before | named | self | blind |
+|---|---|---|---|
+| it has both strengths | **no** | **yes** | **yes** |
+| the choosing helps (against evenly, whole time) | **yes** | **yes** | **no** |
+| it costs nothing where the old comes back | **yes** | **no** | **no** |
+
+- **Named misses "both strengths" by one of eight comparisons:** whole time against long in turned, +0.16 [-0.06, +0.35]. The other seven are clear. The word stays no.
+- **In a new world** it is as good as the last 20 (no clear difference in any of six) and clearly better than long in all six: named +5.5 and +5.5, self +2.4 and +1.5, blind +1.9 and +1.1.
+- **Back in a known world** it is clearly better than the last 20 in all six (4.5 to 11.0). Against long it loses at most 0.2; with self (both worlds) and blind (many) that small loss is clear, so by the line the word is no.
+- **Over the whole time** the gain on long is small: 0.2 with named, 0.6 to 1.7 with the poorer eyes.
+- It gets nearly all there is to get by choosing: 0.1 to 0.3 below somebody who always knows the better one over the whole time.
+- **Second count** (`both_second.py`, written before the race): the same words nine times of nine, the same numbers.
+- **Guesses:** both strengths, named 65% (no), self 45% (yes), blind 25% (yes). The choosing helps, named 60% (yes). Costs nothing, named 45% (yes).
+
+**What it is not.** Not a better way to judge old memories: the recipe is as slow in a new world as before. Another net stands beside it and is listened to while the recipe is lost. That is old ground (paired learners, 2008).
+
+## Asked after the race: is it only that two nets know more than one? (written before its first life)
+Together has two nets, long has one. Two nets of any kind, asked together, are usually better than one. So the fair twin is **long twice**: a second net by the same recipe in the same life, with another beginning and other dice for what it relives, both always speaking equally loud. Same dice 400 to 407, so this is a look after the fact, no new race.
+- **"The gain over the whole time is more than having two nets"** only if together is clearly better than long twice over the whole time in both worlds.
+- **"In a new world it is more than having two nets"** the same, in a new world.
+- *Guesses:* whole time, named / self / blind: 15 / 20 / 20%. In a new world: 85 / 65 / 50%. I expect long twice to be the better one over the whole time.

@@ -1,4 +1,4 @@
-"""Second count of v15, written before the race (29 Dec 2026, 16:23). Own reading, own reckoning of the weights, own dice.   python both_second.py <output folder> <'' self blind> <H>"""
+"""Second count of v15, written before the race (29 Dec 2026, 16:23). Own reading, own reckoning of the weights, own dice.   python both_second.py <output folder> <'' self blind> <H> [twice]      twice: instead of "even", two nets that both live by the recipe"""
 import math
 import random
 import sys
@@ -12,13 +12,14 @@ PLAN, rng = dict(turned="HAHAHA", many="HABHCABCHA"), random.Random(15)
 
 def life(w, s):
     a, b = np.load(f"{base}/{w}/long_{s}.npz"), np.load(f"{base}/{w}/recent20_{s}.npz")
+    c = np.load(f"{base}/{w}/longtwin_{s}.npz")["asked"].astype(float) if sys.argv[4:] == ["twice"] else b["asked"].astype(float)
     ha, hb, A, B, T, ends = a["heard"], b["heard"], a["asked"].astype(float), b["asked"].astype(float), a["truth"], [0, *a["ends"]]
     keep, la, lb, score = 2 ** (-2 / H), 0.0, 0.0, {k: [] for k in ("long", "last", "even", "mix")}     # a step brings two moments
     for t in range(len(ha)):
         if t % 10 == 0:
             m = max(la, lb)
             wa, wb = math.exp(la - m), math.exp(lb - m)
-            for k, P in (("long", A[t // 10]), ("last", B[t // 10]), ("even", A[t // 10] + B[t // 10]), ("mix", wa * A[t // 10] + wb * B[t // 10])):
+            for k, P in (("long", A[t // 10]), ("last", B[t // 10]), ("even", A[t // 10] + c[t // 10]), ("mix", wa * A[t // 10] + wb * B[t // 10])):
                 score[k].append(100 * np.mean(np.argmax(P, 1) == T[t // 10]))
         la = keep * la + sum(math.log(max(.01, v)) for v in ha[t])
         lb = keep * lb + sum(math.log(max(.01, v)) for v in hb[t])
