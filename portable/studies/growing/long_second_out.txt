@@ -1,0 +1,21 @@
+price 0 14 lands
+  SIZE    +1.37 | -0.40 to +1.09 clear
+  cells   +0.79 | -0.99 to +0.68 clear
+  memory  +1.29 | -0.99 to +1.02 clear
+  speed   +0.07 | -1.03 to +1.07 
+  curious -1.29 | -1.22 to +1.09 clear
+  nothing -0.29 | -1.27 to +1.15 
+price 0.05 15 lands
+  SIZE    +0.25 | -0.34 to +1.10 
+  cells   +0.06 | -0.90 to +0.66 
+  memory  +0.21 | -0.98 to +1.04 
+  speed   +0.25 | -1.13 to +1.12 
+  curious -2.06 | -1.13 to +1.07 clear
+  nothing +0.06 | -1.22 to +1.22 
+price 0.2 12 lands
+  SIZE    -0.65 | -0.39 to +1.13 clear
+  cells   -0.34 | -1.03 to +0.70 
+  memory  -1.19 | -1.01 to +1.04 clear
+  speed   +0.20 | -1.26 to +1.16 
+  curious -1.47 | -1.32 to +1.29 clear
+  nothing -0.34 | -1.27 to +1.22 

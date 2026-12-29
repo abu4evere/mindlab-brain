@@ -1,6 +1,6 @@
 # The long look: a people of Bobs over many generations (v1, 28 Dec 2026)
 
-**Status: written before its first Bob. A look is a hint, no test.**
+**Status: written before its first Bob. A look is a hint, no test. The 64 lands are done and counted twice (29 Dec, 11:38), see the end; the newborns, the second half of the answer, are running.**
 The creator, 28 Dec, about 14:03: "i want you to fully lock in with putting our brain in world and grow it through generational evolution just like we discussed yesterday bro".
 It is the step that `growing_brains_v1.md` names for the answer look 71 gave ("cells or memory pay"). Look 71 also said: only just, and not through more children. So this look can well end in a no.
 
@@ -75,3 +75,29 @@ The land's nose is computed faster than before (`Quick` in `long.py`); a land of
 
 ## Prior work
 Nothing here is claimed as new. A world without a score where only births and deaths choose: Polyworld (Yaeger 1994). Selection switched off to see luck: Yaeger, Griffith & Sporns 2008, and the "neutral shadows" of Bedau, Snyder and Packard, made general by Rechtsteiner & Bedau 1999 [search summary]. Throwing dice again down a known family tree is "gene dropping" (MacCluer, VandeBerg, Read & Ryder 1986, Zoo Biology) [search summary]. Networks that change size with and without a price: Heesom-Green, Shock & Nitschke 2025; there strong seasons kept brains small. The same group in 2026 (arXiv 2609.15569) [read for me in full]: changing worlds did not make brains bigger; a written score, no check against luck. Offspring that inherit how they learn, with a learning life of their own: Kozielska & Weissing. How much of each was read: `growing_bobs_sketch_v1.md`, and here where it says so.
+
+## What came out, first half: the lands (29 Dec, 11:38)
+All 64 lands done; no build was read before. `portable/studies/growing/long_out.txt`. Counted a second time with code written and committed before any build was read (`long_second.py`, 6ea33811f; `long_second_out.txt`): the same middles, the same words; the ends of the dice differ a little, because the draws are others. 58 lands lived on the second PC, 6 here; price 0.2 land 213 lived on both by chance: all 2,672 lives the same.
+**May it be read?** Yes: 14, 15 and 12 of 16 lands live on at prices 0, 0.05 and 0.2 (6 needed); "nothing" is clear nowhere; the limit of 240 bodies was never reached. 77 to 97 generations.
+
+At the end against the first parent, in doublings (+1 = twice, -1 = half); in brackets 99 of 100 of the dice on the same family trees:
+
+| | price 0 | price 0.05 | price 0.2 |
+|---|---|---|---|
+| **SIZE** | **+1.37** [-0.28, +1.14] **clear** | +0.25 [-0.34, +1.11] | **-0.65** [-0.43, +1.22] **clear** |
+| cells | +0.79 [-0.89, +0.63] clear | +0.06 [-0.84, +0.63] | -0.34 [-0.93, +0.76] |
+| memory | +1.29 [-0.99, +0.96] clear | +0.21 [-0.96, +0.94] | -1.19 [-1.10, +0.98] clear |
+| speed | +0.07 [-1.22, +1.13] | +0.25 [-1.13, +1.22] | +0.20 [-1.32, +1.26] |
+| curious | -1.29 [-1.18, +1.07] clear | -2.06 [-1.20, +1.12] clear | -1.47 [-1.37, +1.28] clear |
+| nothing | -0.29 [-1.18, +1.28] | +0.06 [-1.13, +1.19] | -0.34 [-1.28, +1.25] |
+
+**In plain words**
+- **When a bigger brain costs nothing, brains became about 2.6 times as big, more than luck alone makes them.** They are bigger than the first parent's in all 14 lands. Both parts grew, the cells and the memory.
+- **At the small price nothing clear happened to the size.**
+- **At the high price brains became smaller, to about two thirds,** in all 12 lands. By the words above: "in this land small brains win at this price".
+- **At every price the pull to try things became weaker,** to between a quarter and two fifths of the first parent's. Not asked for in the plan's first line, and no guess was written for it.
+- As many bodies live in the lands as where nothing may change (29.3, 27.8 and 30.7 against 28.4 at the end). So bigger brains did not make a bigger people.
+
+**What may not be said yet:** that the brain grew *because it paid*. For that the late ones must live longer as newborns than the first parent. The newborns started at 11:39 on the second PC.
+
+**Guesses against it:** SIZE up at price 0 (25%): yes. SIZE down at 0.05 (30%): no. SIZE down at 0.2 (80%): yes. Speed up (35, 35, 45%): nowhere. At least 12 of 16 lands live on at price 0 (65%): yes, 14. "nothing" clear somewhere (3%): no. More bodies than in "same", at price 0.2 (60%) and 0 (30%): 30.7 and 29.3 against 28.4, no interval was planned for this, so it stays a look.
