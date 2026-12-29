@@ -1,0 +1,18 @@
+24 lands; moments beside another late in life: strength 4136, closed 4412, random 123, newborn 2; the computer's limit reached in strength 0, closed 0, random 0, newborn 0
+                                                    strength    closed    random   newborn   strength minus closed | minus random [99 of 100, over lands]
+beside a ripe hard fruit, of 1,000 steps               63.91     65.19     30.23     54.67      -1.27 [-5.47, +3.14]       |   +33.68 [+28.79, +40.02] clear
+early: pushes when alone, of 100                       38.59     39.11     25.01     50.26      -0.53 [-2.32, +1.26]       |   +13.57 [+11.14, +15.87] clear
+early: pushes beside another, of 100                   31.69     38.02     27.59     19.58      -6.33 [-12.61, -0.67] clear |    +4.10 [+0.01, +8.46] clear
+late: pushes when alone, of 100                        38.56     36.67     25.37     63.94      +1.89 [+0.08, +3.53] clear |   +13.18 [+11.36, +15.00] clear
+late: pushes beside another, of 100                    34.99     38.74     25.20      0.00      -3.75 [-9.58, +1.81]       |    +9.78 [+0.44, +23.18] clear
+early: beside another minus alone                      -6.89     -1.09      2.58    -30.68      -5.80 [-12.49, +0.39]       |    -9.47 [-14.45, -3.68] clear
+late: beside another minus alone                       -3.57      2.06     -0.17    -63.94      -5.64 [-11.37, -0.19] clear |    -3.40 [-12.54, +9.83]      
+late minus early of that                                3.32      3.16     -2.75    -33.25      +0.16 [-9.38, +9.94]       |    +6.07 [-5.63, +19.59]      
+opened by two or more, a land                           3.88      0.00      0.21      0.08      +3.88 [+2.83, +5.12] clear |    +3.67 [+2.67, +4.79] clear
+opened by one, a land                                   0.00      0.00      0.00      0.00      +0.00 [+0.00, +0.00]       |    +0.00 [+0.00, +0.00]      
+burst by themselves, a land                           192.42    189.75     58.00     30.08      +2.67 [-1.21, +12.67]       |  +134.42 [+129.54, +138.79] clear
+opened together, of 1,000 moments beside another       11.40      0.00      3.88      0.49     +11.40 [+8.19, +15.50] clear |    +7.52 [+3.37, +11.72] clear
+pieces eaten, of 1,000 steps                            1.59      1.51      1.08      0.16      +0.07 [-0.06, +0.21]       |    +0.50 [+0.32, +0.69] clear
+children, of 1,000 steps                                0.09      0.10      0.00      0.00      -0.01 [-0.02, +0.01]       |    +0.09 [+0.08, +0.10] clear
+steps lived, first ones                              2452.28   2388.15   1246.18    809.71     +64.14 [-49.19, +194.84]       | +1206.11 [+1104.22, +1322.92] clear
+in the land where strength adds, late minus early of (beside another minus alone):    +3.32 [-1.89, +8.54]      

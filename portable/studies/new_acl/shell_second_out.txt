@@ -1,0 +1,42 @@
+lands 24
+late_with {'strength': 4136, 'closed': 4412, 'random': 123, 'newborn': 2}
+limit {'strength': 0, 'closed': 0, 'random': 0, 'newborn': 0}
+== means
+  strength           beside 63.91  early_alone 38.59  early_with 31.69  late_alone 38.56  late_with 34.99  early_diff -6.89  late_diff -3.57  late_minus_early 3.32  together_land 3.88  one_land 0.00  self_land 192.42  together_rate 11.40  pieces 1.59  children 0.09  firsts 2452.28
+  closed             beside 65.19  early_alone 39.11  early_with 38.02  late_alone 36.67  late_with 38.74  early_diff -1.09  late_diff 2.06  late_minus_early 3.16  together_land 0.00  one_land 0.00  self_land 189.75  together_rate 0.00  pieces 1.51  children 0.10  firsts 2388.15
+  random             beside 30.23  early_alone 25.01  early_with 27.59  late_alone 25.37  late_with 25.20  early_diff 2.58  late_diff -0.17  late_minus_early -2.75  together_land 0.21  one_land 0.00  self_land 58.00  together_rate 3.88  pieces 1.08  children 0.00  firsts 1246.18
+  newborn            beside 54.67  early_alone 50.26  early_with 19.58  late_alone 63.94  late_with 0.00  early_diff -30.68  late_diff -63.94  late_minus_early -33.25  together_land 0.08  one_land 0.00  self_land 30.08  together_rate 0.49  pieces 0.16  children 0.00  firsts 809.71
+== minus closed
+  beside             -1.27 [-5.75, +3.13]
+  early_alone        -0.53 [-2.33, +1.27]
+  early_with         -6.33 [-12.41, -0.55]
+  late_alone         +1.89 [+0.09, +3.53]
+  late_with          -3.75 [-9.81, +1.98]
+  early_diff         -5.80 [-12.20, +0.47]
+  late_diff          -5.64 [-11.58, +0.02]
+  late_minus_early   +0.16 [-9.77, +10.16]
+  together_land      +3.88 [+2.79, +5.12]
+  one_land           +0.00 [+0.00, +0.00]
+  self_land          +2.67 [-1.21, +12.62]
+  together_rate      +11.40 [+8.17, +15.65]
+  pieces             +0.07 [-0.06, +0.21]
+  children           -0.01 [-0.02, +0.01]
+  firsts             +64.14 [-48.01, +187.39]
+== minus random
+  beside             +33.68 [+28.88, +39.93]
+  early_alone        +13.57 [+11.20, +15.85]
+  early_with         +4.10 [-0.03, +8.48]
+  late_alone         +13.18 [+11.38, +15.03]
+  late_with          +9.78 [+0.57, +23.70]
+  early_diff         -9.47 [-14.63, -3.84]
+  late_diff          -3.40 [-12.52, +10.70]
+  late_minus_early   +6.07 [-5.47, +20.02]
+  together_land      +3.67 [+2.71, +4.79]
+  one_land           +0.00 [+0.00, +0.00]
+  self_land          +134.42 [+129.62, +138.92]
+  together_rate      +7.52 [+3.37, +11.78]
+  pieces             +0.50 [+0.31, +0.69]
+  children           +0.09 [+0.08, +0.10]
+  firsts             +1206.11 [+1102.27, +1325.07]
+late minus early (3.32078517093624, -1.8115820590492575, 8.521423102117929)
+WORDS {'readable': True, 'enough moments': True, 'learned to use the other one': False, 'open more together': True, 'go to the trees': True, 'it pays': False}

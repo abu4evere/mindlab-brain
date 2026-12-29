@@ -1,6 +1,6 @@
 # The new ACL: Bob's land, one law of nature at a time (v1, 28 Dec 2026)
 
-**Status: a direction the creator said yes to, and the plan of its first piece, written before the first Bob of these lands.** The creator, 28 Dec, 19:29: "Why dont we using acl i mean why we are not making acl world that feedback loop like everything we learned"; and to turning Bob's land into the new ACL one law at a time, first the hard fruit in a copy, once the earth-smell test is done: "Ok good" (19:31).
+**Status: a direction the creator said yes to, and the plan of its first piece, written before the first Bob of these lands. The first piece is done (29 Dec, 05:14), see the end: he did not learn to use the other one.** The creator, 28 Dec, 19:29: "Why dont we using acl i mean why we are not making acl world that feedback loop like everything we learned"; and to turning Bob's land into the new ACL one law at a time, first the hard fruit in a copy, once the earth-smell test is done: "Ok good" (19:31).
 
 ## Why not the ACL we have
 - Its people choose ready-made actions (hunt, give, court, attack), and the world does them. The meaning is in the action. In November a learning brain beside the old rules was decoration (NB1), and without them every test world died within a year (NB2).
@@ -38,3 +38,31 @@ Without trees it is the old land to the last bit (land 77). One who pushes alone
 
 ## When it starts
 After the earth-smell test, whatever that says. If he did not learn to dig there, a no here says less about others and more about how little he learns from things at all.
+
+## What came out (29 Dec, 05:14)
+`portable/studies/new_acl/shell_out.txt`; all 24 lands, the limit of bodies never reached, 4,136 and 4,412 late moments beside another in strength and closed: readable. Counted a second time with code written and committed before any result was read (`shell_second.py`, ae17ec4a2): the same, and the same words.
+
+| Mean over 24 lands | strength | closed | random moves | never learns |
+|---|---|---|---|---|
+| at a ripe hard fruit, of 1,000 steps | 63.9 | 65.2 | 30.2 | 54.7 |
+| late: pushes when alone, of 100 moments | 38.6 | 36.7 | 25.4 | (few) |
+| late: pushes beside another, of 100 moments | 35.0 | 38.7 | 25.2 | (2 moments) |
+| opened by two or more, a land | 3.9 | 0 | 0.2 | 0.1 |
+| the same, of 1,000 moments beside another | 11.4 | 0 | 3.9 | 0.5 |
+| children, of 1,000 steps | 0.09 | 0.10 | 0.00 | 0.00 |
+| steps lived, first ones | 2,452 | 2,388 | 1,246 | 810 |
+
+**The words**
+- **"He learned to use the other one": no.** Beside another he pushes not more but a little less than alone. Against closed lands the difference even lies on the wrong side (-5.6 [-11.4, -0.2]; in the second count the end just touches 0), and late in life it is not clearly more than early (+3.3 [-1.9, +8.5]).
+- **"They open more together": yes** (+7.5 [+3.4, +11.7] of 1,000 moments against random moves). As said before, this is not learning: they stand at the trees more, and they push more.
+- **"They go to the trees": yes** against random moves (+33.7 [+28.8, +40.0]).
+- **"It pays": no.** Children -0.01 [-0.02, +0.01], steps lived +64 [-49, +195] against closed.
+
+**Guesses:** go to the trees 60%: yes. Open more together 25%: yes, I was too low. Learned to use the other one 8%: no. It pays 15%: no.
+
+**Asked afterwards, so it decides nothing** (`shell_after_out.txt`)
+- In his first 1,000 steps he is at the hard fruit no more than a newborn who never learns (54 and 53 of 1,000). Later he is there more (+15.5 [+9.0, +22.3]), in closed lands as well (+10.6 [+3.6, +17.7]). So part of the going comes with his life; but what he goes for is the smell, not what a push does.
+- **In closed lands a push never does anything, and after a whole life he still pushes in 37 of 100 moments** (early 39; -2.2 [-4.4, -0.1]). He does feel that he was stopped. This is the plainest thing seen here.
+- 93 fruits were opened together in 24 lands, by 157 of 1,470 bodies; 26 bodies did it more than once, the most three times. A lesson that comes once in a life has little chance.
+
+**What it says, as written before the start:** the earth-smell test was a no, so this no says less about others and more about how little he learns from things. Next question: he pushes against a thing that never gives. Does he expect it to give?
