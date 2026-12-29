@@ -1,0 +1,31 @@
+over all lands with 5 or more of both sorts, each kind of Bob by itself; then learns - random in the same lands
+curiosity decides  full   4.14 hungry   2.15 | learns  +1.99 [+1.71, +2.30]* n=12 | same Bobs  +1.83 [+1.53, +2.16]* n=12 (234 Bobs) | minus random  +1.99 [+1.70, +2.32]* n=12
+new ground         full  30.53 hungry  33.46 | learns  -2.93 [-4.40, -1.09]* n=12 | same Bobs  -1.86 [-4.14, +0.43]  n=12 (234 Bobs) | minus random  -2.50 [-6.79, +1.16]  n=12
+far                full   4.17 hungry   4.06 | learns  +0.12 [-0.08, +0.34]  n=12 | same Bobs  -0.01 [-0.16, +0.19]  n=12 (234 Bobs) | minus random  +0.06 [-0.25, +0.38]  n=12
+takes              full   0.43 hungry   0.35 | learns  +0.08 [-0.06, +0.22]  n=12 | same Bobs  +0.14 [-0.05, +0.30]  n=12 (234 Bobs) | minus random  -0.01 [-0.20, +0.18]  n=12
+buries             full   0.39 hungry   0.27 | learns  +0.12 [-0.02, +0.24]  n=12 | same Bobs  +0.16 [-0.03, +0.34]  n=12 (234 Bobs) | minus random  +0.03 [-0.13, +0.24]  n=12
+digs               full   0.27 hungry   0.20 | learns  +0.07 [-0.00, +0.13]  n=12 | same Bobs  +0.12 [-0.01, +0.23]  n=12 (234 Bobs) | minus random  +0.03 [-0.14, +0.22]  n=12
+eats good          full   2.15 hungry   2.68 | learns  -0.54 [-0.82, -0.26]* n=12 | same Bobs  -0.91 [-1.23, -0.56]* n=12 (234 Bobs) | minus random  -1.12 [-1.61, -0.71]* n=12
+eats bad           full   0.76 hungry   0.56 | learns  +0.20 [+0.08, +0.30]* n=12 | same Bobs  +0.35 [+0.10, +0.56]* n=12 (234 Bobs) | minus random  -0.31 [-0.72, +0.08]  n=12
+pushes             full   2.46 hungry   2.73 | learns  -0.27 [-0.97, +0.41]  n=12 | same Bobs  +0.04 [-1.07, +1.04]  n=12 (234 Bobs) | minus random  -0.36 [-1.76, +1.00]  n=12
+straight           full  27.57 hungry  24.36 | learns  +3.21 [+0.47, +5.75]* n=12 | same Bobs  +4.06 [+2.15, +6.33]* n=12 (234 Bobs) | minus random  +3.31 [-0.00, +6.43]  n=12
+4th move           full  18.77 hungry  18.04 | learns  +0.73 [-1.62, +3.49]  n=12 | same Bobs  +3.29 [+1.15, +5.64]* n=12 (234 Bobs) | minus random  +0.97 [-1.44, +3.94]  n=12
+closer             full   0.75 hungry   2.07 | learns  -1.31 [-2.75, +0.23]  n=12 | same Bobs  -1.30 [-3.61, +0.83]  n=12 (234 Bobs) | minus random  -1.38 [-5.10, +2.19]  n=12
+own way, learns   full, split in two           moves, new ground, far   +85.51 [+81.42, +89.12]* n=12 198 Bobs
+own way, learns   full, split in two           moves only               +87.95 [+85.19, +90.56]* n=12 198 Bobs
+own way, learns   all windows, split in two    moves, new ground, far   +91.10 [+87.95, +93.83]* n=12 269 Bobs
+own way, learns   all windows, split in two    moves only               +91.19 [+89.27, +93.52]* n=12 269 Bobs
+own way, learns   full against his own hungry  moves, new ground, far   +71.31 [+67.45, +75.54]* n=12 234 Bobs
+own way, learns   full against his own hungry  moves only               +72.12 [+67.42, +75.74]* n=12 234 Bobs
+own way, newborn  full, split in two           moves, new ground, far   too few 0 Bobs
+own way, newborn  full, split in two           moves only               too few 0 Bobs
+own way, newborn  all windows, split in two    moves, new ground, far   +87.50 [+73.61, +100.00]* n=6 25 Bobs
+own way, newborn  all windows, split in two    moves only               +88.89 [+73.61, +100.00]* n=6 25 Bobs
+own way, newborn  full against his own hungry  moves, new ground, far   too few 0 Bobs
+own way, newborn  full against his own hungry  moves only               too few 0 Bobs
+own way, random   full, split in two           moves, new ground, far   +44.44 [+37.50, +50.00]* n=6 20 Bobs
+own way, random   full, split in two           moves only               +44.44 [+37.50, +50.00]* n=6 20 Bobs
+own way, random   all windows, split in two    moves, new ground, far   +54.39 [+50.57, +57.98]* n=12 357 Bobs
+own way, random   all windows, split in two    moves only               +50.98 [+46.91, +55.41]* n=12 357 Bobs
+own way, random   full against his own hungry  moves, new ground, far   +54.22 [+40.80, +64.11]* n=10 62 Bobs
+own way, random   full against his own hungry  moves only               +50.90 [+37.48, +62.19]* n=10 62 Bobs
