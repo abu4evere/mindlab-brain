@@ -20,7 +20,7 @@ from pathlib import Path
 DATA, OUT = Path.home() / "streams" / "insects", Path(__file__).resolve().parents[2] / "output" / "outside_insects"
 PRACTICE, RACE = "abrupt_balanced", "incremental_reoccurring_balanced"
 EXTRA, SEEDS, WAYS = 300, range(1200, 1208), ("long", "all", "plain", "throw", "recent", "sam", "nse")
-READY, RECENT, CHUNK = "first", 1_000, 500                                  # set after practice, see the plan's table
+READY, RECENT, CHUNK = "log", 1_000, 500                                  # set after practice, see the plan's table
 START, TURN, BLOCK = 2_000, 26_568, 2_000
 
 
