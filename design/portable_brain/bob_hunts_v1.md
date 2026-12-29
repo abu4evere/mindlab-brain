@@ -81,3 +81,5 @@ So a caught animal teaches him: when it is under my nose, take it. It does not t
 **Seen beside, hints only.** Without curiosity he is as good, at 2,000 steps a little better (+0.7, just clear, one of many comparisons). Animals feed the people: with them 44 of 48 lands live on, without 28. Never learning is deadly: 983 steps of life instead of 3,243.
 
 **Guesses:** better 35% (yes), by meeting animals 25% (yes), knows how they run 7% (no), pays 30% (no), fewer than the straight runner 80% (yes).
+
+**Added after `reach_v1.md` (29 Dec):** if the animal stands still, grown Bobs do go to it: 29 of 100 from 3 steps (9 with nothing there), 9 of 100 from 5 (3). So "that smell over there is worth walking to" is not wholly missing, as I wrote above; it is weak and grows thin just where a running animal stays.

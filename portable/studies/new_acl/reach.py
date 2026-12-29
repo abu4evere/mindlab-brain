@@ -14,7 +14,7 @@ import numpy as np
 import prey
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
-OUT, FAR, THINGS, TIMES, LASTS, AGES, STEPS = B.OUT.parent / "reach", (1, 2, 3, 5), ("fruit", "animal", "nothing"), 10, 12, (0, 1_000, 2_000), B.STEPS
+OUT, FAR, THINGS, TIMES, LASTS, AGES, STEPS = B.OUT.parent / "bob_reach", (1, 2, 3, 5), ("fruit", "animal", "nothing"), 10, 12, (0, 1_000, 2_000), B.STEPS
 file = lambda s: OUT / f"{s}.json"
 
 
