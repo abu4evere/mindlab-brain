@@ -19,7 +19,7 @@ Does he, after many failures, become better at catching than he was as a newborn
 | newborn | law, a Bob who never learns |
 | random | law, moves by dice |
 
-**The chase.** At birth and at the ages 500, 1,000, 2,000 and 4,000 a copy of him stands in a copy of his land as it is then, alone and hungry (.6), with one animal 4 to 6 steps away that runs by the law, and no ripe fruit within 8 cells. 25 steps; 20 such chases, the same 20 at every age and in every arm. He does not learn in them and curiosity is silent there: what is asked is what he can do, not what he tries. Then his own life goes on. For scale the hunters written by us run in the same chases.
+**The chase.** At birth and at the ages 500, 1,000, 2,000 and 4,000 a copy of him stands in a copy of his land as it is then, alone and hungry (.6), with one animal 4 to 6 steps away that runs by the law, and no ripe fruit within 8 cells. 25 steps; 20 such chases, the same 20 at every age and in every arm. If he starves in a chase (two bad fruits on the way), it is over and lost. (Added 16:18: the first program fell over exactly that and was stopped after two minutes; four finished lives, in which it did not happen, stay; no result was read.) He does not learn in them and curiosity is silent there: what is asked is what he can do, not what he tries. Then his own life goes on. For scale the hunters written by us run in the same chases.
 
 ## The words (99 of 100, whole lands thrown again)
 "Grown" = 2,000 steps old, about a middle life.

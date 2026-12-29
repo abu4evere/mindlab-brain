@@ -89,9 +89,10 @@ def trial(land, b, mover):
             f.bodies, f.beasts, least = [me], [a], 99
             move, o = mover(me), me._obs()
             for t in range(1, LASTS + 1):
-                o = f.step([move(o)])[0]
-                if me.prey or not f.beasts:
+                o = f.step([move(o)])
+                if me.prey or me.ended or not f.beasts:                     # caught; or he starved (two bad fruits on the way, 16:17: the first program fell over that); or it ran out of the land
                     break
+                o = o[0]
                 least = min(least, abs(a.at[0] - me.at[0]) + abs(a.at[1] - me.at[1]))
             out.append((int(me.prey > 0), 0 if me.prey else least, t))
     finally:
