@@ -1,0 +1,12 @@
+10280 moments from lands [77, 78]. Taken away = hunger, in hundredths of a whole hunger
+moment            age  moments   digs of 100 | he thinks this step takes away: turn left, ahead, turn right, dig | the dig really did | dig minus his best other move, thinking ahead: without pull, with pull | dig is his best without pull, of 100
+fresh      under 1000      273   55.3        |   1.59   0.34   0.76   6.13 |   12.3 |  -0.078  -0.080 |  55.3
+fresh         1000 on      429   51.0        |   2.42   3.55   1.27   4.69 |    3.9 |  +0.033  +0.028 |  51.3
+good       under 1000      275   15.3        |   1.64   1.94   1.31  -0.16 |   33.2 |  -1.500  -1.490 |  14.5
+good          1000 on      860   10.5        |   4.36   6.00   4.71   1.94 |   26.2 |  -1.053  -1.041 |   9.2
+bad        under 1000      203   10.8        |  -2.38  -7.19  -3.02  -5.05 |   -7.9 |  -1.275  -1.378 |  10.8
+bad           1000 on      753    7.7        |  -3.64  -3.71  -4.12  -6.90 |  -13.4 |  -1.265  -1.274 |   7.4
+ahead      under 1000      218   12.4        |   7.00   7.74   7.34   2.75 |   -0.3 |  -1.724  -1.679 |  11.0
+ahead         1000 on      442   10.9        |   8.61  13.71   9.53   4.80 |   -0.5 |  -0.722  -0.725 |  10.4
+nothing    under 1000     2631   26.9        |  -2.68  -3.65  -3.29  -3.23 |   -0.3 |  -0.761  -0.761 |  26.6
+nothing       1000 on     4196   19.7        |  -0.65  -1.14  -0.78  -1.28 |   -0.4 |  -0.448  -0.406 |  19.0

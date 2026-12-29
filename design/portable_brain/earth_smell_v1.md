@@ -56,3 +56,19 @@ If he finds out: the creator decides whether the growing land gets this law for 
 - **Guesses:** finds out 60%: did not come, and it was my surest one. Uses it 35%, comes back 5%, pays 10%: did not come.
 - So "the smell was the same" was at most a small part of what keeps him from digging. In a whole land all Bobs together stand on buried good food 580 times and dig there about 65 times: about one lesson in a life. Next, as written above: what he expects from the dig when he stands there. Nothing is changed.
 - For the creator to decide: whether the growing land gets this law. My advice after this: no, it buys nothing yet.
+
+## What he expects from the dig (29 Dec, 00:37; `portable/studies/reach/expect.py`, `expect_out.txt`; check lands 77 and 78, with the earth smell; only looking)
+His own guess, read out just before he moves: how much hunger each move takes away in this very step (hundredths of a whole hunger), after his first 1,000 steps.
+| Pouch empty, and | moments | he digs, of 100 | he expects from the dig | the dig really gives | he expects from walking on |
+|---|---|---|---|---|---|
+| good food under him, 3 steps or longer | 860 | 10.5 | **1.9** | **26.2** | 6.0 |
+| something put there less than 3 steps ago | 429 | 51.0 | 4.7 | 3.9 | 3.6 |
+| bad food under him | 753 | 7.7 | -6.9 | -13.4 | -3.7 |
+| nothing under him, a ripe good fruit right ahead | 442 | 10.9 | 4.8 | -0.5 | 13.7 |
+| nothing | 4,196 | 19.7 | -1.3 | -0.4 | -1.1 |
+
+- **He does not know that there is a meal under him.** He expects a fourteenth of what the dig gives.
+- He expects more from walking on, as if the food lay ahead. The earth smell did not pull the two apart in his head.
+- Of bad food in the ground he does know something: he expects the dig there to hurt.
+- Curiosity plays no part in it: with and without its pull his order of the moves is nearly the same.
+- Two lands, no intervals, no word tied to it. Next: where the lesson gets lost (`stick.py`): never went in, faded, or not recognised the next time.
