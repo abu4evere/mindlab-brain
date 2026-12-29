@@ -1,0 +1,15 @@
+D:\mindlab\portable\studies\growing\hard.py:148: RuntimeWarning: invalid value encountered in divide
+  q = 1000 * N / N[:, :1]
+4 lands, 12000 steps; loners | pushers
+  worth, wait, shells, who knows  bodies at the end     pushers, % at the end, land by land  burst / land   children / 1000 steps   good bites / 1000    pieces / 1000   starved / 1000    hunger %
+         (4, 40, 'work', 'half')               15.0                           0  50 100   0            91         0.190 | 0.157       19.10 | 18.44     0.66 |  4.54    0.197 | 0.153    55 | 54
+                                 shells of 1 to 3 pushes: 27 burst a land, 4 of 100 by two or more
+                                 shells of 4 to 39 pushes: 44 burst a land, 52 of 100 by two or more
+                                 shells of 40 to 120 pushes: 20 burst a land, 100 of 100 by two or more
+    (4, 40, 'hard', 'none know')               10.7                           0   0   0   0             1         0.191 |   nan       18.88 |   nan     0.04 |   nan    0.232 |   nan    58 |nan
+                                 shells of 3 to 3 pushes: 1 burst a land, 100 of 100 by two or more
+    (4, 40, 'work', 'none know')               11.4                           0   0   0   0             4         0.184 |   nan       18.81 |   nan     0.14 |   nan    0.223 |   nan    57 |nan
+                                 shells of 1 to 3 pushes: 2 burst a land, 30 of 100 by two or more
+                                 shells of 4 to 39 pushes: 1 burst a land, 100 of 100 by two or more
+                                 shells of 40 to 120 pushes: 0 burst a land, nan of 100 by two or more
+99 s

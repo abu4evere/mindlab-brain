@@ -8,7 +8,7 @@ On photos the recipe asks: did a moment that looks like this one have another na
 ## Two kinds of eyes (`EYES=self` and `EYES=blind`, `portable/studies/outside/cifar.py`)
 - **self:** the same small seeing part goes to school on the same 25,000 photos, but learns only to say which way up a photo is (the known rotation task of Gidaris, Singh & Komodakis 2018). No name is told.
 - **blind:** the same filters as thrown by dice, never schooled; only how bright photos are on the average is set.
-- Of both, the layer of filters is used (2,048 numbers), and of it the 256 directions in which photos differ most. **Changed during practice, said openly:** at first the last layer was used; with it both kinds of eyes were poor (43.6 of 100 in the only number kept). The change was made before any net of the race lived.
+- Of both, the layer of filters is used (2,048 numbers), and of it the 256 directions in which photos differ most. **Changed during practice, said openly:** at first the last layer was used; with it both kinds of eyes were poor (self 43.6, blind 43.7). The change was made before any net of the race lived.
 - How good the eyes are, only for us: a straight-line reader who is told 20,000 names, asked about 5,000 others. Practice: self 62.5, blind 54.0 (eyes schooled with names: 78.6 by their own last layer).
 
 All else is as in v5: worlds turned and many, days of 100, last 40, a quarter above what is usual, 100 lessons, 8 nets. Four ways: recent+, all+, catch, swap.
