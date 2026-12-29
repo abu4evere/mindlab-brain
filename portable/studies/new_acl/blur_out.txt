@@ -1,0 +1,155 @@
+blur2.py: 36 Bobs of lands 77-80 and 900-904 at 2,000 steps; of 100 times he got to: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+9 lands 36 Bobs
+  own                      49    14    21     7     7     4                    fruit 5 against own, land by land +0 +- 0
+  practised                48    25    27    11     9     3  foreseen +0.60  best move 46    fruit 5 against own, land by land +11 +- 6
+  by move                  64    24    33     9    10     3  foreseen +0.58  best move 47    fruit 5 against own, land by land +11 +- 6
+  net                      58    29    30    12    11     3  foreseen +0.52  best move 44    fruit 5 against own, land by land +16 +- 4
+  net many                 71    34    47    17    11     3  foreseen +0.65  best move 50    fruit 5 against own, land by land +21 +- 4
+  nose                     49    19    36    11    10     4  foreseen +0.63  best move 51    fruit 5 against own, land by land +6 +- 4
+  nose many                56    26    33    15     8     4  foreseen +0.71  best move 58    fruit 5 against own, land by land +12 +- 4
+  worth                    54    19    25     8    10     4                  best move 49    fruit 5 against own, land by land +6 +- 5
+  worth net                53    16    28     7     9     1                  best move 48    fruit 5 against own, land by land +2 +- 5
+  worth net many           63    27    32     9     8     5                  best move 55    fruit 5 against own, land by land +13 +- 5
+  worth nose many          69    30    43    13     6     2                  best move 55    fruit 5 against own, land by land +16 +- 4
+  true1                    86    54    56    32     5     3                    fruit 5 against own, land by land +40 +- 5
+  true                     98    84    99    55     7     5                    fruit 5 against own, land by land +71 +- 5
+
+blur3.py, the same Bobs
+9 lands 36 Bobs
+  own                      49    14    21     7     7     4                    fruit 5 against own, land by land +0 +- 0
+  practised                51    21    26     6    11     2  foreseen +0.60  best move 47    fruit 5 against own, land by land +7 +- 4
+  practised 5              59    29    32    13     7     5  foreseen +0.60  best move 48    fruit 5 against own, land by land +16 +- 5
+  adds                     55    19    25     8     8     4                  best move 49    fruit 5 against own, land by land +5 +- 3
+  adds net                 54    19    23     5     8     3                  best move 48    fruit 5 against own, land by land +6 +- 4
+  adds nose                62    40    37    13     3     1                  best move 48    fruit 5 against own, land by land +26 +- 4
+  adds nose net            52    23    29    12     4     1                  best move 51    fruit 5 against own, land by land +9 +- 6
+  adds nose many           82    58    47    24     6     3                  best move 62    fruit 5 against own, land by land +44 +- 5
+  adds nose net many       74    41    49    14     7     0                  best move 59    fruit 5 against own, land by land +27 +- 5
+  true1                    86    54    56    32     5     3                    fruit 5 against own, land by land +40 +- 5
+
+== blur4.py: the same recorded lives, other ways of learning the picture, and what a move adds
+9 lands 36 Bobs
+  own                      49    14    21     7     7     4                    fruit 5 against own, land by land +0 +- 0
+  practised                49    24    28    10     9     4  foreseen +0.60  best move 45    fruit 5 against own, land by land +10 +- 5
+  far 3                    59    19    29    10    10     2  foreseen +0.58  best move 43    fruit 5 against own, land by land +5 +- 4
+  worth 1                  56    18    21     9     8     1  foreseen +0.59  best move 47    fruit 5 against own, land by land +4 +- 5
+  worth 3                  47    21    18     6    10     8  foreseen +0.56  best move 45    fruit 5 against own, land by land +7 +- 4
+  only worth 3             51    20    29     7     6     3  foreseen +0.39  best move 46    fruit 5 against own, land by land +6 +- 4
+  by error                 43    20    28    11     9     4  foreseen +0.55  best move 42    fruit 5 against own, land by land +6 +- 4
+  shared line              57    22    31     8    10     3  foreseen +0.63  best move 51    fruit 5 against own, land by land +8 +- 5
+  adds log and raw         62    40    37    13     3     1                  best move 48    fruit 5 against own, land by land +26 +- 4
+  adds log                 69    49    41    21     3     4                  best move 53    fruit 5 against own, land by land +36 +- 7
+  adds log, now only       63    42    33    15     2     1                  best move 49    fruit 5 against own, land by land +28 +- 7
+  adds raw                 53    29    23    12     6     3                  best move 53    fruit 5 against own, land by land +15 +- 5
+  adds felt                53    29    24    13     6     3                  best move 53    fruit 5 against own, land by land +16 +- 5
+  adds felt, now only      52    22    20     6     3     2                  best move 50    fruit 5 against own, land by land +8 +- 4
+  adds rank                51    28    35     9     3     2                  best move 51    fruit 5 against own, land by land +14 +- 6
+  adds rank, now only      41    21    27     9     3     1                  best move 53    fruit 5 against own, land by land +7 +- 5
+  adds picture and rank    62    28    34    12     9     1                  best move 49    fruit 5 against own, land by land +14 +- 5
+  true1                    86    54    56    32     5     3                    fruit 5 against own, land by land +40 +- 5
+
+== blur5.py: the copy's own part looking on, at three ages; how firmly the line is held back; alone or with his imagination
+
+age 500: 36 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                22     4    11     2     9     3    fruit 5 against own +0 +- 0
+  raw 0.001 alone    37    22    18     6     5     4    fruit 5 against own +17 +- 5
+  raw 0.001 with     32     9    19     2    12     1    fruit 5 against own +5 +- 2
+  raw 0.01 alone     34    13    17     7     4     3    fruit 5 against own +8 +- 3
+  raw 0.01 with      27     7    15     2     8     2    fruit 5 against own +3 +- 2
+  raw 0.1 alone      30     7    21     5     3     3    fruit 5 against own +2 +- 2
+  raw 0.1 with       24     6    17     3     8     2    fruit 5 against own +1 +- 2
+  log 0.001 alone    46    26    24     6     4     1    fruit 5 against own +22 +- 6
+  log 0.001 with     38    18    20     4     6     2    fruit 5 against own +13 +- 4
+  log 0.01 alone     34    16    30    12     3     2    fruit 5 against own +12 +- 5
+  log 0.01 with      33    10    19     3     7     2    fruit 5 against own +6 +- 3
+  log 0.1 alone      36    13    24    13     3     4    fruit 5 against own +8 +- 3
+  log 0.1 with       26     6    22     4     8     2    fruit 5 against own +1 +- 2
+  true1              62    32    37    11     3     2    fruit 5 against own +27 +- 6
+
+age 1000: 33 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                33    12    18     5     8     5    fruit 5 against own +0 +- 0
+  raw 0.001 alone    61    25    19     5    10     4    fruit 5 against own +12 +- 4
+  raw 0.001 with     50    19    22     7    12     6    fruit 5 against own +7 +- 3
+  raw 0.01 alone     53    16    18     4     8     4    fruit 5 against own +3 +- 3
+  raw 0.01 with      48    19    19     5    10     4    fruit 5 against own +6 +- 2
+  raw 0.1 alone      43    14    26    10     8     5    fruit 5 against own +1 +- 3
+  raw 0.1 with       39    18    22     5     9     4    fruit 5 against own +6 +- 3
+  log 0.001 alone    65    42    30    12     8     3    fruit 5 against own +29 +- 5
+  log 0.001 with     62    32    25     7     8     5    fruit 5 against own +19 +- 6
+  log 0.01 alone     62    34    34    15     8     4    fruit 5 against own +21 +- 6
+  log 0.01 with      49    22    27     8    12     4    fruit 5 against own +10 +- 3
+  log 0.1 alone      47    22    36    24     7     4    fruit 5 against own +10 +- 4
+  log 0.1 with       39    18    27    10    12     5    fruit 5 against own +6 +- 2
+  true1              74    38    56    23     5     4    fruit 5 against own +26 +- 3
+
+age 2000: 24 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                37    20    23     4     6     1    fruit 5 against own +0 +- 0
+  raw 0.001 alone    60    32    26     8     4     1    fruit 5 against own +14 +- 12
+  raw 0.001 with     57    28    22     6     8     2    fruit 5 against own +6 +- 4
+  raw 0.01 alone     61    18    28     8     5     2    fruit 5 against own -1 +- 7
+  raw 0.01 with      53    26    21     6     6     2    fruit 5 against own +4 +- 3
+  raw 0.1 alone      45     9    28     6     7     1    fruit 5 against own -8 +- 7
+  raw 0.1 with       50    25    20     8     6     2    fruit 5 against own +4 +- 3
+  log 0.001 alone    72    52    34    17     7     2    fruit 5 against own +30 +- 8
+  log 0.001 with     65    38    24    12     8     1    fruit 5 against own +15 +- 4
+  log 0.01 alone     64    35    31     8     6     2    fruit 5 against own +11 +- 4
+  log 0.01 with      62    30    22    11    12     0    fruit 5 against own +8 +- 4
+  log 0.1 alone      61    24    39     8     7     1    fruit 5 against own +4 +- 6
+  log 0.1 with       56    25    25     8     9     1    fruit 5 against own +4 +- 3
+  true1              75    37    51    16     5     2    fruit 5 against own +16 +- 10
+
+== blur6.py: ways to take in the smells that he finds in his own life
+
+age 500: 36 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                22     4    11     2     9     3    fruit 5 against own +0 +- 0
+  raw 0.0001 alone   33    20    13     3     5     4    fruit 5 against own +16 +- 5
+  raw 0.001 alone    37    22    18     6     5     4    fruit 5 against own +17 +- 5
+  felt 0.0001 alone   35    21    13     6     4     3    fruit 5 against own +16 +- 5
+  felt 0.001 alone   34    22    15     4     4     4    fruit 5 against own +18 +- 5
+  rank 0.0001 alone   32    14    19     8     4     3    fruit 5 against own +9 +- 4
+  rank 0.001 alone   37    17    25    12     5     3    fruit 5 against own +12 +- 4
+  usual 0.0001 alone   46    29    23     8     4     3    fruit 5 against own +24 +- 5
+  usual 0.001 alone   43    28    19     8     6     3    fruit 5 against own +23 +- 5
+  curve 0.0001 alone   34    13    17     5     6     3    fruit 5 against own +8 +- 4
+  curve 0.001 alone   33    13    15     5     7     4    fruit 5 against own +8 +- 3
+  chosen 0.0001 alone   48    28    17     6     5     3    fruit 5 against own +23 +- 6
+  chosen 0.001 alone   41    27    22     5     4     4    fruit 5 against own +23 +- 6
+  log 0.0001 alone   43    28    22     5     7     2    fruit 5 against own +23 +- 6
+  log 0.001 alone    46    26    24     6     4     1    fruit 5 against own +22 +- 6
+  true1              62    32    37    11     3     2    fruit 5 against own +27 +- 6
+
+age 1000: 33 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                33    12    18     5     8     5    fruit 5 against own +0 +- 0
+  raw 0.0001 alone   60    27    20     7     9     2    fruit 5 against own +14 +- 4
+  raw 0.001 alone    61    25    19     5    10     4    fruit 5 against own +12 +- 4
+  felt 0.0001 alone   58    29    21     5    10     2    fruit 5 against own +16 +- 4
+  felt 0.001 alone   58    28    22     5    10     5    fruit 5 against own +16 +- 4
+  rank 0.0001 alone   41    20    28     8     7     3    fruit 5 against own +8 +- 5
+  rank 0.001 alone   47    22    33    13    10     2    fruit 5 against own +10 +- 4
+  usual 0.0001 alone   66    52    25    12     7     4    fruit 5 against own +38 +- 5
+  usual 0.001 alone   65    48    24    15     6     2    fruit 5 against own +34 +- 6
+  curve 0.0001 alone   39    22    19     5     5     4    fruit 5 against own +9 +- 6
+  curve 0.001 alone   38    21    20     9     8     3    fruit 5 against own +8 +- 5
+  chosen 0.0001 alone   72    49    30    15    10     5    fruit 5 against own +36 +- 6
+  chosen 0.001 alone   67    44    27    12     7     6    fruit 5 against own +30 +- 5
+  log 0.0001 alone   66    49    31    16    10     5    fruit 5 against own +36 +- 6
+  log 0.001 alone    65    42    30    12     8     3    fruit 5 against own +29 +- 5
+  true1              74    38    56    23     5     4    fruit 5 against own +26 +- 3
+
+age 2000: 24 Bobs; of 100 times: fruit 3, fruit 5, animal 3, animal 5, nothing 3, nothing 5
+  own                37    20    23     4     6     1    fruit 5 against own +0 +- 0
+  raw 0.0001 alone   62    27    23     8     5     1    fruit 5 against own +10 +- 11
+  raw 0.001 alone    60    32    26     8     4     1    fruit 5 against own +14 +- 12
+  felt 0.0001 alone   62    28    23     8     6     2    fruit 5 against own +11 +- 11
+  felt 0.001 alone   62    31    20     7     5     1    fruit 5 against own +14 +- 11
+  rank 0.0001 alone   49    26    33     6     7     2    fruit 5 against own +6 +- 7
+  rank 0.001 alone   51    23    34     9     5     2    fruit 5 against own +3 +- 5
+  usual 0.0001 alone   82    55    37    18     8     3    fruit 5 against own +36 +- 7
+  usual 0.001 alone   75    42    34    14     8     3    fruit 5 against own +21 +- 5
+  curve 0.0001 alone   54    27    14     8     7     2    fruit 5 against own +3 +- 7
+  curve 0.001 alone   57    19    18     6     4     3    fruit 5 against own -1 +- 7
+  chosen 0.0001 alone   75    47    38    18     8     2    fruit 5 against own +28 +- 7
+  chosen 0.001 alone   76    46    33    18     2     1    fruit 5 against own +24 +- 7
+  log 0.0001 alone   84    54    40    19     4     2    fruit 5 against own +35 +- 7
+  log 0.001 alone    72    52    34    17     7     2    fruit 5 against own +30 +- 8
+  true1              75    37    51    16     5     2    fruit 5 against own +16 +- 10
