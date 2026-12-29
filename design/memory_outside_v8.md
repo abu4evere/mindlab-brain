@@ -64,3 +64,5 @@ Weakest: blind, many, back in a known world, against all+.
 - **Right after coming back (steps 10 to 30)** all+ is still ahead in many with all three kinds of eyes, by 1 to 5.
 - **Guesses:** holds 75 / 60 / 35%: yes, yes, no. As good 75 / 65 / 60%: yes, no, yes. Helps 30 / 55 / 45%: no, yes, yes.
 - **What it is not:** the 300 lessons are a number of ours, picked on one practice net. The worlds are ours. Eight pairs of eyes, the same ones as in v5 to v7, with new dice for everything else.
+
+**Added 29 Dec, 13:39:** recent+ had an unfair length here (always 200 moments). With its best length (20; blind 10) the race was run again on the same lives: `memory_outside_v14.md`. The words of the first line stay the same (yes, yes, no); the lead over the whole time is a third to a half smaller.

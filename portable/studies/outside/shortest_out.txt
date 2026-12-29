@@ -1,0 +1,49 @@
+SHORTEST DONE
+
+outside_cifar, turned, 8 nets, the lives of v8
+  whole time              long 75.9  all+ 72.7  recent+ (200) 74.2  recent20 74.8   long minus recent20 +1.12 [+0.75, +1.47] CLEAR
+  back in a known world   long 70.8  all+ 67.0  recent+ (200) 58.7  recent20 66.2   long minus recent20 +4.55 [+3.58, +5.63] CLEAR
+  back, first 30 steps    long 56.8  all+ 55.9  recent+ (200) 43.7  recent20 52.2   long minus recent20 +4.66 [+2.99, +6.28] CLEAR
+  in a new world          long 58.3  all+ 48.2  recent+ (200) 56.7  recent20 62.9   long minus recent20 -4.68 [-7.69, -2.26] CLEARLY WORSE
+  end of every stay       long 77.6  all+ 76.3  recent+ (200) 76.8  recent20 76.7   long minus recent20 +0.89 [+0.64, +1.17] CLEAR
+
+outside_cifar, many, 8 nets, the lives of v8
+  whole time              long 75.2  all+ 70.1  recent+ (200) 73.7  recent20 74.2   long minus recent20 +0.97 [+0.55, +1.36] CLEAR
+  back in a known world   long 63.8  all+ 60.6  recent+ (200) 52.0  recent20 58.6   long minus recent20 +5.24 [+4.26, +6.49] CLEAR
+  back, first 30 steps    long 42.4  all+ 46.9  recent+ (200) 34.7  recent20 39.4   long minus recent20 +3.05 [+1.65, +4.35] CLEAR
+  in a new world          long 56.0  all+ 46.2  recent+ (200) 53.1  recent20 61.4   long minus recent20 -5.32 [-6.76, -3.97] CLEARLY WORSE
+  end of every stay       long 77.8  all+ 74.5  recent+ (200) 77.1  recent20 77.0   long minus recent20 +0.78 [+0.28, +1.22] CLEAR
+  It holds, also against the best length: True [np.True_, np.True_, np.True_, np.True_]
+SHORTEST DONE
+
+outside_cifar_self, turned, 8 nets, the lives of v8
+  whole time              long 55.4  all+ 52.3  recent+ (200) 52.8  recent20 53.7   long minus recent20 +1.76 [+0.88, +2.58] CLEAR
+  back in a known world   long 49.3  all+ 46.5  recent+ (200) 37.1  recent20 39.9   long minus recent20 +9.39 [+7.38, +11.47] CLEAR
+  back, first 30 steps    long 42.0  all+ 42.3  recent+ (200) 34.5  recent20 35.4   long minus recent20 +6.59 [+5.42, +7.65] CLEAR
+  in a new world          long 34.6  all+ 33.4  recent+ (200) 34.4  recent20 36.7   long minus recent20 -2.09 [-3.83, -0.65] CLEARLY WORSE
+  end of every stay       long 59.0  all+ 56.2  recent+ (200) 58.3  recent20 58.3   long minus recent20 +0.74 [-0.17, +1.61]
+
+outside_cifar_self, many, 8 nets, the lives of v8
+  whole time              long 52.6  all+ 48.0  recent+ (200) 50.1  recent20 51.4   long minus recent20 +1.22 [+0.38, +2.28] CLEAR
+  back in a known world   long 42.1  all+ 39.3  recent+ (200) 30.1  recent20 32.4   long minus recent20 +9.75 [+7.24, +11.91] CLEAR
+  back, first 30 steps    long 33.7  all+ 35.1  recent+ (200) 27.7  recent20 28.4   long minus recent20 +5.34 [+3.74, +6.53] CLEAR
+  in a new world          long 31.8  all+ 31.3  recent+ (200) 29.9  recent20 32.5   long minus recent20 -0.68 [-1.54, +0.18]
+  end of every stay       long 58.1  all+ 53.0  recent+ (200) 57.7  recent20 58.4   long minus recent20 -0.29 [-1.32, +0.89]
+  It holds, also against the best length: True [np.True_, np.True_, np.True_, np.True_]
+SHORTEST DONE
+
+outside_cifar_blind, turned, 8 nets, the lives of v8
+  whole time              long 47.0  all+ 45.0  recent+ (200) 44.8  recent10 45.5   long minus recent10 +1.50 [+0.87, +2.23] CLEAR
+  back in a known world   long 42.3  all+ 40.7  recent+ (200) 32.6  recent10 33.9   long minus recent10 +8.42 [+6.98, +9.91] CLEAR
+  back, first 30 steps    long 36.9  all+ 37.6  recent+ (200) 30.6  recent10 30.9   long minus recent10 +6.03 [+4.62, +6.95] CLEAR
+  in a new world          long 30.2  all+ 29.5  recent+ (200) 29.4  recent10 30.7   long minus recent10 -0.49 [-2.17, +1.12]
+  end of every stay       long 50.4  all+ 48.4  recent+ (200) 49.7  recent10 50.4   long minus recent10 -0.03 [-0.65, +0.58]
+
+outside_cifar_blind, many, 8 nets, the lives of v8
+  whole time              long 43.4  all+ 40.6  recent+ (200) 42.5  recent10 43.8   long minus recent10 -0.41 [-1.31, +0.23]
+  back in a known world   long 36.5  all+ 34.9  recent+ (200) 27.6  recent10 28.4   long minus recent10 +8.05 [+6.60, +9.63] CLEAR
+  back, first 30 steps    long 30.6  all+ 31.8  recent+ (200) 25.6  recent10 25.8   long minus recent10 +4.75 [+3.68, +5.90] CLEAR
+  in a new world          long 28.1  all+ 27.4  recent+ (200) 26.5  recent10 27.7   long minus recent10 +0.38 [-0.52, +1.12]
+  end of every stay       long 47.8  all+ 44.7  recent+ (200) 48.9  recent10 50.4   long minus recent10 -2.50 [-3.35, -1.79] CLEARLY WORSE
+  It holds, also against the best length: False [np.True_, np.True_, np.False_, np.True_]
+RACES DONE
