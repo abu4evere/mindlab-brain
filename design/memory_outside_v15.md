@@ -114,7 +114,7 @@ Long twice / together, and together minus long twice (99 of 100 over nets):
 | the gain over the whole time is more than having two nets | **no** | **no** | **no** |
 | in a new world it is more than having two nets | **yes** | **yes** | **no** (clear in turned only) |
 
-- **The gain over the whole time in the race is mostly the gain of having two nets.** In four of six it is level with long twice; in "many" with the poorer eyes a little more (+0.5, +0.6), which is not both worlds. So "it has both strengths" above, with self and blind, says less than it sounds: its line against long over the whole time would have been met by any second net.
+- **The gain over the whole time in the race is mostly the gain of having two nets.** In four of six it is level with long twice; in "many" with the poorer eyes a little more (+0.5, +0.6), which is not both worlds. So "it has both strengths" above, with self and blind, says less than it sounds: its line against long over the whole time is met by long twice too, in five of six (named +0.20, +0.20; self +0.85, +1.03; blind +1.04 in many; not clear in blind, turned, +0.58 [-0.03, +1.19]).
 - **In a new world the gain is its own** with named (+4.6, +5.1) and self (+2.2, +1.2).
 - **Back in a known world** long twice is up to 0.9 better: the second net by the recipe helps there, the last 20 do not.
 - *Guesses:* whole time 15 / 20 / 20%: no, no, no. New world 85 / 65 / 50%: yes, yes, no. That long twice would be the better one over the whole time: wrong, they are level.

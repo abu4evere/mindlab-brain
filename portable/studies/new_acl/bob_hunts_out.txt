@@ -1,0 +1,27 @@
+48 lands; the computer's limit of bodies reached in law 0, dice 0, none 0, still 0, liar 0, newborn 0, random 0; alive at the end law 44, dice 47, none 28, still 46, liar 6, newborn 0, random 5
+
+THE CHASE: caught, of 100 (and how many Bobs were asked)
+age                    law            dice            none           still            liar         newborn          random
+0              0.53 ( 761)     0.56 ( 852)     0.50 ( 639)     0.52 ( 774)     0.48 ( 614)     0.50 ( 581)     1.75 ( 584)
+500            1.76 ( 760)     1.59 ( 851)     1.60 ( 630)     1.53 ( 773)     0.81 ( 614)     0.57 ( 581)     1.74 ( 584)
+1000           2.34 ( 638)     2.32 ( 710)     1.49 ( 387)     2.11 ( 628)     0.83 ( 442)     1.02 ( 128)     1.53 ( 510)
+2000           2.31 ( 448)     2.95 ( 506)     1.19 ( 226)     3.05 ( 464)     1.58 ( 196)     1.96 (  28)     1.45 ( 314)
+4000           3.78 ( 119)     3.91 ( 137)     2.02 (  52)     3.75 ( 112)     1.92 (  39)     2.86 (   7)     0.98 (  51)
+law at 500: against the same Bobs at birth +1.22 [+0.81, +1.64] CLEAR | dice +0.17 [-0.28, +0.63] | none +0.15 [-0.26, +0.58] | still +0.23 [-0.15, +0.61] | liar +0.95 [+0.52, +1.39] CLEAR | random +0.01 [-0.40, +0.45]
+law at 1000: against the same Bobs at birth +1.78 [+1.39, +2.18] CLEAR | dice +0.02 [-0.43, +0.49] | none +0.86 [+0.23, +1.41] CLEAR | still +0.23 [-0.25, +0.70] | liar +1.52 [+1.11, +1.94] CLEAR | random +0.60 [+0.20, +1.00] CLEAR
+law at 2000: against the same Bobs at birth +1.81 [+1.31, +2.30] CLEAR | dice -0.64 [-1.26, -0.03] CLEAR | none +1.12 [+0.49, +1.69] CLEAR | still -0.74 [-1.44, -0.04] CLEAR | liar +0.73 [+0.12, +1.36] CLEAR | random +0.56 [+0.05, +1.09] CLEAR
+law at 4000: against the same Bobs at birth +3.15 [+2.24, +4.15] CLEAR | dice -0.12 [-1.50, +1.24] | none +1.76 [+0.12, +3.37] CLEAR | still +0.03 [-1.27, +1.42] | liar +1.86 [-0.02, +3.45] | random +2.03 [+0.98, +3.11] CLEAR
+
+IN HIS LIFE (all who lived in the land)
+                                                                 law      dice      none     still      liar   newborn    random   law minus never learns | minus random
+animals caught in 1,000 steps, first 1,000 of his life          1.39      1.78      0.00      1.33      0.95      0.43      1.21   +0.96 [+0.79, +1.11] CLEAR | +0.18 [+0.03, +0.32] CLEAR
+animals caught in 1,000 steps, later                            1.58      2.40      0.00      1.61      1.44      1.51      1.38   +0.07 [-0.39, +0.62] | +0.21 [+0.08, +0.35] CLEAR
+of 100 steps with one within 4 cells, caught: first 1,000       0.47      0.72      0.00      0.47      0.29      0.11      0.46   +0.36 [+0.31, +0.41] CLEAR | +0.01 [-0.04, +0.07]
+the same, later                                                 0.60      1.10      0.00      0.62      0.36      0.32      0.43   +0.28 [+0.17, +0.41] CLEAR | +0.17 [+0.12, +0.22] CLEAR
+of 100 steps, one within 4 cells: first 1,000                  29.35     24.85      0.00     28.35     32.56     37.87     26.23   -8.51 [-10.94, -6.03] CLEAR | +3.12 [+1.13, +5.17] CLEAR
+the same, later                                                26.40     21.80      0.00     26.00     39.97     47.28     31.98   -20.88 [-25.96, -15.95] CLEAR | -5.58 [-7.56, -3.46] CLEAR
+good fruits in 1,000 steps                                     12.03     10.98     15.45     12.10      8.74      3.08     10.18   +8.95 [+8.25, +9.70] CLEAR | +1.85 [+1.51, +2.19] CLEAR
+steps lived, first ones                                      3243.18   3473.90   2054.90   3178.06   1911.32    982.56   2456.18   +2260.62 [+2095.84, +2428.00] CLEAR | +787.00 [+609.75, +958.61] CLEAR
+children a life                                                 0.24      0.32      0.10      0.26      0.06      0.01      0.01   +0.23 [+0.21, +0.26] CLEAR | +0.23 [+0.20, +0.25] CLEAR
+
+hunters written by us in the same chases, caught of 100: runner 8.6, short 15.4, nose_runner 6.8, track_short 11.5
