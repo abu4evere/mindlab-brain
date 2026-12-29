@@ -1,0 +1,76 @@
+HOLDS DONE
+
+outside_cifar, turned, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            74.6     74.8     74.7     74.8     74.4     75.0     74.9
+back in a known world, 10-100 steps          69.7     70.1     69.8     69.4     69.3     66.8     69.2
+back in a known world, 10-30 steps           56.1     57.5     56.4     55.4     56.4     51.9     53.4
+in a new world, 10-100 steps                 53.6     56.6     56.0     57.7     53.8     65.5     56.2
+last 100 steps of every stay                 76.2     76.3     76.3     76.4     76.1     76.7     76.6
+  since minus long, life by life: whole [0.3, 0.1, 0.4, -0.2] back [-0.4, -0.8, -0.5, 0.6] new [4.4, 5.5, 10.2, -3.7]
+  sinceown minus long, life by life: whole [-0.3, 0.1, -0.2, -0.3] back [-0.7, 0.2, -1.3, 0.2] new [-1.8, 0.9, 4.5, -2.9]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 52 65 10.0  20: 86 49 10.0  30: 66 85 10.0  50: 76 77 10.0  100: 86 89 10.0  200: 93 93 10.0  500: 99 92 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 70 70 10.0  20: 96 79 10.0  30: 95 90 10.0  50: 95 97 10.0  100: 99 98 10.0  200: 97 96 10.0  500: 96 96 10.0
+
+outside_cifar, many, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            74.0     73.9     73.9     74.0     73.2     74.3     74.3
+back in a known world, 10-100 steps          63.6     61.7     62.5     63.3     61.2     63.6     67.3
+back in a known world, 10-30 steps           43.8     40.7     41.4     44.4     42.9     45.3     48.1
+in a new world, 10-100 steps                 54.5     54.5     54.9     53.0     49.7     64.2     55.7
+last 100 steps of every stay                 76.8     76.7     76.8     76.8     76.4     76.7     76.6
+  since minus long, life by life: whole [-0.0, 0.2, -0.1, -0.2] back [1.5, -0.8, -0.9, -0.7] new [-0.4, -3.9, 2.6, -4.4]
+  sinceown minus long, life by life: whole [-0.5, -0.3, -0.7, -1.8] back [-2.0, -1.6, -3.1, -2.6] new [-2.9, -4.8, -2.4, -9.0]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 42 67 10.0  20: 63 60 10.0  30: 66 66 10.0  50: 80 72 10.0  100: 86 76 10.0  200: 90 89 10.0  500: 93 92 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 59 56 10.0  20: 87 68 10.0  30: 90 76 10.0  50: 93 81 10.0  100: 95 89 10.0  200: 94 92 10.0  500: 95 89 10.0
+HOLDS DONE
+
+outside_cifar_self, turned, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            53.7     54.2     54.1     53.6     54.1     54.1     55.5
+back in a known world, 10-100 steps          48.2     48.3     48.1     47.6     48.6     42.1     50.3
+back in a known world, 10-30 steps           39.5     39.8     40.1     40.0     40.3     36.3     40.6
+in a new world, 10-100 steps                 32.4     32.3     33.6     33.0     33.4     38.0     35.3
+last 100 steps of every stay                 56.9     57.3     57.6     56.7     57.5     58.4     58.7
+  since minus long, life by life: whole [0.4, -1.7, 0.6, 0.1] back [-1.1, -1.9, 0.4, 0.2] new [0.6, 0.3, 0.8, 0.8]
+  sinceown minus long, life by life: whole [-0.4, -0.4, 0.1, 2.2] back [-0.0, -0.2, -0.3, 2.0] new [1.4, 0.9, 0.4, 1.4]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 52 72 10.0  20: 59 77 10.0  30: 55 96 10.0  50: 62 94 10.0  100: 71 94 10.0  200: 75 94 10.0  500: 87 91 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 70 80 10.0  20: 85 83 10.0  30: 83 90 10.0  50: 87 94 10.0  100: 88 97 10.0  200: 88 96 10.0  500: 90 95 10.0
+
+outside_cifar_self, many, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            52.2     51.6     51.3     51.1     51.4     51.4     53.9
+back in a known world, 10-100 steps          42.2     41.9     41.9     42.1     40.3     36.3     47.4
+back in a known world, 10-30 steps           32.1     32.6     33.6     33.7     33.3     31.2     36.8
+in a new world, 10-100 steps                 31.6     31.4     31.7     32.2     32.8     35.4     36.7
+last 100 steps of every stay                 57.2     56.4     56.3     56.1     56.7     57.3     58.3
+  since minus long, life by life: whole [-0.5, -0.5, -1.0, -2.3] back [-0.3, 1.4, 1.2, -2.6] new [1.9, -0.7, 1.4, -0.3]
+  sinceown minus long, life by life: whole [-1.4, -0.3, -0.2, -1.2] back [-4.5, -1.9, -0.1, -1.0] new [2.8, 0.6, 0.4, 0.9]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 44 69 10.0  20: 59 56 10.0  30: 53 78 10.0  50: 60 79 10.0  100: 67 93 10.0  200: 71 92 10.0  500: 76 94 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 56 65 10.0  20: 75 70 10.0  30: 78 77 10.0  50: 81 88 10.0  100: 86 94 10.0  200: 83 96 10.0  500: 87 94 10.0
+HOLDS DONE
+
+outside_cifar_blind, turned, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            46.7     46.9     45.9     46.2     46.7     47.2     48.9
+back in a known world, 10-100 steps          40.9     41.3     41.2     41.6     41.7     36.9     43.7
+back in a known world, 10-30 steps           35.1     35.5     35.8     35.9     36.3     32.6     36.1
+in a new world, 10-100 steps                 28.7     28.8     29.0     28.8     28.8     33.9     31.1
+last 100 steps of every stay                 50.3     50.2     49.5     49.5     50.0     52.0     52.3
+  since minus long, life by life: whole [0.1, -0.2, -2.8, 0.8] back [1.1, -0.0, 0.0, 1.7] new [-1.9, 0.3, 2.1, 0.1]
+  sinceown minus long, life by life: whole [-0.5, 0.1, -0.0, 0.5] back [-0.2, 0.9, 0.5, 2.1] new [-0.6, 0.0, 0.3, 0.6]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 52 73 10.0  20: 54 65 10.0  30: 58 77 10.0  50: 57 75 10.0  100: 67 88 10.0  200: 68 95 10.0  500: 82 94 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 70 84 10.0  20: 81 83 10.0  30: 82 87 10.0  50: 85 93 10.0  100: 84 95 10.0  200: 84 94 10.0  500: 85 95 10.0
+
+outside_cifar_blind, many, practice, 4 lives
+                                             long     even     both    since sinceown      amr     keep
+whole time after the first change            44.1     44.3     44.1     43.7     43.5     45.0     46.9
+back in a known world, 10-100 steps          37.3     37.4     37.6     37.0     36.8     32.7     40.7
+back in a known world, 10-30 steps           31.2     30.8     31.7     31.4     31.4     28.6     33.0
+in a new world, 10-100 steps                 27.9     28.1     27.8     28.1     28.6     31.7     32.5
+last 100 steps of every stay                 49.1     49.1     48.8     48.4     48.4     50.8     51.4
+  since minus long, life by life: whole [0.4, -0.6, -1.0, -0.5] back [0.8, -0.0, -0.2, -1.6] new [0.1, 0.4, -0.2, 0.5]
+  sinceown minus long, life by life: whole [0.2, -0.2, -0.6, -2.1] back [1.2, -0.5, -0.1, -2.5] new [0.3, 0.9, 0.4, 1.0]
+  new world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 44 74 10.0  20: 48 63 10.0  30: 48 74 10.0  50: 56 86 10.0  100: 65 87 10.0  200: 60 93 10.0  500: 69 93 10.0
+  known world, steps after the change: relived that truly holds (of 100), of what holds may be relived (of 100), answers at hand (of 10): 10: 57 72 10.0  20: 71 77 10.0  30: 71 84 10.0  50: 74 88 10.0  100: 77 93 10.0  200: 77 95 10.0  500: 80 93 10.0
+ALL EYES DONE

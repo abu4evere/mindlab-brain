@@ -10,6 +10,7 @@ Ways:
   amr      Adaptive Memory Realignment (arXiv 2507.02310), and more than that: a name whose pictures changed has all its old moments replaced by new ones. Its own detector looks only at the pictures and cannot see a change of names;
            so it is TOLD, at the very step, which names changed, and gets the extra lessons 20 steps later
   amrsign  the same, but it is told only when the recipe has noticed something, and gets the extra lessons then
+  evensign (asked after v13) like keepeven, but told only at the recipe's own signs; until then it relives what held in the stay before
   keep     told like amr, at the very step, but nothing is replaced: it relives only the old moments that hold now, and keeps the others for later. Against amr this is the one difference: kept or replaced"""
 import json
 import sys
@@ -257,9 +258,9 @@ def life(world, way, seed, borrowed=None):
     more = lambda m: L.relive.integers(0, n, m)
 
     def old_moments(m):
-        if way[:4] == "keep":
-            may = np.flatnonzero(L.name[ph][thing[:n]] == my[:n])
-            if way == "keepeven":                                               # asked after v11: told like keep, and every answer gets the same share
+        if way[:4] == "keep" or way == "evensign":
+            may = np.flatnonzero(L.name[sees if way == "evensign" else ph][thing[:n]] == my[:n])
+            if way in ("keepeven", "evensign"):                                               # asked after v11: told like keep, and every answer gets the same share
                 size = np.bincount(my[may], minlength=10)
                 return L.relive.choice(may, m, p=1 / size[my[may]] / (size > 0).sum())
             return L.relive.choice(may, m)
@@ -285,7 +286,7 @@ def life(world, way, seed, borrowed=None):
         if ph != was:
             was, began = ph, n
             told.append(t)
-        if sees != ph and (way != "amrsign" or t in borrowed):
+        if sees != ph and (way not in ("amrsign", "evensign") or t in borrowed):
             since[np.argsort(L.name[ph]) != np.argsort(L.name[sees])] = began  # the names that mean other pictures now
             sees = ph
         x, a, w = x1, y1, np.full(R.NEW, 1 / R.NEW)
@@ -309,7 +310,7 @@ def one(job):
         return job, r[5], r[1]
     SETTING.update(setting)
     borrowed = None
-    if way == "amrsign":
+    if way in ("amrsign", "evensign"):
         R.OUT = calm.HOME.parent / f"{calm.HOME.name}_long"
         borrowed = json.loads(R.file(world, "catch", seed).read_text())["caught"]
     R.OUT = calm.HOME.parent / f"{calm.HOME.name}_{folder}"
