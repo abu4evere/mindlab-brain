@@ -1,0 +1,58 @@
+EYES=self
+
+turned: right of 100 pictures never learned from, 8 nets
+                                             mind     swap     all+  recent+    catch
+whole time after the first change            55.6     54.6     52.8     53.5     53.9
+back in a known world, 10-100 steps          46.8     40.6     45.8     36.7     46.6
+back in a known world, 10-30 steps           39.6     36.6     41.7     34.4     40.4
+in a new world, 10-100 steps                 33.1     33.0     33.0     33.2     33.1
+last 100 steps of every stay                 59.4     59.6     56.9     59.0     57.8
+  mind minus all+     +2.83 [+2.05, +3.52]   +1.03 [-0.12, +2.32]   (whole time; back in a known world)
+  mind minus recent+  +2.12 [+1.22, +2.88]   +10.14 [+8.03, +12.13]   (whole time; back in a known world)
+  mind minus swap     +1.01 [+0.31, +1.86]   +6.29 [+3.25, +8.94]   (whole time; back in a known world)
+  mind minus catch    +1.70 [+1.09, +2.34]   +0.27 [-0.80, +1.31]   (whole time; back in a known world)
+  mind: 15.5 signs for 5 changes
+  catch: 28.1 signs for 5 changes
+
+many: right of 100 pictures never learned from, 8 nets
+                                             mind     swap     all+  recent+    catch
+whole time after the first change            52.5     51.8     47.9     50.6     50.6
+back in a known world, 10-100 steps          38.8     34.2     38.6     29.7     40.2
+back in a known world, 10-30 steps           31.2     29.5     34.4     27.6     32.9
+in a new world, 10-100 steps                 32.3     30.9     31.2     30.2     31.9
+last 100 steps of every stay                 58.6     59.1     53.7     58.1     56.4
+  mind minus all+     +4.55 [+3.91, +5.17]   +0.25 [-0.68, +1.28]   (whole time; back in a known world)
+  mind minus recent+  +1.86 [+1.49, +2.39]   +9.11 [+8.44, +9.73]   (whole time; back in a known world)
+  mind minus swap     +0.67 [+0.20, +1.11]   +4.68 [+2.98, +6.18]   (whole time; back in a known world)
+  mind minus catch    +1.88 [+1.35, +2.46]   -1.38 [-2.24, -0.28]   (whole time; back in a known world)
+  mind: 17.9 signs for 9 changes
+  catch: 30.9 signs for 9 changes
+EYES=blind
+
+turned: right of 100 pictures never learned from, 8 nets
+                                             mind     swap     all+  recent+    catch
+whole time after the first change            47.1     46.3     45.1     45.0     45.7
+back in a known world, 10-100 steps          40.3     35.7     39.9     32.5     40.3
+back in a known world, 10-30 steps           35.6     33.5     37.0     31.0     36.4
+in a new world, 10-100 steps                 28.8     28.6     28.6     28.6     28.9
+last 100 steps of every stay                 50.7     51.1     48.9     50.1     49.0
+  mind minus all+     +1.93 [+1.49, +2.43]   +0.36 [+0.02, +0.80]   (whole time; back in a known world)
+  mind minus recent+  +2.04 [+1.11, +2.98]   +7.79 [+6.42, +9.36]   (whole time; back in a known world)
+  mind minus swap     +0.72 [+0.20, +1.19]   +4.55 [+3.41, +5.83]   (whole time; back in a known world)
+  mind minus catch    +1.40 [+0.92, +1.85]   +0.01 [-0.52, +0.56]   (whole time; back in a known world)
+  mind: 20.0 signs for 5 changes
+  catch: 41.5 signs for 5 changes
+
+many: right of 100 pictures never learned from, 8 nets
+                                             mind     swap     all+  recent+    catch
+whole time after the first change            43.6     43.4     40.9     42.1     42.1
+back in a known world, 10-100 steps          33.3     30.2     33.6     26.1     34.5
+back in a known world, 10-30 steps           28.5     27.0     30.5     24.3     29.8
+in a new world, 10-100 steps                 28.1     27.2     27.6     26.1     27.8
+last 100 steps of every stay                 49.3     50.1     45.8     49.1     47.0
+  mind minus all+     +2.70 [+2.21, +3.21]   -0.27 [-0.84, +0.32]   (whole time; back in a known world)
+  mind minus recent+  +1.49 [+0.74, +2.23]   +7.21 [+6.53, +7.85]   (whole time; back in a known world)
+  mind minus swap     +0.18 [-0.24, +0.66]   +3.13 [+2.57, +3.75]   (whole time; back in a known world)
+  mind minus catch    +1.52 [+0.82, +2.16]   -1.22 [-1.96, -0.45]   (whole time; back in a known world)
+  mind: 24.0 signs for 9 changes
+  catch: 52.9 signs for 9 changes

@@ -21,8 +21,10 @@ def one(job):
     R.OUT = HOME if how == "plain" else HOME.parent / f"{HOME.name}_{how}"
     if how != "plain":
         R.OUT.mkdir(parents=True, exist_ok=True)
-        if not (R.OUT / f"seen_{rest[2]}.npz").exists():
+        try:
             (R.OUT / f"seen_{rest[2]}.npz").symlink_to(HOME / f"seen_{rest[2]}.npz")
+        except FileExistsError:                                             # another worker was quicker
+            pass
     return how, C.one(tuple(rest))
 
 

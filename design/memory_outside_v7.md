@@ -38,3 +38,25 @@ Nets 0 to 7 with the same eyes as before (named, self, blind), both worlds. **mi
 | as good as a whole net for each | 65% | 70% | 65% |
 
 Weakest everywhere: many, back in a known world, against all+.
+
+## What came out, two of the three kinds of eyes (21:19)
+`portable/studies/outside/mind_out.txt`; 64 lives on Azure, counted a second time with separate code: the same. The part with named eyes stopped on a small fault (two workers made the same file link at once); mended in `calm.py` and running again, its finished lives kept.
+
+| Right of 100 photos never learned from | all+ | recent+ | swap | catch (old recipe) | **mind** |
+|---|---|---|---|---|---|
+| **self**, turned, whole time | 52.8 | 53.5 | 54.6 | 53.9 | **55.6** |
+| self, turned, back in a known world | 45.8 | 36.7 | 40.6 | 46.6 | **46.8** |
+| self, many, whole time | 47.9 | 50.6 | 51.8 | 50.6 | **52.5** |
+| self, many, back | 38.6 | 29.7 | 34.2 | 40.2 | **38.8** |
+| **blind**, turned, whole time | 45.1 | 45.0 | 46.3 | 45.7 | **47.1** |
+| blind, turned, back | 39.9 | 32.5 | 35.7 | 40.3 | **40.3** |
+| blind, many, whole time | 40.9 | 42.1 | 43.4 | 42.1 | **43.6** |
+| blind, many, back | 33.6 | 26.1 | 30.2 | 34.5 | **33.3** |
+
+- **"It holds": no, for both.** Clearly better than recent+ in all four, and than all+ over the whole time (+1.9 to +4.6). But back in a known world it is not clearly better than all+: self +1.0 [-0.1, 2.3] and +0.3 [-0.7, 1.3]; blind +0.4 [0.0, 0.8] and -0.3 [-0.8, 0.3].
+- **"Better than nearness in the eyes": no, for both.** Over the whole time clearly better (+1.4 to +1.9), but in many, back in a known world, clearly worse (-1.4 [-2.2, -0.3] and -1.2 [-2.0, -0.5]).
+- **"As good as a whole net for each situation": yes, for both.** Clearly better in seven of eight numbers, in the eighth no clear difference (+0.2 [-0.2, 0.7]). One net against many.
+- **Signs of a change:** self 15.5 and 17.9 (before 28.1 and 30.9), blind 20.0 and 24.0 (before 41.5 and 52.9). True ones: 5 and 9.
+- **Guesses:** holds, self 40% and blind 30%: did not. Better than nearness in the eyes, 45% and 45%: was not. As good as a whole net, 70% and 65%: came. Weakest at many, back, against all+: came.
+
+**Seen afterwards, no line of ours:** in none of the eight numbers is mind clearly worse than all+, recent+ or swap. Over the whole time it is clearly better than all+ and recent+ everywhere, and than swap in three of four. What it does not do is beat plain reliving of everything at the moment an old world comes back.
