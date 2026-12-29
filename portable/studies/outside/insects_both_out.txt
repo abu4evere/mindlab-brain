@@ -1,0 +1,46 @@
+long         1200  80.14  341 s  the life of v12: True
+long         1201  80.14  344 s  the life of v12: True
+long         1202  80.26  343 s  the life of v12: True
+long         1203  80.18  341 s  the life of v12: True
+long         1204  80.08  337 s  the life of v12: True
+long         1205  80.22  338 s  the life of v12: True
+long         1206  80.22  339 s  the life of v12: True
+long         1207  80.17  340 s  the life of v12: True
+recent       1200  80.59  14 s  the life of v12: True
+recent       1201  80.60  14 s  the life of v12: True
+recent       1202  80.49  14 s  the life of v12: True
+recent       1203  80.49  14 s  the life of v12: True
+recent       1204  80.55  13 s  the life of v12: True
+recent       1205  80.52  14 s  the life of v12: True
+recent       1206  80.59  14 s  the life of v12: True
+recent       1207  80.64  14 s  the life of v12: True
+long_twin    1200  80.19  337 s
+long_twin    1201  80.14  336 s
+long_twin    1202  80.17  339 s
+long_twin    1203  80.24  339 s
+long_twin    1204  80.33  337 s
+long_twin    1205  80.14  337 s
+long_twin    1206  80.03  340 s
+long_twin    1207  80.20  340 s
+recent_twin  1200  80.60  14 s
+recent_twin  1201  80.60  14 s
+recent_twin  1202  80.64  14 s
+recent_twin  1203  80.59  14 s
+recent_twin  1204  80.64  13 s
+recent_twin  1205  80.56  13 s
+recent_twin  1206  80.53  14 s
+recent_twin  1207  80.55  14 s
+PAIR DONE
+named right of 100, before it was learned
+                          long        recent    long twice  recent twice        evenly      together
+from the first           80.18         80.56         80.36         80.72         81.07         81.17
+whole                    80.36         80.82         80.54         80.98         81.29         81.39
+new                      77.08         78.35         77.22         78.48         78.25         78.38
+known again              81.87         81.96         82.07         82.13         82.68         82.77
+  together minus long         whole +1.03 nets [+0.95, +1.10] stretches [+0.72, +1.38] CLEAR   new +1.30 nets [+1.24, +1.36] stretches [+0.63, +1.98] CLEAR   known again +0.90 nets [+0.81, +1.00] stretches [+0.61, +1.25] CLEAR
+  together minus recent       whole +0.56 nets [+0.53, +0.60] stretches [+0.18, +1.11] CLEAR   new +0.02 nets [-0.05, +0.09] stretches [-0.16, +0.22] -   known again +0.81 nets [+0.77, +0.84] stretches [+0.29, +1.77] CLEAR
+  together minus long twice   whole +0.85 nets [+0.79, +0.90] stretches [+0.55, +1.18] CLEAR   new +1.16 nets [+1.06, +1.26] stretches [+0.52, +1.82] CLEAR   known again +0.70 nets [+0.65, +0.76] stretches [+0.42, +1.04] CLEAR
+  together minus recent twice whole +0.40 nets [+0.34, +0.46] stretches [+0.04, +0.94] CLEAR   new -0.10 nets [-0.24, +0.00] stretches [-0.29, +0.11] -   known again +0.64 nets [+0.58, +0.68] stretches [+0.14, +1.58] CLEAR
+  together minus evenly       whole +0.10 nets [+0.09, +0.11] stretches [-0.00, +0.27] -   new +0.13 nets [+0.06, +0.18] stretches [+0.01, +0.25] CLEAR   known again +0.09 nets [+0.05, +0.13] stretches [-0.04, +0.31] -
+better than each alone: True | more than having two nets: True | the choosing helps: False
+recent is the louder one in 71 of 100 moments (new 74, known again 71)

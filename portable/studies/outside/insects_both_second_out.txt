@@ -1,0 +1,12 @@
+long          from the first 80.18  whole 80.36  new 77.08  known again 81.87
+recent        from the first 80.56  whole 80.82  new 78.35  known again 81.96
+long twice    from the first 80.36  whole 80.54  new 77.22  known again 82.07
+recent twice  from the first 80.72  whole 80.98  new 78.48  known again 82.13
+evenly        from the first 81.07  whole 81.29  new 78.25  known again 82.68
+together      from the first 81.17  whole 81.39  new 78.38  known again 82.77
+together - long          whole +1.03  nets +0.95 +1.10  stretches +0.73 +1.37  clearly better
+together - recent        whole +0.56  nets +0.53 +0.60  stretches +0.18 +1.10  clearly better
+together - long twice    whole +0.85  nets +0.79 +0.90  stretches +0.55 +1.18  clearly better
+together - recent twice  whole +0.40  nets +0.34 +0.46  stretches +0.03 +0.93  clearly better
+together - evenly        whole +0.10  nets +0.09 +0.11  stretches -0.00 +0.26  open
+better than each alone: True | more than having two nets: True | the choosing helps: False
