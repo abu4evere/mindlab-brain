@@ -15,6 +15,9 @@ SEEN (12:39): with these numbers the animals are gone within 400 steps even wher
   LAST CHECK of the aim, 48,000 steps in 8 new lands (8 to 15), eaters alone, knowers alone, half and half, comes 1/50 (there running gains nothing over eating, so only skill pays). GUESSES (12:47): people live on in 8 of 8 lands for eaters 75%, for knowers 75%; animals there at the end in at least 4 of 8 beside knowers 60%; in the mixed lands the eaters are gone in at least 6 of 8 80%.
   SEEN (12:53, prey_long_out.txt): people live on in 8 of 8 alone, eaters and knowers; animals at the end in 4 of 8 beside knowers; eaters gone in 8 of 8 mixed lands. All right. But the bad plants, their food, are nearly gone at the end.
   ONE MORE (12:48): "short" knows the law too, but thinks only 3 steps ahead, as far as Bob imagines. 8 lands, 12,000 steps, comes 1/50, lands 16 to 23: runner, short, knower, eater+short. GUESSES: short catches 1.3 to 2 times what runners catch 60%, less than knowers 90%; beside eaters short have more children 80%.
+  SEEN (12:55, prey_short_out.txt): short 14.5 caught in 1,000 steps, runners 6.8, knowers 16.5; beside eaters 0.80 children against 0.45. Three steps are enough.
+  AND BY THE NOSE ALONE (13:09): until here the hunters saw the animal. A Bob only smells it, with two nostrils. "nose_runner" and "nose_short" guess from the strength of the animals' smell on both sides where it is; nose_short does not know its habit's last step either. If nobody can hunt by nose, no Bob may be asked to.
+  8 lands, 12,000 steps, comes 1/50, lands 24 to 31. GUESSES: nose_short catches at least 1.5 times what nose_runner catches 65%; at least 10 in 1,000 steps 55%; more children than eaters beside them 65%.
 GUESSES (before any run): animals live on in all lands beside eaters 75%, runners 65%, knowers 40%. Eaters' people live on in all lands 85%. In half and half land knowers have more children than eaters 75%, runners more than eaters 45%."""
 import ctypes
 import os
@@ -143,8 +146,34 @@ class Hunter(Mortal):
                 break
 
 
+def where(b):
+    """Where the animal seems to be, by the nose alone: the cell that explains best how strongly both nostrils smell animals (every animal like one ripe fruit), and of cells as good the one nearest to where it seemed to be a step ago."""
+    land, (r, c), (dr, dc), f = b.land, b.at, STEPS[b.heading], b.land.laws.fall
+    if not land.beasts:
+        b.seems = None
+        return None
+    at, S = np.array([x.at for x in land.beasts], float), []
+    A, B = np.mgrid[r - NEAR:r + NEAR + 1, c - NEAR:c + NEAR + 1]
+    err = np.where((A == r) & (B == c), 99.0, 0.0)
+    for sg in (-1, 1):
+        y, x = r + .5 * dr + sg * .5 * dc, c + .5 * dc - sg * .5 * dr
+        s = (1 / np.maximum(.5, np.hypot(at[:, 0] - y, at[:, 1] - x)) ** f).sum()
+        err = err + np.abs(np.log(s * np.maximum(.5, np.hypot(A - y, B - x)) ** f))
+    old = getattr(b, "seems", None) or (r + dr, c + dc)
+    i = np.unravel_index(np.argmin(np.round(err, 2) + 1e-3 * (np.abs(A - old[0]) + np.abs(B - old[1]))), err.shape)
+    b.seems = (int(A[i]), int(B[i])) if err[i] < .7 else None
+    return b.seems
+
+
 def walk(b, dice, kind, lib):
     land = b.land
+    if kind[:5] == "nose_" and not b.stopped:
+        at = where(b)
+        if at and abs(at[0] - b.at[0]) + abs(at[1] - b.at[1]) <= NEAR:
+            if kind == "nose_short":
+                return lib.next_move(*at, 0, *b.at, b.heading, SEE, 3, int(dice.integers(1 << 62)))
+            return int(np.argmin([abs(at[0] - b.at[0] - STEPS[(b.heading + a - 1) % 4][0]) + abs(at[1] - b.at[1] - STEPS[(b.heading + a - 1) % 4][1]) + .01 * dice.random() for a in range(3)]))
+        return nose(b, dice)
     if kind != "eater" and land.beasts and not b.stopped:
         r, c = b.at
         x = min(land.beasts, key=lambda q: abs(q.at[0] - r) + abs(q.at[1] - c))
