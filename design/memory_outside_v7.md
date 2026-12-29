@@ -60,3 +60,25 @@ Weakest everywhere: many, back in a known world, against all+.
 - **Guesses:** holds, self 40% and blind 30%: did not. Better than nearness in the eyes, 45% and 45%: was not. As good as a whole net, 70% and 65%: came. Weakest at many, back, against all+: came.
 
 **Seen afterwards, no line of ours:** in none of the eight numbers is mind clearly worse than all+, recent+ or swap. Over the whole time it is clearly better than all+ and recent+ everywhere, and than swap in three of four. What it does not do is beat plain reliving of everything at the moment an old world comes back.
+
+## What came out, the third kind: eyes schooled with names (21:33)
+`mind_out.txt`; 64 lives on Azure, counted a second time with separate code: the same.
+
+| Right of 100 photos never learned from | all+ | recent+ | swap | catch (old recipe) | **mind** |
+|---|---|---|---|---|---|
+| **named**, turned, whole time | 72.2 | 73.8 | 75.1 | 75.5 | **75.5** |
+| named, turned, back in a known world | 65.7 | 57.4 | 66.9 | 70.1 | **70.2** |
+| named, many, whole time | 69.1 | 73.2 | 74.2 | 74.6 | **74.6** |
+| named, many, back | 59.5 | 50.4 | 61.0 | 62.8 | **63.1** |
+
+- **"It holds": yes.** Clearly better than all+ and recent+ in all four (smallest: +1.4 [1.3, 1.6]).
+- **"Better than nearness in the eyes": no.** The same (0.0, +0.1, 0.0, +0.4, none clear). With good eyes there was little to mend: 9.9 and 11.8 signs, before 11.4 and 13.0.
+- **"As good as a whole net for each situation": yes**, clearly better in all four.
+- **Guesses:** holds 45%: came. Better than nearness in the eyes 20%: was not. As good as a whole net 65%: came.
+
+## All three together
+| | named | self | blind |
+|---|---|---|---|
+| holds | yes | no | no |
+| better than nearness in the eyes | no | no | no |
+| as good as a whole net for each situation | **yes** | **yes** | **yes** |
