@@ -10,6 +10,9 @@ SEEN (12:39): with these numbers the animals are gone within 400 steps even wher
   So (12:41) the edge is open both ways: a frightened animal may run out over it. And it has a habit: of ways equally good it takes the one most to its right. In the arena running straight then catches 9 of 100, knowing the law 50.
   SEEN (12:42, one land each, four rates from 1/200 to 1/25): people who only eat fruit live on; knowers catch about twice as many as runners under every rate. So the same once more with 8 lands (0 to 7, as in people.py) and 12,000 steps, nose=3 cost=1/600, comes 1/25 and 1/50.
   GUESSES for that (12:42): knowers catch at least 1.5 times what runners catch 85%; beside eaters knowers have more children than runners do beside eaters 60%; eaters' people live on in 8 of 8 80%.
+  SEEN (12:47, prey_land_out.txt): all three guesses right. Knowers catch 2.5 times what runners catch (31 against 13 and 18 against 7 in 1,000 steps). Beside eaters knowers have 0.93 children a life, the eaters 0.04 and 0.16; runners beside eaters 0.80 against 0.53 and 0.66 against 0.70. Eaters alone live on in 8 of 8.
+  Said openly: the animals do not hold out by themselves; where people hunt there are one or two at a time, and it is the open edge that brings new ones.
+  LAST CHECK of the aim, 48,000 steps in 8 new lands (8 to 15), eaters alone, knowers alone, half and half, comes 1/50 (there running gains nothing over eating, so only skill pays). GUESSES (12:48): people live on in 8 of 8 lands for eaters 75%, for knowers 75%; animals there at the end in at least 4 of 8 beside knowers 60%; in the mixed lands the eaters are gone in at least 6 of 8 80%.
 GUESSES (before any run): animals live on in all lands beside eaters 75%, runners 65%, knowers 40%. Eaters' people live on in all lands 85%. In half and half land knowers have more children than eaters 75%, runners more than eaters 45%."""
 import ctypes
 import os
@@ -185,10 +188,11 @@ if __name__ == "__main__":
         build()
     t, workers, lands, steps = time.time(), int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     change = {k: eval(v) for k, v in (x.split("=") for x in sys.argv[5:])}    # other numbers for the animals, as nose=3 cost=1/600
+    first = int(change.pop("land", 0))                                       # the first land's number, as land=8
     arms = sys.argv[4].split(",") if len(sys.argv) > 4 else ["eater", "runner", "knower", "eater+runner", "eater+knower"]
     print(f"{lands} lands, {steps} steps, 12 first ones; six counts on the way, means over lands   " + str({**BEASTS, **change}))
     with ProcessPoolExecutor(workers) as ex:
-        R = iter(ex.map(live, [(s, who, steps, change) for who in arms for s in range(lands)]))
+        R = iter(ex.map(live, [(s, who, steps, change) for who in arms for s in range(first, first + lands)]))
         for who in arms:
             X = [next(R) for _ in range(lands)]
             P, B, ks = np.array([x["people"] for x in X]), np.array([x["beasts"] for x in X]), who.split("+")

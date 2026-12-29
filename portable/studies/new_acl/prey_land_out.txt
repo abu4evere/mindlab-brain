@@ -1,0 +1,14 @@
+8 lands, 12000 steps, 12 first ones; six counts on the way, means over lands   {'first': 20, 'cost': 0.0016666666666666668, 'fruit': 0.35, 'birth': 2.0, 'gift': 1.0, 'old': (3000, 6000), 'meal': 1.0, 'nose': 3, 'comes': 0.04}
+eater          animals    8   11    5    9    4    6  alive in 8 of 8   people eater  15   6  15   6  16   7  live on in 8   caught in 1,000 steps 17.5   children a life eater 0.72   good plants 16 bad 2 of 100 cells   limit 0
+runner         animals    1    3    1    1    1    1  alive in 4 of 8   people runner  13   4  12   6  16   8  live on in 8   caught in 1,000 steps 12.6   children a life runner 0.68   good plants 16 bad 2 of 100 cells   limit 0
+knower         animals    1    1    1    2    1    2  alive in 6 of 8   people knower  17   7  17   9  19  10  live on in 8   caught in 1,000 steps 31.2   children a life knower 0.76   good plants 15 bad 2 of 100 cells   limit 0
+eater+runner   animals    0    3    2    4    1    1  alive in 5 of 8   people eater   6   1   4   2   5   2   runner   8   3   9   4  10   6  live on in 8   caught in 1,000 steps 13.2   children a life eater 0.53 runner 0.80   good plants 15 bad 2 of 100 cells   limit 0
+eater+knower   animals    2    2    1    1    0    2  alive in 7 of 8   people eater   6   0   0   0   0   0   knower  11   8  16   8  17  10  live on in 8   caught in 1,000 steps 30.1   children a life eater 0.04 knower 0.93   good plants 16 bad 2 of 100 cells   limit 0
+155 s
+8 lands, 12000 steps, 12 first ones; six counts on the way, means over lands   {'first': 20, 'cost': 0.0016666666666666668, 'fruit': 0.35, 'birth': 2.0, 'gift': 1.0, 'old': (3000, 6000), 'meal': 1.0, 'nose': 3, 'comes': 0.02}
+eater          animals    6    7    5    4    2    4  alive in 8 of 8   people eater  15   3  13   6  15   6  live on in 8   caught in 1,000 steps 11.1   children a life eater 0.70   good plants 15 bad 3 of 100 cells   limit 0
+runner         animals    1    2    1    0    0    1  alive in 5 of 8   people runner  12   3  11   5  14   6  live on in 8   caught in 1,000 steps 6.9   children a life runner 0.66   good plants 16 bad 2 of 100 cells   limit 0
+knower         animals    0    1    0    1    1    1  alive in 4 of 8   people knower  15   6  15   7  17   8  live on in 8   caught in 1,000 steps 17.7   children a life knower 0.75   good plants 17 bad 1 of 100 cells   limit 0
+eater+runner   animals    1    4    2    3    2    2  alive in 5 of 8   people eater   6   1   6   2   8   3   runner   6   2   6   2   6   3  live on in 8   caught in 1,000 steps 7.2   children a life eater 0.70 runner 0.66   good plants 15 bad 2 of 100 cells   limit 0
+eater+knower   animals    0    2    1    1    0    1  alive in 4 of 8   people eater   5   1   1   0   1   0   knower   9   4  14   6  15   8  live on in 8   caught in 1,000 steps 17.0   children a life eater 0.16 knower 0.93   good plants 16 bad 1 of 100 cells   limit 0
+128 s
