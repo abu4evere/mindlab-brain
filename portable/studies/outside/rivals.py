@@ -32,6 +32,8 @@ NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA, AGAINST = 2, 32, 200, 10, 100, 40
 OWN = False                                                                 # True (cifar.py): the bar begins at how often near moments disagree inside one day
 MIND = False                                                                # True (calm.py): nearness is taken in what the net itself makes of the pictures (its 128 inner numbers), not in what the eyes give it
 CALM = 0.                                                                   # (calm.py) a day changes its verdict only when it is so much beyond the bar
+STEADY = 0                                                                  # (steady.py) so many extra lessons on every step, sign or no sign
+ALSO = None                                                                 # (steady.py) a folder: the 100 extra lessons come at the steps of the catch in there too
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 
 
@@ -53,6 +55,8 @@ def life(world, way, seed):
     lx, ly = np.zeros((LAST, X.shape[1]), X.dtype), np.zeros(LAST, int)                      # the last 200 moments, always whole
     n, seen, right, near, fits, before, caught = 0, 0, [], None, np.ones(0, bool), None, []
     borrowed = json.loads(file(world, "quick" if way == "allq" else "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else json.loads(file(world, "catch", seed).read_text())["caught"] if way == "recent+" else []
+    if ALSO:
+        borrowed = borrowed + json.loads((ALSO / world / "catch" / f"{seed}.json").read_text())["caught"]
     shelf, me, shots, used, inner = {}, 0, [], [0], []
 
     def old_moments(m):
@@ -134,6 +138,9 @@ def life(world, way, seed):
                 for _ in range(EXTRA):
                     j = old_moments(OLD)
                     net.learn(mx[j], my[j], np.full(OLD, 1 / OLD))
+            for _ in range(STEADY):
+                j = old_moments(OLD)
+                net.learn(mx[j], my[j], np.full(OLD, 1 / OLD))
             j = old_moments(OLD)
             x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
         net.learn(x, a, w)
