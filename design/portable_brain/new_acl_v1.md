@@ -78,3 +78,27 @@ Two lands, no intervals: a hint, no word is tied to it.
 | What carries the push is the place after it, not the meal in this step | 45% |
 | The more pushes in vain, the less he expects (after 50 less than half of his first 10) | 65% |
 | Curiosity decides less than 10 of 100 pushes | 80% |
+
+## What he expects when he pushes (29 Dec, 05:27; `push_out.txt`, read a second time with other code, `push_second_out.txt`: the same)
+Lands 77 and 78, closed shells; 9,985 late moments of 56 Bobs. Hunger in hundredths of a whole hunger, his own guesses just before he moves.
+| After his first 1,000 steps | he goes there, of 100 | he expects it takes away | it really does | he foresees being stopped |
+|---|---|---|---|---|
+| ripe hard fruit | 37.8 | 0.8 (when he pushes: 3.0) | -0.4 | 0.42 (when he pushes: 0.50; really 1) |
+| ordinary good ripe fruit | 32.0 | 19.1 | 24.1 | 0.08 |
+
+- **He does learn that it gives nothing.** He hardly expects a meal from it, and he comes to foresee being stopped: 0.17 in his first ten pushes, 0.54 after a hundred.
+- **Hunger does not send him there.** To an ordinary good fruit he goes 20 of 100 times when full and 56 when hungry; he pushes a hard one 34 to 43 of 100 times at any hunger.
+- **Curiosity seldom decides it:** 5.9 of 100 late pushes.
+- By his habit alone (his moves where nothing is near) it would be 27 of 100; so there is a small pull, and it is not a meal. One Bob differs much from the next: 4 to 80 of 100.
+- **My reading, not shown by a test:** a push costs him no more than a step. Nothing hurts, so nothing tells him to stop. The creator's hot stove has a consequence; this has none.
+
+**A correction.** Above I called his pushing in closed lands "the plainest thing seen here" and took it as a sign of how little he learns from things. That was wrong: he learned what the push does. He has no reason to leave it. What stands: in a whole life the push that opens comes almost never (93 fruits in 24 lands), so the lesson that another one helps hardly ever reaches him. The same as with the food in the ground: the first lesson is missing.
+
+| My guesses, before | | |
+|---|---|---|
+| Late he foresees being stopped, .5 or more at a push | 55% | yes, by a hair (0.504) |
+| Expects a quarter or more of what a good fruit promises | 60% | no (3.0 against 18.7 when he goes there) |
+| The place after it carries the push, not the meal now | 45% | no: +0.07 of the +0.28 by which he sees more ahead there than elsewhere |
+| After 50 pushes in vain he expects less than half | 65% | no, it does not fall; he expected little from the start |
+| Curiosity decides less than 10 of 100 | 80% | yes |
+Two lands, no intervals: a hint.

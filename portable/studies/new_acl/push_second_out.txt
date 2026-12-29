@@ -1,0 +1,18 @@
+late hard 9985 pushes 37.8 | at a push: stopped foreseen 0.504, hunger taken 2.95 | good fruit, when he goes there 18.65, all 19.09
+vain 0-9: expects -1.78, foresees stop 0.17, pushes 26.3; at a push expects 4.22
+vain 10-24: expects -0.61, foresees stop 0.32, pushes 35.9; at a push expects 2.47
+vain 25-49: expects -0.43, foresees stop 0.41, pushes 37.0; at a push expects 2.70
+vain 50-99: expects -0.04, foresees stop 0.44, pushes 40.4; at a push expects 2.16
+vain 100-387420489: expects 1.78, foresees stop 0.54, pushes 40.6; at a push expects 3.17
+habit where nothing is near (left, ahead, right, pouch): [26.0, 27.5, 24.3, 22.2] 2599
+hard fruit stands left/ahead/right [19.8, 65.1, 15.1] -> by habit alone he would push 26.7
+  left: pushes 40.4 (1974), ordinary good fruit 30.6 (924), habit 26.0
+  ahead: pushes 36.4 (6500), ordinary good fruit 34.6 (508), habit 27.5
+  right: pushes 40.8 (1511), ordinary good fruit 31.9 (774), habit 24.3
+hunger 0-0.2: pushes hard 33.6 (2507), goes to good fruit 20.0 (1219), expects there 19.6
+hunger 0.2-0.4: pushes hard 42.6 (1862), goes to good fruit 37.5 (477), expects there 19.8
+hunger 0.4-0.6: pushes hard 37.1 (1490), goes to good fruit 55.7 (192), expects there 18.3
+hunger 0.6-0.8: pushes hard 39.1 (1436), goes to good fruit 54.8 (135), expects there 16.4
+hunger 0.8-1.01: pushes hard 38.1 (2690), goes to good fruit 55.7 (183), expects there 16.5
+rows of pushes on the same one: how long, share of late pushes that follow a push on the same one 46.7
+one Bob to the next, push share, those with 30 or more moments: 43 from 4 to 80, middle 33
