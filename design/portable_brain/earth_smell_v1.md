@@ -72,3 +72,16 @@ His own guess, read out just before he moves: how much hunger each move takes aw
 - Of bad food in the ground he does know something: he expects the dig there to hurt.
 - Curiosity plays no part in it: with and without its pull his order of the moves is nearly the same.
 - Two lands, no intervals, no word tied to it. Next: where the lesson gets lost (`stick.py`): never went in, faded, or not recognised the next time.
+
+## Where the lesson gets lost (29 Dec, 01:24; `portable/studies/reach/stick.py`, `stick_out.txt`; check lands 77 and 78; only looking)
+The creator, 00:3x, asked what makes one moment stick for a human: "A hot stove creates a sudden, unexpected, important consequence, and the brain connects it to what just happened." So: each time he digs up good food that has lain there 3 steps or more, that very moment is kept and he is asked again later what the dig takes away there. Counted twice.
+| | before | 1 step later | 100 | 1,000 steps later | the dig really gave |
+|---|---|---|---|---|---|
+| his first such meal (28 Bobs who lived on for 1,000 steps) | 2.6 | **12.7** | 13.7 | **17.0** | 27.1 |
+| the dig far from any food in the ground, asked at the same times | -0.9 | 3.1 | 1.6 | 1.2 | |
+
+- **It goes in,** about half of it at once. **It does not fade.** And **he ties it to the smell**, not to digging as such: far from food in the ground his guess hardly moves (all 49 first meals: +12.0 there, +4.6 far away, difference +7.4 [4.9, 10.3]).
+- **He knows it again elsewhere, partly:** standing on other buried good food he expects -2.7 before any such meal, 6.5 after one, 7.7 after two or three, 16.2 after four or more (7 Bobs); far from such food always about -2. Those who dug may differ from the others from the start; this is no test.
+- **Most never get the first lesson.** 748 of the 1,135 moments on such food belong to Bobs who never had such a meal; they dig there 7 of 100 times. After the lessons it is 18 to 24.
+- **Two thoughts of mine were wrong:** that he would not know it again on the next place (my bet to the creator), and that he had learned "digging is good". The second came from a poor comparison (the cell beside the food smells of it too); mended before anything was written here. Also mended before writing: asked again, today's Bob must first take his senses apart as he does himself.
+- Still open: with four meals he expects 16 of 27 and digs only 24 of 100. What beats the dig then?

@@ -3,7 +3,7 @@
 A meal = he digs up good food that has lain there 3 steps or more. His own moment (what he sensed, felt, had done) is kept, and he is asked again what this very move in this very moment takes away: just before it, one step later, then 10, 100, 1,000 steps later.
   never went in     one step later he does not expect it                faded     he expects it then, and later no more
   not recognised    he still expects it there, but not at the next buried good food, on another cell, 50 steps later or more
-Beside it: a ripe fruit he walked to (every 10th), and the dig at a moment when nothing lay there. The second table: what he expects from the dig on good food, by how many such meals he has had."""
+Beside it: a ripe fruit he walked to (every 10th), and the dig at his last moment with nothing in the ground within 3 cells. The second table: what he expects from the dig on good food, by how many such meals he has had."""
 import json
 import sys
 
@@ -13,6 +13,22 @@ import reach
 from reach import DIR, long
 
 OUT, LAGS = earth.OUT.parent / "stick", (0, 1, 10, 100, 1_000)
+
+
+def sees(ag, raw):
+    """What his senses part makes of a moment now. Today's Bob first takes his senses apart by what he has learned about his hunger (one_bob, "told")."""
+    w = ag.ways[ag._attached_id]
+    return ag.encoder.peek(ag._bundles[ag._attached_id].adapter, np.clip(w.T @ (raw[0] - w.felt), -4, 4), *raw[1:])
+
+
+def weighs(ag, hunger):
+    """For each move: what it takes away in this step and what he thinks the place after it is worth (both in the currency he chooses by), and the best he sees behind it when he thinks ahead."""
+    q, n, out = ag._bundles[ag._attached_id], np.array([hunger]), []
+    best = ag.scores(ag.h, n, [0.0] * 4)
+    for a in range(4):
+        z, d = q.model.predict(ag.h, q.adapter.act_emb[a], q.head)
+        out.append([float(ag.cfg.reward_scale * (hunger ** 2 - np.clip(hunger + d[0], 0, 1) ** 2)), float(ag.cfg.gamma * q.value.v(z)), float(best[a])])
+    return out
 
 
 def run(seed, steps):
@@ -30,8 +46,7 @@ def run(seed, steps):
         return ag
 
     def thinks(ag, raw, a):
-        q = ag._bundles[ag._attached_id]
-        z = ag.encoder.peek(q.adapter, *raw)
+        q, z = ag._bundles[ag._attached_id], sees(ag, raw)
         return -100 * float(q.model.predict(z, q.adapter.act_emb[a], q.head)[1][0])
 
     def step(self, moves):
@@ -52,13 +67,13 @@ def run(seed, steps):
             x, to = self.buried.get(b.at), (b.at[0] + int(DIR[(b.heading + a - 1) % 4][0]), b.at[1] + int(DIR[(b.heading + a - 1) % 4][1]))
             lain = -1 if x is None else self.t - (x[1] - self.laws.keep)
             what = None
-            if b.pouch < 0 and x is None:
-                last[b.k] = raw
+            if b.pouch < 0 and x is None and not any((b.at[0] + i, b.at[1] + j) in self.buried for i in range(-3, 4) for j in range(-3, 4)):
+                last[b.k] = raw                                             # nothing in the ground anywhere near: the cell before the meal would smell of the meal
             if b.pouch < 0 and lain >= 3 and x[0] == self.good:
                 m = meals.setdefault(b.k, [])
                 far = [i for i, (t, at) in enumerate(m) if b.t - t >= 50 and at != b.at]
-                same.append(float(np.abs(ag.encoder.peek(ag._bundles[ag._attached_id].adapter, *raw) - ag.h).max()))
-                stand.append([b.k, b.t, len(m), len(far), thinks(ag, raw, 3), int(a == 3), b.hunger])
+                same.append(float(np.abs(sees(ag, raw) - ag.h).max()))
+                stand.append([b.k, b.t, len(m), len(far), thinks(ag, raw, 3), int(a == 3), b.hunger, thinks(ag, last[b.k], 3) if b.k in last else None, weighs(ag, b.hunger)])
                 if a == 3:
                     what = "meal"
                     m.append((b.t, b.at))
@@ -90,7 +105,7 @@ def show(seeds):
     J = [json.loads((OUT / f"{s}.json").read_text()) for s in seeds]
     E, S = [e for j in J for e in j["events"]], [x for j in J for x in j["stand"]]
     print(f"lands {seeds}; hundredths of a whole hunger taken away")
-    print(f"{'asked again about the very same moment':44s}{'how many':>9s}{'really':>8s}   he says: just before, 1, 10, 100, 1,000 steps later | the dig where nothing lay, same times")
+    print(f"{'asked again about the very same moment':44s}{'how many':>9s}{'really':>8s}   he says: just before, 1, 10, 100, 1,000 steps later | the dig where nothing lay near, same times")
     for name, f in (("meal, his first", lambda e: e["what"] == "meal" and e["n"] == 1), ("meal, a later one", lambda e: e["what"] == "meal" and e["n"] > 1), ("fruit he walked to, his first", lambda e: e["what"] == "fruit" and e["n"] == 1), ("fruit he walked to, later", lambda e: e["what"] == "fruit" and e["n"] > 1)):
         Q = [e for e in E if f(e) and len(e["says"]) == 5]
         if Q:
@@ -99,7 +114,11 @@ def show(seeds):
     for lo, hi in ((0, 0), (1, 1), (2, 3), (4, 999)):
         Q = [x for x in S if lo <= x[3] <= hi]
         if Q:
-            print(f"  {lo if lo == hi else f'{lo} to {hi}'} meals: {len(Q)} moments of {len({(i, x[0]) for i, j in enumerate(J) for x in j['stand'] if lo <= x[3] <= hi})} Bobs, he expects {np.mean([x[4] for x in Q]):.1f}, digs {100 * np.mean([x[5] for x in Q]):.0f} of 100, age {np.mean([x[1] for x in Q]):.0f}")
+            print(f"  {lo if lo == hi else f'{lo} to {hi}'} meals: {len(Q)} moments of {len({(i, x[0]) for i, j in enumerate(J) for x in j['stand'] if lo <= x[3] <= hi})} Bobs, he expects {np.mean([x[4] for x in Q]):.1f} (from the dig far from any food in the ground, asked at the same time: {np.mean([x[7] for x in Q if x[7] is not None]):.1f}), digs {100 * np.mean([x[5] for x in Q]):.0f} of 100, age {np.mean([x[1] for x in Q]):.0f}")
+            W = np.array([x[8] for x in Q])
+            top = W[:, :3, 2].argmax(1)
+            other = W[np.arange(len(W)), top]
+            print(f"      in the currency he chooses by, dig against his best other move: this step {W[:, 3, 0].mean():+.2f} {other[:, 0].mean():+.2f}, the place after it {W[:, 3, 1].mean():+.2f} {other[:, 1].mean():+.2f}, all he sees ahead {W[:, 3, 2].mean():+.2f} {other[:, 2].mean():+.2f}; hunger {np.mean([x[6] for x in Q]):.2f}")
 
 
 if __name__ == "__main__":
