@@ -276,6 +276,8 @@ def life(world, way, seed, borrowed=None):
 
     was = 0
     for t, ph, x1, y1 in L.steps():
+        if R.TELL:
+            R.TELL(t, brain, L.X[:500] if t % R.LOOK == 0 else None, L.name[ph][L.y[:500]], x1, y1)
         if t % R.LOOK == 0:
             right.append(100 * float((brain.says(L.X[:500]) == L.name[ph][L.y[:500]]).mean()))
         if way[:3] == "sam":
