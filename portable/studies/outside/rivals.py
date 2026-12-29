@@ -30,6 +30,8 @@ WORLDS, WAYS = ("turned", "many"), ("all+", "catch", "swap", "both", "all1k", "c
 PLAN = {"turned": "HAHAHA", "many": "HABHCABCHA"}
 NEW, OLD, LAST, LOOK, DAY, HEAR, EVERY, EXTRA, AGAINST = 2, 32, 200, 10, 100, 40, 10, 100, .25
 OWN = False                                                                 # True (cifar.py): the bar begins at how often near moments disagree inside one day
+MIND = False                                                                # True (calm.py): nearness is taken in what the net itself makes of the pictures (its 128 inner numbers), not in what the eyes give it
+CALM = 0.                                                                   # (calm.py) a day changes its verdict only when it is so much beyond the bar
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
 
 
@@ -72,11 +74,13 @@ def life(world, way, seed):
             shots = (shots + [(t, deepcopy(net))])[-3:]
         if seen >= LAST:
             if near is None or t % 20 == 0:
-                near = usual(lx)
+                near = usual(net.sees(lx) if MIND else lx)
             if not way.startswith(("all", "recent")) and t % EVERY == 0:
                 D, Q, A = seen // DAY, lx[-HEAR:], ly[-HEAR:]
                 here = int(np.searchsorted(md[:n], D))                      # moments of whole days
                 M, day = mx[:here], md[:here]
+                if MIND:
+                    Q, M = net.sees(Q), net.sees(M)
                 dist = (Q ** 2).sum(1)[:, None] - 2 * Q @ M.T + (M ** 2).sum(1)
                 have, first = np.unique(day, return_index=True)
                 low = np.minimum.reduceat(dist, first, 1)
@@ -86,8 +90,12 @@ def life(world, way, seed):
                 close = low <= near
                 cnt, bad = np.zeros(D, int), np.zeros(D, int)
                 cnt[have], bad[have] = close.sum(0), (close & other).sum(0)
-                usually = float(np.median(inner)) if OWN and inner else 0.
-                fits = (cnt < 4) | (bad <= (usually + AGAINST * (1 - usually)) * cnt)
+                usually = float(np.median(inner[-10:] if MIND else inner)) if OWN and inner else 0.
+                was, bar = fits, usually + AGAINST * (1 - usually)
+                fits = (cnt < 4) | (bad <= bar * cnt)
+                if CALM and len(was):
+                    k = min(len(was), D)
+                    fits[:k] = np.where(cnt[:k] < 4, was[:k], np.where(was[:k], bad[:k] <= (bar + CALM * (1 - usually)) * cnt[:k], bad[:k] <= (bar - CALM * (1 - usually)) * cnt[:k]))
                 fits[-1] |= (D * DAY > seen - HEAR)
                 if before is None:
                     before = fits
@@ -101,7 +109,7 @@ def life(world, way, seed):
                     caught.append(t)
                     extra = way[:4] != "swap"
                     if way[:4] in ("swap", "both"):
-                        score = {k: (v.says(Q) == A).mean() for k, v in shelf.items() if k != me}
+                        score = {k: (v.says(lx[-HEAR:]) == A).mean() for k, v in shelf.items() if k != me}
                         shelf[me] = [v for s, v in shots if s <= t - 50][-1]
                         best = max(score, key=score.get) if score else None
                         if best is not None and score[best] >= .7:
@@ -133,7 +141,8 @@ def life(world, way, seed):
         lx, ly = np.vstack([lx[NEW:], x1]), np.append(ly[NEW:], y1)
         n, seen = n + NEW, seen + NEW
         if OWN and seen % DAY == 0:                                         # a day is over: how often does a moment of it disagree with the one most like it on the same day?
-            P, q = lx[-DAY:], (lx[-DAY:] ** 2).sum(1)
+            P = net.sees(lx[-DAY:]) if MIND else lx[-DAY:]
+            q = (P ** 2).sum(1)
             inner.append(float((ly[-DAY:][(q[:, None] - 2 * P @ P.T + q + 1e9 * np.eye(DAY)).argmin(1)] != ly[-DAY:]).mean()))
         if n > room:
             keep = np.delete(np.arange(n), drop.choice(n, n - room, replace=False))

@@ -38,6 +38,10 @@ class Net:
     def says(self, x):
         return (np.maximum(x @ self.P[0] + self.P[1], 0) @ self.P[2] + self.P[3]).argmax(1)
 
+    def sees(self, x):
+        """What it makes of pictures: its inner numbers."""
+        return np.maximum(x @ self.P[0] + self.P[1], 0)
+
     def learn(self, x, y, w):
         W, b, U, c = self.P
         h = np.maximum(x @ W + b, 0)

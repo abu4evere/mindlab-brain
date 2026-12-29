@@ -50,7 +50,7 @@ What I expect to learn: the gain gets smaller as the eyes get worse, and nearly 
 - **"It holds" with self: no, by the line.** Against all+ it is clearly better in all four (+2.2, +1.0, +3.3, +1.2). Against recent+ it is far ahead when a known world comes back (+9.8, +10.3), but over the whole time not clearly (+0.4 [-0.1, 1.0], +0.4 [-0.3, 1.0]).
 - **"It holds" with blind: no** (against all+ back in turned +0.3 [-0.2, 0.8]; against recent+ over the whole time not clear either).
 - **"As good as a whole net for each situation": no, for both.** Back in a known world catch is clearly ahead (+2.7 to +4.9), but over the whole time in many clearly a little behind (-0.6 [-1.1, -0.2] and -0.8 [-1.5, -0.2]).
-- **Signs of a change:** self 28 for 5 true ones and 31 for 9, blind 42 and 53. With eyes schooled with names it was far fewer.
+- **Signs of a change:** self 28 for 5 true ones and 31 for 9, blind 42 and 53. With eyes schooled with names it was 11 and 13.
 - **What is left of it:** no single way is good at both. recent+ is good while nothing changes and bad when an old world returns; all+ the other way round; catch is at or near the front in both, with one net. But the gain over all+ on return went from +4.2 and +3.4 (schooled eyes) to +1.0 and +1.2 (self) and +0.3 and +0.8 (blind).
 - **Guesses:** holds with self 45%: did not. With blind 5%: did not. As good as swap, self 80% and blind 55%: did not, both. That the gain shrinks with worse eyes: came.
 
