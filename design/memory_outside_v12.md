@@ -50,7 +50,7 @@ Counted once more without the moments that stand in rows of 20 or more of one na
 
 Why so low: warm air changes the sounds little by little and all of them a little, while the recipe looks for whole days that say the opposite. I think that here it will mostly keep everything and pass over nothing, so it will be about as good as plain. If so, that is worth knowing: its gain belongs to worlds that contradict their past.
 
-## What practice gave (`abrupt_balanced`; written 29 Dec, 12:21, before the race began)
+## What practice gave (`abrupt_balanced`; written 29 Dec, 12:20, before the race began)
 Named right of 100 from the first moment. The paper has 74.34 for Adaptive Random Forest and 68.39 for Leveraging Bagging on this file.
 - **How the numbers are made ready**, judged by plain, two nets each: first 1,000 moments 75.80 and 75.82; **after a logarithm 76.26 and 76.25**; anew every day 75.83 and 75.84. Taken: the logarithm.
 - **recent:** last 200 moments 77.80, **1,000: 77.86**, 5,000: 76.83. **nse:** stretches of **200: 72.69**, 500: 71.73, 1,000: 67.09. Taken: 1,000 and 200.

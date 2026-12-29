@@ -1,0 +1,21 @@
+turned, practice, 4 lives
+                                            long    even   names    both     amr    keep
+whole time after the first change           74.6    74.8    74.3    74.7    75.0    74.9
+back in a known world, 10-100 steps         69.7    70.1    69.2    69.8    66.8    69.2
+back in a known world, 10-30 steps          56.1    57.5    55.6    56.4    51.9    53.4
+in a new world, 10-100 steps                53.6    56.6    52.4    56.0    65.5    56.2
+last 100 steps of every stay                76.2    76.3    76.2    76.3    76.7    76.6
+  even minus long, life by life: whole [0.5, 0.2, -0.2, 0.2] back [0.8, 0.4, -0.6, 1.2] new [4.8, 1.6, 5.8, 0.0]
+  names minus long, life by life: whole [-0.3, 0.1, -0.9, -0.3] back [-0.4, 0.8, -2.5, 0.2] new [-3.5, -1.8, 2.6, -2.2]
+  both minus long, life by life: whole [0.3, 0.1, -0.0, -0.2] back [0.0, 0.5, -0.9, 0.7] new [1.5, 3.4, 6.7, -1.9]
+
+many, practice, 4 lives
+                                            long    even   names    both     amr    keep
+whole time after the first change           74.0    73.9    72.9    73.9    74.3    74.3
+back in a known world, 10-100 steps         63.6    61.7    61.6    62.5    63.6    67.3
+back in a known world, 10-30 steps          43.8    40.7    42.5    41.4    45.3    48.1
+in a new world, 10-100 steps                54.5    54.5    49.2    54.9    64.2    55.7
+last 100 steps of every stay                76.8    76.7    76.5    76.8    76.7    76.6
+  even minus long, life by life: whole [-0.1, -0.1, -0.2, -0.1] back [-1.7, -3.6, -2.7, 0.4] new [4.1, -2.5, 0.8, -2.1]
+  names minus long, life by life: whole [-0.8, -0.7, -1.5, -1.5] back [-0.3, -1.7, -3.4, -2.3] new [-4.0, -6.1, -3.8, -7.3]
+  both minus long, life by life: whole [-0.3, -0.2, -0.1, -0.1] back [-0.5, -2.5, -1.6, 0.5] new [3.1, 0.1, -0.2, -1.3]

@@ -257,8 +257,12 @@ def life(world, way, seed, borrowed=None):
     more = lambda m: L.relive.integers(0, n, m)
 
     def old_moments(m):
-        if way == "keep":
-            return L.relive.choice(np.flatnonzero(L.name[ph][thing[:n]] == my[:n]), m)
+        if way[:4] == "keep":
+            may = np.flatnonzero(L.name[ph][thing[:n]] == my[:n])
+            if way == "keepeven":                                               # asked after v11: told like keep, and every answer gets the same share
+                size = np.bincount(my[may], minlength=10)
+                return L.relive.choice(may, m, p=1 / size[my[may]] / (size > 0).sum())
+            return L.relive.choice(may, m)
         j = more(m)
         if way[:3] == "amr":                                                    # a place in the memory whose name changed holds a newer moment of that name now
             for i in np.flatnonzero(j < since[my[j]]):

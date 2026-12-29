@@ -1,6 +1,6 @@
 # The first hours in a new world, with good eyes (v11, 29 Dec 2026)
 
-**Status: the thought, the rule and the guesses, written before any life of it.** The creator, 29 Dec, about 12:01: "ok meanwhile can you keep working on azure with memory forgetting fix stuff". It goes on with `memory_outside_v10.md`.
+**Status: practice done, 29 Dec 12:20: nothing passes, so there is no race; the end tells it. The thought, the rule and the guesses were written before any life of it.** The creator, 29 Dec, about 12:01: "ok meanwhile can you keep working on azure with memory forgetting fix stuff". It goes on with `memory_outside_v10.md`.
 
 ## Why once more
 v10 tried to mend the slowness in a new world and did not manage it. But it was practised only with self-taught and blind eyes, because practice eyes with names were not at hand. The slowness is largest exactly there, where it was not tried:
@@ -42,3 +42,17 @@ Weakest: back in a known world. There every day fits again, even shares change l
 
 ## What it cannot say
 The worlds are still ours. **Real data that drifts by itself** is the next step, and waits for the creator's yes to a download (INSECTS, Souza and others 2020: what a light sensor hears of flying insects while the air gets warmer and colder again).
+
+## What practice gave (29 Dec, 12:20; `fresh_named_out.txt`; 48 lives on Azure)
+| Right of 100, 4 lives | long | even | names | both | amr (told) | keep (told) |
+|---|---|---|---|---|---|---|
+| turned: whole time | 74.6 | 74.8 | 74.3 | 74.7 | 75.0 | 74.9 |
+| turned: back in a known world | 69.7 | 70.1 | 69.2 | 69.8 | 66.8 | 69.2 |
+| **turned: in a new world** | **53.6** | **56.6** | 52.4 | 56.0 | **65.5** | 56.2 |
+| many: whole time | 74.0 | 73.9 | 72.9 | 73.9 | 74.3 | 74.3 |
+| many: back in a known world | 63.6 | 61.7 | 61.6 | 62.5 | 63.6 | 67.3 |
+| **many: in a new world** | **54.5** | **54.5** | 49.2 | 54.9 | **64.2** | 55.7 |
+
+**By the rule nothing passes:** even gains 3.0 in "turned" but nothing in "many", and loses 1.9 there when an old world comes back; both gains 2.4 and 0.4; names is worse than long. No race. Guesses: even passes 60% (no), both 60% (no), names 3% (no).
+
+**One question asked afterwards; it decides nothing.** I had said it must be the shares, because keep is told everything and is slow all the same. But even and both do not know which of the ten answers still hold; so they mix two things, shares and knowing. Clean is only: **told like keep, with even shares** (`keepeven` in `known.py`). If the shares are the reason, it is about as quick as amr in a new world (within 2). My guess, before it ran (12:20): 75%.
