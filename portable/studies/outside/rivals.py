@@ -34,6 +34,7 @@ MIND = False                                                                # Tr
 CALM = 0.                                                                   # (calm.py) a day changes its verdict only when it is so much beyond the bar
 STEADY = 0                                                                  # (steady.py) so many extra lessons on every step, sign or no sign
 NAMES = False                                                               # (fresh.py) from days that are passed over he still relives the answers that hold there: judged answer by answer, over all those days together
+SINCE = False                                                               # (holds.py) the answers judged by everything heard since the last sign, up to 200 moments, and for every stay (the time between two signs) apart
 EVEN = False                                                                # (fresh.py) every answer gets the same share of the relived moments
 ALSO = None                                                                 # (steady.py) a folder: the 100 extra lessons come at the steps of the catch in there too
 file = lambda world, way, seed: OUT / world / way / f"{seed}.json"
@@ -59,7 +60,14 @@ def life(world, way, seed):
     borrowed = json.loads(file(world, "quick" if way == "allq" else "catch" + way[3:].replace("+", ""), seed).read_text())["caught"] if way.startswith("all") else json.loads(file(world, "catch", seed).read_text())["caught"] if way == "recent+" else []
     if ALSO:
         borrowed = borrowed + json.loads((ALSO / world / "catch" / f"{seed}.json").read_text())["caught"]
-    shelf, me, shots, used, inner, holds = {}, 0, [], [0], [], np.zeros(10, bool)
+    shelf, me, shots, used, inner, holds = {}, 0, [], [0], [], np.zeros((1, 10) if SINCE else 10, bool)
+    cuts, true, how = [], np.zeros(min(S * NEW, room + NEW), int), []         # (SINCE) the moments at which a stay ended; what each picture truly is, and how good the judging is: only for counting
+
+    def still(v):                                                           # (SINCE) a moment is relived if its day fits, or if its answer holds in its stay; of the day in which the last change came, what was before it counts as the old stay
+        if cuts:
+            of = md[:n] == cuts[-1] // DAY
+            v = np.where(of, (np.arange(n) >= cuts[-1]) & (v[-1] if n < (cuts[-1] // DAY + 2) * DAY else v[(cuts[-1] // DAY + 1) * DAY]), v)
+        return v | holds[np.searchsorted(cuts, np.arange(n), "right"), my[:n]]
 
     def old_moments(m):
         if way.startswith("all"):
@@ -67,7 +75,7 @@ def life(world, way, seed):
         if way.startswith("recent"):
             return relive.integers(n - LAST, n, m)
         verdict = np.append(fits, np.ones(max(0, seen // DAY + 1 - len(fits)), bool))
-        may = np.flatnonzero(verdict[md[:n]] | holds[my[:n]] if NAMES else verdict[md[:n]])
+        may = np.flatnonzero(still(verdict[md[:n]]) if SINCE else verdict[md[:n]] | holds[my[:n]] if NAMES else verdict[md[:n]])
         if EVEN:
             size = np.bincount(my[may], minlength=10)
             return relive.choice(may, m, p=1 / size[my[may]] / (size > 0).sum())
@@ -107,7 +115,7 @@ def life(world, way, seed):
                     k = min(len(was), D)
                     fits[:k] = np.where(cnt[:k] < 4, was[:k], np.where(was[:k], bad[:k] <= (bar + CALM * (1 - usually)) * cnt[:k], bad[:k] <= (bar - CALM * (1 - usually)) * cnt[:k]))
                 fits[-1] |= (D * DAY > seen - HEAR)
-                if NAMES:
+                if NAMES and not SINCE:
                     over = ~fits[have]
                     said, by, no = my[nearest][:, over], close[:, over], (close & other)[:, over]
                     holds = np.array([(by & (said == k)).sum() >= 4 and (no & (said == k)).sum() <= bar * (by & (said == k)).sum() for k in range(10)])
@@ -121,6 +129,8 @@ def life(world, way, seed):
                 if len(old) >= 5 and changed:
                     before = fits
                     caught.append(t)
+                    if SINCE:
+                        cuts.append(n - HEAR)
                     extra = way[:4] != "swap"
                     if way[:4] in ("swap", "both"):
                         score = {k: (v.says(lx[-HEAR:]) == A).mean() for k, v in shelf.items() if k != me}
@@ -134,6 +144,18 @@ def life(world, way, seed):
                         shots = [(t - 50, deepcopy(net))]
                 elif len(fits) > len(before):
                     before = np.append(before, fits[len(before):])
+                if SINCE:                                                   # every moment heard since the change (it came about HEAR moments before the sign) is asked: which moment of each stay is most like it, and does its answer still hold?
+                    last = min(LAST, HEAR + NEW * (t - caught[-1]) if caught else LAST)
+                    Q, A2 = net.sees(lx[-last:]) if MIND else lx[-last:], ly[-last:]
+                    far = (Q ** 2).sum(1)[:, None] - 2 * Q @ M.T + (M ** 2).sum(1)
+                    edge = [0] + [c for c in cuts if c < here] + [here]
+                    holds = np.zeros((len(cuts) + 1, 10), bool)
+                    for g in range(min(len(edge) - 1, len(cuts))):              # the stay that goes on is judged by its days alone, so that a new change is not overlooked
+                        at = far[:, edge[g]:edge[g + 1]].argmin(1) + edge[g]
+                        by = far[np.arange(last), at] <= near
+                        for k in range(10):
+                            c = by & (my[at] == k)
+                            holds[g, k] = c.sum() >= 4 and (c & (A2 != k)).sum() <= bar * c.sum()
                 if room < 10 ** 9 and t % DAY == 0:                         # neighbouring old days that have become thin and say the same are joined
                     size = np.diff(np.append(first, here))
                     k = 0
@@ -154,7 +176,11 @@ def life(world, way, seed):
             j = old_moments(OLD)
             x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
         net.learn(x, a, w)
-        mx[n:n + NEW], my[n:n + NEW], md[n:n + NEW] = x1, y1, seen // DAY
+        if SINCE and seen >= LAST and t % LOOK == 0:
+            v = still(np.append(fits, np.ones(max(0, seen // DAY + 1 - len(fits)), bool))[md[:n]])
+            ok, size = name[true[:n]] == my[:n], np.bincount(my[:n][v], minlength=10)
+            how.append((t, round(float((ok[v] / size[my[:n][v]]).sum() / (size > 0).sum()), 3), round(float(v[ok].mean()), 3), int((size > 0).sum())))
+        mx[n:n + NEW], my[n:n + NEW], md[n:n + NEW], true[n:n + NEW] = x1, y1, seen // DAY, y[i]
         lx, ly = np.vstack([lx[NEW:], x1]), np.append(ly[NEW:], y1)
         n, seen = n + NEW, seen + NEW
         if OWN and seen % DAY == 0:                                         # a day is over: how often does a moment of it disagree with the one most like it on the same day?
@@ -166,7 +192,7 @@ def life(world, way, seed):
             mx[:room], my[:room], md[:room], n = mx[keep], my[keep], md[keep], room
     p = file(world, way, seed)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(dict(right=np.round(right, 2).tolist(), ends=ends.tolist(), caught=caught, used=used)))
+    p.write_text(json.dumps(dict(right=np.round(right, 2).tolist(), ends=ends.tolist(), caught=caught, used=used, **(dict(how=how) if SINCE else {}))))
 
 
 def parts(world, way, seed):

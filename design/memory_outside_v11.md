@@ -56,3 +56,16 @@ The worlds are still ours. **Real data that drifts by itself** is the next step,
 **By the rule nothing passes:** even gains 3.0 in "turned" but nothing in "many", and loses 1.9 there when an old world comes back; both gains 2.4 and 0.4; names is worse than long. No race. Guesses: even passes 60% (no), both 60% (no), names 3% (no).
 
 **One question asked afterwards; it decides nothing.** I had said it must be the shares, because keep is told everything and is slow all the same. But even and both do not know which of the ten answers still hold; so they mix two things, shares and knowing. Clean is only: **told like keep, with even shares** (`keepeven` in `known.py`). If the shares are the reason, it is about as quick as amr in a new world (within 2). My guess, before it ran (12:20): 75%.
+
+**The answer (12:22; 8 lives, the same dice):**
+| Right of 100, 4 lives | whole time | back in a known world | in a new world |
+|---|---|---|---|
+| turned: **keepeven (told)** | **75.6** | **70.0** | **65.6** |
+| turned: amr (told, throws away) | 75.0 | 66.8 | 65.5 |
+| turned: keep (told, uneven) | 74.9 | 69.2 | 56.2 |
+| many: **keepeven (told)** | **75.4** | **68.4** | **65.0** |
+| many: amr (told, throws away) | 74.3 | 63.6 | 64.2 |
+| many: keep (told, uneven) | 74.3 | 67.3 | 55.7 |
+
+- **The shares were the reason.** Who keeps everything, knows which old answers still hold and gives every answer the same share is as quick in a new world as one who throws away, and better when an old world comes back. **So the price of keeping that v9 found is not the price of keeping.** (Practice, one pair of eyes, four throws of the dice, told; no word is tied to it.)
+- What is left for the recipe, which is told nothing, is **knowing answer by answer what still holds**: 56 and 55 with its own guess (both), 65 with the truth. It goes on in `memory_outside_v13.md`.
