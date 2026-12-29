@@ -57,3 +57,8 @@ So once bodies go where such a tree smells, opening by two happens by accident a
 
 ## What I think
 Next is the earth smell. If he learns to dig, a copy of the land with hard fruits is the next thing to put to the creator, with my chance that today's Bobs open clearly more of them together than random movers: 25%. Nothing is built, no law is changed.
+
+## The creator's answer (19:28)
+> I would say that is success not failure. Because Bob learned to use others as tool without us writing it
+
+So the word that counts is **learned**. In our sums walkers who know nothing of pushing open 38 together by accident, so opening many together is not yet learning. What a plan would have to show, written down here before there is one: at a ripe hard fruit he pushes clearly more when another body is there than when he is alone, and more so late in his life than early; beside it random moves and newborns.
