@@ -32,7 +32,7 @@ Lives 200 to 207 (eyes 0 to 7 once more, new dice for photos, names and changes)
 
 What it cannot say: these known ways were made for other things (sam for streams of few numbers, amr for pictures that change), and the worlds here are ours, made of old names coming back. "Better" means better here.
 
-## Guesses (00:06)
+## Guesses (00:05)
 | | named | self | blind |
 |---|---|---|---|
 | better than the best known ways | 50% | 70% | 55% |
