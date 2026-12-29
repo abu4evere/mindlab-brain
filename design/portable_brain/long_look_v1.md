@@ -119,8 +119,8 @@ Had a child, of 100: late 11, 10, 11; first parent 11, 13, 14; dice 4, 3, 3. Lat
 - Price 0.2: "**in this land small brains win at this price**". The smaller ones did not live clearly longer as newborns either.
 
 **In plain words**
-- **About 90 generations made nobody better than the first parent.** A gain of about 1 in 10 or less could have been missed; a large one is not there.
-- **But the land did choose, and strongly.** Where the same family trees are thrown by dice, the newborns live a third to a half shorter and a third as many have a child. So nearly every change harms, and the land throws the harmful ones out. It kept a good brain good. It did not make it better.
+- **After about 90 generations nobody is seen to be better than the first parent.** A gain of about 1 in 10 could have been missed; a large one is not there.
+- **But the land did choose, and strongly.** Where the same family trees are thrown by dice, the newborns live a quarter to nearly a half shorter, and only a quarter to a third as many have a child. So nearly every change harms, and the land throws the harmful ones out. It kept a good brain good. That it made it better cannot be seen.
 - That fits the bodies too: as many live there as where nothing may change.
 
 **Guesses:** late newborns live longer than the first parent, clear (20, 20, 45%): no at all three. "Grew because it paid" (10, 3, under 1%): no.
