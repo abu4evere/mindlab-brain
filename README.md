@@ -1,72 +1,75 @@
-# Mind Lab: building Bob's brain, one ability at a time
+# Mind Lab: raising Bob, a small brain that learns only from its own life
 
-Mind Lab is the brain workshop of the [Artificial Civilization Laboratory (ACL)](https://khudoyberdiev.com/),
-an independent research project by Abdurashid Khudoyberdiev. ACL is a world of early people where only nature is
-programmed; its people survived for centuries but never built on what they learned. The world was not the problem; the
-minds were. So since November 2026 the world is frozen and a mind is being built here, from scratch.
+**Can a mind that thinks for itself grow from simple rules, with no answers written in?**
 
-**Bob** is that mind: a small neural network (no language model) that learns only from his own life. Nobody tells him
-what anything means. Since 19 December 2026 he is a **portable brain**: one shared core of 6,777 numbers that moves from
-body to body, with a small extra part for each new body. Since 26 December the half of the core that reads his senses is
-shared by all his bodies, and every body after the first gets its own predictor and scorer. Only two things are built in: his body's feelings (like hunger)
-and a pull toward what he is still getting better at (curiosity). The design is in
-[`design/portable_brain/design.md`](design/portable_brain/design.md).
+**Bob** is a small neural network, about ten thousand numbers, with no language model inside. Nobody tells him what
+anything means. Only two things are built in: the feelings of his body (like hunger), and a pull toward what he is still
+getting better at (curiosity). Everything else he has to learn by living.
 
-Plain-words summary: **[Bob's brain](https://khudoyberdiev.com/bob.html)**.
+![One real moment in one Bob's brain: he is hungry, there is good food one step to his left, and he goes left](design/bob_brain_moment.webp)
 
-## What the portable Bob can and cannot do (26 December 2026)
-On 26 December he got a new way of going back over his memories (first row). The other rows were measured with the Bob
-before it and have not been run again (`before_here()` in `portable/config.py` is that Bob).
+*One real moment in one Bob's brain. He is hungry, there is good food one step to his left, and he goes left. This Bob is
+from a test; the outer ring of cells, wired like a fly's, is not in the main Bob.*
 
+Mind Lab is part of the [Artificial Civilization Laboratory (ACL)](https://github.com/abu4evere/artificial-civilization-laboratory),
+an independent research project by [Abdurashid Khudoyberdiev](https://khudoyberdiev.com/). ACL is a world of early people
+where only nature is programmed. Its people survived for centuries but hardly built on what they learned, so since
+November 2026 the world is frozen and the mind is being built here.
+
+**In plain words:** [Bob's story](https://khudoyberdiev.com/bob.html) · [be Bob for three minutes](https://khudoyberdiev.com/be-bob.html)
+
+## Where Bob is now (29 December 2026)
+He has one shared brain that moves from body to body: a button presser, a snake, a snake in 3D, and a body in a land with
+fruits, winters and other Bobs.
+
+### What he can do
 | | result | record |
 |---|---|---|
-| Go away to another world and come home, four times (720 new Bobs, frozen plan, counted twice) | **lives longer at home (164 steps a life; the two Bobs before him 122 and 118) and eats more (5.2 apples; 3.4 and 3.2)**, with fewer crashes. He still forgets: 53% of his school apples are left after the first trip. Right after a trip he lives shorter and bites himself more often than the Bob who relives his days evenly | `design/portable_brain/findings_who_lives_best.md` |
-| Learn Snake | 7.83 apples per life (0.85 before a bug fix; random moves 0.33). No frozen plan; numbers recomputed blind | `portable/studies/candidate_b_validation` |
-| Learn 3D Snake | reaches an apple in 42-55% of lives (random moves 3-4%) | branch `pilot/snake-3d-transfer` |
-| Carry skill between worlds | **not shown:** flat Snake practice gave no clear gain in 3D; any earlier life may give a warm start (+7 points on the harder boards) | branch `pilot/snake-3d-transfer` |
-| Live in Button World, where the buttons get new jobs every life | **96.9% of lives** since his old tests go stale and pull him again (81.0% before), but **random presses still survive every life**. Most of the gain comes from trying things at all; no sign yet that he relearns the new jobs better | `portable/studies/curiosity_wake`, `button_random` |
-| Explore by curiosity | tries all five buttons in 96% of lives, 85% without curiosity (random presses try them all) | `portable/studies/curiosity_partB` |
-| Tell "lamp on" from "lamp off" in his curiosity | **not yet:** version 1.2 failed its frozen check and stays off | branch `curiosity-v1-2` |
-| Hidden states, new combinations | not tested yet | `design/portable_brain/design.md`, section 6 |
+| **Go away and come home** | After trips to another world the main Bob lives 164 steps a life in Snake and eats 5.2 apples. The Bob before him: 122 steps and 3.4 apples. 720 new Bobs, plan frozen first, counted twice. Right after a trip he is clumsier than another version we tested | [findings](design/portable_brain/findings_who_lives_best.md) |
+| **Find food without eyes** | With only a nose he scores 83 of 100 before living elsewhere and 74 after (0 is guessing). 75 of 96 did every part alone. This is a second Bob, who finds 36% fewer apples in Snake | [worm exam](design/portable_brain/worm_night_2026-12-27.md) |
+| **Hold two opposite rules** | With many small cells wired like a fly's, 46% of rooms right in both houses, against 18.5% without them. A test Bob, one small world | [findings](design/portable_brain/findings_fly_cells.md) |
+| **Learn Snake from nothing** | 7.83 apples a life; random moves get 0.33. No frozen plan for this one | [findings](portable/studies/candidate_b_validation) |
+| **Live as a people, and grow** | Bobs have children and die, and a child gets how its parent's brain is built, with small changes. After about 85 generations brains were 2.6 times as big where a bigger brain costs nothing (more than luck alone makes them), and a third smaller where it costs a lot of food. An early look, counted twice | [the long look](design/portable_brain/long_look_v1.md) |
 
-## The first Bob (November to mid-December 2026): does not count until run again
-**An audit on 18 December 2026 ([`AUDIT_meanings_2026-12-18.md`](AUDIT_meanings_2026-12-18.md)), and a follow-up the
-next day, found that this Bob had hidden help:** a parent whose moves I had scripted, reflexes that knew where food and shelter were, a view from above,
-walls marked for him, and a sense that told him winter was coming. The results below are kept as they were found, but
-**they do not count until they are run again with a clean Bob.** One clean rerun is done (`brain_v2/V234`): without that
-help he survives 76.8% of lives on new lands, and none when his learned meanings are scrambled.
-
+### What he cannot do yet
 | | result | record |
 |---|---|---|
-| Plan around walls, learned from bumps | finds food behind a wall in 100% of cases (the brain before: 28%) | `brain_v2/V28` |
-| Learn what things mean on a new land | survives 99% of lands never seen | `brain_v2/V28` |
-| Keep learning as an adult | in a hungrier world, survival 25% -> 70%, no loss of home skills | `brain_v2/V29` |
-| How much room is left | at home the body is the limit; in hungry worlds Bob reaches about two-thirds of a forager that sees everything | `brain_v2/CC1` |
-| Learn a new world without losing the old one | not yet: only by freezing his planner, and then he learns nothing new | `brain_v2/V210`, `V211`, `exam_crafter/CX3` |
-| Prepare for tomorrow | **yes, since V2-17:** with a slow memory of his own hunger that he feels and that hurts, he fills up when warned (not when unwarned) and survives both winters in 44% of lives vs 5% untrained; earlier, plain learning only ate more always, and a first memory learned the wrong sign. **It holds untrained in new worlds** (longer winters, three winters, scarcer food; V2-20), not with a much shorter warning | `brain_v2/V215`, `V216`, `V217`, `V220` |
+| **Keep everything** | About half of his Snake skill (53%) is left after the first trip | [findings](design/portable_brain/findings_who_lives_best.md) |
+| **Want something when he needs nothing** | In a land where he is always full he seeks nobody, has no favourite place and goes round in small circles | [stays full](design/portable_brain/stays_full_v1.md) |
+| **Use another Bob** | Some fruits are too hard for one body. Two Bobs do open them together, but nothing shows that they learned it | [hard fruit](design/portable_brain/new_acl_v1.md) |
+| **Beat luck in Button World** | He survives 97% of lives there. Random presses survive all of them | [findings](portable/studies/curiosity_wake/findings.md) |
+| **Survive in Crafter** | In this game made by others he lives only a little longer than random moves | [looks](design/portable_brain/crafter_looks_v1.md) |
+| **Carry a skill to a new world** | Practice in flat Snake gave no clear gain in 3D Snake | branch `pilot/snake-3d-transfer` |
 
-The step-by-step record of the first Bob's line, appended after every study: [`brain_v2_roadmap_draft.md`](brain_v2_roadmap_draft.md).
+### What is happening now
+**Did the brains grow because it paid?** They became bigger where that was free. Now newborns with those late brains live
+side by side with newborns built like the first parent, in 96 new lands at each price. If the late ones live longer, what
+grew was better. If not, we can only say that it grew. Nobody picks the winners, and the plan and the guesses were written
+before the first life: [the long look](design/portable_brain/long_look_v1.md).
 
-## How the main studies are done
-(Small exploratory tests skip some of these steps, and their records say so.) Each study folder holds, in this order:
-1. `questions_draft.md`: the draft, and `roundtable_*.md`: a review by several AI models (GPT, Gemini, DeepSeek, Grok)
-   acting as a critical panel (opinions, never sign-off);
-2. `questions.md`: the **frozen plan**, signed off by the creator and tagged (`V2xx-frozen`) before any code or data;
-3. the code, `checks_*.py` and `checks_*.log` (the checks pass before any run), and `analyse_*.py`, committed **before
-   any data exists**;
-4. `output/`: the raw results (every run records its machine);
-5. `recompute_*_blind.md`: the key numbers recomputed independently by a fresh session that never saw the analysis;
-6. `findings.md`: the answer, including every "no". Corrections are appended, never rewritten.
+## The first Bob's results were taken back
+In December 2026 an [audit](AUDIT_meanings_2026-12-18.md) found that my own code had been helping the first Bob (November to
+mid-December): a parent whose moves I had scripted, reflexes that knew where food was, a view from above, and a sense that
+told him winter was coming. His results stay in the record, in `workbench/` and `brain_v2/`, but **they do not count until
+they are run again with a clean Bob.** One clean rerun is done (`brain_v2/V234`): without that help he survives 77% of
+lives on new lands, and none when what he learned is scrambled.
 
-## Layout
-- `portable/`: the portable brain (the core, the worlds, the tests, its studies); `design/portable_brain/`: its design,
-  frozen plans and reviews.
-- `workbench/`: the first brain studies (W1 to W3r: perception, planning, memory, reflexes, learned meanings).
-- `brain_v2/`: Brain v2, the first Bob's line (V2-1 to V2-35) and the ceiling checks (CC1). V2-21 is the
-  mind reader (Bob's planner read from the inside); V2-22 tests whether his own small pull can grow into a goal.
-- `exam_crafter/`: the outside exam in the Crafter game world (CX1 to CX3).
-- `levin/`: a test of Michael Levin's proposal for telling an agent's own goals apart (LV1).
-- `body/`: Bob's body (Body v1, hands and a crafting station).
-- `scorecard/`: the Bob Profile, a fixed yardstick of learning, reasoning, memory, generalisation and autonomy.
+## How a study is done
+1. **A draft**, attacked by several AI models acting as critics (GPT, Gemini, DeepSeek, Grok). Their view is an opinion, never a sign-off.
+2. **A frozen plan:** what counts as a "yes" is written down and tagged before there is any data. 110 plans here carry such a tag.
+3. **Checks and analysis code**, committed before the first result.
+4. **A second count** of the key numbers by a separate AI session that has not seen the first one.
+5. **The findings**, with every "no". Corrections are added, never written over.
 
-Studies run on rented cloud machines and the creator's computers, never on GitHub. The code is plain Python and NumPy.
+Small early tests, called *looks*, skip some of these steps. They are hints, and their records say so.
+No outside person has repeated these results yet, and nothing here is peer reviewed.
+
+I use AI tools heavily for code, checking and review. The questions, the decisions and the direction are mine.
+
+## Where things are
+- `portable/`: the brain Bob has today, his worlds and bodies, and the studies done with them.
+- `design/portable_brain/`: his design, the plans, the critics' reviews and the findings.
+- `PRIOR_WORK.md`: what others did before, and what is not new here.
+- `workbench/`, `brain_v2/`, `exam_crafter/`, `body/`, `levin/`, `scorecard/`: the first Bob's time.
+
+The code is Python with NumPy, and C++ for the growing land. Studies run on my own computers and rented cloud machines, never on GitHub.
