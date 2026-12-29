@@ -1,6 +1,6 @@
 # Real data that drifts by itself (v12, 29 Dec 2026)
 
-**Status: done, 29 Dec 12:49; the result stands at the end. The plan, the lines and the guesses were written before any life on this data.** So far every world was ours: names were changed by us, at a stroke. A reader will ask whether the recipe is good for anything when the world changes on its own. The creator, 29 Dec: "yes download both insect files to Azure".
+**Status: done, 29 Dec 12:44; the result stands at the end. The plan, the lines and the guesses were written before any life on this data.** So far every world was ours: names were changed by us, at a stroke. A reader will ask whether the recipe is good for anything when the world changes on its own. The creator, 29 Dec: "yes download both insect files to Azure".
 
 ## The data
 INSECTS (Souza, Reis, Maletzke & Batista 2020, Data Mining and Knowledge Discovery 34:1805-1858, arXiv 2005.00113; USP DS Repository, CC BY 4.0; read: sections 5.2 to 5.6 and 7.1, table 5). A light sensor hears flying mosquitoes: three kinds, males and females, so six names; 33 numbers for each one that flies by. The warmer the air, the faster the wings beat, so the same sound means another mosquito at another temperature. The temperature is not in the file.
@@ -58,7 +58,7 @@ Named right of 100 from the first moment. The paper has 74.34 for Adaptive Rando
 
 So already the plain net that relives everything stands above the paper's best here, and forgetting quickly (recent, throw) is a little better than the recipe where no old temperature returns. The guesses above stay as they were written.
 
-## What came out (29 Dec, 12:49)
+## What came out (29 Dec, 12:44)
 `portable/studies/outside/insects_out.txt`; 49 lives on Azure, no faults; counted a second time with separate code written before any result was read (`insects_second.py`): the same numbers, and the same words for every line.
 
 | Named right of 100, before it was learned | **long** | all | plain | throw | recent | sam | nse | last name |
