@@ -1,0 +1,20 @@
+24 lands, each lived three times
+                                         as it is    earth   random   earth minus as it is [99 of 100, over lands]   earth minus random
+pouch move, good food under him              8.96    11.37    24.14      +2.41 [+0.39, +4.37] clear     -12.76 [-14.69, -10.94] clear
+pouch move, bad food under him              11.97    11.73    24.46      -0.25 [-2.18, +1.58]           -12.74 [-14.76, -10.55] clear
+pouch move, nothing under him               22.63    22.50    24.98      -0.13 [-1.14, +0.94]            -2.49 [-3.34, -1.57] clear
+good minus nothing                         -13.67   -11.12    -0.85      +2.55 [+0.59, +4.48] clear     -10.27 [-12.11, -8.41] clear
+good minus bad                              -3.01    -0.35    -0.33      +2.66 [+0.97, +4.58] clear      -0.02 [-2.55, +2.49]      
+moments on good food                       721.17   584.04   252.75    -137.12 [-281.55, +10.30]          +331.29 [+243.50, +432.63] clear
+steps lived, first ones                   2260.30  2265.52  1116.67      +5.22 [-106.55, +123.10]         +1148.85 [+1043.44, +1271.68] clear
+children of a first one                      0.19     0.16     0.00      -0.02 [-0.07, +0.03]            +0.16 [+0.13, +0.20] clear
+hunger, of 100                              55.56    55.69    75.36      +0.12 [-1.35, +1.40]           -19.67 [-20.90, -18.43] clear
+good bites of 1,000 steps                   16.95    16.75    11.57      -0.19 [-0.76, +0.44]            +5.18 [+4.59, +5.76] clear
+buried of 1,000 steps                        2.58     2.54     5.40      -0.05 [-0.29, +0.21]            -2.86 [-3.15, -2.56] clear
+old hiding places                          126.33   140.75   151.50     +14.42 [-2.00, +30.29]           -10.75 [-28.13, +7.13]      
+of 100 old ones, dug up by himself           8.28     8.41     7.47      +0.13 [-1.48, +1.58]            +0.94 [-0.73, +2.54]      
+comes back there, 1,000 steps                0.74     0.72     1.31      -0.02 [-0.11, +0.06]            -0.59 [-0.74, -0.45] clear
+  to places on his way                       0.71     0.68     1.36      -0.04 [-0.15, +0.07]            -0.69 [-0.83, -0.54] clear
+  to where he ate                            0.87     0.86     1.66      -0.00 [-0.10, +0.08]            -0.80 [-0.98, -0.61] clear
+where was he 100 steps ago, numbers         -0.10    -0.11      nan      -0.01 [-0.03, +0.01]             +nan [+nan, +nan]      
+in the land with earth, good food under him minus nothing under him: -11.12 [-12.46  -9.78]

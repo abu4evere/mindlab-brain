@@ -36,3 +36,23 @@ Without the law the land is the old one: counting changes nothing (land 77, 150 
 
 ## What comes after
 If he finds out: the creator decides whether the growing land gets this law for the next big run. If not: what he expects from the dig when he stands there is looked at next, nothing is changed.
+
+## What came out (29 Dec, 00:14)
+`portable/studies/reach/earth_out.txt`; all 24 lands, the limit of bodies never reached; counted a second time from the stored lives with separate code: the same.
+
+| Mean over 24 lands | as it is | **with earth** | random moves | earth minus as it is |
+|---|---|---|---|---|
+| pouch move of 100 moments, good food under him | 9.0 | **11.4** | 24.1 | +2.4 [+0.4, +4.4] |
+| the same, bad food under him | 12.0 | 11.7 | 24.5 | -0.3 [-2.2, +1.6] |
+| the same, nothing under him | 22.6 | 22.5 | 25.0 | -0.1 [-1.1, +0.9] |
+| of 100 old hiding places, dug up by himself | 8.3 | 8.4 | 7.5 | +0.1 [-1.5, +1.6] |
+| comes back there, of 1,000 steps | 0.74 | 0.72 | 1.31 | -0.02 [-0.11, +0.06] |
+| steps lived, first ones | 2,260 | 2,266 | 1,117 | +5 [-107, +123] |
+| children of a first one | 0.19 | 0.16 | 0.00 | -0.02 [-0.07, +0.03] |
+
+- **"He finds out what the earth smell means": no.** He digs a little more on good food than without the smell, clear by the line, but still only half as often as where nothing lies under him (-11.1 [-12.5, -9.8]). The line asked for more, not less.
+- **"He uses what he hid": no. "He comes back for it": no. "It pays": no.**
+- Something small did reach him: without the smell he digs less on good food than on bad (-3.0); with it no longer (-0.4; the difference +2.7 [+1.0, +4.6]).
+- **Guesses:** finds out 60%: did not come, and it was my surest one. Uses it 35%, comes back 5%, pays 10%: did not come.
+- So "the smell was the same" was at most a small part of what keeps him from digging. In a whole land all Bobs together stand on buried good food 580 times and dig there about 65 times: about one lesson in a life. Next, as written above: what he expects from the dig when he stands there. Nothing is changed.
+- For the creator to decide: whether the growing land gets this law. My advice after this: no, it buys nothing yet.
