@@ -1,0 +1,58 @@
+outside_cifar       turned  long                    whole time 74.6  back in a known world 69.7  back, first 30 steps 56.1  in a new world 53.6  end of every stay 76.2
+outside_cifar       turned  recent20                whole time 73.7  back in a known world 64.7  back, first 30 steps 51.8  in a new world 63.9  end of every stay 75.7
+outside_cifar       turned  evenly                  whole time 74.7  back in a known world 67.8  back, first 30 steps 54.2  in a new world 61.1  end of every stay 76.3
+outside_cifar       turned  the better one, known   whole time 75.1  back in a known world 69.9  back, first 30 steps 56.8  in a new world 64.0  end of every stay 76.5
+outside_cifar       turned  H 5                     whole time 74.8  back in a known world 69.3  back, first 30 steps 56.1  in a new world 63.2  end of every stay 76.3
+outside_cifar       turned  H 10                    whole time 74.9  back in a known world 69.5  back, first 30 steps 56.3  in a new world 63.7  end of every stay 76.3
+outside_cifar       turned  H 20                    whole time 74.9  back in a known world 69.7  back, first 30 steps 56.3  in a new world 63.9  end of every stay 76.3
+outside_cifar       turned  H 40                    whole time 74.9  back in a known world 69.7  back, first 30 steps 56.1  in a new world 64.0  end of every stay 76.3
+outside_cifar       turned  H 80                    whole time 74.9  back in a known world 69.7  back, first 30 steps 56.1  in a new world 64.0  end of every stay 76.3
+outside_cifar       many    long                    whole time 74.0  back in a known world 63.6  back, first 30 steps 43.8  in a new world 54.5  end of every stay 76.8
+outside_cifar       many    recent20                whole time 72.9  back in a known world 57.6  back, first 30 steps 39.3  in a new world 56.6  end of every stay 75.9
+outside_cifar       many    evenly                  whole time 73.9  back in a known world 61.3  back, first 30 steps 41.7  in a new world 56.3  end of every stay 76.7
+outside_cifar       many    the better one, known   whole time 74.4  back in a known world 63.6  back, first 30 steps 43.9  in a new world 57.8  end of every stay 77.0
+outside_cifar       many    H 5                     whole time 74.1  back in a known world 63.1  back, first 30 steps 43.7  in a new world 57.0  end of every stay 76.7
+outside_cifar       many    H 10                    whole time 74.2  back in a known world 63.4  back, first 30 steps 43.8  in a new world 57.1  end of every stay 76.7
+outside_cifar       many    H 20                    whole time 74.2  back in a known world 63.5  back, first 30 steps 43.8  in a new world 57.2  end of every stay 76.7
+outside_cifar       many    H 40                    whole time 74.2  back in a known world 63.6  back, first 30 steps 43.8  in a new world 57.2  end of every stay 76.7
+outside_cifar       many    H 80                    whole time 74.2  back in a known world 63.6  back, first 30 steps 43.8  in a new world 57.2  end of every stay 76.8
+BOTH DONE
+outside_cifar_self  turned  long                    whole time 53.7  back in a known world 48.2  back, first 30 steps 39.5  in a new world 32.4  end of every stay 56.9
+outside_cifar_self  turned  recent20                whole time 52.2  back in a known world 38.7  back, first 30 steps 33.3  in a new world 35.8  end of every stay 56.6
+outside_cifar_self  turned  evenly                  whole time 54.2  back in a known world 44.1  back, first 30 steps 36.5  in a new world 34.3  end of every stay 58.1
+outside_cifar_self  turned  the better one, known   whole time 54.6  back in a known world 48.2  back, first 30 steps 39.6  in a new world 35.8  end of every stay 57.6
+outside_cifar_self  turned  H 5                     whole time 54.5  back in a known world 47.5  back, first 30 steps 39.4  in a new world 35.5  end of every stay 57.8
+outside_cifar_self  turned  H 10                    whole time 54.5  back in a known world 47.9  back, first 30 steps 39.5  in a new world 35.9  end of every stay 57.7
+outside_cifar_self  turned  H 20                    whole time 54.5  back in a known world 48.2  back, first 30 steps 39.5  in a new world 35.8  end of every stay 57.6
+outside_cifar_self  turned  H 40                    whole time 54.4  back in a known world 48.2  back, first 30 steps 39.5  in a new world 35.8  end of every stay 57.5
+outside_cifar_self  turned  H 80                    whole time 54.4  back in a known world 48.2  back, first 30 steps 39.5  in a new world 35.7  end of every stay 57.5
+outside_cifar_self  many    long                    whole time 52.2  back in a known world 42.2  back, first 30 steps 32.1  in a new world 31.6  end of every stay 57.2
+outside_cifar_self  many    recent20                whole time 50.9  back in a known world 32.8  back, first 30 steps 28.8  in a new world 33.2  end of every stay 57.1
+outside_cifar_self  many    evenly                  whole time 52.6  back in a known world 38.0  back, first 30 steps 30.5  in a new world 32.9  end of every stay 58.1
+outside_cifar_self  many    the better one, known   whole time 53.3  back in a known world 42.3  back, first 30 steps 32.3  in a new world 33.8  end of every stay 58.2
+outside_cifar_self  many    H 5                     whole time 53.1  back in a known world 41.8  back, first 30 steps 31.8  in a new world 33.1  end of every stay 58.0
+outside_cifar_self  many    H 10                    whole time 53.1  back in a known world 42.1  back, first 30 steps 31.8  in a new world 33.3  end of every stay 58.0
+outside_cifar_self  many    H 20                    whole time 53.1  back in a known world 42.1  back, first 30 steps 32.0  in a new world 33.3  end of every stay 58.0
+outside_cifar_self  many    H 40                    whole time 53.1  back in a known world 42.1  back, first 30 steps 32.0  in a new world 33.3  end of every stay 57.9
+outside_cifar_self  many    H 80                    whole time 53.1  back in a known world 42.1  back, first 30 steps 31.9  in a new world 33.3  end of every stay 57.9
+BOTH DONE
+outside_cifar_blind turned  long                    whole time 46.7  back in a known world 40.9  back, first 30 steps 35.1  in a new world 28.7  end of every stay 50.3
+outside_cifar_blind turned  recent20                whole time 45.1  back in a known world 33.4  back, first 30 steps 30.1  in a new world 30.0  end of every stay 50.1
+outside_cifar_blind turned  evenly                  whole time 47.3  back in a known world 37.7  back, first 30 steps 32.6  in a new world 30.0  end of every stay 51.7
+outside_cifar_blind turned  the better one, known   whole time 47.5  back in a known world 40.9  back, first 30 steps 35.1  in a new world 30.4  end of every stay 51.3
+outside_cifar_blind turned  H 5                     whole time 47.3  back in a known world 40.5  back, first 30 steps 34.8  in a new world 30.1  end of every stay 51.3
+outside_cifar_blind turned  H 10                    whole time 47.3  back in a known world 40.7  back, first 30 steps 34.9  in a new world 30.2  end of every stay 51.2
+outside_cifar_blind turned  H 20                    whole time 47.3  back in a known world 40.8  back, first 30 steps 34.9  in a new world 30.2  end of every stay 51.0
+outside_cifar_blind turned  H 40                    whole time 47.3  back in a known world 40.8  back, first 30 steps 35.0  in a new world 30.1  end of every stay 50.9
+outside_cifar_blind turned  H 80                    whole time 47.3  back in a known world 40.8  back, first 30 steps 34.9  in a new world 29.9  end of every stay 50.9
+outside_cifar_blind many    long                    whole time 44.1  back in a known world 37.3  back, first 30 steps 31.2  in a new world 27.9  end of every stay 49.1
+outside_cifar_blind many    recent20                whole time 43.4  back in a known world 29.3  back, first 30 steps 26.3  in a new world 28.8  end of every stay 49.7
+outside_cifar_blind many    evenly                  whole time 45.4  back in a known world 34.1  back, first 30 steps 29.0  in a new world 28.7  end of every stay 51.0
+outside_cifar_blind many    the better one, known   whole time 45.6  back in a known world 37.3  back, first 30 steps 31.2  in a new world 29.5  end of every stay 50.5
+outside_cifar_blind many    H 5                     whole time 45.5  back in a known world 37.0  back, first 30 steps 30.8  in a new world 29.0  end of every stay 50.6
+outside_cifar_blind many    H 10                    whole time 45.5  back in a known world 37.1  back, first 30 steps 31.0  in a new world 29.1  end of every stay 50.5
+outside_cifar_blind many    H 20                    whole time 45.4  back in a known world 37.2  back, first 30 steps 30.9  in a new world 29.0  end of every stay 50.4
+outside_cifar_blind many    H 40                    whole time 45.4  back in a known world 37.2  back, first 30 steps 30.8  in a new world 28.9  end of every stay 50.2
+outside_cifar_blind many    H 80                    whole time 45.3  back in a known world 37.1  back, first 30 steps 30.7  in a new world 28.8  end of every stay 50.1
+BOTH DONE
+ALL PRACTICE DONE
