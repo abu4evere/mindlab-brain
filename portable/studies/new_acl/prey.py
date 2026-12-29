@@ -80,6 +80,15 @@ class Wild(Ground):
         self.was = {b.k: b.at for b in self.bodies}                         # what an animal knows of the bodies when it moves: where they were before this step
         return super().step(moves)
 
+    def flees(self, x, near, now):
+        """Which way a frightened animal goes: farther from where he was (`near`); of ways as good the one most to its right; over the edge it is out of the land. None: it stays."""
+        (r, c), best = x.at, (abs(x.at[0] - near[0]) + abs(x.at[1] - near[1]), 0, None)
+        for k in range(4):
+            to = (r + STEPS[k][0], c + STEPS[k][1])
+            if to not in now:
+                best = max(best, (abs(to[0] - near[0]) + abs(to[1] - near[1]), 4 - (k - x.dir - 1) % 4, k))
+        return best[2]
+
     def _pass(self):
         super()._pass()
         L, g, n = self.laws, self.wild, self.laws.size
@@ -99,13 +108,9 @@ class Wild(Ground):
             free = [(r + i, c + j) for i, j in STEPS if 0 <= r + i < n and 0 <= c + j < n and (r + i, c + j) not in now]
             near = min(bodies, key=lambda b: abs(b[0] - r) + abs(b[1] - c), default=None)
             if near is not None and abs(near[0] - r) + abs(near[1] - c) <= SEE:
-                best = (abs(r - near[0]) + abs(c - near[1]), 0, None)        # farther from him; of ways as good the one most to its right; over the edge it is out of the land
-                for k in range(4):
-                    to = (r + STEPS[k][0], c + STEPS[k][1])
-                    if to not in now:
-                        best = max(best, (abs(to[0] - near[0]) + abs(to[1] - near[1]), 4 - (k - x.dir - 1) % 4, k))
-                if best[2] is not None:
-                    x.dir, x.at = best[2], (r + STEPS[best[2]][0], c + STEPS[best[2]][1])
+                way = self.flees(x, near, now)
+                if way is not None:
+                    x.dir, x.at = way, (r + STEPS[way][0], c + STEPS[way][1])
                     if not (0 <= x.at[0] < n and 0 <= x.at[1] < n):
                         self.gone["out"] += 1
                         continue
