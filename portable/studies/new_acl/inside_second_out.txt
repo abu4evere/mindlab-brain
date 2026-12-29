@@ -1,0 +1,7 @@
+lands 48 grown 397
+fruit from 3: own 0.41; true1 0.79; true3 0.98
+fruit from 5: own 0.15; true1 0.46; true3 0.83
+animal from 3: own 0.18; true1 0.52; true3 0.98
+animal from 5: own 0.06; true1 0.22; true3 0.56
+fruit from 5: true3 minus own +0.68 [+0.65, +0.72]
+he expects it out there, his picture is too coarse: True | he expects nothing out there: False

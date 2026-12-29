@@ -67,3 +67,5 @@ If the way is missing, the next step would touch Bob himself: how far back a goo
 **Guesses:** fruit from 1, 2, 3, 5: 97, 90, 75, 50% (yes, yes, yes, yes). Animal: 85, 60, 35, 15% (yes, yes, yes, yes: too low for the far ones). The way is missing 70% (yes). Hunting is special 10% (no).
 
 **Next:** look into grown Bobs, without changing them: does what he *expects* already rise on the way to the fruit from 5 steps on, and only his picture of "if I go left" is too coarse? Or does he expect nothing out there? That tells which part would have to change. The change itself only with the creator's yes.
+
+**Added after `inside_v1.md` (29 Dec, 17:36):** the look inside is done. What he expects does rise on the way, from six steps on. His picture of the next steps is too coarse to use it. "Spreads outward, slowly" above was my reading and is wrong for the greater part.
