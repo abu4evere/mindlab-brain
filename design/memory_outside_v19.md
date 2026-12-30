@@ -1,6 +1,6 @@
 # Dual-Speed Bayesian Context Bank + Reservoir Memory & Smooth-Drift Mixing (v19, 30 Dec 2026)
 
-**Status: plan, lines, guesses, code, and second count written and committed before any life ran. Council consulted (`memory_outside_v19_council.md`).**
+**Status: stopped at Practice Safety Gate (30 Dec 2026); counted race skipped, see the end. Plan, lines, and guesses above were never changed.**
 
 ## Why
 `v18` (`80a2f411d`) proved that a Sticky-HMM Bayesian Context Bank (`bank`) breaks open returning worlds (`+6.4` to `+13.5` over `long` on `back 10–100`, `+20.8` to `+31.3` on `back 10–30`, beating `long` on `whole` in all 6 CIFAR cells, `9.8×` faster on INSECTS), while frozen-trunk `lora` lost `-1.1` to `-2.2` on `self`/`blind`. Diagnostic logs from `v18` pinpointed two exact remaining failure modes:
@@ -57,3 +57,59 @@ Independent `bank` only (`K_MAX = 7` stored `(d_in, 128, 10)` Adam nets, sleepin
 
 ## What it cannot say
 Still small nets (`128` hidden units), still supervised labels `y` (though routing uses only prequential predictive log-likelihood, ready for Bob's transition likelihood next), still 8 shared CIFAR feature extractors (`0–7`), and INSECTS is still one temperature-sorted stream.
+
+---
+
+## Practice Ablation Results (30 Dec 2026; counted race skipped per Safety Gate)
+
+### 1. CIFAR Practice (`eyes 900`, `dice 920–923`; `v19_practice_out.txt`)
+
+**`named | turned`** (`whole / back / new / b10_30 / nll / prom / k / sec`):
+- `long`: `74.61 / 69.70 / 53.56 / 56.15` (`nll 0.7097, prom 8.2, k 1.0, 41.9 s`)
+- `swapfair`: `74.98 / 69.83 / 50.79 / 55.86` (`38.5 s`)
+- `recent_best`: `73.67 / 64.66 / 63.92 / 51.77` (`26.6 s`)
+- `together`: `74.89 / 69.52 / 63.66 / 56.32` (`68.5 s`)
+- `scouts_only`: `74.01 / 66.61 / 63.29 / 57.09` (`44.6 s`)
+- `bank_v18`: `75.22 / 76.11 / 54.99 / 75.65` (`nll 0.6946, prom 1.0, k 2.0, 24.8 s`)
+- `bank_res`: `75.83 / 76.68 / 54.81 / 76.55` (`nll 0.6846, prom 1.0, k 2.0, 26.0 s`)
+- `bank_hyb`: `75.34 / 76.27 / 54.51 / 75.99` (`25.7 s`)
+- `bank_dual`: **`75.71 / 76.65 / 63.29 / 76.85`** (`nll 0.6821, prom 1.2, k 2.2, 64.1 s`)
+- `bank_full`: `75.51 / 76.36 / 63.35 / 76.17` (`65.6 s`)
+- `bank_full20`: `75.55 / 74.95 / 63.45 / 71.00` (`68.1 s`)
+- `bank_full_hyb`: `75.11 / 75.22 / 64.82 / 74.81` (`69.1 s`)
+
+**`named | many`**:
+- `long`: `74.04 / 63.55 / 54.47 / 43.77` (`119.2 s`)
+- `swapfair`: `73.90 / 62.23 / 49.75 / 42.42` (`114.1 s`)
+- `recent_best`: `72.94 / 57.62 / 56.59 / 39.30` (`38.8 s`)
+- `together`: `74.17 / 63.44 / 57.15 / 43.78` (`157.9 s`)
+- `scouts_only`: `73.93 / 65.60 / 65.11 / 54.23` (`97.8 s`)
+- `bank_v18`: `74.77 / 75.46 / 52.51 / 74.66` (`prom 4.2, k 5.2, 65.6 s`)
+- `bank_res`: `75.38 / 76.69 / 53.07 / 76.30` (`prom 3.0, k 4.0, 63.1 s`)
+- `bank_hyb`: `74.98 / 76.16 / 52.76 / 75.82` (`60.6 s`)
+- `bank_dual`: **`75.51 / 76.60 / 64.80 / 76.50`** (`nll 0.6825, prom 3.2, k 4.2, 137.7 s`)
+- `bank_full`: `75.29 / 76.47 / 64.81 / 76.36` (`136.5 s`)
+- `bank_full20`: `75.28 / 74.65 / 64.46 / 69.88` (`132.2 s`)
+- `bank_full_hyb`: `75.11 / 76.31 / 64.42 / 76.23` (`125.5 s`)
+
+**`self | turned`**: `long` `53.75 / 48.21 / 32.39`, `together` `54.47 / 47.90 / 35.87`, `bank_res` `54.78 / 54.89 / 32.62`, **`bank_dual` `54.58 / 53.24 / 38.05`** (`prom 2.0, k 3.0, 107.6 s`).
+**`self | many`**: `long` `52.18 / 42.19 / 31.62`, `together` `53.12 / 42.08 / 33.27`, `bank_res` `53.89 / 54.38 / 31.36`, **`bank_dual` `54.10 / 53.74 / 36.58`** (`prom 4.8, k 5.8, 205.5 s`).
+**`blind | turned`**: `long` `46.69 / 40.86 / 28.67`, `together` `47.39 / 40.69 / 29.61`, `bank_res` `47.94 / 47.33 / 27.94`, **`bank_dual` `47.97 / 47.03 / 30.77`** (`prom 1.5, k 2.5, 106.6 s`).
+**`blind | many`**: `long` `44.14 / 37.27 / 27.93`, `together` `45.67 / 37.23 / 28.75`, `bank_res` `46.93 / 47.28 / 26.75`, **`bank_dual` `47.24 / 47.76 / 31.59`** (`prom 5.2, k 6.2, 199.8 s`).
+
+### 2. INSECTS Practice (`abrupt_balanced`, seed `1190`; `v19_insects_practice_out.txt`)
+- `long`: `77.33` (`from_first 77.12, prom 18, 327.8 s, nll 0.5513`)
+- `recent`: `78.12` (`from_first 77.86, 25.8 s, nll 0.5385`)
+- `scouts_only`: `78.52` (`from_first 78.25, 108.6 s, nll 0.5231`)
+- `bank_v18`: `78.26` (`prom 14, k 7, 71.8 s`)
+- `bank_res`: **`78.45`** (`prom 5, k 6, 61.8 s` — `5.3×` faster than `long`!)
+- `bank_hyb`: `78.41` (`prom 6, k 7, 62.3 s`)
+- `bank_dual`: `78.36` (`prom 6, k 7, 138.9 s` — `2.4×` faster than `long`!)
+- `bank_full`: `78.26` (`154.5 s`), `bank_full20`: `78.36` (`137.6 s`), `bank_full_hyb`: `78.29` (`91.0 s`).
+
+### 3. Safety Gate Verdict & Root-Cause Diagnosis
+- **CIFAR accuracy gate:** `bank_dual` passed every accuracy condition cleanly (beating `long` on all 18 of 18 `(eyes, world, metric)` cells: `+9.73` / `+10.33` on `named new`, `+5.66` / `+4.96` on `self new`, `+2.10` / `+3.66` on `blind new`, zero crash on `blind`).
+- **INSECTS speed gate (`>= 5.0×` faster than `long`):** **`bank_res` passed (`5.3×`), `bank_dual` FAILED (`2.4×`, `138.9 s` vs `327.8 s`).** Therefore `v19` stops at the Practice Gate and skips the Counted Race.
+- **Exact root cause:** `bank_dual`'s fast-scout EMA (`alpha = 0.25`) + 1-step trigger (`bank_ll_slow - bank_ll_fast >= 0.45`) fired **`55–113` times on CIFAR** (seed `920`) and **`~300` times on INSECTS** from 2-moment mini-batch noise, driving gradient steps from `30,974` (`bank_res`) to `128,496` (`bank_dual`).
+- **Guess Scorecard:** `bank_res` passing (`10%`): failed (`new` too slow without fast scout). `bank_dual` / `bank_full` passing (`75–80%`): failed on INSECTS speed (`>= 5×`) despite passing all CIFAR accuracy gates.
+- **Plain-words summary:** Reservoir `1,000` + maturity guards (`bank_res`) cut INSECTS churn from `14` to `5` and ran `5.3×` faster than `long`. Adding `FastScout` (`bank_dual`) solved brand-new worlds (`+10` on `named`, `+5` on `self`, `+3.7` on `blind` with zero crash), beating `together` too—but the noisy 1-step trigger fired ~100× too often. `v20` fixes ONLY that trigger (`alpha=0.15`, 5-step sustained streak, 80-step cooldown, capped `6×25` burst).

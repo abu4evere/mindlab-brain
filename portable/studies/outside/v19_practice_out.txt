@@ -1,0 +1,357 @@
+=== PRACTICE EYES= ===
+outside_cifar        turned  long           920  28.3 s
+outside_cifar        turned  swapfair       920  26.0 s
+outside_cifar        turned  scouts_only    920  29.2 s
+outside_cifar        turned  bank_v18       920  17.6 s
+outside_cifar        turned  bank_res       920  18.0 s
+outside_cifar        turned  bank_hyb       920  17.2 s
+outside_cifar        turned  bank_dual      920  42.6 s
+outside_cifar        turned  bank_full      920  42.9 s
+outside_cifar        turned  bank_full20    920  43.4 s
+outside_cifar        turned  bank_full_hyb  920  43.4 s
+outside_cifar        many    long           920  67.3 s
+outside_cifar        many    swapfair       920  65.1 s
+outside_cifar        many    scouts_only    920  55.1 s
+outside_cifar        many    bank_v18       920  36.5 s
+outside_cifar        many    bank_res       920  34.5 s
+outside_cifar        many    bank_hyb       920  34.5 s
+outside_cifar        many    bank_dual      920  78.4 s
+outside_cifar        many    bank_full      920  77.9 s
+outside_cifar        many    bank_full20    920  78.5 s
+outside_cifar        many    bank_full_hyb  920  79.8 s
+outside_cifar        turned  long           921  28.8 s
+outside_cifar        turned  swapfair       921  25.6 s
+outside_cifar        turned  scouts_only    921  31.3 s
+outside_cifar        turned  bank_v18       921  17.0 s
+outside_cifar        turned  bank_res       921  17.6 s
+outside_cifar        turned  bank_hyb       921  17.4 s
+outside_cifar        turned  bank_dual      921  38.3 s
+outside_cifar        turned  bank_full      921  38.8 s
+outside_cifar        turned  bank_full20    921  38.3 s
+outside_cifar        turned  bank_full_hyb  921  37.2 s
+outside_cifar        many    long           921  64.8 s
+outside_cifar        many    swapfair       921  61.3 s
+outside_cifar        many    scouts_only    921  51.7 s
+outside_cifar        many    bank_v18       921  32.9 s
+outside_cifar        many    bank_res       921  34.1 s
+outside_cifar        many    bank_hyb       921  34.1 s
+outside_cifar        many    bank_dual      921  71.8 s
+outside_cifar        many    bank_full      921  71.8 s
+outside_cifar        many    bank_full20    921  72.5 s
+outside_cifar        many    bank_full_hyb  921  75.2 s
+outside_cifar        turned  long           922  29.5 s
+outside_cifar        turned  swapfair       922  27.1 s
+outside_cifar        turned  scouts_only    922  31.6 s
+outside_cifar        turned  bank_v18       922  17.3 s
+outside_cifar        turned  bank_res       922  18.1 s
+outside_cifar        turned  bank_hyb       922  18.4 s
+outside_cifar        turned  bank_dual      922  59.3 s
+outside_cifar        turned  bank_full      922  63.5 s
+outside_cifar        turned  bank_full20    922  67.7 s
+outside_cifar        turned  bank_full_hyb  922  75.2 s
+outside_cifar        many    long           922  163.8 s
+outside_cifar        many    swapfair       922  157.0 s
+outside_cifar        many    scouts_only    922  136.9 s
+outside_cifar        many    bank_v18       922  93.1 s
+outside_cifar        many    bank_res       922  89.3 s
+outside_cifar        many    bank_hyb       922  86.8 s
+outside_cifar        many    bank_dual      922  196.1 s
+outside_cifar        many    bank_full      922  191.1 s
+outside_cifar        many    bank_full20    922  187.9 s
+outside_cifar        many    bank_full_hyb  922  183.9 s
+outside_cifar        turned  long           923  81.0 s
+outside_cifar        turned  swapfair       923  75.2 s
+outside_cifar        turned  scouts_only    923  86.2 s
+outside_cifar        turned  bank_v18       923  47.2 s
+outside_cifar        turned  bank_res       923  50.4 s
+outside_cifar        turned  bank_hyb       923  50.0 s
+outside_cifar        turned  bank_dual      923  116.0 s
+outside_cifar        turned  bank_full      923  117.2 s
+outside_cifar        turned  bank_full20    923  122.8 s
+outside_cifar        turned  bank_full_hyb  923  120.8 s
+outside_cifar        many    long           923  180.7 s
+outside_cifar        many    swapfair       923  173.0 s
+outside_cifar        many    scouts_only    923  147.6 s
+outside_cifar        many    bank_v18       923  99.8 s
+outside_cifar        many    bank_res       923  94.4 s
+outside_cifar        many    bank_hyb       923  87.1 s
+outside_cifar        many    bank_dual      923  204.3 s
+outside_cifar        many    bank_full      923  205.4 s
+outside_cifar        many    bank_full20    923  189.7 s
+outside_cifar        many    bank_full_hyb  923  163.1 s
+outside_cifar        turned  recent_best    920  25.6 s
+outside_cifar        many    recent_best    920  43.2 s
+outside_cifar        turned  recent_best    921  28.9 s
+outside_cifar        many    recent_best    921  42.9 s
+outside_cifar        turned  recent_best    922  27.5 s
+outside_cifar        many    recent_best    922  37.4 s
+outside_cifar        turned  recent_best    923  24.3 s
+outside_cifar        many    recent_best    923  31.6 s
+
+outside_cifar turned v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             74.61   69.70   53.56   56.15  0.7097    8.2  1.0   41.9
+swapfair         74.98   69.83   50.79   55.86  0.7172    9.2  6.8   38.5
+recent_best      73.67   64.66   63.92   51.77  0.7557    0.0  1.0   26.6
+together         74.89   69.52   63.66   56.32  0.7086    8.2  2.0   68.5
+scouts_only      74.01   66.61   63.29   57.09  0.7306    0.0  0.0   44.6
+bank_v18         75.22   76.11   54.99   75.65  0.6946    1.0  2.0   24.8
+bank_res         75.83   76.68   54.81   76.55  0.6846    1.0  2.0   26.0
+bank_hyb         75.34   76.27   54.51   75.99  0.6899    1.0  2.0   25.7
+bank_dual        75.71   76.65   63.29   76.85  0.6821    1.2  2.2   64.1
+bank_full        75.51   76.36   63.35   76.17  0.6894    1.2  2.2   65.6
+bank_full20      75.55   74.95   63.45   71.00  0.6910    1.2  2.2   68.1
+bank_full_hyb    75.11   75.22   64.82   74.81  0.6975    1.2  2.2   69.1
+
+outside_cifar many v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             74.04   63.55   54.47   43.77  0.7356    9.8  1.0  119.2
+swapfair         73.90   62.23   49.75   42.42  0.7470    9.5  7.0  114.1
+recent_best      72.94   57.62   56.59   39.30  0.7748    0.0  1.0   38.8
+together         74.17   63.44   57.15   43.78  0.7314    9.8  2.0  157.9
+scouts_only      73.93   65.60   65.11   54.23  0.7348    0.0  0.0   97.8
+bank_v18         74.77   75.46   52.51   74.66  0.7100    4.2  5.2   65.6
+bank_res         75.38   76.69   53.07   76.30  0.6958    3.0  4.0   63.1
+bank_hyb         74.98   76.16   52.76   75.82  0.7023    3.0  4.0   60.6
+bank_dual        75.51   76.60   64.80   76.50  0.6825    3.2  4.2  137.7
+bank_full        75.29   76.47   64.81   76.36  0.6902    3.2  4.2  136.5
+bank_full20      75.28   74.65   64.46   69.88  0.6930    3.2  4.2  132.2
+bank_full_hyb    75.11   76.31   64.42   76.23  0.6953    3.2  4.2  125.5
+=== PRACTICE EYES=self ===
+outside_cifar_self   turned  long           920  72.9 s
+outside_cifar_self   turned  swapfair       920  67.3 s
+outside_cifar_self   turned  scouts_only    920  78.1 s
+outside_cifar_self   turned  bank_v18       920  50.4 s
+outside_cifar_self   turned  bank_res       920  48.5 s
+outside_cifar_self   turned  bank_hyb       920  46.1 s
+outside_cifar_self   turned  bank_dual      920  103.0 s
+outside_cifar_self   turned  bank_full      920  106.0 s
+outside_cifar_self   turned  bank_full20    920  103.8 s
+outside_cifar_self   turned  bank_full_hyb  920  115.6 s
+outside_cifar_self   many    long           920  173.7 s
+outside_cifar_self   many    swapfair       920  167.8 s
+outside_cifar_self   many    scouts_only    920  136.4 s
+outside_cifar_self   many    bank_v18       920  102.8 s
+outside_cifar_self   many    bank_res       920  94.7 s
+outside_cifar_self   many    bank_hyb       920  92.9 s
+outside_cifar_self   many    bank_dual      920  211.7 s
+outside_cifar_self   many    bank_full      920  206.3 s
+outside_cifar_self   many    bank_full20    920  206.5 s
+outside_cifar_self   many    bank_full_hyb  920  203.3 s
+outside_cifar_self   turned  long           921  73.7 s
+outside_cifar_self   turned  swapfair       921  67.1 s
+outside_cifar_self   turned  scouts_only    921  80.0 s
+outside_cifar_self   turned  bank_v18       921  47.1 s
+outside_cifar_self   turned  bank_res       921  43.8 s
+outside_cifar_self   turned  bank_hyb       921  46.6 s
+outside_cifar_self   turned  bank_dual      921  104.0 s
+outside_cifar_self   turned  bank_full      921  102.8 s
+outside_cifar_self   turned  bank_full20    921  107.9 s
+outside_cifar_self   turned  bank_full_hyb  921  104.8 s
+outside_cifar_self   many    long           921  166.7 s
+outside_cifar_self   many    swapfair       921  157.6 s
+outside_cifar_self   many    scouts_only    921  128.1 s
+outside_cifar_self   many    bank_v18       921  103.7 s
+outside_cifar_self   many    bank_res       921  95.5 s
+outside_cifar_self   many    bank_hyb       921  101.8 s
+outside_cifar_self   many    bank_dual      921  184.4 s
+outside_cifar_self   many    bank_full      921  187.9 s
+outside_cifar_self   many    bank_full20    921  183.9 s
+outside_cifar_self   many    bank_full_hyb  921  204.0 s
+outside_cifar_self   turned  long           922  77.8 s
+outside_cifar_self   turned  swapfair       922  70.7 s
+outside_cifar_self   turned  scouts_only    922  75.2 s
+outside_cifar_self   turned  bank_v18       922  51.9 s
+outside_cifar_self   turned  bank_res       922  48.0 s
+outside_cifar_self   turned  bank_hyb       922  45.4 s
+outside_cifar_self   turned  bank_dual      922  104.3 s
+outside_cifar_self   turned  bank_full      922  108.8 s
+outside_cifar_self   turned  bank_full20    922  108.6 s
+outside_cifar_self   turned  bank_full_hyb  922  105.7 s
+outside_cifar_self   many    long           922  167.0 s
+outside_cifar_self   many    swapfair       922  160.3 s
+outside_cifar_self   many    scouts_only    922  131.8 s
+outside_cifar_self   many    bank_v18       922  107.2 s
+outside_cifar_self   many    bank_res       922  94.3 s
+outside_cifar_self   many    bank_hyb       922  100.3 s
+outside_cifar_self   many    bank_dual      922  212.2 s
+outside_cifar_self   many    bank_full      922  205.6 s
+outside_cifar_self   many    bank_full20    922  208.5 s
+outside_cifar_self   many    bank_full_hyb  922  202.4 s
+outside_cifar_self   turned  long           923  89.7 s
+outside_cifar_self   turned  swapfair       923  76.1 s
+outside_cifar_self   turned  scouts_only    923  86.9 s
+outside_cifar_self   turned  bank_v18       923  48.0 s
+outside_cifar_self   turned  bank_res       923  53.1 s
+outside_cifar_self   turned  bank_hyb       923  48.6 s
+outside_cifar_self   turned  bank_dual      923  119.2 s
+outside_cifar_self   turned  bank_full      923  119.4 s
+outside_cifar_self   turned  bank_full20    923  114.9 s
+outside_cifar_self   turned  bank_full_hyb  923  112.1 s
+outside_cifar_self   many    long           923  184.1 s
+outside_cifar_self   many    swapfair       923  174.2 s
+outside_cifar_self   many    scouts_only    923  137.3 s
+outside_cifar_self   many    bank_v18       923  106.5 s
+outside_cifar_self   many    bank_res       923  92.3 s
+outside_cifar_self   many    bank_hyb       923  90.8 s
+outside_cifar_self   many    bank_dual      923  214.0 s
+outside_cifar_self   many    bank_full      923  215.1 s
+outside_cifar_self   many    bank_full20    923  203.8 s
+outside_cifar_self   many    bank_full_hyb  923  184.9 s
+outside_cifar_self   turned  recent_best    920  27.9 s
+outside_cifar_self   many    recent_best    920  43.1 s
+outside_cifar_self   turned  recent_best    921  31.1 s
+outside_cifar_self   many    recent_best    921  45.9 s
+outside_cifar_self   turned  recent_best    922  32.7 s
+outside_cifar_self   many    recent_best    922  42.2 s
+outside_cifar_self   turned  recent_best    923  32.3 s
+outside_cifar_self   many    recent_best    923  34.0 s
+
+outside_cifar_self turned v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             53.75   48.21   32.39   39.50  1.2181   12.5  1.0   78.5
+swapfair         54.24   48.54   32.31   38.58  1.2438   16.8 14.2   70.3
+recent_best      52.22   38.65   35.77   33.29  1.2960    0.0  1.0   31.0
+together         54.47   47.90   35.87   39.47  1.2000   12.5  2.0  109.5
+scouts_only      53.45   43.41   39.79   36.32  1.2520    0.0  0.0   80.0
+bank_v18         54.53   55.08   32.91   54.77  1.2178    3.0  4.0   49.3
+bank_res         54.78   54.89   32.62   54.24  1.2126    2.0  3.0   48.4
+bank_hyb         54.49   53.78   32.82   53.29  1.2266    2.2  3.2   46.7
+bank_dual        54.58   53.24   38.05   52.34  1.2241    2.0  3.0  107.6
+bank_full        54.61   53.24   37.84   52.15  1.2245    2.0  3.0  109.3
+bank_full20      54.56   51.70   37.94   47.10  1.2261    2.0  3.0  108.8
+bank_full_hyb    55.09   54.01   38.15   53.70  1.2250    2.5  3.5  109.5
+
+outside_cifar_self many v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             52.18   42.19   31.62   32.07  1.2670   10.8  1.0  172.9
+swapfair         52.37   42.00   31.08   32.67  1.2899   15.2 12.2  165.0
+recent_best      50.87   32.77   33.15   28.82  1.3283    0.0  1.0   41.3
+together         53.12   42.08   33.27   31.84  1.2393   10.8  2.0  214.2
+scouts_only      52.63   42.47   39.44   33.66  1.2618    0.0  0.0  133.4
+bank_v18         53.40   53.38   31.74   52.71  1.2445    7.0  7.0  105.1
+bank_res         53.89   54.38   31.36   53.75  1.2294    4.5  5.5   94.2
+bank_hyb         53.70   54.07   31.19   53.35  1.2373    5.2  6.2   96.4
+bank_dual        54.10   53.74   36.58   53.29  1.2325    4.8  5.8  205.5
+bank_full        54.11   53.55   36.47   52.58  1.2324    4.8  5.8  203.7
+bank_full20      54.11   52.84   36.63   50.16  1.2339    4.8  5.8  200.7
+bank_full_hyb    54.01   53.14   37.02   51.52  1.2367    5.0  6.0  198.6
+=== PRACTICE EYES=blind ===
+outside_cifar_blind  turned  long           920  73.8 s
+outside_cifar_blind  turned  swapfair       920  66.5 s
+outside_cifar_blind  turned  scouts_only    920  77.9 s
+outside_cifar_blind  turned  bank_v18       920  50.4 s
+outside_cifar_blind  turned  bank_res       920  47.0 s
+outside_cifar_blind  turned  bank_hyb       920  47.2 s
+outside_cifar_blind  turned  bank_dual      920  103.4 s
+outside_cifar_blind  turned  bank_full      920  102.1 s
+outside_cifar_blind  turned  bank_full20    920  98.0 s
+outside_cifar_blind  turned  bank_full_hyb  920  96.1 s
+outside_cifar_blind  many    long           920  180.8 s
+outside_cifar_blind  many    swapfair       920  168.1 s
+outside_cifar_blind  many    scouts_only    920  136.3 s
+outside_cifar_blind  many    bank_v18       920  100.0 s
+outside_cifar_blind  many    bank_res       920  95.0 s
+outside_cifar_blind  many    bank_hyb       920  86.3 s
+outside_cifar_blind  many    bank_dual      920  202.7 s
+outside_cifar_blind  many    bank_full      920  200.4 s
+outside_cifar_blind  many    bank_full20    920  208.7 s
+outside_cifar_blind  many    bank_full_hyb  920  201.1 s
+outside_cifar_blind  turned  long           921  73.0 s
+outside_cifar_blind  turned  swapfair       921  66.2 s
+outside_cifar_blind  turned  scouts_only    921  80.5 s
+outside_cifar_blind  turned  bank_v18       921  50.4 s
+outside_cifar_blind  turned  bank_res       921  43.5 s
+outside_cifar_blind  turned  bank_hyb       921  39.5 s
+outside_cifar_blind  turned  bank_dual      921  99.8 s
+outside_cifar_blind  turned  bank_full      921  100.9 s
+outside_cifar_blind  turned  bank_full20    921  102.5 s
+outside_cifar_blind  turned  bank_full_hyb  921  99.8 s
+outside_cifar_blind  many    long           921  182.1 s
+outside_cifar_blind  many    swapfair       921  156.6 s
+outside_cifar_blind  many    scouts_only    921  124.5 s
+outside_cifar_blind  many    bank_v18       921  105.2 s
+outside_cifar_blind  many    bank_res       921  85.5 s
+outside_cifar_blind  many    bank_hyb       921  84.1 s
+outside_cifar_blind  many    bank_dual      921  188.5 s
+outside_cifar_blind  many    bank_full      921  197.2 s
+outside_cifar_blind  many    bank_full20    921  190.0 s
+outside_cifar_blind  many    bank_full_hyb  921  193.6 s
+outside_cifar_blind  turned  long           922  77.8 s
+outside_cifar_blind  turned  swapfair       922  71.1 s
+outside_cifar_blind  turned  scouts_only    922  83.1 s
+outside_cifar_blind  turned  bank_v18       922  50.8 s
+outside_cifar_blind  turned  bank_res       922  48.4 s
+outside_cifar_blind  turned  bank_hyb       922  47.0 s
+outside_cifar_blind  turned  bank_dual      922  109.2 s
+outside_cifar_blind  turned  bank_full      922  105.3 s
+outside_cifar_blind  turned  bank_full20    922  109.4 s
+outside_cifar_blind  turned  bank_full_hyb  922  118.1 s
+outside_cifar_blind  many    long           922  170.5 s
+outside_cifar_blind  many    swapfair       922  157.6 s
+outside_cifar_blind  many    scouts_only    922  136.5 s
+outside_cifar_blind  many    bank_v18       922  104.1 s
+outside_cifar_blind  many    bank_res       922  90.9 s
+outside_cifar_blind  many    bank_hyb       922  91.1 s
+outside_cifar_blind  many    bank_dual      922  191.6 s
+outside_cifar_blind  many    bank_full      922  200.0 s
+outside_cifar_blind  many    bank_full20    922  194.1 s
+outside_cifar_blind  many    bank_full_hyb  922  194.5 s
+outside_cifar_blind  turned  long           923  95.4 s
+outside_cifar_blind  turned  swapfair       923  76.3 s
+outside_cifar_blind  turned  scouts_only    923  84.0 s
+outside_cifar_blind  turned  bank_v18       923  46.7 s
+outside_cifar_blind  turned  bank_res       923  46.9 s
+outside_cifar_blind  turned  bank_hyb       923  46.8 s
+outside_cifar_blind  turned  bank_dual      923  114.1 s
+outside_cifar_blind  turned  bank_full      923  114.5 s
+outside_cifar_blind  turned  bank_full20    923  109.8 s
+outside_cifar_blind  turned  bank_full_hyb  923  112.7 s
+outside_cifar_blind  many    long           923  189.5 s
+outside_cifar_blind  many    swapfair       923  173.8 s
+outside_cifar_blind  many    scouts_only    923  143.2 s
+outside_cifar_blind  many    bank_v18       923  107.1 s
+outside_cifar_blind  many    bank_res       923  83.5 s
+outside_cifar_blind  many    bank_hyb       923  82.5 s
+outside_cifar_blind  many    bank_dual      923  216.5 s
+outside_cifar_blind  many    bank_full      923  213.0 s
+outside_cifar_blind  many    bank_full20    923  196.9 s
+outside_cifar_blind  many    bank_full_hyb  923  184.3 s
+outside_cifar_blind  turned  recent_best    920  28.6 s
+outside_cifar_blind  many    recent_best    920  48.8 s
+outside_cifar_blind  turned  recent_best    921  29.2 s
+outside_cifar_blind  many    recent_best    921  58.0 s
+outside_cifar_blind  turned  recent_best    922  32.3 s
+outside_cifar_blind  many    recent_best    922  42.9 s
+outside_cifar_blind  turned  recent_best    923  31.8 s
+outside_cifar_blind  many    recent_best    923  30.3 s
+
+outside_cifar_blind turned v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             46.69   40.86   28.67   35.13  1.4503   14.2  1.0   80.0
+swapfair         47.64   41.77   28.34   34.24  1.4537   20.8 18.2   70.0
+recent_best      45.06   32.93   29.16   29.67  1.5090    0.0  1.0   30.5
+together         47.39   40.69   29.61   34.76  1.4253   14.2  2.0  110.5
+scouts_only      45.97   36.37   31.91   30.95  1.4688    0.0  0.0   81.4
+bank_v18         47.85   47.82   27.12   47.39  1.4308    2.5  3.5   49.6
+bank_res         47.94   47.33   27.94   46.92  1.4294    2.0  3.0   46.4
+bank_hyb         47.84   45.91   27.87   45.49  1.4378    2.2  3.2   45.1
+bank_dual        47.97   47.03   30.77   46.68  1.4353    1.5  2.5  106.6
+bank_full        48.03   46.85   30.72   45.92  1.4363    1.5  2.5  105.7
+bank_full20      47.95   45.38   31.05   40.65  1.4378    1.5  2.5  104.9
+bank_full_hyb    48.23   47.01   29.95   46.44  1.4296    1.8  2.8  106.7
+
+outside_cifar_blind many v19 practice (4 lives):
+way              whole    back     new  b10_30     nll   prom    k    sec
+long             44.14   37.27   27.93   31.18  1.5102   18.8  1.0  180.7
+swapfair         45.15   37.25   27.95   30.88  1.5091   19.0 16.0  164.0
+recent_best      43.75   28.95   28.16   26.42  1.5467    0.0  1.0   45.0
+together         45.67   37.23   28.75   31.07  1.4620   18.8  2.0  225.7
+scouts_only      45.35   36.78   33.04   30.44  1.4815    0.0  0.0  135.1
+bank_v18         46.84   47.61   27.20   47.14  1.4462    8.2  7.0  104.1
+bank_res         46.93   47.28   26.75   46.74  1.4435    4.0  5.0   88.7
+bank_hyb         46.44   45.44   27.00   44.76  1.4569    4.0  5.0   86.0
+bank_dual        47.24   47.76   31.59   46.87  1.4443    5.2  6.2  199.8
+bank_full        47.26   47.40   31.62   45.99  1.4433    5.2  6.2  202.7
+bank_full20      47.22   46.50   31.37   42.77  1.4440    5.2  6.2  197.4
+bank_full_hyb    46.70   45.15   31.59   43.87  1.4512    4.2  5.2  193.4

@@ -1,0 +1,10 @@
+abrupt long           1190  from_first 77.12  whole 77.33  prom 18  k 1  327.8 s
+abrupt recent         1190  from_first 77.86  whole 78.12  prom 0  k 1  25.8 s
+abrupt scouts_only    1190  from_first 78.25  whole 78.52  prom 0  k 0  108.6 s
+abrupt bank_v18       1190  from_first 78.00  whole 78.26  prom 14  k 7  71.8 s
+abrupt bank_res       1190  from_first 78.18  whole 78.45  prom 5  k 6  61.8 s
+abrupt bank_hyb       1190  from_first 78.15  whole 78.41  prom 6  k 7  62.3 s
+abrupt bank_dual      1190  from_first 78.13  whole 78.36  prom 6  k 7  138.9 s
+abrupt bank_full      1190  from_first 78.03  whole 78.26  prom 6  k 7  154.5 s
+abrupt bank_full20    1190  from_first 78.12  whole 78.36  prom 6  k 7  137.6 s
+abrupt bank_full_hyb  1190  from_first 78.05  whole 78.29  prom 6  k 7  91.0 s
