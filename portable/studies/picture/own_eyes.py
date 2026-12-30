@@ -20,7 +20,7 @@ W, A = V.W, V.W.A
 W.KEEP = W.KEEP + ("N",) if "N" not in W.KEEP else W.KEEP
 FAR, HOLD, ROUNDS, OUT = .9, 1e-3, 6, V.OUT.parent / "own_eyes"
 SIX = tuple(f"{see} {who}" for see in ("raw", "eyes", "both") for who in ("alone", "with"))
-MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need", "both alone again held", "both alone again need held", "both with again held")
+MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need", "both alone again held", "both alone again need held", "both with again held") + tuple(f"both alone again need slow {x}" for x in (".03", ".1", ".3")) + ("both alone again need held mixed",)
 ARMS, BOBS, LANDS = ("own", "random", *SIX), range(990_000, 990_024), range(77, 82)
 MARGIN = 0                                                                  # see the plan: the rule needs none
 
@@ -48,13 +48,15 @@ def worths(X, a, g, nxt, live, k, hold=HOLD):
 
 
 class Exact(W.Everywhere):
-    what, dice, z, again, need, held_, N = "eyes", None, None, False, False, False, None
+    what, dice, z, again, need, held_, back, slow, N = "eyes", None, None, False, False, False, False, 0.0, None
 
     def attach(self, body):
         """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 04:57, after the grid)."""
         was, i = self.at, super().attach(body)
         if self.again and i != was and self.n:
+            self.back = True
             self.lay()
+            self.back = False
         return i
 
     def lay(self):
@@ -79,7 +81,20 @@ class Exact(W.Everywhere):
         g = cut(self.G)[i]
         if self.dice is not None:
             g = self.dice.permutation(g)
+        if self.slow:
+            self.R = self.steps(X[i], cut(self.A)[i], g, X[np.minimum(i + 1, m - 1)], on[i].astype(float))
+            return
         self.R = self.solve(X[i], cut(self.A)[i], g, X[np.minimum(i + 1, m - 1)], on[i].astype(float), lo + i)
+
+    def steps(self, X, a, g, nxt, live):
+        """The matched control: the same moments, the same things seen, the same way to decide; only that he does not solve it at once but learns by small steps, as his own scorer does: for each of the last 50 steps the moment itself and 16 out of his memory (back in a body he had: once through all of it)."""
+        m = len(X)
+        w = np.zeros((self.k, X.shape[1])) if self.R is None or self.R.shape != (self.k, X.shape[1]) else self.R.copy()
+        order = self.toss.permutation(m) if self.back else np.concatenate([np.r_[j, self.toss.integers(0, m, 16)] for j in range(max(0, m - A.EVERY), m)])
+        size = np.square(X).sum(1)
+        for j in order:
+            w[a[j]] += self.slow * (g[j] + FAR * live[j] * (w @ nxt[j]).max() - w[a[j]] @ X[j]) / size[j] * X[j]
+        return w
 
     def solve(self, X, a, g, nxt, live, at):
         """held: no moment of his can be worth more than his greatest relief at every step for ever (1 / (1 - .9) times it); where the lines say more, they are too free for so few moments and are held ten times tighter, until it fits."""
@@ -120,6 +135,7 @@ def copy_(arm, ag, seed):
     p = Exact(ag, who, "usual", 0.0)
     p.what, p.dice, p.again = see, np.random.default_rng([seed, 75]) if "mixed" in more else None, "again" in more
     p.need, p.held_ = "need" in more, "held" in more
+    p.slow, p.toss = float(more[more.index("slow") + 1]) if "slow" in more else 0.0, np.random.default_rng([seed, 77])
     ag.attach = p.attach
     return ag
 
