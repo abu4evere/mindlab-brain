@@ -298,12 +298,7 @@ def run_cifar_job(job):
     if way in ("bank_v21", "scouts_only_v21"):
         res = cifar_v21_life(world, way, seed)
     elif way == "together":
-        orig_out = B20.OUT_BASE
-        B20.OUT_BASE = OUT_BASE
-        try:
-            sec = B20.build_together_cifar_v20(world, seed)
-        finally:
-            B20.OUT_BASE = orig_out
+        sec = build_together_cifar_v21(world, seed)
         return job, sec
     else:
         borrowed = None
@@ -421,6 +416,42 @@ def practice_all(workers):
         sys.exit(2)
 
 
+def build_together_cifar_v21(world, seed, half=10):
+    p = cifar_file(world, "together", seed)
+    if p.exists():
+        return json.loads(p.read_text()).get("sec", 0.0)
+    a = np.load(cifar_probs_file(world, "long", seed))
+    b = np.load(cifar_probs_file(world, "recent_best", seed))
+    j_l = json.loads(cifar_file(world, "long", seed).read_text())
+    j_r = json.loads(cifar_file(world, "recent_best", seed).read_text())
+    h0, h1 = a["heard"], b["heard"]
+    fade = 0.5 ** (h0.shape[1] / half)
+    x = 0.0
+    qs = []
+    d = (np.log(np.maximum(h1, 0.01)) - np.log(np.maximum(h0, 0.01))).sum(1)
+    for v in d:
+        qs.append(1.0 / (1.0 + np.exp(-np.clip(x, -50.0, 50.0))))
+        x = fade * x + v
+    qs = np.array(qs)
+    q_ask = qs[::LOOK][:, None, None]
+    P_mix = (1.0 - q_ask) * a["asked"] + q_ask * b["asked"]
+    right = 100.0 * (P_mix.argmax(2) == a["truth"]).mean(1)
+    p1_mix = (1.0 - qs[:, None]) * h0 + qs[:, None] * h1
+    preq_nll = float(-np.log(np.maximum(p1_mix, 0.01)).mean())
+    res = dict(
+        right=np.round(right, 2).tolist(),
+        ends=j_l["ends"],
+        caught=j_l["caught"],
+        final_k=2,
+        grad_steps=int(j_l["grad_steps"] + j_r["grad_steps"]),
+        preq_nll=round(preq_nll, 5),
+        sec=round(j_l["sec"] + j_r["sec"], 2),
+    )
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(res))
+    return res["sec"]
+
+
 def cifar_race(workers):
     V17.ensure_seen(RACE_SEEDS, offset=700)
     first = [w for w in CIFAR_RACE_WAYS if w not in ("recent_best", "together")]
@@ -431,14 +462,9 @@ def cifar_race(workers):
         jobs2 = [(w, "recent_best", s, True, "long") for s in RACE_SEEDS for w in WORLDS]
         for j, sec in ex.map(run_cifar_job, jobs2):
             print(f"{eyes_tag():20s} {j[0]:7s} {j[1]:16s} {j[2]}  {sec:.1f} s", flush=True)
-        orig_b20 = B20.OUT_BASE
-        B20.OUT_BASE = OUT_BASE
-        try:
-            for s in RACE_SEEDS:
-                for w in WORLDS:
-                    B20.build_together_cifar_v20(w, s)
-        finally:
-            B20.OUT_BASE = orig_b20
+        for s in RACE_SEEDS:
+            for w in WORLDS:
+                build_together_cifar_v21(w, s)
     cifar_show()
 
 
