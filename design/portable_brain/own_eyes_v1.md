@@ -226,3 +226,5 @@ Five practice lands, a hint; the counted test must ask it anew.
 | (the copy with hunger beside, among late) | 2 | 0, 0, 8, 0, 0 | 1,615 |
 
 **Guesses:** both came (60 % and 55 %). A few copies without hunger beside, born among the ones the land had chosen over 42 generations, had more children than those did there, in four of five lands. A few chosen ones among copies had fewer than among their like. So where the copy with hunger beside would be thrown out at once, this one would likely be let in. He inherits nothing for it; it is all learned in his own life. A hint from five practice lands; nobody was bred here.
+
+**The picture:** `own_eyes_v1.png` (`whole_life_picture.py`). **Seen beside it:** the ones the land chose over 42 generations take 37 of 100 of their good bites when full, Bob himself 15. So what the land chose looks here like what the copy without hunger beside does in one life: he goes on eating. That may be a part of why the land took the trust; it was not tested.
