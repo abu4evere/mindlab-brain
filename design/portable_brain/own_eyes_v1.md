@@ -50,3 +50,13 @@ What the lines see (**raw**, **eyes**, **both**) x who decides (the lines **alon
 - **His imagination:** laid on top it helps in Snake with every kind of lines (+4.8, +6.8, +6.6 apples) and hurts in Button World with every kind (hunger +5.9, +5.7, +5.8). The best Snake player of all has it (16.5 against 6.0).
 - **A hole the rule did not ask for:** what he learned with his own eyes is nearly gone when he comes back to Snake after Button World (10.0, then 1.1). Raw lines keep it to the last digit (2.3, 2.3). So his moments of Snake are still there; it is his eyes that have changed in between, and the old lines no longer fit them. Tried next (practice): back in a body he had, he goes through his own old moments once more with the eyes he has now.
 - **Guesses:** "both alone" 40 % (I put "eyes alone" first, 45 %); smallest gain above zero 70 %: came; imagination helps in Snake 70 %: came; hurts in Button World 90 %: came.
+
+---
+# NEXT STEP: does he know that he is full? (30 December, 05:05; practice; written before its runs)
+**Seen:** the lines do not know how hungry he is, so a full Bob goes on wanting food. And his curiosity changes only 2 to 5 of 100 moves (one check land), because it is small beside the worth of food and pulls only at the move of this very moment.
+**Two steps, the council asked for them one at a time (3 of 3, `council_far_curiosity_r1.txt`; reading: `reading_far_curiosity_2026-12-30.md`):**
+- **(a) need:** the lines get everything they see twice, once plain and once times his own felt hunger. So what a move is worth may depend on his need. The multiplying is our choice; what fades and what does not is his.
+- **(b) far curiosity,** only after (a): his learning progress gets a worth in the long run too. DeepSeek calls that a gift, the other two do not. Checked: Bob himself already counts his learning progress in the long run (`portable/agent.py`, his slow scorer's reward is relief + learning progress); it was the new exact learner that left it out.
+Checked for (a): with it switched off nothing in a life changes. First practice Bob with it: Snake 21.0 and 21.1 after coming back, Button World 10.0.
+**Rule for (a):** it stays if its smallest gain of the three worlds is not more than .1 below that of the same form without it.
+**Guesses:** Snake at least as good as without: 60 %. Land score within 8 of it: 70 %. Button World hunger 6 or less: 55 %. When full he bites good fruit less often than Bob himself does: 75 %. Fewer children than without it (in this land eating while full pays in children): 60 %.

@@ -17,9 +17,10 @@ import worlds as V
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 W, A = V.W, V.W.A
+W.KEEP = W.KEEP + ("N",) if "N" not in W.KEEP else W.KEEP
 FAR, HOLD, ROUNDS, OUT = .9, 1e-3, 6, V.OUT.parent / "own_eyes"
 SIX = tuple(f"{see} {who}" for see in ("raw", "eyes", "both") for who in ("alone", "with"))
-MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed")
+MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need")
 ARMS, BOBS, LANDS = ("own", "random", *SIX), range(990_000, 990_024), range(77, 82)
 MARGIN = 0                                                                  # see the plan: the rule needs none
 
@@ -47,10 +48,10 @@ def worths(X, a, g, nxt, live, k):
 
 
 class Exact(W.Everywhere):
-    what, dice, z, again = "eyes", None, None, False
+    what, dice, z, again, need, N = "eyes", None, None, False, False, None
 
     def attach(self, body):
-        """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 05:00, after the grid)."""
+        """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 04:57, after the grid)."""
         was, i = self.at, super().attach(body)
         if self.again and i != was and self.n:
             self.lay()
@@ -68,6 +69,8 @@ class Exact(W.Everywhere):
         X = np.hstack(X)
         self.mid, self.wide = X.mean(0), X.std(0) + 1e-6
         X = np.c_[(X - self.mid) / self.wide, np.ones(m)]
+        if self.need:                                                       # what a move is worth may depend on how hungry he feels: everything once more, times each of his needs
+            X = np.hstack([X] + [X * q[:, None] for q in cut(self.N).T])
         on = np.zeros(m, bool)
         on[:-1] = (E[:-1] == 0) & ~F[1:]                                    # the life went on, in this body
         i = np.flatnonzero(on | (E == 1))                                   # and the moments at which it ended
@@ -78,9 +81,18 @@ class Exact(W.Everywhere):
             g = self.dice.permutation(g)
         self.R = worths(X[i], cut(self.A)[i], g, X[np.minimum(i + 1, m - 1)], on[i].astype(float), self.k)
 
-    def plan(self, z, *a):
-        self.z = np.array(z, float).ravel()
-        return super().plan(z, *a)
+    def plan(self, z, k, emb, model, value, needs, *a):
+        self.z, self.felt = np.array(z, float).ravel(), np.array(needs, float).ravel()
+        return super().plan(z, k, emb, model, value, needs, *a)
+
+    def learn(self, before, a, after):
+        n = np.array(before.needs, float)
+        if self.n == 0:
+            self.N = np.zeros((2 * A.ROOM, len(n)))
+        if self.n == 2 * A.ROOM:
+            self.N[:A.ROOM] = self.N[A.ROOM:].copy()
+        self.N[self.n if self.n < 2 * A.ROOM else A.ROOM] = n
+        super().learn(before, a, after)
 
     def gain(self):
         if self.prev is not None and not 0 <= self.prev < self.ag._bundles[self.ag._attached_id].n_actions:
@@ -90,13 +102,15 @@ class Exact(W.Everywhere):
         x = [] if self.what == "raw" else [self.z]
         if self.what != "eyes":
             x.append(self.see(self.now[None], (self.last if self.last is not None else np.zeros(len(self.now)))[None], np.array([-1 if self.prev is None else self.prev]))[0][:-1])
-        return self.R @ np.r_[(np.concatenate(x) - self.mid) / self.wide, 1.0]
+        x = np.r_[(np.concatenate(x) - self.mid) / self.wide, 1.0]
+        return self.R @ (x if not self.need else np.concatenate([x] + [x * q for q in self.felt]))
 
 
 def copy_(arm, ag, seed):
     see, who, *more = arm.split()
     p = Exact(ag, who, "usual", 0.0)
     p.what, p.dice, p.again = see, np.random.default_rng([seed, 75]) if "mixed" in more else None, "again" in more
+    p.need = "need" in more
     ag.attach = p.attach
     return ag
 
@@ -110,6 +124,15 @@ def worlds(arm, i):
         return V.one(arm, i, 0)
     finally:
         V.born = was
+
+
+def by_need(m):
+    """Of the first ones, by how hungry they were: steps, of 100 of them: take/bury/dig, a step ahead, a turn; what they bit."""
+    out = {}
+    for name, lo, hi in (("full", -1, .05), ("a little", .05, .3), ("hungry", .3, 9)):
+        q = m[(m[:, 7] >= lo) & (m[:, 7] < hi)]
+        out[name] = [len(q)] + [float(100 * np.mean(x)) if len(q) else None for x in (q[:, 2] == 3, q[:, 2] == 1, (q[:, 2] == 0) | (q[:, 2] == 2), q[:, 8] == 1)]
+    return out
 
 
 def land(arm, s):
@@ -130,12 +153,18 @@ def land(arm, s):
             p.__dict__.update(was)
         return r
     N.exam = exam
-    N.B.born = N.own if arm in ("own", "random") else lambda parent, seed: copy_(arm, N.own(parent, seed), seed)
+    made = []
+
+    def born(parent, seed):
+        made.append(seed)
+        ag = N.own(parent, seed)
+        return ag if arm in ("own", "random") else copy_(arm, ag, seed)
+    N.B.born = born
     r, _, sec = N.live("law", s)
     e = r["exams"]
     score = lambda lo, hi: [float(100 / 16 * (q[:, 2] - q[:, 3]).mean()) if len(q) else None for n in range(12) for q in [e[(e[:, 0] == n) & (e[:, 1] >= lo) & (e[:, 1] <= hi)]]]
     eaten = [[int(((r["book"][:, 0] == n) & (r["book"][:, 8] == kind)).sum()) for kind in (1, 0)] for n in range(12)]
-    return dict(names=sorted(int(x) for x in r["lives"][:, 0]), early=score(480, 1_007), late=score(1_008, 2_016), eaten=eaten, lived=[[int(x), int(y)] for x, y in r["lives"]], seconds=sec)
+    return dict(names=sorted(int(x) for x in r["lives"][:, 0]), early=score(480, 1_007), late=score(1_008, 2_016), eaten=eaten, lived=[[int(x), int(y)] for x, y in r["lives"]], children=len(made) - len(r["lives"]), by_need=by_need(r["book"]), seconds=sec)
 
 
 file = lambda arm, i: OUT / arm.replace(" ", "_") / f"{i}.json"
