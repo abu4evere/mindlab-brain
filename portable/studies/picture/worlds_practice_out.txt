@@ -1,0 +1,19 @@
+24 Bobs in every arm
+                                                own     both    alone shuffled     liar   random  both x2 both x.5
+SNAKE: apples a life, exam                     6.02    15.06     1.84     6.56     0.38     0.33    12.05    10.98   both - own +9.04 [+5.50, +12.64] BETTER
+                    alone - own -4.18 [-6.87, -1.74] WORSE | both - alone +13.22 [+9.78, +16.81] BETTER | both - shuffled +8.50 [+4.32, +12.46] BETTER | both - liar +14.68 [+11.42, +18.19] BETTER | both - random +14.73 [+11.47, +18.22] BETTER | own - random +5.69 [+3.45, +8.34] BETTER | both x2 - own +6.03 [+1.94, +10.59] BETTER | both x.5 - own +4.96 [+1.54, +8.29] BETTER
+BUTTON WORLD: hunger (100 = starving)         11.31    12.95    14.33    12.54    28.72     4.02    14.89    11.05   both - own +1.65 [-0.80, +3.87]
+                    alone - own +3.02 [-0.38, +6.33] | both - alone -1.37 [-4.00, +1.06] | both - shuffled +0.41 [-1.17, +2.12] | both - liar -15.77 [-18.91, -12.83] BETTER | both - random +8.93 [+7.67, +10.28] WORSE | own - random +7.28 [+5.76, +9.00] WORSE | both x2 - own +3.58 [+0.97, +5.95] WORSE | both x.5 - own -0.26 [-1.81, +1.40]
+
+Snake: steps a life, exam                    223.01   402.24   155.72   239.77    46.51    20.00   356.36   339.08   both - own +179.23 [+141.24, +216.99] BETTER
+Snake: apples a life while he learns           4.60    10.50     3.41     4.26     0.42     0.30    10.98     9.08   both - own +5.90 [+4.82, +6.91] BETTER
+  lives 1 to 10                                1.28     1.98     1.43     1.16     0.45     0.31     2.08     2.00   both - own +0.70 [+0.19, +1.26] BETTER
+  lives 31 to 40                               7.68    16.10     4.31     7.27     0.48     0.29    15.43    13.80   both - own +8.42 [+6.13, +11.09] BETTER
+Snake again, after Button World                3.39    11.61     1.84     3.63     0.36     0.35    11.20     6.31   both - own +8.22 [+4.73, +12.01] BETTER
+  what he lost by it                           2.63     3.45     0.00     2.93     0.01    -0.03     0.84     4.66   both - own +0.82 [-4.12, +5.91]
+Snake: of 40 lives, ended at a wall           18.21    13.08     9.46    17.62    34.25    39.38    12.62    14.04   both - own -5.12 [-8.17, -2.21] BETTER
+  at himself                                  17.21    17.04     9.58    18.96     2.92     0.62    15.42    18.83   both - own -0.17 [-3.00, +2.71]
+  starved                                      4.58     9.88    20.96     3.42     2.83     0.00    11.96     7.12   both - own +5.29 [+3.08, +7.21] WORSE
+Buttons: hunger, first 1,000 steps            24.41    25.71    24.09    31.58    35.98     4.45    28.55    21.32   both - own +1.30 [-8.09, +11.30]
+Buttons: hunger, last 1,000 steps              6.38     9.21    11.74     7.38    25.90     3.77     9.24     6.47   both - own +2.83 [-0.61, +6.72]
+
