@@ -245,7 +245,8 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
 
                     if use_active:
                         des = np.asarray(day_end_seen[:len(before)])
-                        old = have[(have < len(before)) & (des[have] <= seen - HEAR)]
+                        valid = have[have < len(before)]
+                        old = valid[des[valid] <= seen - HEAR]
                         cool_ok = (not caught) or (t - caught[-1] >= HEAR // NEW)
                         act = old[before[old]]
                         slp = old[~before[old]]
@@ -503,7 +504,8 @@ class CleanInsects:
 
         if self.use_active:
             des = np.asarray(self.day_end_seen[:len(self.before)])
-            old = have[(have < len(self.before)) & (des[have] <= self.seen - HEAR)]
+            valid = have[have < len(self.before)]
+            old = valid[des[valid] <= self.seen - HEAR]
             cool_ok = (not self.caught) or (self.t - self.caught[-1] >= HEAR // NEW)
             act = old[self.before[old]]
             slp = old[~self.before[old]]
