@@ -16,3 +16,24 @@ late_among_copy      5 lands | children of 100:  128.3 [116.7, 125.0, 200.0, 41.
 late_among_late      5 lands | children of 100:   51.6 [8.3, 58.3, 75.0, 58.3, 58.3] | steps lived   2666 [2582.7, 2816.5, 2713.7, 2342.7, 2873.9] | meals in 2,000 steps  25.2 | alive at the end, all kinds [7, 10, 11, 7, 7]
 own_among_alike      5 lands | children of 100:   86.7 [75.0, 100.0, 125.0, 83.3, 50.0] | steps lived   4215 [4414.9, 4674.9, 4042.2, 4862.2, 3081.1] | meals in 2,000 steps  42.1 | alive at the end, all kinds [2, 4, 6, 5, 1]
 steps_among_alike    5 lands | children of 100:   73.3 [83.3, 91.7, 108.3, 50.0, 33.3] | steps lived   2995 [2731.0, 3298.8, 4071.2, 2466.6, 2409.6] | meals in 2,000 steps  34.4 | alive at the end, all kinds [3, 3, 5, 3, 0]
+
+copy_among_asked     of his time full 14, a little hungry 40, hungry 46 | good bites in 100 steps, full 0.83, a little 2.58, hungry 1.85 | of his good bites 6 of 100 when full | fat put on in 1,000 steps 1.11
+                     a good fruit one step away while full (1861 times): he goes 15 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 14, 61, 69
+                     a good fruit one step away while a little hungry (10307 times): he goes 26 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 8, 60, 71
+                     a good fruit one step away while hungry (7608 times): he goes 32 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 18, 32, 41
+copy_among_asked     5 lands | children of 100:   55.0 [41.7, 75.0, 50.0, 50.0, 58.3] | steps lived   4654 [4116.2, 4961.8, 4832.3, 4884.0, 4473.6] | meals in 2,000 steps  36.3 | alive at the end, all kinds [4, 3, 9, 4, 5]
+plain_among_asked    of his time full 17, a little hungry 25, hungry 57 | good bites in 100 steps, full 6.47, a little 3.70, hungry 1.51 | of his good bites 38 of 100 when full | fat put on in 1,000 steps 2.85
+                     a good fruit one step away while full (6745 times): he goes 64 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 64, 64, 64
+                     a good fruit one step away while a little hungry (7698 times): he goes 50 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 50, 50, 50
+                     a good fruit one step away while hungry (12883 times): he goes 37 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 39, 39, 39
+plain_among_asked    5 lands | children of 100:  263.3 [208.3, 316.7, 225.0, 258.3, 308.3] | steps lived   5360 [5237.1, 5727.0, 5548.8, 4910.8, 5375.5] | meals in 2,000 steps  59.7 | alive at the end, all kinds [10, 12, 12, 9, 8]
+steps_among_asked    of his time full 13, a little hungry 27, hungry 60 | good bites in 100 steps, full 3.55, a little 3.21, hungry 1.34 | of his good bites 22 of 100 when full | fat put on in 1,000 steps 1.64
+                     a good fruit one step away while full (2772 times): he goes 37 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 34, 62, 62
+                     a good fruit one step away while a little hungry (5621 times): he goes 32 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 22, 51, 55
+                     a good fruit one step away while hungry (7883 times): he goes 24 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 28, 29, 26
+steps_among_asked    5 lands | children of 100:   73.3 [83.3, 91.7, 108.3, 50.0, 33.3] | steps lived   2995 [2731.0, 3298.8, 4071.2, 2466.6, 2409.6] | meals in 2,000 steps  34.4 | alive at the end, all kinds [3, 3, 5, 3, 0]
+wrong_among_asked    of his time full 18, a little hungry 27, hungry 56 | good bites in 100 steps, full 5.94, a little 3.82, hungry 1.73 | of his good bites 35 of 100 when full | fat put on in 1,000 steps 2.82
+                     a good fruit one step away while full (6511 times): he goes 59 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 58, 62, 61
+                     a good fruit one step away while a little hungry (7426 times): he goes 52 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 51, 55, 55
+                     a good fruit one step away while hungry (11967 times): he goes 39 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 40, 42, 41
+wrong_among_asked    5 lands | children of 100:  278.4 [266.7, 316.7, 325.0, 241.7, 241.7] | steps lived   5609 [6131.8, 5735.9, 6155.7, 4996.3, 5025.3] | meals in 2,000 steps  64.9 | alive at the end, all kinds [9, 8, 13, 7, 8]

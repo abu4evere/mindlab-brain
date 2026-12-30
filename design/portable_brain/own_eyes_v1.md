@@ -193,3 +193,25 @@ ChatGPT, Gemini, DeepSeek (`council_fat_r1.txt`): the reading is likely right, b
 1. ***wrong*:** the copy with just as many numbers beside, but the hunger in them is that of some other moment of his. If only the number of numbers did it, wrong has as few children as the copy.
 2. **The same moment asked:** whenever a good ripe fruit is one step away, his lines are asked, in that very moment, with hunger 0, .3 and .6.
 **Guesses:** wrong has more children than the copy, nearer to plain than to the copy 65 %. The copy, full: with hunger 0 his lines take the fruit less than half as often as with .6: 80 %.
+
+## The two controls (08:01; the same 60 lives and 5 more kinds of 12, five check lands; `whole_life_out.txt`)
+| 12 of one kind | children of 100 | steps lived | good bites in 100 steps when full |
+|---|---|---|---|
+| the copy, his own hunger beside | 55 | 4,654 | 0.8 |
+| **wrong: as many numbers beside, but the hunger of some other moment** | **278** | 5,609 | 5.9 |
+| plain, no hunger beside | 263 | 5,360 | 6.5 |
+
+| a ripe good fruit one step away, he is full (1,861 times for the copy, 6,745 for plain) | his lines take it, had he felt 0 | .3 | .6 |
+|---|---|---|---|
+| **the copy** | **14 of 100** | 61 | **69** |
+| plain | 64 | 64 | 64 |
+| wrong | 58 | 62 | 61 |
+
+**So it is not the number of numbers. It is the true hunger in them:** the very same moment, the very same fruit, and he goes or does not go by how hungry he feels. (Asking did not change the lives: the copy's and plain's come out the same as before, body for body.)
+**Guesses:** wrong has more children than the copy, nearer to plain, 65 %: yes. With hunger 0 less than half as often as with .6, 80 %: yes (14 against 69).
+**In one sentence:** he learned exactly what his hunger could teach him, and what keeps his kind alive is something his hunger does not tell.
+Five practice lands, a hint; the counted test must ask it anew.
+
+## Next look, practice: the copy without hunger beside among the ones the land chose (written 08:03, before looking)
+12 of one kind among 36 of another, 48 on a land, as before: *plain* among late, *late* among plain, plain among plain; late among late is there (51.6). `whole_life.py run 10 mixed2`.
+**Guesses:** a plain one among late ones has more children than a late one there (51.6) 60 %; a late one among plain ones has fewer than among his like 55 %.

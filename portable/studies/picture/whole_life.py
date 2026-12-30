@@ -18,6 +18,7 @@ from portable.worlds.seeds import STEPS  # noqa: E402
 KINDS, OUT = {"own": 0.0, "late": 1.43, "copy": 100.0, "steps": 200.0, "plain": 300.0, "wrong": 400.0}, O.OUT / "whole"
 FORM, LANDS = {100.0: "both alone again need held", 200.0: "both alone again need slow .1", 300.0: "both alone again held", 400.0: "both alone again need held wrong"}, range(77, 82)
 MIXED = (("copy", "late"), ("late", "late"), ("late", "copy"), ("copy", "copy"))
+MIXED2 = (("plain", "late"), ("late", "plain"), ("plain", "plain"))
 plain, W = T.born, O.W
 
 
@@ -106,7 +107,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     OUT = O.OUT / ("whole_counted" if "counted" in a else "whole_asked" if "asked" in a else "whole")
     if a[0] == "run":
-        jobs = [(k, a[2], s) for s in LANDS for k in KINDS if a[2] == "alike" or KINDS[k] >= 100] if a[2] in ("alike", "asked") else [(*h, s) for s in LANDS for h in MIXED]
+        jobs = [(k, a[2], s) for s in LANDS for k in KINDS if a[2] == "alike" or KINDS[k] >= 100] if a[2] in ("alike", "asked") else [(*h, s) for s in LANDS for h in (MIXED2 if a[2] == "mixed2" else MIXED)]
         jobs = [j for j in jobs if not where(*j).exists()]
         with ProcessPoolExecutor(int(a[1]), max_tasks_per_child=2) as ex:
             for n, q in enumerate(as_completed([ex.submit(job, *j) for j in jobs]), 1):
