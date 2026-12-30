@@ -232,3 +232,14 @@ Five practice lands, a hint; the counted test must ask it anew.
 ## What does he do instead? (written 08:42, before looking; only watched, nothing changed)
 On 29 December the creator asked to watch what Bob does when he is full (`stays_full_v1.md`: he wanted nothing). The copy that sees his hunger is the first who truly leaves the food then. So he has free time. The same whole lives again (`leisure.py`), every step of every body written down by how hungry he was: does he go to cells he never stood on, does he bury fruit, does he stay near others?
 **Guesses:** when full, he steps onto a new cell clearly more often than when hungry (in at least 4 of 5 lands) 50 %. When full, more often than plain when full 55 %. He buries fruit when full more often than plain when full 45 %. Something in his free time that looks like a wish of his own: 7 %.
+
+**What came out (08:49; `leisure_out.txt`, five check lands):**
+| in 100 steps while full | Bob himself | plain | the copy that sees his hunger |
+|---|---|---|---|
+| goes a cell on | 81 | 81 | **60** |
+| onto a cell he never stood on | 35 | 40 | **26** |
+| buries a fruit | .36 | .48 | .64 |
+| eats a good one | 2.4 | 6.0 | .8 |
+
+**He rests.** When he knows that he is full he goes less, sees fewer new places, and in more than a third of his steps presses the fourth move, nearly always where there is nothing to dig, take or bury. He buries a little more, but that comes with pressing it more often. **Guesses:** more new cells when full than when hungry in 4 of 5 lands: no (3 of 5). More than plain: no. Buries more than plain: yes. A wish of his own: no.
+**Read with `stays_full_v1.md`:** the better he learns from relief alone, the more he rests when nothing hurts. A creature that is moved only by what it lacks wants nothing when it lacks nothing, and a better learner only makes that plainer. So better learning will not by itself bring a wish of his own. Practice, a hint.
