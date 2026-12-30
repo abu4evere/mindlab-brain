@@ -30,6 +30,8 @@ Everything else is a hint. Not to be said, whatever comes: that he wants anythin
 ## Seen on the check lands 77 to 80 (82 times asked, to get the script right)
 Own about 20 of 100, no better than wrong or dice; true now about 60, true then about 38; the lines no better than own. Two faults of mine were found there and mended: I had first taken the other Bobs out of the copy, and with them the smell by which the place was known; and I had asked at ages at which a question costs him something (next).
 
+Mended at 23:07, a few minutes after the start and before any land was finished (nothing had been written, nothing seen): a fat Bob could get a child inside the copy, and then the script stumbles. In the copy nobody is born now.
+
 ## A correction to earlier looks
 Every 16 steps his senses part learns from what it has gathered. A question put to him in between throws away what is gathered and not yet learned, up to 15 moments, once for each question. So "afterwards he is as he was" (`bob_hunts.py`, `reach.py`) was not quite true for the questions at 500 and 1,000 steps (at 0, 2,000 and 4,000 nothing is lost). All kinds of Bobs were asked at the same ages, so no comparison leans on it; the words of those looks stand. From now on he is asked only at multiples of 16; checked: asked at 160 and 208 he lives on exactly as if nobody had asked.
 

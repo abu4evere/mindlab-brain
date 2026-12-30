@@ -17,6 +17,7 @@ import inside as I
 import numpy as np
 from blur import his, peek
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import replace
 from inside import B, Q, copy, twin
 
 OUT, AGES, AGO, WAYS = B.OUT.parent / "bob_back", (1_600, 1_680, 1_760, 1_840, 1_920, 2_000), (1, 2, 3, 5, 10), (
@@ -127,6 +128,7 @@ def still(land, b, dice):
     if rest:
         f.stones = np.vstack([land.stones, [x.at for x in rest]])
         f.stone_smell = np.vstack([land.stone_smell, [land.laws.scent * x.scent for x in rest]])
+    f.laws = replace(land.laws, birth=np.inf)                               # nobody is born in the copy
     me.land, me.belly, me._dice, f.bodies = f, list(b.belly), np.random.default_rng([*dice, 9]), [me]
     return me
 
