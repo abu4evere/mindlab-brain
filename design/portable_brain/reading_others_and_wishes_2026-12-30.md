@@ -36,3 +36,22 @@ So the idea is old and known. No claim of ours.
   *For Bob:* both need a world in which there is information worth having.
 
 **Read together:** three curiosities failed tonight in a land where a dozen meals teach nearly all there is. The missing piece may be in the land: something that cannot be understood in one try, and that feeds whoever has come to understand it. No such law is written here; which one, and whether, is the creator's.
+
+## 4. Do animals feel their fat, and who tells them to eat when they are full? (added 08:24; search summaries only)
+Why I looked: the copy that knows how hungry he is leaves fruit when he is full, and has few children, because children and winter food come from fat, which he does not feel (`own_eyes_v1.md`).
+- **Fat is felt.** Fat tissue sends out a signal (leptin) about in proportion to how much of it there is, and the brain reads it ([review 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4166933), [Nature Metabolism 2019](https://www.nature.com/articles/s42255-019-0095-y.pdf)). It is no simple gauge: much of it does not always mean less eating.
+  *For Bob:* a feeling of what the body has laid up is as bodily as hunger. That part would be no invention of ours.
+- **But the answer to it is built in as well.** Ground squirrels fatten on an inner yearly clock that goes on even when nothing around them changes ([review 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4130376), [another](https://pmc.ncbi.nlm.nih.gov/articles/PMC4423736)). I found nothing that shows an animal **learning** in one life to eat beyond being full because winter comes.
+  *For Bob:* a yearly clock in him would be a written calendar, which we took out in December. So nature's own way here is inheritance, not learning.
+- **Less sure food, more fat laid up** (Nettle, Andrews, Bateson 2017, [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5266557)): a model says it pays, and animals whose food becomes unsure do put on fat; how, is not clear.
+- **Learners driven by what the body lacks** ([Laurencon and others 2021](https://arxiv.org/pdf/2109.06580), [2024](https://arxiv.org/pdf/2401.08999)): reward = coming nearer to what the body needs, as Bob's relief. I found none with a store he does not feel, and none judged by children.
+
+**Four doors, for the creator; none is built**
+| | what it is | against it |
+|---|---|---|
+| a | he may feel his fat, nothing more | he can hardly learn its worth: it pays hundreds of steps later (the council: 15 to 35 % that it brings more children) |
+| b | gaining fat feels good, as eating does when hungry | near to telling him what the land wants |
+| c | he counts what comes later more than now (.9 a step now) | hard to learn from so few winters; children still give him nothing |
+| d | how loudly his hunger may speak in his choices is passed on from parent to child with small throws, as trust was | the land decides, not we; likely it takes the hunger out, and he would know less and live better |
+
+My view: (d) keeps our law best, because nobody writes the answer; (a) is honest body-building and could stand beside it. The lesson is older than Bob: what a creature feels as good and what keeps its kind alive are two things (Singh and others 2010, above). He showed it to us in his own land.

@@ -63,4 +63,4 @@ If the gains on new Bobs are only half as large, 120 Bobs and 24 lands would sti
 
 **Ready** (08:21): `life_lines.py` refuses to run (`LOCKED = False`). Tried on three practice Bobs and one check land: the known practice lives come back exactly in all three parts, and the second count, which shares no code with the first (`life_lines_second.py`), says the same in every line. In this try small steps ate more apples than the copy in Snake (14.0 against 4.9, three Bobs); my guess about small steps was written before and stays.
 
-**Counted twice**, the second script written before the first life. **The main Bob does not change whatever comes.** That would be another question for the creator, and so is whether Bob may feel his fat.
+**Time:** about two hours on the Uzbekistan PC, or six to seven here with four workers (from the seconds of the practice lives). **Counted twice**, the second script written before the first life. **The main Bob does not change whatever comes.** That would be another question for the creator, and so is whether Bob may feel his fat.
