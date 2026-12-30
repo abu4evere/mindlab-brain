@@ -49,7 +49,7 @@ def worths(X, a, g, nxt, live, k, hold=HOLD):
 
 
 class Exact(W.Everywhere):
-    what, dice, z, again, need, held_, back, slow, tight, N = "eyes", None, None, False, False, False, False, 0.0, 0.0, None
+    what, dice, z, again, need, held_, back, slow, tight, N, wrong, x = "eyes", None, None, False, False, False, False, 0.0, 0.0, None, None, None
 
     def attach(self, body):
         """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 04:57, after the grid)."""
@@ -73,7 +73,7 @@ class Exact(W.Everywhere):
         self.mid, self.wide = X.mean(0), X.std(0) + 1e-6
         X = np.c_[(X - self.mid) / self.wide, np.ones(m)]
         if self.need:                                                       # what a move is worth may depend on how hungry he feels: everything once more, times each of his needs
-            X = np.hstack([X] + [X * q[:, None] for q in cut(self.N).T])
+            X = np.hstack([X] + [X * q[:, None] for q in (cut(self.N) if self.wrong is None else self.wrong.permutation(cut(self.N))).T])
         on = np.zeros(m, bool)
         on[:-1] = (E[:-1] == 0) & ~F[1:]                                    # the life went on, in this body
         i = np.flatnonzero(on | (E == 1))                                   # and the moments at which it ended
@@ -130,6 +130,9 @@ class Exact(W.Everywhere):
         if self.what != "eyes":
             x.append(self.see(self.now[None], (self.last if self.last is not None else np.zeros(len(self.now)))[None], np.array([-1 if self.prev is None else self.prev]))[0][:-1])
         x = np.r_[(np.concatenate(x) - self.mid) / self.wide, 1.0]
+        self.x = x                                                          # only looked at from outside (whole_life.py)
+        if self.wrong is not None and self.n:                               # the control: as many numbers beside, but the hunger is that of some other moment of his
+            self.felt = self.N[int(self.wrong.integers(max(0, self.n - A.ROOM), self.n))]
         return self.R @ (x if not self.need else np.concatenate([x] + [x * q for q in self.felt]))
 
 
@@ -140,6 +143,7 @@ def copy_(arm, ag, seed):
     p.need, p.held_ = "need" in more, "held" in more
     p.tight = float(more[more.index("tight") + 1]) if "tight" in more else 0.0
     p.slow, p.toss = float(more[more.index("slow") + 1]) if "slow" in more else 0.0, np.random.default_rng([seed, 77])
+    p.wrong = np.random.default_rng([seed, 78]) if "wrong" in more else None
     ag.attach = p.attach
     return ag
 

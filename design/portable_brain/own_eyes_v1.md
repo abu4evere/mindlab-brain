@@ -167,6 +167,29 @@ So far the copy lived 2,016 steps in the land. The land itself judges by childre
 **The copy that is so much better in the fruit exam (57 against 27) has fewer children than Bob himself and would be thrown out by the land at once.** He lives as long as any, but eats less. My guesses were wrong in four of five (more children than Bob himself 85 %: no; more than late 55 %: no; a copy among late more than a late one 55 %: no; a late one among copies fewer than among his like 55 %: no; small steps fewer than late 60 %: yes).
 **So the line "the land: better" of the draft test would have said yes where the land itself says no.** The exam asks: which fruit does he reach first, when he is asked while hungry. It does not ask: does he live well.
 
-**What may be behind it (written 07:42, before looking).** A child is born of fat, and fat comes only from eating beyond being full (`growing.py`). Nobody tells a Bob how much fat he has; relief is nothing when he is full. The copy sees his hunger beside everything, so he can learn the truth of what he feels: when I am full, a fruit brings me nothing. Bob himself and *late* do not tell the two apart and go on eating. If that is it: (1) the copy bites far less often when full; (2) the same copy without hunger beside has more children than the copy.
+**What may be behind it (written 07:39, before looking).** A child is born of fat, and fat comes only from eating beyond being full (`growing.py`). Nobody tells a Bob how much fat he has; relief is nothing when he is full. The copy sees his hunger beside everything, so he can learn the truth of what he feels: when I am full, a fruit brings me nothing. Bob himself and *late* do not tell the two apart and go on eating. If that is it: (1) the copy bites far less often when full; (2) the same copy without hunger beside has more children than the copy.
 **The look:** the same lives again, counting at which hunger he bites and how much fat he puts on; one kind more, *plain* (the copy without hunger beside). `whole_life.py run 10 alike`, `show counted`.
 **Guesses:** (1) of his good bites the copy takes less than half as large a share when full (hunger under .05) as late does 75 %. (2) 75 %. Plain has more children than Bob himself 65 %, than late 25 %.
+
+## The look: at which hunger does he bite? (07:48; the same lives, `whole_life_out.txt`)
+| 12 of one kind | good bites in 100 steps: full / a little hungry / hungry | of his good bites, when full | fat put on in 1,000 steps | children of 100 | steps lived |
+|---|---|---|---|---|---|
+| Bob himself | 2.5 / 3.2 / 1.7 | 15 of 100 | 1.5 | 87 | 4,215 |
+| late (trust 1.43) | 6.5 / 3.4 / 1.5 | 37 | 2.6 | 210 | 4,677 |
+| **the copy, with hunger beside** | **0.8** / 2.6 / 1.9 | **6** | 1.1 | **55** | 4,654 |
+| **plain: the same copy without hunger beside** | 6.5 / 3.7 / 1.5 | 38 | 2.9 | **263** | **5,360** |
+| small steps, with hunger beside | 3.6 / 3.2 / 1.3 | 22 | 1.6 | 73 | 2,995 |
+
+Full = hunger under .05, hungry = .3 and more. In all five lands plain has more children than late, Bob himself and the copy.
+**It is that.** The copy found out something true: when I am full, a fruit brings me nothing. So he leaves it. But his body lays up what he eats beyond being full, lives on it in winter and has its children from it, and **nobody ever told him, and no sense of his says so.** The one who does not tell full from hungry goes on eating and does better at everything the land counts.
+**Guesses:** (1) less than half as large a share when full as late, 75 %: yes (6 against 37). (2) Plain more children than the copy, 75 %: yes. Than Bob himself, 65 %: yes. Than late, 25 %: yes, and I did not believe it.
+**What it means for us**
+- My rule for choosing the form (Snake, Button World, fruit exam) did not ask the land's own question. By it "hunger beside" stayed. It must not be the only judge again.
+- A truer picture of what he feels made him do worse, because he feels only half of what his body does. That is no fault of his learning. It is a gap in his body: **he has fat and does not feel it.** Whether he may feel it is a new feeling, so it is the creator's to decide. Without it, the honest form for the land is plain.
+- Five practice lands, a hint. The draft of the counted test changes only after the council has spoken.
+
+## Two controls the council asked for (written 07:52, before looking)
+ChatGPT, Gemini, DeepSeek (`council_fat_r1.txt`): the reading is likely right, but first rule out that more numbers beside make him learn worse in general, and ask the same Bob in the same moment, full and hungry. DeepSeek's other worry, that one kind eats the food of the other, does not touch the first table: there every kind lived alone among its like.
+1. ***wrong*:** the copy with just as many numbers beside, but the hunger in them is that of some other moment of his. If only the number of numbers did it, wrong has as few children as the copy.
+2. **The same moment asked:** whenever a good ripe fruit is one step away, his lines are asked, in that very moment, with hunger 0, .3 and .6.
+**Guesses:** wrong has more children than the copy, nearer to plain than to the copy 65 %. The copy, full: with hunger 0 his lines take the fruit less than half as often as with .6: 80 %.
