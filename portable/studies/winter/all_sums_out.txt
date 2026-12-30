@@ -1,0 +1,284 @@
+### winter_worth
+# c0.25_b200_0
+burn 200 autumn: 85 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.02 (+-0.01) | -0.03 (+-0.03) | -0.09 (+-0.06)
+burn 200 spring: 48 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.02) | -0.02 (+-0.02) | -0.07 (+-0.04) | -0.25 (+-0.15)
+162 s
+# c0.25_b200_1
+burn 200 autumn: 80 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.02 (+-0.01) | +0.05 (+-0.02) | +0.12 (+-0.08)
+burn 200 spring: 56 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.02) | +0.03 (+-0.03) | +0.02 (+-0.03) | +0.04 (+-0.05)
+164 s
+# c0.25_b200_2
+burn 200 autumn: 79 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.04 (+-0.02) | +0.07 (+-0.03) | +0.21 (+-0.15)
+burn 200 spring: 50 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.00 (+-0.02) | -0.01 (+-0.04) | +0.04 (+-0.06)
+153 s
+# c0.25_b800_0
+burn 800 autumn: 72 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.04 (+-0.02) | -0.12 (+-0.04) | -0.20 (+-0.09) | -0.11 (+-0.26)
+burn 800 spring: 34 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.03 (+-0.02) | -0.07 (+-0.06) | -0.05 (+-0.08) | -0.01 (+-0.08)
+145 s
+# c0.25_b800_1
+burn 800 autumn: 83 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.00 (+-0.01) | -0.01 (+-0.04) | -0.04 (+-0.19)
+burn 800 spring: 39 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.02) | +0.00 (+-0.03) | +0.04 (+-0.05) | +0.35 (+-0.22)
+160 s
+# c0.25_b800_2
+burn 800 autumn: 86 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.01) | -0.00 (+-0.01) | +0.03 (+-0.04) | +0.00 (+-0.17)
+burn 800 spring: 31 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.02 (+-0.02) | +0.03 (+-0.04) | -0.01 (+-0.08)
+158 s
+# c0_b200_0
+burn 200 autumn: 58 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.03 (+-0.01) | +0.03 (+-0.04) | +0.26 (+-0.20)
+burn 200 spring: 21 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.06 (+-0.04) | +0.02 (+-0.06) | +0.08 (+-0.11) | -0.14 (+-0.14)
+90 s
+# c0_b200_1
+burn 200 autumn: 70 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.01 (+-0.02) | +0.01 (+-0.03) | -0.05 (+-0.15)
+burn 200 spring: 27 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.00 (+-0.02) | -0.01 (+-0.05) | +0.05 (+-0.13)
+102 s
+# c0_b200_2
+burn 200 autumn: 64 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.02) | -0.02 (+-0.04) | -0.01 (+-0.05) | +0.03 (+-0.19)
+burn 200 spring: 21 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.04 (+-0.03) | -0.07 (+-0.06) | -0.06 (+-0.06)
+91 s
+# c0_b400_0
+burn 400 autumn: 68 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.01 (+-0.01) | +0.04 (+-0.04) | +0.10 (+-0.24)
+burn 400 spring: 23 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.02) | +0.06 (+-0.03) | +0.05 (+-0.03) | +0.11 (+-0.11)
+100 s
+# c0_b400_1
+burn 400 autumn: 65 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.00 (+-0.02) | +0.02 (+-0.07) | +0.16 (+-0.19)
+burn 400 spring: 26 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.02) | +0.01 (+-0.04) | -0.02 (+-0.06) | -0.15 (+-0.11)
+101 s
+# c0_b400_2
+burn 400 autumn: 54 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.03) | -0.01 (+-0.06) | +0.07 (+-0.12) | +0.28 (+-0.32)
+burn 400 spring: 25 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.00) | -0.01 (+-0.01) | -0.03 (+-0.03) | -0.17 (+-0.14)
+92 s
+### winter_big
+# w.5_b400_0
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full autumn: 34 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.02) | +0.04 (+-0.02) | +0.07 (+-0.08) | -0.08 (+-0.24)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full spring: 13 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.02) | +0.01 (+-0.02) | +0.06 (+-0.08) | +0.06 (+-0.05)
+82 s
+# w.5_b400_1
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full autumn: 35 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.01 (+-0.02) | +0.02 (+-0.04) | -0.16 (+-0.17)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full spring: 13 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.04 (+-0.05) | -0.03 (+-0.04) | -0.07 (+-0.11) | -0.11 (+-0.17)
+86 s
+# w.5_b800_0
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full autumn: 29 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.02) | -0.01 (+-0.04) | -0.02 (+-0.07) | +0.18 (+-0.36)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full spring: 9 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | +0.09 (+-0.12) | +0.13 (+-0.20) | +0.49 (+-0.50)
+74 s
+# w.5_b800_1
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full autumn: 27 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.02 (+-0.02) | +0.02 (+-0.07) | +0.05 (+-0.26)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full spring: 17 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.01) | -0.04 (+-0.01) | +0.01 (+-0.04) | +0.33 (+-0.28)
+82 s
+# w0_b400_0
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full autumn: 25 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.02 (+-0.03) | -0.03 (+-0.09) | -0.11 (+-0.29)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full spring: 22 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.02) | +0.01 (+-0.02) | +0.04 (+-0.04) | +0.22 (+-0.26)
+115 s
+# w0_b400_1
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full autumn: 27 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.02) | +0.09 (+-0.05) | +0.08 (+-0.07) | +0.06 (+-0.23)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full spring: 10 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.01 (+-0.03) | +0.07 (+-0.04) | +0.23 (+-0.17)
+111 s
+# w0_b800_0
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full autumn: 21 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.00 (+-0.04) | +0.07 (+-0.17) | +0.44 (+-0.68)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full spring: 13 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.03) | +0.03 (+-0.02) | +0.15 (+-0.15) | +0.54 (+-0.75)
+108 s
+# w0_b800_1
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full autumn: 23 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.02) | +0.11 (+-0.06) | +0.16 (+-0.16) | +0.33 (+-0.68)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full spring: 5 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.01 (+-0.02) | -0.04 (+-0.01) | -0.20 (+-0.23)
+97 s
+# walk_w.5
+6 lands of 6400 steps, a year of 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0}
+cold 0.25, burn 800:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   1.3 of 100 (469)   hunger  19.5 (summer to autumn, autumn, winter, spring: 12 18 26 21)   felt 105   fat 3.02   children 46   alive at the end 55
+    never   starved in a winter   4.1 of 100 (148)   hunger  33.0 (summer to autumn, autumn, winter, spring: 23 26 43 41)   felt 203   fat 1.70   children 0   alive at the end 6
+    autumn  starved in a winter   1.4 of 100 (220)   hunger  21.9 (summer to autumn, autumn, winter, spring: 16 19 28 25)   felt 117   fat 2.65   children 7   alive at the end 18
+    spring  starved in a winter   2.0 of 100 (153)   hunger  26.6 (summer to autumn, autumn, winter, spring: 17 23 39 28)   felt 154   fat 2.28   children 1   alive at the end 9
+cold 0.25, burn 400:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.5 of 100 (408)   hunger  10.4 (summer to autumn, autumn, winter, spring: 7 9 14 11)   felt 44   fat 2.79   children 41   alive at the end 52
+    never   starved in a winter   5.2 of 100 (116)   hunger  21.1 (summer to autumn, autumn, winter, spring: 14 16 30 24)   felt 107   fat 1.17   children 0   alive at the end 5
+    autumn  starved in a winter   2.2 of 100 (230)   hunger  13.5 (summer to autumn, autumn, winter, spring: 11 11 16 17)   felt 66   fat 2.25   children 12   alive at the end 17
+    spring  starved in a winter   3.7 of 100 (136)   hunger  17.0 (summer to autumn, autumn, winter, spring: 12 13 25 18)   felt 84   fat 1.55   children 0   alive at the end 6
+105 s
+# walk_w0
+6 lands of 6400 steps, a year of 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0}
+cold 0.25, burn 800:  the rule (np.False_, np.False_, np.False_)
+    always  starved in a winter   3.2 of 100 (1060)   hunger  29.3 (summer to autumn, autumn, winter, spring: 21 27 38 31)   felt 186   fat 2.75   children 177   alive at the end 130
+    never   starved in a winter   6.3 of 100 (111)   hunger  34.4 (summer to autumn, autumn, winter, spring: 27 30 45 36)   felt 219   fat 2.15   children 0   alive at the end 3
+    autumn  starved in a winter   5.0 of 100 (497)   hunger  30.7 (summer to autumn, autumn, winter, spring: 22 28 39 33)   felt 194   fat 2.61   children 61   alive at the end 38
+    spring  starved in a winter   3.9 of 100 (206)   hunger  29.5 (summer to autumn, autumn, winter, spring: 19 27 41 31)   felt 182   fat 2.54   children 10   alive at the end 11
+cold 0.25, burn 400:  the rule (np.True_, np.True_, np.False_)
+    always  starved in a winter   3.4 of 100 (1351)   hunger  15.4 (summer to autumn, autumn, winter, spring: 11 15 20 16)   felt 80   fat 2.72   children 227   alive at the end 163
+    never   starved in a winter  16.7 of 100 (54)   hunger  27.7 (summer to autumn, autumn, winter, spring: 18 24 40 30)   felt 169   fat 1.35   children 0   alive at the end 0
+    autumn  starved in a winter   6.7 of 100 (300)   hunger  18.9 (summer to autumn, autumn, winter, spring: 16 17 23 20)   felt 106   fat 2.30   children 30   alive at the end 8
+    spring  starved in a winter   8.7 of 100 (115)   hunger  18.8 (summer to autumn, autumn, winter, spring: 13 16 26 19)   felt 102   fat 2.04   children 2   alive at the end 3
+148 s
+### winter_leave
+# small_habit
+burn 800 {} full habit autumn: 76 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.03 (+-0.01) | -0.00 (+-0.04) | +0.28 (+-0.18)
+burn 800 {} full habit spring: 42 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.01) | -0.02 (+-0.02) | -0.06 (+-0.06) | -0.12 (+-0.24)
+133 s
+# small_leave
+burn 800 {} full leave autumn: 76 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.01) | -0.03 (+-0.02) | -0.02 (+-0.03) | +0.20 (+-0.18)
+burn 800 {} full leave spring: 42 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.01) | -0.01 (+-0.02) | -0.04 (+-0.05) | -0.05 (+-0.16)
+133 s
+# w.5_b400_habit
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full habit autumn: 41 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.03 (+-0.03) | +0.01 (+-0.11) | +0.35 (+-0.29)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full habit spring: 23 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.07 (+-0.03) | -0.07 (+-0.05) | -0.04 (+-0.11) | +0.32 (+-0.14)
+93 s
+# w.5_b400_leave
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 41 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | +0.01 (+-0.02) | +0.09 (+-0.09) | +0.37 (+-0.26)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 23 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.07 (+-0.03) | -0.05 (+-0.05) | -0.02 (+-0.11) | +0.32 (+-0.15)
+94 s
+# w.5_b800_habit
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full habit autumn: 35 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.02 (+-0.04) | +0.03 (+-0.10) | -0.18 (+-0.32)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full habit spring: 11 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.02) | -0.03 (+-0.03) | +0.04 (+-0.05) | +0.26 (+-0.17)
+86 s
+# w.5_b800_leave
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 35 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.02 (+-0.04) | +0.08 (+-0.10) | +0.10 (+-0.34)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 11 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.02) | -0.03 (+-0.03) | +0.03 (+-0.05) | +0.15 (+-0.19)
+86 s
+# w0_b400_habit
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full habit autumn: 48 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.05 (+-0.03) | +0.02 (+-0.09) | +0.40 (+-0.30)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full habit spring: 17 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.03) | -0.02 (+-0.07) | +0.06 (+-0.13) | -0.17 (+-0.18)
+142 s
+# w0_b400_leave
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 48 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.03 (+-0.03) | +0.02 (+-0.09) | +0.28 (+-0.32)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 17 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.03) | -0.05 (+-0.07) | -0.01 (+-0.14) | -0.23 (+-0.19)
+142 s
+# w0_b800_habit
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full habit autumn: 40 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.01) | -0.02 (+-0.04) | +0.04 (+-0.11) | +0.44 (+-0.47)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full habit spring: 11 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.04) | -0.02 (+-0.10) | -0.05 (+-0.17) | -0.37 (+-0.41)
+131 s
+# w0_b800_leave
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 40 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | -0.02 (+-0.03) | +0.02 (+-0.10) | +0.24 (+-0.45)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 11 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.04) | -0.04 (+-0.10) | -0.11 (+-0.17) | -0.39 (+-0.41)
+131 s
+### winter_fall
+# big100all_b400_400
+burn 400 {'wind': 0.01, 'ripen': 300.0, 'meal': 0.7, 'waste': 0.0} full leave autumn: 56 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.01 (+-0.02) | -0.00 (+-0.05) | +0.01 (+-0.15)
+burn 400 {'wind': 0.01, 'ripen': 300.0, 'meal': 0.7, 'waste': 0.0} full leave spring: 44 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | +0.01 (+-0.02) | +0.02 (+-0.04) | +0.10 (+-0.13)
+426 s
+# big100all_b800_400
+burn 800 {'wind': 0.01, 'ripen': 300.0, 'meal': 0.7, 'waste': 0.0} full leave autumn: 52 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.06 (+-0.03) | +0.10 (+-0.09) | +0.32 (+-0.33)
+burn 800 {'wind': 0.01, 'ripen': 300.0, 'meal': 0.7, 'waste': 0.0} full leave spring: 31 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.05 (+-0.03) | +0.00 (+-0.06) | -0.01 (+-0.26)
+392 s
+# big100_b400_400
+burn 400 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave autumn: 58 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.02 (+-0.03) | -0.02 (+-0.04) | -0.03 (+-0.10)
+burn 400 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave spring: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.01 (+-0.01) | +0.00 (+-0.02) | +0.03 (+-0.09)
+388 s
+# big100_b400_420
+burn 400 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave autumn: 59 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.01 (+-0.04) | +0.03 (+-0.05) | +0.14 (+-0.14)
+burn 400 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave spring: 59 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.02 (+-0.02) | +0.01 (+-0.05) | -0.08 (+-0.14)
+373 s
+# big100_b800_400
+burn 800 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.05 (+-0.02) | +0.08 (+-0.05) | +0.39 (+-0.17)
+burn 800 {'wind': 0.01, 'ripen': 200.0, 'meal': 0.7} full leave spring: 57 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.02) | +0.04 (+-0.02) | -0.02 (+-0.06) | -0.16 (+-0.20)
+390 s
+# small100_b400_400
+burn 400 {'wind': 0.01, 'ripen': 200.0} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.02 (+-0.01) | -0.01 (+-0.02) | -0.10 (+-0.14)
+burn 400 {'wind': 0.01, 'ripen': 200.0} full leave spring: 57 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.02 (+-0.02) | -0.02 (+-0.02) | -0.01 (+-0.02) | +0.06 (+-0.05)
+192 s
+# small100_b400_420
+burn 400 {'wind': 0.01, 'ripen': 200.0} full leave autumn: 58 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.02 (+-0.01) | -0.02 (+-0.02) | +0.06 (+-0.07)
+burn 400 {'wind': 0.01, 'ripen': 200.0} full leave spring: 55 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | +0.01 (+-0.01) | +0.02 (+-0.02) | -0.08 (+-0.10)
+177 s
+# small100_b800_400
+burn 800 {'wind': 0.01, 'ripen': 200.0} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.02 (+-0.02) | -0.02 (+-0.04) | +0.01 (+-0.19)
+burn 800 {'wind': 0.01, 'ripen': 200.0} full leave spring: 53 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.00) | +0.00 (+-0.01) | -0.01 (+-0.02) | -0.02 (+-0.07)
+196 s
+# small50_b400_400
+burn 400 {'wind': 0.02, 'ripen': 100.0} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.00 (+-0.00) | +0.01 (+-0.01) | +0.02 (+-0.02) | +0.07 (+-0.05)
+burn 400 {'wind': 0.02, 'ripen': 100.0} full leave spring: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.01 (+-0.01) | +0.02 (+-0.02) | +0.06 (+-0.04)
+277 s
+# small50_b400_420
+burn 400 {'wind': 0.02, 'ripen': 100.0} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | -0.03 (+-0.01) | -0.01 (+-0.02) | +0.12 (+-0.12)
+burn 400 {'wind': 0.02, 'ripen': 100.0} full leave spring: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.01 (+-0.01) | +0.01 (+-0.01) | +0.02 (+-0.02) | +0.00 (+-0.02)
+262 s
+# small50_b800_400
+burn 800 {'wind': 0.02, 'ripen': 100.0} full leave autumn: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: -0.00 (+-0.01) | -0.01 (+-0.02) | -0.00 (+-0.02) | +0.08 (+-0.07)
+burn 800 {'wind': 0.02, 'ripen': 100.0} full leave spring: 60 moments. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.01 (+-0.01) | +0.02 (+-0.02) | -0.01 (+-0.09)
+295 s
+### winter_thin
+# a_small_800_500
+burn 800 {} full leave autumn: 120 moments, his fat 1.7. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | -0.00 (+-0.01) | -0.04 (+-0.03) | -0.21 (+-0.11)
+burn 800 {} full leave spring: 108 moments, his fat 1.8. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.01) | +0.00 (+-0.01) | -0.02 (+-0.03) | -0.03 (+-0.12)
+236 s
+# a_small_800_520
+burn 800 {} full leave autumn: 119 moments, his fat 1.8. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.05 (+-0.01) | +0.02 (+-0.01) | -0.03 (+-0.04) | -0.12 (+-0.16)
+burn 800 {} full leave spring: 114 moments, his fat 1.8. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.00 (+-0.02) | +0.04 (+-0.03) | +0.07 (+-0.06)
+233 s
+# b_big_800_500
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 110 moments, his fat 2.6. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.01) | +0.02 (+-0.01) | +0.03 (+-0.03) | +0.20 (+-0.17)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 62 moments, his fat 2.7. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | -0.02 (+-0.03) | -0.05 (+-0.05) | +0.09 (+-0.16)
+190 s
+# b_big_800_520
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 114 moments, his fat 2.6. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.01) | +0.00 (+-0.01) | -0.04 (+-0.03) | -0.16 (+-0.13)
+burn 800 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 61 moments, his fat 2.6. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.01) | +0.06 (+-0.02) | +0.05 (+-0.04) | +0.02 (+-0.15)
+193 s
+# c_big_400_500
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 110 moments, his fat 1.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.01) | +0.04 (+-0.02) | +0.06 (+-0.04) | +0.24 (+-0.12)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 57 moments, his fat 1.3. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.01) | -0.00 (+-0.02) | -0.09 (+-0.04) | -0.21 (+-0.17)
+180 s
+# c_big_400_520
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave autumn: 116 moments, his fat 1.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.03 (+-0.01) | +0.02 (+-0.01) | +0.00 (+-0.02) | -0.11 (+-0.13)
+burn 400 {'meal': 0.7, 'waste': 0.5, 'ripen': 800.0} full leave spring: 76 moments, his fat 1.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.04 (+-0.01) | +0.03 (+-0.02) | +0.03 (+-0.02) | +0.09 (+-0.07)
+204 s
+# d_bigall_800_500
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 120 moments, his fat 3.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.02 (+-0.01) | +0.01 (+-0.01) | -0.00 (+-0.04)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 93 moments, his fat 3.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.00) | +0.05 (+-0.03) | +0.07 (+-0.04) | +0.14 (+-0.08)
+223 s
+# d_bigall_800_520
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 120 moments, his fat 3.5. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.01) | +0.02 (+-0.01) | +0.02 (+-0.01) | +0.03 (+-0.03)
+burn 800 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 118 moments, his fat 3.4. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.03 (+-0.01) | +0.03 (+-0.01) | +0.01 (+-0.01)
+236 s
+# e_bigall_400_500
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 120 moments, his fat 1.8. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.01 (+-0.00) | +0.02 (+-0.00) | +0.02 (+-0.01) | -0.05 (+-0.04)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 108 moments, his fat 1.7. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.00) | +0.02 (+-0.01) | +0.02 (+-0.01) | +0.01 (+-0.03)
+230 s
+# e_bigall_400_520
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave autumn: 120 moments, his fat 1.7. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.00) | +0.02 (+-0.00) | +0.02 (+-0.00) | +0.00 (+-0.01)
+burn 400 {'meal': 0.7, 'waste': 0.0, 'ripen': 800.0} full leave spring: 114 moments, his fat 1.7. Taking it minus leaving it, counting .9 | .97 | .99 | .999 a step: +0.02 (+-0.01) | +0.01 (+-0.01) | +0.02 (+-0.01) | +0.03 (+-0.04)
+232 s
+### winter_walk
+8 lands of 6400 steps, a year of 800
+cold 0.25, burn 800:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.4 of 100 (805)   hunger  12.9 (summer to autumn, autumn, winter, spring: 8 10 19 14)   felt 61   fat 3.25   children 96   alive at the end 113
+    never   starved in a winter   4.0 of 100 (175)   hunger  25.5 (summer to autumn, autumn, winter, spring: 15 20 36 31)   felt 146   fat 1.39   children 0   alive at the end 9
+    autumn  starved in a winter   0.6 of 100 (312)   hunger  14.9 (summer to autumn, autumn, winter, spring: 10 12 20 18)   felt 68   fat 2.82   children 7   alive at the end 27
+    spring  starved in a winter   0.8 of 100 (240)   hunger  21.2 (summer to autumn, autumn, winter, spring: 14 17 28 25)   felt 107   fat 1.92   children 0   alive at the end 17
+cold 0.25, burn 400:  the rule (np.True_, np.True_, np.True_)
+    always  starved in a winter   0.1 of 100 (695)   hunger   7.6 (summer to autumn, autumn, winter, spring: 5 7 10 8)   felt 29   fat 2.97   children 87   alive at the end 105
+    never   starved in a winter  11.6 of 100 (86)   hunger  23.6 (summer to autumn, autumn, winter, spring: 15 18 33 32)   felt 134   fat 0.92   children 0   alive at the end 2
+    autumn  starved in a winter   0.6 of 100 (351)   hunger   9.5 (summer to autumn, autumn, winter, spring: 6 7 12 12)   felt 38   fat 2.32   children 13   alive at the end 33
+    spring  starved in a winter   3.7 of 100 (163)   hunger  19.3 (summer to autumn, autumn, winter, spring: 14 14 25 25)   felt 100   fat 1.18   children 0   alive at the end 7
+cold 0.25, burn 200:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.7 of 100 (766)   hunger   5.8 (summer to autumn, autumn, winter, spring: 4 5 8 5)   felt 18   fat 2.91   children 101   alive at the end 117
+    never   starved in a winter   8.4 of 100 (107)   hunger  15.6 (summer to autumn, autumn, winter, spring: 11 12 21 19)   felt 69   fat 0.63   children 0   alive at the end 4
+    autumn  starved in a winter   0.7 of 100 (294)   hunger   7.2 (summer to autumn, autumn, winter, spring: 4 6 9 8)   felt 27   fat 2.20   children 8   alive at the end 23
+    spring  starved in a winter   9.1 of 100 (121)   hunger  15.9 (summer to autumn, autumn, winter, spring: 10 11 24 20)   felt 79   fat 0.86   children 0   alive at the end 2
+cold 0.1, burn 800:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.6 of 100 (471)   hunger  16.1 (summer to autumn, autumn, winter, spring: 11 12 22 18)   felt 79   fat 3.01   children 49   alive at the end 65
+    never   starved in a winter   4.4 of 100 (182)   hunger  27.5 (summer to autumn, autumn, winter, spring: 18 19 40 33)   felt 158   fat 1.32   children 0   alive at the end 10
+    autumn  starved in a winter   0.3 of 100 (348)   hunger  17.0 (summer to autumn, autumn, winter, spring: 9 12 25 21)   felt 82   fat 2.74   children 15   alive at the end 35
+    spring  starved in a winter   1.1 of 100 (180)   hunger  26.2 (summer to autumn, autumn, winter, spring: 18 18 40 29)   felt 150   fat 1.75   children 0   alive at the end 11
+cold 0.1, burn 400:  the rule (np.True_, np.True_, np.True_)
+    always  starved in a winter   0.5 of 100 (562)   hunger   7.8 (summer to autumn, autumn, winter, spring: 5 6 11 9)   felt 31   fat 2.85   children 63   alive at the end 78
+    never   starved in a winter  12.7 of 100 (102)   hunger  21.8 (summer to autumn, autumn, winter, spring: 13 17 32 27)   felt 117   fat 0.91   children 0   alive at the end 4
+    autumn  starved in a winter   0.8 of 100 (256)   hunger  11.0 (summer to autumn, autumn, winter, spring: 7 8 16 12)   felt 51   fat 2.25   children 9   alive at the end 22
+    spring  starved in a winter   3.8 of 100 (131)   hunger  19.1 (summer to autumn, autumn, winter, spring: 13 14 29 22)   felt 101   fat 1.24   children 0   alive at the end 7
+cold 0.1, burn 200:  the rule (np.True_, np.True_, np.True_)
+    always  starved in a winter   0.5 of 100 (573)   hunger   5.8 (summer to autumn, autumn, winter, spring: 5 5 8 5)   felt 19   fat 2.89   children 70   alive at the end 86
+    never   starved in a winter  14.0 of 100 (100)   hunger  17.4 (summer to autumn, autumn, winter, spring: 13 13 24 21)   felt 82   fat 0.64   children 0   alive at the end 0
+    autumn  starved in a winter   3.2 of 100 (220)   hunger  11.7 (summer to autumn, autumn, winter, spring: 8 10 15 14)   felt 53   fat 1.84   children 6   alive at the end 17
+    spring  starved in a winter  10.2 of 100 (88)   hunger  16.5 (summer to autumn, autumn, winter, spring: 11 12 23 21)   felt 81   fat 0.90   children 0   alive at the end 1
+cold 0, burn 800:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.8 of 100 (390)   hunger  16.2 (summer to autumn, autumn, winter, spring: 10 11 24 18)   felt 82   fat 3.04   children 35   alive at the end 50
+    never   starved in a winter   3.6 of 100 (169)   hunger  27.7 (summer to autumn, autumn, winter, spring: 14 21 44 33)   felt 165   fat 1.37   children 0   alive at the end 8
+    autumn  starved in a winter   1.2 of 100 (245)   hunger  19.1 (summer to autumn, autumn, winter, spring: 12 14 27 22)   felt 99   fat 2.54   children 10   alive at the end 23
+    spring  starved in a winter   4.2 of 100 (192)   hunger  27.1 (summer to autumn, autumn, winter, spring: 17 18 42 32)   felt 156   fat 1.58   children 0   alive at the end 10
+cold 0, burn 400:  the rule (np.False_, np.True_, np.True_)
+    always  starved in a winter   0.5 of 100 (438)   hunger   7.5 (summer to autumn, autumn, winter, spring: 6 6 10 8)   felt 27   fat 2.85   children 42   alive at the end 61
+    never   starved in a winter   7.3 of 100 (110)   hunger  22.2 (summer to autumn, autumn, winter, spring: 13 15 33 30)   felt 119   fat 0.88   children 0   alive at the end 3
+    autumn  starved in a winter   0.9 of 100 (220)   hunger  11.3 (summer to autumn, autumn, winter, spring: 7 9 16 14)   felt 49   fat 2.11   children 2   alive at the end 16
+    spring  starved in a winter  14.9 of 100 (114)   hunger  22.5 (summer to autumn, autumn, winter, spring: 17 18 30 27)   felt 126   fat 1.12   children 0   alive at the end 4
+cold 0, burn 200:  the rule (np.True_, np.True_, np.True_)
+    always  starved in a winter   1.4 of 100 (425)   hunger   6.8 (summer to autumn, autumn, winter, spring: 5 5 9 8)   felt 26   fat 2.65   children 50   alive at the end 62
+    never   starved in a winter  19.7 of 100 (71)   hunger  17.7 (summer to autumn, autumn, winter, spring: 12 13 26 22)   felt 87   fat 0.74   children 0   alive at the end 1
+    autumn  starved in a winter   3.3 of 100 (210)   hunger   9.7 (summer to autumn, autumn, winter, spring: 8 8 13 10)   felt 39   fat 1.79   children 4   alive at the end 14
+    spring  starved in a winter  17.1 of 100 (82)   hunger  14.4 (summer to autumn, autumn, winter, spring: 9 12 23 16)   felt 73   fat 1.04   children 0   alive at the end 1
+62 s
+
