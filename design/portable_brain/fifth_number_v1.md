@@ -87,6 +87,8 @@ Part 1: 16 lands, two arms, 160,000 steps. Part 2: 48 lands, four neighbourhoods
 **3. "They climbed it": yes.** A late newborn among late ones has 46.4 (+46.0 [+36.5, +55.7] against the ordinary one there).
 **4. Told in any case:** late among late do better than ordinary among ordinary in all three: children +30.9 [+21.9, +40.1], steps lived +463 [+230, +713], meals +5.5 [+3.6, +7.4]. So they do not only run to stay in the same place: the same land also carries more of them (bodies alive at the end of part 1: 37.7 against 28.4 in the sham).
 
+**Counted blind (30 Dec, 07:29):** a fresh helper who saw neither plan nor scripts counted the raw files with its own code (`trust_blind.py`, `trust_blind_out.txt`): the same numbers (+1.430, 15 of 15; children 15.45, 0.35, 46.35, 164.76), all three differences clear; no missing land, no impossible value. It added one thing: lives were cut at 8,000 steps, and some were still alive then (of 576: 20 ordinary among ordinary, 1 ordinary among late, 32 late among late, 77 late among ordinary), so the late ones' numbers are, if anything, too low.
+
 **What we may say:** "Given a way to inherit it, the land chose Bobs who trust what they learn from their moves, and that made life harder for the ones who do not." It is competition for food. Not: that the Bobs invented it, growth without end, a better mind. We wrote the part and opened the door.
 
 **What it does not show**

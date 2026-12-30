@@ -1,0 +1,18 @@
+PART1
+trust live 15 dead(land,end) [(1100, 20016)]
+ trust mean 1.4302 above0 15; nothing mean -0.0911 above0 5
+ null 0.5/99.5 pct -0.3416 0.3147; sd 0.1277; share>=obs 0.0000
+ per land trust {1101: 1.162, 1102: 1.313, 1103: 1.738, 1104: 1.194, 1105: 1.429, 1106: 1.595, 1107: 1.958, 1108: 1.891, 1109: 1.296, 1110: 1.346, 1111: 1.13, 1112: 1.037, 1113: 1.412, 1114: 1.556, 1115: 1.394}
+sham live 15 dead(land,end) [(1105, 16849)]
+ trust mean 0.0076 above0 7; nothing mean 0.0910 above0 6
+ null 0.5/99.5 pct -0.2948 0.3108; sd 0.1155; share>=obs 0.4698
+ per land trust {1100: 0.262, 1101: 0.171, 1102: -0.353, 1103: -0.087, 1104: -0.561, 1106: -0.37, 1107: -0.018, 1108: -0.213, 1109: 0.259, 1110: 0.377, 1111: 0.149, 1112: -0.199, 1113: -0.089, 1114: 0.215, 1115: 0.57}
+PART2
+ordinary_among_ordinary children/100 15.45 lived 2149.8 meals 20.330 lands died 0 asked alive at end 20 asked gen/born {(0, 0): 576}
+ordinary_among_late children/100 0.35 lived 1198.8 meals 11.087 lands died 0 asked alive at end 1 asked gen/born {(0, 0): 576}
+late_among_ordinary children/100 164.76 lived 4266.4 meals 40.852 lands died 0 asked alive at end 77 asked gen/born {(0, 0): 576}
+late_among_late children/100 46.35 lived 2613.0 meals 25.792 lands died 0 asked alive at end 32 asked gen/born {(0, 0): 576}
+ordinary_among_late - ordinary_among_ordinary -15.104 [-19.792, -10.590] | -951.009 [-1142.050, -762.837] | -9.243 [-11.069, -7.434]
+late_among_late - ordinary_among_late 46.007 [36.458, 55.729] | 1414.158 [1172.810, 1661.063] | 14.705 [12.405, 17.050]
+late_among_late - ordinary_among_ordinary 30.903 [21.875, 40.104] | 463.149 [230.926, 707.390] | 5.462 [3.589, 7.401]
+ODD {}
