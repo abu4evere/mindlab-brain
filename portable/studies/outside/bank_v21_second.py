@@ -136,7 +136,7 @@ def check_insects(out_dir, v18_dir, csv_path):
                 m1, a1, b1 = ci99(D[:, m].mean(1), 0)
                 blk = at // BLOCK
                 blocks = np.array([D[:, m & (blk == c)].mean() for c in np.unique(blk[m]) if (m & (blk == c)).sum() >= 200])
-                _, a2, b2 = ci99(blocks, 1)
+                _, a2, b2 = ci99(blocks, 0)
                 st = "CLEAR" if a1 > 0 and a2 > 0 else "WORSE" if b1 < 0 and b2 < 0 else "open"
                 out.append(f"{k} {m1:+.2f} nets[{a1:+.2f},{b1:+.2f}] str[{a2:+.2f},{b2:+.2f}] {st}")
                 if name == "all" and k == "whole" and rv in ("plain", "long"):
