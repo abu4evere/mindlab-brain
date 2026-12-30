@@ -19,6 +19,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 W, A = V.W, V.W.A
 FAR, HOLD, ROUNDS, OUT = .9, 1e-3, 6, V.OUT.parent / "own_eyes"
 SIX = tuple(f"{see} {who}" for see in ("raw", "eyes", "both") for who in ("alone", "with"))
+MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed")
 ARMS, BOBS, LANDS = ("own", "random", *SIX), range(990_000, 990_024), range(77, 82)
 MARGIN = 0                                                                  # see the plan: the rule needs none
 
@@ -46,7 +47,14 @@ def worths(X, a, g, nxt, live, k):
 
 
 class Exact(W.Everywhere):
-    what, dice, z = "eyes", None, None
+    what, dice, z, again = "eyes", None, None, False
+
+    def attach(self, body):
+        """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 05:00, after the grid)."""
+        was, i = self.at, super().attach(body)
+        if self.again and i != was and self.n:
+            self.lay()
+        return i
 
     def lay(self):
         ag, lo = self.ag, max(0, self.n - A.ROOM)
@@ -88,7 +96,8 @@ class Exact(W.Everywhere):
 def copy_(arm, ag, seed):
     see, who, *more = arm.split()
     p = Exact(ag, who, "usual", 0.0)
-    p.what, p.dice = see, np.random.default_rng([seed, 75]) if more else None
+    p.what, p.dice, p.again = see, np.random.default_rng([seed, 75]) if "mixed" in more else None, "again" in more
+    ag.attach = p.attach
     return ag
 
 
@@ -141,7 +150,7 @@ def job(arm, i):
 
 
 def show():
-    R = {(a, i): json.loads(file(a, i).read_text()) for a in ARMS + ("eyes alone mixed",) for i in (*BOBS, *LANDS) if file(a, i).exists()}
+    R = {(a, i): json.loads(file(a, i).read_text()) for a in ARMS + MORE for i in (*BOBS, *LANDS) if file(a, i).exists()}
     full = [a for a in ARMS if all((a, i) in R for i in BOBS)]
     S = [i for i in BOBS if all((a, i) in R for a in ARMS if (a, BOBS[0]) in R)]
     lands = [s for s in LANDS if all((a, s) in R for a in ("own", *SIX))]
@@ -154,7 +163,7 @@ def show():
     alive = lambda a: np.array([np.mean([x[1] >= 2_016 for x in R[a, s]["lived"]]) * 100 for s in lands])
     print(f"{'':18s}" + "".join(f"{x:>16s}" for x in (*f, "land: score", "land: good fruit", "land: alive %")) + "   gain over own in Snake, Buttons, land, in sizes of own's spread; the least")
     base = None
-    for a in ("own", "random", *SIX, "eyes alone mixed"):
+    for a in ARMS + MORE:
         if not all((a, i) in R for i in S):
             continue
         x = [g(a) for g in f.values()]
@@ -199,7 +208,7 @@ if __name__ == "__main__":
             print(q, V.apples(r["exam"]), np.mean(r["buttons"]).round(1), f"{time.time() - t:.0f} s", flush=True)
     elif a[0] == "run":
         arms = a[2].split(",") if len(a) > 2 else ARMS
-        jobs, t = [(w, i) for i in (*LANDS, *BOBS) for w in arms if not file(w, i).exists() and not (w == "random" and i < 1_000)], time.time()
+        jobs, t = [(w, i) for i in (*LANDS, *BOBS) for w in arms if not (w.endswith("again") and i < 1_000) and not file(w, i).exists() and not (w == "random" and i < 1_000)], time.time()
         with ProcessPoolExecutor(int(a[1]), max_tasks_per_child=6) as ex:
             for n, q in enumerate(as_completed([ex.submit(job, *j) for j in jobs]), 1):
                 w, k, s = q.result()

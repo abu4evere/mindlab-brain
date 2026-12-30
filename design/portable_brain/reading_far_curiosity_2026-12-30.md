@@ -1,0 +1,15 @@
+# Reading: curiosity that looks ahead (30 December 2026, night; by a research helper, labels say how much was read)
+**Question:** today his curiosity only pulls at the move of this very moment. Could he go somewhere IN ORDER to learn? The exact learner (`own_eyes_v1.md`) could give his curiosity a worth in the long run, the way it does for relief.
+**Answer in one line:** worth trying, done before in 2011, and the main danger is stale curiosity: by the time he arrives, there is nothing left to learn.
+
+**Closest to us**
+- Luciw, Graziano, Ring, Schmidhuber 2011 ([abstract](https://cs.utexas.edu/~ring/Abstract-Luciw,Graziano,Ring;%20Artificial%20Curiosity%20with%20Planning%20for%20Autonomous%20Visual%20and%20Perceptual%20Development.html)) [abstract]: least-squares policy iteration plus a model of what moves do, on a learning-progress reward, because step-by-step learners are too slow for a reward that keeps changing. **So the idea is not ours.**
+- Lopes and others 2012 ([paper](https://proceedings.nips.cc/paper_files/paper/2012/file/a0a080f42e6f13b3a2df133f073095dd-Paper.pdf)) [full text]: planned towards learning progress, estimated anew after each experience; a little slower than counting visits when its assumptions held, but it recovered when the world changed. 25 states only.
+- DEEP ([2101.09458](https://ar5iv.labs.arxiv.org/html/2101.09458)) [full text]: keep no old bonus; work every bonus out anew at each update.
+
+**For:** planning beat reacting in MAX ([1810.12162](https://ar5iv.labs.arxiv.org/html/1810.12162)) and Plan2Explore ([2005.05960](https://ar5iv.labs.arxiv.org/html/2005.05960), 564 against 489 reactive and 342 random) [full text]; passing progress back to what comes before it helped in M-GRAIL ([1905.02690](https://ar5iv.labs.arxiv.org/html/1905.02690)) [full text].
+**Against:** if plans are made anew more slowly than he learns, it is no better than random (Ngo and others 2013, [PMC3840616](https://pmc.ncbi.nlm.nih.gov/articles/PMC3840616/)) [full text]; progress signals are fragile (Linke and others, [1906.07865](https://ar5iv.labs.arxiv.org/html/1906.07865)) [full text]; two value heads alone gave nothing (RND, [1810.12894](https://ar5iv.labs.arxiv.org/html/1810.12894)) [full text].
+**Animals:** that mice explore without need is well supported (44 % of the time against 47 % of thirsty ones, [PMC8294850](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294850)) [full text], but simple turning rules explain most of it. "Full animals explore more" is NOT supported; old studies disagree. That an animal travels only in order to learn, with foresight, is not proven.
+
+**The control it asks for:** the same moments, the same number of moves, but random moves held on to for as long as his own stretches last; judged by how well he foretells fixed moments he never lived, never by the curiosity he collected. And one kind whose curiosity looks no step ahead, as today.
+**Not found:** any test of learning progress with an exact learner against such equal wandering.

@@ -32,3 +32,21 @@ What the lines see (**raw**, **eyes**, **both**) x who decides (the lines **alon
 **My guesses, before:** "eyes alone" is taken 45 %, "both alone" 40 %, any "with" 15 %. The taken one's smallest gain is above zero: 70 %. Imagination on top helps in Snake (every "with" above its "alone") 70 % and hurts in Button World 90 %.
 
 **What it would not say:** that Bob chooses goals of his own (the council, 3 of 3: "a better eater"), that his imagination is useless, or anything about new Bobs.
+
+---
+# THE GRID (30 December, 04:57; practice Bobs and check lands, not a result; `portable/studies/picture/own_eyes_out.txt`)
+| 24 practice Bobs, 5 check lands | Snake, apples a life | Snake again, after Button World | Button World, hunger (less is better) | land: good fruit first minus bad first, of 100 | smallest gain over Bob himself (sizes of the spread between ordinary Bobs) |
+|---|---|---|---|---|---|
+| Bob himself | 6.0 | 3.4 | 11.3 | 26.8 | |
+| dice | 0.3 | 0.4 | 4.0 | | |
+| raw alone | 2.3 | 2.3 | 3.8 | 69.3 | -0.77 |
+| raw with imagination | 9.2 | 8.9 | 9.8 | 57.3 | +0.49 |
+| eyes alone | 7.1 | 1.6 | 4.4 | 40.2 | +0.22 |
+| eyes with imagination | 11.9 | 3.7 | 10.2 | 34.4 | +0.36 |
+| **both alone** | **10.0** | **1.1** | **4.5** | **62.5** | **+0.83** |
+| both with imagination | 16.5 | 6.3 | 10.3 | 52.6 | +0.32 |
+
+- **By the rule written before, "both alone" is taken:** the lines see his senses and his own inner state side by side, and they decide without his imagination.
+- **His imagination:** laid on top it helps in Snake with every kind of lines (+4.8, +6.8, +6.6 apples) and hurts in Button World with every kind (hunger +5.9, +5.7, +5.8). The best Snake player of all has it (16.5 against 6.0).
+- **A hole the rule did not ask for:** what he learned with his own eyes is nearly gone when he comes back to Snake after Button World (10.0, then 1.1). Raw lines keep it to the last digit (2.3, 2.3). So his moments of Snake are still there; it is his eyes that have changed in between, and the old lines no longer fit them. Tried next (practice): back in a body he had, he goes through his own old moments once more with the eyes he has now.
+- **Guesses:** "both alone" 40 % (I put "eyes alone" first, 45 %); smallest gain above zero 70 %: came; imagination helps in Snake 70 %: came; hurts in Button World 90 %: came.
