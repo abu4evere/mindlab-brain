@@ -54,12 +54,13 @@ def insects_file(stream_name, way, seed):
     return INSECTS_OUT / stream_name / way / f"{seed}.npz"
 
 
-def ensure_seen(seeds, offset):
+def ensure_seen(seeds, offset=None, fixed=None):
     calm.HOME.mkdir(parents=True, exist_ok=True)
     for s in seeds:
         target = calm.HOME / f"seen_{s}.npz"
         if not target.exists():
-            src = calm.HOME / f"seen_{s - offset}.npz"
+            src_seed = fixed if fixed is not None else (s - offset)
+            src = calm.HOME / f"seen_{src_seed}.npz"
             try:
                 target.symlink_to(src)
             except FileExistsError:
@@ -122,8 +123,10 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
     is_res1k = way in ("res1k", "allres1k")
     is_exp1k = way == "catch1k"
     room = 1_000 if (is_res1k or is_exp1k) else 10 ** 9
-    cap = min(S * NEW, room + NEW)
+    res_room = room - DAY if is_res1k else room
+    cap = res_room if is_res1k else min(S * NEW, room + NEW)
     mx, my, md = np.zeros((cap, X.shape[1]), X.dtype), np.zeros(cap, int), np.zeros(cap, int)
+    ox, oy = (np.zeros((DAY + NEW, X.shape[1]), X.dtype), np.zeros(DAY + NEW, int)) if is_res1k else (None, None)
     lx, ly = np.zeros((LAST, X.shape[1]), X.dtype), np.zeros(LAST, int)
 
     is_recent = way.startswith("recent")
@@ -135,29 +138,52 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
     use_cut = clean_mode in ("cut", "soft")
     use_soft = clean_mode == "soft"
 
-    n, seen, right, near = 0, 0, [], None
+    n, cur_n, closed_seen, seen, right, near = 0, 0, 0, 0, [], None
     fits, before, day_w = np.ones(0, bool), None, np.ones(0, float)
     cur_day, day_count, day_end_seen = 0, 0, [0]
     caught, inner = [], []
     shelf, me, shots, used, reloads = {}, 0, [], [0], 0
     borrowed_set = set(borrowed) if borrowed is not None else set()
 
+    def fetch(idx):
+        if not is_res1k:
+            return mx[idx], my[idx]
+        bx = np.empty((len(idx), X.shape[1]), X.dtype)
+        by = np.empty(len(idx), int)
+        m_fin = idx < n
+        if m_fin.any():
+            bx[m_fin], by[m_fin] = mx[idx[m_fin]], my[idx[m_fin]]
+        if (~m_fin).any():
+            oi = idx[~m_fin] - n
+            bx[~m_fin], by[~m_fin] = ox[oi], oy[oi]
+        return bx, by
+
     def old_moments(m):
-        if way in ("allres1k",):
-            return relive.integers(0, n, m)
+        total = n + cur_n if is_res1k else n
+        if way == "allres1k":
+            return relive.integers(0, total, m)
         if is_recent:
             return relive.integers(n - recent_len, n, m)
         if use_soft:
-            vw = np.append(day_w, np.ones(max(0, cur_day + 1 - len(day_w)), float))
-            pw = vw[md[:n]]
+            if is_res1k:
+                vw = np.append(day_w, np.ones(max(0, cur_day + 1 - len(day_w)), float))
+                pw = np.concatenate([vw[md[:n]], np.ones(cur_n, float)])
+            else:
+                vw = np.append(day_w, np.ones(max(0, cur_day + 1 - len(day_w)), float))
+                pw = vw[md[:n]]
             s = float(pw.sum())
             if s > 0:
-                return relive.choice(n, m, p=pw / s)
-            return relive.integers(max(0, n - 20), n, m)
-        verdict = np.append(fits, np.ones(max(0, (cur_day if is_clean else seen // DAY) + 1 - len(fits)), bool))
-        may = np.flatnonzero(verdict[md[:n]])
+                return relive.choice(total, m, p=pw / s)
+            return relive.integers(max(0, total - 20), total, m)
+        d_cur = cur_day if is_clean else seen // DAY
+        verdict = np.append(fits, np.ones(max(0, d_cur + 1 - len(fits)), bool))
+        if is_res1k:
+            mask = np.concatenate([verdict[md[:n]], np.ones(cur_n, bool)])
+            may = np.flatnonzero(mask)
+        else:
+            may = np.flatnonzero(verdict[md[:n]])
         if len(may) == 0:
-            return relive.integers(max(0, n - 20), n, m)
+            return relive.integers(max(0, total - 20), total, m)
         return relive.choice(may, m)
 
     for t in range(S):
@@ -175,9 +201,9 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
             if near is None or t % 20 == 0:
                 near = usual(net.sees(lx))
             if not is_recent and way != "allres1k" and t % EVERY == 0:
-                D = cur_day if is_clean else seen // DAY
+                D = cur_day if (is_clean or is_res1k) else seen // DAY
                 Q, A = lx[-HEAR:], ly[-HEAR:]
-                here = int(np.searchsorted(md[:n], D))
+                here = n if is_res1k else int(np.searchsorted(md[:n], D))
                 if here > 0:
                     M, day = mx[:here], md[:here]
                     Q_s, M_s = net.sees(Q), net.sees(M)
@@ -227,19 +253,35 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
                         caught.append(t)
                         extra = (way != "swapfair")
                         if use_cut:
-                            cut_at = max(0, n - 20)
-                            in_cur = np.flatnonzero(md[:n] == cur_day)
-                            if len(in_cur) > 0 and in_cur[0] < cut_at:
-                                closed_day = cur_day
-                                md[cut_at:n] = cur_day + 1
-                                day_end_seen[closed_day] = seen - (n - cut_at)
-                                cur_day += 1
-                                day_end_seen.append(seen)
-                                day_count = n - cut_at
-                                fits = np.append(fits, not dropped)
-                                before = np.append(before, not dropped)
-                                if use_soft:
-                                    day_w = np.append(day_w, 0.0 if dropped else 1.0)
+                            if is_res1k:
+                                if cur_n > 20:
+                                    cut_k = cur_n - 20
+                                    n = reservoir_insert(mx, my, md, n, res_room, ox[:cut_k], oy[:cut_k], cur_day, closed_seen, drop)
+                                    closed_seen += cut_k
+                                    ox[:20], oy[:20] = ox[cut_k:cur_n], oy[cut_k:cur_n]
+                                    cur_n = 20
+                                    day_end_seen[cur_day] = seen - 20
+                                    cur_day += 1
+                                    day_end_seen.append(seen)
+                                    day_count = 20
+                                    fits = np.append(fits, not dropped)
+                                    before = np.append(before, not dropped)
+                                    if use_soft:
+                                        day_w = np.append(day_w, 0.0 if dropped else 1.0)
+                            else:
+                                cut_at = max(0, n - 20)
+                                in_cur = np.flatnonzero(md[:n] == cur_day)
+                                if len(in_cur) > 0 and in_cur[0] < cut_at:
+                                    closed_day = cur_day
+                                    md[cut_at:n] = cur_day + 1
+                                    day_end_seen[closed_day] = seen - (n - cut_at)
+                                    cur_day += 1
+                                    day_end_seen.append(seen)
+                                    day_count = n - cut_at
+                                    fits = np.append(fits, not dropped)
+                                    before = np.append(before, not dropped)
+                                    if use_soft:
+                                        day_w = np.append(day_w, 0.0 if dropped else 1.0)
                         if is_swap:
                             cur_score = float((net.says(lx[-HEAR:]) == A).mean())
                             score = {k: float((v.says(lx[-HEAR:]) == A).mean()) for k, v in shelf.items() if k != me}
@@ -256,24 +298,34 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
                         before = np.append(before, fits[len(before):])
 
                     if room < 10 ** 9 and t % DAY == 0:
-                        merge_thin_days(md, n, here, fits, before, day_w if use_soft else None)
+                        merge_thin_days(md, n, n if is_res1k else here, fits, before, day_w if use_soft else None)
 
             if extra or t in borrowed_set:
                 for _ in range(EXTRA):
-                    j = old_moments(OLD)
-                    net.learn(mx[j], my[j], np.full(OLD, 1 / OLD))
-            j = old_moments(OLD)
-            x, a, w = np.vstack([x1, mx[j]]), np.append(y1, my[j]), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
+                    bx, by = fetch(old_moments(OLD))
+                    net.learn(bx, by, np.full(OLD, 1 / OLD))
+            bx, by = fetch(old_moments(OLD))
+            x, a, w = np.vstack([x1, bx]), np.append(y1, by), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
 
         net.learn(x, a, w)
         if is_res1k:
-            n = reservoir_insert(mx, my, md, n, room, x1, y1, cur_day if is_clean else seen // DAY, seen, drop)
+            ox[cur_n:cur_n + NEW], oy[cur_n:cur_n + NEW] = x1, y1
+            cur_n += NEW
         else:
             mx[n:n + NEW], my[n:n + NEW], md[n:n + NEW] = x1, y1, (cur_day if is_clean else seen // DAY)
             n += NEW
         lx, ly = np.vstack([lx[NEW:], x1]), np.append(ly[NEW:], y1)
         seen += NEW
-        if is_clean:
+
+        if is_res1k:
+            day_end_seen[cur_day] = seen
+            if cur_n >= DAY:
+                n = reservoir_insert(mx, my, md, n, res_room, ox[:cur_n], oy[:cur_n], cur_day, closed_seen, drop)
+                closed_seen += cur_n
+                cur_n = 0
+                cur_day += 1
+                day_end_seen.append(seen)
+        elif is_clean:
             day_end_seen[cur_day] = seen
             day_count += NEW
             if day_count >= DAY:
@@ -298,6 +350,18 @@ def cifar_life(world, way, seed, margin=0.05, clean_for_swap="cut", borrowed=Non
         reloads=reloads,
         sec=round(time.time() - t0, 2),
     )
+
+
+def run_cifar_practice_job(job):
+    w, way, s, m, cswap, bw = job
+    real_way = "swapfair_long" if way.startswith("swapfair_long_") else way
+    p = cifar_file(w, way, s)
+    if p.exists():
+        return job, json.loads(p.read_text()).get("sec", 0)
+    res = cifar_life(w, real_way, s, margin=m, clean_for_swap=cswap, borrowed=None)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(res))
+    return job, res["sec"]
 
 
 def run_cifar_job(job):
@@ -331,21 +395,25 @@ def cifar_parts(world, way, seed):
 
 class CleanInsects:
     """Insects runner supporting `long` (exact match to insects.py) plus `active`, `cut`, `soft`, and `res2k`."""
-    def __init__(self, start, relive, drop, wide, room, way="long"):
+    def __init__(self, start, relive, drop, wide, room, way="long", borrowed=()):
         self.net = Net(start, (wide, 128, 10))
         self.relive, self.drop, self.way, self.room = relive, drop, way, room
+        self.borrowed = set(borrowed)
         self.is_res2k = way.endswith("_res2k")
         self.base_way = way[:-6] if self.is_res2k else way
         self.use_active = self.base_way in ("active", "cut", "soft")
         self.use_cut = self.base_way in ("cut", "soft")
         self.use_soft = self.base_way == "soft"
 
-        self.x = np.zeros((room, wide), np.float32)
-        self.y = np.zeros(room, int)
-        self.d = np.zeros(room, int)
-        self.lx = np.zeros((DAY, wide), np.float32)
-        self.ly = np.zeros(DAY, int)
-        self.n, self.seen, self.t = 0, 0, 0
+        self.res_room = room - DAY if self.is_res2k else room
+        self.x = np.zeros((self.res_room, wide), np.float32)
+        self.y = np.zeros(self.res_room, int)
+        self.d = np.zeros(self.res_room, int)
+        self.ox = np.zeros((DAY + NEW, wide), np.float32) if self.is_res2k else None
+        self.oy = np.zeros(DAY + NEW, int) if self.is_res2k else None
+        self.lx = np.zeros((LAST, wide), np.float32)
+        self.ly = np.zeros(LAST, int)
+        self.n, self.cur_n, self.closed_seen, self.seen, self.t = 0, 0, 0, 0, 0
         self.near, self.fits, self.before, self.day_w = None, np.ones(0, bool), None, np.ones(0, float)
         self.cur_day, self.day_count, self.day_end_seen = 0, 0, [0]
         self.inner, self.caught = [], []
@@ -353,28 +421,45 @@ class CleanInsects:
     def says(self, x):
         return self.net.says(x)
 
+    def fetch(self, idx):
+        if not self.is_res2k:
+            return self.x[idx], self.y[idx]
+        bx = np.empty((len(idx), self.x.shape[1]), self.x.dtype)
+        by = np.empty(len(idx), int)
+        m_fin = idx < self.n
+        if m_fin.any():
+            bx[m_fin], by[m_fin] = self.x[idx[m_fin]], self.y[idx[m_fin]]
+        if (~m_fin).any():
+            oi = idx[~m_fin] - self.n
+            bx[~m_fin], by[~m_fin] = self.ox[oi], self.oy[oi]
+        return bx, by
+
     def old(self, m):
-        if self.base_way in ("all",):
-            return self.relive.integers(0, self.n, m)
+        total = self.n + self.cur_n if self.is_res2k else self.n
+        if self.base_way in ("all", "plain"):
+            return self.relive.integers(0, total, m)
         if self.base_way == "recent":
-            return self.relive.integers(max(0, self.n - I.RECENT), self.n, m)
+            return self.relive.integers(max(0, total - I.RECENT), total, m)
         if self.use_soft:
             vw = np.append(self.day_w, np.ones(max(0, self.cur_day + 1 - len(self.day_w)), float))
-            pw = vw[self.d[:self.n]]
+            pw = np.concatenate([vw[self.d[:self.n]], np.ones(self.cur_n, float)]) if self.is_res2k else vw[self.d[:self.n]]
             s = float(pw.sum())
             if s > 0:
-                return self.relive.choice(self.n, m, p=pw / s)
-            return self.relive.integers(max(0, self.n - 20), self.n, m)
-        d_cur = self.cur_day if self.use_active else self.seen // DAY
+                return self.relive.choice(total, m, p=pw / s)
+            return self.relive.integers(max(0, total - 20), total, m)
+        d_cur = self.cur_day if (self.use_active or self.is_res2k) else self.seen // DAY
         verdict = np.append(self.fits, np.ones(max(0, d_cur + 1 - len(self.fits)), bool))
-        may = np.flatnonzero(verdict[self.d[:self.n]])
+        if self.is_res2k:
+            may = np.flatnonzero(np.concatenate([verdict[self.d[:self.n]], np.ones(self.cur_n, bool)]))
+        else:
+            may = np.flatnonzero(verdict[self.d[:self.n]])
         if len(may) == 0:
-            return self.relive.integers(max(0, self.n - 20), self.n, m)
+            return self.relive.integers(max(0, total - 20), total, m)
         return self.relive.choice(may, m)
 
     def judge(self):
-        D = self.cur_day if self.use_active else self.seen // DAY
-        here = int(np.searchsorted(self.d[:self.n], D))
+        D = self.cur_day if (self.use_active or self.is_res2k) else self.seen // DAY
+        here = self.n if self.is_res2k else int(np.searchsorted(self.d[:self.n], D))
         if here <= 0:
             return False
         Q_raw = self.lx[-HEAR:]
@@ -426,56 +511,79 @@ class CleanInsects:
             self.before = self.fits.copy()
             self.caught.append(self.t)
             if self.use_cut:
-                cut_at = max(0, self.n - 20)
-                in_cur = np.flatnonzero(self.d[:self.n] == self.cur_day)
-                if len(in_cur) > 0 and in_cur[0] < cut_at:
-                    closed_day = self.cur_day
-                    self.d[cut_at:self.n] = self.cur_day + 1
-                    self.day_end_seen[closed_day] = self.seen - (self.n - cut_at)
-                    self.cur_day += 1
-                    self.day_end_seen.append(self.seen)
-                    self.day_count = self.n - cut_at
-                    self.fits = np.append(self.fits, not dropped)
-                    self.before = np.append(self.before, not dropped)
-                    if self.use_soft:
-                        self.day_w = np.append(self.day_w, 0.0 if dropped else 1.0)
+                if self.is_res2k:
+                    if self.cur_n > 20:
+                        cut_k = self.cur_n - 20
+                        self.n = reservoir_insert(self.x, self.y, self.d, self.n, self.res_room, self.ox[:cut_k], self.oy[:cut_k], self.cur_day, self.closed_seen, self.drop)
+                        self.closed_seen += cut_k
+                        self.ox[:20], self.oy[:20] = self.ox[cut_k:self.cur_n], self.oy[cut_k:self.cur_n]
+                        self.cur_n = 20
+                        self.day_end_seen[self.cur_day] = self.seen - 20
+                        self.cur_day += 1
+                        self.day_end_seen.append(self.seen)
+                        self.day_count = 20
+                        self.fits = np.append(self.fits, not dropped)
+                        self.before = np.append(self.before, not dropped)
+                        if self.use_soft:
+                            self.day_w = np.append(self.day_w, 0.0 if dropped else 1.0)
+                else:
+                    cut_at = max(0, self.n - 20)
+                    in_cur = np.flatnonzero(self.d[:self.n] == self.cur_day)
+                    if len(in_cur) > 0 and in_cur[0] < cut_at:
+                        closed_day = self.cur_day
+                        self.d[cut_at:self.n] = self.cur_day + 1
+                        self.day_end_seen[closed_day] = self.seen - (self.n - cut_at)
+                        self.cur_day += 1
+                        self.day_end_seen.append(self.seen)
+                        self.day_count = self.n - cut_at
+                        self.fits = np.append(self.fits, not dropped)
+                        self.before = np.append(self.before, not dropped)
+                        if self.use_soft:
+                            self.day_w = np.append(self.day_w, 0.0 if dropped else 1.0)
             if self.is_res2k and self.t % DAY == 0:
-                merge_thin_days(self.d, self.n, here, self.fits, self.before, self.day_w if self.use_soft else None)
+                merge_thin_days(self.d, self.n, self.n, self.fits, self.before, self.day_w if self.use_soft else None)
             return True
 
         if len(self.fits) > len(self.before):
             self.before = np.append(self.before, self.fits[len(self.before):])
         if self.is_res2k and self.t % DAY == 0:
-            merge_thin_days(self.d, self.n, here, self.fits, self.before, self.day_w if self.use_soft else None)
+            merge_thin_days(self.d, self.n, self.n, self.fits, self.before, self.day_w if self.use_soft else None)
         return False
 
     def learn(self, x1, y1):
-        x, a, w, extra = x1, y1, np.full(NEW, 1 / NEW), False
+        x, a, w, extra = x1, y1, np.full(NEW, 1 / NEW), self.t in self.borrowed
         if self.seen >= LAST:
             if self.base_way not in ("plain", "recent", "all"):
                 if self.near is None or self.t % 20 == 0:
-                    self.near = usual(self.net.sees(self.x[self.n - LAST:self.n]) if not self.is_res2k else self.net.sees(self.lx[-LAST:]))
+                    self.near = usual(self.net.sees(self.lx[-LAST:]))
                 if self.t % EVERY == 0:
                     extra = self.judge()
-            if self.base_way != "plain":
-                for _ in range(EXTRA if extra else 0):
-                    j = self.old(OLD)
-                    self.net.learn(self.x[j], self.y[j], np.full(OLD, 1 / OLD))
-                j = self.old(OLD)
-                x, a, w = np.vstack([x1, self.x[j]]), np.append(y1, self.y[j]), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
+            for _ in range(EXTRA if extra else 0):
+                bx, by = self.fetch(self.old(OLD))
+                self.net.learn(bx, by, np.full(OLD, 1 / OLD))
+            bx, by = self.fetch(self.old(OLD))
+            x, a, w = np.vstack([x1, bx]), np.append(y1, by), np.append(np.full(NEW, .5 / NEW), np.full(OLD, .5 / OLD))
         self.net.learn(x, a, w)
-        d_id = self.cur_day if self.use_active else self.seen // DAY
         if self.is_res2k:
-            self.n = reservoir_insert(self.x, self.y, self.d, self.n, self.room, x1, y1, d_id, self.seen, self.drop)
+            self.ox[self.cur_n:self.cur_n + NEW], self.oy[self.cur_n:self.cur_n + NEW] = x1, y1
+            self.cur_n += NEW
         else:
             s = slice(self.n, self.n + NEW)
-            self.x[s], self.y[s], self.d[s] = x1, y1, d_id
+            self.x[s], self.y[s], self.d[s] = x1, y1, (self.cur_day if self.use_active else self.seen // DAY)
             self.n += NEW
         self.lx = np.vstack([self.lx[NEW:], x1])
         self.ly = np.append(self.ly[NEW:], y1)
         self.seen += NEW
         self.t += 1
-        if self.use_active:
+        if self.is_res2k:
+            self.day_end_seen[self.cur_day] = self.seen
+            if self.cur_n >= DAY:
+                self.n = reservoir_insert(self.x, self.y, self.d, self.n, self.res_room, self.ox[:self.cur_n], self.oy[:self.cur_n], self.cur_day, self.closed_seen, self.drop)
+                self.closed_seen += self.cur_n
+                self.cur_n = 0
+                self.cur_day += 1
+                self.day_end_seen.append(self.seen)
+        elif self.use_active:
             self.day_end_seen[self.cur_day] = self.seen
             self.day_count += NEW
             if self.day_count >= DAY:
@@ -498,7 +606,8 @@ def run_insects_job(job):
     X, y = I.stream(stream_name, I.READY)
     start, relive, drop = (np.random.default_rng([seed, k, 12]) for k in (1, 2, 8))
     room = 2_000 if way.endswith("_res2k") else len(X) + NEW
-    brain = CleanInsects(start, relive, drop, 33, room, way)
+    borrowed = np.load(insects_file(stream_name, "long", seed))["caught"].tolist() if way == "all" else ()
+    brain = CleanInsects(start, relive, drop, 33, room, way, borrowed=borrowed)
     right = np.zeros(len(X), bool)
     for a in range(0, len(X) - NEW + 1, NEW):
         x1, y1 = X[a:a + NEW], y[a:a + NEW]
@@ -534,38 +643,26 @@ def same_check():
 
 
 def cifar_practice(workers):
-    ensure_seen(PRACTICE_SEEDS, 20)
+    ensure_seen(PRACTICE_SEEDS, fixed=900)
     jobs = []
     for s in PRACTICE_SEEDS:
         for w in WORLDS:
-            for way, m, bw in (
-                ("long", 0.05, None),
-                ("swapfair_long_m0", 0.00, None),
-                ("swapfair_long_m5", 0.05, None),
-                ("swapfair_long_m10", 0.10, None),
-                ("catch1k", 0.05, None),
-                ("res1k", 0.05, None),
-                ("active", 0.05, None),
-                ("cut", 0.05, None),
-                ("soft", 0.05, None),
+            for way, m in (
+                ("long", 0.05),
+                ("swapfair_long_m0", 0.00),
+                ("swapfair_long_m5", 0.05),
+                ("swapfair_long_m10", 0.10),
+                ("catch1k", 0.05),
+                ("res1k", 0.05),
+                ("active", 0.05),
+                ("cut", 0.05),
+                ("soft", 0.05),
             ):
-                jobs.append((w, way if not way.startswith("swapfair_long") else way, s, m, "cut", bw))
-    # Map swapfair_long_m* cleanly via margin in a wrapper
-    def run_p(job):
-        w, way, s, m, cswap, bw = job
-        real_way = "swapfair_long" if way.startswith("swapfair_long_") else way
-        p = cifar_file(w, way, s)
-        if p.exists():
-            return job, json.loads(p.read_text()).get("sec", 0)
-        res = cifar_life(w, real_way, s, margin=m, clean_for_swap=cswap, borrowed=None)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(res))
-        return job, res["sec"]
+                jobs.append((w, way, s, m, "cut", None))
 
     with ProcessPoolExecutor(workers) as ex:
-        for j, sec in ex.map(run_p, jobs):
+        for j, sec in ex.map(run_cifar_practice_job, jobs):
             print(f"{eyes_tag():20s} {j[0]:7s} {j[1]:18s} {j[2]}  {sec:.1f} s", flush=True)
-        # allres1k borrows res1k signs
         all_jobs = [(w, "allres1k", s, 0.05, "cut", "res1k") for s in PRACTICE_SEEDS for w in WORLDS]
         for j, sec in ex.map(run_cifar_job, all_jobs):
             print(f"{eyes_tag():20s} {j[0]:7s} {j[1]:18s} {j[2]}  {sec:.1f} s", flush=True)
@@ -583,7 +680,7 @@ def cifar_practice(workers):
 
 
 def cifar_race(workers, margin, clean_way):
-    ensure_seen(RACE_SEEDS, 500)
+    ensure_seen(RACE_SEEDS, offset=500)
     base_ways = ["long", "swapfair", "swapfair_long", "catch1k", "res1k"]
     if clean_way != "none":
         base_ways += [clean_way, "swapfair_clean"]
@@ -641,9 +738,11 @@ def insects_practice(workers):
 
 
 def insects_race(workers, clean_way):
-    ways = ("long", clean_way, f"{clean_way}_res2k", "all", "plain", "recent")
     with ProcessPoolExecutor(workers) as ex:
-        for line in ex.map(run_insects_job, [(I.RACE, way, s) for way in ways for s in INSECTS_RACE_SEEDS]):
+        for line in ex.map(run_insects_job, [(I.RACE, "long", s) for s in INSECTS_RACE_SEEDS]):
+            print(line, flush=True)
+        other_ways = (clean_way, f"{clean_way}_res2k", "all", "plain", "recent")
+        for line in ex.map(run_insects_job, [(I.RACE, way, s) for way in other_ways for s in INSECTS_RACE_SEEDS]):
             print(line, flush=True)
     insects_show(clean_way)
 
@@ -690,7 +789,7 @@ if __name__ == "__main__":
     elif cmd == "race":
         cifar_race(int(sys.argv[2]), float(sys.argv[3]), sys.argv[4])
     elif cmd == "show":
-        cifar_show(sys.argv[3])
+        cifar_show(sys.argv[-1])
     elif cmd == "insects_race":
         insects_race(int(sys.argv[2]), sys.argv[3])
     elif cmd == "insects_show":
