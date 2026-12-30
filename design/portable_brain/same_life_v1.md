@@ -53,7 +53,7 @@ Counted twice: `same_life.py show` and `same_life_second.py`, both written befor
 2. **"The added part takes more from the same life": YES.** +22.2 [+19.7, +24.6] and +26.3 [+23.9, +28.3].
 3. **"Who lives by it learns faster too": YES.** +22.1 [+19.3, +25.0] and +29.1 [+26.1, +31.9].
 
-**Told beside.** By itself is above looks on in both stretches (+10.7, +20.6). In the very last weeks of the look (1,920 to 2,016) it reaches the good fruit first in 88 of 100, ordinary Bob in 40. After one single good meal it is already at +12, where he is after five to seven. Those who live by the added part ate 26.0 good fruits against 22.6 and 408 of 576 against 396 were alive at the end; no line was written for that, so it is only told.
+**Told beside.** By itself is above looks on in both stretches (+10.7, +20.6). At the end of the look (1,920 to 2,016 steps) it reaches the good fruit first in 88 of 100, ordinary Bob in 40. After one single good meal it is already at +12, where he is after five to seven. Those who live by the added part ate 26.0 good fruits against 22.6 and 408 of 576 against 396 were alive at the end; no line was written for that, so it is only told.
 
 **What it means.** The bottleneck here is not his senses, his meals or his age. It is his own way of turning moments into choices: a slow scorer trained bit by bit, asked through three imagined steps. **What it does not mean:** that the simple learner is a better mind. The exam asks left or right, near and even, and a straight line from two nostrils is made for just that. It knows this land's smells only because we hand it the raw ones. That is why the next look (`own_eyes_v1.md`) gives it only what he himself makes of the moment, and asks in other worlds.
 
