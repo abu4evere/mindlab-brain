@@ -20,15 +20,15 @@ W, A = V.W, V.W.A
 W.KEEP = W.KEEP + ("N",) if "N" not in W.KEEP else W.KEEP
 FAR, HOLD, ROUNDS, OUT = .9, 1e-3, 6, V.OUT.parent / "own_eyes"
 SIX = tuple(f"{see} {who}" for see in ("raw", "eyes", "both") for who in ("alone", "with"))
-MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need")
+MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need", "both alone again held", "both alone again need held", "both with again held")
 ARMS, BOBS, LANDS = ("own", "random", *SIX), range(990_000, 990_024), range(77, 82)
 MARGIN = 0                                                                  # see the plan: the rule needs none
 
 
-def worths(X, a, g, nxt, live, k):
+def worths(X, a, g, nxt, live, k, hold=HOLD):
     """X moments, a moves, g relief, nxt the moments after, live 0 where life ended there. The same numbers as with one great table of moves x senses, only faster."""
     d, own = X.shape[1], [np.flatnonzero(a == q) for q in range(k)]
-    FF, b = np.eye(k * d) * HOLD * len(X), np.zeros(k * d)
+    FF, b = np.eye(k * d) * hold * len(X), np.zeros(k * d)
     for q, i in enumerate(own):
         FF[q * d:q * d + d, q * d:q * d + d] += X[i].T @ X[i]
         b[q * d:q * d + d] = X[i].T @ g[i]
@@ -48,7 +48,7 @@ def worths(X, a, g, nxt, live, k):
 
 
 class Exact(W.Everywhere):
-    what, dice, z, again, need, N = "eyes", None, None, False, False, None
+    what, dice, z, again, need, held_, N = "eyes", None, None, False, False, False, None
 
     def attach(self, body):
         """again: back in a body he had before, he goes through his own moments there once more, with the eyes he has now (added 30 December, 04:57, after the grid)."""
@@ -79,7 +79,16 @@ class Exact(W.Everywhere):
         g = cut(self.G)[i]
         if self.dice is not None:
             g = self.dice.permutation(g)
-        self.R = worths(X[i], cut(self.A)[i], g, X[np.minimum(i + 1, m - 1)], on[i].astype(float), self.k)
+        self.R = self.solve(X[i], cut(self.A)[i], g, X[np.minimum(i + 1, m - 1)], on[i].astype(float), lo + i)
+
+    def solve(self, X, a, g, nxt, live, at):
+        """held: no moment of his can be worth more than his greatest relief at every step for ever (1 / (1 - .9) times it); where the lines say more, they are too free for so few moments and are held ten times tighter, until it fits."""
+        hold = HOLD
+        while True:
+            w = worths(X, a, g, nxt, live, self.k, hold)
+            if not self.held_ or hold > 10 or np.abs(X @ w.T).max() <= np.abs(g).max() / (1 - FAR) + 1e-9:
+                return w
+            hold *= 10
 
     def plan(self, z, k, emb, model, value, needs, *a):
         self.z, self.felt = np.array(z, float).ravel(), np.array(needs, float).ravel()
@@ -110,7 +119,7 @@ def copy_(arm, ag, seed):
     see, who, *more = arm.split()
     p = Exact(ag, who, "usual", 0.0)
     p.what, p.dice, p.again = see, np.random.default_rng([seed, 75]) if "mixed" in more else None, "again" in more
-    p.need = "need" in more
+    p.need, p.held_ = "need" in more, "held" in more
     ag.attach = p.attach
     return ag
 
