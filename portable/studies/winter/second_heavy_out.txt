@@ -1,0 +1,4 @@
+own   8 lands: full, heavy minus light +8.7 (chance 0.125); change since young +19.0 (chance 0.062); full minus very hungry +20.3 (chance 0.062)
+far   8 lands: full, heavy minus light -0.3 (chance 0.977); change since young -6.8 (chance 0.477); full minus very hungry +0.0 (chance 1.000)
+far5  8 lands: full, heavy minus light +11.0 (chance 0.062); change since young -5.1 (chance 0.672); full minus very hungry +0.6 (chance 1.000)
+copy  8 lands: full, heavy minus light +3.4 (chance 0.477); change since young +18.4 (chance 0.008); full minus very hungry +0.0 (chance 1.000)

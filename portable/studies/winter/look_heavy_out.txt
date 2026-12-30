@@ -1,0 +1,40 @@
+
+own: 8 lands. Of 100 first moves in the empty land he walks (a newborn 75 at hunger 0, dice 75)
+  light full  82 (since young +2), very hungry  81 (since young +6); Bobs of 2000 steps or more: [5, 3, 3, 2, 5, 3, 5, 2]
+  heavy full  91 (since young +21), very hungry  69 (since young +3); Bobs of 2000 steps or more: [3, 2, 2, 1, 2, 3, 3, 2]
+  1. heavy minus light, full: +8.7 [-2.4, +19.9]  no
+  2. the same Bobs since they were young, heavy minus light: +19.0 [-1.4, +39.5]  no
+  3. full more than very hungry: +20.3 [-0.5, +41.1]  no
+  => not shown that he learned anything about walking
+  in his life, light: walks, full and nothing near 81, full and a fruit near 78, else 77 of 100; hunger felt 86, good fruits 2.1 in 100 steps, fat 1.06; Bobs 96, starved 81, children 0, lived 2360
+  in his life, heavy: walks, full and nothing near 90, full and a fruit near 85, else 77 of 100; hunger felt 141, good fruits 2.8 in 100 steps, fat 1.11; Bobs 96, starved 90, children 0, lived 1465
+
+far: 8 lands. Of 100 first moves in the empty land he walks (a newborn 74 at hunger 0, dice 75)
+  light full  77 (since young +9), very hungry  74 (since young +4); Bobs of 2000 steps or more: [2, 4, 5, 2, 5, 5, 4, 3]
+  heavy full  77 (since young +2), very hungry  73 (since young +9); Bobs of 2000 steps or more: [2, 2, 2, 3, 2, 2, 4, 3]
+  1. heavy minus light, full: -0.3 [-15.4, +14.9]  no
+  2. the same Bobs since they were young, heavy minus light: -6.8 [-30.0, +16.4]  no
+  3. full more than very hungry: +0.0 [-20.5, +20.5]  no
+  => not shown that he learned anything about walking
+  in his life, light: walks, full and nothing near 87, full and a fruit near 78, else 74 of 100; hunger felt 51, good fruits 2.3 in 100 steps, fat 1.07; Bobs 97, starved 76, children 1, lived 2557
+  in his life, heavy: walks, full and nothing near 87, full and a fruit near 74, else 76 of 100; hunger felt 120, good fruits 2.4 in 100 steps, fat 0.79; Bobs 96, starved 87, children 0, lived 1674
+
+far5: 8 lands. Of 100 first moves in the empty land he walks (a newborn 73 at hunger 0, dice 75)
+  light full  81 (since young +9), very hungry  76 (since young +1); Bobs of 2000 steps or more: [5, 5, 4, 2, 1, 5, 4, 4]
+  heavy full  91 (since young +7), very hungry  84 (since young +8); Bobs of 2000 steps or more: [3, 2, 4, 1, 0, 1, 2, 2]
+  1. heavy minus light, full: +11.0 [-0.5, +22.5]  no
+  2. the same Bobs since they were young, heavy minus light: -5.1 [-32.6, +22.3]  no
+  3. full more than very hungry: +0.6 [-25.9, +27.0]  no
+  => not shown that he learned anything about walking
+  in his life, light: walks, full and nothing near 87, full and a fruit near 77, else 75 of 100; hunger felt 75, good fruits 2.2 in 100 steps, fat 0.94; Bobs 96, starved 78, children 0, lived 2638
+  in his life, heavy: walks, full and nothing near 83, full and a fruit near 75, else 73 of 100; hunger felt 168, good fruits 2.1 in 100 steps, fat 0.69; Bobs 96, starved 95, children 0, lived 1270
+
+copy: 8 lands. Of 100 first moves in the empty land he walks (a newborn 75 at hunger 0, dice 75)
+  light full  76 (since young -3), very hungry  76 (since young -3); Bobs of 2000 steps or more: [13, 12, 15, 13, 11, 11, 11, 12]
+  heavy full  79 (since young +16), very hungry  79 (since young +16); Bobs of 2000 steps or more: [5, 3, 5, 3, 2, 7, 4, 5]
+  1. heavy minus light, full: +3.4 [-7.0, +13.8]  no
+  2. the same Bobs since they were young, heavy minus light: +18.4 [+5.9, +31.0]  no
+  3. full more than very hungry: +0.0 [+0.0, +0.0]  no
+  => not shown that he learned anything about walking
+  in his life, light: walks, full and nothing near 75, full and a fruit near 77, else 72 of 100; hunger felt 19, good fruits 3.5 in 100 steps, fat 2.85; Bobs 190, starved 63, children 94, lived 3532
+  in his life, heavy: walks, full and nothing near 66, full and a fruit near 76, else 71 of 100; hunger felt 60, good fruits 5.0 in 100 steps, fat 2.68; Bobs 110, starved 70, children 14, lived 2671
