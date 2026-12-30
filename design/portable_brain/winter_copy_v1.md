@@ -76,11 +76,7 @@ To let Bobs live there would be asking for something that is not there to be fel
 
 **15:05.** None of the four forms passed (worth of one fruit when full, counted .99: between -0.07 and +0.16, errors .04 to .2). But I see a fault in how I asked: the walker who turns away from the fruit is one who always eats, so he comes back two steps later and eats it after all. What was measured is what *two steps later* costs: nothing. The question for a Bob who does not yet care for fruit when full is another one: he takes it, or he leaves it lying, and goes on as somebody who leaves fruit when full. That is asked now, with the same line (at least .2 and three errors, counted .99), and beside it what the whole habit is worth from this moment on: always eating against never eating when full. If this does not pass either, no Bob lives here.
 
-## What came out (Windows Subsystem for Linux has no installed distributions.
-
-Distributions can be installed by visiting the Microsoft Store:
-
-https://aka.ms/wslstore): nothing to learn here, so nobody was born here
+## What came out (written before 15:24): nothing to learn here, so nobody was born here
 All sums together (`portable/studies/winter/all_sums_out.txt`; 5,251 moments, the habit ones not counted twice; a small and a big fruit, a store that loses half or nothing, fat used up in 200, 400 or 800 steps, fruit that waits on the plant or falls after 100 or 50 steps, fat walkers and thin ones, three winters):
 **one more fruit, eaten when full, is worth between -0.04 and +0.11 to one who counts .99, and in the forms with more than 300 moments between -0.03 and +0.03. A fruit eaten when hungry is worth more than 1.** No form reached the line written before (.2 and three errors). So by the rule no Bob lives here, and the lines FIRST and SECOND above are not answered.
 I changed the way of asking twice (15:05 who leaves the fruit for good; 15:13 who is not fat already). Each time I had a reason and each time the answer was the same.

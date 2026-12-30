@@ -1,0 +1,135 @@
+== one_body_heavy3.py: every step heavier; habits always never autumn spring
+always   fat 200 weight 0.25 winter 0.00 every 30 | felt    1  142   21   91 | starved a year 0.00 0.49 0.04 0.26 | felt: always | starving: always
+always   fat 200 weight 0.25 winter 0.00 every 50 | felt   67  217  123  195 | starved a year 0.28 1.19 0.57 1.01 | felt: always | starving: always
+always   fat 200 weight 0.25 winter 0.25 every 30 | felt    0   54    5   20 | starved a year 0.00 0.07 0.00 0.02 | felt: always | starving: always
+always   fat 200 weight 0.25 winter 0.25 every 50 | felt   15  133   60  103 | starved a year 0.04 0.45 0.18 0.32 | felt: always | starving: always
+always   fat 200 weight 0.50 winter 0.00 every 30 | felt   26  169   62  151 | starved a year 0.04 0.56 0.12 0.44 | felt: always | starving: always
+always   fat 200 weight 0.50 winter 0.00 every 50 | felt  163  243  193  231 | starved a year 0.69 1.34 0.89 1.21 | felt: always | starving: always
+always   fat 200 weight 0.50 winter 0.25 every 30 | felt    3   70   18   50 | starved a year 0.00 0.08 0.01 0.05 | felt: always | starving: always
+always   fat 200 weight 0.50 winter 0.25 every 50 | felt   73  163  109  143 | starved a year 0.19 0.55 0.32 0.45 | felt: always | starving: always
+always   fat 200 weight 1.00 winter 0.00 every 30 | felt  271  251  266  258 | starved a year 0.64 0.95 0.72 0.86 | felt: never | starving: always
+always   fat 200 weight 1.00 winter 0.00 every 50 | felt  312  299  308  303 | starved a year 1.56 1.75 1.62 1.69 | felt: never | starving: always
+always   fat 200 weight 1.00 winter 0.25 every 30 | felt  152  153  153  153 | starved a year 0.10 0.21 0.13 0.17 | felt: always | starving: always
+always   fat 200 weight 1.00 winter 0.25 every 50 | felt  247  240  246  243 | starved a year 0.74 0.90 0.79 0.84 | felt: never | starving: always
+always   fat 200 weight 2.00 winter 0.00 every 30 | felt  372  335  355  356 | starved a year 1.65 1.68 1.65 1.68 | felt: never | starving: always
+always   fat 200 weight 2.00 winter 0.00 every 50 | felt  379  356  367  368 | starved a year 2.35 2.37 2.36 2.37 | felt: never | starving: always
+always   fat 200 weight 2.00 winter 0.25 every 30 | felt  335  293  315  316 | starved a year 0.69 0.71 0.69 0.70 | felt: never | starving: always
+always   fat 200 weight 2.00 winter 0.25 every 50 | felt  354  326  340  341 | starved a year 1.53 1.54 1.53 1.54 | felt: never | starving: always
+always   fat 400 weight 0.25 winter 0.00 every 30 | felt   15  186   59  143 | starved a year 0.00 0.13 0.02 0.05 | felt: always | starving: always
+always   fat 400 weight 0.25 winter 0.00 every 50 | felt  200  292  242  278 | starved a year 0.36 0.90 0.54 0.69 | felt: always | starving: always
+always   fat 400 weight 0.25 winter 0.25 every 30 | felt    1   64   14   36 | starved a year 0.00 0.01 0.00 0.00 | felt: always | starving: always
+always   fat 400 weight 0.25 winter 0.25 every 50 | felt   72  183  121  153 | starved a year 0.06 0.26 0.12 0.16 | felt: always | starving: always
+always   fat 400 weight 0.50 winter 0.00 every 30 | felt  307  299  305  306 | starved a year 0.09 0.33 0.15 0.20 | felt: never | starving: always
+always   fat 400 weight 0.50 winter 0.00 every 50 | felt  368  343  359  355 | starved a year 0.92 1.27 1.05 1.12 | felt: never | starving: always
+always   fat 400 weight 0.50 winter 0.25 every 30 | felt  157  164  159  162 | starved a year 0.01 0.02 0.01 0.01 | felt: always | starving: always
+always   fat 400 weight 0.50 winter 0.25 every 50 | felt  281  273  278  278 | starved a year 0.30 0.49 0.37 0.40 | felt: never | starving: always
+always   fat 400 weight 1.00 winter 0.00 every 30 | felt  427  374  403  403 | starved a year 0.82 1.00 0.87 0.93 | felt: never | starving: always
+always   fat 400 weight 1.00 winter 0.00 every 50 | felt  412  380  397  397 | starved a year 1.74 1.86 1.78 1.81 | felt: never | starving: always
+always   fat 400 weight 1.00 winter 0.25 every 30 | felt  363  314  340  341 | starved a year 0.18 0.23 0.19 0.21 | felt: never | starving: always
+always   fat 400 weight 1.00 winter 0.25 every 50 | felt  385  350  368  368 | starved a year 0.91 1.00 0.94 0.96 | felt: never | starving: always
+always   fat 400 weight 2.00 winter 0.00 every 30 | felt  433  399  413  421 | starved a year 1.73 1.76 1.73 1.75 | felt: never | starving: always
+always   fat 400 weight 2.00 winter 0.00 every 50 | felt  424  400  411  415 | starved a year 2.46 2.48 2.47 2.47 | felt: never | starving: always
+always   fat 400 weight 2.00 winter 0.25 every 30 | felt  417  378  394  402 | starved a year 0.77 0.80 0.78 0.79 | felt: never | starving: always
+always   fat 400 weight 2.00 winter 0.25 every 50 | felt  412  385  397  400 | starved a year 1.65 1.67 1.66 1.66 | felt: never | starving: always
+hungry   fat 100 weight 0.25 winter 0.00 every 30 | felt    7   34   14   23 | starved a year 0.00 0.05 0.01 0.02 | felt: always | starving: always
+hungry   fat 100 weight 0.25 winter 0.00 every 50 | felt   64  129   89  102 | starved a year 0.29 0.71 0.43 0.52 | felt: always | starving: always
+hungry   fat 100 weight 0.25 winter 0.25 every 30 | felt    4   13    8   10 | starved a year 0.00 0.00 0.00 0.00 | felt: always | starving: always
+hungry   fat 100 weight 0.25 winter 0.25 every 50 | felt   22   58   35   41 | starved a year 0.04 0.17 0.09 0.10 | felt: always | starving: always
+hungry   fat 100 weight 0.50 winter 0.00 every 30 | felt   32   61   41   44 | starved a year 0.03 0.14 0.06 0.07 | felt: always | starving: always
+hungry   fat 100 weight 0.50 winter 0.00 every 50 | felt  126  165  142  147 | starved a year 0.63 0.98 0.76 0.81 | felt: always | starving: always
+hungry   fat 100 weight 0.50 winter 0.25 every 30 | felt   16   24   19   19 | starved a year 0.00 0.01 0.00 0.00 | felt: always | starving: always
+hungry   fat 100 weight 0.50 winter 0.25 every 50 | felt   64   94   76   78 | starved a year 0.18 0.32 0.23 0.24 | felt: always | starving: always
+hungry   fat 100 weight 1.00 winter 0.00 every 30 | felt  114  136  122  126 | starved a year 0.34 0.52 0.40 0.44 | felt: always | starving: always
+hungry   fat 100 weight 1.00 winter 0.00 every 50 | felt  204  220  210  213 | starved a year 1.27 1.46 1.33 1.39 | felt: always | starving: always
+hungry   fat 100 weight 1.00 winter 0.25 every 30 | felt   61   72   65   66 | starved a year 0.04 0.07 0.05 0.06 | felt: always | starving: always
+hungry   fat 100 weight 1.00 winter 0.25 every 50 | felt  140  156  147  148 | starved a year 0.52 0.65 0.57 0.60 | felt: always | starving: always
+hungry   fat 100 weight 2.00 winter 0.00 every 30 | felt  224  224  223  225 | starved a year 1.22 1.29 1.24 1.28 | felt: AUTUMN BEST by 1  | starving: always
+hungry   fat 100 weight 2.00 winter 0.00 every 50 | felt  279  279  279  279 | starved a year 1.99 2.05 2.01 2.03 | felt: AUTUMN BEST by 0  | starving: always
+hungry   fat 100 weight 2.00 winter 0.25 every 30 | felt  158  159  158  160 | starved a year 0.35 0.40 0.37 0.39 | felt: AUTUMN BEST by 1  | starving: always
+hungry   fat 100 weight 2.00 winter 0.25 every 50 | felt  228  229  228  229 | starved a year 1.11 1.17 1.13 1.15 | felt: always | starving: always
+hungry   fat 200 weight 0.25 winter 0.00 every 30 | felt   22   46   29   31 | starved a year 0.00 0.03 0.01 0.01 | felt: always | starving: always
+hungry   fat 200 weight 0.25 winter 0.00 every 50 | felt  108  167  131  138 | starved a year 0.32 0.68 0.45 0.48 | felt: always | starving: always
+hungry   fat 200 weight 0.25 winter 0.25 every 30 | felt   14   21   16   17 | starved a year 0.00 0.00 0.00 0.00 | felt: always | starving: always
+hungry   fat 200 weight 0.25 winter 0.25 every 50 | felt   48   83   62   64 | starved a year 0.05 0.15 0.09 0.09 | felt: always | starving: always
+hungry   fat 200 weight 0.50 winter 0.00 every 30 | felt   81  114   93   96 | starved a year 0.05 0.15 0.08 0.09 | felt: always | starving: always
+hungry   fat 200 weight 0.50 winter 0.00 every 50 | felt  195  223  207  210 | starved a year 0.74 1.05 0.86 0.91 | felt: always | starving: always
+hungry   fat 200 weight 0.50 winter 0.25 every 30 | felt   48   59   52   53 | starved a year 0.00 0.01 0.00 0.01 | felt: always | starving: always
+hungry   fat 200 weight 0.50 winter 0.25 every 50 | felt  121  148  133  135 | starved a year 0.22 0.36 0.28 0.28 | felt: always | starving: always
+hungry   fat 200 weight 1.00 winter 0.00 every 30 | felt  220  228  222  226 | starved a year 0.53 0.73 0.60 0.64 | felt: always | starving: always
+hungry   fat 200 weight 1.00 winter 0.00 every 50 | felt  287  288  287  288 | starved a year 1.49 1.65 1.55 1.59 | felt: always | starving: always
+hungry   fat 200 weight 1.00 winter 0.25 every 30 | felt  144  149  145  147 | starved a year 0.08 0.13 0.10 0.11 | felt: always | starving: always
+hungry   fat 200 weight 1.00 winter 0.25 every 50 | felt  228  231  229  230 | starved a year 0.68 0.80 0.73 0.75 | felt: always | starving: always
+hungry   fat 200 weight 2.00 winter 0.00 every 30 | felt  332  315  323  324 | starved a year 1.56 1.59 1.57 1.59 | felt: never | starving: always
+hungry   fat 200 weight 2.00 winter 0.00 every 50 | felt  356  344  350  351 | starved a year 2.29 2.31 2.29 2.30 | felt: never | starving: always
+hungry   fat 200 weight 2.00 winter 0.25 every 30 | felt  283  266  274  275 | starved a year 0.60 0.62 0.61 0.62 | felt: never | starving: always
+hungry   fat 200 weight 2.00 winter 0.25 every 50 | felt  324  310  317  318 | starved a year 1.44 1.46 1.45 1.45 | felt: never | starving: always
+hungry   fat 400 weight 0.25 winter 0.00 every 30 | felt   67  103   79   81 | starved a year 0.00 0.03 0.01 0.01 | felt: always | starving: always
+hungry   fat 400 weight 0.25 winter 0.00 every 50 | felt  198  248  219  225 | starved a year 0.37 0.70 0.49 0.53 | felt: always | starving: always
+hungry   fat 400 weight 0.25 winter 0.25 every 30 | felt   45   55   48   49 | starved a year 0.00 0.00 0.00 0.00 | felt: always | starving: always
+hungry   fat 400 weight 0.25 winter 0.25 every 50 | felt  111  148  126  128 | starved a year 0.06 0.16 0.10 0.10 | felt: always | starving: always
+hungry   fat 400 weight 0.50 winter 0.00 every 30 | felt  202  231  212  218 | starved a year 0.08 0.20 0.12 0.13 | felt: always | starving: always
+hungry   fat 400 weight 0.50 winter 0.00 every 50 | felt  314  318  315  317 | starved a year 0.88 1.15 0.99 1.03 | felt: always | starving: always
+hungry   fat 400 weight 0.50 winter 0.25 every 30 | felt  130  138  132  134 | starved a year 0.01 0.01 0.01 0.01 | felt: always | starving: always
+hungry   fat 400 weight 0.50 winter 0.25 every 50 | felt  231  242  236  238 | starved a year 0.29 0.42 0.34 0.35 | felt: always | starving: always
+hungry   fat 400 weight 1.00 winter 0.00 every 30 | felt  382  355  369  370 | starved a year 0.77 0.93 0.82 0.86 | felt: never | starving: always
+hungry   fat 400 weight 1.00 winter 0.00 every 50 | felt  389  368  379  379 | starved a year 1.70 1.81 1.75 1.76 | felt: never | starving: always
+hungry   fat 400 weight 1.00 winter 0.25 every 30 | felt  300  280  290  292 | starved a year 0.15 0.20 0.17 0.18 | felt: never | starving: always
+hungry   fat 400 weight 1.00 winter 0.25 every 50 | felt  350  331  341  341 | starved a year 0.88 0.95 0.90 0.92 | felt: never | starving: always
+hungry   fat 400 weight 2.00 winter 0.00 every 30 | felt  420  391  403  409 | starved a year 1.71 1.73 1.71 1.73 | felt: never | starving: always
+hungry   fat 400 weight 2.00 winter 0.00 every 50 | felt  415  395  404  407 | starved a year 2.44 2.46 2.44 2.45 | felt: never | starving: always
+hungry   fat 400 weight 2.00 winter 0.25 every 30 | felt  398  366  380  385 | starved a year 0.75 0.77 0.75 0.76 | felt: never | starving: always
+hungry   fat 400 weight 2.00 winter 0.25 every 50 | felt  400  377  388  390 | starved a year 1.63 1.65 1.63 1.64 | felt: never | starving: always
+starving fat   1 weight 0.25 winter 0.00 every 30 | felt  540  489  518  518 | starved a year 0.01 0.03 0.01 0.02 | felt: never | starving: always
+starving fat   1 weight 0.25 winter 0.00 every 50 | felt  528  476  505  505 | starved a year 0.47 0.74 0.57 0.59 | felt: never | starving: always
+starving fat   1 weight 0.25 winter 0.25 every 30 | felt  494  446  474  473 | starved a year 0.00 0.00 0.00 0.00 | felt: never | starving: always
+starving fat   1 weight 0.25 winter 0.25 every 50 | felt  499  455  480  479 | starved a year 0.10 0.16 0.12 0.13 | felt: never | starving: always
+starving fat   1 weight 0.50 winter 0.00 every 30 | felt  547  495  521  529 | starved a year 0.13 0.26 0.18 0.18 | felt: never | starving: always
+starving fat   1 weight 0.50 winter 0.00 every 50 | felt  511  466  488  493 | starved a year 1.04 1.26 1.14 1.15 | felt: never | starving: always
+starving fat   1 weight 0.50 winter 0.25 every 30 | felt  505  462  484  488 | starved a year 0.01 0.02 0.01 0.01 | felt: never | starving: always
+starving fat   1 weight 0.50 winter 0.25 every 50 | felt  498  458  478  481 | starved a year 0.39 0.49 0.43 0.44 | felt: never | starving: always
+starving fat   1 weight 1.00 winter 0.00 every 30 | felt  522  476  494  508 | starved a year 0.90 1.02 0.94 0.96 | felt: never | starving: always
+starving fat   1 weight 1.00 winter 0.00 every 50 | felt  482  451  464  471 | starved a year 1.84 1.93 1.88 1.89 | felt: never | starving: always
+starving fat   1 weight 1.00 winter 0.25 every 30 | felt  502  462  479  489 | starved a year 0.21 0.25 0.23 0.23 | felt: never | starving: always
+starving fat   1 weight 1.00 winter 0.25 every 50 | felt  480  447  461  467 | starved a year 1.00 1.08 1.04 1.04 | felt: never | starving: always
+starving fat   1 weight 2.00 winter 0.00 every 30 | felt  481  451  461  472 | starved a year 1.78 1.81 1.79 1.80 | felt: never | starving: always
+starving fat   1 weight 2.00 winter 0.00 every 50 | felt  460  438  447  452 | starved a year 2.54 2.55 2.54 2.55 | felt: never | starving: always
+starving fat   1 weight 2.00 winter 0.25 every 30 | felt  480  448  460  469 | starved a year 0.84 0.86 0.85 0.86 | felt: never | starving: always
+starving fat   1 weight 2.00 winter 0.25 every 50 | felt  458  434  444  449 | starved a year 1.76 1.78 1.76 1.77 | felt: never | starving: always
+== one_body_heavy4.py: only walking is heavy; felt / starved a year / fat / walks of 100
+always  fat 400 weight 0.5 winter 0.00 | rests under | 0: always  307/0.08/2.7/100 never  298/0.32/1.3/100 autumn  305/0.14/2.0/100 spring  305/0.19/1.9/100 | 0.1: always  233/0.45/0.9/ 63 never  233/0.45/0.9/ 63 autumn  233/0.45/0.9/ 63 spring  233/0.45/0.9/ 63 | 0.3: always  254/1.05/0.4/ 55 never  254/1.05/0.4/ 55 autumn  254/1.05/0.4/ 55 spring  254/1.05/0.4/ 55
+always  fat 400 weight 0.5 winter 0.25 | rests under | 0: always  155/0.00/3.8/100 never  162/0.03/2.0/100 autumn  158/0.01/3.0/100 spring  160/0.01/2.9/100 | 0.1: always  105/0.06/1.2/ 47 never  105/0.06/1.2/ 47 autumn  105/0.06/1.2/ 47 spring  105/0.06/1.2/ 47 | 0.3: always  163/0.23/0.6/ 41 never  163/0.23/0.6/ 41 autumn  163/0.23/0.6/ 41 spring  163/0.23/0.6/ 41
+always  fat 400 weight 1 winter 0.00 | rests under | 0: always  427/0.82/1.5/100 never  375/0.99/1.0/100 autumn  403/0.87/1.2/100 spring  404/0.92/1.3/100 | 0.1: always  273/0.93/0.8/ 66 never  273/0.93/0.8/ 66 autumn  273/0.93/0.8/ 66 spring  273/0.93/0.8/ 66 | 0.3: always  261/1.28/0.3/ 55 never  261/1.28/0.3/ 55 autumn  261/1.28/0.3/ 55 spring  261/1.28/0.3/ 55
+always  fat 400 weight 1 winter 0.25 | rests under | 0: always  362/0.16/1.9/100 never  314/0.22/1.4/100 autumn  340/0.18/1.7/100 spring  340/0.20/1.7/100 | 0.1: always  172/0.21/1.0/ 54 never  172/0.21/1.0/ 54 autumn  172/0.21/1.0/ 54 spring  172/0.21/1.0/ 54 | 0.3: always  184/0.39/0.5/ 43 never  184/0.39/0.5/ 43 autumn  184/0.39/0.5/ 43 spring  184/0.39/0.5/ 43
+hungry  fat 200 weight 0.5 winter 0.00 | rests under | 0: always   79/0.04/2.7/100 never  113/0.14/1.6/100 autumn   92/0.07/2.1/100 spring   94/0.08/2.2/100 | 0.1: always  113/0.17/1.4/ 71 never  113/0.17/1.4/ 71 autumn  113/0.17/1.4/ 71 spring  113/0.17/1.4/ 71 | 0.3: always  207/1.00/0.3/ 54 never  207/1.00/0.3/ 54 autumn  207/1.00/0.3/ 54 spring  207/1.00/0.3/ 54
+hungry  fat 200 weight 0.5 winter 0.25 | rests under | 0: always   48/0.00/3.8/100 never   58/0.01/2.6/100 autumn   52/0.00/3.2/100 spring   52/0.00/3.3/100 | 0.1: always   49/0.01/2.1/ 57 never   49/0.01/2.1/ 57 autumn   49/0.01/2.1/ 57 spring   49/0.01/2.1/ 57 | 0.3: always  128/0.22/0.5/ 40 never  128/0.22/0.5/ 40 autumn  128/0.22/0.5/ 40 spring  128/0.22/0.5/ 40
+hungry  fat 200 weight 1 winter 0.00 | rests under | 0: always  219/0.53/1.4/100 never  227/0.72/1.0/100 autumn  221/0.59/1.2/100 spring  225/0.64/1.3/100 | 0.1: always  205/0.68/1.0/ 74 never  205/0.68/1.0/ 74 autumn  205/0.68/1.0/ 74 spring  205/0.68/1.0/ 74 | 0.3: always  222/1.19/0.3/ 54 never  222/1.19/0.3/ 54 autumn  222/1.19/0.3/ 54 spring  222/1.19/0.3/ 54
+hungry  fat 200 weight 1 winter 0.25 | rests under | 0: always  142/0.07/1.9/100 never  147/0.12/1.4/100 autumn  143/0.09/1.7/100 spring  146/0.10/1.7/100 | 0.1: always  117/0.11/1.4/ 65 never  117/0.11/1.4/ 65 autumn  117/0.11/1.4/ 65 spring  117/0.11/1.4/ 65 | 0.3: always  147/0.34/0.4/ 42 never  147/0.34/0.4/ 42 autumn  147/0.34/0.4/ 42 spring  147/0.34/0.4/ 42
+hungry  fat 400 weight 0.5 winter 0.00 | rests under | 0: always  200/0.07/2.7/100 never  230/0.19/1.7/100 autumn  211/0.11/2.2/100 spring  216/0.12/2.3/100 | 0.1: always  218/0.21/1.6/ 76 never  218/0.21/1.6/ 76 autumn  218/0.21/1.6/ 76 spring  218/0.21/1.6/ 76 | 0.3: always  251/0.89/0.5/ 57 never  251/0.89/0.5/ 57 autumn  251/0.89/0.5/ 57 spring  251/0.89/0.5/ 57
+hungry  fat 400 weight 0.5 winter 0.25 | rests under | 0: always  129/0.00/3.8/100 never  137/0.01/2.7/100 autumn  131/0.01/3.3/100 spring  133/0.01/3.3/100 | 0.1: always  113/0.01/2.6/ 66 never  113/0.01/2.6/ 66 autumn  113/0.01/2.6/ 66 spring  113/0.01/2.6/ 66 | 0.3: always  156/0.16/0.8/ 43 never  156/0.16/0.8/ 43 autumn  156/0.16/0.8/ 43 spring  156/0.16/0.8/ 43
+hungry  fat 400 weight 1 winter 0.00 | rests under | 0: always  382/0.77/1.5/100 never  355/0.92/1.1/100 autumn  369/0.82/1.2/100 spring  370/0.85/1.3/100 | 0.1: always  321/0.87/1.0/ 78 never  321/0.87/1.0/ 78 autumn  321/0.87/1.0/ 78 spring  321/0.87/1.0/ 78 | 0.3: always  267/1.21/0.4/ 57 never  267/1.21/0.4/ 57 autumn  267/1.21/0.4/ 57 spring  267/1.21/0.4/ 57
+hungry  fat 400 weight 1 winter 0.25 | rests under | 0: always  299/0.14/1.9/100 never  279/0.19/1.5/100 autumn  289/0.16/1.7/100 spring  291/0.17/1.8/100 | 0.1: always  233/0.16/1.5/ 72 never  233/0.16/1.5/ 72 autumn  233/0.16/1.5/ 72 spring  233/0.16/1.5/ 72 | 0.3: always  190/0.33/0.6/ 46 never  190/0.33/0.6/ 46 autumn  190/0.33/0.6/ 46 spring  190/0.33/0.6/ 46
+== one_body_heavy5.py: only walking is heavy; busy when full in a part of the year
+always   fat 400 weight 0.00 winter 0.00 | busy 0/0.00 rests 109/0.06 | least felt: busy 0/0.00 | half a year busy, from 0 .125 ... : 2/0.00 26/0.02 74/0.05 88/0.04 19/0.01 2/0.00 0/0.00 0/0.00
+always   fat 400 weight 0.00 winter 0.25 | busy 0/0.00 rests 31/0.00 | least felt: busy 0/0.00 | half a year busy, from 0 .125 ... : 0/0.00 2/0.00 7/0.00 6/0.00 1/0.00 0/0.00 0/0.00 0/0.00
+always   fat 400 weight 0.25 winter 0.00 | busy 13/0.00 rests 183/0.22 | least felt: 0.50 from 0.750 4/0.00 | half a year busy, from 0 .125 ... : 61/0.03 134/0.10 183/0.19 181/0.18 93/0.07 13/0.01 4/0.00 12/0.00
+always   fat 400 weight 0.25 winter 0.25 | busy 1/0.00 rests 65/0.02 | least felt: busy 1/0.00 | half a year busy, from 0 .125 ... : 9/0.00 31/0.00 51/0.01 46/0.01 15/0.00 2/0.00 1/0.00 2/0.00
+always   fat 400 weight 0.50 winter 0.00 | busy 307/0.09 rests 233/0.46 | least felt: 0.50 from 0.625 89/0.06 | half a year busy, from 0 .125 ... : 297/0.17 286/0.32 269/0.46 244/0.42 182/0.23 89/0.06 133/0.05 267/0.10
+always   fat 400 weight 0.50 winter 0.25 | busy 154/0.00 rests 103/0.05 | least felt: 0.25 from 0.875 41/0.01 | half a year busy, from 0 .125 ... : 130/0.01 138/0.03 135/0.04 117/0.04 77/0.01 46/0.00 56/0.00 101/0.01
+always   fat 400 weight 1.00 winter 0.00 | busy 428/0.81 rests 274/0.93 | least felt: 0.25 from 0.875 243/0.52 | half a year busy, from 0 .125 ... : 386/0.87 348/0.98 312/1.03 289/0.94 275/0.71 264/0.48 336/0.64 404/0.81
+always   fat 400 weight 1.00 winter 0.25 | busy 361/0.16 rests 170/0.20 | least felt: 0.25 from 0.875 157/0.10 | half a year busy, from 0 .125 ... : 297/0.18 272/0.21 243/0.22 218/0.20 197/0.13 192/0.09 238/0.12 291/0.15
+hungry   fat 200 weight 0.00 winter 0.00 | busy 1/0.00 rests 15/0.00 | least felt: busy 1/0.00 | half a year busy, from 0 .125 ... : 3/0.00 8/0.00 13/0.00 13/0.00 6/0.00 2/0.00 1/0.00 1/0.00
+hungry   fat 200 weight 0.00 winter 0.25 | busy 0/0.00 rests 9/0.00 | least felt: busy 0/0.00 | half a year busy, from 0 .125 ... : 1/0.00 3/0.00 5/0.00 4/0.00 2/0.00 1/0.00 1/0.00 1/0.00
+hungry   fat 200 weight 0.25 winter 0.00 | busy 22/0.00 rests 56/0.04 | least felt: 0.50 from 0.750 14/0.00 | half a year busy, from 0 .125 ... : 30/0.01 43/0.02 53/0.04 49/0.03 34/0.01 16/0.00 14/0.00 22/0.00
+hungry   fat 200 weight 0.25 winter 0.25 | busy 14/0.00 rests 22/0.00 | least felt: 0.50 from 0.750 9/0.00 | half a year busy, from 0 .125 ... : 15/0.00 19/0.00 22/0.00 20/0.00 15/0.00 10/0.00 9/0.00 11/0.00
+hungry   fat 200 weight 0.50 winter 0.00 | busy 79/0.04 rests 114/0.18 | least felt: 0.50 from 0.750 61/0.03 | half a year busy, from 0 .125 ... : 91/0.08 106/0.14 116/0.17 108/0.15 88/0.09 63/0.04 61/0.03 79/0.05
+hungry   fat 200 weight 0.50 winter 0.25 | busy 47/0.00 rests 48/0.01 | least felt: 0.50 from 0.750 32/0.00 | half a year busy, from 0 .125 ... : 45/0.00 51/0.01 53/0.01 49/0.01 41/0.00 33/0.00 32/0.00 39/0.00
+hungry   fat 200 weight 1.00 winter 0.00 | busy 219/0.52 rests 204/0.67 | least felt: 0.25 from 0.875 192/0.49 | half a year busy, from 0 .125 ... : 216/0.59 216/0.67 214/0.71 207/0.65 200/0.56 193/0.46 200/0.47 214/0.53
+hungry   fat 200 weight 1.00 winter 0.25 | busy 141/0.07 rests 116/0.10 | least felt: 0.25 from 0.875 110/0.06 | half a year busy, from 0 .125 ... : 131/0.08 132/0.10 131/0.11 126/0.10 120/0.08 115/0.06 119/0.06 127/0.07
+starving fat   1 weight 0.00 winter 0.00 | busy 312/0.00 rests 318/0.00 | least felt: busy 312/0.00 | half a year busy, from 0 .125 ... : 314/0.00 315/0.00 317/0.00 318/0.00 317/0.00 316/0.00 314/0.00 313/0.00
+starving fat   1 weight 0.00 winter 0.25 | busy 154/0.00 rests 162/0.00 | least felt: busy 154/0.00 | half a year busy, from 0 .125 ... : 157/0.00 158/0.00 159/0.00 159/0.00 159/0.00 158/0.00 157/0.00 157/0.00
+starving fat   1 weight 0.25 winter 0.00 | busy 539/0.01 rests 455/0.03 | least felt: rests 455/0.03 | half a year busy, from 0 .125 ... : 507/0.01 481/0.02 465/0.03 471/0.03 494/0.02 518/0.01 531/0.01 527/0.01
+starving fat   1 weight 0.25 winter 0.25 | busy 493/0.00 rests 393/0.00 | least felt: rests 393/0.00 | half a year busy, from 0 .125 ... : 452/0.00 430/0.00 417/0.00 422/0.00 441/0.00 462/0.00 474/0.00 470/0.00
+starving fat   1 weight 0.50 winter 0.00 | busy 547/0.12 rests 459/0.26 | least felt: rests 459/0.26 | half a year busy, from 0 .125 ... : 510/0.17 483/0.23 469/0.26 477/0.22 503/0.17 527/0.13 539/0.12 533/0.13
+starving fat   1 weight 0.50 winter 0.25 | busy 504/0.01 rests 408/0.01 | least felt: rests 408/0.01 | half a year busy, from 0 .125 ... : 463/0.01 442/0.01 430/0.01 437/0.01 456/0.01 476/0.01 486/0.01 481/0.01
+starving fat   1 weight 1.00 winter 0.00 | busy 522/0.88 rests 436/0.96 | least felt: rests 436/0.96 | half a year busy, from 0 .125 ... : 481/0.93 457/0.97 447/0.98 459/0.94 484/0.89 506/0.86 514/0.87 505/0.89
+starving fat   1 weight 1.00 winter 0.25 | busy 502/0.19 rests 409/0.21 | least felt: rests 409/0.21 | half a year busy, from 0 .125 ... : 458/0.20 439/0.21 431/0.22 439/0.21 459/0.19 476/0.18 484/0.18 476/0.19

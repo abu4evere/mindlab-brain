@@ -2,6 +2,7 @@
 The land of the people (growing.py) is not changed. Two laws are other here:
   year   how fast fruits ripen goes up and down like a wave, 1 at midsummer, `cold` at midwinter, once in `year` steps. Before: a sudden switch every 2,000 steps. Nothing tells anybody the day
   fat    a body lives on its fat all the time, 1/`burn` of it each step, and so much slower his hunger rises. Before: fat only burned when hunger was at its worst (that still holds, for what is left)
+  heavy  ADDED 30 December on the creator's yes ("yes build the land where fat is heavy"): a step in which a body walks costs 1 + `weight` x its fat times the hunger, fat counted in whole hungers; standing still costs no more than before. The same all the year
 Nobody is told any of it, and no sense says how fat one is. `turning(Base)` makes such a land out of growing.Ground or of the faster one the Bobs live in (studies/growing/long.py)."""
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ class Turning(More):
     wave: bool = True               # False: the old switch
     burn: float = 400               # steps in which fat would be gone but for a third (1/e); 0: the old law
     still: bool = False             # no seasons at all: always the middle of the wave (a control)
+    weight: float = 0.0             # how much more a walking step costs for each whole hunger of fat; 0: fat weighs nothing
 
 
 def phase(t, laws):
@@ -55,11 +57,17 @@ KNOWN = {}
 def lean(Body):
     if Body not in KNOWN:
         class Lean(Body):
-            lean = True
+            lean, walks = True, False
+
+            def _move(self, a):
+                self.walks = a < 3
+                super()._move(a)
 
             def cost(self):
-                """Hunger of one step, less what the fat gives."""
+                """Hunger of one step, more when he walks with fat on him, less what the fat gives."""
                 L, all_ = self.land.laws, super().cost()
+                if self.walks and L.weight:
+                    all_ *= 1 + L.weight * self.fat
                 give = min(all_, self.fat / L.burn) if L.burn else 0.0
                 self.fat -= give
                 return all_ - give
