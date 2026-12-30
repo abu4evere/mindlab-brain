@@ -3,6 +3,8 @@ All three kinds live by the exact learner of own_eyes.py, "both alone again need
   near    his curiosity pulls at the move of this moment, as always
   far     besides, what his curiosity would pull now in each kind of moment he has lived gets a worth in the long run, by the same learner, .9 a step, beside relief; worked out anew every 50 steps, no old pull is kept
   false   as far, just as strong and just as steady, but the pulls have changed places by dice (once, at birth): he is drawn to what does NOT interest him more than anything else
+  new     (added 30 December, after the first three) near, and besides the long-run worth of how UNLIKE anything he tried a moment and move are: x (X'X + hold)^-1 x, with all his own tries of that move as X. As strong, on the mean of his moments, as his own pulls are in far, no stronger
+  nothing the very same numbers of unlikeness at every moment of his life, but handed to his moments in the order of a direction thrown by dice at birth: as strong, as steady, fading as fast, only that it says nothing about what he knows (the council, 3 of 3)
 THE JUDGE: how well moments he never lived can be foretold: 12 bodies that wander by dice (each move held for 1 to 4 steps) for 400 steps in another copy of his land. Squared error of all senses and needs together / their spread; less is better, 100 = no better than always saying the usual. Told by his own forecasts, and by plain lines laid through the moments he lived (how much his life has to teach).
   python far.py check land        python far.py run workers first last        python far.py show first last"""
 import json
@@ -16,12 +18,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 W, A = O.W, O.A
 W.KEEP = W.KEEP + ("Reg",) if "Reg" not in W.KEEP else W.KEEP
-KINDS, OUT, FORM, ASKED = ("near", "far", "false"), O.OUT / "far", "both alone again need held", (480, 1_008, 2_016)
+KINDS, OUT, FORM, ASKED = ("near", "far", "false", "new", "nothing"), O.OUT / "far", "both alone again need held", (480, 1_008, 2_016)
 file = lambda arm, s: OUT / arm / f"{s}.json"
 
 
 class Far(O.Exact):
-    long, swap, W2, Reg = False, None, None, None
+    long, swap, W2, Reg, kind, course = False, None, None, None, None, None
 
     def learn(self, before, a, after):
         if self.n == 0:
@@ -41,6 +43,8 @@ class Far(O.Exact):
         """As own_eyes.worths, with two pays side by side; the best move is the best of the sum."""
         k, d = self.k, X.shape[1]
         pay = np.c_[g, self.pulls()[self.Reg[at], a] if self.long else np.zeros(len(g))]
+        if self.kind in ("new", "nothing"):
+            pay[:, 1] = self.unlike(at, a) * (pay[:, 1].mean() or 0.0)
         own = [np.flatnonzero(a == q) for q in range(k)]
         hold = O.HOLD
         while True:
@@ -50,6 +54,18 @@ class Far(O.Exact):
             hold *= 10
         self.W2 = w.T.reshape(2, k, d)                                      # relief, curiosity
         return self.W2.sum(0)
+
+    def unlike(self, at, a):
+        """For each of his moments: how unlike all his tries of that move it is, seen from now; its mean is 1. (nothing: the very same numbers, but handed to his moments in the order in which they lie along a direction thrown by dice at birth.)"""
+        X, u = np.c_[self.see(self.S[at], self.B[at], self.P[at])[:, :-1], np.ones(len(at))], np.empty(len(at))
+        for q in range(self.k):
+            i = a == q
+            x = X[i]
+            u[i] = np.einsum("ij,jk,ik->i", x, np.linalg.inv(x.T @ x + np.eye(x.shape[1]) * 1e-2 * max(1, len(x))), x)
+        if self.kind == "nothing":
+            Z = (X[:, :-1] - X[:, :-1].mean(0)) / (X[:, :-1].std(0) + 1e-6)
+            u = np.sort(u)[np.argsort(np.argsort((Z * self.course[a][:, :Z.shape[1]]).sum(1)))]
+        return u / u.mean()
 
     @staticmethod
     def once(X, own, pay, nxt, k, d, hold):
@@ -159,6 +175,7 @@ def live(arm, s, steps=2_016):
         p = Far(ag, "alone", "usual", 0.0)
         p.what, p.again, p.need, p.long, p.count = "both", True, True, arm != "near", np.zeros((3, 4))
         p.swap = np.random.default_rng([seed, 76]).permutation(ag.cfg.lp_protos * 4) if arm == "false" else None
+        p.kind, p.course = arm, np.random.default_rng([seed, 78]).standard_normal((4, 64))
         copies.append(p)
         return ag
 
@@ -202,7 +219,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "check":
         s = int(a[1])
-        for arm in KINDS:
+        for arm in a[2:] or KINDS:
             r = live(arm, s, 500)
             print(arm, "told", np.round(np.mean([x[2:] for x in r["told"]], 0), 3), "count", np.round(r["count"], 1).tolist(), "children", r["children"], round(r["seconds"]), "s", flush=True)
     elif a[0] == "run":

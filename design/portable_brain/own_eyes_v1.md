@@ -101,3 +101,17 @@ The chosen copy differs from Bob himself in several things at once: what the lin
 **What it decides:** may we say that working it out *exactly* does it? Only if the exact one is better than the best slow one in the three worlds taken together (its smallest gain larger, and better in at least two of three). Otherwise the words are: straight lines on what he sees, feels and lived, learnt directly from his relief, do it, however they are learnt.
 **Seen before writing this (one practice Bob, 990000):** Snake, Button World, Snake again: slow .03: 15.6, 3.8, 12.6; slow .1: 20.3, 5.9, 20.4; slow .3: 12.8, 8.8, 25.9; exact 21.0, 7.7, 18.8. So the slow one may well be as good.
 **Guesses:** the best slow one is as good as the exact one by the rule above: 60 %. The chosen form with mixed-up reliefs is worse than Bob himself in all three worlds: 85 %.
+
+# STEP (c): what should his curiosity listen to? (30 December, 06:39; practice; written before its run)
+**Looked first in 53 lives already lived** (five check lands, the chosen copy, curiosity as today; `council_exact_r2.txt`: DeepSeek asked for this cheap step). For each kind of moment (8 situations x 4 moves) and stretch of 300 steps: how much did the stretch teach (lines through his life, every moment left out of its own fit)? Two halves of the same moments agree on it at .49 (rank), so there is something to find. Which sign, known before the stretch, goes with it (+- .03 to .04, 102 stretches):
+
+| his curiosity's pull of today | progress so far, measured with lines | how rarely he tried it there | how wrong he still is | **how unlike all his own tries of that move the moment is** |
+|---|---|---|---|---|
+| **-.03** | +.11 | +.15 | +.15 | **+.22** |
+
+**So his curiosity of today does not know where there is something to learn.** My proposal (better forecasts under the same progress) is only a weak compass; unlikeness is twice as good, and still weak. It is old: Li, Littman, Mansley 2009 with this very learner; Henaff and others 2022.
+**The council (3 of 3; Grok still at its limit): this is a NEW WISH, not the old one with better ears.** From "am I getting better at this?" to "have I lived anything like this?". It names no food, place or thing, but we would be choosing it. **So whatever comes, it goes into no Bob without the creator's own yes.** It is only looked at here, in a copy on the check lands.
+**The copy, "new":** his own curiosity stays; beside it unlikeness gets a worth in the long run by the same exact learner, afresh every 50 steps, on the mean of his moments as strong as his own pulls were.
+**Its twin, "nothing"** (made anew on the council's word, 3 of 3): the very same numbers of unlikeness, fading as fast, but handed to his moments in the order of a direction thrown by dice at birth.
+**The rule (ChatGPT asked for a least size):** a look on new lands is only proposed if at 2,016 steps his life teaches more (lines on moments nobody of them lived) than near and than nothing, by 2 of 100 or more on the mean and in at least 4 of 5 lands each, and at most 5 of 60 more die than near.
+**Guesses:** the rule is met: 25 % (ChatGPT 40, Gemini 55 to 65, DeepSeek 15). It teaches more than near at all: 60 %. More than 5 more die: 50 %.

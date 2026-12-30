@@ -13,3 +13,10 @@
 
 **The control it asks for:** the same moments, the same number of moves, but random moves held on to for as long as his own stretches last; judged by how well he foretells fixed moments he never lived, never by the curiosity he collected. And one kind whose curiosity looks no step ahead, as today.
 **Not found:** any test of learning progress with an exact learner against such equal wandering.
+
+# Added 06:18: what should curiosity listen to (search summaries only, no paper opened)
+- Li, Littman, Mansley, AAMAS 2009, [Online exploration in least-squares policy iteration](https://aamas.csc.liv.ac.uk/Proceedings/aamas2009/pdf/01_Full%20Papers/12_66_FP_0318.pdf): the very learner of this night with an exploration rule beside it; what is not well known yet is taken to be good. **So the pair "exact worths + drawn to the little known" is old.** Whatever we find with it is theirs first.
+- Henaff, Raileanu, Jiang, Rocktaschel, NeurIPS 2022, [Exploration via elliptical episodic bonuses](https://arxiv.org/abs/2210.05805): how unlike everything met so far a moment is, measured with the same table a least-squares fit needs; with one box for each kind of moment it is the same as counting (1 / tries).
+- Tziortziotis and others, [Randomised Bayesian least-squares policy iteration](https://arxiv.org/abs/1904.03535): the unsureness of the fit itself decides what is tried.
+- "Beyond noisy TVs: learning progress monitoring", 2025, [2509.25438](https://arxiv.org/abs/2509.25438): pays for the model getting better, not for its error nor for newness; close to Bob's own curiosity.
+- Poli and others, Cognition 2022, [learning progress and perceptual novelty](https://pmc.ncbi.nlm.nih.gov/articles/PMC9194910): people's exploring goes with both; the evidence for learning progress alone is mixed.
