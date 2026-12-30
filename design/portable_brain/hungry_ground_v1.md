@@ -59,3 +59,5 @@ If he fails at 20 where it would pay: the next look lets the meal smell stronger
 Council: ChatGPT, Gemini, DeepSeek, two rounds, 12:31 and 12:46 (`council_ground.txt`; Grok's free limit reached).
 
 Before this was written the code was tried on one number that is never counted (31,000,001, 1,200 to 1,500 steps); its choices were not used for anything here.
+
+**Added while the Bobs were running, before any result was seen (12:58):** a second count from the raw files and this plan's words (`portable/studies/ahead/second.py`; interval by Student's t instead of drawing lots). Prior work, read at the same time: `other_agents.md`, last part. The nearest: artificial foragers that leave a bush too late by the plain rule and just in time by their own way of counting (Wispinski and others 2023). So our third reading is known; what is asked here, a hurt first and then the dark, in one short life, we did not find. That is one hour of searching, no claim.
