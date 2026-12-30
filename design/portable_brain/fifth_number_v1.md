@@ -79,11 +79,11 @@ Part 1: 16 lands, two arms, 160,000 steps. Part 2: 48 lands, four neighbourhoods
 | Part 2, newborns, mean over 48 lands | steps lived | meals, first 2,000 steps | children of 100 |
 |---|---|---|---|
 | ordinary among ordinary | 2,150 | 20.3 | 15.5 |
-| **ordinary among late** | 1,199 | 11.1 | **0.4** |
+| **ordinary among late** | 1,199 | 11.1 | **0.3** |
 | **late among late** | 2,613 | 25.8 | **46.4** |
 | late among ordinary | 4,266 | 40.9 | 164.8 |
 
-**2. "The bar went up by itself": yes.** Among late ones an ordinary newborn has 0.4 children of 100 instead of 15.5 (-15.1 [-19.8, -10.6]). He hardly has any.
+**2. "The bar went up by itself": yes.** Among late ones an ordinary newborn has 0.3 children of 100 (2 children of 576 newborns) instead of 15.5 (-15.1 [-19.8, -10.6]). He hardly has any.
 **3. "They climbed it": yes.** A late newborn among late ones has 46.4 (+46.0 [+36.5, +55.7] against the ordinary one there).
 **4. Told in any case:** late among late do better than ordinary among ordinary in all three: children +30.9 [+21.9, +40.1], steps lived +463 [+230, +713], meals +5.5 [+3.6, +7.4]. So they do not only run to stay in the same place: the same land also carries more of them (bodies alive at the end of part 1: 37.7 against 28.4 in the sham).
 
@@ -104,5 +104,7 @@ Part 1: 16 lands, two arms, 160,000 steps. Part 2: 48 lands, four neighbourhoods
 | all three | 55% | yes |
 | late among late better than ordinary among ordinary, children | 45% | yes |
 | ... steps lived | 15% | **yes: here I was most wrong.** I took the food of a land for a fixed cake. Those who tell good from bad waste less of it and sow more good fruit [my reading, not tested] |
+
+![the land chose](fifth_number_v1.png)
 
 **For the creator:** whether children of the main line may inherit trust from now on. Main Bob is unchanged until they say so.
