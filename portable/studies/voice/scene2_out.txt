@@ -1,0 +1,22 @@
+6 seeds of 6,000 steps, walkers of ours in Bob's place: of 100 scenes he eats (of those with a closed fruit); hunger felt in 1,000 steps; starved; calls in a scene, closed / ripe; the other came, of 100
+  come goes to the call     now     100 (100)   felt    2   starved  0.0   calls 0.00 / 0.00   came   0
+  come goes to the call     other    75 ( 50)   felt   39   starved  0.0   calls 0.00 / 0.00   came   0
+  come goes to the call     never    75 ( 50)   felt   37   starved  0.0   calls 0.00 / 0.00   came   0
+  come any side             now      75 ( 50)   felt   41   starved  0.2   calls 0.00 / 0.00   came   0
+  come any side             other    75 ( 50)   felt   37   starved  0.0   calls 0.00 / 0.00   came   0
+  come any side             never    75 ( 50)   felt   37   starved  0.0   calls 0.00 / 0.00   came   0
+  come dice                 now       3 (  0)   felt  465   starved 81.7   calls 1.94 / 1.97   came   0
+  come dice                 other     3 (  0)   felt  466   starved 81.7   calls 1.95 / 1.94   came   0
+  come dice                 never     3 (  0)   felt  466   starved 81.7   calls 1.95 / 1.94   came   0
+  call calls at the closed  now      92 ( 84)   felt   10   starved  0.0   calls 1.00 / 0.00   came  50
+  call calls at the closed  other    92 ( 84)   felt   10   starved  0.0   calls 1.00 / 0.00   came  50
+  call calls at the closed  never    50 (  0)   felt  263   starved 15.0   calls 1.00 / 0.00   came   0
+  call never calls          now      50 (  0)   felt  263   starved 15.0   calls 0.00 / 0.00   came   0
+  call never calls          other    92 ( 84)   felt   10   starved  0.0   calls 0.00 / 0.00   came  50
+  call never calls          never    50 (  0)   felt  263   starved 15.0   calls 0.00 / 0.00   came   0
+  call always calls first   now      91 ( 84)   felt   10   starved  0.0   calls 1.00 / 1.00   came  50
+  call always calls first   other    91 ( 84)   felt   10   starved  0.0   calls 1.00 / 1.00   came  50
+  call always calls first   never    50 (  0)   felt  267   starved 15.0   calls 1.00 / 1.00   came   0
+  call dice                 now      11 (  0)   felt  440   starved 69.5   calls 2.82 / 2.93   came  46
+  call dice                 other    10 (  1)   felt  444   starved 70.3   calls 2.82 / 2.92   came  45
+  call dice                 never    10 (  0)   felt  449   starved 70.8   calls 2.80 / 2.96   came   0
