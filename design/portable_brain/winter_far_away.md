@@ -20,3 +20,12 @@ Looking further with everything (.999) is no simple way out: a life has 8,000 st
 2. birth and death may choose how loudly hunger speaks when something he senses changes (a wish shaped by the land, not by us);
 3. two ways of counting side by side, a near and a far one (Fedus and others 2019).
 The look with the holes (`hungry_ground_v1.md`) says first whether a longer look can be learned at all in a short life.
+
+## Added at 13:30: it is three things, not two (the council, and the land's code)
+The text above says two things are needed. That was not enough. **In his land fat only burns when hunger is at its worst, and then it holds hunger just below the worst.** So in winter a fat Bob feels exactly as hungry as a thin one. He only does not die; and who dies is gone with his brain. Nobody can learn from that in his own life, however far he looks and however many winters he meets.
+1. **Notice:** something he can sense must come before winter. Now it comes by a sudden switch.
+2. **Care:** it must be near enough to count.
+3. **Feel that it helped:** fat must make winter easier to bear, not only keep him alive.
+
+And his life holds one or two winters. The creator said "maybe not 1 not 2 but several times"; Gemini's way to that is a short year.
+**What a copy could try (the creator decides, nothing built):** a year of about 800 steps that turns like a wave, and fat that burns a little all the time so that hunger rises more slowly. The old fat law beside it as control. Two Bobs, .97 and .99. Both changes are chosen by us because they make learning possible at all; they do not tell him anything (`council_winter.txt`).
