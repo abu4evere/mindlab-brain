@@ -72,3 +72,26 @@ Checked for (a): with it switched off nothing in a life changes. First practice 
 **The judge, two of them:** how well he foretells moments he never lived, and how well plain lines laid through the moments he lived foretell them (how much his life has to teach, whoever reads it). Never curiosity collected. Told beside: which moves curiosity chose when full and hungry, meals, children, life, the fruit exam.
 **Rule:** a look on lands never used is only planned if, at 2,016 steps, the life of *far* has more to teach than that of *near* and than that of *false*, in at least 4 of the 5 lands each.
 **Guesses:** curiosity chooses clearly more moves when full in far than in near: 90 %. The rule is met: 25 %. Fewer good fruits in far than in near: 65 %.
+
+# RESULTS OF STEP (a), hunger beside everything he sees (05:50; practice: 24 practice Bobs, 5 check lands)
+| "both alone again", held | Snake | Snake again | Button World hunger | land score | alive of 100 | smallest gain |
+|---|---|---|---|---|---|---|
+| Bob himself | 6.0 | 3.4 | 11.3 | 26.8 | 68 | |
+| without need | 9.5 | 7.9 | 4.6 | 58.8 | 70 | +.72 |
+| **with need** | **13.7** | **16.7** | 8.0 | 57.3 | 82 | **+.91** |
+
+**By the rule written before, need stays** (+.91 against +.72). It gives in Snake and takes in Button World, where it is still better than Bob himself.
+**Guesses against what came:** Snake at least as good (60 %): yes. Land within 8 (70 %): yes. Button World hunger 6 or less (55 %): **no**, 8.0. A full Bob bites good fruit less often than Bob himself (75 %): **no**, 9.0 against 8.9 of 100 full steps. Fewer children (60 %): 2 against 3 for Bob himself, 4 without need; far too few to say.
+**Read:** knowing his hunger makes him learn better, it does not make him want something else when he is full. When full he still walks, turns and digs about as before. (Bob himself was lived again on the five lands to see this; everything else in those lives came out the same as in the first grid.)
+
+# RESULTS OF STEP (b), curiosity that looks ahead (06:02; five check lands, 60 Bobs a kind)
+| | he foretells unseen moments at 480, 1,008, 2,016 steps (less is better) | plain lines through his life do | late fruit score | good fruits | alive of 60 | curiosity chose the move, of 100: full, a little hungry, hungry |
+|---|---|---|---|---|---|---|
+| near (as today) | 123, 106, 88 | 80, 67, 61.7 | 60.3 | 23.4 | 50 | 2, 3, 4 |
+| far | 124, 103, 92 | 79, 66, 61.9 | 48.5 | 20.4 | 40 | 11, 12, 21 |
+| false (pulls changed places) | 147, 117, 101 | 90, 72, 64.0 | 18.2 | 12.8 | 18 | 43, 44, 57 |
+
+"Everything stays as it is" gives 89.
+**The rule is not met: dropped.** The life of far has more to teach than that of near in 2 of 5 lands (asked: 4), than that of false in 5 of 5.
+**Guesses:** curiosity chooses clearly more moves when full (90 %): yes, 11 against 2 of 100. The rule is met (25 %): no. Fewer good fruits (65 %): yes.
+**Read:** a longer view gave his curiosity more to say, but nothing more to learn, and it cost food and lives. The measure under it is the weak part: his curiosity asks "do my forecasts get better?", and his forecasts are hardly better than "everything stays as it is". A curiosity can not be better than the forecasts it listens to.
