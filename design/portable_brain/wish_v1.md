@@ -6,7 +6,9 @@
 
 **What is a gift in it (all three of the council, and they are right):** the *wish to have a hold on his own senses* is given by us, and so are "louder or quieter", the dozen steps, and how far he looks ahead (.9). It is no knowledge of the world. So it would be a new feeling in Bob: **only with the creator's yes.** This file is practice only.
 
-**Known.** Horde (Sutton 2011), UNREAL (Jaderberg 2016), Scheduled Auxiliary Control (Riedmiller 2018), Simple Sensor Intentions (Hertweck 2020), competence progress (Baranes & Oudeyer 2013), Forestier 2017, and subtasks of "reaching a feature" in Sutton's later plan (named from memory; to be looked up before any use). Nothing to claim.
+**Known.** Horde (Sutton 2011), UNREAL (Jaderberg 2016), Scheduled Auxiliary Control (Riedmiller 2018), Simple Sensor Intentions (Hertweck 2020), competence progress (Baranes & Oudeyer 2013), Forestier 2017, and, looked up at 00:48 (search summaries only): **Independently controllable factors** (Thomas and others 2017, [arXiv 1708.01289](https://arxiv.org/abs/1708.01289), and 2018, [1802.09484](https://arxiv.org/abs/1802.09484)): each way of acting is to change its own feature and leave the others alone. That is the council's repair, word for word. And **reward-respecting subtasks** (Sutton and others 2023, [2202.03466](https://arxiv.org/abs/2202.03466)): a subtask keeps the real reward and adds a little for one feature at its end; such long moves are more use for planning than others. Nothing to claim.
+
+**Does play make better hunters in animals?** Not sure at all (search summaries only). Otters who juggle stones more were no better at food puzzles, and they juggled more when hungry than when full ([2020](https://www.sciencedaily.com/releases/2020/05/200505190548.htm)). A model says play can pay even if it is poor practice and costs more than foraging ([Mallpress and Spinka 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10507573/)). So "no better at finding food" would not be strange.
 
 **Council, 00:41** (`council_wish_r1.txt`; ChatGPT, Gemini, DeepSeek; Grok at its free limit; opinions, not sign-off). All three alike: in this land all smells rise and fall together, so "louder" may be one habit under twelve names; first show that he can move **one** smell apart from the others. Only when needs are quiet. Kills it: wishes thrown by dice, or plain wandering of the same length, do as well. Chances that it helps him find fruit or animals later: 40, 30, 10; that wishes picked by progress beat wishes by dice: 30, 40, 30.
 
@@ -16,6 +18,6 @@ Check lands 77 to 80, 20 grown Bobs, from their own 2,000 moments, 12 steps in a
 ## Step 2: does a held wish lead to a fruit?
 Same Bobs, fruit 3 and 5 steps away, 12 steps, dice 21 and 4 of 100. One smell louder, the best single wish of each land: 69 and 25 of 100. That is about what he can do anyway (18 with his imagination, 38 with the new part), so a wish is no better way to food. If it is worth anything, then because he would *do* something when he is full.
 
-## Step 3: practice lives (running since 00:47)
+## Step 3: practice lives (running since 00:46)
 Lands 77 to 81, 12 Bobs each, 2,000 steps, imagination and new part in all. The wish speaks only while his hunger is below .3 (about 20 of 100 steps). Kinds: no wish; wish by dice; wish by progress; learned from mixed-up outcomes; one random move after another for the same moments.
 My guess before looking: no kind finds fruit at 5 steps clearly better than no wish (75 %); wish by progress no better than by dice (80 %).
