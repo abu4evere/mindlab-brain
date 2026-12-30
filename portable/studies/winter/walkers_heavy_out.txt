@@ -14,3 +14,49 @@ weight 0.5, midwinter .25, fat gone in 400, 40 lands from 0, 8 years counted
   from 0.875 hunger  27.1   felt   172   starved a year 0.219   fat 1.56   walks  75 of 100   good fruits in 100 steps 3.04   children 0
   chosen on the even lands: from 0.750 and smells; on the odd ones they feel 139 and 128 (+9 of 100); land by land +11 (error 11, 20 lands)
 158 s
+
+weight 0, midwinter .25, fat gone in 400, 40 lands from 0, 8 years counted
+  busy       hunger   7.6   felt    28   starved a year 0.011   fat 2.98   walks 100 of 100   good fruits in 100 steps 3.61   children 136
+  rests      hunger  20.1   felt    98   starved a year 0.166   fat 0.75   walks  50 of 100   good fruits in 100 steps 1.70   children 0
+  smells     hunger  16.8   felt    80   starved a year 0.109   fat 1.18   walks  49 of 100   good fruits in 100 steps 2.10   children 0
+  trend      hunger  11.7   felt    57   starved a year 0.063   fat 1.89   walks  58 of 100   good fruits in 100 steps 2.60   children 10
+  from 0.000 hunger   9.7   felt    42   starved a year 0.034   fat 2.18   walks  64 of 100   good fruits in 100 steps 2.76   children 15
+  from 0.125 hunger  12.8   felt    59   starved a year 0.051   fat 1.79   walks  68 of 100   good fruits in 100 steps 2.54   children 2
+  from 0.250 hunger  14.5   felt    67   starved a year 0.096   fat 1.42   walks  67 of 100   good fruits in 100 steps 2.27   children 1
+  from 0.375 hunger  17.3   felt    85   starved a year 0.112   fat 1.26   walks  67 of 100   good fruits in 100 steps 2.15   children 0
+  from 0.500 hunger  16.7   felt    82   starved a year 0.131   fat 1.26   walks  66 of 100   good fruits in 100 steps 2.12   children 0
+  from 0.625 hunger  14.4   felt    67   starved a year 0.088   fat 1.47   walks  65 of 100   good fruits in 100 steps 2.30   children 0
+  from 0.750 hunger  10.6   felt    47   starved a year 0.052   fat 1.90   walks  63 of 100   good fruits in 100 steps 2.63   children 9
+  from 0.875 hunger   8.6   felt    36   starved a year 0.038   fat 2.18   walks  61 of 100   good fruits in 100 steps 2.79   children 24
+  chosen on the even lands: from 0.875 and busy; on the odd ones they feel 41 and 27 (+51 of 100); land by land +13 (error 5, 20 lands)
+
+weight 0.25, midwinter .25, fat gone in 400, 40 lands from 0, 8 years counted
+  busy       hunger  21.2   felt   117   starved a year 0.098   fat 2.03   walks 100 of 100   good fruits in 100 steps 3.76   children 4
+  rests      hunger  21.3   felt   113   starved a year 0.269   fat 0.82   walks  48 of 100   good fruits in 100 steps 1.66   children 0
+  smells     hunger  20.3   felt   113   starved a year 0.175   fat 1.18   walks  50 of 100   good fruits in 100 steps 2.16   children 0
+  trend      hunger  16.6   felt    88   starved a year 0.101   fat 1.77   walks  64 of 100   good fruits in 100 steps 2.97   children 2
+  from 0.000 hunger  17.2   felt    92   starved a year 0.103   fat 1.77   walks  69 of 100   good fruits in 100 steps 3.06   children 5
+  from 0.125 hunger  20.1   felt   111   starved a year 0.129   fat 1.59   walks  71 of 100   good fruits in 100 steps 2.90   children 3
+  from 0.250 hunger  21.7   felt   119   starved a year 0.169   fat 1.38   walks  70 of 100   good fruits in 100 steps 2.60   children 1
+  from 0.375 hunger  22.3   felt   122   starved a year 0.194   fat 1.17   walks  68 of 100   good fruits in 100 steps 2.32   children 0
+  from 0.500 hunger  22.6   felt   124   starved a year 0.209   fat 1.16   walks  68 of 100   good fruits in 100 steps 2.28   children 0
+  from 0.625 hunger  20.3   felt   109   starved a year 0.188   fat 1.33   walks  67 of 100   good fruits in 100 steps 2.41   children 0
+  from 0.750 hunger  19.2   felt   105   starved a year 0.137   fat 1.52   walks  68 of 100   good fruits in 100 steps 2.70   children 0
+  from 0.875 hunger  18.7   felt   103   starved a year 0.130   fat 1.67   walks  70 of 100   good fruits in 100 steps 2.91   children 2
+  chosen on the even lands: from 0.000 and trend; on the odd ones they feel 98 and 93 (+6 of 100); land by land +6 (error 10, 20 lands)
+
+weight 1, midwinter .25, fat gone in 400, 40 lands from 0, 8 years counted
+  busy       hunger  49.7   felt   378   starved a year 0.519   fat 1.42   walks 100 of 100   good fruits in 100 steps 3.93   children 0
+  rests      hunger  27.7   felt   181   starved a year 0.475   fat 0.92   walks  50 of 100   good fruits in 100 steps 1.69   children 0
+  smells     hunger  29.9   felt   205   starved a year 0.403   fat 1.14   walks  57 of 100   good fruits in 100 steps 2.33   children 0
+  trend      hunger  38.5   felt   277   starved a year 0.441   fat 1.30   walks  80 of 100   good fruits in 100 steps 3.12   children 0
+  from 0.000 hunger  39.8   felt   290   starved a year 0.487   fat 1.32   walks  81 of 100   good fruits in 100 steps 3.20   children 0
+  from 0.125 hunger  41.3   felt   305   starved a year 0.487   fat 1.26   walks  81 of 100   good fruits in 100 steps 3.15   children 0
+  from 0.250 hunger  39.8   felt   291   starved a year 0.509   fat 1.15   walks  76 of 100   good fruits in 100 steps 2.77   children 0
+  from 0.375 hunger  38.5   felt   274   starved a year 0.475   fat 1.00   walks  74 of 100   good fruits in 100 steps 2.54   children 0
+  from 0.500 hunger  36.8   felt   256   starved a year 0.472   fat 1.02   walks  73 of 100   good fruits in 100 steps 2.48   children 0
+  from 0.625 hunger  33.7   felt   224   starved a year 0.422   fat 1.09   walks  71 of 100   good fruits in 100 steps 2.60   children 0
+  from 0.750 hunger  35.4   felt   244   starved a year 0.441   fat 1.24   walks  76 of 100   good fruits in 100 steps 2.94   children 0
+  from 0.875 hunger  39.7   felt   287   starved a year 0.466   fat 1.27   walks  81 of 100   good fruits in 100 steps 3.10   children 0
+  chosen on the even lands: from 0.625 and rests; on the odd ones they feel 228 and 175 (+30 of 100); land by land +53 (error 18, 20 lands)
+447 s
