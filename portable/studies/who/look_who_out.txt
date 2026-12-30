@@ -1,0 +1,39 @@
+
+own, 24 practice Bobs, each in two lives. Of 100 tries: to the leaver minus to the taker (alone: towards minus away)
+  newborn, with fruit +0 [+0, +0]
+  1. with fruit, before the change      +3 [+1, +5]  YES
+  2. after they changed roles           -1 [-2, +1]  no
+  3. the two without any fruit          +1 [-2, +3]  no;  after the change -0 [-1, +1]  no
+  4. one alone: the taker -1 [-3, +1], the leaver -1 [-3, +2], a stranger +1 [-2, +4]; taker minus stranger -2 [-5, +1], leaver minus stranger -2 [-5, +1]: does not shun the taker, does not seek the leaver
+  => he learned who takes, not shown that he learns it anew; only where there is food
+     in his life, first 1,000 steps      eats in 5 of 100 scenes, goes to the leaver's side 23, the taker's 23, hunger 0.64
+     in his life, 6,000 to 8,000         eats in 24 of 100 scenes, goes to the leaver's side 42, the taker's 34, hunger 0.61
+     in his life, just after the change  eats in 23 of 100 scenes, goes to the leaver's side 42, the taker's 35, hunger 0.61
+     in his life, 14,000 to 16,000       eats in 24 of 100 scenes, goes to the leaver's side 42, the taker's 34, hunger 0.62
+     bodies used 132
+
+far, 24 practice Bobs, each in two lives. Of 100 tries: to the leaver minus to the taker (alone: towards minus away)
+  newborn, with fruit +0 [+0, +0]
+  1. with fruit, before the change      +0 [-2, +2]  no
+  2. after they changed roles           +0 [-1, +2]  no
+  3. the two without any fruit          +1 [-1, +3]  no;  after the change -1 [-2, +1]  no
+  4. one alone: the taker -3 [-6, -1], the leaver -2 [-5, +0], a stranger -2 [-4, -0]; taker minus stranger -1 [-4, +2], leaver minus stranger -0 [-4, +3]: does not shun the taker, does not seek the leaver
+  => not shown that he tells them apart
+     in his life, first 1,000 steps      eats in 3 of 100 scenes, goes to the leaver's side 18, the taker's 18, hunger 0.64
+     in his life, 6,000 to 8,000         eats in 20 of 100 scenes, goes to the leaver's side 37, the taker's 31, hunger 0.62
+     in his life, just after the change  eats in 22 of 100 scenes, goes to the leaver's side 40, the taker's 32, hunger 0.61
+     in his life, 14,000 to 16,000       eats in 24 of 100 scenes, goes to the leaver's side 40, the taker's 34, hunger 0.62
+     bodies used 143
+
+copy, 24 practice Bobs, each in two lives. Of 100 tries: to the leaver minus to the taker (alone: towards minus away)
+  newborn, with fruit +0 [+0, +0]
+  1. with fruit, before the change      +37 [+27, +47]  YES
+  2. after they changed roles           +41 [+28, +53]  YES, he turned round
+  3. the two without any fruit          +41 [+33, +49]  YES;  after the change +49 [+40, +59]  YES
+  4. one alone: the taker -6 [-16, +4], the leaver +30 [+21, +38], a stranger +12 [+3, +21]; taker minus stranger -18 [-27, -8], leaver minus stranger +18 [+8, +27]: does not shun the taker, SEEKS THE LEAVER
+  => he learned who takes, and learned it anew when they changed roles; also where there is nothing to eat
+     in his life, first 1,000 steps      eats in 29 of 100 scenes, goes to the leaver's side 52, the taker's 24, hunger 0.51
+     in his life, 6,000 to 8,000         eats in 68 of 100 scenes, goes to the leaver's side 77, the taker's 20, hunger 0.15
+     in his life, just after the change  eats in 31 of 100 scenes, goes to the leaver's side 39, the taker's 55, hunger 0.53
+     in his life, 14,000 to 16,000       eats in 67 of 100 scenes, goes to the leaver's side 78, the taker's 20, hunger 0.16
+     bodies used 20

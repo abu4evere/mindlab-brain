@@ -45,3 +45,30 @@ With one check number (31,000,001, never counted, one life of 8,000 steps of two
 | the relief copy, .9 | 90 | 90 | 85 to 95 | 55 |
 
 Line 2 for the copy: 75. The word "shuns" for any of them: 10.
+
+# What came out (30 December 2026, 17:34; nothing above this line was changed after the first Bob)
+144 lives, 16:54 to 17:34 on this PC. Both counts agree on every line (`portable/studies/who/look_who_out.txt`, `second_who_out.txt`).
+
+**The relief copy learned who takes and who does not, learned it anew when they changed roles, and went to the one who never takes also where there was nothing to eat.** What grew was a liking, not a disliking.
+
+| Of 100 tries, 95 of 100 | Bob himself | .99 | the relief copy |
+|---|---|---|---|
+| 1. with fruit: to the leaver minus to the taker | +3 [+1, +5] | 0 [-2, +2] | **+37 [+27, +47]** |
+| 2. after they changed roles | -1 [-2, +1] | 0 [-1, +2] | **+41 [+28, +53]** |
+| 3. no fruit, before / after | +1 / 0 | +1 / -1 | **+41 [+33, +49] / +49 [+40, +59]** |
+| 4. alone: the taker | -1 | -3 | -6 [-16, +4] |
+| alone: the leaver | -1 | -2 | **+30 [+21, +38]** |
+| alone: a stranger | +1 | -2 | +12 [+3, +21] |
+
+- **The relief copy: lines 1, 2 and 3 hold, line 4 does not.** By the words written before: "he learned who takes, and learned it anew when it changed", also without food. **Not:** "he shuns the one who takes". To the taker he goes less than to a stranger (-18 [-27, -8]), but he does not go away from him. To the leaver he goes more than to a stranger (+18 [+8, +27]). 23 of 24 Bobs lean that way, none the other.
+- **In his life** he eats in 29 of 100 scenes in his first 1,000 steps, in 68 before the change (50 is the most without knowing who), 31 just after it, 67 at the end. The first time he needed about 2,000 steps to be past 55, the second time about 5,000: what he had learned about them stood in his way (told only).
+- **Bob himself:** line 1 holds in both counts, but +3 of 100 is next to nothing, and it is gone afterwards; at most "he learned a trace that this smell means less food". He and the one who looks further hardly learn the room at all: 24 of 100 scenes at the end, and they starve about 135 times in 16,000 steps (the copy 20).
+
+**How I read it**
+- Going to the leaver's side brings a meal, so the leaver's smell itself became something good, and it stayed good without any fruit. That is how a liking can begin, with nobody writing it. For him it is a good expectation that hangs on a smell; I claim no more.
+- **Why no disliking?** The taker never costs him anything he feels. He only finds nothing there. "Nothing" is not a hurt, so nothing bad could hang on that smell. My guess for a next look: a disliking needs somebody who makes it worse for him, not only somebody who is no use.
+- It is also not hidden in the scene that this is about *somebody*: a smell that stood beside food would do the same. For a Bob a body is its smell.
+
+**Guesses:** the copy, line 1, 90: yes; line 2, 75: yes; "shuns", 10: no. Bob himself 55: yes by the letter, not in any size that matters; .99, 55: no. The council gave the copy 90, 85 to 95 and 55, Bob himself 45 to 75.
+
+**What it is not:** a counted test (practice Bobs, three kinds looked at), a social world, a change of the main Bob.
