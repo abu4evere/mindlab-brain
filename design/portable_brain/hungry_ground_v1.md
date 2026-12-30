@@ -61,3 +61,35 @@ Council: ChatGPT, Gemini, DeepSeek, two rounds, 12:31 and 12:46 (`council_ground
 Before this was written the code was tried on one number that is never counted (31,000,001, 1,200 to 1,500 steps); its choices were not used for anything here.
 
 **Added while the Bobs were running, before any result was seen (12:58):** a second count from the raw files and this plan's words (`portable/studies/ahead/second.py`; interval by Student's t instead of drawing lots). Prior work, read at the same time: `other_agents.md`, last part. The nearest: artificial foragers that leave a bush too late by the plain rule and just in time by their own way of counting (Wispinski and others 2023). So our third reading is known; what is asked here, a hurt first and then the dark, in one short life, we did not find. That is four quick searches, no claim.
+
+## What came out (30 December 2026, 14:23; 624 practice lives, a look and no proof; all numbers in `portable/studies/ahead/results_out.txt`)
+Of 100 moments beside a hole, how often his first move takes him in (steps 6,000 to 8,000); by dice 33:
+| who | the meal comes after | cold + meal | cold, empty | not cold, empty | not cold + meal | worth it to him? | the line |
+|---|---|---|---|---|---|---|---|
+| Bob himself (.97) | 1 | 53 | 17 | 30 | 48 | yes | **accepts the hurt** |
+| | 5 | 38 | 16 | 30 | 47 | yes | not shown (+8 [-1, +17] over the harmless empty one) |
+| | 20 | 30 | 18 | 31 | 46 | yes | not shown (-2 [-14, +10]) |
+| | 60 | 28 | 24 | 38 | 55 | no | not shown, and right so |
+| far (.99) | 1 | 54 | 18 | 29 | 54 | not clear | **accepts** |
+| | 5 | 38 | 19 | 28 | 48 | yes | **accepts**, barely (+10 [+2, +19]) |
+| | 20 | 35 | 14 | 24 | 44 | yes | on the edge: first count +11 [+0.3, +22], second count [-2, +24] |
+| | 60 | 36 | 15 | 33 | 43 | yes, barely | not shown (+3 [-8, +13]) |
+| the copy (.9) | 1 | 48 | 26 | 46 | 60 | yes | not shown |
+| | 5 | 55 | 34 | 49 | 61 | yes | not shown |
+| | 20 | 40 | 34 | 51 | 59 | no | not shown, and right so |
+| | 60 | 36 | 38 | 42 | 47 | no | not shown, and right so |
+| never learns | 5 | 37 | 37 | 36 | 36 | | knows nothing, as it must |
+
+Both counts agree on every line but one (far, 20 steps).
+
+**What it says**
+1. **A hurt with the good right behind it: yes.** Bob himself goes into the cold water when the meal comes at once, and stays out of the cold and empty one. Nobody told him either.
+2. **With 5 or 20 steps between them: not shown, though it would pay for him.** By the plan's words that is the third reading (could not learn it). At 5 steps it is open rather than a no.
+3. **He has not lost the late meal** (Gemini's question). Where the water is not cold he goes in for a meal that comes 20 or 60 steps later more than into the empty one (+14 and +16, second count, both above zero). So he can tie a meal to a step 60 steps back, in the dark. What keeps him out is that the hurt stands near and the meal far.
+4. **The one who looks further goes a little further**: 5 steps yes, 20 on the edge, 60 no. But set directly against Bob himself no difference is clear (at 20: +13 [-7, +33]). A hint that the look is the wall, no more.
+5. He also tells cold with a meal from cold without one even after 60 steps (+21 [+13, +29]), Bob himself does not (+4 [-6, +12]).
+6. **A weakness of the test:** a harmless empty hole is entered as often as by dice (24 to 51 of 100), so "more than a harmless one" is a hard line, and hardest for the copy, who walks into everything harmless.
+
+**My guesses:** right for Bob himself at 1, 20 and 60 and for far at 60; wrong for Bob at 5 (I said 60 in 100) and for the copy at 5 (70); far at 20 (30) undecided. ChatGPT gave Bob 80 at 5, too much; DeepSeek's 30 was nearest.
+
+**For pain:** a Bob who can only take a hurt whose good comes at once would make nothing of pain but running away. So the longer look comes before pain, as the creator decided. How he gets one (birth and death choose it, two looks side by side, a longer life to learn in) is the creator's.
