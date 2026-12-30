@@ -54,5 +54,5 @@ Many forms were tried on the same practice Bobs, so these numbers flatter him. T
 | small steps clearly better than the copy in Snake or in Button World | 55 % | |
 | the copy clearly worse than dice in Button World | 90 % | |
 
-**Time:** about an hour on the Uzbekistan PC, or two and a half hours here at night. **Counted twice**, the second script written before the first life.
+**Time:** about an hour and a half on the Uzbekistan PC, or three and a half hours here at night (from the seconds of the practice lives). **Counted twice**, the second script written before the first life.
 **Main Bob does not change whatever comes.** That would be another question for the creator.
