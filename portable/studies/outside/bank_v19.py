@@ -848,7 +848,6 @@ def cifar_v17_with_probs(world, way, seed, borrowed=None, save_probs=False):
 
             if extra or t in borrowed_set:
                 for _ in range(EXTRA):
-                    bx, by = mx[old_moments(OLD)], my[old_moments(OLD)] if False else (None, None)
                     idx_m = old_moments(OLD)
                     net.learn(mx[idx_m], my[idx_m], np.full(OLD, 1 / OLD))
                     grad_steps += 1
