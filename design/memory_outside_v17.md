@@ -1,6 +1,6 @@
 # Fixing four broken pieces: fair swap, real small memory, and a cleaner recipe (v17, 29 Dec 2026)
 
-**Status: plan, lines, code, and second count written and committed before any life ran. Waits for Azure.**
+**Status: done and counted twice (30 Dec 2026); see the end. Plan, lines, and guesses above were never changed.**
 
 ## Why
 Reading the code of v1 to v16 turned up four real problems:
@@ -55,3 +55,61 @@ Before any practice or race runs on Azure, `clean_v17.py same` must verify that 
 
 ## What it cannot say
 Still small nets (128 hidden units), still supervised labels `y`, still 8 shared CIFAR feature extractors (`0–7`), and INSECTS is still one temperature-sorted stream. And this is still replay-based: Step 2 (`v18`) will test a shared brain with inferred context codes so old skills do not have to be destroyed and rebuilt on every switch.
+
+---
+
+## Bit-identity check (30 Dec 2026)
+- `CIFAR long bit-identical: True` (matches `outside_cifar_long/turned/catch/100.json`).
+- `INSECTS long bit-identical: True` (matches `outside_insects/incremental_reoccurring_balanced/long/1200.npz`).
+
+## Practice results (`v17_practice_out.txt`, 30 Dec 2026; eyes 900, dice 920–923; INSECTS `abrupt_balanced`, seed 1190)
+- **Rule A (Fair `swap` margin):** Mean whole-time accuracy of `swapfair_long` across all 6 `(eyes, world)` cells:
+  - `m0` (`0.00`): **57.95** (chosen)
+  - `m5` (`0.05`): 57.85
+  - `m10` (`0.10`): 57.78
+  - Reloads worked as intended (`1.8` to `5.5` reloads per life instead of `0`).
+- **Rule B (`active`, `cut`, `soft` gate):** **None passed (`clean_way = "none"`).**
+  - `soft` gained in `named` new worlds (`59.11` vs `53.56` in `turned`, `56.58` vs `54.47` in `many`), so `ok_named = True`, **but** `active`, `cut`, and `soft` all failed `safe_named` and `safe_poor`.
+  - **Why:** `fits[slp].sum() >= 3` over-triggered (`122` to `441` signs per life vs `8` to `19` for `long`), hammering 300 extra lessons every 20 steps and hurting whole-time accuracy by 3 to 10 points.
+- **INSECTS practice (`abrupt_balanced`, 1190):** `long` `77.33` (18 signs, 412 s), `recent` (1,000) `78.12` (0 signs, 24.4 s), `active` `74.81` (906 signs, 679 s), `cut` `74.20` (902 signs, 687 s), `soft` `75.42` (899 signs, 853 s), `soft_res2k` `71.70` (807 signs, 188 s). Because `soft` and `soft_res2k` clearly failed practice, the exploratory INSECTS `soft` race was skipped to save Azure hours, and **Line 4 is recorded as NO (failed practice)**.
+
+## Counted race (`v17_cifar_out.txt`, 30 Dec 2026; eyes 0–7, fresh dice 500–507, `margin = 0.0`, `clean_way = none`)
+Right of 100 photos never learned from: `whole time / back in a known world (10–100) / in a new world (10–100) | signs, reloads, sec`.
+
+| Eyes & World | `long` | `swapfair` | `swapfair_long` | `catch1k` | `res1k` | `allres1k` | `recent_best` | `recent_plain` |
+|---|---|---|---|---|---|---|---|---|
+| **named, turned** | 75.52 / 70.48 / 55.91 | 75.69 / 69.38 / 51.71 | 75.61 / 70.50 / 55.24 | 73.85 / 64.40 / 57.33 | 74.07 / 68.48 / 56.40 | 69.79 / 64.31 / 48.92 | 74.34 / 65.76 / 64.01 | 74.20 / 59.99 / 55.91 |
+| **named, many** | 74.74 / 63.00 / 55.51 | 74.72 / 61.79 / 51.86 | 74.64 / 61.97 / 55.67 | 73.06 / 57.16 / 57.69 | 73.34 / 60.87 / 55.43 | 66.69 / 57.63 / 48.20 | 73.70 / 58.81 / 60.26 | 73.45 / 53.13 / 54.00 |
+| **self, turned** | 55.13 / 49.55 / 34.01 | **56.76** / **51.76** / 33.73 | 55.56 / 50.25 / 34.01 | 52.10 / 39.63 / 35.13 | 52.08 / 45.06 / 33.64 | 49.66 / 42.63 / 33.35 | 54.10 / 40.41 / 36.29 | 53.67 / 36.88 / 34.59 |
+| **self, many** | 52.79 / 41.16 / 32.62 | 53.43 / 39.93 / 32.64 | **53.69** / **43.02** / 33.15 | 49.31 / 30.81 / 32.07 | 47.98 / 35.48 / 32.38 | 44.79 / 34.26 / 31.11 | 51.57 / 31.66 / 33.29 | 51.49 / 30.01 / 31.91 |
+| **blind, turned** | 46.70 / 41.98 / 28.93 | **48.34** / **44.18** / 28.45 | 47.33 / 42.79 / 28.93 | 43.17 / 33.97 / 29.42 | 42.76 / 37.39 / 28.29 | 41.86 / 36.56 / 28.80 | 45.28 / 33.28 / 29.06 | 45.54 / 32.92 / 28.68 |
+| **blind, many** | 43.54 / 35.77 / 28.70 | **45.74** / 35.95 / 28.20 | 44.56 / **36.18** / 28.95 | 40.49 / 27.05 / 27.25 | 38.96 / 30.38 / 27.70 | 37.11 / 29.71 / 27.07 | 43.43 / 27.58 / 28.18 | 43.64 / 27.07 / 27.93 |
+
+Reloads per life for `swapfair` / `swapfair_long`: `named` 4.0 / 4.1 (`turned`), 3.9 / 4.0 (`many`); `self` 4.1 / 3.1, 4.6 / 4.8; `blind` 3.9 / 2.2, 5.1 / 3.9.
+
+### Exact 99% interval comparisons & verdicts (confirmed identically by blind second count `v17_cifar_second_out.txt`)
+- **Line 1 ("One net still matches fair `swap`"): `named` = YES, `self` = NO, `blind` = NO.**
+  - `named`: `long` is level with `swapfair_long` everywhere (`-0.09`, `-0.02`, `+0.09`, `+1.03`, all open).
+  - `self`: `long` is **clearly worse** than `swapfair_long` on whole time (`-0.44 [-0.91,-0.09]` in `turned`, `-0.90 [-2.05,-0.02]` in `many`) and worse than `swapfair` in `turned` (`-1.63 [-2.95,-0.54]`).
+  - `blind`: `long` is **clearly worse** than BOTH `swapfair` (`-1.64 [-2.43,-0.91]` and `-2.20 [-3.19,-1.13]`) and `swapfair_long` (`-0.63 [-1.14,-0.12]` and `-1.02 [-1.53,-0.52]`) on whole time, and worse than `swapfair` on return in `turned` (`-2.20 [-3.79,-0.51]`).
+  - **Open correction to v5–v8:** Once the `0.7` bug is fixed, `long` does **not** match a whole net per situation when features are `self` or `blind`.
+- **Line 2 ("Real reservoir sampling fixes small memory"): YES across all three eyes (`named`, `self`, `blind`).**
+  - `res1k` beats `catch1k` on return in all 6 cells: `named` **+4.08** / **+3.70**, `self` **+5.44** / **+4.68**, `blind` **+3.42** / **+3.32** (all CLEAR).
+  - `res1k` beats `allres1k` on whole time and return in all 6 cells (all CLEAR).
+  - Nuance: on `self`/`blind` `many`, `res1k` loses `-1.33`/`-1.54` on whole time vs `catch1k` because keeping old days with poor features triggers more false signs (`40.9`/`73.6` vs `28.9`/`51.5`).
+- **Line 3 ("Fixed recipe beats `long`"): NO** (none of `active`/`cut`/`soft` passed practice).
+- **Line 4 ("Fast bounded clean recipe on INSECTS"): NO** (failed `insects_practice`).
+
+## Blind second count (`v17_cifar_second_out.txt`)
+Every mean (to 0.01) and every Line 1 and Line 2 pass/fail verdict matched the primary count `v17_cifar_out.txt`.
+
+## Guess scorecard
+- Line 1 (`long` matches `swapfair_long`): guessed 35% / 20% / 25% → actual YES / NO / NO (right on `self` & `blind`, too low on `named`).
+- Line 2 (`res1k` fixes small memory): guessed 85% / 80% / 70% → actual YES / YES / YES.
+- Practice gate passes: guessed 65% → actual NO (0 passed).
+- Line 4 (INSECTS): guessed 45% → actual NO.
+
+## What we learned (in plain words)
+1. **Fixing `swap` changed the story on poor features.** Keeping separate shelved nets (`swapfair`) beats `long` by 1.6 to 2.2 points on `self` and `blind` eyes, because `long` has to re-train one shared set of weights through noisy false alarms.
+2. **Real reservoir sampling clearly fixes small memory on return** (+3.3 to +5.4 points over `catch1k`), though with poor features it also keeps more old days that trigger false signs.
+3. **Rule-based patch fixes (`active`/`cut`/`soft`) are the wrong direction.** Even with boundary cutting and soft weights, one shared set of weights still has to destroy World B to rebuild World A, and noisy features still fool nearest-neighbor block judges. That points directly to Step 2 (`v18`): **one shared brain with a tiny inferred context code** (so old skills switch back without destroying other worlds or running 300 replay jolts).

@@ -1,0 +1,93 @@
+
+=== SECOND COUNT: named | turned ===
+  long          : whole 75.52  back 70.48  new 55.91  signs   8.8  reloads  0.0  sec  29.2
+  swapfair      : whole 75.69  back 69.38  new 51.71  signs   8.6  reloads  4.0  sec  26.3
+  swapfair_long : whole 75.61  back 70.50  new 55.24  signs   8.4  reloads  4.1  sec  28.9
+  catch1k       : whole 73.85  back 64.40  new 57.33  signs  18.4  reloads  0.0  sec  18.1
+  res1k         : whole 74.07  back 68.48  new 56.40  signs  12.0  reloads  0.0  sec  15.1
+  allres1k      : whole 69.79  back 64.31  new 48.92  signs   0.0  reloads  0.0  sec  11.9
+  recent_best   : whole 74.34  back 65.76  new 64.01  signs   0.0  reloads  0.0  sec  10.6
+  recent_plain  : whole 74.20  back 59.99  new 55.91  signs   0.0  reloads  0.0  sec   8.1
+    long - swapfair     : whole -0.17 [-0.43,+0.11] open | back +1.10 [-0.04,+2.49] open | new +4.20 [+1.67,+7.05] CLEAR
+    long - swapfair_long: whole -0.09 [-0.24,+0.05] open | back -0.02 [-0.44,+0.40] open | new +0.66 [-0.02,+2.12] open
+    res1k - catch1k      : whole +0.23 [-0.26,+0.82] open | back +4.08 [+2.76,+5.44] CLEAR | new -0.93 [-2.74,+0.45] open
+    res1k - allres1k     : whole +4.28 [+3.81,+4.76] CLEAR | back +4.17 [+3.29,+4.97] CLEAR | new +7.48 [+5.15,+10.42] CLEAR
+
+=== SECOND COUNT: named | many ===
+  long          : whole 74.74  back 63.00  new 55.51  signs   9.8  reloads  0.0  sec  67.3
+  swapfair      : whole 74.72  back 61.79  new 51.86  signs   9.4  reloads  3.9  sec  64.1
+  swapfair_long : whole 74.64  back 61.97  new 55.67  signs   9.9  reloads  4.0  sec  67.3
+  catch1k       : whole 73.06  back 57.16  new 57.69  signs  28.0  reloads  0.0  sec  29.5
+  res1k         : whole 73.34  back 60.87  new 55.43  signs  11.8  reloads  0.0  sec  22.6
+  allres1k      : whole 66.69  back 57.63  new 48.20  signs   0.0  reloads  0.0  sec  17.7
+  recent_best   : whole 73.70  back 58.81  new 60.26  signs   0.0  reloads  0.0  sec  16.2
+  recent_plain  : whole 73.45  back 53.13  new 54.00  signs   0.0  reloads  0.0  sec  13.5
+    long - swapfair     : whole +0.02 [-0.24,+0.30] open | back +1.21 [-0.50,+2.86] open | new +3.65 [+2.53,+5.34] CLEAR
+    long - swapfair_long: whole +0.09 [-0.13,+0.27] open | back +1.03 [-0.25,+2.22] open | new -0.15 [-0.79,+0.39] open
+    res1k - catch1k      : whole +0.27 [-0.18,+0.70] open | back +3.70 [+2.12,+5.28] CLEAR | new -2.26 [-4.79,+0.27] open
+    res1k - allres1k     : whole +6.65 [+5.94,+7.31] CLEAR | back +3.24 [+1.66,+4.85] CLEAR | new +7.23 [+5.60,+8.91] CLEAR
+
+Line 1 (long not clearly worse than fair swap): True
+Line 2 (res1k beats catch1k on return & beats allres1k): True
+
+=== SECOND COUNT: self | turned ===
+  long          : whole 55.13  back 49.55  new 34.01  signs  11.0  reloads  0.0  sec  41.6
+  swapfair      : whole 56.76  back 51.76  new 33.73  signs  12.1  reloads  4.1  sec  37.2
+  swapfair_long : whole 55.56  back 50.25  new 34.01  signs  10.8  reloads  3.1  sec  41.9
+  catch1k       : whole 52.10  back 39.63  new 35.13  signs  19.8  reloads  0.0  sec  27.3
+  res1k         : whole 52.08  back 45.06  new 33.64  signs  24.0  reloads  0.0  sec  27.6
+  allres1k      : whole 49.66  back 42.63  new 33.35  signs   0.0  reloads  0.0  sec  40.8
+  recent_best   : whole 54.10  back 40.41  new 36.29  signs   0.0  reloads  0.0  sec  29.7
+  recent_plain  : whole 53.67  back 36.88  new 34.59  signs   0.0  reloads  0.0  sec  21.0
+    long - swapfair     : whole -1.63 [-2.95,-0.54] WORSE | back -2.21 [-5.54,+0.71] open | new +0.28 [-0.41,+1.24] open
+    long - swapfair_long: whole -0.44 [-0.91,-0.09] WORSE | back -0.70 [-1.81,+0.60] open | new +0.00 [+0.00,+0.00] open
+    res1k - catch1k      : whole -0.02 [-0.71,+0.80] open | back +5.44 [+4.43,+6.52] CLEAR | new -1.48 [-2.37,-0.34] WORSE
+    res1k - allres1k     : whole +2.42 [+1.76,+3.01] CLEAR | back +2.43 [+1.49,+3.50] CLEAR | new +0.29 [-0.59,+1.21] open
+
+=== SECOND COUNT: self | many ===
+  long          : whole 52.79  back 41.16  new 32.62  signs  11.8  reloads  0.0  sec  97.5
+  swapfair      : whole 53.43  back 39.93  new 32.64  signs  14.1  reloads  4.6  sec  91.8
+  swapfair_long : whole 53.69  back 43.02  new 33.15  signs  11.5  reloads  4.8  sec  96.8
+  catch1k       : whole 49.31  back 30.81  new 32.07  signs  28.9  reloads  0.0  sec  44.6
+  res1k         : whole 47.98  back 35.48  new 32.38  signs  40.9  reloads  0.0  sec  44.2
+  allres1k      : whole 44.79  back 34.26  new 31.11  signs   0.0  reloads  0.0  sec  69.7
+  recent_best   : whole 51.57  back 31.66  new 33.29  signs   0.0  reloads  0.0  sec  44.4
+  recent_plain  : whole 51.49  back 30.01  new 31.91  signs   0.0  reloads  0.0  sec  33.4
+    long - swapfair     : whole -0.64 [-1.56,+0.12] open | back +1.23 [-1.39,+3.41] open | new -0.02 [-1.21,+1.19] open
+    long - swapfair_long: whole -0.90 [-2.02,-0.03] WORSE | back -1.86 [-4.31,+0.52] open | new -0.54 [-1.64,+0.38] open
+    res1k - catch1k      : whole -1.33 [-2.25,-0.45] WORSE | back +4.68 [+3.12,+6.41] CLEAR | new +0.31 [-0.54,+1.32] open
+    res1k - allres1k     : whole +3.19 [+2.31,+4.01] CLEAR | back +1.22 [+0.18,+2.43] CLEAR | new +1.27 [+0.63,+1.92] CLEAR
+
+Line 1 (long not clearly worse than fair swap): False
+Line 2 (res1k beats catch1k on return & beats allres1k): True
+
+=== SECOND COUNT: blind | turned ===
+  long          : whole 46.70  back 41.98  new 28.93  signs  16.4  reloads  0.0  sec  80.9
+  swapfair      : whole 48.34  back 44.18  new 28.45  signs  17.6  reloads  3.9  sec  67.3
+  swapfair_long : whole 47.33  back 42.79  new 28.93  signs  14.8  reloads  2.2  sec  79.2
+  catch1k       : whole 43.17  back 33.97  new 29.42  signs  36.9  reloads  0.0  sec  62.6
+  res1k         : whole 42.76  back 37.39  new 28.29  signs  49.4  reloads  0.0  sec  70.6
+  allres1k      : whole 41.86  back 36.56  new 28.80  signs   0.0  reloads  0.0  sec  61.1
+  recent_best   : whole 45.28  back 33.28  new 29.06  signs   0.0  reloads  0.0  sec  34.1
+  recent_plain  : whole 45.54  back 32.92  new 28.68  signs   0.0  reloads  0.0  sec  21.3
+    long - swapfair     : whole -1.64 [-2.43,-0.90] WORSE | back -2.20 [-3.79,-0.50] WORSE | new +0.49 [-0.60,+1.74] open
+    long - swapfair_long: whole -0.63 [-1.14,-0.12] WORSE | back -0.81 [-1.62,+0.03] open | new +0.00 [+0.00,+0.00] open
+    res1k - catch1k      : whole -0.41 [-0.80,+0.05] open | back +3.42 [+2.42,+4.26] CLEAR | new -1.12 [-2.38,+0.19] open
+    res1k - allres1k     : whole +0.90 [+0.46,+1.43] CLEAR | back +0.83 [+0.49,+1.30] CLEAR | new -0.50 [-1.49,+0.33] open
+
+=== SECOND COUNT: blind | many ===
+  long          : whole 43.54  back 35.77  new 28.70  signs  22.4  reloads  0.0  sec 182.4
+  swapfair      : whole 45.74  back 35.95  new 28.20  signs  21.0  reloads  5.1  sec 163.6
+  swapfair_long : whole 44.56  back 36.18  new 28.95  signs  20.0  reloads  3.9  sec 176.9
+  catch1k       : whole 40.49  back 27.05  new 27.25  signs  51.5  reloads  0.0  sec  96.4
+  res1k         : whole 38.96  back 30.38  new 27.70  signs  73.6  reloads  0.0  sec 105.0
+  allres1k      : whole 37.11  back 29.71  new 27.07  signs   0.0  reloads  0.0  sec  95.3
+  recent_best   : whole 43.43  back 27.58  new 28.18  signs   0.0  reloads  0.0  sec  52.7
+  recent_plain  : whole 43.64  back 27.07  new 27.93  signs   0.0  reloads  0.0  sec  33.3
+    long - swapfair     : whole -2.20 [-3.18,-1.11] WORSE | back -0.17 [-2.37,+1.82] open | new +0.51 [-0.67,+1.71] open
+    long - swapfair_long: whole -1.02 [-1.54,-0.52] WORSE | back -0.40 [-2.20,+1.23] open | new -0.25 [-0.67,+0.09] open
+    res1k - catch1k      : whole -1.54 [-2.24,-0.88] WORSE | back +3.32 [+2.53,+4.10] CLEAR | new +0.45 [-0.39,+1.20] open
+    res1k - allres1k     : whole +1.84 [+1.36,+2.21] CLEAR | back +0.66 [+0.32,+1.09] CLEAR | new +0.63 [+0.13,+1.05] CLEAR
+
+Line 1 (long not clearly worse than fair swap): False
+Line 2 (res1k beats catch1k on return & beats allres1k): True
