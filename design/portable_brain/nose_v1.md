@@ -65,3 +65,9 @@ Known: insects can tie a smell to food after one single pairing (review: [Adam a
 **Guesses.** Lines 97, 88, 88 %: all three came. Scores +27, +18, +4, 0: law and late are a little better than I thought, the liar learns nothing at all. First clearly above zero after 4 good fruits: it is 2 (after one the lower end is just at zero). **Turns 63 and 76: badly wrong, 54 and 56**; the practice number had been taken from other steps and a stronger smell. The council's 68 to 76 is wrong too.
 
 **What may be said.** Born with wires by dice and told nothing, he comes to go to the good fruit and not to the bad one, by what his own meals do to his own hunger; who eats but does not feel it learns nothing of it. **Not:** that he knows what food is, that he is as good as a maggot, anything about other lands. That insects do this after one single meal stays true: he needs many.
+
+## Looked at afterwards: does it help to know the world before the first meal counts? (`nose_latent.py`, `nose_latent_out.txt`; no line, no guess)
+Rats who had walked a maze for days without food in it needed only a few fed runs to go as straight as rats fed from the first day (Tolman and Honzik 1930, from memory): they had learned the maze while nothing paid for it. "late" is that rat: 480 steps of walking, smelling and eating without feeling a meal. Is every meal worth more to him afterwards?
+- **By the clock he is quicker:** 480 to 672 steps after meals begin to be felt +16.4 against +11.0 of the one who felt them from birth (+5.4 [+2.8, +8.0]).
+- **By the meal he is not:** after 3 to 4 felt good meals +8.8 and +7.7, after 5 to 7 +14.9 and +13.6, after 8 to 11 +18.7 and +21.4: nothing in it. He is quicker by the clock because he gets to more meals.
+- So what counts is **the number of felt meals**; what he knows of the world before makes a meal teach no more. The rat could do that; he cannot, as far as this shows. (Compared by meals eaten, not given out by dice: a hint.)
