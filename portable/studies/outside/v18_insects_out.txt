@@ -1,0 +1,68 @@
+increm long         1400  from_first 80.14  whole 80.34  prom 27  938.9 s
+increm long         1401  from_first 80.22  whole 80.39  prom 26  936.7 s
+increm long         1402  from_first 80.13  whole 80.33  prom 16  935.0 s
+increm long         1403  from_first 80.22  whole 80.41  prom 25  943.1 s
+increm long         1404  from_first 80.16  whole 80.34  prom 23  927.5 s
+increm long         1405  from_first 80.16  whole 80.33  prom 25  928.7 s
+increm long         1406  from_first 80.19  whole 80.34  prom 23  927.4 s
+increm long         1407  from_first 80.33  whole 80.49  prom 25  931.7 s
+increm plain        1400  from_first 77.98  whole 78.21  prom 0  35.4 s
+increm plain        1401  from_first 77.93  whole 78.12  prom 0  36.9 s
+increm plain        1402  from_first 77.93  whole 78.15  prom 0  35.4 s
+increm plain        1403  from_first 77.92  whole 78.15  prom 0  37.8 s
+increm plain        1404  from_first 77.94  whole 78.14  prom 0  35.4 s
+increm plain        1405  from_first 78.10  whole 78.32  prom 0  35.4 s
+increm plain        1406  from_first 78.02  whole 78.19  prom 0  36.9 s
+increm plain        1407  from_first 78.06  whole 78.25  prom 0  36.5 s
+increm recent       1400  from_first 80.65  whole 80.93  prom 0  35.5 s
+increm recent       1401  from_first 80.51  whole 80.76  prom 0  37.5 s
+increm recent       1402  from_first 80.47  whole 80.75  prom 0  37.2 s
+increm recent       1403  from_first 80.50  whole 80.79  prom 0  35.5 s
+increm recent       1404  from_first 80.56  whole 80.81  prom 0  35.6 s
+increm recent       1405  from_first 80.66  whole 80.93  prom 0  37.5 s
+increm recent       1406  from_first 80.52  whole 80.76  prom 0  36.1 s
+increm recent       1407  from_first 80.60  whole 80.83  prom 0  35.4 s
+increm bank         1400  from_first 80.43  whole 80.68  prom 35  96.9 s
+increm bank         1401  from_first 80.45  whole 80.65  prom 32  96.7 s
+increm bank         1402  from_first 80.39  whole 80.63  prom 32  92.9 s
+increm bank         1403  from_first 80.42  whole 80.64  prom 36  94.8 s
+increm bank         1404  from_first 80.38  whole 80.61  prom 34  98.9 s
+increm bank         1405  from_first 80.54  whole 80.76  prom 33  92.5 s
+increm bank         1406  from_first 80.49  whole 80.69  prom 29  98.6 s
+increm bank         1407  from_first 80.51  whole 80.71  prom 32  93.5 s
+increm lora         1400  from_first 80.15  whole 80.38  prom 34  102.5 s
+increm lora         1401  from_first 80.14  whole 80.35  prom 34  103.9 s
+increm lora         1402  from_first 80.22  whole 80.45  prom 30  109.0 s
+increm lora         1403  from_first 80.14  whole 80.40  prom 34  110.2 s
+increm lora         1404  from_first 80.24  whole 80.42  prom 31  101.4 s
+increm lora         1405  from_first 80.27  whole 80.53  prom 34  100.1 s
+increm lora         1406  from_first 80.17  whole 80.42  prom 30  97.2 s
+increm lora         1407  from_first 80.28  whole 80.51  prom 32  96.4 s
+
+Mean sec/life: {'long': np.float64(933.6), 'plain': np.float64(36.2), 'recent': np.float64(36.3), 'bank': np.float64(95.6), 'lora': np.float64(102.6)} | mean prom/signs: {'long': np.float64(23.8), 'plain': np.float64(0.0), 'recent': np.float64(0.0), 'bank': np.float64(32.9), 'lora': np.float64(32.4)}
+
+all moments:
+                      long       plain      recent        bank        lora
+from_first           80.19       77.99       80.56       80.45       80.20
+whole                80.37       78.19       80.82       80.67       80.43
+new                  77.15       75.98       78.33       78.36       78.06
+known                81.85       79.21       81.96       81.73       81.52
+  bank - long  : whole +0.30 nets[+0.25,+0.36] str[-0.19,+0.83] open | new +1.21 nets[+1.05,+1.41] str[+0.31,+2.06] CLEAR | known -0.12 nets[-0.25,-0.02] str[-0.64,+0.39] open
+  bank - plain : whole +2.48 nets[+2.46,+2.50] str[+1.55,+3.50] CLEAR | new +2.38 nets[+2.24,+2.56] str[+1.18,+3.56] CLEAR | known +2.52 nets[+2.44,+2.60] str[+1.34,+3.96] CLEAR
+  bank - recent: whole -0.15 nets[-0.20,-0.11] str[-0.47,+0.29] open | new +0.03 nets[-0.07,+0.14] str[-0.19,+0.34] open | known -0.23 nets[-0.33,-0.15] str[-0.65,+0.59] open
+  lora - long  : whole +0.06 nets[+0.00,+0.13] str[-0.48,+0.62] open | new +0.91 nets[+0.76,+1.08] str[-0.07,+1.89] open | known -0.33 nets[-0.45,-0.23] str[-0.99,+0.20] open
+  lora - plain : whole +2.24 nets[+2.21,+2.27] str[+1.33,+3.24] CLEAR | new +2.08 nets[+1.92,+2.23] str[+0.84,+3.37] CLEAR | known +2.31 nets[+2.23,+2.40] str[+1.18,+3.66] CLEAR
+  lora - recent: whole -0.39 nets[-0.46,-0.33] str[-0.69,-0.02] WORSE | new -0.28 nets[-0.40,-0.16] str[-0.68,+0.18] open | known -0.44 nets[-0.54,-0.33] str[-0.83,+0.15] open
+
+without rows >= 20:
+                      long       plain      recent        bank        lora
+from_first           77.75       75.34       78.07       77.92       77.63
+whole                77.88       75.50       78.29       78.10       77.82
+new                  73.20       71.87       74.39       74.40       74.04
+known                79.91       77.07       79.98       79.70       79.45
+  bank - long  : whole +0.22 nets[+0.15,+0.29] str[-0.44,+0.84] open | new +1.20 nets[+1.02,+1.43] str[+0.23,+2.35] CLEAR | known -0.21 nets[-0.36,-0.10] str[-0.96,+0.38] open
+  bank - plain : whole +2.60 nets[+2.58,+2.62] str[+1.64,+3.86] CLEAR | new +2.53 nets[+2.38,+2.74] str[+1.30,+4.44] CLEAR | known +2.63 nets[+2.53,+2.71] str[+1.35,+4.18] CLEAR
+  bank - recent: whole -0.20 nets[-0.26,-0.15] str[-0.51,+0.44] open | new +0.01 nets[-0.11,+0.14] str[-0.22,+0.36] open | known -0.29 nets[-0.40,-0.19] str[-0.70,+0.58] open
+  lora - long  : whole -0.06 nets[-0.13,+0.02] str[-0.78,+0.61] open | new +0.84 nets[+0.66,+1.05] str[-0.24,+2.17] open | known -0.45 nets[-0.60,-0.33] str[-1.30,+0.18] open
+  lora - plain : whole +2.32 nets[+2.29,+2.35] str[+1.40,+3.56] CLEAR | new +2.17 nets[+1.98,+2.36] str[+0.83,+4.23] CLEAR | known +2.39 nets[+2.30,+2.48] str[+1.12,+3.90] CLEAR
+  lora - recent: whole -0.47 nets[-0.56,-0.41] str[-0.75,+0.04] open | new -0.35 nets[-0.50,-0.21] str[-0.79,+0.18] open | known -0.53 nets[-0.65,-0.40] str[-0.86,+0.10] open

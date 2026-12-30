@@ -1,0 +1,7 @@
+abrupt long         1190  from_first 77.12  whole 77.33  prom 18  154.8 s
+abrupt recent       1190  from_first 77.86  whole 78.12  prom 0  12.5 s
+abrupt bank_w100    1190  from_first 77.90  whole 78.14  prom 13  23.0 s
+abrupt bank_w400    1190  from_first 78.10  whole 78.36  prom 13  22.6 s
+abrupt lora_w100    1190  from_first 77.70  whole 77.97  prom 17  24.9 s
+abrupt lora_w400    1190  from_first 77.76  whole 78.03  prom 15  24.4 s
+abrupt heads_w400   1190  from_first 77.31  whole 77.53  prom 17  19.4 s

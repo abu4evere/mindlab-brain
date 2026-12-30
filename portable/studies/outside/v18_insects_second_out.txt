@@ -1,0 +1,25 @@
+Mean sec: {'long': 933.6, 'plain': 36.2, 'recent': 36.3, 'bank': 95.6, 'lora': 102.6} | mean prom/signs: {'long': 23.8, 'plain': 0.0, 'recent': 0.0, 'bank': 32.9, 'lora': 32.4}
+
+=== SECOND COUNT v18 INSECTS (all) ===
+  whole : long=80.37  plain=78.19  recent=80.82  bank=80.67  lora=80.43
+  new   : long=77.15  plain=75.98  recent=78.33  bank=78.36  lora=78.06
+  known : long=81.85  plain=79.21  recent=81.96  bank=81.73  lora=81.52
+    bank - long  : whole +0.30 nets[+0.25,+0.37] str[-0.20,+0.85] open | new +1.21 nets[+1.06,+1.40] str[+0.34,+2.09] CLEAR | known -0.12 nets[-0.25,-0.02] str[-0.64,+0.39] open
+    bank - plain : whole +2.48 nets[+2.46,+2.50] str[+1.60,+3.50] CLEAR | new +2.38 nets[+2.25,+2.56] str[+1.19,+3.61] CLEAR | known +2.52 nets[+2.44,+2.60] str[+1.36,+3.93] CLEAR
+    bank - recent: whole -0.15 nets[-0.20,-0.10] str[-0.47,+0.29] open | new +0.03 nets[-0.07,+0.13] str[-0.20,+0.33] open | known -0.23 nets[-0.33,-0.14] str[-0.66,+0.62] open
+    lora - long  : whole +0.06 nets[+0.00,+0.13] str[-0.49,+0.64] open | new +0.91 nets[+0.76,+1.08] str[-0.08,+1.93] open | known -0.33 nets[-0.45,-0.23] str[-0.99,+0.22] open
+    lora - plain : whole +2.24 nets[+2.21,+2.27] str[+1.38,+3.23] CLEAR | new +2.08 nets[+1.92,+2.23] str[+0.86,+3.43] CLEAR | known +2.31 nets[+2.23,+2.40] str[+1.19,+3.65] CLEAR
+    lora - recent: whole -0.39 nets[-0.46,-0.33] str[-0.70,-0.02] WORSE | new -0.28 nets[-0.40,-0.16] str[-0.68,+0.17] open | known -0.44 nets[-0.55,-0.32] str[-0.82,+0.17] open
+
+=== SECOND COUNT v18 INSECTS (no_long_rows) ===
+  whole : long=77.88  plain=75.50  recent=78.29  bank=78.10  lora=77.82
+  new   : long=73.20  plain=71.87  recent=74.39  bank=74.40  lora=74.04
+  known : long=79.91  plain=77.07  recent=79.98  bank=79.70  lora=79.45
+    bank - long  : whole +0.22 nets[+0.15,+0.29] str[-0.44,+0.84] open | new +1.20 nets[+1.02,+1.42] str[+0.24,+2.34] CLEAR | known -0.21 nets[-0.36,-0.10] str[-0.96,+0.37] open
+    bank - plain : whole +2.60 nets[+2.58,+2.62] str[+1.69,+3.84] CLEAR | new +2.53 nets[+2.38,+2.74] str[+1.29,+4.41] CLEAR | known +2.63 nets[+2.54,+2.71] str[+1.37,+4.18] CLEAR
+    bank - recent: whole -0.20 nets[-0.25,-0.15] str[-0.51,+0.44] open | new +0.01 nets[-0.11,+0.14] str[-0.23,+0.37] open | known -0.29 nets[-0.40,-0.19] str[-0.70,+0.60] open
+    lora - long  : whole -0.06 nets[-0.13,+0.02] str[-0.78,+0.62] open | new +0.84 nets[+0.66,+1.05] str[-0.23,+2.17] open | known -0.45 nets[-0.60,-0.33] str[-1.30,+0.19] open
+    lora - plain : whole +2.32 nets[+2.29,+2.35] str[+1.42,+3.56] CLEAR | new +2.17 nets[+1.98,+2.36] str[+0.87,+4.22] CLEAR | known +2.39 nets[+2.30,+2.48] str[+1.15,+3.88] CLEAR
+    lora - recent: whole -0.47 nets[-0.55,-0.41] str[-0.74,+0.03] open | new -0.35 nets[-0.50,-0.21] str[-0.77,+0.19] open | known -0.53 nets[-0.65,-0.40] str[-0.87,+0.12] open
+Line 4 (bank: 9.8x faster than long, beats plain/long, not worse than recent): False
+Line 4 (lora: 9.1x faster than long, beats plain/long, not worse than recent): False
