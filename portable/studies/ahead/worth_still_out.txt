@@ -1,0 +1,30 @@
+
+nose: 115 moments in 6 lands, hunger 0.22. Going in minus staying out, counting 0.9 | 0.97 | 0.99 a step (in brackets for .97: hunger .1 to .3, .3 to .6); of 100 trips he starves within 300 steps, going in / staying out
+  way  1, cost 0.05:  +0.30 | +0.22 (+0.09, +0.66) | +0.11     pays in 77 of 100 moments (.97), 83 (.9)     starved 15 / 11
+  way  1, cost 0.10:  +0.27 | +0.21 (+0.08, +0.64) | +0.11     pays in 74 of 100 moments (.97), 77 (.9)     starved 15 / 11
+  way  1, cost 0.15:  +0.23 | +0.20 (+0.07, +0.63) | +0.10     pays in 67 of 100 moments (.97), 70 (.9)     starved 15 / 11
+  way  5, cost 0.05:  +0.03 | +0.14 (+0.04, +0.46) | +0.21     pays in 53 of 100 moments (.97), 42 (.9)     starved 7 / 11
+  way  5, cost 0.10:  -0.09 | +0.09 (+0.01, +0.39) | +0.20     pays in 43 of 100 moments (.97), 24 (.9)     starved 7 / 11
+  way  5, cost 0.15:  -0.23 | +0.04 (-0.03, +0.32) | +0.18     pays in 36 of 100 moments (.97), 14 (.9)     starved 7 / 11
+  way 20, cost 0.05:  -0.37 | -0.10 (-0.08, -0.18) | +0.16     pays in 23 of 100 moments (.97), 8 (.9)     starved 9 / 11
+  way 20, cost 0.10:  -0.63 | -0.24 (-0.19, -0.40) | +0.10     pays in 14 of 100 moments (.97), 1 (.9)     starved 9 / 11
+  way 20, cost 0.15:  -0.93 | -0.40 (-0.32, -0.64) | +0.04     pays in 9 of 100 moments (.97), 1 (.9)     starved 9 / 11
+  way 60, cost 0.05:  -0.47 | -0.41 (-0.25, -0.98) | -0.06     pays in 13 of 100 moments (.97), 3 (.9)     starved 10 / 11
+  way 60, cost 0.10:  -0.77 | -0.66 (-0.45, -1.38) | -0.20     pays in 5 of 100 moments (.97), 1 (.9)     starved 10 / 11
+  way 60, cost 0.15:  -1.11 | -0.95 (-0.70, -1.83) | -0.35     pays in 3 of 100 moments (.97), 0 (.9)     starved 10 / 11
+
+dice: 120 moments in 6 lands, hunger 0.36. Going in minus staying out, counting 0.9 | 0.97 | 0.99 a step (in brackets for .97: hunger .1 to .3, .3 to .6); of 100 trips he starves within 300 steps, going in / staying out
+  way  1, cost 0.05:  +1.64 | +1.97 (+0.79, +2.68) | +1.82     pays in 84 of 100 moments (.97), 93 (.9)     starved 66 / 72
+  way  1, cost 0.10:  +1.59 | +1.95 (+0.78, +2.66) | +1.81     pays in 84 of 100 moments (.97), 93 (.9)     starved 66 / 72
+  way  1, cost 0.15:  +1.54 | +1.93 (+0.77, +2.63) | +1.81     pays in 82 of 100 moments (.97), 92 (.9)     starved 66 / 72
+  way  5, cost 0.05:  +1.11 | +1.72 (+0.60, +2.39) | +1.49     pays in 73 of 100 moments (.97), 87 (.9)     starved 69 / 72
+  way  5, cost 0.10:  +0.93 | +1.66 (+0.56, +2.32) | +1.47     pays in 72 of 100 moments (.97), 83 (.9)     starved 69 / 72
+  way  5, cost 0.15:  +0.73 | +1.59 (+0.51, +2.23) | +1.44     pays in 72 of 100 moments (.97), 77 (.9)     starved 69 / 72
+  way 20, cost 0.05:  +0.33 | +1.46 (+0.95, +1.76) | +1.67     pays in 75 of 100 moments (.97), 68 (.9)     starved 68 / 72
+  way 20, cost 0.10:  -0.06 | +1.26 (+0.82, +1.52) | +1.59     pays in 72 of 100 moments (.97), 37 (.9)     starved 68 / 72
+  way 20, cost 0.15:  -0.49 | +1.03 (+0.67, +1.26) | +1.50     pays in 66 of 100 moments (.97), 24 (.9)     starved 68 / 72
+  way 60, cost 0.05:  +0.13 | +1.08 (+0.94, +1.17) | +1.93     pays in 69 of 100 moments (.97), 47 (.9)     starved 51 / 72
+  way 60, cost 0.10:  -0.31 | +0.71 (+0.70, +0.72) | +1.74     pays in 59 of 100 moments (.97), 29 (.9)     starved 51 / 72
+  way 60, cost 0.15:  -0.79 | +0.30 (+0.42, +0.24) | +1.51     pays in 50 of 100 moments (.97), 21 (.9)     starved 51 / 72
+
+By the rule the cost is none of the three    (72 s)
