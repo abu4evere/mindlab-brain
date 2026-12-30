@@ -1,0 +1,44 @@
+# Born with nothing: when does he begin to follow the smell of the good fruit, and is it the meals that teach him? (written 30 December 2026, 01:05, before the first life that counts; a look, no test)
+
+**Why.** The creator, 29 December: "Through the consequences of its own actions, bro. Imagine Bob has never eaten before", and: "Knowledge can start empty. The ability to learn cannot." We have never watched that beginning. Nothing in Bob or in his land is changed.
+
+**What he has at birth.** Wires by dice. Six smell numbers at each of two nostrils, a mixture of all fruits, bodies and animals. Nobody tells him that a smell means food, that there are two kinds of fruit, or that left and right matter. His only teacher: hunger falls after a good fruit and not after a bad one.
+
+**Seen on practice lives** (check lands 77 to 81, from other looks; never counted). When the good fruit smelled strong, he turned to its side 42 of 100 times in his first 250 steps, then 60, 69, 80, and 74 to 81 for the rest of 2,000 steps; for the bad fruit about 55 all along.
+
+**The council** (00:55, `council_nose_r1.txt`; ChatGPT, Gemini, DeepSeek; Grok at its limit; opinions, not sign-off). Counting turns in his own life can fool us, 3 of 3: better noses meet other places, he may linger after a meal, he may only go to the loudest side or have a habit to one side. So: **the same mirrored questions to a copy that learns nothing.** And "more meals, better nose" may only say that better noses eat more: so **a life in which the meals are eaten but not felt.** Both taken over. The sentence about the maggot has to be weaker than mine: larvae turned up a food smell in 73.9 of 100 turns under other conditions; the paper does not say "from birth".
+
+## How (`portable/studies/new_acl/nose.py`)
+- Lands 900 to 947, 12 first ones in each, 2,016 steps, the brains at birth those of the hunting look. No new Bobs, the same ones once more.
+- **The exam**, every 48 steps from birth on: a copy of him that learns nothing, in a copy of his land with the ground cleared. A good fruit lies ahead to one side, a bad one just as far to the other. 16 pairs, the same for all four kinds: 4 places by dice, 3 and 5 moves away, each once with the good left and once with the good right. Ten steps. Which one does he get to first? The score: good first minus bad first, of 100.
+- **In his own life**, at every step: how strong the good and the bad fruit really smell at each nostril, his hunger, his move, what he bit.
+
+| kind | |
+|---|---|
+| law | he learns, and feels his own hunger |
+| late | the same, but until step 480 he feels half hungry whatever he eats; from then on his own hunger |
+| liar | he learns, but feels the hunger of another body all his life |
+| newborn | he feels his own hunger and never learns |
+
+## The words (99 of 100 over lands)
+1. **"He learned which fruit to go to"**: from 1,008 to 2,016 steps his score is clearly above zero and clearly above that of the one who never learns.
+2. **"His own hunger taught him"**: 1, and clearly above the liar.
+3. **"The meals did it, not the age"**: 1, and from 480 to 720 steps clearly above "late", who has eaten just as he liked but only begins to feel it, and "late" too is clearly above zero later.
+Told beside, no line: the curve over age; the score by the number of good and of bad fruits eaten so far; within one Bob, the change in 48 steps with and without a meal; his turns in his own life, all of them and the strong ones, beside the larva; hungry or full.
+**Not to be said, whatever comes:** that he knows what food is; that he is as good as a maggot; anything about lands he does not live in.
+
+## Tried on the check lands (77, 78; to get the script right)
+Good first / bad first, of 100. Law: at birth 5/3 and 2/3, at the end 46/5 and 33/2. Late: 3/6 and 4/7 until 720 steps, 30/6 at the end.
+
+## Guesses (01:05)
+| | |
+|---|---|
+| 1 | 97 % |
+| 2 | 88 % |
+| 3 | 88 % |
+| score, grown: law, late, liar, newborn | +27, +18, +4, 0 |
+| clearly above zero for the first time after so many good fruits | 4 |
+| all his turns to the good side, grown; the strong ones | 63; 76 |
+Council, for the turns: law 68 to 76, newborn 48 to 55, liar 48 to 58; 3 to 8 meals.
+
+Known: insects can tie a smell to food after one single pairing (review: [Adam and others 2022](https://www.frontiersin.org/articles/10.3389/fevo.2022.876596/full); fly larvae, [Weiglein and others 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6432171); search summaries only). So needing a few meals is no feat. Counted twice: `nose.py show` and `nose_second.py`, written before.
