@@ -67,3 +67,18 @@ A simulated larva exists that was tested on the same animals (Davies, Louis & We
 | Odour tracker (Rando 2024, 2404.17495) | how long to remember follows the last gap in the smell | part |
 | AXIOM (Heins 2025, 2505.24784) | add a piece of world-picture when nothing fits; its senses for things are a gift | part |
 All lessons in the table are ways of learning; what was a gift in the source is left out.
+
+## 6. How very small animals get back to a place
+- **Adult fruit flies do it, in the dark**, around a spot of (pretended) food 5.67 mm wide, over 30 to 300 cm of walking (Corfas 2019, PMC6532790 [page]); moved by 92 mm, 13 of 19 looked for it at the equally moved, empty place, 1 of 20 controls did (Titova 2023, PMC10281513 [page]). So they count their own steps and turns. Best model on a ring: two running sums, set to nought at the food (Behbahani 2021, PMC8551043 [page]). But: silencing the compass changed little in a newer study (Goldschmidt 2026, janelia.org/node/69515 [abstract]).
+- **Smaller ones do not clearly do it.** Worms (302 cells) turn at random near lost food (López-Cruz 2019 [page]); fly larvae stay near and "often do not return to the exact starting point" (2025, PMC12669832 [page]).
+- Fed larvae searched as much as hungry ones; in flies more hunger gave more search.
+- The counting looks inborn, its scale can be tuned within life (ants on the first trip, PMC5658437; rats, PMC6629428 [pages]).
+- Smallest models: 12 links, but 35,000 generations of artificial evolution and a compass given (Vickerstaff & Di Paolo 2005 [page]); 16 memory cells with wires set by hand (Stone 2017, PMC6196076 [page]). **Not found: a small net that learned to come home from its own moves, without being told places and without an outside teacher.**
+
+## 7. A better picture of the next steps from one short life
+- No study of a case as small as ours was found. Nearest (Singh 2026, arXiv 2611.02699 [page]; 7,991 moments): learning on eight steps was worse at one step (.123 against .093), and **"nothing changes" beat both (.080)**. So our own pictures have to be held against "nothing changes".
+- When part of the world is hidden, learning on several steps wins; when the picture can hold the world, one step wins (Somalwar 2025, arXiv 2504.01766 [page]).
+- With 5,000 moments memory-like pictures foretold better than nets (R² .975 against .925, straight line .527), but acted poorly (Kégl 2021, arXiv 2107.11587 [page]).
+- Least squares for the last layer learned a memory task in 300 trials where small gradient steps failed after 10,000 (2018, arXiv 1805.09603 [page]).
+- Distances from one's own past ("how many steps apart are two moments"): shown with 100,000 samples and more, nothing convincing under 20,000 steps in one life.
+- The helper's ranking: least squares per move on slowly learned cells; a memory-like picture beside the net; learning 3 to 5 steps ahead.
