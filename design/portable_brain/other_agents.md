@@ -30,3 +30,22 @@ Somebody gave the creator a list of three walls that all such projects hit: they
 2. *Laws:* one law at a time, each tried before the next (hard fruit, then stone).
 3. *Few lives:* we shall never have 200 billion steps for one Bob. A better way to learn has to do it. One small sign that it can: the same number of cells, the same life, and fruit is found from 5 steps 38 times of 100 instead of 12 (`picture_v1.md`). In one small land; no promise for a large one.
 4. **What the list does not name:** where they got further, people had built the stairs. We forbid ourselves that. So something in the world itself has to become harder *because* Bob has become better. Genesis is a warning: letting creatures change the ground was not enough there. Its author names laws that can change; theirs did not learn within a life and ours do, so it is no answer for us, only a warning. The candidates we have: other Bobs who learn too, animals that run away, children who cost food. None is shown to do it yet.
+
+## More agents, read in the night of 29 to 30 December 2026
+All found by reading helpers; the details, links and what was really read stand in `reading_night_2026-12-29.md`, part 5. Left out: what was a gift in the source.
+
+| Agent | The lesson for Bob | Would it fit him now? |
+|---|---|---|
+| **LEXA** (Mendonca 2021) and **PEG** (Hu 2023) | goals can be moments of one's own memory; nobody writes a list | first look runs tonight: could he get back at all? (`back_v1.md`) |
+| **Eight tasks, four impossible** (Santucci 2013) | "will I manage this?" leads better than "does this surprise me?" | later, if he can get back somewhere |
+| **Two-part memory** (Yang 2024) | half the last moments, half a fair sample of the whole life | he has nearly that already (`replay_old_share`) |
+| **One value for each need** (Dulberg 2023; Millidge 2024) | hunger and curiosity kept apart and joined only when choosing: a new hunger changes the choice at once | open; needs a look first |
+| **Rare meals teach more** (Burke 2026; doubted by Balsam 2024) | the rarer the meals, the fewer are needed to learn | open; could be measured in lives already lived |
+| **SwiftTD** (Javed 2024) | a learning step of its own for every sense, with a cap | fits the new part (a straight line) |
+| **Several horizons** (Masset 2023) | two or three forecasts, near and far | open |
+| **When to imagine** (Jensen 2024) | choose when to think ahead, not only what | open |
+| **Renewing weights** (Dohare 2024 and others) | renew the least used wires, never whole cells in a small net | only if he is seen to grow stiff in long lives |
+| **Fly memory** (Shen 2021) | few cells awake at a time, change only those | the memory line, not ours now |
+| **Learning-progress monitor** (Hou 2025) | progress = the mistake I expected minus the mistake I made | he has a relative of it |
+| **Odour tracker** (Rando 2024) | how long to remember follows the last gap in the smell | open |
+| **AXIOM** (Heins 2025) | add a piece of world-picture when nothing fits | growing wires, later |
