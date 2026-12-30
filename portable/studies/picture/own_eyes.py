@@ -22,6 +22,7 @@ FAR, HOLD, ROUNDS, OUT = .9, 1e-3, 6, V.OUT.parent / "own_eyes"
 SIX = tuple(f"{see} {who}" for see in ("raw", "eyes", "both") for who in ("alone", "with"))
 MORE = tuple(f"{a} again" for a in SIX) + ("eyes alone mixed", "both alone mixed", "both alone again need", "both with again need", "both alone again held", "both alone again need held", "both with again held") + tuple(f"both alone again need slow {x}" for x in (".03", ".1", ".3")) + ("both alone again need held mixed", "both alone again need held tight .01", "both alone again need held tight .1")
 ARMS, BOBS, LANDS = ("own", "random", *SIX), range(990_000, 990_024), range(77, 82)
+TIGHT = [0, 0]                                                              # how often the lines were laid, and how often they had to be held tighter (only counted)
 MARGIN = 0                                                                  # see the plan: the rule needs none
 
 
@@ -102,6 +103,8 @@ class Exact(W.Everywhere):
         while True:
             w = worths(X, a, g, nxt, live, self.k, hold)
             if not self.held_ or hold > 10 or np.abs(X @ w.T).max() <= np.abs(g).max() / (1 - FAR) + 1e-9:
+                TIGHT[0] += 1
+                TIGHT[1] += hold > (self.tight or HOLD)
                 return w
             hold *= 10
 

@@ -9,7 +9,7 @@
 |---|---|
 | **Bob himself** | the first parent, unchanged |
 | **the copy** | every 50 steps, from his own last 5,000 to 10,000 moments: one straight line for each move, for what the move is worth = the relief he felt + .9 x the worth of the best move after it, solved at once (Lagoudakis and Parr 2003). The lines see his senses now and a moment ago, his own inner state, and all of it once more times his felt hunger. He decides by them (and his curiosity, as always), without his imagination. Back in a body he had, he goes through his moments there once more. No moment may be worth more than his greatest relief at every step for ever; else the lines are held tighter |
-| **small steps** (the control the council asked for) | all the same, but the lines are learnt by small steps (.1) with 16 moments of memory at each |
+| **small steps** (the control the council asked for) | all the same, but the lines are learnt by small steps (.1) with 16 moments of memory at each; back in a body he had, he goes through his moments there once more too |
 | **reliefs mixed up** | the copy, but each moment gets the relief of another moment of his life |
 | **dice**, **newborn who never learns** | floors |
 | told only | the copy without hunger beside |
@@ -18,17 +18,23 @@
 **A.** 120 new Bobs (dice 10,000,000 to 10,000,119), each lives once in every form: 40 lives of Snake, an exam, 6,000 steps of Button World, the Snake exam again. As in `worlds_v1.md`.
 **B.** 24 new lands (1200 to 1223), 2,016 steps, 12 newborns of one form on each, the fruit exam of `nose_v1.md` every 48 steps. Bob himself, the copy, small steps, mixed up.
 
+**One main copy, named now:** the one solved at once. It was taken by the rule written before (largest smallest gain in the three worlds). Small steps is a control, whatever it does; it does not become the copy afterwards.
+**The same brain at birth** (the same dice) in every form of A. In B the same land and the same dice, but lives part as soon as moves differ.
+**The dead:** in B the exam is scored among those who live at that moment, as in `nose_v1.md`; how many live is told beside. In A nobody is lost: a life of Snake that ends is followed by the next.
+
 ## Lines (whole intervals, 99 of 100, thrown again over Bobs in A and over whole lands in B)
 1. **Snake: better** if apples a life in the exam, the copy minus Bob himself, lie above zero.
 2. **Snake again, after Button World: better**, the same.
 3. **Button World: better** if his hunger, minus that of Bob himself, lies below zero.
 4. **The land: better** if the late exam score (1,008 to 2,016 steps), minus that of Bob himself, lies above zero.
-5. **"One Bob for three worlds"** only if 1, 2, 3 and 4 all hold.
+5. **"One Bob for three worlds: better than Bob himself in each"** only if 1, 2, 3 and 4 all hold. It means one way of learning in three worlds, not that he carries knowledge from one world into another, and it is always said together with: in Button World he is better than Bob himself and (if so) still worse than dice.
 6. **"It is what he felt"** only if the copy is also clearly better than the one with mixed-up reliefs in all four.
 7. **Why:** "solved at once does it" may only be said for a world in which the copy is clearly better than small steps. Where small steps are clearly better, that is said as loudly.
 **Told whatever comes:** hunger in Button World against dice (dice 4.0, the copy 8.0 in practice: he is still worse than dice there); meals; how many live on in the land; how often the lines had to be held tighter; the form without hunger beside.
 
 **What we may say if 1 to 6 come:** "The same small brain gets much more out of the life it has lived when it learns straight from what it felt, with its own memory." **Never:** a new method (2003), a mind with goals of its own, three worlds are every world.
+
+**Changed on the council's word** (`council_exact_r2.txt`, `council_exact_r3.txt`): the small-steps control; the main copy named now; the words of line 5; no more choosing on the same practice Bobs (tighter lines were planned and not run).
 
 ## Practice (24 practice Bobs, 5 check lands; the rules for choosing were written before; `own_eyes_v1.md`)
 | | Snake | again | Button World hunger | land score |
