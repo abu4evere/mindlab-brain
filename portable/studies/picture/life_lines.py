@@ -14,7 +14,7 @@ import own_eyes as O
 import whole_life as L
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
-LOCKED = False                                                              # True only after the creator's yes
+LOCKED = True                                                               # True only after the creator's yes
 NAMES = {"own": "own", "copy": "both alone again held", "hunger": "both alone again need held", "false": "both alone again need held wrong", "slow": "both alone again slow .1", "mixed": "both alone again held mixed",
          "newborn": "newborn", "random": "random"}
 WHOLE = {"own": "own", "copy": "plain", "hunger": "copy", "false": "wrong", "slow": "slow", "mixed": "mixed", "late": "late"}          # the same forms, by their names in whole_life.py

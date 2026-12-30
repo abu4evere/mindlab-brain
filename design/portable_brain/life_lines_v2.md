@@ -1,4 +1,4 @@
-# One Bob for three worlds, and what his hunger cannot teach him: the counted test (DRAFT of 30 December 2026, 08:04. Not locked. No new Bob has lived. It needs the creator's yes.)
+# One Bob for three worlds, and what his hunger cannot teach him: the counted test (LOCKED 30 December 2026, 11:19, with the creator's yes: "yes run it". Drafted 08:04. No new Bob had lived before this lock.)
 
 **Two questions**
 1. A copy of Bob who learns straight from his own relief and his own memory did better than Bob himself in all three worlds, on practice Bobs. Does he on new ones, when the land is judged by what the land judges by, children?
