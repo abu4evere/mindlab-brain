@@ -228,11 +228,12 @@ class BayesianContextLearner:
     MIN_OCC_AGE = 500
     DELAY = 10
 
-    def __init__(self, arch, start_rng, relive_rng, d_in, n_classes, eps=0.01, delta=0.10, scout_win=20, dtype=np.float32):
+    def __init__(self, arch, start_rng, relive_rng, d_in, n_classes, eps=0.01, delta=0.10, scout_win=20, dtype=np.float32, chance_classes=None):
         self.arch = arch
         self.relive = relive_rng
         self.d_in = d_in
         self.n_classes = n_classes
+        self.chance_classes = chance_classes or n_classes
         self.eps = eps
         self.delta = delta
         self.scout_win = scout_win
@@ -372,7 +373,7 @@ class BayesianContextLearner:
             mean_ll = float(np.mean(self.win_lls))
             self.win_advs.clear()
             self.win_lls.clear()
-            chance_floor = -np.log(self.n_classes) + 0.20
+            chance_floor = -np.log(self.chance_classes) + 0.20
             if mean_adv >= self.delta and mean_ll > chance_floor:
                 self.win_streak += 1
             else:
@@ -580,8 +581,7 @@ def insects_v18_job(job):
     start, relive, drop = (np.random.default_rng([seed, k, 12]) for k in (1, 2, 8))
     right = np.zeros(len(X), bool)
     if arch in ("bank", "lora", "heads"):
-        learner = BayesianContextLearner(arch, start, relive, 33, 10, eps=eps, delta=delta, scout_win=scout_win, dtype=np.float32)
-        learner.n_classes = 6  # true INSECTS class count for chance floor (-ln 6 + 0.20)
+        learner = BayesianContextLearner(arch, start, relive, 33, 10, eps=eps, delta=delta, scout_win=scout_win, dtype=np.float32, chance_classes=6)
         for a in range(0, len(X) - NEW + 1, NEW):
             x1, y1 = X[a:a + NEW], y[a:a + NEW]
             right[a:a + NEW] = learner.says(x1) == y1
