@@ -21,3 +21,16 @@ Same Bobs, fruit 3 and 5 steps away, 12 steps, dice 21 and 4 of 100. One smell l
 ## Step 3: practice lives (running since 00:46)
 Lands 77 to 81, 12 Bobs each, 2,000 steps, imagination and new part in all. The wish speaks only while his hunger is below .3 (about 20 of 100 steps). Kinds: no wish; wish by dice; wish by progress; learned from mixed-up outcomes; one random move after another for the same moments.
 My guess before looking: no kind finds fruit at 5 steps clearly better than no wish (75 %); wish by progress no better than by dice (80 %).
+
+### What came (01:05; 60 Bobs of each kind; practice, coarse)
+| when full | meals and animals | children of 60 | cells he saw | fruit from 3 / 5 steps at 1,600 | at 2,000 |
+|---|---|---|---|---|---|
+| nothing new | 27.9 | 11 | 400 | 68 / 38 | 63 / 43 |
+| a wish by dice | 26.9 | 0 | 434 | 81 / 48 | 78 / 48 |
+| a wish by progress | 25.8 | 2 | 420 | 63 / 35 | 70 / 41 |
+| wishes learned from mixed-up outcomes | 22.5 | 0 | 397 | 74 / 45 | 70 / 42 |
+| one random move after another | 27.8 | 1 | 485 | 76 / 39 | 72 / 41 |
+
+- **The wish does nothing that plain wandering does not do.** That was the rule that kills it (three of three in the council). Wishes picked by progress are no better than wishes by dice. My two guesses were right. **Stopped; nothing to propose to the creator.**
+- A hint, for all who do something when full: they find a near fruit a little more often later (from 3 steps at 2,000: 70 to 78 against 63). Five lands; not clear.
+- **A stronger hint: whoever does something when full has next to no children** (0, 2, 0, 1 against 11), with as many meals. Here a full Bob who simply stays with his food turns it into children. That fits what the 90 generations did: curiosity became smaller at every price (`long_look_v1.md`). In this land, playing costs children and brings nothing back. So the missing thing may not be in Bob at all: a land in which nothing is won by what one learned when full will never breed a Bob who plays.

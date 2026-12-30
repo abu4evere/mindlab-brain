@@ -47,3 +47,24 @@ Every 16 steps his senses part learns from what it has gathered. A question put 
 ChatGPT and Gemini guessed: back from 1 and 2 steps clearly, from 3 perhaps, from 5 and 10 not. DeepSeek: from 1 clearly, from 2 perhaps.
 
 Counted twice: `back.py show` and `back_second.py`, which shares nothing with it and was written before.
+
+## What came (30 December 2026, 01:06; 48 lands, 2,440 times asked, 9,815 tries of each way)
+Land 902 lived once more with the mended script: the same to the last number. Counted twice, the same.
+
+| of 100 times he got there; steps ago | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|
+| his own picture | 31 | 22 | 19 | 16 | 12 |
+| the same, given another moment's smell | 35 | 24 | 18 | 16 | 10 |
+| a straight line for each move, asked for what he would smell there now | 22 | 24 | 26 | 22 | 17 |
+| shown what he would smell; the moment as it was | 47 | 40 | 40 | 33 | 23 |
+| shown what he would smell; as it would be now | 68 | 60 | 59 | 58 | 51 |
+| dice | 15 | 15 | 18 | 15 | 13 |
+
+- **"He can get back": no**, from no distance. Whatever moment he is given, he does the same thing (own minus wrong, all together -0.5 [-2.1, +1.0]). That he is above dice from one and two steps ago has nothing to do with the moment he is to go to.
+- **"His picture is too coarse": yes**, +38.6 [+36.5, +40.9].
+- **"The moment itself is gone": yes**, +22.6 [+21.0, +24.3]: the others have moved on, and the smell he remembers is not there any more.
+- **"The same life could teach him more": no**, all together (+1.8 [-0.3, +3.8]). Beside: from 3, 5 and 10 steps ago the straight lines are clearly better than his own picture (+5 to +6), from one step ago clearly worse (-11); and the straight lines do go where they are sent (against another moment's smell +7.7 [+6.2, +9.2]), a little.
+
+**Guesses:** can get back 25/30/30/30/15 %: no everywhere, right side. Too coarse 98, gone 95: right. Teach more 12: no. True now 60: it is 59. The council thought from one step ago yes: it is not.
+
+**What it means.** A wish to be back at a moment of his own life would be a wish he cannot act on. Not built. The way there would need a memory of places that he does not have, and giving him true places as a gift did not feed him better (`roundtable_space_2026-12-29.md`).
