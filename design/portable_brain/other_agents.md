@@ -49,3 +49,6 @@ All found by reading helpers; the details, links and what was really read stand 
 | **Learning-progress monitor** (Hou 2025) | progress = the mistake I expected minus the mistake I made | he has a relative of it |
 | **Odour tracker** (Rando 2024) | how long to remember follows the last gap in the smell | open |
 | **AXIOM** (Heins 2025) | add a piece of world-picture when nothing fits | growing wires, later |
+
+## Tried in the night of 30 December 2026, practice only (Bobs 990,000 to 990,012, never counted)
+- **Doubt** (randomised least squares: Osband and others, [1703.07608](https://arxiv.org/abs/1703.07608); people seem to explore more where they are less sure: [Gershman 2018](https://www.biorxiv.org/content/10.1101/265504v3.full.pdf); search summaries only). The added part does not act by its lines as they are, but by lines drawn from all those his life does not rule out. In Button World, where every life deals new jobs and he tests his beliefs too little (`studies/button_random`), hunger over 6,000 steps, less is better: dice 4.0, own 8.3, with the added part 9.9; doubt drawn every 50 steps 11.7, a smaller doubt drawn anew every step 9.9, the same with old moments fading 8.5. **No better than own in any form; not followed up.** It does not say doubt is useless elsewhere.
