@@ -1,0 +1,6 @@
+(meals each in 1,000 steps; 30 December 2026, 16:25; `python two_need.py size reach rooms`)
+room 15 x 15, noticed from everywhere, 2 rooms: apart 86.2, together 86.2, stands 86.2, call 86.2, noise 86.7
+room 15 x 15, noticed from 2, 3 rooms: apart 12.9, together 12.6, stands 19.7, call 24.7, noise 14.5   calls 2.9 of 100 steps
+room 25 x 25, noticed from 2, 3 rooms: apart 3.4, together 3.5, stands 7.8, call 9.0, noise 4.7   calls 2.1 of 100 steps
+room 25 x 25, noticed from 1, 2 rooms: apart 1.7, together 0.5, stands 2.3, call 5.3, noise 2.9   calls 1.8 of 100 steps
+Few rooms, a first look at sizes, no errors given. What it says: where everybody smells everything from everywhere, as in our lands now, a voice is worth nothing. It pays only where one can know what the other cannot sense. The nearest thing without a voice is to go to somebody who stands still.
