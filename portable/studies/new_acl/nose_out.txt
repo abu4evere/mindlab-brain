@@ -1,0 +1,52 @@
+D:\mindlab\portable\studies\new_acl\nose.py:171: RuntimeWarning: Mean of empty slice
+  return np.nanmean(L[pick], 1)
+48 lands that all four have; first ones alive at 2016: law 396 of 576, late 337 of 576, liar 199 of 576, newborn 27 of 576
+
+THE EXAM, good first minus bad first, of 100, from 1,008 to 2,016 steps: law  +29.9 [+27.0, +32.7]; late  +23.4 [+21.3, +25.6]; liar   +0.5 [-0.7, +1.7]; newborn   -0.3 [-2.6, +1.8]
+  LINE 1 'He learned which fruit to go to': law minus newborn  +30.2 [+26.7, +33.6]   YES
+  LINE 2 'His own hunger taught him': law minus liar  +29.4 [+26.5, +32.4]   YES
+  LINE 3 'The meals did it, not the age': law minus late, 480 to 720 steps   +8.7 [+6.8, +10.7]; late, grown  +23.4 [+21.3, +25.6]   YES
+  told: late minus law, 1,488 to 2,016 steps   -4.4 [-8.0, -0.9]
+
+BY AGE, of 100: good first / bad first
+      0 to     0  law  2.3 /  1.9   late  2.3 /  1.9   liar  2.3 /  1.9   newborn  2.3 /  1.9
+     48 to    96  law  4.3 /  4.2   late  3.6 /  3.4   liar  3.4 /  3.5   newborn  2.5 /  2.3
+    144 to   192  law  6.3 /  5.0   late  4.6 /  4.6   liar  4.5 /  3.7   newborn  2.4 /  2.3
+    240 to   288  law  8.7 /  6.1   late  4.6 /  4.7   liar  4.4 /  4.1   newborn  2.3 /  2.2
+    336 to   432  law 12.5 /  7.0   late  4.4 /  4.4   liar  4.2 /  4.0   newborn  2.3 /  2.4
+    480 to   672  law 17.4 /  6.4   late  7.5 /  4.9   liar  5.0 /  4.7   newborn  2.4 /  2.3
+    720 to   912  law 23.4 /  5.0   late 14.7 /  6.3   liar  4.9 /  4.7   newborn  2.6 /  2.5
+    960 to  1152  law 28.6 /  4.3   late 21.2 /  5.3   liar  5.3 /  5.0   newborn  4.7 /  4.9
+   1200 to  1392  law 32.7 /  3.8   late 27.0 /  5.0   liar  6.1 /  5.3   newborn  7.6 /  5.8
+   1440 to  1632  law 35.9 /  3.0   late 32.1 /  4.0   liar  7.2 /  5.4   newborn 11.2 /  9.0
+   1680 to  1872  law 38.4 /  2.6   late 36.0 /  3.7   liar  6.7 /  4.6   newborn 12.5 /  9.0
+   1920 to  2016  law 40.2 /  2.4   late 37.7 /  3.6   liar  5.9 /  4.6   newborn 11.8 / 10.6
+
+BY MEALS, exam (good minus bad), law, until 1,008 steps: good fruits eaten so far | bad ones so far, whatever the other
+   0  good:   +0.2 [-0.4, +0.8] (2931 exams)   |   0  bad:   +2.5 [+1.3, +4.0] (4257)
+   1  good:   +1.4 [+0.0, +2.9] (1397 exams)   |   1  bad:   +8.3 [+5.9, +11.0] (2802)
+   2  good:   +3.3 [+1.8, +4.8] (1041 exams)   |   2  bad:  +12.9 [+10.2, +15.8] (2294)
+   3  good:   +6.1 [+3.9, +8.3] (960 exams)   |   3  bad:  +16.9 [+13.3, +20.6] (1467)
+   4  good:   +9.4 [+6.5, +12.6] (837 exams)   |   4  bad:  +16.1 [+12.1, +20.1] (734)
+   5  good:  +11.9 [+9.1, +14.9] (840 exams)   |   5  bad:  +18.8 [+13.9, +23.8] (422)
+   6  good:  +14.5 [+10.8, +18.5] (711 exams)   |   6  bad:  +19.0 [+10.9, +27.4] (200)
+   7  good:  +15.2 [+11.4, +19.3] (660 exams)   |   7  bad:  +23.8 [+10.5, +39.0] (77)
+   8  good:  +19.5 [+15.4, +23.8] (618 exams)   |   8  bad:  +15.8 [+4.7, +31.7] (43)
+   9  good:  +21.8 [+17.8, +26.6] (492 exams)   |   9  bad:  +22.5 [+0.0, +50.0] (12)
+  10  good:  +24.0 [+18.9, +29.4] (356 exams)   |  10  bad:  +28.1 [+nan, +nan] (7)
+  11  good:  +25.0 [+19.6, +31.0] (391 exams)   |  11  bad:   +0.0 [+nan, +nan] (1)
+  12+ good:  +28.7 [+24.2, +33.0] (1082 exams)   |  12+ bad:   +nan [+nan, +nan] (0)
+
+WITHIN ONE BOB: how the exam changes in 48 steps, with a good meal in between | without
+  age 0 to 239:   +0.7 [-1.4, +2.7] (427) |   +0.1 [-0.3, +0.7] (1877)
+  age 240 to 479:   +2.0 [+0.9, +3.1] (1092) |   +0.4 [-0.4, +1.2] (1788)
+  age 480 to 719:   +2.7 [+0.9, +4.5] (1106) |   +0.8 [-0.3, +1.8] (1758)
+  age 720 to 959:   +1.5 [-0.2, +3.3] (1107) |   +0.8 [-0.5, +2.0] (1574)
+  age 960 to 1199:   +1.8 [-1.6, +5.3] (444) |   +1.7 [-0.3, +3.9] (567)
+
+TURNS IN HIS OWN LIFE, of 100, to the side where the good fruit smells stronger | the bad (fly larva, one smell only: 73.9, Gomez-Marin 2011)
+  law      first 100 steps  +51.0 [+50.2, +51.8] |  +51.4 [+50.4, +52.5];  from 1,008  +53.8 [+53.5, +54.2] |  +50.5 [+50.0, +50.9];  the same, as strong as one ripe fruit 3 steps away  +55.8 [+55.1, +56.5] |  +48.9 [+48.3, +49.6]
+  late     first 100 steps  +50.6 [+49.7, +51.5] |  +51.4 [+50.6, +52.3];  from 1,008  +53.8 [+53.4, +54.1] |  +50.7 [+50.2, +51.1];  the same, as strong as one ripe fruit 3 steps away  +54.8 [+54.1, +55.4] |  +49.0 [+48.1, +49.9]
+  liar     first 100 steps  +51.0 [+50.1, +51.9] |  +51.5 [+50.6, +52.5];  from 1,008  +49.2 [+48.5, +49.8] |  +50.6 [+50.1, +51.1];  the same, as strong as one ripe fruit 3 steps away  +48.8 [+48.2, +49.5] |  +48.4 [+47.4, +49.4]
+  newborn  first 100 steps  +50.8 [+49.5, +52.0] |  +51.3 [+50.4, +52.3];  from 1,008  +48.6 [+45.1, +52.2] |  +50.4 [+47.2, +53.1];  the same, as strong as one ripe fruit 3 steps away  +48.6 [+45.1, +52.2] |  +47.1 [+42.6, +51.1]
+  law from 1,008, strong, by hunger, good: 0 to 0.3:  +56.0 [+55.2, +56.9]; 0.3 to 0.6:  +58.4 [+57.1, +59.8]; 0.6 to 1.01:  +57.0 [+56.0, +58.2]
