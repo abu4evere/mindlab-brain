@@ -1,4 +1,4 @@
-# What other agents can teach Bob (a running list, begun 29 December 2026, 20:40)
+# What other agents can teach Bob (a running list, begun 29 December 2026, 20:38)
 
 The creator, 29 December 2026: "i want you to learn other agents and learn from them ... there are thousands of agents and we can learn from each at least something."
 
