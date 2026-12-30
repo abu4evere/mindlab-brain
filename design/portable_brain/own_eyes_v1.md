@@ -1,0 +1,34 @@
+# The old exact way of learning, through his own eyes (30 December 2026, night; practice)
+
+**In one line:** Bob's inner state holds more than his own way of deciding takes from it; an old, simple, exact way of learning put on top of that state is tried in all three worlds, on practice Bobs only.
+
+**Nothing in the main Bob changes. No number here is a result: only practice Bobs (990,000 to 990,023) and check lands (77 to 81).** A counted test on new Bobs in Snake and Button World, or in a new copy of the land, needs the creator's yes.
+
+## Where it comes from
+In `same_life_v1.md` a simple learner looks on while ordinary Bob lives, and learns about twice as much from the very same life. But it sees raw smells, so it was made for the land. Here the same learner gets what every Bob has in every world: **his own inner state** (24 numbers his wires make of what he senses and remembers).
+
+**The learner:** every 50 steps, over his last 5,000 to 10,000 moments: what a move is worth = the relief he felt + .9 x the worth of the best move of the moment after; one straight line for each move, solved at once (least-squares policy iteration, Lagoudakis and Parr 2003). It knows no fruit, wall, lamp or button; it uses only felt relief, his moves and his state. It is a way of learning we give him, like his other ways of learning; it is not a wish and not a meaning. What he forgets of older moments, the step of 50 and the .9 are our choices, taken from the looks before and not tuned here.
+**Done before by others, close to this:** [Shallow Updates for Deep Reinforcement Learning](https://arxiv.org/abs/1705.07461) (2017) solved the last layer of a deep agent by least squares now and then and did better in five Atari games (search summary only). A quick learner beside a slow one: [Neural Episodic Control](https://arxiv.org/abs/1703.01988) (search summary only). So the idea is not ours.
+
+## First tries (practice)
+- **Check lands, end of life, the same life as ordinary Bob, score (good first minus bad first, of 100):** Bob himself 40; the learner on raw smells 81; on his own inner state 52; on both 71.
+- **Six practice Bobs, the learner on his inner state deciding alone, no imagination:**
+
+| | hunger in Button World (less is better) | meals there | food button pressed when it can give / when it cannot, of 100 | Snake, apples a life |
+|---|---|---|---|---|
+| dice | 4.0 | 427 | 20 / 20 | 0.4 |
+| Bob himself | 12.0 | 311 | 15 / 37 | 4.7 |
+| the learner, his own eyes | **4.1** | **799** | **33 / 22** | 4.1 |
+| the same, reliefs mixed up among his moments | 15.9 | 256 | 12 / 27 | 0.4 |
+
+- **The council (3 of 3; Grok's free limit was reached, `council_exact_r1.txt`) said: probably only dice**, lines that change every 50 steps. **The check they asked for says no:** with mixed-up reliefs he starves more than anybody, and with true ones he eats almost twice as often as dice and presses the food button more when it can give. Six practice Bobs, so a strong hint, not a result. Hunger itself can hardly go below dice there (about 70 meals are enough), so meals are told too.
+
+## The grid of six
+What the lines see (**raw**, **eyes**, **both**) x who decides (the lines **alone**, or **with** his imagination, one to one). 24 practice Bobs in Snake and Button World, five check lands where they live by it. `portable/studies/picture/own_eyes.py`; checked: the fast table gives the same worths as the slow one, and with the slow one the first try is relived exactly.
+
+**The rule, written before the grid is run (30 December, 04:07):** the council found the place in a row a bad yardstick, because it throws away how large a difference is. So: in each world, the gain over Bob himself (Snake: apples a life in the exam; Button World: hunger, and being better than dice counts no more than dice; land: the exam's score from 1,008 to 2,016 steps), measured in sizes of the spread between ordinary Bobs. **The form whose smallest gain of the three is largest is taken**; if two are within .1, the one with the larger mean. If the smallest gain of the best one is below zero, none is taken and it is said so.
+**Then** what is taken is what would be proposed to the creator for a counted test on new Bobs. It is not put into the main Bob.
+
+**My guesses, before:** "eyes alone" is taken 45 %, "both alone" 40 %, any "with" 15 %. The taken one's smallest gain is above zero: 70 %. Imagination on top helps in Snake (every "with" above its "alone") 70 % and hurts in Button World 90 %.
+
+**What it would not say:** that Bob chooses goals of his own (the council, 3 of 3: "a better eater"), that his imagination is useless, or anything about new Bobs.
