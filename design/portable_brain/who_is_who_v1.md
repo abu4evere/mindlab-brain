@@ -72,3 +72,5 @@ Line 2 for the copy: 75. The word "shuns" for any of them: 10.
 **Guesses:** the copy, line 1, 90: yes; line 2, 75: yes; "shuns", 10: no. Bob himself 55: yes by the letter, not in any size that matters; .99, 55: no. The council gave the copy 90, 85 to 95 and 55, Bob himself 45 to 75.
 
 **What it is not:** a counted test (practice Bobs, three kinds looked at), a social world, a change of the main Bob.
+
+**After the council (17:37, `council_who.txt`).** All three: the reading is mostly right, but the word should be "a learned preference for his smell", not friend, trust or affection. "Liking" above means no more than that. And one correction of my reading: a disliking may not need a hurt. A meal that was expected and does not come is a bad lesson too (ChatGPT); the taker did fall below a stranger. What can be said is only: this taker cost him nothing he feels, and no going away from him was seen.
