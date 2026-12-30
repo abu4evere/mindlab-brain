@@ -1,4 +1,4 @@
-# Born with nothing: when does he begin to follow the smell of the good fruit, and is it the meals that teach him? (written 30 December 2026, 01:05, before the first life that counts; a look, no test)
+# Born with nothing: when does he begin to follow the smell of the good fruit, and is it the meals that teach him? (written 30 December 2026, committed 01:02, before the first life that counts; a look, no test)
 
 **Why.** The creator, 29 December: "Through the consequences of its own actions, bro. Imagine Bob has never eaten before", and: "Knowledge can start empty. The ability to learn cannot." We have never watched that beginning. Nothing in Bob or in his land is changed.
 
@@ -30,7 +30,7 @@ Told beside, no line: the curve over age; the score by the number of good and of
 ## Tried on the check lands (77, 78; to get the script right)
 Good first / bad first, of 100. Law: at birth 5/3 and 2/3, at the end 46/5 and 33/2. Late: 3/6 and 4/7 until 720 steps, 30/6 at the end.
 
-## Guesses (01:05)
+## Guesses (01:02)
 | | |
 |---|---|
 | 1 | 97 % |
