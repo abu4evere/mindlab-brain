@@ -65,3 +65,24 @@ If the gains on new Bobs are only half as large, 120 Bobs and 24 lands would sti
 **Ready** (08:21): `life_lines.py` refuses to run (`LOCKED = False`). Tried on three practice Bobs and one check land: the known practice lives come back exactly in all three parts, and the second count, which shares no code with the first (`life_lines_second.py`), says the same in every line. In this try small steps ate more apples than the copy in Snake (14.0 against 4.9, three Bobs); my guess about small steps was written before and stays.
 
 The new numbers were tried once with a Bob and a land that will never be counted (31,000,000; land 1149): all three parts run. **Time:** about two hours on the Uzbekistan PC, or six to seven here with four workers (from the seconds of the practice lives). **Counted twice**, the second script written before the first life. **The main Bob does not change whatever comes.** That would be another question for the creator, and so is whether Bob may feel his fat.
+
+## What came out (30 December 2026, 14:37; nothing above this line was changed after the lock)
+All 1,080 lives are in. Both counts agree on every line (`portable/studies/picture/life_lines_out.txt`, `life_lines_second_out.txt`). Intervals 99.5 of 100.
+
+| against Bob himself | Bob himself | the copy | the hunger copy | small steps | reliefs mixed up | dice |
+|---|---|---|---|---|---|---|
+| 1. Snake, apples a life | 5.6 | **9.4** (+3.8 [+2.0, +5.6]) | **14.0** (+8.4 [+6.3, +10.3]) | 10.4 | 0.7 | 0.4 |
+| 2. Snake again after Button World | 3.3 | **9.7** (+6.5 [+5.0, +8.0]) | **16.7** (+13.4 [+12.0, +14.6]) | 9.8 | 1.0 | 0.3 |
+| 3. Button World, hunger (less is better) | 11.2 | **4.9** (-6.3 [-7.1, -5.5]) | **7.3** (-4.0 [-5.0, -2.9]) | 5.0 | 14.3 | **4.0** |
+| 4. The land, children of 100 | 60 | **233** (+173 [+155, +192]) | 58 (-3 [-21, +16]) | 173 | 0 | |
+
+- **Lines 1 to 4 for the copy: all hold. Line 5: one Bob for three worlds, better than Bob himself in each.** One way of learning, not knowledge carried from one world into another. **In Button World he is clearly worse than dice** (+0.9 [+0.5, +1.4]); that belongs to the sentence.
+- **Line 6: it is what he felt.** With his reliefs mixed up he is far worse in all four, and had no child at all.
+- **Line 7: solving at once** is clearly better than small steps only on the land (children +60 [+32, +89]). In Snake and Button World no difference can be told. So most of the gain comes from learning straight from relief with an own memory, not from solving at once.
+- **Line 8: all three hold.** The hunger copy has 58 children of 100, false hunger 250; when full he bites 0.8 good fruits in 100 steps, false hunger 6.2; asked in the same moment, his lines take the fruit 53 times of 100 less often had he felt no hunger than had he felt .6. He learned exactly what his hunger could teach him, and it costs him children. That the one comes from the other is made likely by the land's law, not proven.
+- **For the hunger copy** 1 to 3 hold, 4 cannot be told.
+- **Told only:** the copy has a few more children than *late* (+34 [+1, +68], barely). Fruit exam: Bob himself 30, the copy 67, the hunger copy 61: by the exam the hunger copy looks twice as good as Bob himself, and has no more children. The exam misleads. Steps lived: 3,824, 4,945, 5,081. Lines held tighter: 0.8 to 4.4 of 100 for the copy.
+
+**Guesses:** right: the copy 1 to 4 (80 %), the hunger copy 1 to 3 (85 %), 8 (90 %), more than *late* (65 %), worse than dice in Button World (60 %). Wrong: the hunger copy clearly fewer children than Bob himself (60 %; cannot be told). Small steps clearly better somewhere (45 %): no.
+**The run:** on the Uzbekistan PC, 10 workers from 11:19 our time; three slept while a game ran and stayed asleep when the network went; all ended at once after 411 lives, cause unknown; the code was compared (436 files the same) and the other 669 lives ran with 5 workers. No life was run twice or left out, nothing was looked at in between.
+**What it is not:** a new method (Lagoudakis and Parr 2003), a mind with goals of its own, or a change of the main Bob. An outside count by somebody who has not seen the two scripts is still to come.

@@ -1,0 +1,30 @@
+1 Snake: copy - own                                    +3.78 [+2.04, +5.57]  n 120  ABOVE
+1 Snake: hunger - own                                  +8.37 [+6.25, +10.34]  n 120  ABOVE
+1 Snake: copy - mixed                                  +8.67 [+7.17, +10.26]  n 120  ABOVE
+1 Snake: copy - slow                                   -1.05 [-2.76, +0.73]  n 120  cannot tell
+1 Snake: copy - random                                 +9.04 [+7.55, +10.63]  n 120  ABOVE
+1 Snake: hunger - random                              +13.62 [+11.87, +15.30]  n 120  ABOVE
+2 Snake again: copy - own                              +6.46 [+4.98, +7.99]  n 120  ABOVE
+2 Snake again: hunger - own                           +13.37 [+11.95, +14.68]  n 120  ABOVE
+2 Snake again: copy - mixed                            +8.75 [+7.41, +10.09]  n 120  ABOVE
+2 Snake again: copy - slow                             -0.09 [-1.82, +1.63]  n 120  cannot tell
+2 Snake again: copy - random                           +9.41 [+8.10, +10.75]  n 120  ABOVE
+2 Snake again: hunger - random                        +16.32 [+15.16, +17.43]  n 120  ABOVE
+3 Button World (less hunger): copy - own               +6.34 [+5.54, +7.14]  n 120  ABOVE
+3 Button World (less hunger): hunger - own             +3.96 [+2.91, +5.02]  n 120  ABOVE
+3 Button World (less hunger): copy - mixed             +9.41 [+8.57, +10.25]  n 120  ABOVE
+3 Button World (less hunger): copy - slow              +0.08 [-0.61, +0.83]  n 120  cannot tell
+3 Button World (less hunger): copy - random            -0.91 [-1.37, -0.47]  n 120  BELOW
+3 Button World (less hunger): hunger - random          -3.29 [-4.02, -2.60]  n 120  BELOW
+4 children of 100: copy - own                        +172.92 [+155.21, +191.32]  n  24  ABOVE
+4 children of 100: hunger - own                        -2.78 [-20.83, +16.32]  n  24  cannot tell
+4 children of 100: copy - mixed                      +233.33 [+215.28, +253.82]  n  24  ABOVE
+4 children of 100: copy - slow                        +60.42 [+31.60, +88.89]  n  24  ABOVE
+4 children of 100: copy - late                        +34.38 [+0.69, +69.10]  n  24  ABOVE
+4 children of 100: hunger - false                    -192.36 [-214.24, -170.83]  n  24  BELOW
+8b bites in 100 full steps: hunger - false             -5.38 [-5.63, -5.15]  n  24  BELOW
+8c the same moment, .6 minus 0: hunger                +52.87 [+48.13, +57.42]  n  24  ABOVE
+copy: one Bob for three worlds, better than Bob himself in each: True  [1, 1, 1, 1]; against dice in Button World -1
+hunger: one Bob for three worlds, better than Bob himself in each: False  [1, 1, 1, 0]; against dice in Button World -1
+it is what he felt: True | solved at once against small steps: [0, 0, 0, 1]
+his true hunger costs him children, and he leaves the fruit when full: True

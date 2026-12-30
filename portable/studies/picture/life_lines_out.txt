@@ -1,0 +1,86 @@
+1. Snake, apples (120 Bobs): own 5.61, copy 9.39, hunger 13.98, slow 10.44, mixed 0.72, newborn 0.27, random 0.36
+     copy   - own        +3.78 [+2.00, +5.55]  BETTER
+     hunger - own        +8.37 [+6.27, +10.34]  BETTER
+     copy   - mixed      +8.67 [+7.17, +10.28]  BETTER
+     copy   - slow       -1.05 [-2.72, +0.73]  cannot tell
+     copy   - hunger     -4.59 [-6.81, -2.39]  WORSE
+     copy   - random     +9.04 [+7.53, +10.64]  BETTER
+     hunger - random    +13.62 [+11.88, +15.31]  BETTER
+     slow   - own        +4.83 [+3.10, +6.57]  BETTER
+     copy   - newborn    +9.12 [+7.63, +10.73]  BETTER
+2. Snake again, apples (120 Bobs): own 3.28, copy 9.74, hunger 16.65, slow 9.83, mixed 0.99, newborn 0.27, random 0.33
+     copy   - own        +6.46 [+5.03, +8.00]  BETTER
+     hunger - own       +13.37 [+12.00, +14.63]  BETTER
+     copy   - mixed      +8.75 [+7.48, +10.14]  BETTER
+     copy   - slow       -0.09 [-1.76, +1.61]  cannot tell
+     copy   - hunger     -6.91 [-8.49, -5.20]  WORSE
+     copy   - random     +9.41 [+8.15, +10.81]  BETTER
+     hunger - random    +16.32 [+15.18, +17.42]  BETTER
+     slow   - own        +6.55 [+5.13, +7.99]  BETTER
+     copy   - newborn    +9.47 [+8.22, +10.86]  BETTER
+3. Button World, hunger (120 Bobs): own 11.23, copy 4.89, hunger 7.28, slow 4.97, mixed 14.30, newborn 45.25, random 3.99
+     copy   - own        -6.34 [-7.12, -5.54]  BETTER
+     hunger - own        -3.96 [-4.99, -2.94]  BETTER
+     copy   - mixed      -9.41 [-10.26, -8.55]  BETTER
+     copy   - slow       -0.08 [-0.83, +0.59]  cannot tell
+     copy   - hunger     -2.38 [-3.24, -1.56]  BETTER
+     copy   - random     +0.91 [+0.47, +1.38]  WORSE
+     hunger - random     +3.29 [+2.64, +4.01]  WORSE
+     slow   - own        -6.26 [-7.12, -5.32]  BETTER
+     copy   - newborn   -40.36 [-45.04, -35.55]  BETTER
+4. a whole life, children of 100 (24 lands): own 60.42, copy 233.33, hunger 57.64, false 250.00, slow 172.92, mixed 0.00, late 198.96
+     copy   - own      +172.92 [+154.51, +191.67]  BETTER
+     hunger - own        -2.78 [-21.18, +15.97]  cannot tell
+     copy   - mixed    +233.33 [+214.93, +254.17]  BETTER
+     copy   - slow      +60.42 [+31.60, +88.54]  BETTER
+     copy   - hunger   +175.69 [+154.17, +199.65]  BETTER
+     hunger - false    -192.36 [-214.24, -170.49]  WORSE
+     copy   - late      +34.37 [+1.04, +68.06]  BETTER
+     slow   - own      +112.50 [+86.11, +139.24]  BETTER
+8b. good bites in 100 full steps (24 lands): own 2.35, copy 6.57, hunger 0.81, false 6.19, slow 6.87, mixed 3.40, late 6.65
+     copy   - own        +4.22 [+3.89, +4.57]  BETTER
+     hunger - own        -1.54 [-1.73, -1.35]  WORSE
+     copy   - mixed      +3.17 [+2.43, +3.87]  BETTER
+     copy   - slow       -0.30 [-0.70, +0.08]  cannot tell
+     copy   - hunger     +5.76 [+5.47, +6.05]  BETTER
+     hunger - false      -5.38 [-5.62, -5.15]  WORSE
+     copy   - late       -0.08 [-0.47, +0.28]  cannot tell
+     slow   - own        +4.52 [+4.20, +4.81]  BETTER
+8c. takes it at .6 minus at 0 (24 lands): own 0.00, copy 0.00, hunger 52.87, false 3.37, slow 0.00, mixed 0.00, late 0.00
+     hunger, against zero   +52.87 [+48.21, +57.22]
+told: fruit exam (24 lands): own 29.67, copy 67.25, hunger 60.63
+     copy   - own       +37.58 [+32.74, +42.69]  BETTER
+     hunger - own       +30.96 [+24.33, +37.39]  BETTER
+     copy   - hunger     +6.63 [+1.57, +12.00]  BETTER
+told: steps lived (24 lands): own 3824.45, copy 4944.65, hunger 5080.59, false 5155.11, slow 3727.15, mixed 1239.07, late 4400.55
+     copy   - own     +1120.20 [+638.30, +1582.27]  BETTER
+     hunger - own     +1256.15 [+731.21, +1758.29]  BETTER
+     copy   - mixed   +3705.57 [+3399.70, +4007.59]  BETTER
+     copy   - slow    +1217.50 [+757.33, +1632.40]  BETTER
+     copy   - hunger   -135.95 [-450.09, +193.99]  cannot tell
+     hunger - false     -74.51 [-543.48, +328.70]  cannot tell
+     copy   - late     +544.09 [+139.60, +921.78]  BETTER
+     slow   - own       -97.30 [-700.37, +481.78]  cannot tell
+told: fat put on in 1,000 steps (24 lands): own 1.27, copy 2.72, hunger 1.06, false 2.80, slow 2.66, mixed 0.37, late 2.56
+     copy   - own        +1.45 [+1.33, +1.57]  BETTER
+     hunger - own        -0.22 [-0.37, -0.09]  WORSE
+     copy   - mixed      +2.35 [+2.23, +2.48]  BETTER
+     copy   - slow       +0.06 [-0.13, +0.25]  cannot tell
+     copy   - hunger     +1.67 [+1.53, +1.80]  BETTER
+     hunger - false      -1.74 [-1.88, -1.61]  WORSE
+     copy   - late       +0.16 [-0.04, +0.35]  cannot tell
+     slow   - own        +1.39 [+1.19, +1.58]  BETTER
+copy: lines 1 to 4 against Bob himself: better, better, better, better | 5. one Bob for three worlds: True | against dice in Button World: worse
+hunger: lines 1 to 4 against Bob himself: better, better, better, cannot tell | 5. one Bob for three worlds: False | against dice in Button World: worse
+6. it is what he felt: True | 7. solved at once against small steps: cannot tell, cannot tell, cannot tell, better
+8. his true hunger costs him children, and he leaves the fruit when full: True (fewer children True, fewer bites when full True, the same moment asked True)
+lines held tighter, A: copy 0.8 of 100, hunger 0.6 of 100, mixed 1.4 of 100
+lines held tighter, B: copy 4.4 of 100, hunger 5.6 of 100
+lines held tighter, C: copy 2.9 of 100, hunger 2.6 of 100, false 4.2 of 100, mixed 6.1 of 100
+a whole life, own   : of his time full 12, of his good bites 14 of 100 when full; meals in 2,000 steps 40.7; alive at the end, all kinds 2.9
+a whole life, copy  : of his time full 17, of his good bites 38 of 100 when full; meals in 2,000 steps 57.6; alive at the end, all kinds 8.6
+a whole life, hunger: of his time full 13, of his good bites 6 of 100 when full; meals in 2,000 steps 37.6; alive at the end, all kinds 5.6
+a whole life, false : of his time full 17, of his good bites 36 of 100 when full; meals in 2,000 steps 62.5; alive at the end, all kinds 9.2
+a whole life, slow  : of his time full 16, of his good bites 39 of 100 when full; meals in 2,000 steps 41.5; alive at the end, all kinds 5.6
+a whole life, mixed : of his time full 3, of his good bites 8 of 100 when full; meals in 2,000 steps 17.1; alive at the end, all kinds 0.0
+a whole life, late  : of his time full 15, of his good bites 38 of 100 when full; meals in 2,000 steps 58.0; alive at the end, all kinds 9.2
