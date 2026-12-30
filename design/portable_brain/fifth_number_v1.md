@@ -70,3 +70,39 @@ So there is a slope, and it begins with the smallest step: a stair, not a wall. 
 | ... and in steps lived | 15% |
 
 Weakest: line 2. In the lives already looked at, ordinary ones lived shorter beside better ones, but there the better ones had full trust.
+
+# What came out (30 Dec, 07:13)
+Part 1: 16 lands, two arms, 160,000 steps. Part 2: 48 lands, four neighbourhoods, 8,000 steps. Counted twice with separate code (`trust_out.txt`, `trust_second_out.txt`): the same numbers, the same words. The computer's limit of bodies was never reached.
+
+**1. "The land took the door": yes.** Trust began at 0 and stood at **+1.43** at the end, above zero in 15 of 15 lands that lived on (+1.04 to +1.96). By dice alone 99 of 100 lie between -.31 and +.33. It rose in every tenth of the time. In the sham it stayed at +.01 (dice -.31 to +.29), and the number nobody reads at -.09. One land died out in each arm (1100 at step 20,016; 1105 at 16,849), both early. 36 to 42 generations.
+
+| Part 2, newborns, mean over 48 lands | steps lived | meals, first 2,000 steps | children of 100 |
+|---|---|---|---|
+| ordinary among ordinary | 2,150 | 20.3 | 15.5 |
+| **ordinary among late** | 1,199 | 11.1 | **0.4** |
+| **late among late** | 2,613 | 25.8 | **46.4** |
+| late among ordinary | 4,266 | 40.9 | 164.8 |
+
+**2. "The bar went up by itself": yes.** Among late ones an ordinary newborn has 0.4 children of 100 instead of 15.5 (-15.1 [-19.8, -10.6]). He hardly has any.
+**3. "They climbed it": yes.** A late newborn among late ones has 46.4 (+46.0 [+36.5, +55.7] against the ordinary one there).
+**4. Told in any case:** late among late do better than ordinary among ordinary in all three: children +30.9 [+21.9, +40.1], steps lived +463 [+230, +713], meals +5.5 [+3.6, +7.4]. So they do not only run to stay in the same place: the same land also carries more of them (bodies alive at the end of part 1: 37.7 against 28.4 in the sham).
+
+**What we may say:** "Given a way to inherit it, the land chose Bobs who trust what they learn from their moves, and that made life harder for the ones who do not." It is competition for food. Not: that the Bobs invented it, growth without end, a better mind. We wrote the part and opened the door.
+
+**What it does not show**
+- One number moved along a slope that we had seen in practice (from -.5 to 1 every step up helped, beyond 1 nothing more). The rise slows in the last tenths (+.12, +.09, +.08, +.05), as it should when the slope ends. **This stair has one step.** For the next one the land needs another door, or a part that can go on growing.
+- Newborns were asked with 48 newborns on an empty land; a full old land may be harder.
+- The late ones' trust came from other lands than those of part 2, so it is not fitted to one land's smells.
+
+| Guesses, before | | |
+|---|---|---|
+| 1. the land took the door | 88% | yes |
+| trust at the end about +.7 | | too low: +1.43 |
+| sham inside what dice give | 85% | yes |
+| 2. the bar went up by itself | 65% | yes |
+| 3. they climbed it | 80% | yes |
+| all three | 55% | yes |
+| late among late better than ordinary among ordinary, children | 45% | yes |
+| ... steps lived | 15% | **yes: here I was most wrong.** I took the food of a land for a fixed cake. Those who tell good from bad waste less of it and sow more good fruit [my reading, not tested] |
+
+**For the creator:** whether children of the main line may inherit trust from now on. Main Bob is unchanged until they say so.

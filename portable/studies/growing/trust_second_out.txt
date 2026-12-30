@@ -1,0 +1,20 @@
+trust trust: 15 lands, at the end +1.430; dice alone -0.302 to +0.321; 0 of 600 throws as high
+trust nothing: 15 lands, at the end -0.091; dice alone -0.329 to +0.323; 444 of 600 throws as high
+sham trust: 15 lands, at the end +0.008; dice alone -0.280 to +0.289; 277 of 600 throws as high
+sham nothing: 15 lands, at the end +0.091; dice alone -0.312 to +0.292; 118 of 600 throws as high
+48 lands
+children {'ordinary_among_ordinary': 15.45, 'ordinary_among_late': 0.35, 'late_among_ordinary': 164.76, 'late_among_late': 46.35}
+   bar went up: -15.10 [-19.79, -10.42]
+   climbed: +46.01 [+36.81, +55.56]
+   late among ordinary: +149.31 [+134.72, +162.50]
+   where it ends: +30.90 [+21.70, +40.10]
+lived {'ordinary_among_ordinary': 2149.81, 'ordinary_among_late': 1198.8, 'late_among_ordinary': 4266.39, 'late_among_late': 2612.96}
+   bar went up: -951.01 [-1140.30, -763.56]
+   climbed: +1414.16 [+1181.87, +1665.54]
+   late among ordinary: +2116.58 [+1815.63, +2397.95]
+   where it ends: +463.15 [+222.88, +709.22]
+meals {'ordinary_among_ordinary': 20.33, 'ordinary_among_late': 11.09, 'late_among_ordinary': 40.85, 'late_among_late': 25.79}
+   bar went up: -9.24 [-11.16, -7.50]
+   climbed: +14.70 [+12.35, +16.87]
+   late among ordinary: +20.52 [+17.89, +23.22]
+   where it ends: +5.46 [+3.62, +7.27]
