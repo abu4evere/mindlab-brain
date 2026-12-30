@@ -233,7 +233,7 @@ Five practice lands, a hint; the counted test must ask it anew.
 On 29 December the creator asked to watch what Bob does when he is full (`stays_full_v1.md`: he wanted nothing). The copy that sees his hunger is the first who truly leaves the food then. So he has free time. The same whole lives again (`leisure.py`), every step of every body written down by how hungry he was: does he go to cells he never stood on, does he bury fruit, does he stay near others?
 **Guesses:** when full, he steps onto a new cell clearly more often than when hungry (in at least 4 of 5 lands) 50 %. When full, more often than plain when full 55 %. He buries fruit when full more often than plain when full 45 %. Something in his free time that looks like a wish of his own: 7 %.
 
-**What came out (08:49; `leisure_out.txt`, five check lands):**
+**What came out (08:48; `leisure_out.txt`, five check lands):**
 | in 100 steps while full | Bob himself | plain | the copy that sees his hunger |
 |---|---|---|---|
 | goes a cell on | 81 | 81 | **60** |
