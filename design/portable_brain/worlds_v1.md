@@ -48,3 +48,28 @@ Not to be said: that he plans further, that his imagination is better, that this
 
 ## Counted twice
 `worlds.py show` and `both.py show`; and `worlds_second.py`, which shares nothing with them, written before.
+
+# What came out (29 Dec, 21:41)
+240 new Bobs in every arm; 48 new lands, each lived once by own, both and alone. Counted twice (`worlds_out.txt`, `both_out.txt`; `worlds_second_out.txt`, written before the first life): the same numbers, the same words.
+
+**He is clearly worse in Button World. So the sentence "one Bob for three worlds" is not earned.** In the two others he is clearly better.
+
+| | own | both | alone | both minus own (99 of 100) | the word |
+|---|---|---|---|---|---|
+| Snake, apples a life | 6.0 | **11.7** | 1.6 | +5.69 [+4.54, +6.87] | **better** |
+| the land: fruit from 5 steps, the living | 12.0 | **30.0** | 37.5 | +17.9 [+14.0, +21.7] | |
+| the land: the same, the dead as not found | 10.7 | **26.1** | 30.6 | +15.4 [+11.8, +18.9] | |
+| the land: meals in the first 2,000 steps | 25.8 | **29.3** | 27.5 | +3.45 [+2.66, +4.27] | **better** (all three) |
+| Button World, hunger (less is better) | 11.5 | 12.9 | 14.6 | +1.45 [+0.77, +2.13] | **worse**, and by more than the margin of 2 allows us to wave away |
+
+1. Snake: better. 2. The land: better. 3. Button World: worse; the upper end is 2.13, so not even "worse, but by less than 2" may be said. 4. Not said. 5. *Alone*, the copy of this afternoon: clearly worse in Snake (-4.33 [-5.17, -3.53]) and in Button World (+3.09 [+2.27, +3.93]), clearly better in the land. He is made for one land. 6. In Snake it is what he learned: both minus shuffled +5.87 [+4.72, +7.08].
+
+**Seen beside, hints only**
+- The practice Bobs had promised 15 apples; new ones brought 11.7. That is why practice is not counted.
+- In the land *both* eats more than own and more than alone, has nearly twice the children of own (61 against 33 of 100), lives as long, and sees as much of the land as own does.
+- In Button World shuffled gains do no harm (11.4) and true ones do (+1.51 [+0.78, +2.23] against shuffled). So it is what he learns there that misleads him, not the noise. Why is not known. It fits the old fact that dice press best there: whoever is surer tries less.
+- He starves more often than own in Snake (9.6 of 40 lives against 4.0) and lives longer all the same, because he hits fewer walls.
+
+**Guesses:** Snake better 93: yes. The land better 65: yes. Button World clearly worse 35: yes. Not worse 45: no. Alone worse in Snake 90: yes. The council's middle for "clearly worse in Button World" was 25.
+
+**What follows.** Bob himself is not changed. The open question is the one the council put aside: may he weigh his two voices himself, by which of them foretold better lately? Then nobody would have to choose one to one for him, and in Button World the misleading voice should grow quiet. That is a new way of learning and goes to the council first.
