@@ -13,9 +13,18 @@ import sys
 os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
 import json  # noqa: E402
 import time  # noqa: E402
+import types  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
 from copy import deepcopy  # noqa: E402
 from pathlib import Path  # noqa: E402
+
+try:
+    import sklearn.datasets  # noqa: F401
+except ImportError:
+    sys.modules["sklearn"] = types.ModuleType("sklearn")
+    _ds = types.ModuleType("sklearn.datasets")
+    _ds.load_digits = lambda: None
+    sys.modules["sklearn.datasets"] = _ds
 
 import calm  # noqa: E402
 import insects as I  # noqa: E402
