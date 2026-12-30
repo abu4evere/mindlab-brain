@@ -1,0 +1,44 @@
+48 lands, each lived by every arm; first ones own 576, adds 576, raw 576, nose 576, dice 576, liar 576, newborn 576, random 576
+alive at the end, a land: own 1.96, adds 2.25, raw 2.10, nose 1.69, dice 0.00, liar 0.04, newborn 0.02, random 0.12
+
+first ones only                                         own     adds      raw     nose     dice     liar  newborn   random    adds minus own
+fruit from 5, of 100, of those alive at 1,000          11.8     37.8     21.4     12.8      3.9      4.1      3.5      6.6    +26.0 [+22.0, +30.1] CLEAR
+                    raw - own    +9.6 [+6.1, +13.2] CLEAR | nose - own    +1.0 [-2.4, +4.3] | adds - raw   +16.5 [+12.0, +21.0] CLEAR | adds - nose   +25.1 [+20.4, +29.8] CLEAR | adds - dice   +34.0 [+29.5, +38.3] CLEAR | dice - own    -7.9 [-10.6, -5.4] CLEAR | adds - liar   +33.8 [+29.1, +38.4] CLEAR
+the same, the dead count as not found                  10.1     30.9     17.8     10.6      3.1      2.7      0.7      5.7    +20.8 [+17.3, +24.3] CLEAR
+                    raw - own    +7.7 [+4.5, +10.8] CLEAR | nose - own    +0.5 [-2.5, +3.4] | adds - raw   +13.1 [+9.1, +17.3] CLEAR | adds - nose   +20.3 [+16.3, +24.4] CLEAR | adds - dice   +27.9 [+23.9, +31.7] CLEAR | dice - own    -7.1 [-9.5, -4.9] CLEAR | adds - liar   +28.2 [+24.2, +32.2] CLEAR
+MEALS in his first 2,000 steps (hundredths)          2522.7   2740.8   2615.5   2352.4   1414.1   1154.5    299.3   2063.4   +218.1 [+122.2, +306.1] CLEAR
+                    raw - own   +92.7 [+5.0, +183.5] CLEAR | nose - own  -170.3 [-271.4, -72.0] CLEAR | adds - raw  +125.3 [+23.3, +225.2] CLEAR | adds - nose  +388.4 [+291.5, +482.1] CLEAR | adds - dice +1326.7 [+1244.6, +1407.5] CLEAR | dice - own -1108.7 [-1193.4, -1024.8] CLEAR | adds - liar +1586.3 [+1475.9, +1697.4] CLEAR
+
+fruit from 3, at 500                                   23.9     38.0     32.8     22.9     10.5     10.6      6.6     17.5    +14.1 [+9.2, +18.4] CLEAR
+fruit from 5, at 500                                    7.4     19.5     13.1      7.2      3.6      3.7      2.4      6.4    +12.2 [+8.9, +15.6] CLEAR
+animal from 3, at 500                                  16.9     19.3     14.5     21.3     10.7      8.5      5.3     15.1     +2.4 [-1.2, +6.1]
+animal from 5, at 500                                   3.6      7.2      5.6      5.8      4.2      3.2      1.7      4.4     +3.6 [+1.8, +5.4] CLEAR
+nothing 3, at 500                                       8.0      5.4      5.8      7.0      5.3      4.7      4.5     14.4     -2.6 [-4.6, -0.8] CLEAR
+nothing 5, at 500                                       2.7      1.6      2.7      2.3      1.7      1.9      2.0      4.4     -1.2 [-2.3, -0.1] CLEAR
+fruit from 3, at 1000                                  34.9     63.9     50.2     35.6     12.0     11.6      9.6     17.7    +28.9 [+23.9, +34.2] CLEAR
+fruit from 5, at 1000                                  11.8     37.8     21.4     12.8      3.9      4.1      3.5      6.6    +26.0 [+22.0, +30.1] CLEAR
+animal from 3, at 1000                                 20.7     28.5     20.8     29.0     10.2      8.0      8.9     15.0     +7.8 [+3.8, +11.8] CLEAR
+animal from 5, at 1000                                  5.6     12.1      6.2      8.6      3.4      3.4      1.4      4.7     +6.5 [+3.5, +9.7] CLEAR
+nothing 3, at 1000                                     10.3      6.6      6.5      8.6      6.7      5.2      7.1     14.0     -3.7 [-5.9, -1.6] CLEAR
+nothing 5, at 1000                                      2.7      2.1      2.9      2.5      2.0      2.4      2.3      4.4     -0.6 [-1.8, +0.5]
+fruit from 3, at 2000                                  50.4     80.3     58.4     51.5     11.0     16.4     17.6     17.6    +29.9 [+24.3, +35.2] CLEAR
+fruit from 5, at 2000                                  20.6     54.8     27.8     19.2      2.1      3.9      5.6      6.0    +34.2 [+28.5, +39.8] CLEAR
+animal from 3, at 2000                                 25.6     34.1     24.5     34.6     12.5     12.9     16.0     15.6     +8.5 [+3.5, +13.8] CLEAR
+animal from 5, at 2000                                  8.4     17.7      9.0     10.5      3.6      2.9      2.4      4.7     +9.3 [+5.8, +13.0] CLEAR
+nothing 3, at 2000                                      9.4      7.5      7.8      7.7      5.5      5.7      5.6     14.0     -2.0 [-4.6, +0.4]
+nothing 5, at 2000                                      2.7      3.1      3.6      2.2      1.7      1.8      2.4      4.0     +0.4 [-1.1, +1.8]
+running animal caught, of 100, at 1000                  2.3      3.0      2.0      2.8      1.0      1.0      1.0      1.6     +0.7 [+0.1, +1.4] CLEAR
+alive at 1,000, of 100                                 86.1     81.8     83.3     83.5     79.9     66.7     20.0     85.8     -4.3 [-8.9, +0.2]
+alive at 2,000, of 100                                 68.8     66.8     64.9     61.3     35.8     23.3      4.3     55.2     -1.9 [-7.1, +3.3]
+steps lived / 100                                      32.8     32.2     32.2     30.6     18.6     16.2      9.6     24.2     -0.6 [-2.5, +1.2]
+good fruit, first 2,000 (hundredths)                 2281.8   2493.2   2387.8   2124.1   1262.8   1039.6    254.5   1851.6   +211.5 [+124.7, +293.8] CLEAR
+animals, first 2,000 (hundredths)                     241.0    247.6    227.6    228.3    151.2    114.9     44.8    211.8     +6.6 [-14.2, +26.2]
+bad fruit, first 2,000 (hundredths)                   674.3    542.7    414.8    870.0    410.8    290.8     89.1    840.5   -131.6 [-182.5, -79.5] CLEAR
+meals in 1,000 steps lived, first 2,000                14.6     16.3     15.6     14.2      9.5      8.7      3.3     12.5     +1.7 [+1.3, +2.0] CLEAR
+mean hunger, first 2,000 (hundredths)                  55.4     57.5     58.0     58.3     70.6     73.0     84.7     63.4     +2.1 [+1.0, +3.3] CLEAR
+cells seen                                            415.3    362.0    356.9    402.5    291.8    219.8     53.9    448.4    -53.3 [-69.5, -36.8] CLEAR
+children (hundredths)                                  31.8     66.7     61.6     29.5      0.0      2.8      1.0      1.2    +34.9 [+26.4, +43.9] CLEAR
+straight on, of 100 moves                              27.2     27.0     28.4     28.9     24.5     25.8     23.0     25.0     -0.2 [-2.2, +1.8]
+same move as his imagination, of 100                    0.0     29.2     29.0      0.0     24.3     34.7      0.0      0.0    +29.2 [+28.8, +29.7] CLEAR
+
+alive at the end, a land (hundredths), adds minus own   +29.2 [-18.8, +77.1] | nose minus own   -27.1 [-77.1, +22.9]

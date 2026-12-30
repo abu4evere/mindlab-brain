@@ -44,3 +44,18 @@ Asking him: his life afterwards goes on exactly as if nobody had asked, tried in
 
 ## How it is counted twice
 `picture.py show` and, sharing nothing with it, `picture_second.py`, both written before the first life.
+
+# Results (29 December 2026, 19:25; all 384 lands apart and 48 together, on the Uzbekistan PC; counted twice, the two counts agree)
+**1. He finds it from further away: yes.** Fruit from 5 steps at 1,000 steps: own 11.8 of 100, the copy 37.8, +26.0 [+22.0, +30.1]; with the dead counted as not found 10.1 and 30.9, +20.8 [+17.3, +24.3]; better in 48 of 48 lands. A standing animal from 5 steps 5.6 and 12.1, also clear.
+**2. He lives better: yes, by the meals, as fixed before.** 25.2 meals in the first 2,000 steps, the copy 27.4: +2.2 [+1.2, +3.1], better in 40 of 48 lands. That is 9 more of 100.
+**Said as loudly, what did not get better or got worse:** he does not live longer (3,280 steps and 3,220, nothing in it). Alive at 1,000 steps 86 of 100 and 82 [-8.9, +0.2]: not clear, but on the wrong side. He is a little hungrier on average (.554 and .575, clear), and he sees less of the land (415 and 362 cells, clear).
+**3. It is what he learned, not that he dropped his imagination: yes.** With the gains of other moments ("dice") he finds 3.9 and eats 14.1, clearly less than the copy in both. **The better nose alone does not do it:** "nose" finds 12.8 (nothing in it) and eats clearly less than own (23.5). In the new way of learning the smells against the usual do help: raw 21.4, the copy 37.8.
+**4. Beside, hints.** Children: 32 and 67 for every 100 first ones, clear. Bad fruit 6.7 and 5.4, clearly less: he does not run up to every strong smell. Running animals 2.3 and 3.0 of 100: just clear, and still next to nothing. Feeling another's hunger he falls to 11.5 meals, below moves by dice (20.6): what he learns hangs on his own body.
+**Together in one land:** of all alive at the end 57 of 100 are copies (20 if nothing mattered), raw 32, own 7, nose 4, dice 0. Only 95 in 48 lands are alive at the end, so this is coarse; the direction is clear.
+
+When (looked at afterwards, `picture_why.py`): until 250 steps he eats no more than own, from then on more. Between 2,000 and 4,000 steps the land is lean, every kind eats 8 meals in 1,000 steps, and nearly half of all first ones starve there, copies like the others. That is why finding more does not make him live longer.
+
+Guesses: finds further, I 88, the four 70 to 85: right. Lives better, I 50, the four 25 to 60: it does, by the meals. Raw more than own 75: right. Nose alone 25: it does not. More running animals 45: it does, by a hair. More bad fruit 20: no, less. Together 55: right.
+
+**What may be said:** a Bob who learns straight from his smells what each move adds finds fruit from further away and eats a little more than one who imagines his next steps, in this land. **Not:** that his imagination is better, that he plans further, that he lives longer, that this is new, or that it holds in other worlds.
+**Open:** the other worlds (Button World, Snake) are not tried. There he does not smell, so nothing here says it works there.
