@@ -1,0 +1,38 @@
+48 lands that all five have
+the same life step for step as ordinary Bob: {'looks_on': True, 'by_itself': True, 'mixed': True, 'lives_by': False}
+  law        score at 480 to 1,007:  +14.8 [+12.8, +16.9]   at 1,008 to 2,016:  +29.9 [+27.0, +32.7]
+  looks_on   score at 480 to 1,007:  +37.0 [+33.3, +40.8]   at 1,008 to 2,016:  +56.2 [+51.5, +60.2]
+  by_itself  score at 480 to 1,007:  +47.7 [+43.3, +51.9]   at 1,008 to 2,016:  +76.8 [+71.4, +80.9]
+  mixed      score at 480 to 1,007:   -1.1 [-2.9, +0.8]   at 1,008 to 2,016:   -1.4 [-3.0, +0.2]
+  lives_by   score at 480 to 1,007:  +37.0 [+33.8, +39.9]   at 1,008 to 2,016:  +59.0 [+54.5, +62.5]
+
+LINE 1 'His life held more than he took from it': by itself minus ordinary Bob  +32.9 [+29.6, +36.2]  +46.9 [+43.6, +49.6] | minus mixed  +48.8 [+43.7, +53.8]  +78.2 [+72.1, +83.1]    YES
+LINE 2 'The added part takes more from the same life': looks on minus ordinary Bob  +22.2 [+19.7, +24.6]  +26.3 [+23.9, +28.3]    YES
+LINE 3 'Who lives by it learns faster too': lives by it minus ordinary Bob  +22.1 [+19.3, +25.0]  +29.1 [+26.1, +31.9]    YES
+  told: by itself minus looks on  +10.7 [+7.7, +13.5]  +20.6 [+18.5, +22.7]
+
+BY AGE, of 100: good first / bad first
+      0 to     0  law  2.3 / 1.9   looks_on  2.3 / 1.9   by_itself  2.3 / 1.9   mixed  2.3 / 1.9   lives_by  2.3 / 1.9
+     48 to    96  law  4.3 / 4.2   looks_on  4.0 / 3.7   by_itself  3.9 / 4.1   mixed  4.4 / 4.2   lives_by  3.9 / 4.2
+    144 to   192  law  6.3 / 5.0   looks_on  8.8 / 5.4   by_itself  7.2 / 5.5   mixed  6.1 / 6.1   lives_by  8.3 / 5.6
+    240 to   288  law  8.7 / 6.1   looks_on 15.1 / 6.2   by_itself 15.8 / 7.4   mixed  7.9 / 8.1   lives_by 15.1 / 6.6
+    336 to   432  law 12.5 / 7.0   looks_on 24.2 / 6.0   by_itself 28.0 / 8.9   mixed  9.7 / 9.8   lives_by 24.1 / 6.2
+    480 to   672  law 17.4 / 6.4   looks_on 35.9 / 4.4   by_itself 47.7 / 9.0   mixed 11.8 /12.8   lives_by 34.6 / 4.2
+    720 to   912  law 23.4 / 5.0   looks_on 45.1 / 2.6   by_itself 63.0 / 7.2   mixed 13.4 /14.4   lives_by 47.4 / 2.8
+    960 to  1152  law 28.6 / 4.3   looks_on 52.1 / 2.2   by_itself 72.7 / 5.1   mixed 14.0 /15.0   lives_by 55.3 / 2.2
+   1200 to  1392  law 32.7 / 3.8   looks_on 57.5 / 2.0   by_itself 79.6 / 4.1   mixed 13.3 /15.1   lives_by 60.2 / 1.7
+   1440 to  1632  law 35.9 / 3.0   looks_on 59.6 / 1.7   by_itself 83.8 / 3.1   mixed 14.6 /16.0   lives_by 61.0 / 1.4
+   1680 to  1872  law 38.4 / 2.6   looks_on 63.5 / 1.1   by_itself 86.2 / 2.5   mixed 14.6 /15.4   lives_by 64.3 / 1.3
+   1920 to  2016  law 40.2 / 2.4   looks_on 64.3 / 1.0   by_itself 87.9 / 2.5   mixed 14.0 /15.7   lives_by 67.0 / 1.3
+
+BY GOOD MEALS SO FAR, score
+   0 to   0  law   +0.2 [-0.4, +0.8]   looks_on   +0.8 [+0.0, +1.5]   by_itself   +0.4 [-0.7, +1.5]   mixed   +0.1 [-0.8, +0.9]   lives_by   +0.0 [-0.8, +0.7]
+   1 to   1  law   +1.4 [+0.0, +2.8]   looks_on   +7.1 [+4.9, +9.4]   by_itself  +12.3 [+9.0, +15.8]   mixed   -0.8 [-2.6, +0.9]   lives_by   +4.5 [+2.1, +7.2]
+   2 to   2  law   +3.3 [+1.8, +4.8]   looks_on  +16.2 [+13.2, +19.5]   by_itself  +19.2 [+14.0, +24.6]   mixed   -0.6 [-3.4, +2.1]   lives_by  +14.4 [+11.4, +17.6]
+   3 to   4  law   +7.7 [+6.0, +9.6]   looks_on  +25.4 [+21.5, +29.4]   by_itself  +28.4 [+23.4, +33.5]   mixed   -0.8 [-3.1, +1.5]   lives_by  +22.5 [+18.9, +26.5]
+   5 to   7  law  +13.6 [+11.1, +16.3]   looks_on  +37.2 [+33.0, +41.5]   by_itself  +47.0 [+41.6, +52.2]   mixed   +0.3 [-1.9, +2.5]   lives_by  +36.7 [+32.8, +40.5]
+   8 to  11  law  +21.4 [+18.1, +25.0]   looks_on  +46.6 [+41.3, +51.9]   by_itself  +61.4 [+55.5, +66.7]   mixed   -1.5 [-3.6, +0.6]   lives_by  +47.9 [+43.0, +52.6]
+  12 to  16  law  +27.3 [+24.2, +30.6]   looks_on  +54.3 [+49.7, +58.6]   by_itself  +72.8 [+66.8, +77.6]   mixed   -0.7 [-2.9, +1.4]   lives_by  +53.4 [+49.1, +57.4]
+  17 to 999  law  +36.7 [+33.3, +39.8]   looks_on  +62.6 [+57.3, +66.8]   by_itself  +83.1 [+78.3, +86.9]   mixed   -1.9 [-3.8, +0.1]   lives_by  +63.4 [+59.2, +67.0]
+
+his life: law: good fruits 22.6 a first one, bad 6.5, alive at 2,016 396 of 576   lives_by: good fruits 26.0 a first one, bad 6.2, alive at 2,016 408 of 576

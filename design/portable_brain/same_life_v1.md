@@ -36,3 +36,27 @@ Score at 720 to 912 steps and at the end: ordinary 17 and 40, looks on 40 and 62
 | lives by it | +40 | +58 |
 Line 1: 95 %. Line 2: 95 %. Line 3: 93 %. By itself clearly above looks on in the second stretch: 80 %. The council for the second stretch: looks on 48 to 55, lives by it 42 to 60.
 Counted twice: `same_life.py show` and `same_life_second.py`, both written before.
+
+---
+# RESULTS (30 December 2026, 04:14; counted twice, the two counts agree; `same_life_out.txt`, `same_life_second_out.txt`)
+**In one line: his life holds far more than he takes from it. All three lines came.** Looks on, by itself and mixed lived the very same life as ordinary Bob in all 48 lands.
+
+| score, of 100 | 480 to 1,007 | 1,008 to 2,016 | after his first good meal | after 5 to 7 |
+|---|---|---|---|---|
+| ordinary Bob | +14.8 [+12.8, +16.9] | +29.9 [+27.0, +32.7] | +1.4 | +13.6 |
+| looks on | +37.0 [+33.3, +40.8] | +56.2 [+51.5, +60.2] | +7.1 | +37.2 |
+| **by itself** | **+47.7 [+43.3, +51.9]** | **+76.8 [+71.4, +80.9]** | +12.3 [+9.0, +15.8] | +47.0 |
+| mixed | -1.1 [-2.9, +0.8] | -1.4 [-3.0, +0.2] | -0.8 | +0.3 |
+| lives by it | +37.0 [+33.8, +39.9] | +59.0 [+54.5, +62.5] | +4.5 | +36.7 |
+
+1. **"His life held more than he took from it": YES.** By itself minus ordinary +32.9 [+29.6, +36.2] and +46.9 [+43.6, +49.6]; minus mixed +48.8 and +78.2.
+2. **"The added part takes more from the same life": YES.** +22.2 [+19.7, +24.6] and +26.3 [+23.9, +28.3].
+3. **"Who lives by it learns faster too": YES.** +22.1 [+19.3, +25.0] and +29.1 [+26.1, +31.9].
+
+**Told beside.** By itself is above looks on in both stretches (+10.7, +20.6). In the very last weeks of the look (1,920 to 2,016) it reaches the good fruit first in 88 of 100, ordinary Bob in 40. After one single good meal it is already at +12, where he is after five to seven. Those who live by the added part ate 26.0 good fruits against 22.6 and 408 of 576 against 396 were alive at the end; no line was written for that, so it is only told.
+
+**What it means.** The bottleneck here is not his senses, his meals or his age. It is his own way of turning moments into choices: a slow scorer trained bit by bit, asked through three imagined steps. **What it does not mean:** that the simple learner is a better mind. The exam asks left or right, near and even, and a straight line from two nostrils is made for just that. It knows this land's smells only because we hand it the raw ones. That is why the next look (`own_eyes_v1.md`) gives it only what he himself makes of the moment, and asks in other worlds.
+
+**Guesses against results:** ordinary +15, +30 (known); looks on guessed +35, +54, came +37, +56; by itself guessed +42, +66, came +48, +77; mixed 0, 0, came -1, -1; lives by it guessed +40, +58, came +37, +59. Lines 95, 95, 93 %: all came. By itself above looks on late (80 %): came. I was too low for the simple learner.
+
+Picture: `same_life_v1.png`.

@@ -1,0 +1,11 @@
+48 lands; the same life as ordinary Bob in so many of them: {'law': 48, 'looks_on': 48, 'by_itself': 48, 'mixed': 48, 'lives_by': 0}
+(480, 1007) {'law': '+14.8 [+12.7, +16.9]', 'looks_on': '+37.0 [+33.2, +40.5]', 'by_itself': '+47.7 [+43.2, +52.0]', 'mixed': '-1.1 [-2.9, +0.9]', 'lives_by': '+37.0 [+33.9, +39.9]'}
+   1. by itself minus ordinary +32.9 [+29.6, +36.1]
+   1. by itself minus mixed +48.8 [+43.6, +53.8]
+   2. looks on minus ordinary +22.2 [+19.6, +24.6]
+   3. lives by it minus ordinary +22.1 [+19.1, +24.8]
+(1008, 2016) {'law': '+29.9 [+27.0, +32.7]', 'looks_on': '+56.2 [+51.5, +60.1]', 'by_itself': '+76.8 [+71.6, +80.7]', 'mixed': '-1.4 [-3.0, +0.2]', 'lives_by': '+59.0 [+54.5, +62.4]'}
+   1. by itself minus ordinary +46.9 [+43.5, +49.4]
+   1. by itself minus mixed +78.2 [+72.3, +82.9]
+   2. looks on minus ordinary +26.3 [+24.0, +28.3]
+   3. lives by it minus ordinary +29.1 [+25.9, +32.0]
