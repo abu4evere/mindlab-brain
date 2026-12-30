@@ -594,9 +594,10 @@ def build_together_insects_v20(stream_name, seed, half=10):
 def practice_all(workers):
     gate_ok = True
     orig_home = calm.HOME
+    out_root = orig_home.parent
     cifar_summary = {}
     for eye_name in ("", "self", "blind"):
-        calm.HOME = calm.HERE / ("outside_cifar" if eye_name == "" else f"outside_cifar_{eye_name}")
+        calm.HOME = out_root / ("outside_cifar" if eye_name == "" else f"outside_cifar_{eye_name}")
         V17.ensure_seen(PRACTICE_SEEDS, fixed=900)
         with ProcessPoolExecutor(workers) as ex:
             jobs = [(w, way, s, False, None) for s in PRACTICE_SEEDS for w in WORLDS for way in ("scouts_only_v20", "bank_v20")]
