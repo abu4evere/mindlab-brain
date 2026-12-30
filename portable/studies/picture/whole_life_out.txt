@@ -37,3 +37,15 @@ wrong_among_asked    of his time full 18, a little hungry 27, hungry 56 | good b
                      a good fruit one step away while a little hungry (7426 times): he goes 52 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 51, 55, 55
                      a good fruit one step away while hungry (11967 times): he goes 39 of 100; his lines alone, the same moments, had he felt 0, .3, .6: 40, 42, 41
 wrong_among_asked    5 lands | children of 100:  278.4 [266.7, 316.7, 325.0, 241.7, 241.7] | steps lived   5609 [6131.8, 5735.9, 6155.7, 4996.3, 5025.3] | meals in 2,000 steps  64.9 | alive at the end, all kinds [9, 8, 13, 7, 8]
+
+copy_among_alike     5 lands | children of 100:   55.0 [41.7, 75.0, 50.0, 50.0, 58.3] | steps lived   4654 [4116.2, 4961.8, 4832.3, 4884.0, 4473.6] | meals in 2,000 steps  36.3 | alive at the end, all kinds [4, 3, 9, 4, 5]
+copy_among_copy      5 lands | children of 100:   10.0 [0.0, 8.3, 16.7, 8.3, 16.7] | steps lived   2274 [1908.6, 2878.0, 2400.9, 2181.8, 2001.5] | meals in 2,000 steps  19.7 | alive at the end, all kinds [4, 4, 5, 4, 5]
+copy_among_late      5 lands | children of 100:    1.7 [0.0, 0.0, 8.3, 0.0, 0.0] | steps lived   1615 [1344.0, 1995.2, 2319.2, 1194.5, 1223.8] | meals in 2,000 steps  14.0 | alive at the end, all kinds [9, 8, 10, 8, 9]
+late_among_alike     5 lands | children of 100:  210.0 [183.3, 266.7, 150.0, 183.3, 266.7] | steps lived   4677 [5004.2, 4197.3, 3949.6, 5096.4, 5138.9] | meals in 2,000 steps  58.6 | alive at the end, all kinds [11, 8, 11, 11, 10]
+late_among_copy      5 lands | children of 100:  128.3 [116.7, 125.0, 200.0, 41.7, 158.3] | steps lived   3505 [3880.8, 3813.7, 3796.1, 2242.1, 3790.8] | meals in 2,000 steps  34.6 | alive at the end, all kinds [12, 9, 14, 5, 8]
+late_among_late      5 lands | children of 100:   51.6 [8.3, 58.3, 75.0, 58.3, 58.3] | steps lived   2666 [2582.7, 2816.5, 2713.7, 2342.7, 2873.9] | meals in 2,000 steps  25.2 | alive at the end, all kinds [7, 10, 11, 7, 7]
+late_among_plain     5 lands | children of 100:   38.3 [50.0, 25.0, 50.0, 33.3, 33.3] | steps lived   2635 [2512.8, 2301.4, 3396.2, 2104.5, 2861.7] | meals in 2,000 steps  25.7 | alive at the end, all kinds [8, 10, 11, 8, 7]
+own_among_alike      5 lands | children of 100:   86.7 [75.0, 100.0, 125.0, 83.3, 50.0] | steps lived   4215 [4414.9, 4674.9, 4042.2, 4862.2, 3081.1] | meals in 2,000 steps  42.1 | alive at the end, all kinds [2, 4, 6, 5, 1]
+plain_among_late     5 lands | children of 100:   85.0 [83.3, 116.7, 66.7, 75.0, 83.3] | steps lived   2995 [2956.9, 3531.1, 3046.7, 2852.3, 2588.2] | meals in 2,000 steps  27.2 | alive at the end, all kinds [11, 11, 11, 10, 10]
+plain_among_plain    5 lands | children of 100:   63.3 [50.0, 50.0, 75.0, 66.7, 75.0] | steps lived   2737 [2673.2, 2688.3, 3379.5, 2468.8, 2477.0] | meals in 2,000 steps  24.9 | alive at the end, all kinds [10, 12, 11, 9, 10]
+steps_among_alike    5 lands | children of 100:   73.3 [83.3, 91.7, 108.3, 50.0, 33.3] | steps lived   2995 [2731.0, 3298.8, 4071.2, 2466.6, 2409.6] | meals in 2,000 steps  34.4 | alive at the end, all kinds [3, 3, 5, 3, 0]

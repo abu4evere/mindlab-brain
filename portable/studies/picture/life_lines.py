@@ -1,7 +1,7 @@
-"""One Bob for three worlds: the counted test of design/portable_brain/life_lines_v1.md. Bob himself is not changed.
-  python life_lines.py try                       practice Bobs and check lands only (known numbers of own_eyes.py must come back)
-  python life_lines.py run workers [A|B]         the counted lives; refuses as long as LOCKED is False (the creator's yes, then a commit that sets it)
-  python life_lines.py show [practice]           the lines, whole intervals 99 of 100"""
+"""One Bob for three worlds, and what his hunger cannot teach him: the counted test of design/portable_brain/life_lines_v2.md. Bob himself is not changed.
+  python life_lines.py try workers bobs lands     practice Bobs and check lands only (the known practice lives must come back)
+  python life_lines.py run workers [A B C]        the counted lives; refuses as long as LOCKED is False (the creator's yes, then a commit that sets it)
+  python life_lines.py show [practice]            the lines, whole intervals 99.5 of 100"""
 import json
 import sys
 import time
@@ -9,77 +9,109 @@ import time
 import numpy as np
 
 import own_eyes as O
+import whole_life as L
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 LOCKED = False                                                              # True only after the creator's yes
-NAMES = {"own": "own", "copy": "both alone again need held", "steps": "both alone again need slow .1", "mixed": "both alone again need held mixed", "plain": "both alone again held", "newborn": "newborn", "random": "random"}
-A, B = range(10_000_000, 10_000_120), range(1200, 1224)
-IN_A, IN_B, OUT = tuple(NAMES), ("own", "copy", "steps", "mixed", "plain"), O.OUT.parent / "life_lines"
-file = lambda arm, i: OUT / arm / f"{i}.json"
+NAMES = {"own": "own", "copy": "both alone again held", "hunger": "both alone again need held", "false": "both alone again need held wrong", "slow": "both alone again slow .1", "mixed": "both alone again held mixed",
+         "newborn": "newborn", "random": "random"}
+WHOLE = {"own": "own", "copy": "plain", "hunger": "copy", "false": "wrong", "slow": "slow", "mixed": "mixed", "late": "late"}          # the same forms, by their names in whole_life.py
+PARTS = {"A": ("own", "copy", "hunger", "slow", "mixed", "newborn", "random"), "B": ("own", "copy", "hunger"), "C": ("own", "copy", "hunger", "false", "slow", "mixed", "late")}
+NEW, PRACTICE = dict(A=range(30_000_000, 30_000_120), B=range(1200, 1224), C=range(1200, 1224)), dict(A=range(990_000, 990_024), B=range(77, 82), C=range(77, 82))
+OUT = O.OUT.parent / "life_lines2"
+file = lambda part, arm, i: OUT / part / arm / f"{i}.json"
+get = lambda part, arm, i: json.loads(file(part, arm, i).read_text())
 
 
-def job(arm, i):
+def job(part, arm, i):
     O.TIGHT[:] = [0, 0]
-    r = O.land(NAMES[arm], i) if i < 10_000 else O.worlds(NAMES[arm], i) if arm != "newborn" else O.V.one("newborn", i, 0)
-    r["tight"], p = [int(x) for x in O.TIGHT], file(arm, i)
+    if part == "A":
+        r = O.worlds(NAMES[arm], i) if arm != "newborn" else O.V.one("newborn", i, 0)
+    elif part == "B":
+        r = O.land(NAMES[arm], i)
+    else:
+        r = L.life(WHOLE[arm], "alike", i, 40_000_000 + 10_000 * i if i >= 1200 else 9_200_000 + 10_000 * i)
+    r["tight"], p = [int(x) for x in O.TIGHT], file(part, arm, i)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.with_suffix(".part").write_text(json.dumps(r))
     p.with_suffix(".part").replace(p)
-    return arm, i, r["seconds"]
+    return part, arm, i, r["seconds"]
 
 
 def run(jobs, workers):
     t, jobs = time.time(), [j for j in jobs if not file(*j).exists()]
-    with ProcessPoolExecutor(workers, max_tasks_per_child=8) as ex:
+    with ProcessPoolExecutor(workers, max_tasks_per_child=1) as ex:         # a new process for each life: the lands of B and C change the same parts
         for n, q in enumerate(as_completed([ex.submit(job, *j) for j in jobs]), 1):
-            w, i, sec = q.result()
-            print(f"{time.strftime('%H:%M:%S')} {w} {i}: {sec:.0f} s; {n} of {len(jobs)}, about {(time.time() - t) / n * (len(jobs) - n) / 60:.0f} min to go", flush=True)
+            part, w, i, sec = q.result()
+            print(f"{time.strftime('%H:%M:%S')} {part} {w} {i}: {sec:.0f} s; {n} of {len(jobs)}, about {(time.time() - t) / n * (len(jobs) - n) / 60:.0f} min to go", flush=True)
     print("LIFE LINES DONE", flush=True)
 
 
-late = lambda r: float(np.nanmean([np.nan if x is None else x for x in r["late"]]))
-WHAT = {"1. Snake, apples": (A, lambda r: O.V.apples(r["exam"]), 1), "2. Snake again, apples": (A, lambda r: O.V.apples(r["exam again"]), 1),
-        "3. Button World, hunger": (A, lambda r: float(np.mean(r["buttons"])), -1), "4. the land, late score": (B, late, 1)}
-AGAINST = (("copy", "own"), ("copy", "mixed"), ("copy", "steps"), ("steps", "own"), ("mixed", "own"), ("plain", "own"), ("copy", "plain"), ("copy", "random"), ("copy", "newborn"))
+first = lambda r: [x for x in r["lives"] if x["asked"]]
+hunger = lambda r: np.sum([x["by_hunger"] for x in first(r)], 0)            # steps full, a little hungry, hungry; good bites in each; fat put on
 
 
-def show(bobs, lands):
+def leaves(r):
+    """Of 100 times that a ripe good fruit lay one step away while he was full: how often his lines take it had he felt .6, minus had he felt 0."""
+    q = r["same"].get("0")
+    return 100 * (q[4] - q[2]) / q[0] if q and q[0] else 0.0
+
+
+WHAT = {"1. Snake, apples": ("A", lambda r: O.V.apples(r["exam"]), 1), "2. Snake again, apples": ("A", lambda r: O.V.apples(r["exam again"]), 1), "3. Button World, hunger": ("A", lambda r: float(np.mean(r["buttons"])), -1),
+        "4. a whole life, children of 100": ("C", lambda r: 100 * float(np.mean([x["children"] for x in first(r)])), 1),
+        "8b. good bites in 100 full steps": ("C", lambda r: float(100 * hunger(r)[3] / max(1, hunger(r)[0])), 1), "8c. takes it at .6 minus at 0": ("C", leaves, 1),
+        "told: fruit exam": ("B", lambda r: float(np.nanmean([np.nan if x is None else x for x in r["late"]])), 1), "told: steps lived": ("C", lambda r: float(np.mean([x["lived"] for x in first(r)])), 1),
+        "told: fat put on in 1,000 steps": ("C", lambda r: float(1000 * hunger(r)[6] / hunger(r)[:3].sum()), 1)}
+AGAINST = (("copy", "own"), ("hunger", "own"), ("copy", "mixed"), ("copy", "slow"), ("copy", "hunger"), ("hunger", "false"), ("copy", "late"), ("copy", "random"), ("hunger", "random"), ("slow", "own"), ("copy", "newborn"))
+
+
+def show(where):
     said = {}
-    for n, (name, (_, f, sign)) in enumerate(WHAT.items()):
-        who = bobs if n < 3 else lands
-        R = {a: {i: f(json.loads(file(a, i).read_text())) for i in who if file(a, i).exists()} for a in (IN_A if n < 3 else IN_B)}
-        i = [q for q in who if all(q in R[a] for a in R if R[a])]
-        V = {a: np.array([R[a][q] for q in i]) for a in R if R[a]}
+    for n, (name, (part, f, sign)) in enumerate(WHAT.items()):
+        R = {a: {i: f(get(part, a, i)) for i in where[part] if file(part, a, i).exists()} for a in PARTS[part]}
+        R = {a: v for a, v in R.items() if v}
+        i = [q for q in where[part] if R and all(q in v for v in R.values())]
+        if not i:
+            continue
+        V = {a: np.array([v[q] for q in i]) for a, v in R.items()}
         pick = np.random.default_rng(2026 + n).integers(len(i), size=(20_000, len(i)))
-        print(f"{name} ({len(i)} {'Bobs' if n < 3 else 'lands'}): " + ", ".join(f"{a} {v.mean():.2f}" for a, v in V.items()))
+        within = lambda d: np.quantile(d[pick].mean(1), [.0025, .9975])
+        print(f"{name} ({len(i)} {'Bobs' if part == 'A' else 'lands'}): " + ", ".join(f"{a} {v.mean():.2f}" for a, v in V.items()))
+        if name[:2] == "8c":
+            lo, hi = within(V["hunger"])
+            said["8c"] = bool(lo > 0)
+            print(f"     hunger, against zero {V['hunger'].mean():+8.2f} [{lo:+.2f}, {hi:+.2f}]")
+            continue
         for a, b in AGAINST:
             if a in V and b in V:
                 d = V[a] - V[b]
-                lo, hi = np.quantile(d[pick].mean(1), [.005, .995])
-                said[n + 1, a, b] = int(lo > 0) - int(hi < 0)
-                word = "cannot tell" if not said[n + 1, a, b] else "BETTER" if said[n + 1, a, b] == sign else "WORSE"
-                said[n + 1, a, b] *= sign
-                print(f"     {a:6s} - {b:8s}{d.mean():+8.2f} [{lo:+.2f}, {hi:+.2f}]  {word}")
-    yes = lambda a, b: [bool(said.get((n, a, b)) == 1) for n in (1, 2, 3, 4)]
-    print("lines 1 to 4, better than Bob himself:", yes("copy", "own"), "| 5. one Bob for three worlds, better than Bob himself in each:", all(yes("copy", "own")), "| 6. it is what he felt:", all(yes("copy", "mixed")))
-    print("7. solved at once better than small steps in:", yes("copy", "steps"), "| small steps better than solved at once in:", [said.get((n, "copy", "steps")) == -1 for n in (1, 2, 3, 4)])
-    for a in ("copy", "mixed", "plain"):
-        t = np.array([json.loads(file(a, q).read_text())["tight"] for q in (*bobs, *lands) if file(a, q).exists()])
-        if len(t):
-            print(f"lines held tighter, {a}: {100 * t[:, 1].sum() / t[:, 0].sum():.1f} of 100 times")
-    for a in IN_B:
-        L = [json.loads(file(a, s).read_text()) for s in lands if file(a, s).exists()]
-        if L:
-            print(f"the land, {a}: alive at the end {sum(x[1] >= 2_016 for r in L for x in r['lived'])} of {sum(len(r['lived']) for r in L)}, good fruits {np.mean([x[0] for r in L for x in r['eaten']]):.1f}, bad {np.mean([x[1] for r in L for x in r['eaten']]):.1f}, children {sum(r['children'] for r in L)}")
+                lo, hi = within(d)
+                said[name.split(".")[0], a, b] = s = sign * (int(lo > 0) - int(hi < 0))
+                print(f"     {a:6s} - {b:8s}{d.mean():+8.2f} [{lo:+.2f}, {hi:+.2f}]  " + {0: "cannot tell", 1: "BETTER", -1: "WORSE"}[s])
+    four = lambda a, b: [said.get((n, a, b), 0) for n in "1234"]
+    word = lambda x: ", ".join({1: "better", 0: "cannot tell", -1: "worse"}[q] for q in x)
+    for a in ("copy", "hunger"):
+        print(f"{a}: lines 1 to 4 against Bob himself: {word(four(a, 'own'))} | 5. one Bob for three worlds: {four(a, 'own') == [1] * 4} | against dice in Button World: {word([said.get(('3', a, 'random'), 0)])}")
+    print(f"6. it is what he felt: {four('copy', 'mixed') == [1] * 4} | 7. solved at once against small steps: {word(four('copy', 'slow'))}")
+    a, b, c = said.get(("4", "hunger", "false")) == -1, said.get(("8b", "hunger", "false")) == -1, said.get("8c", False)
+    print(f"8. his true hunger costs him children, and he leaves the fruit when full: {a and b and c} (fewer children {a}, fewer bites when full {b}, the same moment asked {c})")
+    for part in "ABC":
+        t = {a: np.sum([get(part, a, q)["tight"] for q in where[part] if file(part, a, q).exists()], 0) for a in PARTS[part] if a in ("copy", "hunger", "false", "mixed") and file(part, a, where[part][0]).exists()}
+        print(f"lines held tighter, {part}: " + ", ".join(f"{a} {100 * v[1] / max(1, v[0]):.1f} of 100" for a, v in t.items()))
+    for a in PARTS["C"]:
+        q = [get("C", a, s) for s in where["C"] if file("C", a, s).exists()]
+        if q:
+            h = sum(hunger(r) for r in q)
+            print(f"a whole life, {a:6s}: of his time full {100 * h[0] / h[:3].sum():.0f}, of his good bites {100 * h[3] / h[3:6].sum():.0f} of 100 when full; meals in 2,000 steps {np.mean([x['meals'] for r in q for x in first(r)]):.1f}; alive at the end, all kinds {np.mean([r['alive'] for r in q]):.1f}")
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "try":
-        run([(w, i) for i in range(990_000, 990_000 + int(a[2])) for w in IN_A] + [(w, s) for s in range(77, 77 + int(a[3])) for w in IN_B], int(a[1]))
+        run([("A", w, i) for i in PRACTICE["A"][:int(a[2])] for w in PARTS["A"]] + [(q, w, s) for q in "BC" for s in PRACTICE[q][:int(a[3])] for w in PARTS[q]], int(a[1]))
     elif a[0] == "run":
         if not LOCKED:
             sys.exit("not locked: no new Bob lives before the creator's yes")
-        run(([(w, i) for i in A for w in IN_A] if "B" not in a[2:] else []) + ([(w, s) for s in B for w in IN_B] if "A" not in a[2:] else []), int(a[1]))
+        run([(q, w, i) for q in (a[2:] or "CBA") for i in NEW[q] for w in PARTS[q]], int(a[1]))
     else:
-        show(*((range(990_000, 990_024), range(77, 82)) if "practice" in a else (A, B)))
+        show(PRACTICE if "practice" in a else NEW)

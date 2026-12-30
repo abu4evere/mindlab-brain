@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "growing"))
 import trust as T  # noqa: E402
 from portable.worlds.seeds import STEPS  # noqa: E402
 
-KINDS, OUT = {"own": 0.0, "late": 1.43, "copy": 100.0, "steps": 200.0, "plain": 300.0, "wrong": 400.0}, O.OUT / "whole"
-FORM, LANDS = {100.0: "both alone again need held", 200.0: "both alone again need slow .1", 300.0: "both alone again held", 400.0: "both alone again need held wrong"}, range(77, 82)
+KINDS, OUT = {"own": 0.0, "late": 1.43, "copy": 100.0, "steps": 200.0, "plain": 300.0, "wrong": 400.0, "mixed": 500.0, "slow": 600.0}, O.OUT / "whole"
+FORM, LANDS = {100.0: "both alone again need held", 200.0: "both alone again need slow .1", 300.0: "both alone again held", 400.0: "both alone again need held wrong", 500.0: "both alone again held mixed", 600.0: "both alone again slow .1"}, range(77, 82)
 MIXED = (("copy", "late"), ("late", "late"), ("late", "copy"), ("copy", "copy"))
 MIXED2 = (("plain", "late"), ("late", "plain"), ("plain", "plain"))
 plain, W = T.born, O.W
@@ -70,19 +70,24 @@ class Counted(T.long.QuickGround):
 T.long.QuickGround = Counted
 
 
-def job(who, among, s):
+def life(who, among, s, numbers):
     Counted.book, Counted.minds, Counted.same = {}, {}, {}
-    T.born, p = born, where(who, among, s)
+    T.born = born
     if among in ("alike", "asked"):
         first, asked = [KINDS[who]] * 12, range(12)
     else:
         asked = np.random.default_rng([s, 98]).permutation(48)[:12].tolist()
         first = [KINDS[who if i in asked else among] for i in range(48)]
-    r = T.live(s, 8_000, first, 9_200_000 + 10_000 * s, step=0.0)
+    r = T.live(s, 8_000, first, numbers, step=0.0)
     for x in r["lives"]:
         x["asked"] = x["parent"] < 0 and x["name"] in asked
         x["by_hunger"] = [round(float(q), 3) for q in Counted.book[x["name"]]]          # steps, then good bites: full (hunger under .05), a little, hungry (.3 and more); fat he put on
     r["same"] = {str(k): [int(x) for x in v] for k, v in Counted.same.items()}
+    return r
+
+
+def job(who, among, s):
+    r, p = life(who, among, s, 9_200_000 + 10_000 * s), where(who, among, s)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(r))
     return who, among, s, r
@@ -107,7 +112,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     OUT = O.OUT / ("whole_counted" if "counted" in a else "whole_asked" if "asked" in a else "whole")
     if a[0] == "run":
-        jobs = [(k, a[2], s) for s in LANDS for k in KINDS if a[2] == "alike" or KINDS[k] >= 100] if a[2] in ("alike", "asked") else [(*h, s) for s in LANDS for h in (MIXED2 if a[2] == "mixed2" else MIXED)]
+        jobs = [(k, a[2], s) for s in LANDS for k in KINDS if KINDS[k] < 450 and (a[2] == "alike" or KINDS[k] >= 100)] if a[2] in ("alike", "asked") else [(*h, s) for s in LANDS for h in (MIXED2 if a[2] == "mixed2" else MIXED)]
         jobs = [j for j in jobs if not where(*j).exists()]
         with ProcessPoolExecutor(int(a[1]), max_tasks_per_child=2) as ex:
             for n, q in enumerate(as_completed([ex.submit(job, *j) for j in jobs]), 1):

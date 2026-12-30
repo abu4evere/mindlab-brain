@@ -215,3 +215,14 @@ Five practice lands, a hint; the counted test must ask it anew.
 ## Next look, practice: the copy without hunger beside among the ones the land chose (written 08:01, before looking)
 12 of one kind among 36 of another, 48 on a land, as before: *plain* among late, *late* among plain, plain among plain; late among late is there (51.6). `whole_life.py run 10 mixed2`.
 **Guesses:** a plain one among late ones has more children than a late one there (51.6) 60 %; a late one among plain ones has fewer than among his like 55 %.
+
+**Results (08:15; five check lands, `whole_life_out.txt`):**
+| 12 of one kind among 36 of another | children of 100 | in the five lands | steps lived |
+|---|---|---|---|
+| late among late | 52 | 8, 58, 75, 58, 58 | 2,666 |
+| **plain among late** | **85** | 83, 117, 67, 75, 83 | 2,995 |
+| late among plain | 38 | 50, 25, 50, 33, 33 | 2,635 |
+| plain among plain | 63 | 50, 50, 75, 67, 75 | 2,737 |
+| (the copy with hunger beside, among late) | 2 | 0, 0, 8, 0, 0 | 1,615 |
+
+**Guesses:** both came (60 % and 55 %). A few copies without hunger beside, born among the ones the land had chosen over 42 generations, had more children than those did there, in four of five lands. A few chosen ones among copies had fewer than among their like. So where the copy with hunger beside would be thrown out at once, this one would likely be let in. He inherits nothing for it; it is all learned in his own life. A hint from five practice lands; nobody was bred here.
