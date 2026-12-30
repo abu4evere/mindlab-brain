@@ -1,4 +1,4 @@
-# Knowing that winter comes, and caring (a sum, no Bob; 30 December 2026, 13:01)
+# Knowing that winter comes, and caring (a sum, no Bob; 30 December 2026, 12:59)
 
 **The creator, 30 Dec:** a creature learns what winter is after it has met it several times, and then begins to notice what is coming.
 
