@@ -1,0 +1,303 @@
+=== V21 CIFAR EYES= ===
+outside_cifar        turned  long             700  73.5 s
+outside_cifar        turned  scouts_only_v21  700  25.3 s
+outside_cifar        turned  bank_v21         700  47.8 s
+outside_cifar        many    long             700  178.1 s
+outside_cifar        many    scouts_only_v21  700  46.7 s
+outside_cifar        many    bank_v21         700  98.8 s
+outside_cifar        turned  long             701  71.9 s
+outside_cifar        turned  scouts_only_v21  701  25.9 s
+outside_cifar        turned  bank_v21         701  47.0 s
+outside_cifar        many    long             701  182.3 s
+outside_cifar        many    scouts_only_v21  701  48.0 s
+outside_cifar        many    bank_v21         701  94.9 s
+outside_cifar        turned  long             702  75.4 s
+outside_cifar        turned  scouts_only_v21  702  27.8 s
+outside_cifar        turned  bank_v21         702  50.3 s
+outside_cifar        many    long             702  179.9 s
+outside_cifar        many    scouts_only_v21  702  48.3 s
+outside_cifar        many    bank_v21         702  97.1 s
+outside_cifar        turned  long             703  74.7 s
+outside_cifar        turned  scouts_only_v21  703  26.4 s
+outside_cifar        turned  bank_v21         703  49.3 s
+outside_cifar        many    long             703  165.1 s
+outside_cifar        many    scouts_only_v21  703  45.4 s
+outside_cifar        many    bank_v21         703  93.0 s
+outside_cifar        turned  long             704  64.8 s
+outside_cifar        turned  scouts_only_v21  704  25.9 s
+outside_cifar        turned  bank_v21         704  44.2 s
+outside_cifar        many    long             704  151.5 s
+outside_cifar        many    scouts_only_v21  704  46.1 s
+outside_cifar        many    bank_v21         704  89.6 s
+outside_cifar        turned  long             705  75.7 s
+outside_cifar        turned  scouts_only_v21  705  27.6 s
+outside_cifar        turned  bank_v21         705  46.9 s
+outside_cifar        many    long             705  168.4 s
+outside_cifar        many    scouts_only_v21  705  47.1 s
+outside_cifar        many    bank_v21         705  89.6 s
+outside_cifar        turned  long             706  79.2 s
+outside_cifar        turned  scouts_only_v21  706  28.5 s
+outside_cifar        turned  bank_v21         706  48.9 s
+outside_cifar        many    long             706  175.3 s
+outside_cifar        many    scouts_only_v21  706  47.6 s
+outside_cifar        many    bank_v21         706  92.2 s
+outside_cifar        turned  long             707  70.7 s
+outside_cifar        turned  scouts_only_v21  707  27.1 s
+outside_cifar        turned  bank_v21         707  45.2 s
+outside_cifar        many    long             707  102.8 s
+outside_cifar        many    scouts_only_v21  707  45.7 s
+outside_cifar        many    bank_v21         707  63.1 s
+outside_cifar        turned  recent_best      700  26.8 s
+outside_cifar        many    recent_best      700  41.2 s
+outside_cifar        turned  recent_best      701  24.8 s
+outside_cifar        many    recent_best      701  43.3 s
+outside_cifar        turned  recent_best      702  26.4 s
+outside_cifar        many    recent_best      702  44.7 s
+outside_cifar        turned  recent_best      703  26.5 s
+outside_cifar        many    recent_best      703  42.7 s
+outside_cifar        turned  recent_best      704  24.4 s
+outside_cifar        many    recent_best      704  39.7 s
+outside_cifar        turned  recent_best      705  30.8 s
+outside_cifar        many    recent_best      705  42.8 s
+outside_cifar        turned  recent_best      706  30.1 s
+outside_cifar        many    recent_best      706  34.1 s
+outside_cifar        turned  recent_best      707  22.6 s
+outside_cifar        many    recent_best      707  26.0 s
+
+outside_cifar, turned, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                75.55           74.34           75.60           74.99           76.23
+back in a known world, 10-100 steps              70.52           66.28           70.36           68.26           76.83
+back in a known world, 10-30 steps               56.77           53.19           56.71           56.53           76.60
+in a new world, 10-100 steps                     59.72           66.25           66.48           68.10           66.25
+last 100 steps of every stay                     77.06           76.13           77.00           76.41           76.91
+preq_nll                                        0.7096          0.7581          0.7104          0.7321          0.6836
+grad_steps                                        8089            8089           16178            7478           11725
+fast_triggers                                      0.0             0.0             0.0             6.8             1.5
+promotions/signs                                   7.2             0.0             7.2             0.0             1.0
+final_k                                            1.0             1.0             2.0             0.0             2.0
+sec/life                                          73.2            26.5            99.8            26.8            47.4
+  bank_v21 minus long            : whole +0.68 [+0.40,+0.87] CLEAR  |  back +6.31 [+5.65,+6.79] CLEAR  |  new +6.54 [+3.81,+9.54] CLEAR
+  bank_v21 minus recent_best     : whole +1.88 [+1.67,+2.06] CLEAR  |  back +10.55 [+9.62,+11.44] CLEAR  |  new +0.00 [-3.55,+3.52]
+  bank_v21 minus together        : whole +0.63 [+0.40,+0.80] CLEAR  |  back +6.47 [+5.89,+6.97] CLEAR  |  new -0.23 [-3.61,+3.01]
+  bank_v21 minus scouts_only_v21 : whole +1.23 [+1.05,+1.54] CLEAR  |  back +8.57 [+7.89,+9.44] CLEAR  |  new -1.84 [-4.52,+0.12]
+
+outside_cifar, many, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                74.68           73.77           74.85           74.96           75.82
+back in a known world, 10-100 steps              64.43           59.70           64.38           68.08           76.88
+back in a known world, 10-30 steps               44.06           40.66           44.23           54.57           76.43
+in a new world, 10-100 steps                     56.45           61.00           61.34           66.94           62.62
+last 100 steps of every stay                     77.12           76.32           77.01           76.63           76.91
+preq_nll                                        0.7376          0.7747          0.7331          0.7363          0.6911
+grad_steps                                       12461           12461           24922           13096           19840
+fast_triggers                                      0.0             0.0             0.0            11.8             3.1
+promotions/signs                                   8.5             0.0             8.5             0.0             3.0
+final_k                                            1.0             1.0             2.0             0.0             4.0
+sec/life                                         162.9            39.3           202.2            46.9            89.8
+  bank_v21 minus long            : whole +1.13 [+0.71,+1.54] CLEAR  |  back +12.45 [+10.60,+14.62] CLEAR  |  new +6.17 [+4.25,+8.45] CLEAR
+  bank_v21 minus recent_best     : whole +2.04 [+1.60,+2.52] CLEAR  |  back +17.19 [+15.15,+20.08] CLEAR  |  new +1.62 [+0.39,+2.88] CLEAR
+  bank_v21 minus together        : whole +0.97 [+0.62,+1.35] CLEAR  |  back +12.50 [+10.78,+14.65] CLEAR  |  new +1.29 [+0.34,+2.72] CLEAR
+  bank_v21 minus scouts_only_v21 : whole +0.85 [+0.54,+1.19] CLEAR  |  back +8.80 [+8.29,+9.45] CLEAR  |  new -4.31 [-7.20,-2.04] WORSE
+=== V21 CIFAR EYES=self ===
+outside_cifar_self   turned  long             700  51.7 s
+outside_cifar_self   turned  scouts_only_v21  700  29.2 s
+outside_cifar_self   turned  bank_v21         700  42.8 s
+outside_cifar_self   many    long             700  95.8 s
+outside_cifar_self   many    scouts_only_v21  700  25.9 s
+outside_cifar_self   many    bank_v21         700  40.6 s
+outside_cifar_self   turned  long             701  28.5 s
+outside_cifar_self   turned  scouts_only_v21  701  11.0 s
+outside_cifar_self   turned  bank_v21         701  22.5 s
+outside_cifar_self   many    long             701  158.2 s
+outside_cifar_self   many    scouts_only_v21  701  33.4 s
+outside_cifar_self   many    bank_v21         701  96.3 s
+outside_cifar_self   turned  long             702  78.2 s
+outside_cifar_self   turned  scouts_only_v21  702  32.2 s
+outside_cifar_self   turned  bank_v21         702  47.0 s
+outside_cifar_self   many    long             702  185.6 s
+outside_cifar_self   many    scouts_only_v21  702  56.2 s
+outside_cifar_self   many    bank_v21         702  98.7 s
+outside_cifar_self   turned  long             703  77.5 s
+outside_cifar_self   turned  scouts_only_v21  703  30.9 s
+outside_cifar_self   turned  bank_v21         703  45.9 s
+outside_cifar_self   many    long             703  173.7 s
+outside_cifar_self   many    scouts_only_v21  703  57.5 s
+outside_cifar_self   many    bank_v21         703  88.2 s
+outside_cifar_self   turned  long             704  65.7 s
+outside_cifar_self   turned  scouts_only_v21  704  29.2 s
+outside_cifar_self   turned  bank_v21         704  44.7 s
+outside_cifar_self   many    long             704  154.9 s
+outside_cifar_self   many    scouts_only_v21  704  52.5 s
+outside_cifar_self   many    bank_v21         704  85.9 s
+outside_cifar_self   turned  long             705  84.7 s
+outside_cifar_self   turned  scouts_only_v21  705  29.6 s
+outside_cifar_self   turned  bank_v21         705  50.9 s
+outside_cifar_self   many    long             705  187.9 s
+outside_cifar_self   many    scouts_only_v21  705  51.0 s
+outside_cifar_self   many    bank_v21         705  89.2 s
+outside_cifar_self   turned  long             706  79.8 s
+outside_cifar_self   turned  scouts_only_v21  706  29.4 s
+outside_cifar_self   turned  bank_v21         706  50.0 s
+outside_cifar_self   many    long             706  177.4 s
+outside_cifar_self   many    scouts_only_v21  706  54.6 s
+outside_cifar_self   many    bank_v21         706  96.8 s
+outside_cifar_self   turned  long             707  78.3 s
+outside_cifar_self   turned  scouts_only_v21  707  30.0 s
+outside_cifar_self   turned  bank_v21         707  46.2 s
+outside_cifar_self   many    long             707  104.5 s
+outside_cifar_self   many    scouts_only_v21  707  52.4 s
+outside_cifar_self   many    bank_v21         707  67.1 s
+outside_cifar_self   turned  recent_best      700  28.1 s
+outside_cifar_self   many    recent_best      700  51.3 s
+outside_cifar_self   turned  recent_best      701  26.7 s
+outside_cifar_self   many    recent_best      701  46.4 s
+outside_cifar_self   turned  recent_best      702  28.3 s
+outside_cifar_self   many    recent_best      702  47.1 s
+outside_cifar_self   turned  recent_best      703  31.7 s
+outside_cifar_self   many    recent_best      703  50.3 s
+outside_cifar_self   turned  recent_best      704  25.5 s
+outside_cifar_self   many    recent_best      704  44.2 s
+outside_cifar_self   turned  recent_best      705  40.2 s
+outside_cifar_self   many    recent_best      705  60.2 s
+outside_cifar_self   turned  recent_best      706  32.3 s
+outside_cifar_self   many    recent_best      706  39.0 s
+outside_cifar_self   turned  recent_best      707  30.9 s
+outside_cifar_self   many    recent_best      707  29.7 s
+
+outside_cifar_self, turned, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                54.92           53.18           55.70           54.92           56.78
+back in a known world, 10-100 steps              48.99           38.65           48.89           45.43           57.02
+back in a known world, 10-30 steps               40.69           34.20           40.48           36.24           56.71
+in a new world, 10-100 steps                     33.26           34.58           34.80           39.51           37.40
+last 100 steps of every stay                     58.27           58.04           59.00           58.82           58.74
+preq_nll                                        1.2454          1.3214          1.2287          1.2605          1.2191
+grad_steps                                        9101            9101           18202            7987           10548
+fast_triggers                                      0.0             0.0             0.0             6.5             2.1
+promotions/signs                                  10.6             0.0            10.6             0.0             1.8
+final_k                                            1.0             1.0             2.0             0.0             2.8
+sec/life                                          68.0            30.5            98.5            27.7            43.8
+  bank_v21 minus long            : whole +1.85 [+0.27,+3.33] CLEAR  |  back +8.03 [+6.96,+8.87] CLEAR  |  new +4.15 [+1.33,+5.92] CLEAR
+  bank_v21 minus recent_best     : whole +3.60 [+2.92,+4.27] CLEAR  |  back +18.37 [+17.38,+19.16] CLEAR  |  new +2.83 [+0.10,+4.71] CLEAR
+  bank_v21 minus together        : whole +1.08 [-0.00,+2.04]  |  back +8.14 [+7.04,+8.97] CLEAR  |  new +2.61 [-0.01,+4.31]
+  bank_v21 minus scouts_only_v21 : whole +1.86 [+1.20,+2.63] CLEAR  |  back +11.59 [+10.45,+12.93] CLEAR  |  new -2.11 [-5.40,-0.43] WORSE
+
+outside_cifar_self, many, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                52.22           51.42           53.63           54.72           55.88
+back in a known world, 10-100 steps              41.90           32.17           41.85           43.72           56.40
+back in a known world, 10-30 steps               33.00           27.91           32.94           32.96           55.85
+in a new world, 10-100 steps                     31.65           32.60           32.85           39.95           36.44
+last 100 steps of every stay                     57.45           58.29           58.82           58.86           58.55
+preq_nll                                        1.3019          1.3589          1.2676          1.2531          1.2200
+grad_steps                                       14299           14299           28598           14452           17941
+fast_triggers                                      0.0             0.0             0.0            10.8             4.2
+promotions/signs                                  14.6             0.0            14.6             0.0             3.9
+final_k                                            1.0             1.0             2.0             0.0             4.9
+sec/life                                         154.8            46.0           200.8            47.9            82.9
+  bank_v21 minus long            : whole +3.66 [+1.56,+5.63] CLEAR  |  back +14.50 [+11.92,+17.03] CLEAR  |  new +4.80 [+2.70,+7.11] CLEAR
+  bank_v21 minus recent_best     : whole +4.45 [+3.09,+5.82] CLEAR  |  back +24.23 [+22.16,+26.49] CLEAR  |  new +3.84 [+1.33,+6.57] CLEAR
+  bank_v21 minus together        : whole +2.25 [+0.63,+3.73] CLEAR  |  back +14.55 [+11.92,+17.13] CLEAR  |  new +3.59 [+1.31,+6.09] CLEAR
+  bank_v21 minus scouts_only_v21 : whole +1.16 [+0.09,+2.07] CLEAR  |  back +12.68 [+10.51,+14.83] CLEAR  |  new -3.50 [-5.84,-1.21] WORSE
+=== V21 CIFAR EYES=blind ===
+outside_cifar_blind  turned  long             700  80.1 s
+outside_cifar_blind  turned  scouts_only_v21  700  30.1 s
+outside_cifar_blind  turned  bank_v21         700  48.2 s
+outside_cifar_blind  many    long             700  190.7 s
+outside_cifar_blind  many    scouts_only_v21  700  54.1 s
+outside_cifar_blind  many    bank_v21         700  100.8 s
+outside_cifar_blind  turned  long             701  74.6 s
+outside_cifar_blind  turned  scouts_only_v21  701  29.6 s
+outside_cifar_blind  turned  bank_v21         701  54.3 s
+outside_cifar_blind  many    long             701  184.6 s
+outside_cifar_blind  many    scouts_only_v21  701  54.4 s
+outside_cifar_blind  many    bank_v21         701  113.0 s
+outside_cifar_blind  turned  long             702  81.8 s
+outside_cifar_blind  turned  scouts_only_v21  702  31.8 s
+outside_cifar_blind  turned  bank_v21         702  45.0 s
+outside_cifar_blind  many    long             702  193.7 s
+outside_cifar_blind  many    scouts_only_v21  702  55.3 s
+outside_cifar_blind  many    bank_v21         702  89.8 s
+outside_cifar_blind  turned  long             703  81.0 s
+outside_cifar_blind  turned  scouts_only_v21  703  29.2 s
+outside_cifar_blind  turned  bank_v21         703  47.5 s
+outside_cifar_blind  many    long             703  171.8 s
+outside_cifar_blind  many    scouts_only_v21  703  54.1 s
+outside_cifar_blind  many    bank_v21         703  85.9 s
+outside_cifar_blind  turned  long             704  71.0 s
+outside_cifar_blind  turned  scouts_only_v21  704  27.8 s
+outside_cifar_blind  turned  bank_v21         704  44.0 s
+outside_cifar_blind  many    long             704  152.6 s
+outside_cifar_blind  many    scouts_only_v21  704  50.5 s
+outside_cifar_blind  many    bank_v21         704  85.9 s
+outside_cifar_blind  turned  long             705  85.2 s
+outside_cifar_blind  turned  scouts_only_v21  705  28.3 s
+outside_cifar_blind  turned  bank_v21         705  47.0 s
+outside_cifar_blind  many    long             705  207.1 s
+outside_cifar_blind  many    scouts_only_v21  705  51.9 s
+outside_cifar_blind  many    bank_v21         705  93.4 s
+outside_cifar_blind  turned  long             706  82.4 s
+outside_cifar_blind  turned  scouts_only_v21  706  31.0 s
+outside_cifar_blind  turned  bank_v21         706  50.5 s
+outside_cifar_blind  many    long             706  189.7 s
+outside_cifar_blind  many    scouts_only_v21  706  54.8 s
+outside_cifar_blind  many    bank_v21         706  98.4 s
+outside_cifar_blind  turned  long             707  80.5 s
+outside_cifar_blind  turned  scouts_only_v21  707  25.9 s
+outside_cifar_blind  turned  bank_v21         707  50.0 s
+outside_cifar_blind  many    long             707  120.4 s
+outside_cifar_blind  many    scouts_only_v21  707  48.6 s
+outside_cifar_blind  many    bank_v21         707  58.2 s
+outside_cifar_blind  turned  recent_best      700  33.0 s
+outside_cifar_blind  many    recent_best      700  56.3 s
+outside_cifar_blind  turned  recent_best      701  27.4 s
+outside_cifar_blind  many    recent_best      701  44.3 s
+outside_cifar_blind  turned  recent_best      702  32.1 s
+outside_cifar_blind  many    recent_best      702  56.8 s
+outside_cifar_blind  turned  recent_best      703  33.1 s
+outside_cifar_blind  many    recent_best      703  48.5 s
+outside_cifar_blind  turned  recent_best      704  30.8 s
+outside_cifar_blind  many    recent_best      704  41.0 s
+outside_cifar_blind  turned  recent_best      705  38.5 s
+outside_cifar_blind  many    recent_best      705  79.0 s
+outside_cifar_blind  turned  recent_best      706  34.5 s
+outside_cifar_blind  many    recent_best      706  53.6 s
+outside_cifar_blind  turned  recent_best      707  37.8 s
+outside_cifar_blind  many    recent_best      707  41.2 s
+
+outside_cifar_blind, turned, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                47.79           46.05           48.48           47.11           49.25
+back in a known world, 10-100 steps              42.19           33.60           42.06           37.59           48.87
+back in a known world, 10-30 steps               36.37           30.60           36.18           31.49           48.68
+in a new world, 10-100 steps                     29.19           30.34           30.46           33.38           31.62
+last 100 steps of every stay                     51.10           50.91           51.78           51.41           51.46
+preq_nll                                        1.4667          1.5336          1.4412          1.4835          1.4439
+grad_steps                                       10114           10114           20228            7686            9960
+fast_triggers                                      0.0             0.0             0.0             6.2             2.4
+promotions/signs                                  14.0             0.0            14.0             0.0             1.9
+final_k                                            1.0             1.0             2.0             0.0             2.9
+sec/life                                          79.6            33.4           113.0            29.2            48.3
+  bank_v21 minus long            : whole +1.45 [+0.27,+2.67] CLEAR  |  back +6.68 [+5.20,+8.36] CLEAR  |  new +2.43 [+0.40,+4.21] CLEAR
+  bank_v21 minus recent_best     : whole +3.20 [+2.45,+3.97] CLEAR  |  back +15.27 [+13.98,+16.79] CLEAR  |  new +1.28 [-0.18,+3.40]
+  bank_v21 minus together        : whole +0.77 [-0.25,+1.85]  |  back +6.81 [+5.28,+8.50] CLEAR  |  new +1.16 [-0.39,+3.03]
+  bank_v21 minus scouts_only_v21 : whole +2.14 [+1.43,+2.85] CLEAR  |  back +11.28 [+9.62,+12.43] CLEAR  |  new -1.76 [-4.15,-0.38] WORSE
+
+outside_cifar_blind, many, 8 nets (seeds 700-707):
+                                                  long     recent_best        together scouts_only_v21        bank_v21
+whole time after the first change                44.29           44.21           45.95           46.63           47.73
+back in a known world, 10-100 steps              36.75           28.65           36.64           36.70           47.82
+back in a known world, 10-30 steps               30.72           26.03           30.65           28.71           47.41
+in a new world, 10-100 steps                     28.24           27.58           28.43           33.92           30.19
+last 100 steps of every stay                     49.07           50.69           51.20           51.01           50.95
+preq_nll                                        1.5498          1.5728          1.4898          1.4753          1.4529
+grad_steps                                       16699           16699           33398           14041           17339
+fast_triggers                                      0.0             0.0             0.0            10.2             5.0
+promotions/signs                                  22.6             0.0            22.6             0.0             3.8
+final_k                                            1.0             1.0             2.0             0.0             4.8
+sec/life                                         176.3            52.6           228.9            52.9            90.7
+  bank_v21 minus long            : whole +3.44 [+2.28,+4.76] CLEAR  |  back +11.07 [+9.94,+12.12] CLEAR  |  new +1.95 [-0.01,+4.59]
+  bank_v21 minus recent_best     : whole +3.52 [+2.83,+4.24] CLEAR  |  back +19.17 [+17.61,+20.89] CLEAR  |  new +2.61 [+0.74,+5.20] CLEAR
+  bank_v21 minus together        : whole +1.78 [+0.86,+2.64] CLEAR  |  back +11.17 [+10.09,+12.18] CLEAR  |  new +1.76 [-0.02,+4.41]
+  bank_v21 minus scouts_only_v21 : whole +1.10 [+0.37,+1.90] CLEAR  |  back +11.12 [+9.91,+12.43] CLEAR  |  new -3.73 [-5.92,-1.65] WORSE

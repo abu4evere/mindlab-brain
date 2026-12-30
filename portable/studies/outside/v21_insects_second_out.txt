@@ -1,0 +1,24 @@
+
+Mean sec: {'long': 933.6, 'plain': 36.2, 'recent': 36.3, 'recent_twice': 29.8, 'scouts_only_v21': 25.8, 'bank_v21': 109.0} | prom: {'long': 23.8, 'plain': 0.0, 'recent': 0.0, 'recent_twice': 0.0, 'scouts_only_v21': 0.0, 'bank_v21': 11.9} | final_k: {'long': 1.0, 'plain': 1.0, 'recent': 1.0, 'recent_twice': 2.0, 'scouts_only_v21': 0.0, 'bank_v21': 7.0}
+Mean preq_nll: {'long': nan, 'plain': nan, 'recent': nan, 'recent_twice': 0.4771, 'scouts_only_v21': 0.4668, 'bank_v21': 0.468} | grad_steps: {'long': -1, 'plain': -1, 'recent': -1, 'recent_twice': 79986, 'scouts_only_v21': 43788, 'bank_v21': 54368}
+
+=== SECOND COUNT v21 INSECTS (all) ===
+  whole : long=80.37  plain=78.19  recent=80.82  recent_twice=80.98  scouts_only_v21=81.28  bank_v21=81.21
+  new   : long=77.15  plain=75.98  recent=78.33  recent_twice=78.52  scouts_only_v21=78.55  bank_v21=78.35
+  known : long=81.85  plain=79.21  recent=81.96  recent_twice=82.12  scouts_only_v21=82.54  bank_v21=82.52
+    bank_v21 - long           : whole +0.84 nets[+0.79,+0.89] str[+0.42,+1.29] CLEAR | new +1.20 nets[+1.09,+1.34] str[+0.28,+2.06] CLEAR | known +0.67 nets[+0.61,+0.74] str[+0.26,+1.17] CLEAR
+    bank_v21 - plain          : whole +3.02 nets[+2.92,+3.11] str[+2.13,+3.98] CLEAR | new +2.37 nets[+2.25,+2.49] str[+1.14,+3.59] CLEAR | known +3.31 nets[+3.19,+3.41] str[+2.20,+4.70] CLEAR
+    bank_v21 - recent         : whole +0.39 nets[+0.27,+0.49] str[-0.10,+1.05] open | new +0.02 nets[-0.06,+0.09] str[-0.27,+0.35] open | known +0.56 nets[+0.39,+0.70] str[-0.13,+1.87] open
+    bank_v21 - recent_twice   : whole +0.22 nets[+0.14,+0.30] str[-0.27,+0.89] open | new -0.16 nets[-0.25,-0.08] str[-0.49,+0.19] open | known +0.40 nets[+0.28,+0.52] str[-0.29,+1.65] open
+    bank_v21 - scouts_only_v21: whole -0.07 nets[-0.16,+0.02] str[-0.22,+0.12] open | new -0.20 nets[-0.28,-0.12] str[-0.35,-0.05] WORSE | known -0.02 nets[-0.13,+0.10] str[-0.25,+0.22] open
+
+=== SECOND COUNT v21 INSECTS (no_long_rows) ===
+  whole : long=77.88  plain=75.50  recent=78.29  recent_twice=78.48  scouts_only_v21=78.79  bank_v21=78.66
+  new   : long=73.20  plain=71.87  recent=74.39  recent_twice=74.61  scouts_only_v21=74.63  bank_v21=74.39
+  known : long=79.91  plain=77.07  recent=79.98  recent_twice=80.16  scouts_only_v21=80.59  bank_v21=80.51
+    bank_v21 - long           : whole +0.78 nets[+0.72,+0.84] str[+0.34,+1.28] CLEAR | new +1.19 nets[+1.06,+1.34] str[+0.22,+2.34] CLEAR | known +0.60 nets[+0.54,+0.67] str[+0.18,+1.08] CLEAR
+    bank_v21 - plain          : whole +3.16 nets[+3.05,+3.26] str[+2.33,+4.40] CLEAR | new +2.52 nets[+2.39,+2.66] str[+1.28,+4.36] CLEAR | known +3.44 nets[+3.30,+3.54] str[+2.34,+4.90] CLEAR
+    bank_v21 - recent         : whole +0.36 nets[+0.23,+0.48] str[-0.13,+1.40] open | new +0.00 nets[-0.09,+0.08] str[-0.31,+0.40] open | known +0.52 nets[+0.35,+0.67] str[-0.18,+1.95] open
+    bank_v21 - recent_twice   : whole +0.17 nets[+0.08,+0.26] str[-0.31,+1.15] open | new -0.22 nets[-0.32,-0.11] str[-0.56,+0.18] open | known +0.34 nets[+0.21,+0.46] str[-0.35,+1.72] open
+    bank_v21 - scouts_only_v21: whole -0.13 nets[-0.23,-0.03] str[-0.29,+0.04] open | new -0.24 nets[-0.34,-0.14] str[-0.40,-0.08] WORSE | known -0.08 nets[-0.21,+0.04] str[-0.31,+0.14] open
+Line 4 (bank_v21: 8.6x faster than long, CLEAR over plain & long, not worse than recent): True

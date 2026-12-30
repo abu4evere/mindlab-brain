@@ -1,0 +1,75 @@
+
+=== SECOND COUNT v21: named | turned ===
+  long            : whole 75.55  back 70.52  b30 56.77  new 59.72  nll 0.7096  gs   8089  trig  0.0  prom  7.2  k 1.0  sec  73.2
+  recent_best     : whole 74.34  back 66.28  b30 53.19  new 66.25  nll 0.7581  gs   8089  trig  0.0  prom  0.0  k 1.0  sec  26.5
+  together        : whole 75.60  back 70.36  b30 56.71  new 66.48  nll 0.7104  gs  16178  trig  0.0  prom  7.2  k 2.0  sec  99.8
+  scouts_only_v21 : whole 74.99  back 68.26  b30 56.53  new 68.10  nll 0.7321  gs   7478  trig  6.8  prom  0.0  k 0.0  sec  26.8
+  bank_v21        : whole 76.23  back 76.83  b30 76.60  new 66.25  nll 0.6836  gs  11725  trig  1.5  prom  1.0  k 2.0  sec  47.4
+    bank_v21 - long           : whole +0.68 [+0.39,+0.87] CLEAR | back +6.31 [+5.68,+6.80] CLEAR | new +6.54 [+3.88,+9.53] CLEAR
+    bank_v21 - recent_best    : whole +1.88 [+1.67,+2.06] CLEAR | back +10.55 [+9.65,+11.46] CLEAR | new +0.00 [-3.67,+3.55] open
+    bank_v21 - together       : whole +0.63 [+0.40,+0.80] CLEAR | back +6.47 [+5.91,+6.99] CLEAR | new -0.23 [-3.65,+3.01] open
+    bank_v21 - scouts_only_v21: whole +1.23 [+1.06,+1.55] CLEAR | back +8.57 [+7.89,+9.44] CLEAR | new -1.84 [-4.52,+0.09] open
+
+=== SECOND COUNT v21: named | many ===
+  long            : whole 74.68  back 64.43  b30 44.06  new 56.45  nll 0.7376  gs  12461  trig  0.0  prom  8.5  k 1.0  sec 162.9
+  recent_best     : whole 73.77  back 59.70  b30 40.66  new 61.00  nll 0.7747  gs  12461  trig  0.0  prom  0.0  k 1.0  sec  39.3
+  together        : whole 74.85  back 64.38  b30 44.23  new 61.34  nll 0.7331  gs  24922  trig  0.0  prom  8.5  k 2.0  sec 202.2
+  scouts_only_v21 : whole 74.96  back 68.08  b30 54.57  new 66.94  nll 0.7363  gs  13096  trig 11.8  prom  0.0  k 0.0  sec  46.9
+  bank_v21        : whole 75.82  back 76.88  b30 76.43  new 62.62  nll 0.6911  gs  19840  trig  3.1  prom  3.0  k 4.0  sec  89.8
+    bank_v21 - long           : whole +1.13 [+0.72,+1.56] CLEAR | back +12.45 [+10.63,+14.52] CLEAR | new +6.17 [+4.27,+8.44] CLEAR
+    bank_v21 - recent_best    : whole +2.04 [+1.62,+2.52] CLEAR | back +17.19 [+15.13,+20.19] CLEAR | new +1.62 [+0.39,+2.91] CLEAR
+    bank_v21 - together       : whole +0.97 [+0.62,+1.34] CLEAR | back +12.50 [+10.77,+14.72] CLEAR | new +1.29 [+0.38,+2.83] CLEAR
+    bank_v21 - scouts_only_v21: whole +0.85 [+0.54,+1.19] CLEAR | back +8.80 [+8.29,+9.45] CLEAR | new -4.31 [-7.18,-2.02] WORSE
+Line 1 (bank_v21 beats long on whole, back, new): True
+Line 2 (bank_v21 beats recent_best): True
+Line 3 (bank_v21 beats together & scouts_only_v21): True
+
+=== SECOND COUNT v21: self | turned ===
+  long            : whole 54.92  back 48.99  b30 40.69  new 33.26  nll 1.2454  gs   9101  trig  0.0  prom 10.6  k 1.0  sec  68.0
+  recent_best     : whole 53.18  back 38.65  b30 34.20  new 34.58  nll 1.3214  gs   9101  trig  0.0  prom  0.0  k 1.0  sec  30.5
+  together        : whole 55.70  back 48.89  b30 40.48  new 34.79  nll 1.2287  gs  18202  trig  0.0  prom 10.6  k 2.0  sec  98.5
+  scouts_only_v21 : whole 54.92  back 45.43  b30 36.24  new 39.51  nll 1.2605  gs   7987  trig  6.5  prom  0.0  k 0.0  sec  27.7
+  bank_v21        : whole 56.78  back 57.02  b30 56.71  new 37.40  nll 1.2191  gs  10548  trig  2.1  prom  1.8  k 2.8  sec  43.8
+    bank_v21 - long           : whole +1.85 [+0.29,+3.34] CLEAR | back +8.03 [+6.97,+8.88] CLEAR | new +4.15 [+1.24,+5.93] CLEAR
+    bank_v21 - recent_best    : whole +3.60 [+2.89,+4.28] CLEAR | back +18.37 [+17.33,+19.16] CLEAR | new +2.83 [+0.25,+4.65] CLEAR
+    bank_v21 - together       : whole +1.08 [-0.03,+2.03] open | back +8.14 [+7.03,+8.99] CLEAR | new +2.61 [+0.06,+4.27] CLEAR
+    bank_v21 - scouts_only_v21: whole +1.86 [+1.19,+2.65] CLEAR | back +11.59 [+10.45,+12.93] CLEAR | new -2.11 [-5.41,-0.45] WORSE
+
+=== SECOND COUNT v21: self | many ===
+  long            : whole 52.22  back 41.90  b30 33.00  new 31.65  nll 1.3019  gs  14299  trig  0.0  prom 14.6  k 1.0  sec 154.8
+  recent_best     : whole 51.42  back 32.17  b30 27.91  new 32.60  nll 1.3589  gs  14299  trig  0.0  prom  0.0  k 1.0  sec  46.0
+  together        : whole 53.63  back 41.85  b30 32.94  new 32.85  nll 1.2676  gs  28598  trig  0.0  prom 14.6  k 2.0  sec 200.8
+  scouts_only_v21 : whole 54.72  back 43.72  b30 32.96  new 39.95  nll 1.2531  gs  14452  trig 10.8  prom  0.0  k 0.0  sec  47.9
+  bank_v21        : whole 55.88  back 56.40  b30 55.85  new 36.44  nll 1.2200  gs  17941  trig  4.2  prom  3.9  k 4.9  sec  82.9
+    bank_v21 - long           : whole +3.66 [+1.63,+5.57] CLEAR | back +14.50 [+11.88,+17.03] CLEAR | new +4.80 [+2.81,+7.09] CLEAR
+    bank_v21 - recent_best    : whole +4.45 [+3.09,+5.81] CLEAR | back +24.23 [+22.15,+26.41] CLEAR | new +3.84 [+1.35,+6.58] CLEAR
+    bank_v21 - together       : whole +2.25 [+0.65,+3.71] CLEAR | back +14.55 [+11.88,+17.19] CLEAR | new +3.59 [+1.42,+6.04] CLEAR
+    bank_v21 - scouts_only_v21: whole +1.16 [+0.09,+2.07] CLEAR | back +12.68 [+10.56,+14.88] CLEAR | new -3.50 [-5.82,-1.33] WORSE
+Line 1 (bank_v21 beats long on whole, back, new): True
+Line 2 (bank_v21 beats recent_best): True
+Line 3 (bank_v21 beats together & scouts_only_v21): False
+
+=== SECOND COUNT v21: blind | turned ===
+  long            : whole 47.79  back 42.19  b30 36.37  new 29.19  nll 1.4667  gs  10114  trig  0.0  prom 14.0  k 1.0  sec  79.6
+  recent_best     : whole 46.05  back 33.60  b30 30.60  new 30.34  nll 1.5336  gs  10114  trig  0.0  prom  0.0  k 1.0  sec  33.4
+  together        : whole 48.48  back 42.06  b30 36.18  new 30.46  nll 1.4412  gs  20228  trig  0.0  prom 14.0  k 2.0  sec 113.0
+  scouts_only_v21 : whole 47.11  back 37.59  b30 31.49  new 33.38  nll 1.4835  gs   7686  trig  6.2  prom  0.0  k 0.0  sec  29.2
+  bank_v21        : whole 49.25  back 48.87  b30 48.68  new 31.62  nll 1.4439  gs   9960  trig  2.4  prom  1.9  k 2.9  sec  48.3
+    bank_v21 - long           : whole +1.45 [+0.28,+2.65] CLEAR | back +6.68 [+5.22,+8.29] CLEAR | new +2.43 [+0.36,+4.17] CLEAR
+    bank_v21 - recent_best    : whole +3.20 [+2.44,+3.97] CLEAR | back +15.27 [+13.91,+16.74] CLEAR | new +1.28 [-0.20,+3.33] open
+    bank_v21 - together       : whole +0.77 [-0.22,+1.85] open | back +6.81 [+5.30,+8.47] CLEAR | new +1.16 [-0.41,+3.03] open
+    bank_v21 - scouts_only_v21: whole +2.14 [+1.42,+2.91] CLEAR | back +11.28 [+9.66,+12.41] CLEAR | new -1.76 [-4.14,-0.39] WORSE
+
+=== SECOND COUNT v21: blind | many ===
+  long            : whole 44.29  back 36.75  b30 30.72  new 28.24  nll 1.5498  gs  16699  trig  0.0  prom 22.6  k 1.0  sec 176.3
+  recent_best     : whole 44.21  back 28.65  b30 26.03  new 27.58  nll 1.5728  gs  16699  trig  0.0  prom  0.0  k 1.0  sec  52.6
+  together        : whole 45.95  back 36.64  b30 30.65  new 28.43  nll 1.4898  gs  33398  trig  0.0  prom 22.6  k 2.0  sec 228.9
+  scouts_only_v21 : whole 46.63  back 36.70  b30 28.71  new 33.92  nll 1.4753  gs  14041  trig 10.2  prom  0.0  k 0.0  sec  52.9
+  bank_v21        : whole 47.73  back 47.82  b30 47.41  new 30.19  nll 1.4529  gs  17339  trig  5.0  prom  3.8  k 4.8  sec  90.7
+    bank_v21 - long           : whole +3.44 [+2.25,+4.76] CLEAR | back +11.07 [+9.92,+12.11] CLEAR | new +1.95 [+0.00,+4.65] CLEAR
+    bank_v21 - recent_best    : whole +3.52 [+2.82,+4.21] CLEAR | back +19.17 [+17.62,+20.85] CLEAR | new +2.61 [+0.74,+5.27] CLEAR
+    bank_v21 - together       : whole +1.78 [+0.89,+2.63] CLEAR | back +11.17 [+10.09,+12.18] CLEAR | new +1.76 [-0.04,+4.44] open
+    bank_v21 - scouts_only_v21: whole +1.10 [+0.36,+1.91] CLEAR | back +11.12 [+9.86,+12.44] CLEAR | new -3.73 [-5.92,-1.63] WORSE
+Line 1 (bank_v21 beats long on whole, back, new): False
+Line 2 (bank_v21 beats recent_best): True
+Line 3 (bank_v21 beats together & scouts_only_v21): False

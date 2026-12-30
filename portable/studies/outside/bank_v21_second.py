@@ -14,7 +14,7 @@ CIFAR_WAYS = ("long", "recent_best", "together", "scouts_only_v21", "bank_v21")
 INSECTS_WAYS = ("long", "plain", "recent", "recent_twice", "scouts_only_v21", "bank_v21")
 LOOK = 10
 START = 2000
-TURN = 27700
+TURN = 26568
 BLOCK = 2000
 BOOT = np.random.default_rng(20261231)
 
