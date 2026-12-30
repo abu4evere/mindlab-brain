@@ -37,3 +37,22 @@ In his imagination he would have been about equally sure everywhere: 0.74, 0.78,
 Rule A as asked, in a file of its own (`portable/studies/picture/weigh.py`). Before anything is claimed: held fast at 1 he lives, step for step, the life of *both*, and held at one half that of *both x.5* (checked, both true). Then the 24 practice Bobs of `worlds_v1.md`, who have already lived as own, one to one and always half. **The rival is always half.** If he does not beat it on practice Bobs, no new Bobs are asked for.
 
 My guesses, written at 22:25 while the first practice Bobs were starting, no result seen: Snake 13 apples (always half 11.0, one to one 15.1); Button World hunger 11.5 (11.0, 12.9); chance that he looks better than always half in Snake 65%, in Button World 30%.
+
+## The practice runs, and round 2 (written 23:03, 29 December 2026)
+Practice Bobs 990,000 to 990,023 (never counted), and 60 newborns on the check lands 77 to 81.
+
+| | ordinary | always half | one to one | he weighs himself | weighs himself minus always half |
+|---|---|---|---|---|---|
+| Snake, apples | 6.02 | 10.98 | 15.06 | 13.38 | +2.41 [-2.63, +7.09] |
+| Button World, hunger (less is better) | 11.31 | 11.05 | 12.95 | 11.71 | +0.66 [-1.26, +2.53] |
+| Snake again, after Button World | 3.39 | 6.31 | 11.61 | 12.02 | +5.71 [+1.19, +10.56], looked at only afterwards |
+| the land, children for 100 newborns | 68 | 183 | 218 | 208 | |
+
+He does find out by himself where the new part is worth more: his trust goes to .94 in Snake, .87 in the land, and stays about .5 in Button World. But he is not clearly better than a Bob who always trusts it half, in Snake or in Button World, and that was the line written before.
+
+**Round 2** (`council_weigh_r2.txt`; ChatGPT, Gemini, DeepSeek; Grok at its limit). Each view is an opinion, not a sign-off.
+- **Shall we go on with it?** ChatGPT and DeepSeek: stop; the one clear number was looked at afterwards, and a test of it would need a new decision of the creator. Gemini: one single line, written before, with new Bobs, would be fair: "coming back to Snake after another world, weighs himself minus always half".
+- **Is there a fault in the way he weighs?** All three: half is the wrong place to start from when little is known. DeepSeek: start from nought and ask how likely it is that the share is above nought. Gemini: shrink the certainty, not the share. ChatGPT: only returns he saw for himself should move his trust.
+- **Part B, "bring it back"**: see `back_v1.md`.
+
+**Decision (mine, under the creator's sleep mode): stop.** The rule was written before the practice runs: not clearly better than always half, no new Bobs. The one line that is left ("coming back after another world") is put to the creator, who may say yes or no.
