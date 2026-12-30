@@ -53,7 +53,7 @@ Asking him: his life afterwards goes on exactly as if nobody had asked, tried in
 **4. Beside, hints.** Children: 32 and 67 for every 100 first ones, clear. Bad fruit 6.7 and 5.4, clearly less: he does not run up to every strong smell. Running animals 2.3 and 3.0 of 100: just clear, and still next to nothing. Feeling another's hunger he falls to 11.5 meals, below moves by dice (20.6): what he learns hangs on his own body.
 **Together in one land:** of all alive at the end 57 of 100 are copies (20 if nothing mattered), raw 32, own 7, nose 4, dice 0. Only 95 in 48 lands are alive at the end, so this is coarse; the direction is clear.
 
-When (looked at afterwards, `picture_why.py`): until 250 steps he eats no more than own, from then on more. Between 2,000 and 4,000 steps the land is lean, every kind eats 8 meals in 1,000 steps, and nearly half of all first ones starve there, copies like the others. That is why finding more does not make him live longer.
+When (looked at afterwards, `picture_why.py`): until 250 steps he eats no more than own, from then on more. Between 2,000 and 4,000 steps the land is lean, every kind eats 8 meals in 1,000 steps, and nearly half of all first ones die there, copies like the others. That is why finding more does not make him live longer.
 
 Guesses: finds further, I 88, the four 70 to 85: right. Lives better, I 50, the four 25 to 60: it does, by the meals. Raw more than own 75: right. Nose alone 25: it does not. More running animals 45: it does, by a hair. More bad fruit 20: no, less. Together 55: right.
 
