@@ -75,7 +75,7 @@ Not foresight, not winter, not a wish of his own. If he learns it, he has learne
 | .995 | 81 | 91 | +11 [0, +23] |
 | the relief copy | 76 | 79 | +3 [-7, +14] |
 
-A newborn walks 74, dice 75. Where anything moves, it moves the wrong way: Bob himself and the relief copy walk *more* than when they were young in the heavy land (+19 [-1, +40] and +18 [+6, +31]).
+A newborn walks 74, dice 75. Where anything moves, it moves the wrong way: since they were young, the walking of Bob himself and of the relief copy rose *more* in the heavy land than in the light one (+19 [-1, +40] and +18 [+6, +31]).
 
 **A mistake of mine in the plan:** the relief copy cannot do it at all. What he expects of a move does not depend on how hungry he is (that is how he is made: `own_eyes.py`, "both alone again held", without "need"). In the exam he answers exactly alike at hunger 0 and .6. For line 3 he was lost before he was born; the one who could have been asked is the copy that knows its hunger. I should have seen that before, and so could the council had I told them.
 
@@ -83,6 +83,6 @@ A newborn walks 74, dice 75. Where anything moves, it moves the wrong way: Bob h
 
 **Why, as I read it (not tested):** the lesson is loud only when everything that comes later is added up. In the step itself a full Bob feels almost nothing of it: .003 of relief at hunger .05 and with his usual fat, against .26 and more over the time after. The price of a needless walk is paid when he is hungry again. It is the same wall as in the land with holes (he takes a hurt only for a meal that comes at once): **what comes later does not reach him.** Looking further alone (.99, .995) did not help here.
 
-**Told only:** in his life, when full with nothing near, the relief copy walks less in the heavy land (66 against 75 of 100, -10 [-13, -6]), and not so when a fruit is near or when he is hungry. No line asked for this, twelve such numbers were looked at, and the exam does not show it. A hint at most. And: in the heavy land everybody lives worse (hunger felt 60 to 168 against 19 to 86); only the relief copy has children to speak of (14, in the light land 94).
+**Told only:** in his life, when full with nothing near, the relief copy walks less in the heavy land (66 against 75 of 100, -9.7 [-12.9, -6.5]), and not so when a fruit is near or when he is hungry. No line asked for this, twelve such numbers were looked at, and the exam does not show it. A hint at most. And: in the heavy land everybody lives worse (hunger felt 60 to 168 against 19 to 86); only the relief copy has children to speak of (14, in the light land 94).
 
 **Guesses:** mine were 30 to 40 of 100, the council's 15 to 75. Nobody was sure, and the answer is no for all four.
