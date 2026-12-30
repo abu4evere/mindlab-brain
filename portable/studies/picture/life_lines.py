@@ -3,10 +3,12 @@
   python life_lines.py run workers [A B C]        the counted lives; refuses as long as LOCKED is False (the creator's yes, then a commit that sets it)
   python life_lines.py show [practice]            the lines, whole intervals 99.5 of 100"""
 import json
+import os
 import sys
 import time
 
-import numpy as np
+os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")               # before numpy: one thread for each life
+import numpy as np  # noqa: E402
 
 import own_eyes as O
 import whole_life as L
