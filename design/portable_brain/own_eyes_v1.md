@@ -212,6 +212,6 @@ ChatGPT, Gemini, DeepSeek (`council_fat_r1.txt`): the reading is likely right, b
 **In one sentence:** he learned exactly what his hunger could teach him, and what keeps his kind alive is something his hunger does not tell.
 Five practice lands, a hint; the counted test must ask it anew.
 
-## Next look, practice: the copy without hunger beside among the ones the land chose (written 08:03, before looking)
+## Next look, practice: the copy without hunger beside among the ones the land chose (written 08:01, before looking)
 12 of one kind among 36 of another, 48 on a land, as before: *plain* among late, *late* among plain, plain among plain; late among late is there (51.6). `whole_life.py run 10 mixed2`.
 **Guesses:** a plain one among late ones has more children than a late one there (51.6) 60 %; a late one among plain ones has fewer than among his like 55 %.

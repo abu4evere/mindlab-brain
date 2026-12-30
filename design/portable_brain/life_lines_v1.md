@@ -1,5 +1,7 @@
 # One Bob for three worlds: the counted test (DRAFT of 30 December 2026, 06:58. Not locked. No new Bob has lived. It needs the creator's yes.)
 
+**REPLACED on 30 December, 08:04, by `life_lines_v2.md`, before any new Bob lived:** in practice this draft's copy won the fruit exam and had fewer children than Bob himself (`own_eyes_v1.md`, last parts). Line 4 below asked the wrong question.
+
 **In one line:** a copy of Bob who learns straight from his own relief and his own memory did better than Bob himself in all three worlds, on practice Bobs. Does he on new ones?
 
 **Why it matters:** on 29 December the copy before him was clearly better in Snake and in the land and clearly worse in Button World, so the sentence "one Bob for three worlds" was not earned (`worlds_v1.md`). This one closed that hole in practice.

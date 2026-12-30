@@ -1,0 +1,64 @@
+# One Bob for three worlds, and what his hunger cannot teach him: the counted test (DRAFT of 30 December 2026, 08:04. Not locked. No new Bob has lived. It needs the creator's yes.)
+
+**Two questions**
+1. A copy of Bob who learns straight from his own relief and his own memory did better than Bob himself in all three worlds, on practice Bobs. Does he on new ones, when the land is judged by what the land judges by, children?
+2. The same copy, when he may weigh his moves by how hungry he feels, learned that a fruit brings nothing when he is full. He stopped eating then, and had few children, because children and winter food come from fat, and he does not feel his fat. Is that so on new lands?
+
+## Who lives
+| | what it is |
+|---|---|
+| **Bob himself** | the first parent, unchanged |
+| **the copy** (the main one, named now) | every 50 steps, from his own last 5,000 to 10,000 moments: one straight line for each move, for what the move is worth = the relief he felt + .9 x the worth of the best move after it, solved at once (Lagoudakis and Parr 2003). The lines see his senses now and a moment ago and his own inner state. He decides by them (and his curiosity, as always), without his imagination. Back in a body he had, he goes through his moments there once more. No moment may be worth more than his greatest relief at every step for ever; else the lines are held tighter |
+| **the hunger copy** (the second one, named now) | all the same, and the lines see everything once more times his felt hunger |
+| **false hunger** (control of the hunger copy) | just as many numbers beside, but the hunger in them is that of some other moment of his life |
+| **small steps** (control of the copy) | the copy, but the lines are learnt by small steps (.1) with 16 moments of memory at each |
+| **reliefs mixed up** (control of the copy) | the copy, but each moment gets the relief of another moment of his life |
+| **dice**, **newborn who never learns** | floors, in A |
+| *late* | told only: Bob himself with the trust the land chose in 42 generations (1.43), in C |
+
+## Where
+**A.** 120 new Bobs (dice 30,000,000 to 30,000,119), each lives once in every form: 40 lives of Snake, an exam, 6,000 steps of Button World, the Snake exam again. (The dice 10,000,000 to 10,000,119 kept for the first draft are not new any more: practice land 80 used some of them.)
+**B.** 24 new lands (1200 to 1223), 2,016 steps, 12 newborns of one form, the fruit exam of `nose_v1.md` every 48 steps. Bob himself, the copy, the hunger copy.
+**C.** The same 24 lands, a whole life: 8,000 steps with children, 12 newborns of one form alone on the land (62 x 62, winters, as in the growing land), other dice (40,000,000 + 10,000 x land + name). Everyone but the floors. Counted for the 12 first ones only: how many children each had.
+
+## Lines (whole intervals; **99.5 of 100, because two forms are asked**; thrown again over Bobs in A and over whole lands in B and C)
+For the copy, and in the same words for the hunger copy, each against Bob himself:
+1. **Snake: better** if apples a life in the exam lie above.
+2. **Snake again, after Button World: better**, the same.
+3. **Button World: better** if his hunger lies below. Said with it, whatever comes: is he clearly better than **dice** there, clearly worse, or can we not tell?
+4. **The land: better** if he has more children (C).
+5. **"One Bob for three worlds: better than Bob himself in each"** only for a form for which 1, 2, 3 and 4 all hold. It means one way of learning in three worlds, not that he carries knowledge from one into another, and is always said together with how he stands against dice in Button World.
+6. **"It is what he felt"** only if the copy is also clearly better than the one with mixed-up reliefs in all four.
+7. **Why:** "solved at once does it" only for a world in which the copy is clearly better than small steps; where small steps are clearly better, that is said as loudly.
+8. **"Feeling his true hunger beside costs him children, and what he does otherwise is to leave the fruit when he is full"** only if all three hold: (a) the hunger copy has clearly fewer children than false hunger; (b) of 100 steps lived full he clearly bites fewer good fruits than false hunger; (c) asked in the same moment, a ripe good fruit one step away while he is full, his lines clearly take it less often had he felt no hunger than had he felt .6.
+   That the one comes from the other is not proven by it (ChatGPT). The land's law makes it likely: fat comes only from food eaten beyond being full, and a birth takes 4 of it. So the fat each one put on, and how much of it in bites when full, is told beside.
+**Told whatever comes:** the fruit exam (B) of both copies beside their children: does the exam mislead? Steps lived, meals, fat put on, how many live at the end; the copy against *late*; dice in Button World; how often the lines were held tighter.
+
+**What we may say if they come.** 1 to 6: "The same small brain gets much more out of the life it has lived when it learns straight from what it felt, with its own memory." 8: "He learned exactly what his hunger could teach him. What keeps his kind alive was something his hunger does not tell." **Never:** a new method (2003), a mind with goals of its own, that he does not want children (nobody ever told him of them), three worlds are every world.
+
+## Practice (24 practice Bobs, 5 check lands, `own_eyes_v1.md`; many forms were tried on the same ones, so these numbers flatter)
+| | Snake | again | Button World hunger | fruit exam | children of 100 | steps lived |
+|---|---|---|---|---|---|---|
+| Bob himself | 6.0 | 3.4 | 11.3 | 27 | 87 | 4,215 |
+| **the copy** | 9.5 | 7.9 | 4.6 | 59 | **263** | 5,360 |
+| the hunger copy | 13.7 | 16.7 | 8.0 | 57 | **55** | 4,654 |
+| false hunger | | | | | 278 | 5,609 |
+| *late* | | | | | 210 | 4,677 |
+| dice | | | 4.0 | | | |
+
+If the gains on new Bobs are only half as large, 120 Bobs and 24 lands would still show them (half the practice gain lies 3.2 to 12 of its own errors from zero).
+
+**The history, told with the result:** the main form was changed twice. First by a rule over Snake, Button World and the fruit exam, which gave the hunger copy; then, after the whole lives on the check lands, on the council's word, both were taken and the one without hunger beside named first. All of it on practice lives, before any new Bob. **From here on no more choosing on these practice lands** (ChatGPT). The council on this draft: `council_fat_r1.txt`, `council_fat_r2.txt`.
+
+## Guesses
+| | mine | ChatGPT, Gemini, DeepSeek |
+|---|---|---|
+| the copy: 1 to 4 all | 80 % | 75, 70 to 75, 65 |
+| the hunger copy: 1, 2, 3 all | 85 % | |
+| the hunger copy has clearly FEWER children than Bob himself | 60 % | |
+| 8, all three | 90 % | 90, 85 to 90, 75 |
+| the copy clearly more children than *late* | 65 % | |
+| the copy clearly worse than dice in Button World | 60 % | |
+| small steps clearly better than the copy in at least one world | 45 % | |
+
+**Counted twice**, the second script written before the first life. **The main Bob does not change whatever comes.** That would be another question for the creator, and so is whether Bob may feel his fat.
