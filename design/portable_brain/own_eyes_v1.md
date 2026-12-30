@@ -148,3 +148,25 @@ The chosen copy differs from Bob himself in several things at once: what the lin
 So far the copy lived 2,016 steps in the land. The land itself judges by children (`fifth_number_v1.md`). So: 8,000 steps, children live too and are of their parent's kind (`whole_life.py`). First 12 newborns of one kind on an empty land: Bob himself; *late*, the ones the land chose (trust 1.43); the copy; small steps. Then, 48 on a land, 12 of one kind among 36 of another: copy among late, late among late, late among copy, copy among copy. Five lands: a hint, no word is tied to it, nothing is chosen by it.
 **Not asked of the council:** no new form and no new way of asking; the neighbourhoods are those they saw on 29 December.
 **My guesses:** alike: the copy has more children than Bob himself 85 %; more than late 55 %; small steps fewer than late 60 %. Mixed: a copy among late ones has more children than a late one there 55 %; a late one among copies fewer than among his like 55 %.
+
+## What came out, and it is a warning (07:39; five check lands, a hint)
+| 12 of one kind on a wide empty land, 8,000 steps | children of 100 | steps lived | good meals, first 2,000 steps |
+|---|---|---|---|
+| Bob himself | 87 | 4,215 | 42.1 |
+| *late*, the ones the land chose | **210** | 4,677 | 58.6 |
+| **the copy** | **55** | 4,654 | 36.3 |
+| small steps | 73 | 2,995 | 34.4 |
+
+| 48 on a land, 12 of one kind among 36 of another | children of 100 | steps lived | meals |
+|---|---|---|---|
+| late among late | 51.6 | 2,666 | 25.2 |
+| **copy among late** | **1.7** | 1,615 | 14.0 |
+| late among copy | 128.3 | 3,505 | 34.6 |
+| copy among copy | 10.0 | 2,274 | 19.7 |
+
+**The copy that is so much better in the fruit exam (57 against 27) has fewer children than Bob himself and would be thrown out by the land at once.** He lives as long as any, but eats less. My guesses were wrong in four of five (more children than Bob himself 85 %: no; more than late 55 %: no; a copy among late more than a late one 55 %: no; a late one among copies fewer than among his like 55 %: no; small steps fewer than late 60 %: yes).
+**So the line "the land: better" of the draft test would have said yes where the land itself says no.** The exam asks: which fruit does he reach first, when he is asked while hungry. It does not ask: does he live well.
+
+**What may be behind it (written 07:42, before looking).** A child is born of fat, and fat comes only from eating beyond being full (`growing.py`). Nobody tells a Bob how much fat he has; relief is nothing when he is full. The copy sees his hunger beside everything, so he can learn the truth of what he feels: when I am full, a fruit brings me nothing. Bob himself and *late* do not tell the two apart and go on eating. If that is it: (1) the copy bites far less often when full; (2) the same copy without hunger beside has more children than the copy.
+**The look:** the same lives again, counting at which hunger he bites and how much fat he puts on; one kind more, *plain* (the copy without hunger beside). `whole_life.py run 10 alike`, `show counted`.
+**Guesses:** (1) of his good bites the copy takes less than half as large a share when full (hunger under .05) as late does 75 %. (2) 75 %. Plain has more children than Bob himself 65 %, than late 25 %.
