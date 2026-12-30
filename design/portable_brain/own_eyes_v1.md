@@ -115,3 +115,31 @@ The chosen copy differs from Bob himself in several things at once: what the lin
 **Its twin, "nothing"** (made anew on the council's word, 3 of 3): the very same numbers of unlikeness, fading as fast, but handed to his moments in the order of a direction thrown by dice at birth.
 **The rule (ChatGPT asked for a least size):** a look on new lands is only proposed if at 2,016 steps his life teaches more (lines on moments nobody of them lived) than near and than nothing, by 2 of 100 or more on the mean and in at least 4 of 5 lands each, and at most 5 of 60 more die than near.
 **Guesses:** the rule is met: 25 % (ChatGPT 40, Gemini 55 to 65, DeepSeek 15). It teaches more than near at all: 60 %. More than 5 more die: 50 %.
+
+# RESULTS OF THE MATCHED CONTROL (06:47; practice: 24 practice Bobs, 5 check lands; `own_eyes_out.txt`)
+| hunger beside, both seen, decides alone | Snake | Snake again | Button World hunger | land score | alive of 100 | gains in sizes of Bob's spread: Snake, buttons, land; the least |
+|---|---|---|---|---|---|---|
+| Bob himself | 6.0 | 3.4 | 11.3 | 26.8 | 68 | |
+| solved at once (the chosen copy) | 13.7 | 16.7 | 8.0 | **57.3** | 82 | +1.6, +0.9, +7.0; **+.91** |
+| by small steps, .03 | 16.9 | 17.0 | **4.2** | 28.8 | 58 | +2.3, +2.0, +0.5; +.46 |
+| by small steps, .1 | **18.1** | **17.8** | 6.1 | 29.4 | 50 | +2.5, +1.4, +0.6; +.60 |
+| by small steps, .3 | 14.3 | 15.4 | 7.5 | 30.6 | 67 | +1.7, +1.1, +0.9; +.87 |
+| solved at once, reliefs mixed up | 1.5 | 1.3 | 18.1 | -5.5 | 45 | worse than Bob himself in all three |
+
+**By the rule written before: we may NOT say that solving it exactly does it.** The best slow one (.3) has nearly the same smallest gain (+.87 against +.91) and is better in two of three worlds. The words are: *straight lines on what he sees, on his inner state and on his hunger, learnt directly from his own relief and his own memory, do it, however they are learnt.* The council's control was needed: without it I would have written the wrong reason.
+**But the land is different:** there small steps bring hardly anything (29 to 31 against 57). A life there is short and has about twenty meals; there it matters that nothing of them is wasted.
+**Guesses:** the best slow one as good by the rule (60 %): yes. Mixed-up reliefs worse than Bob himself everywhere (85 %): yes.
+**What it says about Bob himself:** in Snake and in Button World it is not that he learns by small steps. The same small steps on lines that see his senses, his state and his hunger, without his three imagined moves, eat three times as many apples in Snake.
+
+# RESULTS OF STEP (c), drawn to what is unlike anything he tried (06:54; practice, five check lands, 60 Bobs a kind; `far_out.txt`)
+| | lines through his life foretell unseen moments at 480, 1,008, 2,016 steps (less is better) | late fruit score | good fruits | alive of 60 | curiosity chose the move, of 100, when full |
+|---|---|---|---|---|---|
+| near (as today) | 79.5, 66.9, 61.7 | 60.3 | 23.4 | 50 | 2 |
+| **new** (drawn to the unlike) | 78.3, 66.5, 61.9 | 57.1 | 22.6 | 45 | 10 |
+| nothing (its twin) | 82.1, 67.5, 62.6 | 44.9 | 20.0 | 36 | 9 |
+
+**The rule is not met: dropped.** His life teaches no more than that of near (61.9 against 61.7). It is the least harmful pull so far, and better than its twin in the fruit exam and in lives, but not a gain.
+**Guesses:** the rule is met (25 %): no. It teaches more than near at all (60 %): no. More than 5 more die (50 %): no, 5.
+
+**Why three curiosities in a row brought nothing: looked for the ceiling (06:54, `curiosity_look/floor.py`).** Straight lines through ONE life leave 62 of 100 unforetold; through ALL ten or eleven lives of the same land 56. So even ten times as much life teaches such lines only 6 more. Where he goes can hardly matter, he meets most of what there is on his way to food. Lines that may bend (squares) are worse than straight ones after one life (69) and better after ten lives (51).
+**Read:** in this land there is little left for a curiosity to find in one life. What is missing is not a better curiosity but (1) a world in which more can be found out, and (2) more life than one: what ten lives know together no single one can know. That is what learning from others is for. Both are the creator's to decide; nothing of it is built.
