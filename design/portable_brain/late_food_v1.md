@@ -56,7 +56,7 @@ The council's words and what I took over: `council_late.txt`.
 ## What is known already
 Nothing here is an invention. A lesson that reaches back: eligibility traces (Sutton 1988; Watkins 1989), uncut (Peng and Williams 1996; Kozuno and others 2021, arXiv 2103.00107), drawn with least squares (Geist and Scherrer, arXiv 1304.3999). Rats learn to press a lever for food that comes unsignalled up to 30 seconds later (Lattal and Gleeson 1990). What is asked here is only whether this small copy, who has nobody telling him that he bit, does it too.
 
-## What came out (31 December 2026, 00:32; 336 practice lives on this PC, a look and no proof; `late_show_out.txt`, `late_second_out.txt`; both counts agree on every line)
+## What came out (31 December 2026, 00:32; 336 practice lives on this PC, a look and no proof; `late_show_out.txt`, `late_second_out.txt`; both counts agree on every line; picture `late_food_v1.png`)
 Bites the good fruit first minus bites the bad one first, of 100 tries:
 
 | | at once | 4 steps after | by dice, 2 to 6 | 8 steps after |
