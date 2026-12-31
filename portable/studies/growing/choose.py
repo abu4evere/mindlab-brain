@@ -8,6 +8,7 @@ Two laws of this land only:
   late                  what a bite does comes `after` steps later, for good and bad alike (part 0: 0, 4 and 2; parts 1 and 2: 0 and LATE)
   python choose.py dose workers [after,...]             newborns, all alike, with fixed M and r
   python choose.py run workers after:price,...          the long lands; what is done is skipped
+  python choose.py one after:price land                 one long land in this process (for gentle.py)
   python choose.py transplant workers                   newborns with the numbers the lands chose, at home and in the other land
   python choose.py state | dosed | show | moved | check"""
 import gc
@@ -328,6 +329,8 @@ if __name__ == "__main__":
         run(int(a[1]), [("dose", after, m, r, s) for s in DOSED for m, r in DOSE for after in (map(int, a[2].split(",")) if len(a) > 2 else (0, 4)) if not dose_file(after, m, r, s).exists()])
     elif a[0] == "run":
         run(int(a[1]), [("long", k, s) for s in LANDS for k in (a[2].split(",") if len(a) > 2 else KINDS[:2]) if not file(k, s).exists()])
+    elif a[0] == "one":
+        job(("long", a[1], int(a[2])))
     elif a[0] == "transplant":
         run(int(a[1]), [("moved", after, w, s) for s in NEWLANDS for after in (0, LATE) for w in ("first", "0", str(LATE)) if not moved_file(after, w, s).exists()])
     elif a[0] == "state":
