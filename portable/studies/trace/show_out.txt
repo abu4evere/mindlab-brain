@@ -1,0 +1,20 @@
+A. COLD WATER, the meal 5 steps after, 24 practice Bobs; of 100 moments beside a hole his first move takes him in: copy meal 51; copy empty 30; copy plain 47; reach9 meal 47; reach9 empty 24; reach9 plain 45
+  A1 new copy: cold with a meal more than cold and empty                                   +23 [+15, +31]  YES
+  A2 new copy: cold with a meal more than harmless and empty                               +2 [-5, +10]  no
+  A3 that second difference, new copy more than the copy as he was                         -2 [-13, +10]  no
+  => not shown
+     told: the copy as he was: +21 [+12, +30] and +4 [-4, +12]; first difference, new more than old +2 [-9, +13]; bodies copy meal 6, copy empty 10, copy plain 9, reach9 meal 11, reach9 empty 17, reach9 plain 13; worth to him to go in copy +0.32, reach9 +0.54
+B. CALLING, 24 practice Bobs; of 100 tries he calls within his first two steps beside a closed fruit, the other far: new copy 55, the copy as he was 47, dice 44
+  C1 more than who got the same visits, called or not                                      +32 [+20, +45]  YES
+  C2 more than whose calls bring nobody                                                    +13 [-5, +32]  no
+  C3 more than when the other is already there                                             +14 [+4, +24]  YES
+  C4 more than at a ripe fruit                                                             +22 [+11, +33]  YES
+  C5 more than dice                                                                        +11 [-0, +23]  no
+  => not shown that he learned to call
+     told: new more than old +8 [-9, +26]; eats in his life at the end, of 100 closed scenes: old 13, new 24, new other 24, new never 0
+C. HAS HE LOST ANYTHING, 24 practice Bobs; new minus old; `no` = not shown that he kept it
+  Snake, apples a life: old 11.9, new 5.2; kept if the whole interval lies above -1.9      -67 [-100, -34]  no
+  Button World, less hunger: old 5.2, new 4.5; kept if the whole interval lies above -3.1  +7 [-9, +23]  YES
+     (these two intervals are in tenths)
+     told: Snake again after Button World: old 10.2, new 6.0, new minus old in tenths -41 [-71, -12]
+  Coming to a call, 24 Bobs: old +27 [+14, +41], new +24 [+9, +39]; kept if above -12      -3 [-24, +18]  no

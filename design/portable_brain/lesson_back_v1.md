@@ -42,3 +42,18 @@ All four of the council want this one first, because here the lateness is the wh
 | late food, 4 steps | 75 | 75 | 75 to 85 | 50 | 70 |
 
 (Before the council mine were 25, 8, 70, 80.) DeepSeek would drop B; it is run because it was promised, and an expected no is worth its half hour.
+
+## What came out (30 December 2026, 23:16; 336 practice lives, a look and no proof; `show_out.txt`, `second_out.txt`)
+While it ran the code got one more way (the cut lesson, for the next page); a life lived before that was lived again afterwards and is the same in every number.
+
+**A. Cold water: not shown.** Of 100 moments beside a hole his first move takes him in: cold with a meal 47, cold and empty 24, harmless and empty 45 (the copy as he was 51, 30, 47).
+A1 yes (+23 [+15, +31]), A2 no (+2 [-5, +10]), A3 no (-2 [-13, +10]). He keeps out of cold water with nothing in it, as the old one does; the reach adds nothing here.
+
+**B. Calling: not shown that he learned to call.** C1 +32 [+20, +45] yes; C2, more than those whose calls bring nobody, +13 [-5, +32] **no**; C3 +14 [+4, +24] yes; C4 +22 [+11, +33] yes; C5, more than dice, on the edge (first count from -0.0, second from +0.2). So he calls more when he needs another than when he does not, but it is not shown that the answer is what makes him call.
+
+**C. He has lost something.** Button World kept (hunger 4.5, the old one 5.2). **Snake lost: 5.2 apples a life, the old one 11.9 (-6.7 [-10.0, -3.4])**, and after Button World 6.0 and 10.2. 15 of the 24 stay under 4 apples, two reach 20 and 23. Coming to a call: +24, the old one +27; not shown that he kept it (the interval is wide).
+
+**Guesses:** A and B right (all of us said no). C wrong, by all five: we gave 60 to 75 of 100 that nothing is lost.
+
+**What it says:** this copy, as he is, is no step forward. He gains nothing that is shown in the two scenes he was built for and loses half of Snake.
+**Why Snake? Not known.** My reading: uncut, what came after a move also holds what came from later moves that were not his best ones, and in Snake one wrong move ends the life. The council (`council_back_2.txt`) calls it plausible, not shown, and names others: the dice of a long stretch, lines that are too free for so few moments. A look that tells them apart: `reach_snake_v1.md`.

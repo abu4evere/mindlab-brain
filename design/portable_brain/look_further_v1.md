@@ -60,3 +60,5 @@ Of 100 moments beside a hole, "the cold one with a meal" minus "the harmless emp
 
 **My guesses:** the number itself at 20 steps too hopeful (45, 45, 30: none); line 2 at 25 to 30 each: none; the old worlds right for all three, .999 better than I thought (35).
 **What follows:** the next thing to try is the lesson, not the number: the copy whose lesson reaches back (`lesson_back_v1.md`) and food that works late (`late_food_v1.md`), both running tonight.
+
+**A correction, 23:23, after the council** (`council_back_2.txt`): "the wall is how he learns" says too much; three of the four say so, and it is right. What is shown: a larger number **alone** is not enough. How he learns is one likely place for the wall; what he can tell apart, how often he tries, and shakier learning with a larger number are others.
