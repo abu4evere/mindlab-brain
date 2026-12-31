@@ -59,9 +59,11 @@ Apples a life in the same exam, the same Bob, the same eyes, the same way of dra
 | S4 each quarter replaced | -0.1 [-0.4, +0.3] no | +0.7 [+0.4, +1.1], the other way |
 
 **The two copies' lives disagree, so it is NOT simply the age of the moments.** In the lives of "now" alone I would have said "it is the age"; the lives of "long" say the opposite.
-**What both say:** each does best with the set of moments he had lived by, and every other set of his own moments, older, newer or by dice, is worse. More is better than as few by dice (S3). No lesson had to be held tighter than usual in any case, so ChatGPT's and my third candidate (the hold) falls.
+**What both say:** on the means each does best with the set of moments he had lived by, and every other set of his own moments, older, newer or by dice, is worse (counted only for the pairs of S1 to S4). More is better than as few by dice (S3). No lesson had to be held tighter than usual in any case, so ChatGPT's and my third candidate (the hold) falls.
 Why "long" is the weaker one while he LIVES is still not known. It is not that he saw fewer deaths lately (15.7 against 16.4 in the last 5,000; `old_moments_why.py`, looked at afterwards).
 
 **What it means for my own way of looking.** "Same moments, other lesson" (`which_reach_v1.md`, `more_moments_v1.md`, `which_way_serves_v1.md`) asks a Bob for a lesson he never lived by. Here that way of asking favours what he did live by. So a lesson drawn from another's life cannot stand in for living by it. It was right that the longer memory was LIVED before anything was said of it.
 
 **Guesses:** S1 and S2 as all of us thought in the lives of "now"; nobody thought of the other lives turning it round.
+
+**After the council** (`council_snake_memory.txt`, round 2): fair as a guess, too strong as a finding. It is not so everywhere: in the late food room a lesson drawn from another lesson's moments was better than his own. The test that could show it wrong: `mend_v1.md`.
