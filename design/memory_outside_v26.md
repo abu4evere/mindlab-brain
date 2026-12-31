@@ -1,6 +1,6 @@
 # Shared Brain + Tiny Reversible Context Codes (`v26`, 31 Dec 2026)
 
-**Status: pre-registered, not yet run (31 Dec 2026).**
+**Status: done and counted twice (31 Dec 2026); see the end. Plan, lines, and guesses above were never changed.**
 
 ## Why
 1. **Reviewer objection to `v21`:** In `v21`, `bank_v21` cloned up to `K = 7` full independent networks (`34,186` params/mode on CIFAR) plus 2 full-net scouts. A reviewer can object that `bank_v21` is an ensemble of `K` separate brains with linear weight growth rather than one continual-learning brain.
@@ -70,3 +70,67 @@ Base MLP `(d_in -> 128 ReLU -> 10)` has **`34,186`** total params on CIFAR (`d_i
 
 ## What it cannot say
 Still small 1-hidden-layer MLPs (128 hidden units), still supervised labels `y`, still 8 shared CIFAR feature extractors (`0–7`), and INSECTS is one temperature-sorted stream.
+
+
+---
+
+## Results (31 Dec 2026, after runs finished and were counted twice)
+
+### 1. Practice (`eyes 900`, `dice 920–923`; INSECTS `abrupt_balanced`, seed `1190`)
+- **Selected rehearsal schedule:** `r1` (`every=64, lr_trunk=1e-4, lr_align=2e-4`; mean CIFAR `whole 58.16`, `max_audit_dnll 0.0025 <= 0.05` vs `r2 58.15 / 0.0007`).
+- **Selected promotion rule:** `v21` standard (`coherent_prom=0`; `shared_lora_f_coh` mean diff `-0.05`, min `-0.30`).
+- **Practice Gate (`GATE_PASS: True`):** `shared_lora_f` & `shared_lora_r1` stayed within `0.59` pp of `bank_v21` on `named` `whole`/`back` and beat `long` on `named many back` by `+13.1` pp; on INSECTS `1190`, `shared_compact_f` (`77.50%`, `27.9s`) beat `long` (`77.33%`, `152.8s`) at **`5.47x` speedup**.
+
+### 2. CIFAR Counted Race (`eyes 0–7`, brand-new unused dice `750–757`, 8 nets)
+
+| Eyes | World | Metric | `long` | `recent_best` | `together` | `bank_v21` | `shared_compact_f` (2.39%) | `shared_lora_f` (13.51%) | `shared_lora_r` (13.51%) |
+|---|---|---|---|---|---|---|---|---|---|
+| `named` | `turned` | whole | 75.86 | 74.72 | 75.93 | **76.54** | 74.71 | 76.00 | 75.83 |
+| `named` | `turned` | back (10–100) | 70.41 | 66.91 | 70.49 | **77.26** | 75.63 | 76.89 | 76.90 |
+| `named` | `turned` | b30 (10–30) | 55.78 | 53.50 | 56.76 | **76.99** | 75.63 | 76.60 | 76.86 |
+| `named` | `turned` | new (10–100) | 57.23 | 63.98 | 64.10 | **64.24** | 56.97 | 60.09 | 60.63 |
+| `named` | `turned` | sec / prom | 29.8 / 6.9 | 10.6 / 0.0 | 40.4 / 6.9 | 18.8 / 1.0 | 14.2 / 2.0 | 17.3 / 2.0 | 17.2 / 2.0 |
+| `named` | `many` | whole | 74.84 | 73.82 | 75.00 | **76.00** | 73.74 | 75.53 | 75.30 |
+| `named` | `many` | back (10–100) | 62.38 | 57.62 | 62.31 | **76.85** | 75.27 | 76.76 | 76.81 |
+| `named` | `many` | b30 (10–30) | 40.51 | 38.24 | 40.62 | 76.46 | 75.09 | 76.58 | **76.94** |
+| `named` | `many` | new (10–100) | 54.17 | 59.97 | 59.83 | **62.42** | 54.56 | 59.45 | 59.20 |
+| `named` | `many` | sec / prom | 68.6 / 8.8 | 16.8 / 0.0 | 85.4 / 8.8 | 36.5 / 3.0 | 29.7 / 4.0 | 34.0 / 4.0 | 35.0 / 4.0 |
+| `self` | `turned` | whole / back / new | 55.21 / 48.61 / 31.02 | 53.45 / 38.99 / 34.10 | 55.84 / 48.56 / 33.91 | **56.58 / 56.63 / 35.38** | 43.51 / 43.90 / 25.97 | 53.95 / 53.91 / 33.02 | 53.82 / 53.79 / 33.14 |
+| `self` | `many` | whole / back / new | 51.99 / 41.58 / 31.35 | 51.05 / 31.17 / 32.12 | 53.31 / 41.46 / 32.64 | **55.91 / 56.55 / 36.82** | 42.45 / 43.96 / 27.35 | 53.95 / 54.44 / 33.64 | 54.02 / 54.57 / 33.74 |
+| `blind` | `turned` | whole / back / new | 47.32 / 42.17 / 27.23 | 45.41 / 32.06 / 27.74 | 47.95 / 42.00 / 28.09 | **48.34 / 47.63 / 28.49** | 35.71 / 36.00 / 21.31 | 46.10 / 45.44 / 25.96 | 45.92 / 44.71 / 25.85 |
+| `blind` | `many` | whole / back / new | 44.26 / 36.89 / 27.95 | 43.46 / 27.38 / 27.34 | 45.73 / 36.79 / 28.41 | **47.15 / 47.16 / 30.39** | 34.16 / 34.00 / 22.93 | 46.17 / 46.20 / 28.09 | 46.02 / 45.84 / 28.16 |
+
+Key noninferiority (`lb95` vs `bank_v21`) and parameter/audit accounting:
+- **`shared_lora_f` (`4,618` params/ctx = `13.51%`; peak total params `56,002` turned / `65,238` many vs `136,744` / `205,116` for `bank_v21`):**
+  - `named turned`: `whole -0.54 (lb95=-0.77 NI_PASS)`, `back -0.38 (lb95=-0.53 NI_PASS)`, `new -4.15 (lb95=-6.56 NI_FAIL)`.
+  - `named many`: `whole -0.47 (lb95=-0.76 NI_PASS)`, `back -0.09 (lb95=-0.35 NI_PASS)`, `new -2.97 (lb95=-4.47 NI_FAIL)`.
+  - `self` & `blind`: `NI_FAIL` across `whole`/`back`/`new` (`whole -0.98` to `-2.64`), though `shared_lora_f` still clearly beat `long` and `recent_best` on `self many` (`+1.96 / +2.90 whole`, `+12.86 / +23.26 back`) and `blind many` (`+1.91 / +2.71 whole`, `+9.31 / +18.82 back`).
+- **`shared_compact_f` (`818` params/ctx = `2.39%`):** Recovered returning worlds on `named` (`75.63 / 75.27`, `+5.22 / +12.88 CLEAR` over `long`) **but collapsed `-12.6` to `-13.5` pp on `self` and `blind`** where fixed random/unlabeled trunk features require input-level LoRA adaptation.
+- **`shared_lora_r` (`max_audit_dnll <= 0.0022` nats across all 6 cells):** Kept sleeping-context drift near zero, **but did NOT improve over `shared_lora_f`** (`-0.16` `named turned`, `-0.23 WORSE` `named many`, `-0.12` / `+0.07` `self`, `-0.18` / `-0.15 WORSE` `blind`).
+
+### 3. INSECTS Look (`incremental_reoccurring_balanced`, fresh net seeds `1500–1507`)
+
+| Metric | `long` | `plain` | `recent` (1k) | `bank_v21` | `shared_compact_f` (14.5%) | `shared_compact_r` (14.5%) | `shared_lora_f` (50.2%) |
+|---|---|---|---|---|---|---|---|
+| whole | 80.36 | 78.22 | 80.83 | **81.25** | 80.40 | 80.37 | 80.93 |
+| new | 77.10 | 76.01 | 78.42 | **78.48** | 77.52 | 77.55 | 78.32 |
+| known | 81.86 | 79.24 | 81.93 | **82.53** | 81.73 | 81.67 | 82.13 |
+| sec / life | 762.5 | 36.6 | 37.0 | 113.8 (6.7×) | **128.2 (5.9×)** | 132.2 (5.8×) | 133.1 (5.7×) |
+| max_audit_dnll | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0014 | 0.0000 |
+
+- **`shared_compact_f` (`14.50%` params/ctx):** **`5.9x` faster** than `long`, `NI_PASS` vs `bank_v21` on all-moments `whole` (`-0.85, lb95=-0.91`) and `known` (`-0.80, lb95=-0.88`), and `CLEAR` over `plain` (`+2.18`), **but tied `long` (`+0.05 open`) and trailed `recent` on `new` (`-0.90 WORSE`)**.
+- **`shared_lora_f` (`50.23%` on 33-dim INSECTS):** **`5.7x` faster**, `NI_PASS` vs `bank_v21` (`whole -0.32 lb95=-0.41`, `known -0.40 lb95=-0.52`), `CLEAR` over `plain` (`+2.71`) and `long` (`+0.57` `whole`, `+1.22` `new`), and not worse than `recent` (`+0.10 open`).
+
+### 4. Exact Lines & Blind Second Count
+- **Blind second count (`shared_bank_v26_second.py`):** Matched `v26_cifar_out.txt` within `0.01` rounding across all 6 CIFAR cells and `0.00` across all INSECTS metrics.
+- **Line 1 (`named` `<15%` noninferiority vs `bank_v21` on `whole`, `back`, AND `new`):** **False.** `shared_lora_f` (`13.51%`) passed `whole` and `back` in both worlds (`lb95 >= -0.77 > -1.0`), **but missed `new`** (`-4.15 lb95=-6.56` turned, `-2.97 lb95=-4.47` many).
+- **Line 2 (`named` `<15%` beats `long`, `recent_best`, `together`):** **False** (inherited Line 1's `new` gap vs `together -4.01 WORSE` on `turned`).
+- **Line 3 (`shared_lora_r` clearly beats `shared_lora_f` on `self`/`blind`):** **False** (zero gain over frozen trunk, though `max_audit_dnll <= 0.0022` proved no catastrophic drift).
+- **Line 4 (`<15%` INSECTS `shared_compact_*`):** **False** (`shared_compact_f` passed `5.9x` speed and `NI_PASS` vs `bank_v21` on all moments, but tied `long +0.05 open` instead of `CLEAR`).
+
+### 5. Guess Scorecard
+- Practice gate (`85%`): **True** -> hit.
+- Strict Lines 1–4 (`45–75%` guessed): all 4 returned **False** -> our guesses underestimated how much a frozen `Phase-0` trunk constrains brand-new `new` worlds (`-3` to `-4` pp vs `bank_v21`) and `self`/`blind` features (`-2` pp), and overestimated how much slow equal-weighted rehearsal (`lr=1e-4, every=64`) could move an already-converged trunk.
+
+### 6. Plain-Words Summary
+We can replace `K = 7` full cloned brains with **one shared brain + `13.5%` LoRA+FiLM+Head context codes** (`shared_lora_f`) and keep **virtually all returning-world memory (`76.89%` / `76.76%` vs `77.26%` / `76.85%`, `NI_PASS`) and whole-run accuracy (`76.00%` / `75.53%`, `NI_PASS`)** on `named` CIFAR features while shrinking per-context parameters by **86.5%**. Three honest limits remain: (1) brand-new `new` worlds lag full-net cloning by `3–4` points, (2) ultra-tiny `2.4%` FiLM+rank-4 (`shared_compact_f`) works on `named` returning worlds and INSECTS (`80.40%`, `5.9x` faster) but fails when base features are random/unlabeled (`self`/`blind`), and (3) slow trunk rehearsal did not help `self`/`blind`.

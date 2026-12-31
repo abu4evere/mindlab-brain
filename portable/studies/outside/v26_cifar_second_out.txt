@@ -1,0 +1,141 @@
+
+=== SECOND COUNT v26: named | turned ===
+  long              : whole 75.86  back 70.41  b30 55.78  new 57.23  nll 0.7104  ctx% 100.00  dnll 0.0000  ts  0.0  prom  6.9  sec  29.8
+  recent_best       : whole 74.72  back 66.91  b30 53.50  new 63.98  nll 0.7547  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  10.6
+  together          : whole 75.93  back 70.49  b30 56.76  new 64.10  nll 0.7102  ctx% 100.00  dnll 0.0000  ts  0.0  prom  6.9  sec  40.4
+  bank_v21          : whole 76.54  back 77.26  b30 76.99  new 64.24  nll 0.6814  ctx% 100.00  dnll 0.0000  ts  0.0  prom  1.0  sec  18.8
+  shared_compact_f  : whole 74.71  back 75.63  b30 75.63  new 56.97  nll 0.7354  ctx%  2.39  dnll 0.0000  ts  0.0  prom  2.0  sec  14.2
+  shared_lora_f     : whole 76.00  back 76.89  b30 76.60  new 60.09  nll 0.7079  ctx% 13.51  dnll 0.0000  ts  0.0  prom  2.0  sec  17.3
+  shared_lora_r     : whole 75.83  back 76.90  b30 76.86  new 60.63  nll 0.7076  ctx% 13.51  dnll 0.0012  ts 90.8  prom  2.0  sec  17.2
+    shared_compact_f  - bank_v21: whole -1.83 lb95=-2.19 NI_FAIL | back -1.63 lb95=-1.99 NI_FAIL | new -7.27 lb95=-9.85 NI_FAIL
+    shared_compact_f  - long        : whole -1.15[-1.68,-0.58]WORSE | back +5.22[+4.42,+6.16]CLEAR | new -0.26[-4.39,+3.72]open
+    shared_compact_f  - recent_best : whole -0.01[-0.45,+0.44]open | back +8.72[+7.37,+10.11]CLEAR | new -7.01[-12.49,-2.06]WORSE
+    shared_compact_f  - together    : whole -1.22[-1.70,-0.69]WORSE | back +5.14[+4.27,+6.06]CLEAR | new -7.14[-12.67,-2.60]WORSE
+    shared_lora_f     - bank_v21: whole -0.54 lb95=-0.77 NI_PASS | back -0.38 lb95=-0.53 NI_PASS | new -4.15 lb95=-6.56 NI_FAIL
+    shared_lora_f     - long        : whole +0.14[-0.12,+0.47]open | back +6.47[+5.79,+7.27]CLEAR | new +2.86[-1.20,+6.16]open
+    shared_lora_f     - recent_best : whole +1.28[+0.87,+1.67]CLEAR | back +9.97[+8.80,+11.27]CLEAR | new -3.88[-9.08,+0.35]open
+    shared_lora_f     - together    : whole +0.07[-0.17,+0.33]open | back +6.40[+5.73,+6.96]CLEAR | new -4.01[-9.02,-0.03]WORSE
+    shared_lora_r     - bank_v21: whole -0.70 lb95=-0.96 NI_PASS | back -0.36 lb95=-0.64 NI_PASS | new -3.61 lb95=-6.03 NI_FAIL
+    shared_lora_r     - long        : whole -0.02[-0.42,+0.41]open | back +6.49[+5.79,+7.29]CLEAR | new +3.40[-0.56,+6.90]open
+    shared_lora_r     - recent_best : whole +1.12[+0.69,+1.53]CLEAR | back +9.99[+8.72,+11.29]CLEAR | new -3.34[-8.28,+0.55]open
+    shared_lora_r     - together    : whole -0.09[-0.43,+0.27]open | back +6.42[+5.73,+6.98]CLEAR | new -3.47[-8.07,+0.15]open
+    shared_lora_r - shared_lora_f (whole): -0.16[-0.34,+0.01]open
+
+=== SECOND COUNT v26: named | many ===
+  long              : whole 74.84  back 62.38  b30 40.51  new 54.17  nll 0.7382  ctx% 100.00  dnll 0.0000  ts  0.0  prom  8.8  sec  68.6
+  recent_best       : whole 73.82  back 57.62  b30 38.24  new 59.97  nll 0.7734  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  16.8
+  together          : whole 75.00  back 62.31  b30 40.62  new 59.83  nll 0.7333  ctx% 100.00  dnll 0.0000  ts  0.0  prom  8.8  sec  85.4
+  bank_v21          : whole 76.00  back 76.85  b30 76.46  new 62.42  nll 0.6870  ctx% 100.00  dnll 0.0000  ts  0.0  prom  3.0  sec  36.5
+  shared_compact_f  : whole 73.74  back 75.27  b30 75.09  new 54.56  nll 0.7511  ctx%  2.39  dnll 0.0000  ts  0.0  prom  4.0  sec  29.7
+  shared_lora_f     : whole 75.53  back 76.76  b30 76.58  new 59.45  nll 0.7085  ctx% 13.51  dnll 0.0000  ts  0.0  prom  4.0  sec  34.0
+  shared_lora_r     : whole 75.30  back 76.81  b30 76.94  new 59.20  nll 0.7087  ctx% 13.51  dnll 0.0022  ts 153.1  prom  4.0  sec  35.0
+    shared_compact_f  - bank_v21: whole -2.26 lb95=-2.70 NI_FAIL | back -1.58 lb95=-2.16 NI_FAIL | new -7.86 lb95=-8.96 NI_FAIL
+    shared_compact_f  - long        : whole -1.10[-1.59,-0.58]WORSE | back +12.88[+11.24,+14.49]CLEAR | new +0.39[-1.40,+1.89]open
+    shared_compact_f  - recent_best : whole -0.07[-0.63,+0.47]open | back +17.65[+16.01,+19.11]CLEAR | new -5.41[-8.44,-2.67]WORSE
+    shared_compact_f  - together    : whole -1.26[-1.83,-0.74]WORSE | back +12.95[+11.25,+14.59]CLEAR | new -5.27[-8.28,-2.41]WORSE
+    shared_lora_f     - bank_v21: whole -0.47 lb95=-0.76 NI_PASS | back -0.09 lb95=-0.35 NI_PASS | new -2.97 lb95=-4.47 NI_FAIL
+    shared_lora_f     - long        : whole +0.69[+0.15,+1.18]CLEAR | back +14.38[+12.31,+16.19]CLEAR | new +5.28[+3.19,+7.53]CLEAR
+    shared_lora_f     - recent_best : whole +1.72[+1.31,+2.08]CLEAR | back +19.14[+17.09,+21.09]CLEAR | new -0.52[-3.70,+3.10]open
+    shared_lora_f     - together    : whole +0.53[+0.08,+0.93]CLEAR | back +14.45[+12.39,+16.31]CLEAR | new -0.38[-3.65,+3.23]open
+    shared_lora_r     - bank_v21: whole -0.70 lb95=-0.93 NI_PASS | back -0.04 lb95=-0.25 NI_PASS | new -3.23 lb95=-4.53 NI_FAIL
+    shared_lora_r     - long        : whole +0.46[+0.02,+0.85]CLEAR | back +14.43[+12.30,+16.23]CLEAR | new +5.02[+2.68,+7.67]CLEAR
+    shared_lora_r     - recent_best : whole +1.49[+1.23,+1.76]CLEAR | back +19.20[+17.22,+21.08]CLEAR | new -0.77[-3.98,+2.91]open
+    shared_lora_r     - together    : whole +0.30[-0.04,+0.59]open | back +14.50[+12.50,+16.28]CLEAR | new -0.63[-3.85,+3.07]open
+    shared_lora_r - shared_lora_f (whole): -0.23[-0.49,-0.02]WORSE
+Line 1 (<15% Noninferiority vs bank_v21 on named): False ([])
+Line 2 (<15% Beats long/recent_best/together on named): False ([])
+Rehearsed vs Frozen (named): turned=-0.16[-0.35,+0.00], many=-0.23[-0.49,-0.01], max_audit_dnll=0.0022
+
+=== SECOND COUNT v26: self | turned ===
+  long              : whole 55.21  back 48.61  b30 40.00  new 31.02  nll 1.2362  ctx% 100.00  dnll 0.0000  ts  0.0  prom  8.8  sec  30.9
+  recent_best       : whole 53.45  back 38.99  b30 33.82  new 34.10  nll 1.3130  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  11.8
+  together          : whole 55.84  back 48.56  b30 40.00  new 33.91  nll 1.2239  ctx% 100.00  dnll 0.0000  ts  0.0  prom  8.8  sec  42.7
+  bank_v21          : whole 56.58  back 56.63  b30 56.45  new 35.38  nll 1.2264  ctx% 100.00  dnll 0.0000  ts  0.0  prom  1.8  sec  19.1
+  shared_compact_f  : whole 43.51  back 43.90  b30 43.66  new 25.97  nll 1.5475  ctx%  2.39  dnll 0.0000  ts  0.0  prom  2.0  sec  14.2
+  shared_lora_f     : whole 53.95  back 53.91  b30 53.66  new 33.02  nll 1.2910  ctx% 13.51  dnll 0.0000  ts  0.0  prom  2.0  sec  16.2
+  shared_lora_r     : whole 53.82  back 53.79  b30 53.59  new 33.14  nll 1.2934  ctx% 13.51  dnll 0.0006  ts 90.5  prom  2.0  sec  16.3
+    shared_compact_f  - bank_v21: whole -13.08 lb95=-14.96 NI_FAIL | back -12.73 lb95=-15.13 NI_FAIL | new -9.41 lb95=-12.33 NI_FAIL
+    shared_compact_f  - long        : whole -11.70[-14.98,-8.90]WORSE | back -4.71[-8.40,-1.97]WORSE | new -5.05[-7.18,-2.67]WORSE
+    shared_compact_f  - recent_best : whole -9.95[-12.83,-7.54]WORSE | back +4.92[+1.41,+8.24]CLEAR | new -8.12[-10.30,-5.89]WORSE
+    shared_compact_f  - together    : whole -12.33[-15.40,-9.69]WORSE | back -4.65[-8.56,-1.93]WORSE | new -7.94[-9.99,-5.74]WORSE
+    shared_lora_f     - bank_v21: whole -2.64 lb95=-3.42 NI_FAIL | back -2.73 lb95=-4.03 NI_FAIL | new -2.37 lb95=-4.77 NI_FAIL
+    shared_lora_f     - long        : whole -1.26[-2.79,+0.54]open | back +5.30[+3.46,+7.05]CLEAR | new +1.99[+0.07,+3.96]CLEAR
+    shared_lora_f     - recent_best : whole +0.49[-0.57,+1.56]open | back +14.92[+13.44,+16.93]CLEAR | new -1.08[-2.53,+0.60]open
+    shared_lora_f     - together    : whole -1.89[-3.29,-0.34]WORSE | back +5.35[+3.49,+7.13]CLEAR | new -0.89[-2.28,+0.64]open
+    shared_lora_r     - bank_v21: whole -2.76 lb95=-3.51 NI_FAIL | back -2.84 lb95=-4.13 NI_FAIL | new -2.24 lb95=-4.64 NI_FAIL
+    shared_lora_r     - long        : whole -1.38[-2.73,+0.49]open | back +5.18[+3.58,+6.69]CLEAR | new +2.12[+0.81,+3.67]CLEAR
+    shared_lora_r     - recent_best : whole +0.37[-0.67,+1.44]open | back +14.81[+13.30,+16.63]CLEAR | new -0.95[-2.32,+0.50]open
+    shared_lora_r     - together    : whole -2.01[-3.29,-0.39]WORSE | back +5.24[+3.67,+6.73]CLEAR | new -0.76[-1.96,+0.49]open
+    shared_lora_r - shared_lora_f (whole): -0.12[-0.56,+0.24]open
+
+=== SECOND COUNT v26: self | many ===
+  long              : whole 51.99  back 41.58  b30 31.71  new 31.35  nll 1.2999  ctx% 100.00  dnll 0.0000  ts  0.0  prom 13.4  sec  71.2
+  recent_best       : whole 51.05  back 31.17  b30 26.52  new 32.12  nll 1.3545  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  19.1
+  together          : whole 53.31  back 41.46  b30 31.52  new 32.64  nll 1.2617  ctx% 100.00  dnll 0.0000  ts  0.0  prom 13.4  sec  90.4
+  bank_v21          : whole 55.91  back 56.55  b30 56.06  new 36.82  nll 1.2161  ctx% 100.00  dnll 0.0000  ts  0.0  prom  3.9  sec  38.1
+  shared_compact_f  : whole 42.45  back 43.96  b30 43.92  new 27.35  nll 1.5526  ctx%  2.39  dnll 0.0000  ts  0.0  prom  4.0  sec  28.9
+  shared_lora_f     : whole 53.95  back 54.44  b30 54.21  new 33.64  nll 1.2644  ctx% 13.51  dnll 0.0000  ts  0.0  prom  4.0  sec  32.9
+  shared_lora_r     : whole 54.02  back 54.57  b30 54.61  new 33.74  nll 1.2611  ctx% 13.51  dnll 0.0008  ts 152.8  prom  4.0  sec  33.8
+    shared_compact_f  - bank_v21: whole -13.45 lb95=-14.56 NI_FAIL | back -12.59 lb95=-14.23 NI_FAIL | new -9.47 lb95=-11.05 NI_FAIL
+    shared_compact_f  - long        : whole -9.54[-11.38,-8.21]WORSE | back +2.38[-1.03,+5.78]open | new -4.00[-5.59,-2.22]WORSE
+    shared_compact_f  - recent_best : whole -8.60[-10.02,-7.33]WORSE | back +12.79[+9.75,+15.82]CLEAR | new -4.77[-6.78,-2.93]WORSE
+    shared_compact_f  - together    : whole -10.86[-12.65,-9.56]WORSE | back +2.51[-0.94,+5.89]open | new -5.28[-6.92,-3.74]WORSE
+    shared_lora_f     - bank_v21: whole -1.95 lb95=-2.71 NI_FAIL | back -2.12 lb95=-3.49 NI_FAIL | new -3.19 lb95=-5.02 NI_FAIL
+    shared_lora_f     - long        : whole +1.96[+0.79,+2.90]CLEAR | back +12.86[+11.21,+15.04]CLEAR | new +2.29[+0.15,+4.43]CLEAR
+    shared_lora_f     - recent_best : whole +2.90[+2.33,+3.55]CLEAR | back +23.26[+20.83,+25.59]CLEAR | new +1.52[-0.94,+3.72]open
+    shared_lora_f     - together    : whole +0.64[-0.29,+1.35]open | back +12.98[+11.30,+15.25]CLEAR | new +1.00[-1.09,+2.87]open
+    shared_lora_r     - bank_v21: whole -1.88 lb95=-2.67 NI_FAIL | back -1.98 lb95=-3.18 NI_FAIL | new -3.08 lb95=-4.67 NI_FAIL
+    shared_lora_r     - long        : whole +2.03[+0.68,+3.21]CLEAR | back +12.99[+11.41,+15.57]CLEAR | new +2.39[+1.02,+4.15]CLEAR
+    shared_lora_r     - recent_best : whole +2.97[+2.37,+3.61]CLEAR | back +23.40[+20.84,+25.70]CLEAR | new +1.62[-0.13,+3.40]open
+    shared_lora_r     - together    : whole +0.71[-0.29,+1.55]open | back +13.12[+11.37,+15.78]CLEAR | new +1.11[-0.27,+2.55]open
+    shared_lora_r - shared_lora_f (whole): +0.07[-0.16,+0.29]open
+Line 1 (<15% Noninferiority vs bank_v21 on self): False ([])
+Line 2 (<15% Beats long/recent_best/together on self): False ([])
+Rehearsed vs Frozen (self): turned=-0.12[-0.56,+0.25], many=+0.07[-0.16,+0.28], max_audit_dnll=0.0008
+
+=== SECOND COUNT v26: blind | turned ===
+  long              : whole 47.32  back 42.17  b30 35.96  new 27.23  nll 1.4708  ctx% 100.00  dnll 0.0000  ts  0.0  prom 14.0  sec  32.6
+  recent_best       : whole 45.41  back 32.06  b30 28.74  new 27.74  nll 1.5342  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  13.3
+  together          : whole 47.95  back 42.00  b30 35.88  new 28.09  nll 1.4448  ctx% 100.00  dnll 0.0000  ts  0.0  prom 14.0  sec  45.9
+  bank_v21          : whole 48.34  back 47.63  b30 47.20  new 28.49  nll 1.4442  ctx% 100.00  dnll 0.0000  ts  0.0  prom  1.4  sec  18.2
+  shared_compact_f  : whole 35.71  back 36.00  b30 35.89  new 21.31  nll 1.7591  ctx%  2.39  dnll 0.0000  ts  0.0  prom  2.0  sec  13.6
+  shared_lora_f     : whole 46.10  back 45.44  b30 44.92  new 25.96  nll 1.4951  ctx% 13.51  dnll 0.0000  ts  0.0  prom  2.0  sec  15.5
+  shared_lora_r     : whole 45.92  back 44.71  b30 44.32  new 25.85  nll 1.4998  ctx% 13.51  dnll 0.0007  ts 89.6  prom  2.0  sec  15.4
+    shared_compact_f  - bank_v21: whole -12.62 lb95=-13.34 NI_FAIL | back -11.63 lb95=-12.54 NI_FAIL | new -7.18 lb95=-8.90 NI_FAIL
+    shared_compact_f  - long        : whole -11.61[-13.50,-9.64]WORSE | back -6.17[-7.85,-4.82]WORSE | new -5.92[-8.43,-3.73]WORSE
+    shared_compact_f  - recent_best : whole -9.70[-11.06,-8.31]WORSE | back +3.93[+2.93,+5.53]CLEAR | new -6.42[-8.80,-4.33]WORSE
+    shared_compact_f  - together    : whole -12.24[-14.01,-10.39]WORSE | back -6.01[-7.63,-4.54]WORSE | new -6.77[-9.21,-5.04]WORSE
+    shared_lora_f     - bank_v21: whole -2.24 lb95=-2.81 NI_FAIL | back -2.19 lb95=-3.07 NI_FAIL | new -2.54 lb95=-3.78 NI_FAIL
+    shared_lora_f     - long        : whole -1.22[-2.17,-0.24]WORSE | back +3.27[+2.12,+4.22]CLEAR | new -1.27[-2.30,-0.13]WORSE
+    shared_lora_f     - recent_best : whole +0.69[+0.30,+0.97]CLEAR | back +13.37[+11.60,+15.31]CLEAR | new -1.78[-3.22,-0.33]WORSE
+    shared_lora_f     - together    : whole -1.85[-2.47,-1.23]WORSE | back +3.44[+2.29,+4.46]CLEAR | new -2.13[-3.20,-0.93]WORSE
+    shared_lora_r     - bank_v21: whole -2.41 lb95=-2.92 NI_FAIL | back -2.91 lb95=-3.72 NI_FAIL | new -2.64 lb95=-4.00 NI_FAIL
+    shared_lora_r     - long        : whole -1.40[-2.38,-0.41]WORSE | back +2.54[+1.82,+3.15]CLEAR | new -1.38[-2.68,-0.18]WORSE
+    shared_lora_r     - recent_best : whole +0.51[+0.15,+0.83]CLEAR | back +12.65[+11.28,+14.12]CLEAR | new -1.88[-3.29,-0.37]WORSE
+    shared_lora_r     - together    : whole -2.03[-2.71,-1.32]WORSE | back +2.71[+1.94,+3.35]CLEAR | new -2.23[-3.50,-0.93]WORSE
+    shared_lora_r - shared_lora_f (whole): -0.18[-0.49,+0.30]open
+
+=== SECOND COUNT v26: blind | many ===
+  long              : whole 44.26  back 36.89  b30 29.26  new 27.95  nll 1.5270  ctx% 100.00  dnll 0.0000  ts  0.0  prom 16.6  sec  71.1
+  recent_best       : whole 43.46  back 27.38  b30 24.26  new 27.34  nll 1.5616  ctx% 100.00  dnll 0.0000  ts  0.0  prom  0.0  sec  20.1
+  together          : whole 45.73  back 36.79  b30 29.13  new 28.41  nll 1.4750  ctx% 100.00  dnll 0.0000  ts  0.0  prom 16.6  sec  91.2
+  bank_v21          : whole 47.15  back 47.16  b30 46.71  new 30.39  nll 1.4487  ctx% 100.00  dnll 0.0000  ts  0.0  prom  3.9  sec  37.3
+  shared_compact_f  : whole 34.16  back 34.00  b30 33.55  new 22.93  nll 1.7767  ctx%  2.39  dnll 0.0000  ts  0.0  prom  3.1  sec  25.3
+  shared_lora_f     : whole 46.17  back 46.20  b30 45.82  new 28.09  nll 1.4773  ctx% 13.51  dnll 0.0000  ts  0.0  prom  4.0  sec  32.4
+  shared_lora_r     : whole 46.02  back 45.84  b30 45.50  new 28.16  nll 1.4783  ctx% 13.51  dnll 0.0007  ts 151.8  prom  4.0  sec  32.8
+    shared_compact_f  - bank_v21: whole -12.99 lb95=-13.91 NI_FAIL | back -13.16 lb95=-14.75 NI_FAIL | new -7.46 lb95=-8.60 NI_FAIL
+    shared_compact_f  - long        : whole -10.10[-12.18,-7.57]WORSE | back -2.89[-5.87,+0.42]open | new -5.02[-6.34,-4.11]WORSE
+    shared_compact_f  - recent_best : whole -9.30[-11.13,-7.48]WORSE | back +6.62[+3.02,+10.33]CLEAR | new -4.41[-6.28,-2.36]WORSE
+    shared_compact_f  - together    : whole -11.58[-13.42,-9.43]WORSE | back -2.79[-5.72,+0.52]open | new -5.48[-6.96,-4.39]WORSE
+    shared_lora_f     - bank_v21: whole -0.98 lb95=-1.35 NI_FAIL | back -0.96 lb95=-1.82 NI_FAIL | new -2.30 lb95=-3.00 NI_FAIL
+    shared_lora_f     - long        : whole +1.91[+0.76,+3.39]CLEAR | back +9.31[+7.67,+10.95]CLEAR | new +0.14[-0.65,+1.05]open
+    shared_lora_f     - recent_best : whole +2.71[+1.79,+3.79]CLEAR | back +18.82[+15.81,+21.53]CLEAR | new +0.75[-0.62,+2.62]open
+    shared_lora_f     - together    : whole +0.43[-0.42,+1.47]open | back +9.40[+7.81,+11.06]CLEAR | new -0.32[-1.18,+0.70]open
+    shared_lora_r     - bank_v21: whole -1.13 lb95=-1.54 NI_FAIL | back -1.32 lb95=-2.25 NI_FAIL | new -2.23 lb95=-2.86 NI_FAIL
+    shared_lora_r     - long        : whole +1.76[+0.61,+3.30]CLEAR | back +8.95[+7.07,+10.97]CLEAR | new +0.22[-0.78,+1.32]open
+    shared_lora_r     - recent_best : whole +2.56[+1.51,+3.72]CLEAR | back +18.46[+15.30,+21.50]CLEAR | new +0.82[-0.66,+3.09]open
+    shared_lora_r     - together    : whole +0.28[-0.64,+1.38]open | back +9.04[+7.14,+11.06]CLEAR | new -0.25[-1.34,+1.03]open
+    shared_lora_r - shared_lora_f (whole): -0.15[-0.32,-0.00]WORSE
+Line 1 (<15% Noninferiority vs bank_v21 on blind): False ([])
+Line 2 (<15% Beats long/recent_best/together on blind): False ([])
+Rehearsed vs Frozen (blind): turned=-0.18[-0.49,+0.28], many=-0.15[-0.32,+0.00], max_audit_dnll=0.0007

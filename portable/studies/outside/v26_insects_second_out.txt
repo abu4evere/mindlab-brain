@@ -1,0 +1,37 @@
+
+Mean sec: {'long': 762.5, 'plain': 36.6, 'recent': 37.0, 'bank_v21': 113.8, 'shared_compact_f': 128.2, 'shared_compact_r': 132.2, 'shared_lora_f': 133.1} | ctx_pct%: {'long': 100.0, 'plain': 100.0, 'recent': 100.0, 'bank_v21': 100.0, 'shared_compact_f': 14.5, 'shared_compact_r': 14.5, 'shared_lora_f': 50.23} | max_audit_dnll: {'long': 0.0, 'plain': 0.0, 'recent': 0.0, 'bank_v21': 0.0, 'shared_compact_f': 0.0, 'shared_compact_r': 0.0014, 'shared_lora_f': 0.0}
+
+=== SECOND COUNT v26 INSECTS (all) ===
+  whole : long=80.36  plain=78.22  recent=80.83  bank_v21=81.25  shared_compact_f=80.40  shared_compact_r=80.37  shared_lora_f=80.93
+  new   : long=77.10  plain=76.01  recent=78.42  bank_v21=78.48  shared_compact_f=77.52  shared_compact_r=77.55  shared_lora_f=78.32
+  known : long=81.86  plain=79.24  recent=81.93  bank_v21=82.53  shared_compact_f=81.73  shared_compact_r=81.67  shared_lora_f=82.13
+    shared_compact_f  - bank_v21: whole -0.85 lb95=-0.91 NI_PASS | known -0.80 lb95=-0.88 NI_PASS
+    shared_compact_f  - plain  : whole +2.18 nets[+2.07,+2.29] str[+1.18,+3.25] CLEAR | new +1.51 nets[+1.39,+1.64] str[+0.21,+2.95] CLEAR | known +2.49 nets[+2.34,+2.64] str[+1.25,+3.92] CLEAR
+    shared_compact_f  - long   : whole +0.05 nets[-0.05,+0.13] str[-0.46,+0.61] open | new +0.42 nets[+0.29,+0.59] str[-0.69,+1.59] open | known -0.13 nets[-0.27,+0.00] str[-0.64,+0.40] open
+    shared_compact_f  - recent : whole -0.42 nets[-0.51,-0.35] str[-0.96,+0.25] open | new -0.90 nets[-1.02,-0.79] str[-1.54,-0.18] WORSE | known -0.20 nets[-0.33,-0.10] str[-0.90,+0.90] open
+    shared_compact_r  - bank_v21: whole -0.88 lb95=-0.98 NI_PASS | known -0.86 lb95=-0.98 NI_PASS
+    shared_compact_r  - plain  : whole +2.15 nets[+2.02,+2.27] str[+1.16,+3.20] CLEAR | new +1.54 nets[+1.36,+1.68] str[+0.25,+2.90] CLEAR | known +2.43 nets[+2.26,+2.62] str[+1.18,+3.83] CLEAR
+    shared_compact_r  - long   : whole +0.01 nets[-0.11,+0.12] str[-0.54,+0.58] open | new +0.45 nets[+0.30,+0.61] str[-0.65,+1.59] open | known -0.19 nets[-0.38,-0.00] str[-0.74,+0.40] open
+    shared_compact_r  - recent : whole -0.46 nets[-0.60,-0.31] str[-1.01,+0.23] open | new -0.88 nets[-1.03,-0.72] str[-1.50,-0.15] WORSE | known -0.26 nets[-0.44,-0.08] str[-0.97,+0.89] open
+    shared_lora_f     - bank_v21: whole -0.32 lb95=-0.41 NI_PASS | known -0.40 lb95=-0.52 NI_PASS
+    shared_lora_f     - plain  : whole +2.71 nets[+2.65,+2.79] str[+1.80,+3.74] CLEAR | new +2.31 nets[+2.19,+2.43] str[+1.07,+3.58] CLEAR | known +2.89 nets[+2.77,+3.02] str[+1.70,+4.35] CLEAR
+    shared_lora_f     - long   : whole +0.57 nets[+0.47,+0.68] str[+0.09,+1.10] CLEAR | new +1.22 nets[+1.08,+1.34] str[+0.27,+2.13] CLEAR | known +0.27 nets[+0.13,+0.44] str[-0.20,+0.79] open
+    shared_lora_f     - recent : whole +0.10 nets[-0.01,+0.21] str[-0.41,+0.76] open | new -0.11 nets[-0.19,-0.01] str[-0.48,+0.29] open | known +0.20 nets[+0.05,+0.38] str[-0.53,+1.44] open
+
+=== SECOND COUNT v26 INSECTS (no_long_rows) ===
+  whole : long=77.87  plain=75.52  recent=78.30  bank_v21=78.70  shared_compact_f=77.74  shared_compact_r=77.70  shared_lora_f=78.34
+  new   : long=73.15  plain=71.89  recent=74.50  bank_v21=74.54  shared_compact_f=73.39  shared_compact_r=73.41  shared_lora_f=74.36
+  known : long=79.91  plain=77.09  recent=79.95  bank_v21=80.51  shared_compact_f=79.62  shared_compact_r=79.56  shared_lora_f=80.07
+    shared_compact_f  - bank_v21: whole -0.97 lb95=-1.04 NI_FAIL | known -0.88 lb95=-0.98 NI_PASS
+    shared_compact_f  - plain  : whole +2.22 nets[+2.09,+2.35] str[+1.29,+3.60] CLEAR | new +1.50 nets[+1.36,+1.65] str[+0.05,+3.61] CLEAR | known +2.53 nets[+2.37,+2.69] str[+1.40,+4.16] CLEAR
+    shared_compact_f  - long   : whole -0.13 nets[-0.23,-0.03] str[-0.60,+0.50] open | new +0.23 nets[+0.08,+0.42] str[-0.92,+1.71] open | known -0.28 nets[-0.45,-0.14] str[-0.75,+0.26] open
+    shared_compact_f  - recent : whole -0.56 nets[-0.66,-0.48] str[-1.04,+0.39] open | new -1.11 nets[-1.25,-0.98] str[-1.73,-0.34] WORSE | known -0.32 nets[-0.46,-0.21] str[-0.95,+0.92] open
+    shared_compact_r  - bank_v21: whole -1.00 lb95=-1.12 NI_FAIL | known -0.95 lb95=-1.08 NI_FAIL
+    shared_compact_r  - plain  : whole +2.18 nets[+2.03,+2.32] str[+1.28,+3.54] CLEAR | new +1.52 nets[+1.32,+1.70] str[+0.13,+3.59] CLEAR | known +2.46 nets[+2.26,+2.68] str[+1.28,+4.11] CLEAR
+    shared_compact_r  - long   : whole -0.17 nets[-0.30,-0.04] str[-0.64,+0.51] open | new +0.26 nets[+0.08,+0.44] str[-0.93,+1.74] open | known -0.35 nets[-0.55,-0.14] str[-0.83,+0.29] open
+    shared_compact_r  - recent : whole -0.60 nets[-0.76,-0.44] str[-1.08,+0.40] open | new -1.09 nets[-1.26,-0.90] str[-1.68,-0.31] WORSE | known -0.39 nets[-0.59,-0.18] str[-1.04,+0.90] open
+    shared_lora_f     - bank_v21: whole -0.36 lb95=-0.45 NI_PASS | known -0.43 lb95=-0.56 NI_PASS
+    shared_lora_f     - plain  : whole +2.82 nets[+2.76,+2.91] str[+1.98,+4.10] CLEAR | new +2.47 nets[+2.32,+2.61] str[+1.19,+4.33] CLEAR | known +2.98 nets[+2.86,+3.12] str[+1.84,+4.52] CLEAR
+    shared_lora_f     - long   : whole +0.48 nets[+0.37,+0.60] str[+0.02,+1.06] CLEAR | new +1.20 nets[+1.02,+1.34] str[+0.16,+2.43] CLEAR | known +0.16 nets[+0.00,+0.35] str[-0.25,+0.69] open
+    shared_lora_f     - recent : whole +0.04 nets[-0.07,+0.17] str[-0.47,+1.07] open | new -0.15 nets[-0.24,-0.04] str[-0.55,+0.34] open | known +0.12 nets[-0.03,+0.32] str[-0.59,+1.57] open
+Line 4 (<15% INSECTS speed>=5x + beats plain/long + NI vs bank_v21): False ([])

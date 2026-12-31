@@ -1,0 +1,97 @@
+increm long               1500  whole 80.43  prom 25  trig 0  k 1  dnll 0.0000  589.0 s
+increm long               1501  whole 80.42  prom 17  trig 0  k 1  dnll 0.0000  604.7 s
+increm long               1502  whole 80.34  prom 27  trig 0  k 1  dnll 0.0000  601.9 s
+increm long               1503  whole 80.37  prom 19  trig 0  k 1  dnll 0.0000  601.9 s
+increm long               1504  whole 80.31  prom 21  trig 0  k 1  dnll 0.0000  924.4 s
+increm long               1505  whole 80.31  prom 27  trig 0  k 1  dnll 0.0000  926.0 s
+increm long               1506  whole 80.32  prom 25  trig 0  k 1  dnll 0.0000  924.2 s
+increm long               1507  whole 80.36  prom 24  trig 0  k 1  dnll 0.0000  927.5 s
+increm plain              1500  whole 78.26  prom 0  trig 0  k 1  dnll 0.0000  37.2 s
+increm plain              1501  whole 78.16  prom 0  trig 0  k 1  dnll 0.0000  34.9 s
+increm plain              1502  whole 78.25  prom 0  trig 0  k 1  dnll 0.0000  34.9 s
+increm plain              1503  whole 78.17  prom 0  trig 0  k 1  dnll 0.0000  38.3 s
+increm plain              1504  whole 78.20  prom 0  trig 0  k 1  dnll 0.0000  38.5 s
+increm plain              1505  whole 78.24  prom 0  trig 0  k 1  dnll 0.0000  35.0 s
+increm plain              1506  whole 78.23  prom 0  trig 0  k 1  dnll 0.0000  34.8 s
+increm plain              1507  whole 78.25  prom 0  trig 0  k 1  dnll 0.0000  38.9 s
+increm recent             1500  whole 80.81  prom 0  trig 0  k 1  dnll 0.0000  38.8 s
+increm recent             1501  whole 80.88  prom 0  trig 0  k 1  dnll 0.0000  34.8 s
+increm recent             1502  whole 80.93  prom 0  trig 0  k 1  dnll 0.0000  34.5 s
+increm recent             1503  whole 80.89  prom 0  trig 0  k 1  dnll 0.0000  39.5 s
+increm recent             1504  whole 80.79  prom 0  trig 0  k 1  dnll 0.0000  38.9 s
+increm recent             1505  whole 80.77  prom 0  trig 0  k 1  dnll 0.0000  34.8 s
+increm recent             1506  whole 80.83  prom 0  trig 0  k 1  dnll 0.0000  34.9 s
+increm recent             1507  whole 80.72  prom 0  trig 0  k 1  dnll 0.0000  39.5 s
+increm bank_v21           1500  whole 81.31  prom 12  trig 14  k 7  dnll 0.0000  110.2 s
+increm bank_v21           1501  whole 81.25  prom 11  trig 13  k 7  dnll 0.0000  116.8 s
+increm bank_v21           1502  whole 81.32  prom 12  trig 14  k 7  dnll 0.0000  108.7 s
+increm bank_v21           1503  whole 81.25  prom 11  trig 15  k 7  dnll 0.0000  118.4 s
+increm bank_v21           1504  whole 81.15  prom 13  trig 16  k 7  dnll 0.0000  110.6 s
+increm bank_v21           1505  whole 81.23  prom 12  trig 15  k 7  dnll 0.0000  110.5 s
+increm bank_v21           1506  whole 81.39  prom 12  trig 13  k 7  dnll 0.0000  117.5 s
+increm bank_v21           1507  whole 81.09  prom 11  trig 10  k 7  dnll 0.0000  118.0 s
+increm shared_compact_f   1500  whole 80.41  prom 16  trig 18  k 7  dnll 0.0000  124.4 s
+increm shared_compact_f   1501  whole 80.52  prom 16  trig 15  k 7  dnll 0.0000  125.2 s
+increm shared_compact_f   1502  whole 80.50  prom 13  trig 14  k 7  dnll 0.0000  132.9 s
+increm shared_compact_f   1503  whole 80.50  prom 14  trig 9  k 7  dnll 0.0000  131.8 s
+increm shared_compact_f   1504  whole 80.17  prom 17  trig 17  k 7  dnll 0.0000  122.5 s
+increm shared_compact_f   1505  whole 80.47  prom 14  trig 12  k 7  dnll 0.0000  132.2 s
+increm shared_compact_f   1506  whole 80.35  prom 13  trig 11  k 7  dnll 0.0000  124.9 s
+increm shared_compact_f   1507  whole 80.31  prom 16  trig 13  k 7  dnll 0.0000  131.6 s
+increm shared_compact_r   1500  whole 80.59  prom 15  trig 13  k 7  dnll 0.0011  128.2 s
+increm shared_compact_r   1501  whole 80.24  prom 15  trig 18  k 7  dnll 0.0014  134.6 s
+increm shared_compact_r   1502  whole 80.41  prom 12  trig 14  k 7  dnll 0.0010  126.8 s
+increm shared_compact_r   1503  whole 80.51  prom 14  trig 15  k 7  dnll 0.0013  137.6 s
+increm shared_compact_r   1504  whole 80.11  prom 15  trig 18  k 7  dnll 0.0014  127.1 s
+increm shared_compact_r   1505  whole 80.34  prom 17  trig 11  k 7  dnll 0.0006  131.9 s
+increm shared_compact_r   1506  whole 80.25  prom 18  trig 15  k 7  dnll 0.0009  133.5 s
+increm shared_compact_r   1507  whole 80.48  prom 12  trig 11  k 7  dnll 0.0012  137.5 s
+increm shared_lora_f      1500  whole 80.92  prom 14  trig 15  k 7  dnll 0.0000  140.6 s
+increm shared_lora_f      1501  whole 80.82  prom 16  trig 16  k 7  dnll 0.0000  139.0 s
+increm shared_lora_f      1502  whole 81.12  prom 13  trig 14  k 7  dnll 0.0000  147.5 s
+increm shared_lora_f      1503  whole 80.81  prom 15  trig 13  k 7  dnll 0.0000  143.7 s
+increm shared_lora_f      1504  whole 80.92  prom 13  trig 13  k 7  dnll 0.0000  135.0 s
+increm shared_lora_f      1505  whole 80.92  prom 12  trig 14  k 7  dnll 0.0000  131.3 s
+increm shared_lora_f      1506  whole 80.86  prom 13  trig 11  k 7  dnll 0.0000  126.7 s
+increm shared_lora_f      1507  whole 81.05  prom 12  trig 11  k 7  dnll 0.0000  100.9 s
+
+Mean sec/life: {'long': 762.5, 'plain': 36.6, 'recent': 37.0, 'bank_v21': 113.8, 'shared_compact_f': 128.2, 'shared_compact_r': 132.2, 'shared_lora_f': 133.1} | final_k: {'long': 1.0, 'plain': 1.0, 'recent': 1.0, 'bank_v21': 7.0, 'shared_compact_f': 7.0, 'shared_compact_r': 7.0, 'shared_lora_f': 7.0}
+ctx_pct%: {'long': 100.0, 'plain': 100.0, 'recent': 100.0, 'bank_v21': 100.0, 'shared_compact_f': 14.5, 'shared_compact_r': 14.5, 'shared_lora_f': 50.23} | max_audit_dnll: {'long': 0.0, 'plain': 0.0, 'recent': 0.0, 'bank_v21': 0.0, 'shared_compact_f': 0.0, 'shared_compact_r': 0.0014, 'shared_lora_f': 0.0}
+
+all moments:
+                           long            plain           recent         bank_v21 shared_compact_f shared_compact_r    shared_lora_f
+from_first                80.18            78.01            80.56            81.06            80.23            80.19            80.66
+whole                     80.36            78.22            80.83            81.25            80.40            80.37            80.93
+new                       77.10            76.01            78.42            78.48            77.52            77.55            78.32
+known                     81.86            79.24            81.93            82.53            81.73            81.67            82.13
+  shared_compact_f  - bank_v21 (95% 1s): whole -0.85 lb95=-0.91 NI_PASS | known -0.80 lb95=-0.88 NI_PASS
+  shared_compact_f  - plain  : whole +2.18 nets[+2.06,+2.29] str[+1.21,+3.23] CLEAR | new +1.51 nets[+1.39,+1.65] str[+0.18,+2.83] CLEAR | known +2.49 nets[+2.34,+2.64] str[+1.25,+3.90] CLEAR
+  shared_compact_f  - long   : whole +0.05 nets[-0.05,+0.13] str[-0.47,+0.58] open | new +0.42 nets[+0.29,+0.59] str[-0.70,+1.55] open | known -0.13 nets[-0.28,+0.00] str[-0.62,+0.40] open
+  shared_compact_f  - recent : whole -0.42 nets[-0.52,-0.35] str[-0.99,+0.26] open | new -0.90 nets[-1.02,-0.79] str[-1.53,-0.21] WORSE | known -0.20 nets[-0.33,-0.09] str[-0.89,+0.88] open
+  shared_compact_r  - bank_v21 (95% 1s): whole -0.88 lb95=-0.98 NI_PASS | known -0.86 lb95=-0.98 NI_PASS
+  shared_compact_r  - plain  : whole +2.15 nets[+2.02,+2.27] str[+1.15,+3.21] CLEAR | new +1.54 nets[+1.37,+1.68] str[+0.21,+2.87] CLEAR | known +2.43 nets[+2.26,+2.63] str[+1.16,+3.86] CLEAR
+  shared_compact_r  - long   : whole +0.01 nets[-0.12,+0.12] str[-0.53,+0.57] open | new +0.45 nets[+0.30,+0.61] str[-0.64,+1.57] open | known -0.19 nets[-0.38,+0.00] str[-0.74,+0.39] open
+  shared_compact_r  - recent : whole -0.46 nets[-0.60,-0.31] str[-1.04,+0.24] open | new -0.88 nets[-1.03,-0.72] str[-1.49,-0.16] WORSE | known -0.26 nets[-0.44,-0.08] str[-0.98,+0.86] open
+  shared_lora_f     - bank_v21 (95% 1s): whole -0.32 lb95=-0.41 NI_PASS | known -0.40 lb95=-0.52 NI_PASS
+  shared_lora_f     - plain  : whole +2.71 nets[+2.65,+2.78] str[+1.78,+3.70] CLEAR | new +2.31 nets[+2.19,+2.43] str[+1.03,+3.51] CLEAR | known +2.89 nets[+2.78,+3.02] str[+1.69,+4.32] CLEAR
+  shared_lora_f     - long   : whole +0.57 nets[+0.47,+0.68] str[+0.08,+1.08] CLEAR | new +1.22 nets[+1.07,+1.35] str[+0.25,+2.13] CLEAR | known +0.27 nets[+0.12,+0.43] str[-0.19,+0.80] open
+  shared_lora_f     - recent : whole +0.10 nets[-0.01,+0.21] str[-0.42,+0.81] open | new -0.11 nets[-0.19,-0.01] str[-0.46,+0.30] open | known +0.20 nets[+0.05,+0.37] str[-0.52,+1.42] open
+
+without rows >= 20:
+                           long            plain           recent         bank_v21 shared_compact_f shared_compact_r    shared_lora_f
+from_first                77.74            75.36            78.08            78.56            77.61            77.58            78.12
+whole                     77.87            75.52            78.30            78.70            77.74            77.70            78.34
+new                       73.15            71.89            74.50            74.54            73.39            73.41            74.36
+known                     79.91            77.09            79.95            80.51            79.62            79.56            80.07
+  shared_compact_f  - bank_v21 (95% 1s): whole -0.97 lb95=-1.04 NI_FAIL | known -0.88 lb95=-0.97 NI_PASS
+  shared_compact_f  - plain  : whole +2.22 nets[+2.08,+2.34] str[+1.31,+3.54] CLEAR | new +1.50 nets[+1.36,+1.65] str[+0.06,+3.62] CLEAR | known +2.53 nets[+2.36,+2.69] str[+1.30,+4.11] CLEAR
+  shared_compact_f  - long   : whole -0.13 nets[-0.24,-0.03] str[-0.59,+0.51] open | new +0.23 nets[+0.08,+0.42] str[-0.94,+1.72] open | known -0.28 nets[-0.44,-0.14] str[-0.74,+0.27] open
+  shared_compact_f  - recent : whole -0.56 nets[-0.66,-0.48] str[-1.06,+0.37] open | new -1.11 nets[-1.25,-0.98] str[-1.72,-0.38] WORSE | known -0.32 nets[-0.46,-0.21] str[-0.95,+0.92] open
+  shared_compact_r  - bank_v21 (95% 1s): whole -1.00 lb95=-1.12 NI_FAIL | known -0.95 lb95=-1.08 NI_FAIL
+  shared_compact_r  - plain  : whole +2.18 nets[+2.03,+2.32] str[+1.26,+3.53] CLEAR | new +1.52 nets[+1.32,+1.70] str[+0.11,+3.65] CLEAR | known +2.46 nets[+2.27,+2.68] str[+1.21,+4.11] CLEAR
+  shared_compact_r  - long   : whole -0.17 nets[-0.31,-0.05] str[-0.64,+0.50] open | new +0.26 nets[+0.09,+0.45] str[-0.90,+1.73] open | known -0.35 nets[-0.56,-0.14] str[-0.84,+0.27] open
+  shared_compact_r  - recent : whole -0.60 nets[-0.76,-0.43] str[-1.10,+0.38] open | new -1.09 nets[-1.26,-0.91] str[-1.67,-0.35] WORSE | known -0.39 nets[-0.58,-0.18] str[-1.03,+0.94] open
+  shared_lora_f     - bank_v21 (95% 1s): whole -0.36 lb95=-0.45 NI_PASS | known -0.43 lb95=-0.56 NI_PASS
+  shared_lora_f     - plain  : whole +2.82 nets[+2.76,+2.91] str[+1.97,+4.13] CLEAR | new +2.47 nets[+2.32,+2.61] str[+1.12,+4.37] CLEAR | known +2.98 nets[+2.86,+3.11] str[+1.82,+4.55] CLEAR
+  shared_lora_f     - long   : whole +0.48 nets[+0.37,+0.60] str[+0.02,+1.08] CLEAR | new +1.20 nets[+1.02,+1.35] str[+0.15,+2.45] CLEAR | known +0.16 nets[+0.01,+0.34] str[-0.27,+0.70] open
+  shared_lora_f     - recent : whole +0.04 nets[-0.08,+0.17] str[-0.46,+1.07] open | new -0.15 nets[-0.24,-0.04] str[-0.55,+0.31] open | known +0.12 nets[-0.03,+0.32] str[-0.57,+1.55] open
