@@ -73,3 +73,7 @@ A second one: the newborns did not run at first (an error the restart line had h
 **Asked afterwards, so it decides nothing.** The third of the bobs with the most openings (25 in the middle) shows *uses* +6.0, the middle third (9) -0.1, the last (3) -4.4; order against order .49 with the openings before 9,000 steps, reach5 .44. Those who opened more may have been those who pushed more with a stone from the start.
 
 **Next:** `stone_kinds_v1.md`: where does he lose the way from the stone to the meal.
+
+### The room *given*, repaired and lived again (14:10; `stone_room_show_out.txt`, `stone_room_second_out.txt`, both counts agree)
+Now the fruits burst at another Bob's moments: as many bursts (12.5 in a life for bob, 12.9 for reach5, as in helps), nearly as many pieces eaten (44 against 47). The third line of each word, helps more than given: *takes* bob -1.1 [-8.0, +5.8], reach5 -2.8 [-9.2, +3.6]; *uses* -1.6 [-7.8, +4.5], -2.3 [-11.5, +6.8]. No, as the other lines. And he is as little hungry when the same food falls without him (38 against 39; reach5 36 against 38): what the stone gives him is only the food.
+The newborns who never learn opened none; hunger 60, moves by dice 48.

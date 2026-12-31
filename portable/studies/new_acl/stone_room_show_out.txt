@@ -1,0 +1,42 @@
+
+bob: 24 practice Bobs. Hard fruits he opened in his life: middle 10, by Bob [0, 2, 3, 3, 3, 4, 6, 6, 6, 6, 8, 9, 10, 10, 12, 14, 15, 17, 18, 24, 27, 27, 30, 41]; three or more: 22 of 24 -> the lesson came
+  he takes it up on purpose: no   (late: helps -0.5 [-6.5, +5.6], given +0.6 [-3.1, +4.4], useless -2.9 [-7.7, +1.9]; at birth +0.9 [-4.1, +5.9])
+      late, more than where it is useless        +2.4 [-4.8, +9.6]  no
+      late, more than where as much is given     -1.1 [-8.0, +5.8]  no
+      late, more than at birth                   -1.4 [-9.5, +6.7]  no
+  he knows what to do with it: no   (late: helps +0.5 [-3.5, +4.4], given +2.1 [-2.5, +6.7], useless -2.3 [-6.8, +2.2]; at birth +1.4 [-0.8, +3.7])
+      late, more than where it is useless        +2.7 [-2.9, +8.4]  no
+      late, more than where as much is given     -1.6 [-7.8, +4.5]  no
+      late, more than at birth                   -1.0 [-5.4, +3.5]  no
+  HE FOUND OUT BY HIMSELF WHAT A STONE IS FOR: no
+  it pays him (hunger, last 3,000 steps, useless minus helps): YES +6.9 [+3.3, +10.5]   (helps 39, given 38, useless 46 of 100)
+  only looked at, no word:
+    takes, late, helps: with a hard fruit ripe -0.5 [-6.5, +5.6], with none ripe -1.5 [-8.7, +5.7]; the difference +1.0 [-1.7, +3.7]
+    the same meals? hard fruits burst and pieces eaten in a life: {'helps': (12.5, 47.1), 'given': (12.5, 44.1), 'useless': (0.0, 0.0)}
+    helps    in his life, first and last 3,000 steps: takes the stone ahead 13 -> 15 of 100, fourth move with nothing ahead 33 -> 33; at a hard fruit pushes with a stone 20 -> 29, without 30 -> 34; carries 12 -> 18 of 100 steps; opened 0.7 -> 1.6 of 1,000 steps; starved 3.0 -> 1.5 | exam late: A 21 B 21 C 30 D 30 E 16
+    given    in his life, first and last 3,000 steps: takes the stone ahead 11 -> 12 of 100, fourth move with nothing ahead 32 -> 29; at a hard fruit pushes with a stone 36 -> 35, without 33 -> 36; carries 13 -> 15 of 100 steps; opened 0.0 -> 0.0 of 1,000 steps; starved 2.8 -> 1.3 | exam late: A 20 B 19 C 33 D 31 E 20
+    useless  in his life, first and last 3,000 steps: takes the stone ahead 13 -> 11 of 100, fourth move with nothing ahead 32 -> 33; at a hard fruit pushes with a stone 36 -> 33, without 31 -> 31; carries 14 -> 9 of 100 steps; opened 0.0 -> 0.0 of 1,000 steps; starved 3.4 -> 2.0 | exam late: A 16 B 19 C 23 D 25 E 19
+    more lessons, more of the habit? order against order, helps: {'takes': 0.02, 'uses': 0.51}
+
+reach5: 24 practice Bobs. Hard fruits he opened in his life: middle 7, by Bob [0, 0, 1, 1, 1, 3, 3, 3, 4, 4, 6, 7, 7, 7, 8, 10, 11, 12, 12, 14, 36, 45, 54, 60]; three or more: 19 of 24 -> the lesson came
+  he takes it up on purpose: no   (late: helps -1.5 [-6.3, +3.3], given +1.3 [-3.3, +5.8], useless +2.1 [-4.7, +8.9]; at birth +0.9 [-4.1, +5.9])
+      late, more than where it is useless        -3.6 [-11.3, +4.1]  no
+      late, more than where as much is given     -2.8 [-9.2, +3.6]  no
+      late, more than at birth                   -2.4 [-7.5, +2.6]  no
+  he knows what to do with it: no   (late: helps -0.8 [-9.0, +7.4], given +1.5 [-2.5, +5.4], useless -4.4 [-13.3, +4.6]; at birth +1.4 [-0.8, +3.7])
+      late, more than where it is useless        +3.5 [-7.9, +14.9]  no
+      late, more than where as much is given     -2.3 [-11.5, +6.8]  no
+      late, more than at birth                   -2.3 [-9.8, +5.3]  no
+  HE FOUND OUT BY HIMSELF WHAT A STONE IS FOR: no
+  it pays him (hunger, last 3,000 steps, useless minus helps): no +3.2 [-0.7, +7.0]   (helps 38, given 36, useless 41 of 100)
+  only looked at, no word:
+    takes, late, helps: with a hard fruit ripe -1.5 [-6.3, +3.3], with none ripe -0.8 [-7.1, +5.5]; the difference -0.7 [-4.0, +2.6]
+    the same meals? hard fruits burst and pieces eaten in a life: {'helps': (12.9, 47.1), 'given': (12.9, 44.5), 'useless': (0.0, 0.0)}
+    helps    in his life, first and last 3,000 steps: takes the stone ahead 14 -> 10 of 100, fourth move with nothing ahead 33 -> 31; at a hard fruit pushes with a stone 23 -> 29, without 34 -> 30; carries 16 -> 11 of 100 steps; opened 0.8 -> 1.0 of 1,000 steps; starved 2.5 -> 1.2 | exam late: A 23 B 25 C 22 D 23 E 35
+    given    in his life, first and last 3,000 steps: takes the stone ahead 13 -> 8 of 100, fourth move with nothing ahead 32 -> 28; at a hard fruit pushes with a stone 36 -> 33, without 35 -> 31; carries 16 -> 13 of 100 steps; opened 0.0 -> 0.0 of 1,000 steps; starved 2.6 -> 1.0 | exam late: A 19 B 18 C 29 D 28 E 25
+    useless  in his life, first and last 3,000 steps: takes the stone ahead 14 -> 10 of 100, fourth move with nothing ahead 34 -> 28; at a hard fruit pushes with a stone 33 -> 32, without 30 -> 26; carries 15 -> 13 of 100 steps; opened 0.0 -> 0.0 of 1,000 steps; starved 3.2 -> 1.3 | exam late: A 24 B 22 C 19 D 23 E 30
+    more lessons, more of the habit? order against order, helps: {'takes': -0.03, 'uses': 0.44}
+
+newborn: 24; opened 0.0 of 1,000 steps, hunger 60, starved 5.7, late takes +2.6, uses +0.5
+
+random: 24; opened 1.2 of 1,000 steps, hunger 48, starved 4.0
