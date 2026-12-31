@@ -71,3 +71,16 @@ C1 more than *other* (the same visits, called or not). C2 more than *never* (nob
 All five: "he learned to call when he needs another". Anything less: "not shown that he learned to call", whatever single lines say. Told only: calls of 100 steps as before, the newborn, no fruit, his life. Then, and only then, a plan for two learning Bobs.
 
 **Guesses that all hold:** mine 30, ChatGPT 35, Gemini 25 to 40, DeepSeek 20. DeepSeek would have liked a Bob whose calls are answered in some scenes and not in others; that needs a sign by which he could tell them apart, and is not taken here.
+
+# What came out of the last form (30 December 2026, 19:27; nothing above this line was changed after its first practice Bob)
+72 lives, 19:09 to 19:27 on this PC. Both counts agree on all five lines (`look_half9_out.txt`, `second_half9_out.txt`).
+
+**A clear no: not shown that he learned to call.** Of 100 tries beside a closed fruit with the other far, he calls within his first two steps in 32; dice 44. C1 -9 [-25, +6], C2 +3 [-13, +18], C3 -1 [-11, +10], C4 -3 [-13, +8], C5 -11 [-21, -2]. None holds. In his life he eats in about 10 of 100 closed scenes; a walker who calls at once would in 73. The first form's "yes by the letter" was rightly not claimed.
+
+As written before: the length is not changed again, the word is **this learner does not learn to call here**, and there is no test with two learning Bobs.
+
+**What it cannot say.** The shorter scene also made his lucky successes rarer (about 10 of 100 closed scenes, in the longer one about 40), so he had fewer lessons to learn from. It is not shown that he never could.
+
+**How I read it (not tested).** Coming is paid within a few steps, and on the way the smell already grows. A call is paid 4 to 8 steps later, by something the other one does, and nothing he senses in between says "I have called". It is the third time today: a hurt whose meal comes later (`hungry_ground_v1.md`), fat that weighs later (`heavy_fat_v1.md`), a call whose help comes later. **What comes later does not reach the move that brought it.**
+
+**Guesses that all hold:** mine 30, ChatGPT 35, Gemini 25 to 40, DeepSeek 20; it was no.
