@@ -14,6 +14,18 @@ food works 0 steps after the bite; 12 newborns alike, 8,000 steps, memory at its
   M  10000 r 0.9:   162 +-  32 |  3651 | 28.5  4.7   (6 lands: 142 225 192 133 125 158)
 
 food works 2 steps after the bite; 12 newborns alike, 8,000 steps, memory at its price: children of 100 | steps lived | good bites and bad bites in 1,000 steps
+  M   1000 r 0.0:    12 +-   7 |  2727 | 19.6 12.1   (6 lands: 17 8 17 8 25 0)
+  M   1000 r 0.5:    51 +-  20 |  3574 | 22.0  9.2   (6 lands: 42 83 50 75 42 17)
+  M   1000 r 0.9:    67 +-  14 |  3932 | 20.7  6.6   (6 lands: 58 58 83 83 75 42)
+  M   2500 r 0.0:    53 +-  20 |  2991 | 22.3 10.3   (6 lands: 42 25 33 92 58 67)
+  M   2500 r 0.5:   131 +-  18 |  4095 | 25.1  7.6   (6 lands: 150 158 125 117 133 100)
+  M   2500 r 0.9:   128 +-  38 |  4010 | 24.4  6.0   (6 lands: 100 175 125 183 125 58)
+  M   5000 r 0.0:    36 +-  13 |  2567 | 22.2 11.1   (6 lands: 25 25 67 25 42 33)
+  M   5000 r 0.5:   136 +-  32 |  3778 | 27.0  7.5   (6 lands: 150 200 83 133 133 117)
+  M   5000 r 0.9:   133 +-  14 |  3788 | 25.9  5.4   (6 lands: 117 142 142 142 150 108)
+  M  10000 r 0.0:    24 +-  16 |  2080 | 22.0 11.3   (6 lands: 25 0 58 25 25 8)
+  M  10000 r 0.5:    93 +-  10 |  2770 | 27.4  8.3   (6 lands: 75 100 83 92 108 100)
+  M  10000 r 0.9:   115 +-  32 |  3228 | 27.3  6.3   (6 lands: 117 158 92 50 142 133)
 
 food works 4 steps after the bite; 12 newborns alike, 8,000 steps, memory at its price: children of 100 | steps lived | good bites and bad bites in 1,000 steps
   M   1000 r 0.0:     4 +-   4 |  1801 | 16.5 13.0   (6 lands: 0 0 8 8 8 0)
@@ -32,10 +44,10 @@ food works 4 steps after the bite; 12 newborns alike, 8,000 steps, memory at its
 0 2500 [213.9, 201.4, 173.6]
 0 5000 [245.8, 218.1, 197.2]
 0 10000 [211.1, 201.4, 162.5]
-2 1000 [None, None, None]
-2 2500 [None, None, None]
-2 5000 [None, None, None]
-2 10000 [None, None, None]
+2 1000 [12.5, 51.4, 66.7]
+2 2500 [52.8, 130.6, 127.8]
+2 5000 [36.1, 136.1, 133.3]
+2 10000 [23.6, 93.1, 115.3]
 4 1000 [4.2, 11.1, 25.0]
 4 2500 [5.6, 23.6, 72.2]
 4 5000 [11.1, 40.3, 93.1]

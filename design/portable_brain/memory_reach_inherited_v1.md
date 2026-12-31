@@ -77,3 +77,13 @@ Children of 100 newborns:
 
 **The rule of the plan speaks:** the first ones' setting has 40 children of 100 where food works 4 steps late, fewer than 50. So in parts 1 and 2 the food of the late land works **2 steps late**, and part 0 is done again for 2 steps. Written before it: if the first ones have fewer than 50 there too, 1 step. Nothing else changes. (Changed in the code: the one number, and where it is named.)
 **Expected for memory now:** it begins where it is best, so L3 can only come from the free lands growing larger memories. My guess for L3 falls from 80 to 60.
+
+## Part 0 again, food 2 steps late (09:09, before any long land; 72 small lands, two counts the same)
+| memory | reach 0 | .5 | .9 |
+|---|---|---|---|
+| 1,000 | 12 | 51 | 67 |
+| 2,500 | 53 | 131 | 128 |
+| 5,000 | 36 | 136 | 133 |
+| 10,000 | 24 | 93 | 115 |
+
+The first ones' setting has 136 children of 100, more than 50: **the late land of parts 1 and 2 works 2 steps late.** The slope is weaker than at 4 steps: here only a short reach harms, .5 and .9 do the same. So reach can rise only by the dying out of the short ones. My guesses now, still before any long land: **L1 45, L2 65, L3 60, L4 35.** The lines stay as they are.
