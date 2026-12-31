@@ -19,6 +19,7 @@ No setting is best everywhere (`cut_copy_v1.md`, `whole_memory_v1.md`), nothing 
 - Beside it: numbers that are passed on and never used; and the same with free memory.
 
 ## What could go wrong
+- **Most lives there are too short to need it:** on the 12 practice lands of `cut_copy_v1.md`, half of the first Bobs (51 of 100 of the copy as he is) lived more than 5,000 steps at all. A memory longer than that is used by the old ones only; the world could rather choose a shorter one. So the first look is at 1,000 to 5,000, not above.
 - The slope may be too flat to see in 35 generations: look first, in empty lands with fixed settings, whether children differ at all.
 - The kinds of land may differ in more than lateness.
 - The relief copy is not the main Bob. Which of them would live there is also the creator's to say.
