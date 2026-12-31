@@ -42,3 +42,32 @@ Told only: the newborn; two bodies of which one calls; a ripe fruit, no fruit; *
 **Seen before this plan was written:** two lives of the check number 31,000,002 in the first form of the scenes, to see that he lives there at all (come: at the end he went to the right side in about 70 of 100; call: no clear picture). That number is never counted.
 
 **Weak points known now:** a look with practice Bobs; the other body is ours and perfect; scenes, not a land; he may come to any noise, for there is only one.
+
+# What came out (30 December 2026, 19:05; nothing above this line was changed after the first practice Bob)
+144 lives, 18:29 to 19:05 on this PC. Both counts agree on all four lines (`look_half_out.txt`, `second_half_out.txt`).
+
+**Come: he learned to come to a call.** A1: +25 of 100 [+10, +40]. A2: +24 [+10, +38] more than Bobs for whom the same sounds told nothing (+1); newborn 0, who never heard any -2. In his life he goes to the caller in 62 of 100 scenes and to the silent one in 29 (*other* 48 and 45), and eats in 40 of 100 closed scenes against 32 (+9 [+3, +15]). Not all of them: 12 of 24 go to the empty place, 1 goes away from it, 11 to neither side. A walker who knows it eats in 100.
+
+**Call: both lines hold, and I do not use the words they allow.** B1: 25 calls of 100 steps against 14, +11 [+5, +17]. B2: 25 against 11, +14 [+8, +20]. By the table that is "he learned to call when he needs another". The told numbers say no:
+- 25 of 100 is what dice give with four moves; a newborn does 21, and Bobs whose calls never brought anybody do 26.
+- At a ripe fruit he calls 21 (closed minus ripe +4 [-1, +9]). In his life he does not call earlier at a closed fruit than at a ripe one (called within 3 steps 52 and 56, by dice 58).
+- When the other already stands there, *other* Bobs call less too (+8 [+3, +13]); the two differences are not clearly apart (+6 [-1, +12]).
+
+So calling did not grow. Where calls were worth nothing and pushing paid, the Bobs gave it up; he did not. **Not shown that he learned to call.** My lines were too weak: more than dice, more than *never* and more than at a ripe fruit were missing. All three of the council agree with the refusal.
+
+**Why, as far as a walker can show (`when.py`).** In a scene of 12 steps he eats in 83, 83, 73, 73, 41, 41 of 100 if his one call comes in step 1 to 6. Who calls by dice calls soon enough anyway, so to call *at once* is hardly worth more.
+
+**Guesses:** come: mine 75, yes. Call: mine 35; by the letter yes, by what I now say no.
+
+# The half call, a second and last form (written 30 December 2026, before its first practice Bob)
+**Said openly:** this is a change made after a no. The one thing changed in the scene is its length, **9 steps instead of 12**: a call in step 1, 2, 3 gives 73, 41, 41 of 100, later ones nothing. 9 was chosen from the walker's table alone. It will not be changed again; if the lines do not hold, the word is: this learner does not learn to call here.
+
+New practice Bobs 64,000,100 to 64,000,123, the same three ways, 10,000 steps, the same exam (`half9.py`).
+
+**What is measured** (ChatGPT and Gemini: not how much he calls, but whether he calls in time): of 100 tries, in how many does he call within his **first two steps**? By dice 44. Beside a closed fruit with the other far, exams at 8,000 and 10,000. **All five are needed**, 95 of 100 over the Bobs, second count by signs turned by dice:
+
+C1 more than *other* (the same visits, called or not). C2 more than *never* (nobody ever comes). C3 more than when the other already stands at the fruit. C4 more than at a ripe fruit. C5 more than 44.
+
+All five: "he learned to call when he needs another". Anything less: "not shown that he learned to call", whatever single lines say. Told only: calls of 100 steps as before, the newborn, no fruit, his life. Then, and only then, a plan for two learning Bobs.
+
+**Guesses that all hold:** mine 30, ChatGPT 35, Gemini 25 to 40, DeepSeek 20. DeepSeek would have liked a Bob whose calls are answered in some scenes and not in others; that needs a sign by which he could tell them apart, and is not taken here.

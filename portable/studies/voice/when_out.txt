@@ -1,0 +1,6 @@
+called in step       1    2    3    4    5    6    7    8   never
+scene of  8 steps    41   41    0    0    0    0    0    0    0
+scene of  9 steps    73   41   41    0    0    0    0    0    0
+scene of 10 steps    73   73   41   41    0    0    0    0    0
+scene of 11 steps    83   73   73   41   41    0    0    0    0
+scene of 12 steps    83   83   73   73   41   41    0    0    0

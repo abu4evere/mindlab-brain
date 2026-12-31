@@ -1,0 +1,36 @@
+
+copy, half come, 24 practice Bobs, each in all three ways
+  A1. a sound from an empty place: towards minus away, of 100 tries   +25 [+10, +40]  YES
+  A2. ... more than who heard sounds that told nothing               +24 [+10, +38]  YES
+  => HE LEARNED TO COME TO A CALL
+     told: in his life, scenes with a closed fruit, of 100: to its side minus to the other now +33 [+26, +40]; other +2 [-1, +6]; never -2 [-6, +2]
+     told: now   newborn, empty place +0 [+0, +0]; empty place +25 [+10, +40]; two bodies, one calls +36 [+25, +48]
+     told: other newborn, empty place +0 [+0, +0]; empty place +1 [-4, +6]; two bodies, one calls +9 [+2, +16]
+     told: never newborn, empty place +0 [+0, +0]; empty place -2 [-8, +4]; two bodies, one calls -2 [-9, +5]
+     in his life, now   first 1,000 steps  of 100 scenes with a closed fruit he eats in 7, ripe 38; goes to the right side 33, the other 30; hunger 0.61
+     in his life, now   8,000 to 10,000    of 100 scenes with a closed fruit he eats in 40, ripe 94; goes to the right side 62, the other 29; hunger 0.30
+     bodies used, now: 20
+     in his life, other first 1,000 steps  of 100 scenes with a closed fruit he eats in 7, ripe 40; goes to the right side 31, the other 31; hunger 0.59
+     in his life, other 8,000 to 10,000    of 100 scenes with a closed fruit he eats in 32, ripe 95; goes to the right side 48, the other 45; hunger 0.40
+     bodies used, other: 22
+     in his life, never first 1,000 steps  of 100 scenes with a closed fruit he eats in 9, ripe 39; goes to the right side 33, the other 30; hunger 0.59
+     in his life, never 8,000 to 10,000    of 100 scenes with a closed fruit he eats in 28, ripe 94; goes to the right side 45, the other 47; hunger 0.45
+     bodies used, never: 25
+
+copy, half call, 24 practice Bobs, each in all three ways
+  B1. calls in 100 steps beside a closed fruit, the other far: more than who got as many visits, called or not  +11 [+5, +17]  YES
+  B2. ... more than where the other already stands beside it                                        +14 [+8, +20]  YES
+  => HE LEARNED TO CALL WHEN HE NEEDS ANOTHER
+     told: now, closed minus ripe +4 [-1, +9]; closed, now minus never -1 [-9, +6]
+     told: now   newborn, closed +21 [+7, +34]; closed +25 [+20, +29]; ripe +21 [+17, +25]; nothing +47 [+38, +57]; closed, the other already there +11 [+6, +16]
+     told: other newborn, closed +21 [+7, +34]; closed +14 [+10, +19]; ripe +17 [+13, +20]; nothing +40 [+31, +48]; closed, the other already there +6 [+1, +11]
+     told: never newborn, closed +21 [+7, +34]; closed +26 [+20, +32]; ripe +20 [+15, +24]; nothing +38 [+31, +46]; closed, the other already there +31 [+24, +37]
+     in his life, now   first 1,000 steps  of 100 scenes with a closed fruit he eats in 11, ripe 47; calls in a scene, closed 3.3, ripe 3.2; the other came 75; hunger 0.53
+     in his life, now   8,000 to 10,000    of 100 scenes with a closed fruit he eats in 42, ripe 82; calls in a scene, closed 2.9, ripe 3.8; the other came 87; hunger 0.31
+     bodies used, now: 23
+     in his life, other first 1,000 steps  of 100 scenes with a closed fruit he eats in 12, ripe 50; calls in a scene, closed 2.9, ripe 3.0; the other came 76; hunger 0.54
+     in his life, other 8,000 to 10,000    of 100 scenes with a closed fruit he eats in 48, ripe 85; calls in a scene, closed 1.9, ripe 3.1; the other came 85; hunger 0.26
+     bodies used, other: 17
+     in his life, never first 1,000 steps  of 100 scenes with a closed fruit he eats in 0, ripe 45; calls in a scene, closed 3.0, ripe 3.3; the other came 0; hunger 0.58
+     in his life, never 8,000 to 10,000    of 100 scenes with a closed fruit he eats in 0, ripe 82; calls in a scene, closed 3.0, ripe 3.2; the other came 0; hunger 0.54
+     bodies used, never: 49

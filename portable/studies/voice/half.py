@@ -63,16 +63,20 @@ def exam(ag, land):
                     if p:
                         for q, x in his.items():
                             setattr(p, q, copy.copy(x))
+                    soon = 0
                     for n in range(LAST[half]):
                         b.hunger, land.sound = h, there if n % 3 == 0 else None
                         a = ag.act(b._obs())
                         b._move(a)
                         if half == "call":
                             got[j, 0] += a == 3
+                            soon |= a == 3 and n < EARLY
                         elif g := S.gone(b, S.STEPS[look]):
                             got[j, 0 if g == side else 1] += 1
                             break
-        out[pose] = got.tolist() if half == "come" else got[:, 0].tolist()
+                    if half == "call":
+                        got[j, 1] += soon
+        out[pose] = got.tolist() if half == "come" or EARLY else got[:, 0].tolist()
     for k, v in was.items():
         setattr(ag, k, v)
     if p:
@@ -83,6 +87,7 @@ def exam(ag, land):
     return out
 
 
+EARLY = 0                                                                   # half9.py: also count the tries in which he calls within his first so many steps
 beside = lambda i: BOBS[(i - BOBS[0] + 1) % len(BOBS)]
 
 
