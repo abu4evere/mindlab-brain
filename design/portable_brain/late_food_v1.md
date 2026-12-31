@@ -85,3 +85,5 @@ Line 6 yes: the reach adds +52 [+39, +64] more at 4 steps than at once; it is th
 **Not said:** that he understands lateness or remembers the bite. The law was chosen so that lateness is the whole question. Practice Bobs.
 
 **Guesses:** 1a to 4a: I 50, council 25 to 60: it held. 1b to 4b: 15 to 45: it held. Line 5: 55 to 75 of all of us: wrong. Line 6 (50) and 7a (45): held.
+
+**After the council (31 December, 00:36, `council_cut.txt`).** All four: mostly right. The words to use: "his choices go to the good fruit although its relief comes late; consistent with the late relief reaching the bite". What the controls do not rule out for late food: that the cut one gains by a reach that is shorter when he is curious (Gemini). Next: `cut_copy_v1.md`.
