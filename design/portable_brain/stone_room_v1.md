@@ -50,3 +50,26 @@ Hard fruits opened in a life of 12,000 steps: **bob** from 0 to 41, middle 9.5, 
 ## Added before part 2 (12:52, before any exam was read and before the other two rooms lived)
 Two more scenes at the end of each exam, ChatGPT's thought: **F** and **G** are A and B once more, but no hard fruit is ripe anywhere. Does he take a stone more when there is something to use it on? And beside it the meals: how many hard fruits burst and how many pieces he ate in each room. Both are only looked at; the words, their lines and the guesses above stay. Guess that he takes more with a ripe one near, clearly: bob 8, reach5 15.
 For this the 48 lives are lived again (nothing else is changed; they must be the same lives to the last digit, with the same A to E). Softer words, also ChatGPT's: if yes, "he learned to take and to use a tool", not that he understands what it is for.
+
+## Part 2, what came out (13:48; bob and reach5, 24 each; both counts agree)
+**He did not find out what a stone is for. Neither did the copy.** Late in life, first move in the exam, points of 100 with their 95 of 100:
+
+| | bob | reach5 |
+|---|---|---|
+| *takes* in helps | -0.5 [-6.5, +5.6] | -1.5 [-6.3, +3.3] |
+| more than in useless | +2.4 [-4.8, +9.6] | -3.6 [-11.3, +4.1] |
+| more than at his birth | -1.4 [-9.5, +6.7] | -2.4 [-7.5, +2.6] |
+| *uses* in helps | +0.5 [-3.5, +4.4] | -0.8 [-9.0, +7.4] |
+| more than in useless | +2.7 [-2.9, +8.4] | +3.5 [-7.9, +14.9] |
+| more than at his birth | -1.0 [-5.4, +3.5] | -2.3 [-9.8, +5.3] |
+
+"He takes it up on purpose": no, no. "He knows what to do with it": no, no. A ripe hard fruit near changes nothing in taking (+1.0 [-1.7, +3.7]; -0.7 [-4.0, +2.6]).
+**"It pays him": bob yes** (hunger 39 against 46 of 100 where the stone is useless, +6.9 [+3.3, +10.5]), **reach5 no** (38 against 41, +3.2 [-0.7, +7.0]). It pays without his knowing: hard fruits open now and then because he happens to carry a stone while he pushes. Moves by dice open 1.2 in 1,000 steps, bob 0.7 early and 1.6 late, reach5 0.8 and 1.0.
+So: the lesson came, about ten times in a life, and no habit came of it. A small habit, of a few points, this look could not have seen.
+
+**A fault of mine, seen in the result itself.** The room *given* was the same life as *helps* to the last digit (48 of 48): the same Bob with the same dice, and fruits that burst at the moments at which he himself had opened them, so he stood there pushing again, and it burst. It compared nothing. My check had only asked whether the fruits burst at the right moments, and they did. That room is **void** (kept in `portable/output/stone_room_void`). Repaired at 13:50: the moments of the next Bob's room; lived again, see below. The no does not hang on it: the other two lines say no as well.
+A second one: the newborns did not run at first (an error the restart line had hidden); they run now.
+
+**Asked afterwards, so it decides nothing.** The third of the bobs with the most openings (25 in the middle) shows *uses* +6.0, the middle third (9) -0.1, the last (3) -4.4; order against order .49 with the openings before 9,000 steps, reach5 .44. Those who opened more may have been those who pushed more with a stone from the start.
+
+**Next:** `stone_kinds_v1.md`: where does he lose the way from the stone to the meal.
