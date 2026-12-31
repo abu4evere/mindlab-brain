@@ -1,6 +1,6 @@
 # Window-Coherent Context Discovery & Surprise Scout in Bob (v24, 31 Dec 2026)
 
-**Status: plan, lines, guesses, code, and second count written and committed before any life ran. Council Round 5 consulted (`memory_outside_v24_council.md`).**
+**Status: stopped at local Line A gate (31 Dec 2026); see the end. Plan, lines, and guesses above were never changed.**
 
 ## Why
 1. **`v23` double-counted breakthrough (`f99834afa`, 32 seeds `860–891`):** Outcome-salience gating + zero pre-switch contamination closed **`79.1%`** of the `v22 -> Oracle` `back_20` chasm in `hidden_two` (`-20.70 -> +53.67` `gated_no_probe`, `+51.16` `drar_probe` vs Oracle `+70.16`, `Line 1 True`), hit **`81.3%` Oracle** in `evalA | hidden_two` (`+0.187 CLEAR`, `Line 4 True`), and lifted `back_20` by `+19` to `+72` points in every world. `DRAR` active probing did not clearly beat `gated_no_probe` or `count_explore` (`Lines 2–3 False`, paused for `v24`).
@@ -46,3 +46,18 @@ Worlds: `hidden_two`, `hidden_four`, `distractor_four`, `visual_two` (`evalB` au
 
 ## What it cannot say
 Still small models (`128` hidden units), still full `FastAgent` clones (`K_MAX = 7`, no shared trunk yet), still synthetic gridworlds. Once `v24` resolves the 4-world stability–plasticity law cleanly, Option B (one shared trunk + tiny reversible context codes) becomes `v25`.
+
+---
+
+## Local Line A Result (31 Dec 2026, seeds `800–801`, `evalB | hidden_four`)
+- `bank_v22`: `wh +28.46 | b20 -2.50 | n20 +3.33 | surv 19.6% | K=3.5 | prom=2.5`
+- `v23_gated`: `wh +26.36 | b20 +25.00 | n20 -16.66 | surv 10.0% | K=2.0 | prom=1.0`
+- `v24_coherent_bank`: `wh +32.12 | b20 +24.16 | n20 -10.00 | surv 14.3% | K=3.5 | prom=2.5` (recovered all 4 experts on seed 800, `+5.76 wh` and `+4.3 pts` survival over `v23_gated`)
+- `oracle`: `wh +51.82 | b20 +53.33 | n20 +3.33 | surv 52.4% | K=4.0`
+- **`V24_LINE_A_PASS: False`** (survival rose `+4.3 pts`, missing the strict `>= +8.0 pts` bar).
+
+### Follow-Up Diagnosis -> `v25`
+Testing two hidden bugs on the same practice seeds (`800–801`) revealed the remaining missing pieces:
+1. **`v23`/`v24` stripped `FastAgent`'s native `lp.bonus` curiosity** (`ag.scores(z, needs, [0, 0, 0])`), halving Phase-0 bites (`46 -> 73`) and cutting Phase-0 survival (`16.7% -> 40.0%`). Restoring `lp.bonus` alone lifted `v24_base` survival from `14.3%` to `31.5%` (`wh +40.60`).
+2. **The asymmetric `ll[k] > -2.5` filter** blocked surprising good meals (`-0.345`, `ll=-5.0`) while letting poison bites (`+0.205`, `ll=-2.1`) through. Removing it (keeping only the clean posterior gate `pi_route_after[k] >= 0.50`) lifted `v24_base` survival from `14.3%` to `23.9%`.
+3. **Both fixes together (`fix_both`):** `wh +38.39 | b20 +35.83 | n20 -5.00 | surv 34.1%` (`+14.5 pts` over `bank_v22`, `+24.1 pts` over `v23_gated`). We stopped `v24` here and pre-registered `v25` cleanly on brand-new seeds `940–971`.
