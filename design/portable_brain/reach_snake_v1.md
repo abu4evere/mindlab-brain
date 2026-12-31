@@ -41,5 +41,25 @@ One check number, 31,000,003 (never counted), to see that asking changes nothing
 
 The council's words: `council_back_2.txt`.
 
-## What came out
-(not yet)
+## What came out (30 December 2026, 23:41; 96 practice lives on the Uzbekistan PC, a look and no proof; `snake_show_out.txt`, `snake_second_out.txt`; both counts agree on every line)
+Apples a life in Snake after school: as he was **12.4**, uncut **4.2** (16 of 24 under 4), cut **14.9** (1 under 4), half 8.3.
+
+| line | | |
+|---|---|---|
+| L1 uncut loses Snake again | -8.1 [-11.0, -5.3] | **yes** |
+| L2 cut keeps Snake (above -1.9) | +2.5 [-1.4, +6.4] | **yes** |
+| L3 cut more than uncut | +10.7 [+7.1, +14.3] | **yes** |
+| L4 half keeps Snake | -4.1 [-7.6, -0.7] | no |
+| L5 from the old copy's moments the uncut lesson does worse | +0.3 [-2.1, +2.7] | **no** |
+| L6 cut where he did not do his best, more than as many cuts elsewhere | +2.1 [+0.7, +3.5] | **yes** |
+
+**What it says**
+1. The loss is real; it came twice with other Bobs. **Cutting the lesson where he did not do his best takes the loss away.** Not only because the reach is shorter: as many cuts elsewhere do not help as much.
+2. **My reading was half wrong.** I said the uncut lesson blurs his lines. Drawn from the old copy's moments the uncut lesson is as good as the old one (12.5 and 12.2). From the uncut copy's own moments even the old lesson gets only 5.0 (+7.2 [+4.9, +9.5] between the two lives). **So it is mostly the life it led him into:** a poorer life, with less in it to learn from. How that starts (early, when he tries much) was not looked at.
+3. The lines were almost never held tighter, so "too free lines" is not it.
+
+**Told only, partly counted afterwards:** he starves in 17 of 40 school lives, the old one in 9, the cut one in 5. From the same moments the cut lesson does better than the old one in the old copy's lives (+3.4 [+1.8, +5.0]) and in its own (+5.8 [+3.8, +7.8]); no line was written for that, so it is a hint that the cut lesson may be better in Snake as such. Living with it, that is not shown (+2.5 [-1.4, +6.4]). Button World: hunger 4.9 (old) and 5.5 (cut), no difference shown.
+
+**Guesses:** L1, L2, L3 right for all of us; L4 wrong for all of us (I 60, the others 55 to 75); L5 wrong (55); L6 right (50).
+
+**Next:** does the cut one also find out which food is good when it works late? He lives there tonight too (`late_food_v1.md`, lines 7a and 7b).

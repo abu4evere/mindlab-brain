@@ -1,0 +1,14 @@
+24 practice Bobs. Apples a life in Snake, after school: copy 12.4 (under 4: 2), uncut 4.2 (under 4: 16), cut 14.9 (under 4: 1), half 8.3 (under 4: 5)
+  L1 uncut loses Snake again: less than the copy as he was                          -8.1 [-11.0, -5.3]  YES
+  L2 cut keeps Snake: cut minus the copy as he was, above -1.9                      +2.5 [-1.4, +6.4]  YES
+  L3 cut more than uncut                                                            +10.7 [+7.1, +14.3]  YES
+  L4 half (b = .5) keeps Snake: above -1.9                                          -4.1 [-7.6, -0.7]  no
+ the lessons drawn from the very same moments; in the lives of: copy: 0 12.2, .9 12.5, .9 cut 15.6, .9 moved 12.7, .5 13.3; uncut: 0 5.0, .9 4.3, .9 cut 5.3, .9 moved 4.1, .5 5.8; cut: 0 9.3, .9 9.8, .9 cut 15.1, .9 moved 10.2, .5 10.4; half: 0 9.6, .9 8.6, .9 cut 13.3, .9 moved 9.6, .5 10.8
+  L5 from the OLD copy's moments the uncut lesson does worse than his own           +0.3 [-2.1, +2.7]  no
+  L6 cut where he did not do his best, more than as many cuts elsewhere (both lives) +2.1 [+0.7, +3.5]  YES
+     told: in the old copy's life +2.9 [+0.6, +5.2], in the uncut one's +1.2 [-0.2, +2.7]
+  told only: the old lesson, from the old copy's moments minus from the uncut one's (what his life itself cost him) +7.2 [+4.9, +9.5]
+  copy   Snake again 11.4; school, first and last 10 lives 0.9 13.7; Button World hunger 4.9; lines held tighter, of 100: in school 1, asked 0: 0 .9: 0 .9 cut: 0 .9 moved: 0 .5: 0; cuts, of 100 steps 0
+  uncut  Snake again  4.0; school, first and last 10 lives 0.8 4.7; Button World hunger 4.6; lines held tighter, of 100: in school 0, asked 0: 0 .9: 0 .9 cut: 0 .9 moved: 0 .5: 0; cuts, of 100 steps 0
+  cut    Snake again 13.2; school, first and last 10 lives 0.7 17.2; Button World hunger 5.5; lines held tighter, of 100: in school 1, asked 0: 0 .9: 0 .9 cut: 0 .9 moved: 0 .5: 0; cuts, of 100 steps 32
+  half   Snake again  9.7; school, first and last 10 lives 1.7 10.7; Button World hunger 5.5; lines held tighter, of 100: in school 0, asked 0: 0 .9: 0 .9 cut: 0 .9 moved: 0 .5: 0; cuts, of 100 steps 0
