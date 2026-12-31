@@ -39,5 +39,29 @@ How tightly each lesson had to be held is written down (ChatGPT).
 
 The council's words: `council_snake_memory.txt`. Grok did not answer (free limit).
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 06:37; 115 lives lived again, each the very same as before; `old_moments_out.txt`, `old_moments_second_out.txt`; both counts agree on every line)
+Apples a life in the same exam, the same Bob, the same eyes, the same way of drawing; only the moments differ:
+
+| the lesson drawn from | Bobs who LIVED by their last 5,000 (55) | Bobs who LIVED by all (60) |
+|---|---|---|
+| own (as he had it) | 11.5 | 9.5 |
+| **the last 5,000** | **10.5** | 6.0 |
+| a quarter / half / three quarters of them the very first | 4.5 / 6.1 / 7.5 | 6.2 / 7.1 / 7.6 |
+| the first 5,000 | 8.7 | 8.8 |
+| **all** | 8.5 | **9.8** |
+| 5,000 by dice, in stretches / single | 6.7 / 6.5 | 6.7 / 6.7 |
+
+| line | lived by the last 5,000 | lived by all |
+|---|---|---|
+| S1 all minus last | -2.1 [-3.3, -0.8] holds | **+3.8 [+2.2, +5.4], the other way** |
+| S2 first minus last | -1.8 [-3.3, -0.3] holds | **+2.9 [+1.4, +4.3], the other way** |
+| S3 mixed minus all | -1.8 [-2.8, -0.8] holds | -3.1 [-4.2, -2.0] holds |
+| S4 each quarter replaced | -0.1 [-0.4, +0.3] no | +0.7 [+0.4, +1.1], the other way |
+
+**The two copies' lives disagree, so it is NOT simply the age of the moments.** In the lives of "now" alone I would have said "it is the age"; the lives of "long" say the opposite.
+**What both say:** each does best with the set of moments he had lived by, and every other set of his own moments, older, newer or by dice, is worse. More is better than as few by dice (S3). No lesson had to be held tighter than usual in any case, so ChatGPT's and my third candidate (the hold) falls.
+Why "long" is the weaker one while he LIVES is still not known. It is not that he saw fewer deaths lately (15.7 against 16.4 in the last 5,000; `old_moments_why.py`, looked at afterwards).
+
+**What it means for my own way of looking.** "Same moments, other lesson" (`which_reach_v1.md`, `more_moments_v1.md`, `which_way_serves_v1.md`) asks a Bob for a lesson he never lived by. Here that way of asking favours what he did live by. So a lesson drawn from another's life cannot stand in for living by it. It was right that the longer memory was LIVED before anything was said of it.
+
+**Guesses:** S1 and S2 as all of us thought in the lives of "now"; nobody thought of the other lives turning it round.

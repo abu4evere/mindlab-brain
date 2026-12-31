@@ -1,0 +1,10 @@
+now 55 Bobs
+  S1 all minus last: -2.08 [-3.32, -0.84] holds
+  S2 first minus last: -1.80 [-3.27, -0.33] holds
+  S3 mixed minus all: -1.79 [-2.81, -0.80] holds
+  S4 for each quarter: -0.06 [-0.42, +0.30] does not hold
+long 60 Bobs
+  S1 all minus last: +3.80 [+2.26, +5.46] does not hold
+  S2 first minus last: +2.86 [+1.45, +4.26] does not hold
+  S3 mixed minus all: -3.06 [-4.19, -2.00] holds
+  S4 for each quarter: +0.71 [+0.38, +1.04] does not hold
