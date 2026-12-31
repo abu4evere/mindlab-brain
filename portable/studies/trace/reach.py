@@ -9,22 +9,22 @@ import own_eyes as O  # noqa: E402
 
 
 class Reach(O.Exact):
-    b = 0.0
+    b, cut = 0.0, False
 
     def solve(self, X, a, g, nxt, live, at):
         goes, hold = (live > 0) & (np.r_[at[1:], -1] == at + 1), O.HOLD      # is the next kept moment the one that came after?
         while True:
-            w = K.worths(X, a, g, nxt, live, goes, self.k, hold, self.b)
+            w = K.worths(X, a, g, nxt, live, goes, self.k, hold, self.b, self.cut)
             if hold > 10 or np.abs(X @ w.T).max() <= np.abs(g).max() / (1 - O.FAR) + 1e-9:
                 return w
             hold *= 10
 
 
-def born(b, seed):
+def born(b, seed, cut=False):
     ag = O.copy_("both alone again held", O.W.born(O.V.FIRST_PARENT, seed, "own"), seed)
     if b is not None:                                                       # None: the copy as he was, by his own old code
         ag.adds.__class__ = Reach
-        ag.adds.b = float(b)
+        ag.adds.b, ag.adds.cut = float(b), cut
     return ag
 
 
