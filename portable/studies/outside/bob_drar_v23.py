@@ -985,11 +985,14 @@ def cmd_show():
         for rival in ("bank_v22", "gated_no_probe", "random_probe", "count_explore", "info_gain_probe"):
             d_w = np.array([r["whole"] - o["whole"] for r, o in zip(data["drar_probe"], data[rival])])
             d_b = np.array([r["back_20"] - o["back_20"] for r, o in zip(data["drar_probe"], data[rival])])
-            ci_w = v22.ci99(d_w)
-            ci_b = v22.ci99(d_b)
+            def _ci(arr):
+                m, lo, hi = v22.ci99(arr)
+                return m, lo, hi, ("CLEAR" if lo > 0 else ("WORSE" if hi < 0 else "open"))
+            ci_w = _ci(d_w)
+            ci_b = _ci(d_b)
             if ev == "evalB":
                 d_b2 = np.array([r["back_200s"] - o["back_200s"] for r, o in zip(data["drar_probe"], data[rival])])
-                ci_b2 = v22.ci99(d_b2)
+                ci_b2 = _ci(d_b2)
                 print(f"    drar - {rival:15s}: wh {ci_w[0]:+.2f}[{ci_w[1]:+.2f},{ci_w[2]:+.2f}]{ci_w[3]} | b20 {ci_b[0]:+.2f}[{ci_b[1]:+.2f},{ci_b[2]:+.2f}]{ci_b[3]} | b200 {ci_b2[0]:+.2f}[{ci_b2[1]:+.2f},{ci_b2[2]:+.2f}]{ci_b2[3]}")
             else:
                 print(f"    drar - {rival:15s}: wh {ci_w[0]:+.3f}[{ci_w[1]:+.3f},{ci_w[2]:+.3f}]{ci_w[3]} | b20 {ci_b[0]:+.3f}[{ci_b[1]:+.3f},{ci_b[2]:+.3f}]{ci_b[3]}")

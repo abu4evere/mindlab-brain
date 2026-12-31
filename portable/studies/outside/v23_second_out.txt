@@ -1,0 +1,76 @@
+
+=== SECOND COUNT v23: evalB | hidden_two ===
+  bank_v22       : wh  38.86 b20 -20.70 b200 -38.91 n20 -44.06 sv  27.0% emp 93.0% ba 14.9% bcn  0.0
+  gated_no_probe : wh  60.61 b20  53.67 b200  33.96 n20 -27.29 sv  45.9% emp  7.2% ba 90.3% bcn  0.0
+  random_probe   : wh  62.47 b20  52.26 b200  29.60 n20 -23.23 sv  48.1% emp  6.3% ba 90.9% bcn  0.0
+  count_explore  : wh  63.71 b20  53.30 b200  36.56 n20 -26.78 sv  49.1% emp  6.5% ba 91.7% bcn  0.0
+  info_gain_probe: wh  63.14 b20  52.19 b200  39.27 n20 -20.10 sv  49.7% emp  6.4% ba 89.7% bcn  0.0
+  drar_probe     : wh  61.96 b20  51.16 b200  34.96 n20 -22.51 sv  48.9% emp  6.9% ba 90.7% bcn  0.0
+  oracle         : wh  69.96 b20  70.16 b200  66.67 n20   4.06 sv  71.4% emp  0.0% ba 100.0% bcn  0.0
+    drar - bank_v22       : wh +23.10[+15.78,+29.30]CLEAR | b20 +71.86[+60.65,+81.88]CLEAR | b200 +73.87[+59.07,+86.84]CLEAR
+    drar - gated_no_probe : wh +1.34[-0.65,+3.55]open | b20 -2.51[-9.66,+4.18]open | b200 +1.00[-12.28,+14.80]open
+    drar - random_probe   : wh -0.51[-3.36,+2.35]open | b20 -1.10[-7.57,+4.81]open | b200 +5.36[-7.84,+19.80]open
+    drar - count_explore  : wh -1.76[-8.18,+4.49]open | b20 -2.14[-11.23,+7.56]open | b200 -1.60[-15.46,+14.75]open
+    drar - info_gain_probe: wh -1.18[-5.75,+2.33]open | b20 -1.03[-8.34,+6.24]open | b200 -4.31[-16.08,+6.86]open
+
+=== SECOND COUNT v23: evalB | hidden_four ===
+  bank_v22       : wh  28.09 b20  -1.72 b200  -7.19 n20  -6.04 sv  25.8% emp 93.1% ba 11.8% bcn  0.0
+  gated_no_probe : wh  29.00 b20  23.52 b200  10.11 n20  -7.60 sv  17.4% emp  1.0% ba 83.3% bcn  0.0
+  random_probe   : wh  30.23 b20  24.04 b200  12.33 n20  -6.46 sv  20.8% emp  1.0% ba 81.2% bcn  0.0
+  count_explore  : wh  31.15 b20  24.75 b200  15.31 n20   0.00 sv  19.8% emp  1.0% ba 81.7% bcn  0.0
+  info_gain_probe: wh  28.30 b20  21.24 b200  13.47 n20  -8.09 sv  16.3% emp  1.3% ba 82.2% bcn  0.0
+  drar_probe     : wh  29.72 b20  24.62 b200  15.93 n20  -8.12 sv  19.3% emp  1.1% ba 81.1% bcn  0.0
+  oracle         : wh  49.71 b20  53.18 b200  50.14 n20   6.77 sv  53.4% emp  0.0% ba 100.0% bcn  0.0
+    drar - bank_v22       : wh +1.63[-2.11,+5.23]open | b20 +26.34[+18.76,+32.90]CLEAR | b200 +23.12[+10.83,+33.63]CLEAR
+    drar - gated_no_probe : wh +0.72[-2.22,+3.35]open | b20 +1.11[-4.33,+6.66]open | b200 +5.82[-4.13,+17.04]open
+    drar - random_probe   : wh -0.51[-3.62,+2.53]open | b20 +0.58[-4.30,+5.20]open | b200 +3.61[-7.32,+15.51]open
+    drar - count_explore  : wh -1.43[-5.87,+2.86]open | b20 -0.13[-7.84,+7.70]open | b200 +0.62[-11.07,+12.38]open
+    drar - info_gain_probe: wh +1.42[-1.72,+4.62]open | b20 +3.39[-2.69,+8.89]open | b200 +2.47[-6.86,+11.31]open
+
+=== SECOND COUNT v23: evalB | distractor_four ===
+  bank_v22       : wh  23.38 b20   1.23 b200  -4.15 n20  -2.08 sv  20.8% emp 93.5% ba 12.0% bcn 468.5
+  gated_no_probe : wh  23.23 b20  19.75 b200   3.93 n20  -3.22 sv  10.3% emp  1.8% ba 86.2% bcn 357.8
+  random_probe   : wh  21.97 b20  17.47 b200   1.11 n20  -5.79 sv  13.3% emp  2.1% ba 86.5% bcn 396.9
+  count_explore  : wh  22.77 b20  16.84 b200  14.09 n20  -3.00 sv   9.8% emp  2.0% ba 86.2% bcn 366.0
+  info_gain_probe: wh  22.82 b20  17.37 b200   3.11 n20  -3.24 sv  10.1% emp  1.6% ba 88.0% bcn 347.2
+  drar_probe     : wh  23.70 b20  20.44 b200  11.98 n20  -6.80 sv  10.2% emp  2.4% ba 87.6% bcn 335.3
+  oracle         : wh  44.37 b20  46.20 b200  46.70 n20   6.77 sv  46.6% emp  0.0% ba 100.0% bcn 528.1
+    drar - bank_v22       : wh +0.32[-3.49,+3.94]open | b20 +19.20[+13.16,+25.56]CLEAR | b200 +16.14[+6.05,+26.01]CLEAR
+    drar - gated_no_probe : wh +0.47[-1.72,+2.74]open | b20 +0.69[-4.68,+6.29]open | b200 +8.06[-2.35,+18.62]open
+    drar - random_probe   : wh +1.73[-0.53,+4.13]open | b20 +2.97[-2.76,+8.56]open | b200 +10.87[-2.21,+24.21]open
+    drar - count_explore  : wh +0.93[-3.54,+6.19]open | b20 +3.60[-3.08,+9.96]open | b200 -2.11[-15.52,+10.82]open
+    drar - info_gain_probe: wh +0.88[-1.74,+3.52]open | b20 +3.06[-1.92,+7.86]open | b200 +8.87[-3.03,+22.07]open
+
+=== SECOND COUNT v23: evalB | visual_two ===
+  bank_v22       : wh  41.54 b20  -1.88 b200 -16.62 n20 -13.12 sv  32.8% emp 93.9% ba 16.3% bcn  0.0
+  gated_no_probe : wh  55.54 b20  44.82 b200  16.12 n20 -25.17 sv  36.5% emp  7.4% ba 90.2% bcn  0.0
+  random_probe   : wh  54.43 b20  43.92 b200  16.90 n20 -24.23 sv  41.3% emp  6.9% ba 89.8% bcn  0.0
+  count_explore  : wh  60.39 b20  45.30 b200  19.24 n20 -13.62 sv  40.2% emp  6.3% ba 90.6% bcn  0.0
+  info_gain_probe: wh  56.38 b20  46.06 b200  17.26 n20 -21.42 sv  39.1% emp  6.8% ba 89.7% bcn  0.0
+  drar_probe     : wh  57.77 b20  46.99 b200  25.54 n20 -19.86 sv  39.3% emp  6.8% ba 89.7% bcn  0.0
+  oracle         : wh  69.44 b20  71.72 b200  70.94 n20  10.94 sv  74.6% emp  0.0% ba 100.0% bcn  0.0
+    drar - bank_v22       : wh +16.23[+4.88,+24.91]CLEAR | b20 +48.87[+36.32,+59.14]CLEAR | b200 +42.17[+25.54,+57.77]CLEAR
+    drar - gated_no_probe : wh +2.23[-2.35,+9.82]open | b20 +2.18[-3.67,+8.10]open | b200 +9.42[-2.60,+22.23]open
+    drar - random_probe   : wh +3.34[-1.23,+10.74]open | b20 +3.07[-2.70,+8.85]open | b200 +8.65[-6.06,+23.81]open
+    drar - count_explore  : wh -2.62[-11.53,+4.64]open | b20 +1.69[-9.01,+11.49]open | b200 +6.30[-8.98,+22.75]open
+    drar - info_gain_probe: wh +1.39[-0.78,+3.53]open | b20 +0.93[-3.76,+5.23]open | b200 +8.28[-5.87,+23.98]open
+
+=== SECOND COUNT v23: evalA | hidden_two ===
+  bank_v22       : wh -1.190 b20 -1.480 n20 -3.348
+  gated_no_probe : wh -1.003 b20 -1.302 n20 -3.370
+  random_probe   : wh -1.003 b20 -1.302 n20 -3.370
+  count_explore  : wh -1.003 b20 -1.302 n20 -3.370
+  info_gain_probe: wh -1.003 b20 -1.302 n20 -3.370
+  drar_probe     : wh -1.003 b20 -1.302 n20 -3.370
+  oracle         : wh -0.928 b20 -0.904 n20 -3.007
+    drar - bank_v22       : wh +0.187[+0.164,+0.210]CLEAR | b20 +0.178[+0.098,+0.263]CLEAR
+    drar - gated_no_probe : wh +0.000[+0.000,+0.000]open | b20 +0.000[+0.000,+0.000]open
+    drar - random_probe   : wh +0.000[+0.000,+0.000]open | b20 +0.000[+0.000,+0.000]open
+    drar - count_explore  : wh +0.000[+0.000,+0.000]open | b20 +0.000[+0.000,+0.000]open
+    drar - info_gain_probe: wh +0.000[+0.000,+0.000]open | b20 +0.000[+0.000,+0.000]open
+
+Hidden_two gap closed=79.1% | EvalA rec(drar=81.3%, gate=81.3%)
+Line 1 (Closes v22 Chasm): True
+Line 2 (DRAR > Rivals in hidden_four): False
+Line 3 (DRAR > InfoGain under Distractors & Visual Non-Reg): False
+Line 4 (No Eval A Regression): True
