@@ -30,5 +30,21 @@ Seen before this was written: one life (66,000,000, 4 steps), to see that it is 
 
 The council's words: `council_reach.txt` (31 December, 01:58 to 01:59, one round; opinions, no sign-off).
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 02:10; 192 lives lived once more on the Uzbekistan PC, all 192 the very same as before; `knows_try_out.txt`, `knows_ask_out.txt`)
+**Neither. No signal tells him, and no one lesson does both.**
+
+| from the same moments, 24 Bobs, then 48 others | at once | 4 steps after | 8 steps | dice |
+|---|---|---|---|---|
+| 0, the old one | **+78, +84** | +27, +31 | +3 | +37 |
+| .5 | +67, +69 | +40, +41 | +14 | +58 |
+| *both*, added | +68, +68 | +37, +39 | +12 | +51 |
+| .9 cut | +49, +46 | +42, +46 | +18 | +53 |
+| .9 uncut | +37, +31 | **+54, +57** | **+39** | **+65** |
+
+1. **Lessons.** Only the old one itself (and the old one held more strongly) stays within 5 of the old one at once; so by the rule nothing was chosen. Holding the lines more strongly, the mend that three of the council hoped for, does not take the trade away: it makes late food worse (.9 cut +46, +38, +22) and at once hardly better. Everything between lies between: what is won late is lost at once. (On the 48: .5 minus old, at once -15 [-20, -10], late +10 [+5, +16]; both -16 and +8.)
+2. **Signals.** On the 24, (a) was least bad (right in 55 of 100 at once, 73 late). On the 48 others: **43 at once, 74 late. Not there.** The others too (b 38 and 78, b2 43 and 59, c 47 and 46). The council's favourite, b, says "the longer one" nearly everywhere.
+   Why, as I read it: the longer lesson really does foretell better what comes, also where food works at once, and still chooses worse there. **Who foretells better is not who chooses better.**
+
+**Guesses:** a 10 to 40, b 35 to 75, c 10 to 25: all no. "One lesson does both", I 35: no.
+
+**Counted afterwards, a hint (`feels_out.txt`).** Two Bobs of the same number in the same room, one by the old lesson, one by the cut one, mean hunger from step 2,000 to 8,000: food 4 steps late 36.7 and 24.0, less hungry with the longer lesson in 94 of 100 (48 Bobs); at once 13.8 and 15.1, less hungry with the OLD one in 67 of 100. **So his own hunger does tell, and loudly where it matters:** what he would lose by the wrong one is 12.7 where food is late and 1.3 where it works at once. He would not have to foretell which way of learning is right; he would have to live by it and feel. That is what the plan page `which_way_serves_v1.md` asks the creator about. **Nothing of it is built.**

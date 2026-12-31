@@ -1,0 +1,24 @@
+the good one first minus the bad one first, of 100 tries, from the very same moments of the old copy's lives (0: 24 Bobs, 4: 24 Bobs, 8: 24 Bobs, dice: 24 Bobs)
+  0            +78    +27     +3    +37   mean +36
+  0 h.01       +81    +12     -0    +26   mean +30
+  0 h.1        +67     +0     -6     +9   mean +17
+  .5           +67    +40    +14    +58   mean +45
+  .9           +37    +54    +39    +65   mean +49
+  .9 h.01      +32    +55    +44    +65   mean +49
+  .9 h.1       +28    +33    +19    +40   mean +30
+  cut          +49    +42    +18    +53   mean +41
+  cut h.01     +53    +41     +9    +45   mean +37
+  cut h.1      +51    +21     -1    +28   mean +25
+  both         +68    +37    +12    +51   mean +42
+which lesson is right here, 0 or cut? of 100 lives (ties left out) the signal names the one that does better in his exam
+     the longer one IS better in, of 100: 0 0 (of 22), 4 77 (of 22), 8 73 (of 22), dice 70 (of 23)
+  a  0 55, 4 73, 8 77, dice 70   mean of the signal: 0 -0.006, 4 +0.060, 8 +0.027, dice +0.026
+  b  0 27, 4 73, 8 59, dice 61   mean of the signal: 0 +0.023, 4 +0.034, 8 +0.013, dice +0.017
+  b2 0 27, 4 41, 8 50, dice 57   mean of the signal: 0 +0.017, 4 -0.002, 8 -0.003, dice -0.006
+  c  below 0.827 the longer one: 0 55, 4 55, 8 73, dice 52   mean: 0 0.815, 4 0.830, 8 0.822, dice 0.825
+which lesson is right here, 0 or .9? of 100 lives (ties left out) the signal names the one that does better in his exam
+     the longer one IS better in, of 100: 0 0 (of 24), 4 83 (of 24), 8 91 (of 23), dice 88 (of 24)
+  a  0 17, 4 83, 8 87, dice 92   mean of the signal: 0 +0.029, 4 +0.096, 8 +0.107, dice +0.081
+  b  0 12, 4 79, 8 91, dice 83   mean of the signal: 0 +0.062, 4 +0.080, 8 +0.059, dice +0.067
+  b2 0 29, 4 38, 8 57, dice 38   mean of the signal: 0 +0.028, 4 -0.014, 8 +0.000, dice -0.014
+  c  below 0.690 the longer one: 0 62, 4 38, 8 78, dice 50   mean: 0 0.709, 4 0.682, 8 0.632, dice 0.658
