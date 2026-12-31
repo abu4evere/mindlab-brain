@@ -47,5 +47,16 @@ All three asked say: no, it is body, not meaning; every moment in it is his own.
 | DeepSeek | 15 | 35 | 30 | 20 | 30 |
 | Grok | no answer (free limit) | | | | |
 
+## The first 24, and who is chosen (written 05:13, before any of the others lived; `whole_memory_choose_out.txt`)
+| 24 Bobs | now | long | half | halfcut |
+|---|---|---|---|---|
+| food at once | +76 | +84 | +80 | +81 |
+| food 4 steps late | +41 | +40 | **+53** | +41 |
+| Snake, apples | 11.4 | 10.8 | 10.9 | 12.4 |
+| Button World, hunger | 4.3 | 4.6 | 4.7 | 4.6 |
+
+All three may be chosen; the best 4 steps late is **half**. So L = half, and *long* lives beside it. The differences here are small beside their spread (4 late: half minus now +12, half of the interval 18), so the choice is a weak one and says nothing yet.
+(The run on the Uzbekistan PC was cut off at 117 lives while its owner played; the rest was lived on this PC and there. Four lives were lived on both: the very same.)
+
 ## What came out
 (not yet)

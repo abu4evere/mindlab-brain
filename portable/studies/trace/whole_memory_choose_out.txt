@@ -1,0 +1,4 @@
+food at once, 24 Bobs, good first minus bad first of 100 (mean hunger from step 2,000): now +76 (14.2); long +84 (14.3); half +80 (13.1); halfcut +81 (14.1)
+food 4 steps late, 24 Bobs, good first minus bad first of 100 (mean hunger from step 2,000): now +41 (33.6); long +40 (32.4); half +53 (27.1); halfcut +41 (29.5)
+Snake, 24 Bobs, apples a life (hunger in Button World; Snake again): now 11.4 (4.3; 11.1); long 10.8 (4.6; 9.1); half 10.9 (4.7; 10.6); halfcut 12.4 (4.6; 10.7)
+may be chosen: ['long', 'half', 'halfcut'] | chosen: half
