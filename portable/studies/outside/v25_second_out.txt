@@ -1,0 +1,53 @@
+
+=== SECOND COUNT v25: evalB | hidden_two ===
+  bank_v22            : wh  38.39 b20 -19.38 n20 -42.19 sv  25.5% K 4.2
+  v23_gated           : wh  60.95 b20  51.07 n20 -26.42 sv  50.7% K 2.1
+  v25_gating_clean    : wh  65.63 b20  58.28 n20 -26.88 sv  61.0% K 2.0
+  v25_coherent_only   : wh  64.33 b20  46.48 n20 -26.25 sv  58.9% K 2.0
+  v25_full            : wh  64.33 b20  46.48 n20 -26.25 sv  58.9% K 2.0
+  oracle              : wh  71.10 b20  72.81 n20   1.41 sv  67.9% K 2.0
+    v25_full - bank_v22          : wh +25.94[+21.68,+29.98]CLEAR | sv +33.4[+26.3,+39.8]CLEAR | b20 +65.86[+57.19,+74.38]CLEAR
+    v25_full - v23_gated         : wh +3.38[-2.55,+9.59]open | sv +8.2[-3.1,+19.1]open | b20 -4.59[-14.14,+4.55]open
+    v25_full - v25_gating_clean  : wh -1.29[-3.27,+0.61]open | sv -2.1[-5.0,+0.9]open | b20 -11.80[-17.11,-6.64]WORSE
+    v25_full - v25_coherent_only : wh +0.00[+0.00,+0.00]open | sv +0.0[+0.0,+0.0]open | b20 +0.00[+0.00,+0.00]open
+
+=== SECOND COUNT v25: evalB | hidden_four ===
+  bank_v22            : wh  27.38 b20  -3.23 n20  -6.98 sv  23.5% K 4.2
+  v23_gated           : wh  30.32 b20  26.95 n20  -2.67 sv  15.3% K 2.1
+  v25_gating_clean    : wh  32.12 b20  22.50 n20 -11.67 sv  27.6% K 2.0
+  v25_coherent_only   : wh  35.16 b20  25.36 n20 -11.98 sv  31.4% K 3.2
+  v25_full            : wh  35.16 b20  25.36 n20 -11.98 sv  31.4% K 3.2
+  oracle              : wh  50.84 b20  51.67 n20   8.96 sv  53.7% K 4.0
+    v25_full - bank_v22          : wh +7.78[+4.84,+10.64]CLEAR | sv +7.8[+2.6,+13.2]CLEAR | b20 +28.59[+20.88,+36.14]CLEAR
+    v25_full - v23_gated         : wh +4.84[+1.68,+7.78]CLEAR | sv +16.1[+10.5,+22.2]CLEAR | b20 -1.58[-8.11,+4.95]open
+    v25_full - v25_gating_clean  : wh +3.04[+0.70,+5.20]CLEAR | sv +3.8[-0.2,+7.8]open | b20 +2.87[-3.23,+9.06]open
+    v25_full - v25_coherent_only : wh +0.00[+0.00,+0.00]open | sv +0.0[+0.0,+0.0]open | b20 +0.00[+0.00,+0.00]open
+
+=== SECOND COUNT v25: evalB | distractor_four ===
+  bank_v22            : wh  22.26 b20  -3.96 n20  -5.42 sv  19.8% K 4.5
+  v23_gated           : wh  22.16 b20  19.52 n20  -5.10 sv  10.0% K 2.0
+  v25_gating_clean    : wh  24.28 b20  16.81 n20  -9.25 sv  20.2% K 2.1
+  v25_coherent_only   : wh  25.87 b20  18.89 n20  -6.75 sv  20.4% K 2.9
+  v25_full            : wh  25.87 b20  18.89 n20  -6.75 sv  20.4% K 2.9
+  oracle              : wh  43.87 b20  47.33 n20   9.48 sv  47.5% K 4.0
+    v25_full - bank_v22          : wh +3.60[-0.37,+7.12]open | sv +0.7[-4.0,+5.6]open | b20 +22.85[+15.30,+30.23]CLEAR
+    v25_full - v23_gated         : wh +3.70[-0.56,+8.43]open | sv +10.4[+6.1,+14.9]CLEAR | b20 -0.63[-7.76,+6.77]open
+    v25_full - v25_gating_clean  : wh +1.58[-0.99,+4.46]open | sv +0.2[-3.3,+4.0]open | b20 +2.08[-3.18,+7.45]open
+    v25_full - v25_coherent_only : wh +0.00[+0.00,+0.00]open | sv +0.0[+0.0,+0.0]open | b20 +0.00[+0.00,+0.00]open
+
+=== SECOND COUNT v25: evalB | visual_two ===
+  bank_v22            : wh  42.75 b20  -0.62 n20  -4.69 sv  34.9% K 5.2
+  v23_gated           : wh  56.15 b20  44.30 n20 -18.44 sv  39.1% K 2.1
+  v25_gating_clean    : wh  58.57 b20  46.17 n20 -24.06 sv  50.7% K 2.0
+  v25_coherent_only   : wh  57.59 b20  41.02 n20 -25.94 sv  46.8% K 2.0
+  v25_full            : wh  57.59 b20  41.02 n20 -25.94 sv  46.8% K 2.0
+  oracle              : wh  69.42 b20  69.84 n20   7.81 sv  67.8% K 2.0
+    v25_full - bank_v22          : wh +14.84[+8.85,+20.52]CLEAR | sv +11.9[+1.7,+21.6]CLEAR | b20 +41.64[+30.70,+52.11]CLEAR
+    v25_full - v23_gated         : wh +1.44[-5.34,+8.21]open | sv +7.8[-4.1,+18.7]open | b20 -3.28[-10.70,+3.98]open
+    v25_full - v25_gating_clean  : wh -0.98[-2.85,+0.81]open | sv -3.9[-8.4,+0.9]open | b20 -5.16[-10.23,-0.70]WORSE
+    v25_full - v25_coherent_only : wh +0.00[+0.00,+0.00]open | sv +0.0[+0.0,+0.0]open | b20 +0.00[+0.00,+0.00]open
+
+Hidden_two gap closed=71.4%
+Line 1 (Total 4-World Victory): False
+Line 2 (Coherence + Surprise Scout > Clean v23 Fixes): True
+Line 3 (Preserves & Improves 2-World & Visual Wins): False
