@@ -63,7 +63,7 @@ All found by reading helpers; the details, links and what was really read stand 
 
 **Not found:** anybody who let birth and death choose how far ahead a creature looks. One search; no claim that nobody did.
 
-## How do others find out what an outcome was for, when it comes late? (30 December 2026, 23:33, while the late food Bobs were living)
+## How do others find out what an outcome was for, when it comes late? (30 December 2026, 23:32, while the late food Bobs were living)
 | Who | What was found | The lesson for Bob | Read |
 |---|---|---|---|
 | **Mice and a late bellyache** (Nature 2025, [PMC12176619](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176619/)) | they drank a sweet drink, new or known; about 30 minutes later they felt sick. The sickness woke up again the cells that had stood for the **new** taste, not those of a known one, and two days later they avoided the new one. Making only the "sick" cells fire was enough to teach it; without them it was not learned well | the lesson does not fade evenly over all that was before. When something is felt in the body, what was **new** shortly before is brought back and gets the blame. Bob's reach is even: every step before gets its share, less the longer ago. A way of learning, no gift, as long as nobody says which thing is meant | first sixth in full, the rest a summary |
