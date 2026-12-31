@@ -1,0 +1,13 @@
+lives of before, number for number: 8 of 8
+good                         apples  14.2 | steps lived  326 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+good + lived by the good     apples  16.6 | steps lived  332 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+good + lived by the young    apples  11.0 | steps lived  273 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+good + lived by the dice     apples   1.2 | steps lived  168 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+young                        apples   6.2 | steps lived  209 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+young + lived by the young   apples   6.4 | steps lived  238 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+young + lived by the good    apples   5.1 | steps lived  221 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+young + lived by the dice    apples   2.7 | steps lived  187 of 600 | held [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+
+real	3m3.116s
+user	0m0.000s
+sys	0m0.015s

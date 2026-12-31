@@ -14,7 +14,7 @@ import whole_memory as W
 from knows import lines
 
 T, V = W.T, W.V
-OUT, OWN, ENOUGH, MORE, FIRST = T.K.HERE.parents[1] / "output" / "young", 5_000, 7_500, 2_500, 2_500
+OUT, OWN, ENOUGH, MORE, FIRST = T.K.HERE.parents[1] / "output" / "young_dice", 5_000, 7_500, 2_500, 2_500
 BOBS, SOLVE = range(65_001_136, 65_001_256), T.Reach.solve
 
 
@@ -70,14 +70,15 @@ def live(i, order=("good", "young", "dice")):
             p.__dict__.update(by or mine)
             p.learn_, p.lay = lambda *a: None, lambda: None
             if by is None:
-                own, toss = p.plan, np.random.default_rng([seed, 79])
-                p.plan = lambda z, k, *a: (own(z, k, *a), (int(toss.integers(k)), 0))[1]
+                own, toss = ag.plan_fn, np.random.default_rng([seed, 79])   # not p.plan: the brain holds its own handle on it (see the note in young_v1.md, "The dice were not dice")
+                ag.plan_fn = lambda z, k, *a: (own(z, k, *a), (int(toss.integers(k)), 0))[1]
             try:
                 was(self, seed, [one(k) for k in range(600)])
             finally:
                 p.learn_ = learn
                 del p.lay
-                p.__dict__.pop("plan", None)
+                if by is None:
+                    ag.plan_fn = own
                 p.__dict__.update(mine)
             assert p.n == n + MORE
             return seen
@@ -143,7 +144,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "check":
         r = live(31_000_003)
-        print("moments", r["n"], {k: int(v.sum()) for k, v in base(r["n"]).items()}, "| nothing stays:", r["exam"]["own"] == r["exam"]["own again"], "| sorts of answers", len({tuple(q) for q in r["exam"].values()}), "of", len(r["exam"]), "| new lives", {k: len(v) for k, v in r["new"].items()}, "| what is kept of a moment:", r["big"], sorted(k for k in r["exam"]), f"| {r['seconds']:.0f} s")
+        print("moments", r["n"], {k: int(v.sum()) for k, v in base(r["n"]).items()}, "| nothing stays:", r["exam"]["own"] == r["exam"]["own again"], "| sorts of answers", len({tuple(q) for q in r["exam"].values()}), "of", len(r["exam"]), "| apples", {k: sum(e[0] for e in v) for k, v in r["new"].items() if k == "dice"}, "| new lives", {k: len(v) for k, v in r["new"].items()}, "| what is kept of a moment:", r["big"], sorted(k for k in r["exam"]), f"| {r['seconds']:.0f} s")
         s = live(31_000_003, ("dice", "young", "good"))
         print("the same when they are lived in the other order:", s["exam"] == r["exam"] and s["new"] == r["new"])
     elif a[0] == "run":

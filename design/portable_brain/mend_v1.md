@@ -44,3 +44,5 @@ The good one's 2,500 steps were the better life (98 apples against 56), and yet 
 **Guesses:** I 70, 60, 50, all three 40: they held. Known before us: Ostrovski and others 2021 (see above).
 
 **After the council (06:51, `council_snake_memory.txt`, round 3).** Gemini: the sentence is earned with its limits beside it. ChatGPT and DeepSeek: a little too much; the words to use are: **"in Snake a lesson made worse on purpose recovered clearly by what its own choices led to, and much less by as much life lived by a better lesson."** Not said: that he saw his mistake. On learning from others by his own senses: ChatGPT and Gemini, something, indirectly (a rich life to look at is not the same as a useful one); DeepSeek, almost nothing; all three: it was not tested here.
+
+**Added 07:38, after `young_v1.md` (65 other practice Bobs).** For a lesson nobody spoiled, his own very first one, M1 did not come again: 7.0 before, 7.8 after living by it, +0.7 [-0.4, +1.8], not shown. So the leap from 5.4 to 9.8 must not be told without saying that I had spoiled that lesson; it may be partly the way I did it. M2 and M3 came again: +1.7 [+0.5, +2.9] and +4.5 [+2.9, +6.1].

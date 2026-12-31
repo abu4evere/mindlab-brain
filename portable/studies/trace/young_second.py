@@ -3,7 +3,7 @@ import json
 import random
 from pathlib import Path
 
-OUT, dice = Path(__file__).resolve().parents[2] / "output" / "young", random.Random(14)
+OUT, dice = Path(__file__).resolve().parents[2] / "output" / "young_dice", random.Random(14)
 mean = lambda x: sum(x) / len(x)
 bobs = []
 for i in range(65_001_136, 65_001_256):
