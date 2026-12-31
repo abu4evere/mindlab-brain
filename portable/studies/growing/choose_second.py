@@ -11,7 +11,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "output" / "choose"
 load = lambda p: json.loads(p.read_text()) if p.exists() else None
-KIND = {"at once, price": "0_0.2", "late, price": "4_0.2", "at once, free": "0_0", "late, free": "4_0"}
+KIND = {"at once, price": "0_0.2", "late, price": "2_0.2", "at once, free": "0_0", "late, free": "2_0"}
 
 
 def share(x, a, b):
@@ -54,7 +54,7 @@ def t_range(d):
 
 what = sys.argv[1] if len(sys.argv) > 1 else "dose"
 if what == "dose":
-    for late in (0, 4):
+    for late in (0, 2, 4):
         for m in (1_000, 2_500, 5_000, 10_000):
             print(late, m, [round(st.mean([100 * sum(x["children"] for x in r["lives"] if x["generation"] == 0) / 12 for r in R]), 1) if (R := [q for s in range(1_136, 1_142) if (q := load(OUT / "dose" / f"{late}_{m}_{b}" / f"{s}.json"))]) else None for b in ("0.0", "0.5", "0.9")])
 if what == "long":
@@ -78,7 +78,7 @@ if what == "long":
         print("L3 memory, price minus free:", t_range([(M["at once, price"][s] - M["at once, free"][s] + M["late, price"][s] - M["late, free"][s]) / 2 for s in S]))
 if what == "moved":
     kids = lambda late, w, s: 100 * sum(x["children"] for x in load(OUT / "moved" / f"{late}_{w}" / f"{s}.json")["lives"] if x["generation"] == 0) / 12
-    S = [s for s in range(1_240, 1_264) if all((OUT / "moved" / f"{a}_{w}" / f"{s}.json").exists() for a in (0, 4) for w in ("first", "0", "4"))]
-    print("L4 at home minus away:", t_range([kids(0, "0", s) - kids(0, "4", s) + kids(4, "4", s) - kids(4, "0", s) for s in S]))
-    for late, w in ((0, "0"), (4, "4")):
+    S = [s for s in range(1_240, 1_264) if all((OUT / "moved" / f"{a}_{w}" / f"{s}.json").exists() for a in (0, 2) for w in ("first", "0", "2"))]
+    print("L4 at home minus away:", t_range([kids(0, "0", s) - kids(0, "2", s) + kids(2, "2", s) - kids(2, "0", s) for s in S]))
+    for late, w in ((0, "0"), (2, "2")):
         print("chosen minus first, land", late, t_range([kids(late, w, s) - kids(late, "first", s) for s in S]))

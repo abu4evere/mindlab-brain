@@ -61,3 +61,19 @@ New lands 1240 to 1263, 12 newborns alike in kind, 8,000 steps, with the numbers
 Learning numbers that are inherited, chosen by who has children: Elfwing, Uchibe and Doya 2008, Elfwing's thesis 2007 [search summaries]. How far to reach back: Kearns and Singh 2000. Remembering costs flies something: Mery and Kawecki 2005 [told in another paper]. Reach and memory among the inherited numbers was not found in one search. That is no proof.
 
 **Numbers:** Bobs 67,000,000 + 10,000 x land + name (part 0), 70,000,000 + 10,000 x (land - 1200) + name (parts 1 and 2). None of these lands has been looked at.
+
+---
+
+## Part 0, what came (31 December, 08:53; 144 small lands, `choose_dose_out.txt`, two counts the same)
+Children of 100 newborns:
+| memory | at once: reach 0 | .5 | .9 | 4 steps late: reach 0 | .5 | .9 |
+|---|---|---|---|---|---|---|
+| 1,000 | 154 | 136 | 110 | 4 | 11 | 25 |
+| 2,500 | 214 | 201 | 174 | 6 | 24 | 72 |
+| 5,000 | 246 | 218 | 197 | 11 | 40 | 93 |
+| 10,000 | 211 | 201 | 162 | 4 | 31 | 79 |
+
+**There is a slope, and it runs the other way in the two lands:** the shorter the reach the more children where food works at once, the longer the more where it works late. In both lands about 5,000 moments did best at this price; more memory found as much food or more, and paid for it. A look (six lands each), no test.
+
+**The rule of the plan speaks:** the first ones' setting has 40 children of 100 where food works 4 steps late, fewer than 50. So in parts 1 and 2 the food of the late land works **2 steps late**, and part 0 is done again for 2 steps. Written before it: if the first ones have fewer than 50 there too, 1 step. Nothing else changes. (Changed in the code: the one number, and where it is named.)
+**Expected for memory now:** it begins where it is best, so L3 can only come from the free lands growing larger memories. My guess for L3 falls from 80 to 60.

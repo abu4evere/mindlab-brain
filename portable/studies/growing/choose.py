@@ -5,8 +5,8 @@ Two numbers a child gets from its parent, moved a little by dice; what was learn
 Both are thrown back at their ends as from a wall, so that no end holds them.
 Two laws of this land only:
   memory costs food     he burns 1 + price x (M / 5,000 - 1) / 2 times the usual hunger, paid for what he can keep; the law of look 71 (slope.py), price .2, and 0 = free
-  late                  what a bite does comes `after` steps later (0 or 4), for good and bad alike
-  python choose.py dose workers                         newborns, all alike, with fixed M and r
+  late                  what a bite does comes `after` steps later, for good and bad alike (part 0: 0, 4 and 2; parts 1 and 2: 0 and LATE)
+  python choose.py dose workers [after,...]             newborns, all alike, with fixed M and r
   python choose.py run workers after:price,...          the long lands; what is done is skipped
   python choose.py transplant workers                   newborns with the numbers the lands chose, at home and in the other land
   python choose.py state | dosed | show | moved | check"""
@@ -29,7 +29,8 @@ from portable.worlds.growing import More  # noqa: E402
 
 A, OUT = B.O.W.A, HERE.parents[1] / "output" / "choose"
 FIRST, LEAST, MOST, SPREAD = (5_000, .5), (250, 0.0), (10_000, .98), (.15, .1)
-KINDS, LONG, LANDS, THROWS, LAST = ("0:0.2", "4:0.2", "0:0", "4:0"), 160_000, range(1_224, 1_240), 2_000, 9
+LATE = 2                                                                    # by the rule of the plan: at 4 the first ones had 40 children of 100 (part 0, 31 Dec 2026)
+KINDS, LONG, LANDS, THROWS, LAST = ("0:0.2", f"{LATE}:0.2", "0:0", f"{LATE}:0"), 160_000, range(1_224, 1_240), 2_000, 9
 DOSE, DOSED, NEW, NEWLANDS = [(m, r) for m in (1_000, 2_500, 5_000, 10_000) for r in (0.0, .5, .9)], range(1_136, 1_142), 12, range(1_240, 1_264)
 file = lambda kind, s: OUT / kind.replace(":", "_") / f"{s}.json"
 dose_file = lambda after, m, r, s: OUT / "dose" / f"{after}_{m}_{r}" / f"{s}.json"
@@ -199,7 +200,7 @@ ci = lambda d: 2.0 * np.std(d, ddof=1) / len(d) ** .5
 
 def dosed():
     first = lambda r: [x for x in r["lives"] if x["parent"] < 0]
-    for after in (0, 4):
+    for after in (0, 2, 4):
         print(f"\nfood works {after} steps after the bite; 12 newborns alike, 8,000 steps, memory at its price: children of 100 | steps lived | good bites and bad bites in 1,000 steps")
         for m in (1_000, 2_500, 5_000, 10_000):
             for r in (0.0, .5, .9):
@@ -264,16 +265,17 @@ def show():
         line("L2 reach, late minus at once, the same land", [E[KINDS[1]][s][1] - E[KINDS[0]][s][1] for s in S])
         line("told: memory, late minus at once", [E[KINDS[1]][s][0] - E[KINDS[0]][s][0] for s in S])
     if all(k in E for k in KINDS) and (S := sorted(set.intersection(*(set(E[k]) for k in KINDS)))):
-        line("L3 memory, at its price minus free, both kinds of land", [(E["0:0.2"][s][0] - E["0:0"][s][0] + E["4:0.2"][s][0] - E["4:0"][s][0]) / 2 for s in S])
+        line("L3 memory, at its price minus free, both kinds of land", [(E[KINDS[0]][s][0] - E[KINDS[2]][s][0] + E[KINDS[1]][s][0] - E[KINDS[3]][s][0]) / 2 for s in S])
 
 
 def moved():
     first = lambda r: 100 * np.mean([x["children"] for x in r["lives"] if x["parent"] < 0])
-    S = [s for s in NEWLANDS if all(moved_file(a, w, s).exists() for a in (0, 4) for w in ("first", "0", "4"))]
-    c = {(a, w): np.array([first(json.loads(moved_file(a, w, s).read_text())) for s in S]) for a in (0, 4) for w in ("first", "0", "4")}
+    whose, L = ("first", "0", str(LATE)), LATE
+    S = [s for s in NEWLANDS if all(moved_file(a, w, s).exists() for a in (0, L) for w in whose)]
+    c = {(a, w): np.array([first(json.loads(moved_file(a, w, s).read_text())) for s in S]) for a in (0, L) for w in whose}
     print(len(S), "new lands; children of 100: " + "; ".join(f"land {a}, numbers of {w}: {v.mean():.0f}" for (a, w), v in c.items()))
     dice = np.random.default_rng(1)
-    for name, d in (("L4 at home minus away, both lands together", c[0, "0"] - c[0, "4"] + c[4, "4"] - c[4, "0"]), ("told: chosen minus first, late land", c[4, "4"] - c[4, "first"]), ("told: chosen minus first, at once", c[0, "0"] - c[0, "first"])):
+    for name, d in (("L4 at home minus away, both lands together", c[0, "0"] - c[0, whose[2]] + c[L, whose[2]] - c[L, "0"]), ("told: chosen minus first, late land", c[L, whose[2]] - c[L, "first"]), ("told: chosen minus first, at once", c[0, "0"] - c[0, "first"])):
         lo, hi = np.percentile(d[dice.integers(len(d), size=(20_000, len(d)))].mean(1), [.5, 99.5])
         print(f"{name}: {d.mean():+.0f} [{lo:+.0f}, {hi:+.0f}]{'  CLEAR' if lo * hi > 0 else ''}")
 
@@ -323,11 +325,11 @@ if __name__ == "__main__":
         for part in map(int, a[1:] or "123"):
             check(part)
     elif a[0] == "dose":
-        run(int(a[1]), [("dose", after, m, r, s) for s in DOSED for m, r in DOSE for after in (0, 4) if not dose_file(after, m, r, s).exists()])
+        run(int(a[1]), [("dose", after, m, r, s) for s in DOSED for m, r in DOSE for after in (map(int, a[2].split(",")) if len(a) > 2 else (0, 4)) if not dose_file(after, m, r, s).exists()])
     elif a[0] == "run":
         run(int(a[1]), [("long", k, s) for s in LANDS for k in (a[2].split(",") if len(a) > 2 else KINDS[:2]) if not file(k, s).exists()])
     elif a[0] == "transplant":
-        run(int(a[1]), [("moved", after, w, s) for s in NEWLANDS for after in (0, 4) for w in ("first", "0", "4") if not moved_file(after, w, s).exists()])
+        run(int(a[1]), [("moved", after, w, s) for s in NEWLANDS for after in (0, LATE) for w in ("first", "0", str(LATE)) if not moved_file(after, w, s).exists()])
     elif a[0] == "state":
         for p in sorted(OUT.glob("*/*.far")):
             if not p.with_suffix(".json").exists():
