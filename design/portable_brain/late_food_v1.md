@@ -56,5 +56,32 @@ The council's words and what I took over: `council_late.txt`.
 ## What is known already
 Nothing here is an invention. A lesson that reaches back: eligibility traces (Sutton 1988; Watkins 1989), uncut (Peng and Williams 1996; Kozuno and others 2021, arXiv 2103.00107), drawn with least squares (Geist and Scherrer, arXiv 1304.3999). Rats learn to press a lever for food that comes unsignalled up to 30 seconds later (Lattal and Gleeson 1990). What is asked here is only whether this small copy, who has nobody telling him that he bit, does it too.
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 00:32; 336 practice lives on this PC, a look and no proof; `late_show_out.txt`, `late_second_out.txt`; both counts agree on every line)
+Bites the good fruit first minus bites the bad one first, of 100 tries:
+
+| | at once | 4 steps after | by dice, 2 to 6 | 8 steps after |
+|---|---|---|---|---|
+| the copy as he was | +78 | +27 [+14, +40] | +37 [+22, +51] | +3 [-7, +13] |
+| **the new copy, uncut** | +64 | **+64 [+56, +73]** | **+59 [+52, +66]** | **+46 [+35, +57]** |
+| **the new copy, cut** | | **+61 [+53, +69]** | **+57 [+47, +67]** | |
+| GIVEN (another one's bites) | | -3 [-11, +5] | -1 [-9, +6] | |
+| Bob himself | +58 | +6 [-1, +12] | | |
+
+| line | 4 steps (a) | by dice (b) |
+|---|---|---|
+| 1 goes to the good one | yes | yes |
+| 2 more than the copy as he was | +38 [+23, +52] yes | +23 [+9, +36] yes |
+| 3 more than GIVEN | +67 [+55, +80] yes | +60 [+53, +68] yes |
+| 4 same moments, other lesson | +36 [+27, +45] yes | +35 [+27, +43] yes |
+| 7 the cut copy more than the copy as he was | +34 [+18, +50] yes | +20 [+4, +37] yes |
+
+**All four lines hold, for 4 steps and by dice. In the words fixed before: he finds out which food is good although it works late, and the reach does it.**
+Line 6 yes: the reach adds +52 [+39, +64] more at 4 steps than at once; it is the lateness that it mends, it does not help everywhere.
+**Line 5 no:** where food works at once the uncut one is worse than the old one (-14 [-26, -2]). The reach costs something where nothing is late.
+**Cut beside uncut:** no difference shown for late food (+3 and +2). And the cut one keeps Snake, the uncut one does not (`reach_snake_v1.md`). At once the cut one was not asked here.
+
+**In their lives** (last 2,000 steps, for 1,000 steps; bodies in 8,000 steps), food 4 steps late: the old copy 45 good and 21 bad fruits, hunger 37, 44 bodies; uncut 65 and 9, 20, 15 bodies; cut 68 and 21, 24, 17 bodies; Bob himself 26 and 21, 50, 82 bodies.
+
+**Not said:** that he understands lateness or remembers the bite. The law was chosen so that lateness is the whole question. Practice Bobs.
+
+**Guesses:** 1a to 4a: I 50, council 25 to 60: it held. 1b to 4b: 15 to 45: it held. Line 5: 55 to 75 of all of us: wrong. Line 6 (50) and 7a (45): held.

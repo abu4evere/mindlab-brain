@@ -1,0 +1,41 @@
+24 practice Bobs. Of 100 tries: bites the good fruit first minus bites the bad one first
+ food works 4 steps after the bite
+  1a  the new copy goes to the good one                                                            +64 [+56, +73]  YES
+  2a  more than the copy as he was (+27 [+14, +40])                                                +38 [+23, +52]  YES
+  3a  more than who gets as much, but by the bites of another (-3 [-11, +5])                       +67 [+55, +80]  YES
+  4a  same moments, other lesson: from the very same moments the lesson that reaches back (+59 [+52, +67]) more than the old (+23 [+12, +34]) +36 [+27, +45]  YES
+      => HE FINDS OUT WHICH FOOD IS GOOD ALTHOUGH IT WORKS LATE, AND THE REACH DOES IT
+ food works 2 to 6 steps, by dice, after the bite
+  1b  the new copy goes to the good one                                                            +59 [+52, +66]  YES
+  2b  more than the copy as he was (+37 [+22, +51])                                                +23 [+9, +36]  YES
+  3b  more than who gets as much, but by the bites of another (-1 [-9, +6])                        +60 [+53, +68]  YES
+  4b  same moments, other lesson: from the very same moments the lesson that reaches back (+62 [+55, +69]) more than the old (+27 [+18, +37]) +35 [+27, +43]  YES
+      => HE FINDS OUT WHICH FOOD IS GOOD ALTHOUGH IT WORKS LATE, AND THE REACH DOES IT
+ food works at once
+  5   kept: new copy (+64 [+54, +74]) minus the copy as he was (+78 [+72, +84]), above -10         -14 [-26, -2]  no
+ is it the lateness that the reach mends, or does it help everywhere?
+  6   what the reach adds at 4 steps, more than what it adds at once                               +52 [+39, +64]  YES
+ second question: the lesson cut where he did not do what he now thinks best
+  7a  cut, 4: goes to the good one, more than the copy as he was                                   +34 [+18, +50]  YES
+      cut +61 [+53, +69]; uncut minus cut +3 [-7, +14]: no difference shown
+  7b  cut, dice: goes to the good one, more than the copy as he was                                +20 [+4, +37]  YES
+      cut +57 [+47, +67]; uncut minus cut +2 [-10, +14]: no difference shown
+ TOLD ONLY
+  8 steps after: new copy +46 [+35, +57], the copy as he was +3 [-7, +13], new more than old +43 [+26, +60]
+  Bob himself: at once +58 [+54, +63], 4 steps after +6 [-1, +12]
+  newborns (2 steps old): copy +1 [-2, +4], reach9 +1 [-2, +4], bob +1 [-2, +4]
+  in his life, last 2,000 steps, for 1,000 steps: good fruits, bad ones, hunger (0 to 100); bodies in the whole life; how hungry he was when good things came, when bad ones came
+    copy    0     own      90    5   13      5    13  13
+    reach9  0     own      74    6   15      8    17  16
+    copy    4     own      45   21   37     44    35  35
+    reach9  4     own      65    9   20     15    21  17
+    copy    8     own      38   29   45     73    42  43
+    reach9  8     own      54   15   29     32    29  26
+    copy    dice  own      57   23   30     32    31  29
+    reach9  dice  own      65    9   21     14    21  21
+    cut9    4     own      68   21   24     17    26  23
+    cut9    dice  own      67   18   22     18    24  21
+    bob     0     own      55    8   18      8    23  13
+    bob     4     own      26   21   50     82    45  46
+    reach9  4     given    17   21   20     15    21  17
+    reach9  dice  given    21   19   21     14    21  21
