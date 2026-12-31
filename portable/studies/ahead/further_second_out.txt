@@ -1,0 +1,19 @@
+own   after  1, 24 Bobs: meal - empty +28.2 (chance 0.0000), meal - plain +6.8 (chance 0.0546)  
+own   after  5, 24 Bobs: meal - empty +19.5 (chance 0.0001), meal - plain +5.6 (chance 0.1042)  
+own   after 20, 24 Bobs: meal - empty +9.7 (chance 0.0054), meal - plain -5.3 (chance 0.8881)  
+own   after 60, 24 Bobs: meal - empty +15.7 (chance 0.0007), meal - plain -4.0 (chance 0.8340)  
+far   after  1, 24 Bobs: meal - empty +41.5 (chance 0.0000), meal - plain +14.4 (chance 0.0004)  ACCEPTS
+far   after  5, 24 Bobs: meal - empty +15.8 (chance 0.0001), meal - plain +1.6 (chance 0.3752)  
+far   after 20, 24 Bobs: meal - empty +24.6 (chance 0.0001), meal - plain +6.2 (chance 0.1021)  
+far   after 60, 24 Bobs: meal - empty +18.3 (chance 0.0000), meal - plain +2.2 (chance 0.2804)  
+far5  after  1, 24 Bobs: meal - empty +28.0 (chance 0.0000), meal - plain +11.2 (chance 0.0014)  ACCEPTS
+far5  after  5, 24 Bobs: meal - empty +15.7 (chance 0.0000), meal - plain +2.4 (chance 0.2369)  
+far5  after 20, 24 Bobs: meal - empty +18.2 (chance 0.0003), meal - plain +3.9 (chance 0.2459)  
+far5  after 60, 24 Bobs: meal - empty +13.1 (chance 0.0027), meal - plain -3.9 (chance 0.7903)  
+far9  after  1, 24 Bobs: meal - empty +35.8 (chance 0.0000), meal - plain +23.1 (chance 0.0000)  ACCEPTS
+far9  after  5, 24 Bobs: meal - empty +17.5 (chance 0.0003), meal - plain +2.1 (chance 0.2720)  
+far9  after 20, 24 Bobs: meal - empty +20.1 (chance 0.0001), meal - plain +3.8 (chance 0.2195)  
+far9  after 60, 24 Bobs: meal - empty +14.8 (chance 0.0001), meal - plain -4.8 (chance 0.8524)  
+far   minus Bob himself, mean of 20 and 60: +8.8 (chance 0.0244)  FURTHER
+far5  minus Bob himself, mean of 20 and 60: +4.6 (chance 0.1824)  not shown
+far9  minus Bob himself, mean of 20 and 60: +4.1 (chance 0.2061)  not shown

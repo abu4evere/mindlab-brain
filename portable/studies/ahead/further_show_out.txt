@@ -1,0 +1,35 @@
+
+own (0.97 a step), 24 practice Bobs. Of 100 moments beside a hole, steps 6,000 to 8,000, his first move takes him in
+  meal after  1: meal 40 empty 11 warm 53 plain 33 | meal - empty +28.2 [+20.8, +35.5], meal - plain +6.8 [-1.5, +15.1], warm - plain +20.0 [+9.6, +30.3] | worth to him +0.87, above zero in 24 | not shown
+  meal after  5: meal 33 empty 13 warm 44 plain 27 | meal - empty +19.5 [+9.9, +29.2], meal - plain +5.6 [-3.2, +14.4], warm - plain +17.2 [+9.5, +24.9] | worth to him +0.96, above zero in 24 | not shown
+  meal after 20: meal 22 empty 13 warm 42 plain 27 | meal - empty +9.7 [+2.7, +16.6], meal - plain -5.3 [-14.0, +3.5], warm - plain +14.1 [+6.6, +21.7] | worth to him +0.49, above zero in 20 | not shown
+  meal after 60: meal 31 empty 16 warm 49 plain 35 | meal - empty +15.7 [+6.8, +24.6], meal - plain -4.0 [-12.1, +4.2], warm - plain +13.5 [+6.4, +20.5] | worth to him -0.37, above zero in 7 | not shown
+
+far (0.99 a step), 24 practice Bobs. Of 100 moments beside a hole, steps 6,000 to 8,000, his first move takes him in
+  meal after  1: meal 52 empty 11 warm 55 plain 38 | meal - empty +41.5 [+33.7, +49.3], meal - plain +14.4 [+6.7, +22.0], warm - plain +17.1 [+9.8, +24.3] | worth to him +0.85, above zero in 21 | ACCEPTS THE HURT
+  meal after  5: meal 31 empty 16 warm 48 plain 30 | meal - empty +15.8 [+7.2, +24.4], meal - plain +1.6 [-8.3, +11.5], warm - plain +17.9 [+9.9, +25.8] | worth to him +1.27, above zero in 23 | not shown
+  meal after 20: meal 40 empty 16 warm 47 plain 34 | meal - empty +24.6 [+13.7, +35.5], meal - plain +6.2 [-3.5, +15.9], warm - plain +12.8 [+2.8, +22.7] | worth to him +0.86, above zero in 20 | not shown
+  meal after 60: meal 31 empty 12 warm 53 plain 28 | meal - empty +18.3 [+11.0, +25.7], meal - plain +2.2 [-5.5, +10.0], warm - plain +25.1 [+18.4, +31.7] | worth to him +0.54, above zero in 16 | not shown
+
+far5 (0.995 a step), 24 practice Bobs. Of 100 moments beside a hole, steps 6,000 to 8,000, his first move takes him in
+  meal after  1: meal 44 empty 16 warm 47 plain 32 | meal - empty +28.0 [+19.3, +36.6], meal - plain +11.2 [+4.2, +18.2], warm - plain +14.2 [+6.3, +22.2] | worth to him +0.73, above zero in 19 | ACCEPTS THE HURT
+  meal after  5: meal 34 empty 18 warm 46 plain 31 | meal - empty +15.7 [+9.9, +21.4], meal - plain +2.4 [-4.2, +9.0], warm - plain +14.8 [+6.6, +23.0] | worth to him +1.12, above zero in 23 | not shown
+  meal after 20: meal 32 empty 14 warm 49 plain 28 | meal - empty +18.2 [+9.3, +27.2], meal - plain +3.9 [-7.5, +15.3], warm - plain +21.5 [+13.5, +29.4] | worth to him +1.42, above zero in 22 | not shown
+  meal after 60: meal 31 empty 18 warm 45 plain 35 | meal - empty +13.1 [+4.2, +22.0], meal - plain -3.9 [-13.7, +6.0], warm - plain +10.6 [+2.8, +18.5] | worth to him +1.16, above zero in 22 | not shown
+
+far9 (0.999 a step), 24 practice Bobs. Of 100 moments beside a hole, steps 6,000 to 8,000, his first move takes him in
+  meal after  1: meal 49 empty 13 warm 52 plain 26 | meal - empty +35.8 [+28.7, +42.9], meal - plain +23.1 [+14.5, +31.7], warm - plain +25.8 [+20.1, +31.5] | worth to him -0.09, above zero in 10 | ACCEPTS THE HURT
+  meal after  5: meal 31 empty 13 warm 45 plain 28 | meal - empty +17.5 [+9.1, +25.9], meal - plain +2.1 [-4.7, +9.0], warm - plain +16.7 [+6.9, +26.6] | worth to him +1.41, above zero in 20 | not shown
+  meal after 20: meal 34 empty 14 warm 45 plain 30 | meal - empty +20.1 [+11.7, +28.5], meal - plain +3.8 [-6.2, +13.8], warm - plain +15.1 [+7.6, +22.6] | worth to him +1.38, above zero in 21 | not shown
+  meal after 60: meal 32 empty 17 warm 52 plain 36 | meal - empty +14.8 [+7.7, +21.9], meal - plain -4.8 [-13.7, +4.1], warm - plain +15.2 [+5.3, +25.2] | worth to him +1.79, above zero in 20 | not shown
+
+The direct question: meal - plain, the same Bob number, minus Bob himself; the mean of 20 and 60 steps, then each
+  far   +8.8 [-0.0, +17.7] not shown | 20: +11.4 [-1.1, +24.0] | 60: +6.2 [-5.4, +17.8] | 1 and 5: +1.8 [-6.5, +10.1]
+  far5  +4.6 [-5.4, +14.6] not shown | 20: +9.1 [-6.8, +25.1] | 60: +0.1 [-12.0, +12.2] | 1 and 5: +0.6 [-5.1, +6.3]
+  far9  +4.1 [-6.1, +14.4] not shown | 20: +9.1 [-5.1, +23.3] | 60: -0.8 [-12.2, +10.6] | 1 and 5: +6.4 [-2.2, +15.0]
+
+The guard, his old worlds: apples a life in Snake, the same again after Button World, hunger in the last 1,000 steps of Button World (less is better); minus Bob himself
+  own   24 Bobs: 4.8 / 3.6 / 7.8
+  far   24 Bobs: 4.5 / 4.0 / 9.0 | -0.3 [-3.1, +2.6] / +0.4 [-1.4, +2.1] / +1.2 [-1.5, +4.0]   not shown to be worse
+  far5  24 Bobs: 5.5 / 3.0 / 8.4 | +0.7 [-1.9, +3.4] / -0.6 [-2.1, +0.9] / +0.6 [-1.7, +2.8]   not shown to be worse
+  far9  24 Bobs: 6.7 / 4.1 / 8.0 | +1.9 [-0.9, +4.6] / +0.5 [-1.5, +2.5] / +0.2 [-3.5, +3.9]   not shown to be worse
