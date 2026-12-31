@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bob's atlas</title>
+<title>Bob's atlas</title><!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -20,16 +20,20 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--good);outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--good);outline-offset:3px}
 .page{max-width:1320px;margin:0 auto;padding-block:20px 32px;padding-inline:24px}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 h1{font-size:38px;font-weight:500;line-height:1.1;margin:0}
+.about{margin:6px 0 0;color:var(--ink-2);max-width:78ch}
+.back{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 14px;font-size:17px}
+.back a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.back a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .worlds{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 18px;border-bottom:1px solid var(--rule)}
 .worlds button{padding:4px 0 8px;font-size:20px;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
 .worlds button:hover{color:var(--ink)}
 .worlds button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:start}
-.plate{position:relative;width:100%;max-width:min(100%,calc(100vh - 325px));min-width:min(100%,430px);margin-inline:auto}
+.plate{position:relative;width:100%;max-width:min(100%,calc(100vh - 355px));min-width:min(100%,430px);margin-inline:auto}
 canvas{display:block;width:100%;aspect-ratio:1;border:1px solid var(--ink-3);touch-action:pan-y;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 0 6px}
 .play{min-width:84px;border:1px solid var(--ink);padding:4px 16px 5px;border-radius:3px;background:var(--ink);color:var(--paper);font-size:19px}
@@ -70,8 +74,9 @@ section h3{font-size:20px;font-weight:600;margin:0 0 6px}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page"><!--NAV-->
   <header><h1>Bob's atlas</h1><div class="pick" id="mode"><button data-v="day">Paper</button><button data-v="night">Night</button></div></header>
+  <p class="about">Bob is a small brain that learns only from his own life. These are recordings of seven of his worlds. They were made for watching and do not count as results.</p>
   <div class="worlds" id="worlds" role="tablist" aria-label="Bob's worlds"></div>
   <div class="main">
     <div>
@@ -106,14 +111,16 @@ const WORLDS = [
   {id:"holes", name:"Cold holes", law:"One Bob, alone. Stepping into a hole makes him hungrier at once. The water carries him for five steps, feeds him, and lets him out somewhere else.", who:"The main Bob. When his body dies he goes on in a new one and keeps what he learned."},
   {id:"buttons", name:"Buttons", law:"No land and no body to move. Five buttons and six lamps, wired anew in every life. One button gives food, but only while its lamp is on, and another button switches that lamp. Nobody tells him any of it.", who:"The main Bob, 20 lives one after another. Four of them are kept here, chosen before he lived them."},
   {id:"snake", name:"Snake", law:"The old game in a closed room. He feels along eight lines how near the next thing is. Hitting a wall or himself ends the life.", who:"The main Bob, 80 lives one after another. Four of them are kept here, chosen before he lived them."},
-].filter(w => $("data-" + w.id));
+].filter(w => window.AT || $("data-" + w.id));
 let W = null, D = null, t = 0, playing = false, speed = 14, chosen = null, view = "map", colour = "hunger", span = 0, cx = 0, cy = 0, last = 0, life = 0;
 let state = null, at = 0, pieceAt = 0, treeAt = 0, storeAt = 0, trees = null, pieces = null, store = null;
 const DR = [-1,0,1,0], DC = [0,1,0,-1], cache = {};
 
-function load(id){
+async function load(id){                                                    // inside the page, or beside it on the website
   if (cache[id]) return cache[id];
-  const d = JSON.parse($("data-" + id).textContent);
+  const own = $("data-" + id); let d;
+  if (own) d = JSON.parse(own.textContent);
+  else { const a = await fetch(window.AT + id + ".json"); if (!a.ok) throw new Error(a.status); d = await a.json(); }
   if (d.people){
     d.by = new Map();
     for (const p of d.people){
@@ -264,7 +271,7 @@ function drawButtons(f){
   }
   g.fillText("The wires and the words are ours. He only sees which lamps are on.", S / 2, S * .93);
 }
-function draw(){ size(); D.people ? drawLand(t) : D.buttons ? drawButtons(t) : drawSnake(t); }
+function draw(){ if (!D) return; size(); D.people ? drawLand(t) : D.buttons ? drawButtons(t) : drawSnake(t); }
 
 // ---------- words beside the map
 function words(){
@@ -333,17 +340,21 @@ function tools(){
   const set = (a, on) => { const b = v.querySelector(`[data-a=${a}]`); if (b) b.setAttribute("aria-pressed", on); }; set("near", span > 0 && view === "map"); set("his", view === "his"); set("family", colour === "family");
 }
 function someone(){ if (chosen === null || !living(D.by.get(chosen), Math.floor(t))){ const a = D.people.filter(p => living(p, Math.floor(t))); if (a.length) chosen = a.reduce((x, y) => y.b < x.b || (y.b === x.b && y.kin.length > x.kin.length) ? y : x).k; } }
-$("view").onclick = e => { const a = e.target.dataset.a; if (!a) return; if (a === "near"){ span = span && view === "map" ? 0 : 21; if (span) someone(); view = "map"; } if (a === "his"){ view = view === "his" ? "map" : "his"; if (view === "his") someone(); } if (a === "family") colour = colour === "family" ? "hunger" : "family"; tools(); draw(); words(); };
+$("view").onclick = e => { const a = e.target.dataset.a; if (!a || !D) return; if (a === "near"){ span = span && view === "map" ? 0 : 21; if (span) someone(); view = "map"; } if (a === "his"){ view = view === "his" ? "map" : "his"; if (view === "his") someone(); } if (a === "family") colour = colour === "family" ? "hunger" : "family"; tools(); draw(); words(); };
 $("play").onclick = () => { if (!playing && t >= end()){ t = 0; if (!D.people && life === D.lives.length - 1){ life = 0; chart(); } } setPlay(!playing); };
 $("speed").onclick = e => { if (e.target.dataset.v){ speed = +e.target.dataset.v; press("speed", speed); } };
 $("mode").onclick = e => { if (e.target.dataset.v) mode(e.target.dataset.v); };
 function mode(m){ document.documentElement.dataset.mode = m; press("mode", m); readInk(); if (D) draw(); }
-const end = () => D.people ? D.steps : D.lives[life].rows.length - 1;
-$("seek").oninput = e => { const v = +e.target.value; if (D.people) t = v; else { let best = 0; D.lives.forEach((q, i) => { if (Math.abs(q.life - v) < Math.abs(D.lives[best].life - v)) best = i; }); if (best !== life){ life = best; t = 0; } chart(); } draw(); words(); hand(); };
-cv.onclick = e => { if (!D.people || D.alone || view === "his") return; const b = cv.getBoundingClientRect(), q = cv.width / b.width, x = (e.clientX - b.left) * q, y = (e.clientY - b.top) * q, s = Math.floor(t); let best = null, far = Math.max(px * 2.2, 26 * q); for (const p of D.people) if (living(p, s)){ const i = Math.min(s - p.b, p.n), d = Math.hypot(X(p.C[i]) - x, Y(p.R[i]) - y); if (d < far){ far = d; best = p.k; } } chosen = best; draw(); words(); };
+const end = () => !D ? 0 : D.people ? D.steps : D.lives[life].rows.length - 1;
+$("seek").oninput = e => { if (!D) return; const v = +e.target.value; if (D.people) t = v; else { let best = 0; D.lives.forEach((q, i) => { if (Math.abs(q.life - v) < Math.abs(D.lives[best].life - v)) best = i; }); if (best !== life){ life = best; t = 0; } chart(); } draw(); words(); hand(); };
+cv.onclick = e => { if (!D || !D.people || D.alone || view === "his") return; const b = cv.getBoundingClientRect(), q = cv.width / b.width, x = (e.clientX - b.left) * q, y = (e.clientY - b.top) * q, s = Math.floor(t); let best = null, far = Math.max(px * 2.2, 26 * q); for (const p of D.people) if (living(p, s)){ const i = Math.min(s - p.b, p.n), d = Math.hypot(X(p.C[i]) - x, Y(p.R[i]) - y); if (d < far){ far = d; best = p.k; } } chosen = best; draw(); words(); };
 cv.onkeydown = e => { if (e.key === " "){ e.preventDefault(); $("play").click(); } };
-function open_(id){
-  W = WORLDS.find(w => w.id === id); D = load(id); state = null; t = 0; life = 0; chosen = null; view = "map"; span = 0; colour = "hunger";
+let asked = null;
+async function open_(id){
+  asked = id; let d; const w = WORLDS.find(w => w.id === id), slow = setTimeout(() => { if (asked === id) $("title").textContent = w.name + " is loading"; }, 250);
+  try { d = await load(id); } catch (e) { if (asked === id){ $("title").textContent = w.name + " did not load"; $("law").textContent = "Check your connection, then press its name again."; $("who").textContent = ""; } return; } finally { clearTimeout(slow); }
+  if (asked !== id) return;
+  W = w; D = d; state = null; t = 0; life = 0; chosen = null; view = "map"; span = 0; colour = "hunger";
   [...$("worlds").children].forEach(b => b.setAttribute("aria-selected", b.dataset.v === id));
   $("title").textContent = W.name; $("law").textContent = W.law; $("who").textContent = W.who; $("notesBox").hidden = !D.people;
   const s = $("seek"); if (D.people){ s.min = 0; s.max = D.steps; rewind(); reach.done = 0; reach(0); } else { s.min = 1; s.max = D.apples.length; }
@@ -355,7 +366,7 @@ $("worlds").onclick = e => { if (e.target.dataset.v) open_(e.target.dataset.v); 
 let said = 0;
 function tick(now){
   requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); last = now;
-  if (playing){ t = Math.min(end(), t + dt * speed); draw(); hand(); if (now - said > 160){ said = now; words(); } if (t >= end()){ if (!D.people && life < D.lives.length - 1){ life++; t = 0; chart(); } else setPlay(false); words(); } }
+  if (playing && D){ t = Math.min(end(), t + dt * speed); draw(); hand(); if (now - said > 160){ said = now; words(); } if (t >= end()){ if (!D.people && life < D.lives.length - 1){ life++; t = 0; chart(); } else setPlay(false); words(); } }
 }
 window.onresize = () => D && draw();
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
