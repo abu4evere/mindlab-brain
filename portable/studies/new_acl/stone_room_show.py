@@ -15,7 +15,7 @@ def share(e, s, move):
     return 100 * q[:, move].sum() / max(1.0, q.sum())
 
 
-HABITS = {"takes": (0, 1, 3), "uses": (2, 3, 1)}                            # scene, the scene beside it, the move
+HABITS = {"takes": (0, 1, 3), "uses": (2, 3, 1), "takes, none ripe": (5, 6, 3)}                            # scene, the scene beside it, the move
 
 
 def habit(r, which, when):
@@ -51,6 +51,10 @@ def main():
         v = hunger["useless"] - hunger["helps"]
         print(f"  it pays him (hunger, last 3,000 steps, useless minus helps): {'YES' if span(v)[1] > 0 else 'no'} {say(v)}   (helps {hunger['helps'].mean():.0f}, given {hunger['given'].mean():.0f}, useless {hunger['useless'].mean():.0f} of 100)")
         print("  only looked at, no word:")
+        near = np.array([habit(r, "takes", LATE) - habit(r, "takes, none ripe", LATE) for r in R["helps"]])
+        far = np.array([habit(r, "takes, none ripe", LATE) for r in R["helps"]])
+        print(f"    takes, late, helps: with a hard fruit ripe {say([habit(r, 'takes', LATE) for r in R['helps']])}, with none ripe {say(far)}; the difference {say(near)}")
+        print("    the same meals? hard fruits burst and pieces eaten in a life:", {room: (round(float(np.mean([life(r, "burst") for r in R[room]])), 1), round(float(np.mean([life(r, "pieces") for r in R[room]])), 1)) for room in ROOMS})
         for room in ROOMS:
             tot = lambda k, a=0, b=LONG: sum(life(r, k, a, b) for r in R[room])
             rate = lambda k, m, a, b: 100 * tot(k, a, b) / max(1, tot(m, a, b))
@@ -59,7 +63,7 @@ def main():
                   f"at a hard fruit pushes with a stone {rate('pushes with', 'at it with', 0, 3000):.0f} -> {rate('pushes with', 'at it with', a, LONG):.0f}, without {rate('pushes without', 'at it without', 0, 3000):.0f} -> {rate('pushes without', 'at it without', a, LONG):.0f}; carries {tot('carries', 0, 3000) / len(N) / 30:.0f} -> {tot('carries', a) / len(N) / 30:.0f} of 100 steps; "
                   f"opened {tot('opened', 0, 3000) / len(N) / 3:.1f} -> {tot('opened', a) / len(N) / 3:.1f} of 1,000 steps; starved {tot('starved', 0, 3000) / len(N) / 3:.1f} -> {tot('starved', a) / len(N) / 3:.1f} | exam late: A {e(0, 3, LATE):.0f} B {e(1, 3, LATE):.0f} C {e(2, 1, LATE):.0f} D {e(3, 1, LATE):.0f} E {e(4, 3, LATE):.0f}")
         if opened.std() > 0:
-            print("    more lessons, more of the habit? order against order, helps:", {k: round(float(np.corrcoef(np.argsort(np.argsort(opened)), np.argsort(np.argsort([habit(r, k, LATE) for r in R["helps"]])))[0, 1]), 2) for k in HABITS})
+            print("    more lessons, more of the habit? order against order, helps:", {k: round(float(np.corrcoef(np.argsort(np.argsort(opened)), np.argsort(np.argsort([habit(r, k, LATE) for r in R["helps"]])))[0, 1]), 2) for k in ("takes", "uses")})
     for w in ("newborn", "random"):
         r = [read(w, "helps", i) for i in BOBS if file(w, "helps", i).exists()]
         if r:

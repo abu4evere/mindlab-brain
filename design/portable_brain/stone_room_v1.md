@@ -43,3 +43,10 @@ Gemini (for the first room): takes 10 to 20 and 30 to 40; uses 15 to 25 and 40 t
 
 ## Checks (`stone_room_laws.py`, `stone_room.py check`)
 Alone: 60 pushes, still closed. With a stone: open after 2. With a useless one: closed after 60. A step with a stone costs 15 of 100 more. Stones are never lost or doubled (3 lives by dice, 18,000 steps, 84 deaths). In given they burst at exactly the twin's moments. Without stones the room is the land of `shell.py` step by step. The same life twice is the same; the exam changes nothing in his life.
+
+## Part 1, what came out (12:51; all 48 lives)
+Hard fruits opened in a life of 12,000 steps: **bob** from 0 to 41, middle 9.5, three or more in 22 of 24; **reach5** from 0 to 60, middle 7, three or more in 19 of 24. **The lesson came, to both.** (Guessed 35 and 55 of 100.) So both go into part 2. Read so far: how many they opened, by age too, how often they lift and carry a stone and starve; no exam.
+
+## Added before part 2 (12:52, before any exam was read and before the other two rooms lived)
+Two more scenes at the end of each exam, ChatGPT's thought: **F** and **G** are A and B once more, but no hard fruit is ripe anywhere. Does he take a stone more when there is something to use it on? And beside it the meals: how many hard fruits burst and how many pieces he ate in each room. Both are only looked at; the words, their lines and the guesses above stay. Guess that he takes more with a ripe one near, clearly: bob 8, reach5 15.
+For this the 48 lives are lived again (nothing else is changed; they must be the same lives to the last digit, with the same A to E). Softer words, also ChatGPT's: if yes, "he learned to take and to use a tool", not that he understands what it is for.

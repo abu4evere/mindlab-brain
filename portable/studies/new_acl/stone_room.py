@@ -148,16 +148,18 @@ def places(land):
 
 
 def asked(ag, land):
-    """[scene A..E][hunger][which move], counts. Afterwards all is as it was (late_food.py)."""
+    """[scene A..E, then F and G = A and B with no hard fruit ripe anywhere][hunger][which move], counts. Afterwards all is as it was (late_food.py)."""
     p, b = getattr(ag, "adds", None), land.me
     was, dice, his = {k: copy.copy(getattr(ag, k)) for k in AH.KEEP}, ag.rng.bit_generator.state, p and {q: copy.copy(getattr(p, q, None)) for q in AH.HIS}
     me, room = {k: copy.copy(v) for k, v in b.__dict__.items() if k != "land"}, {k: copy.copy(v) for k, v in land.__dict__.items() if k not in ("bodies", "me")}
-    (stones, trees), out, loose = places(land), np.zeros((5, len(HUNGER), 4), int), set(land.loose)
+    (stones, trees), out, loose = places(land), np.zeros((7, len(HUNGER), 4), int), set(land.loose)
     ag.learning = False
     land.wait, land.pieces, land._air, land.trees = np.full_like(land.wait, 1e9), {}, None, {at: [0.0, 0, set()] for at in land.trees}
-    for s in range(5):
+    for s in range(7):
+        if s == 5:
+            land.trees, land._air = {at: [1e9, 0, set()] for at in land.trees}, None
         for at, look, to in trees if s in (2, 3) else stones:
-            land.loose = loose - {to} if s in (1, 4) else loose
+            land.loose = loose - {to} if s in (1, 4, 6) else loose
             for j, h in enumerate(HUNGER):
                 b.at, b.heading, b.hunger, b.stopped, b.ended, b.belly, b.pouch = at, look, h, 0.0, False, [], STONE if s in (2, 4) else -1
                 ag.h, ag.h_slow, ag.prev_action, ag.prev_needs = was["h"].copy(), was["h_slow"].copy(), 1, np.array([h])
