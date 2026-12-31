@@ -1,0 +1,67 @@
+food works 0 steps after the bite, 24 Bobs, after 8,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +58  from 5000:  +77
+    .5    from 2500:  +55  from 5000:  +70
+    cut   from 2500:  +33  from 5000:  +56
+    .9    from 2500:  +40  from 5000:  +51
+food works 0 steps after the bite, 24 Bobs, after 16,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +58  from 5000:  +79  from 10000:  +83
+    .5    from 2500:  +57  from 5000:  +70  from 10000:  +79
+    cut   from 2500:  +44  from 5000:  +44  from 10000:  +61
+    .9    from 2500:  +32  from 5000:  +32  from 10000:  +48
+food works 0 steps after the bite, 24 Bobs, after 24,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +40  from 5000:  +71  from 10000:  +81  from 20000:  +81  from a quarter of 20000:  +64
+    .5    from 2500:  +39  from 5000:  +56  from 10000:  +71  from 20000:  +77  from a quarter of 20000:  +60
+    cut   from 2500:  +27  from 5000:  +42  from 10000:  +45  from 20000:  +61  from a quarter of 20000:  +40
+    .9    from 2500:  +24  from 5000:  +29  from 10000:  +38  from 20000:  +50  from a quarter of 20000:  +36
+food works 4 steps after the bite, 24 Bobs, after 8,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +23  from 5000:  +28
+    .5    from 2500:  +27  from 5000:  +39
+    cut   from 2500:  +32  from 5000:  +44
+    .9    from 2500:  +43  from 5000:  +45
+food works 4 steps after the bite, 24 Bobs, after 16,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +22  from 5000:  +32  from 10000:  +35
+    .5    from 2500:  +35  from 5000:  +52  from 10000:  +50
+    cut   from 2500:  +32  from 5000:  +47  from 10000:  +53
+    .9    from 2500:  +49  from 5000:  +62  from 10000:  +69
+food works 4 steps after the bite, 24 Bobs, after 24,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +19  from 5000:  +39  from 10000:  +36  from 20000:  +42  from a quarter of 20000:  +32
+    .5    from 2500:  +36  from 5000:  +47  from 10000:  +59  from 20000:  +60  from a quarter of 20000:  +47
+    cut   from 2500:  +30  from 5000:  +48  from 10000:  +59  from 20000:  +57  from a quarter of 20000:  +51
+    .9    from 2500:  +55  from 5000:  +61  from 10000:  +66  from 20000:  +73  from a quarter of 20000:  +68
+food works 0 steps after the bite, 48 Bobs, after 8,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +69  from 5000:  +84
+    .5    from 2500:  +56  from 5000:  +71
+    cut   from 2500:  +39  from 5000:  +46
+    .9    from 2500:  +27  from 5000:  +32
+food works 0 steps after the bite, 48 Bobs, after 16,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +57  from 5000:  +75  from 10000:  +84
+    .5    from 2500:  +52  from 5000:  +70  from 10000:  +77
+    cut   from 2500:  +32  from 5000:  +47  from 10000:  +54
+    .9    from 2500:  +32  from 5000:  +43  from 10000:  +43
+food works 0 steps after the bite, 48 Bobs, after 24,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +58  from 5000:  +77  from 10000:  +79  from 20000:  +82  from a quarter of 20000:  +66
+    .5    from 2500:  +53  from 5000:  +69  from 10000:  +75  from 20000:  +76  from a quarter of 20000:  +59
+    cut   from 2500:  +29  from 5000:  +43  from 10000:  +61  from 20000:  +59  from a quarter of 20000:  +40
+    .9    from 2500:  +37  from 5000:  +43  from 10000:  +51  from 20000:  +47  from a quarter of 20000:  +38
+food works 4 steps after the bite, 48 Bobs, after 8,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +28  from 5000:  +32
+    .5    from 2500:  +38  from 5000:  +44
+    cut   from 2500:  +37  from 5000:  +45
+    .9    from 2500:  +50  from 5000:  +55
+food works 4 steps after the bite, 48 Bobs, after 16,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +21  from 5000:  +28  from 10000:  +33
+    .5    from 2500:  +31  from 5000:  +43  from 10000:  +51
+    cut   from 2500:  +33  from 5000:  +51  from 10000:  +56
+    .9    from 2500:  +45  from 5000:  +59  from 10000:  +68
+food works 4 steps after the bite, 48 Bobs, after 24,000 steps: the good one first minus the bad one first, of 100
+    0     from 2500:  +16  from 5000:  +28  from 10000:  +29  from 20000:  +38  from a quarter of 20000:  +23
+    .5    from 2500:  +33  from 5000:  +41  from 10000:  +46  from 20000:  +53  from a quarter of 20000:  +40
+    cut   from 2500:  +31  from 5000:  +43  from 10000:  +55  from 20000:  +58  from a quarter of 20000:  +35
+    .9    from 2500:  +42  from 5000:  +59  from 10000:  +67  from 20000:  +70  from a quarter of 20000:  +61
+chosen on the first 24: .5
+the first 24 (chosen on them) | from 20,000 moments, .5 minus the old lesson: {'at once': '-5 [-13, +4]', '4 late': '+18 [+6, +30]'} | minus the old lesson from 5,000: {'at once': '+6 [-3, +14]', '4 late': '+21 [+11, +31]'}
+   more moments, 20,000 minus 5,000: {'0': ('+10 [-1, +21]', '+3 [-10, +16]'), '.5': ('+20 [+9, +32]', '+14 [+0, +27]'), 'cut': ('+19 [+6, +32]', '+9 [-2, +20]'), '.9': ('+20 [+10, +31]', '+12 [+1, +24]')}
+   the number and not the age, 20,000 minus a quarter of them: {'0': ('+17 [+4, +30]', '+10 [-4, +25]'), '.5': ('+17 [+4, +29]', '+14 [+2, +26]'), 'cut': ('+22 [+9, +34]', '+6 [-6, +18]'), '.9': ('+14 [+3, +24]', '+5 [-4, +15]')}
+THE 48 OTHERS | from 20,000 moments, .5 minus the old lesson: {'at once': '-6 [-10, -2]', '4 late': '+14 [+7, +21]'} | minus the old lesson from 5,000: {'at once': '-1 [-8, +5]', '4 late': '+25 [+15, +34]'}
+   more moments, 20,000 minus 5,000: {'0': ('+5 [-2, +12]', '+11 [+1, +20]'), '.5': ('+7 [-1, +15]', '+11 [+3, +19]'), 'cut': ('+16 [+6, +25]', '+15 [+7, +24]'), '.9': ('+5 [-5, +14]', '+11 [+3, +18]')}
+   the number and not the age, 20,000 minus a quarter of them: {'0': ('+16 [+8, +24]', '+16 [+7, +25]'), '.5': ('+16 [+9, +24]', '+12 [+5, +20]'), 'cut': ('+19 [+8, +30]', '+23 [+14, +33]'), '.9': ('+9 [+1, +16]', '+9 [+2, +16]')}
