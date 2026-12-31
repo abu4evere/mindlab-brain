@@ -63,7 +63,7 @@ With true dice (`young_dice_out.txt`, 07:32; everything but the dice came out th
 
 **Not expected by me: a third of blind moments ruins even the grown-up lesson.** Looked at in 8 of the Bobs (`young_why.py`): the lines are not held tighter than usual, he lives 168 of 600 steps instead of 326 and hardly eats. ChatGPT, Gemini and DeepSeek give the same likely reason: these moments are mostly crashes, all moments count alike, and his straight lines spend themselves on them. Likely, not tested.
 
-## After the council (07:38; `council_young.txt`, round 2). The words to use
+## After the council (07:37; `council_young.txt`, round 2). The words to use
 1. For a mistake nobody made for him, "mended by living by it" is **not shown**, and not shown wrong either. That the leap of `mend_v1.md` was partly my way of spoiling is a guess (ChatGPT).
 2. In this copy, in Snake: adding moments lived by the same lesson beat adding moments lived by the other one.
 3. A stretch of blind trying can badly damage a lesson of his kind. Not: that trying is harmful.
