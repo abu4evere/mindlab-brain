@@ -1,0 +1,12 @@
+scene of 9 steps, b 0.0: of 100 closed scenes eats 0, ripe 74; called within two steps 29 (dice 44); starved 28 [30, 28, 41, 26, 25, 37, 31, 14]
+scene of 9 steps, b 0.5: of 100 closed scenes eats 5, ripe 79; called within two steps 32 (dice 44); starved 21 [58, 30, 24, 44, 11, 29, 27, 30]
+scene of 9 steps, b 0.9: of 100 closed scenes eats 9, ripe 79; called within two steps 31 (dice 44); starved 23 [38, 29, 20, 43, 25, 39, 35, 15]
+scene of 9 steps, b 1.0: of 100 closed scenes eats 11, ripe 76; called within two steps 40 (dice 44); starved 27 [46, 12, 14, 65, 49, 42, 36, 55]
+scene of 12 steps, b 0.0: of 100 closed scenes eats 35, ripe 84; called within two steps 47 (dice 44); starved 30 [40, 48, 65, 41, 69, 41, 26, 45]
+scene of 12 steps, b 0.5: of 100 closed scenes eats 24, ripe 83; called within two steps 34 (dice 44); starved 29 [40, 21, 58, 33, 34, 29, 34, 21]
+scene of 12 steps, b 0.9: of 100 closed scenes eats 44, ripe 89; called within two steps 43 (dice 44); starved 18 [46, 36, 56, 31, 62, 35, 38, 36]
+scene of 12 steps, b 1.0: of 100 closed scenes eats 41, ripe 83; called within two steps 53 (dice 44); starved 34 [52, 33, 68, 76, 33, 64, 51, 49]
+
+real	9m35.400s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,6 @@
+works 0 steps after the bite, b 0.0: of 100 tries to the good one 61, to the bad one 0 (good minus bad, each seed [0, 100, 100, 0, 100, 65]); last 2,000 steps: good ones eaten 166, bad ones 49; starved 12
+works 0 steps after the bite, b 0.9: of 100 tries to the good one 25, to the bad one 0 (good minus bad, each seed [0, 100, 0, 47, 0, 0]); last 2,000 steps: good ones eaten 153, bad ones 47; starved 10
+works 4 steps after the bite, b 0.0: of 100 tries to the good one 0, to the bad one 10 (good minus bad, each seed [0, 0, -57, 0, 0, 0]); last 2,000 steps: good ones eaten 29, bad ones 46; starved 76
+works 4 steps after the bite, b 0.9: of 100 tries to the good one 52, to the bad one 0 (good minus bad, each seed [62, 100, 42, 52, 57, 0]); last 2,000 steps: good ones eaten 122, bad ones 50; starved 17
+works 8 steps after the bite, b 0.0: of 100 tries to the good one 7, to the bad one 0 (good minus bad, each seed [0, 42, 0, 0, 0, 0]); last 2,000 steps: good ones eaten 30, bad ones 39; starved 80
+works 8 steps after the bite, b 0.9: of 100 tries to the good one 10, to the bad one 20 (good minus bad, each seed [-37, 15, -42, 0, 0, 0]); last 2,000 steps: good ones eaten 69, bad ones 59; starved 56
