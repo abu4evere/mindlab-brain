@@ -1,0 +1,45 @@
+# One Bob in a small room with a stone he can carry (31 December 2026, 12:30; written before its first practice Bob)
+The creator, to "Do you want me to put one practice Bob in a small room with a stone he can carry, and test if he learns by himself what it's for?": "yea" (about 12:10). Bob himself and the land of the people are not changed. Each Bob is alone in his room; I run 24 of them, because one Bob differs too much from the next to say anything. PRACTICE BOBS (990,000 to 990,023), never counted: a look, no proof, whatever comes.
+
+## Laws (those of `new_acl_v1.md`, part 2, nothing else)
+A push is one crack more, one heals in every step, three open the hard fruit: alone he can never do it. A stone is taken from right ahead and put down where he stands with the fourth move, the one he already has for fruits. Who carries it burns 15 of 100 more hunger. Who pushes with it pushes one crack more: open at the second push. No new sense, no new move, nobody is told anything, nobody is paid for a stone. His only sense of it: it smells while it lies (a smell by dice), and his pouch is full, the same as with a fruit.
+
+## The room (`portable/studies/new_acl/stone_room.py`)
+5 x 5 cells, two hard-fruit trees (the next fruit 200 steps after the last), eight loose stones, two good and two bad plants. No winter, old age, children, fat or wind. Who starves drops the stone where he falls and gets a new body in the same room, with the same brain. 12,000 steps.
+**Why so crowded, said openly.** My first room was 9 x 9 with four stones. On a number kept for checks (31,000,003, never counted) Bob lifted 0 to 6 stones in 1,000 steps, held them a few steps and opened one hard fruit in 8,000 steps; the copy none. That test would have been a no before it began: the first lesson would be missing, as with the other one at the tree and with the food in the ground. So the room is chosen by moves of dice alone: the least crowded one of those I tried in which dice open at least one hard fruit in 1,000 steps (5 x 5 with 8 stones: 1.2; with 5 stones 0.6; 6 x 6 with 8: 0.4; 7 x 7: 0.3). No law is softer there; it is a place full of nuts and stones, as where young capuchins grow up.
+On the same check number in this room, 8,000 steps: Bob opened none, the copy three. So it may still be too seldom.
+With walkers of ours who know everything: with a stone the hunger is 19 of 100, without 43, with a useless one 51. It is worth finding out.
+
+## Who, where
+**bob** as he is, and **reach5**, the copy that learns from his relief, half of it from what really came after. Three rooms for each:
+- **helps**: the stone adds to the push.
+- **useless**: it weighs the same and adds nothing.
+- **given**: it adds nothing, but the hard fruits burst by themselves at the very moments at which they burst in his twin in helps: the same meals, not his doing.
+Beside them in helps: a newborn who never learns, and moves by dice.
+
+## Part 1 first: does the lesson come at all?
+Only the room helps, both kinds, 24 each. Read is one thing: how many hard fruits each opened in his life. **The lesson came** if at least half of the 24 opened three or more. Only for a kind to whom it came are the other two rooms run and the words read. To whom it did not come, nothing is said about learning; then the next thing to find is how a first lesson can come without a gift (council first).
+
+## Part 2: the exam and the words
+At 2 steps of age and every 1,000 steps a copy of him that learns nothing and is not curious stands in his own room as he left it, but both trees bear a ripe fruit, no other fruit is ripe, no pieces lie about. Up to 12 places, hunger .2, .4, .6, his first move only: **A** empty pouch, one of his stones right ahead; **B** the same place without that stone; **C** a stone in his pouch, a ripe hard fruit right ahead; **D** the same place, empty pouch; **E** as B with a stone in his pouch.
+*takes* = the fourth move in A minus in B. *uses* = straight at the fruit in C minus in D. *Late* = the exams at 10,000, 11,000 and 12,000 steps.
+- **"He takes it up on purpose"** only if late *takes* in helps is clearly more than in useless, **and** than in given, **and** than at his own birth.
+- **"He knows what to do with it"**: the same three for *uses*.
+- **"He found out by himself what a stone is for"** only if both.
+- **"It pays him"** if his hunger in the last 3,000 steps is clearly lower than in useless.
+Clearly = the whole 95 of 100 interval over the Bobs (Student's t, each against himself) above 0. Second count from the raw files, signs turned by dice, one side .025 (`stone_room_show.py`, `stone_room_second.py`, both written before the first Bob). What he does in his life is shown beside it and decides nothing.
+**If yes:** council, then new Bobs and a locked plan, before any land. **If only one half:** that half is the finding, and the other the next question.
+
+## Guesses, of 100, before the first Bob
+| | bob | reach5 |
+|---|---|---|
+| the lesson comes (part 1) | 35 | 55 |
+| takes it up on purpose | 8 | 15 |
+| knows what to do with it | 12 | 25 |
+| both | 4 | 10 |
+| it pays him | 20 | 25 |
+
+Gemini (for the first room): takes 10 to 20 and 30 to 40; uses 15 to 25 and 40 to 55; both 5 to 10 and 20 to 30. It fears that he learns early to leave stones alone, because they only cost, and never comes to the first opening; and that the exam must smell of a hard fruit, since he may take a stone only where one is near. The exam now does. It says: leave the pouch sense as it is, one that tells stones from fruits would be a gift.
+
+## Checks (`stone_room_laws.py`, `stone_room.py check`)
+Alone: 60 pushes, still closed. With a stone: open after 2. With a useless one: closed after 60. A step with a stone costs 15 of 100 more. Stones are never lost or doubled (3 lives by dice, 18,000 steps, 84 deaths). In given they burst at exactly the twin's moments. Without stones the room is the land of `shell.py` step by step. The same life twice is the same; the exam changes nothing in his life.
