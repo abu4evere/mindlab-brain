@@ -45,6 +45,8 @@ The council's words: `council_reach.txt` (31 December, 01:58 to 01:59, one round
 2. **Signals.** On the 24, (a) was least bad (right in 55 of 100 at once, 73 late). On the 48 others: **43 at once, 74 late. Not there.** The others too (b 38 and 78, b2 43 and 59, c 47 and 46). The council's favourite, b, says "the longer one" nearly everywhere.
    Why, as I read it: the longer lesson really does foretell better what comes, also where food works at once, and still chooses worse there. **Who foretells better is not who chooses better.**
 
+A second count written apart from the raw files (`knows_second.py`) gives the same numbers.
+
 **Guesses:** a 10 to 40, b 35 to 75, c 10 to 25: all no. "One lesson does both", I 35: no.
 
 **Counted afterwards, a hint (`feels_out.txt`).** Two Bobs of the same number in the same room, one by the old lesson, one by the cut one, mean hunger from step 2,000 to 8,000: food 4 steps late 36.7 and 24.0, less hungry with the longer lesson in 94 of 100 (48 Bobs); at once 13.8 and 15.1, less hungry with the OLD one in 67 of 100. **So his own hunger does tell, and loudly where it matters:** what he would lose by the wrong one is 12.7 where food is late and 1.3 where it works at once. He would not have to foretell which way of learning is right; he would have to live by it and feel. That is what the plan page `which_way_serves_v1.md` asks the creator about. **Nothing of it is built.**

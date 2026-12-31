@@ -1,0 +1,20 @@
+try
+  room 0, 24 lives: 0 +78, 0 h.01 +81, 0 h.1 +67, .5 +67, .9 +37, .9 h.01 +32, .9 h.1 +28, cut +49, cut h.01 +53, cut h.1 +51, both +68
+    0 or cut (22 lives without ties): a right in 55 of 100, b right in 27 of 100, b2 right in 27 of 100
+    0 or .9 (24 lives without ties): a right in 17 of 100, b right in 12 of 100, b2 right in 29 of 100
+  room 4, 24 lives: 0 +27, 0 h.01 +12, 0 h.1 +0, .5 +40, .9 +54, .9 h.01 +55, .9 h.1 +33, cut +42, cut h.01 +41, cut h.1 +21, both +37
+    0 or cut (22 lives without ties): a right in 73 of 100, b right in 73 of 100, b2 right in 41 of 100
+    0 or .9 (24 lives without ties): a right in 83 of 100, b right in 79 of 100, b2 right in 38 of 100
+  room 8, 24 lives: 0 +3, 0 h.01 -0, 0 h.1 -6, .5 +14, .9 +39, .9 h.01 +44, .9 h.1 +19, cut +18, cut h.01 +9, cut h.1 -1, both +12
+    0 or cut (22 lives without ties): a right in 77 of 100, b right in 59 of 100, b2 right in 50 of 100
+    0 or .9 (23 lives without ties): a right in 87 of 100, b right in 91 of 100, b2 right in 57 of 100
+  room dice, 24 lives: 0 +37, 0 h.01 +26, 0 h.1 +9, .5 +58, .9 +65, .9 h.01 +65, .9 h.1 +40, cut +53, cut h.01 +45, cut h.1 +28, both +51
+    0 or cut (23 lives without ties): a right in 70 of 100, b right in 61 of 100, b2 right in 57 of 100
+    0 or .9 (24 lives without ties): a right in 92 of 100, b right in 83 of 100, b2 right in 38 of 100
+ask
+  room 0, 48 lives: 0 +84, 0 h.01 +82, 0 h.1 +59, .5 +69, .9 +31, .9 h.01 +32, .9 h.1 +31, cut +46, cut h.01 +52, cut h.1 +56, both +68
+    0 or cut (47 lives without ties): a right in 43 of 100, b right in 38 of 100, b2 right in 43 of 100
+    0 or .9 (48 lives without ties): a right in 17 of 100, b right in 21 of 100, b2 right in 21 of 100
+  room 4, 48 lives: 0 +31, 0 h.01 +16, 0 h.1 +3, .5 +41, .9 +57, .9 h.01 +52, .9 h.1 +37, cut +46, cut h.01 +38, cut h.1 +22, both +39
+    0 or cut (46 lives without ties): a right in 74 of 100, b right in 78 of 100, b2 right in 59 of 100
+    0 or .9 (46 lives without ties): a right in 83 of 100, b right in 87 of 100, b2 right in 48 of 100
