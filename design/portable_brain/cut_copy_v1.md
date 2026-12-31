@@ -37,5 +37,34 @@ That he understands that food works late, or remembers the bite. DeepSeek's word
 
 Taken over: everything turned so that more is better, and the word "kept" said for what it is (ChatGPT; the program had the sign right, my question had not); "lost" named also inside the margin (DeepSeek). Not taken: a line for how much he moves about (Grok), for a duller Bob would show in apples, food and children.
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 01:55; 936 practice lives, land and C and B on the Uzbekistan PC, D and A here; `cut_show_out.txt`, `cut_second_out.txt`; the two counts agree on every "kept" and on D2)
+**Not all five are kept. Food that works at once is lost: -20 [-26, -13] of 100.** So the words written for "one form does both" may not be said, and no counted test of this form is written.
+
+| | the copy as he was | cut | cut minus old | |
+|---|---|---|---|---|
+| C1 Snake, apples | 9.5 | **14.2** | **+4.7 [+3.2, +6.2]** | kept, and clearly more |
+| C2 Button World, hunger | 4.9 | 5.7 | -0.8 [-1.4, -0.2] | inside the margin, **but a little is lost** |
+| C3 coming to a call | +28 | **+41** | **+13 [+3, +23]** | kept, and more |
+| D1 food at once | +84 | +65 | **-20 [-26, -13]** | **lost** |
+| E children of 100 | 249 | 228 | -20 [-40, -0] | inside the margin, **but by the rule a little is lost** (on the very edge) |
+| D2 food 4 steps late | +31 | **+55** | **+24 [+14, +34]** | yes, again |
+
+A cold water: not shown (A1 yes, A2 and A3 no). B calling: not shown (only C4 in both counts; he calls as often as the old one, less than dice). Both as guessed.
+
+**What it says**
+1. **The reach is no gift to everything, it is a trade.** Where the good comes at the end of several steps (late food, Snake, coming to a call) he does better with it, clearly and with new Bobs. Where the good comes at once (food at once, a little in Button World and in children) he does worse.
+2. Snake: cut +4.7 apples over 96 Bobs. 15 of them eat more than 20 a life (the old one 1), 3 fewer than 4 (the old one 16).
+
+**Told only, counted afterwards (`after_cut_out.txt`), and it is the most telling part.** The same kept moments, both lessons, whoever lived them:
+| from the very same moments | the lesson of one step | the lesson that reaches back (uncut) |
+|---|---|---|
+| food at once, lives of the old copy (72 Bobs) | **+78, +84** | +37, +31 |
+| food at once, lives of the uncut one (24) | **+81** | +64 |
+| food 4 steps late, lives of the old copy (72) | +27, +31 | **+54, +57** |
+| food 4 steps late, lives of the uncut one (24) | +19 | **+64** |
+| food 8 steps late, old, uncut | +3, +5 | **+39, +46** |
+So it is not the life, it is the lesson; and which lesson is the right one depends on the world he is in. **No one number for the reach is right everywhere.** With the reach, and food at once, he never bites the bad one first (0 of 100), but he more often bites neither (35 of 100, the old one 15): what he learned is right, only fainter.
+
+**Guesses:** Snake, Button World, children, late again kept: right. Coming kept: right (I and DeepSeek gave 45 to 50). Food at once: 55 to 70 by the council, 55 by me: **wrong, all five.** Cold water and calling no: right. All five together: 20 to 50, came no.
+
+**Next.** Who sets the reach? A number of ours is wrong somewhere, whichever we take. That he himself sets it, or birth and death, is the creator's to decide (asked). What can be looked at without any new Bob: **is there anything in his own moments that tells him which reach is right here?** If not, that door is worth nothing.

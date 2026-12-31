@@ -1,0 +1,18 @@
+late (24) 0    copy   own +78 [+72,+84] | other lesson, same moments +37 [+30,+44], minus own -41 [-49,-34] | good first 78, bad first 0, neither 22 | last 2,000: good 90, bad 5, hunger 13; bodies 5
+late (24) 0    reach9 own +64 [+54,+74] | other lesson, same moments +81 [+73,+88], minus own +17 [+9,+25] | good first 64, bad first 0, neither 36 | last 2,000: good 74, bad 6, hunger 15; bodies 8
+late (24) 4    copy   own +27 [+14,+40] | other lesson, same moments +54 [+44,+64], minus own +27 [+14,+40] | good first 34, bad first 7, neither 60 | last 2,000: good 45, bad 21, hunger 37; bodies 44
+late (24) 4    reach9 own +64 [+56,+73] | other lesson, same moments +19 [+6,+32], minus own -45 [-56,-35] | good first 65, bad first 1, neither 34 | last 2,000: good 65, bad 9, hunger 20; bodies 15
+late (24) 4    cut9   own +61 [+53,+69] | good first 64, bad first 3, neither 32 | last 2,000: good 68, bad 21, hunger 24; bodies 17
+late (24) 8    copy   own +3 [-7,+13] | other lesson, same moments +39 [+28,+51], minus own +36 [+24,+49] | good first 19, bad first 16, neither 65 | last 2,000: good 38, bad 29, hunger 45; bodies 73
+late (24) 8    reach9 own +46 [+35,+57] | other lesson, same moments +5 [-8,+19], minus own -41 [-58,-24] | good first 48, bad first 2, neither 49 | last 2,000: good 54, bad 15, hunger 29; bodies 32
+late (24) dice copy   own +37 [+22,+51] | other lesson, same moments +65 [+55,+74], minus own +28 [+17,+39] | good first 44, bad first 7, neither 48 | last 2,000: good 57, bad 23, hunger 30; bodies 32
+late (24) dice reach9 own +59 [+52,+66] | other lesson, same moments +18 [+6,+30], minus own -41 [-53,-29] | good first 60, bad first 1, neither 39 | last 2,000: good 65, bad 9, hunger 21; bodies 14
+late (24) dice cut9   own +57 [+47,+67] | good first 59, bad first 2, neither 38 | last 2,000: good 67, bad 18, hunger 22; bodies 18
+cut_all (48) 0    copy   own +84 [+80,+89] | other lesson, same moments +31 [+23,+38], minus own -54 [-62,-45] | good first 84, bad first 0, neither 15 | last 2,000: good 92, bad 5, hunger 13; bodies 6
+cut_all (48) 0    cut9   own +65 [+59,+70] | good first 65, bad first 0, neither 35 | last 2,000: good 80, bad 6, hunger 15; bodies 6
+cut_all (48) 4    copy   own +31 [+22,+39] | other lesson, same moments +57 [+50,+64], minus own +26 [+18,+35] | good first 38, bad first 7, neither 54 | last 2,000: good 50, bad 25, hunger 35; bodies 46
+cut_all (48) 4    cut9   own +55 [+49,+61] | good first 58, bad first 4, neither 38 | last 2,000: good 70, bad 21, hunger 23; bodies 19
+copy land: full 17 good bites per 100 steps full, little, hungry [6.6  3.49 1.52] alive 9.25 children by land [250, 292, 250, 175, 258, 242, 242, 242, 233, 258, 250, 292]
+cut9 land: full 17 good bites per 100 steps full, little, hungry [6.13 3.54 1.59] alive 8.416666666666666 children by land [217, 250, 242, 167, 217, 242, 292, 225, 242, 217, 208, 225]
+copy Snake 9.5 under 4: 16 over 20: 1
+cut9 Snake 14.2 under 4: 3 over 20: 15

@@ -1,0 +1,25 @@
+A. COLD WATER, the meal 5 steps after, 24 practice Bobs; of 100 moments beside a hole his first move takes him in: copy meal 41; copy empty 21; copy plain 46; cut9 meal 39; cut9 empty 33; cut9 plain 42
+  A1 new copy: cold with a meal more than cold and empty                                   +7 [+0, +13]  YES
+  A2 new copy: cold with a meal more than harmless and empty                               -3 [-13, +7]  no
+  A3 that second difference, new copy more than the copy as he was                         +2 [-9, +13]  no
+  => not shown
+     told: the copy as he was: +20 [+14, +25] and -5 [-13, +3]; first difference, new more than old -13 [-21, -5]; bodies copy meal 6, copy empty 10, copy plain 7, cut9 meal 6, cut9 empty 11, cut9 plain 8; worth to him to go in copy +0.45, cut9 +0.44
+B. CALLING, 48 practice Bobs; of 100 tries he calls within his first two steps beside a closed fruit, the other far: new copy 40, the copy as he was 40, dice 44
+  C1 more than who got the same visits, called or not                                      +5 [-6, +16]  no
+  C2 more than whose calls bring nobody                                                    +1 [-10, +12]  no
+  C3 more than when the other is already there                                             +8 [-0, +15]  no
+  C4 more than at a ripe fruit                                                             +9 [+2, +17]  YES
+  C5 more than dice                                                                        -4 [-12, +5]  no
+  => not shown that he learned to call
+     told: new more than old +0 [-9, +9]; eats in his life at the end, of 100 closed scenes: old 13, new 19, new other 20, new never 0
+C. HAS HE LOST ANYTHING, 96 practice Bobs; new minus old; `no` = not shown that he kept it
+  Snake, apples a life: old 9.5, new 14.2; kept if the whole interval lies above -1.9      +47 [+32, +62]  YES
+  Button World, less hunger: old 4.9, new 5.7; kept if the whole interval lies above -3.1  -8 [-14, -2]  YES
+     (these two intervals are in tenths)
+     told: Snake again after Button World: old 9.7, new 12.7, new minus old in tenths +30 [+12, +47]
+  Coming to a call, 96 Bobs: old +28 [+22, +35], new +41 [+34, +49]; kept if above -12     +13 [+3, +23]  YES
+D. FOOD, 48 practice Bobs; of 100 tries bites the good one first minus the bad one first: copy at once +84; copy 4 steps after +31; cut9 at once +65; cut9 4 steps after +55
+  D1 at once: cut minus the copy as he was; kept if above -10                              -20 [-26, -13]  no
+  D2 four steps after: cut more than the copy as he was                                    +24 [+14, +34]  YES
+E. A WHOLE LIFE, 12 practice lands; children of 100, steps lived, meals in 2,000 steps: copy 249, 4990, 58; cut9 228, 4811, 56
+  E  children: cut minus the copy as he was; kept if above -86                             -20 [-40, -0]  YES
