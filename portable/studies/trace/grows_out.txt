@@ -1,0 +1,18 @@
+try food 0 | 0: 6000 +76, 8000 +81 | .5: 6000 +65, 8000 +69 | cut: 6000 +53, 8000 +45 | .9: 6000 +35, 8000 +38
+try food 4 | 0: 6000 +23, 8000 +31 | .5: 6000 +38, 8000 +42 | cut: 6000 +42, 8000 +42 | .9: 6000 +55, 8000 +53
+try food 8 | 0: 6000 +0, 8000 +6 | .5: 6000 +9, 8000 +19 | cut: 6000 +15, 8000 +21 | .9: 6000 +39, 8000 +40
+try food dice | 0: 6000 +36, 8000 +37 | .5: 6000 +56, 8000 +60 | cut: 6000 +52, 8000 +54 | .9: 6000 +66, 8000 +64
+ask food 0 | 0: 6000 +85, 8000 +84 | .5: 6000 +69, 8000 +69 | cut: 6000 +47, 8000 +44 | .9: 6000 +28, 8000 +33
+ask food 4 | 0: 6000 +28, 8000 +33 | .5: 6000 +39, 8000 +43 | cut: 6000 +47, 8000 +44 | .9: 6000 +58, 8000 +57
+48 Bobs, food 0, a life of 8,000 steps: at its end he holds the longer lesson for the better one in 37 of 100, lives by it 43 of 100; hunger 14.0 (always old 13.8, always cut 15.1)
+48 Bobs, food 0, a life of 16,000 steps: at its end he holds the longer lesson for the better one in 36 of 100, lives by it 42 of 100; hunger 13.9 (always old 13.8, always cut 15.1)
+48 Bobs, food 0, a life of 32,000 steps: at its end he holds the longer lesson for the better one in 35 of 100, lives by it 41 of 100; hunger 13.9 (always old 13.8, always cut 15.1)
+48 Bobs, food 4, a life of 8,000 steps: at its end he holds the longer lesson for the better one in 90 of 100, lives by it 73 of 100; hunger 27.4 (always old 36.7, always cut 24.0)
+48 Bobs, food 4, a life of 16,000 steps: at its end he holds the longer lesson for the better one in 91 of 100, lives by it 74 of 100; hunger 26.9 (always old 36.7, always cut 24.0)
+48 Bobs, food 4, a life of 32,000 steps: at its end he holds the longer lesson for the better one in 91 of 100, lives by it 75 of 100; hunger 26.6 (always old 36.7, always cut 24.0)
+24 Bobs, food 4, a life of 8,000 steps: at its end he holds the longer lesson for the better one in 85 of 100, lives by it 71 of 100; hunger 27.5 (always old 36.7, always cut 23.9)
+24 Bobs, food 4, a life of 16,000 steps: at its end he holds the longer lesson for the better one in 86 of 100, lives by it 71 of 100; hunger 27.0 (always old 36.7, always cut 23.9)
+24 Bobs, food 4, a life of 32,000 steps: at its end he holds the longer lesson for the better one in 85 of 100, lives by it 71 of 100; hunger 26.7 (always old 36.7, always cut 23.9)
+24 Bobs, food dice, a life of 8,000 steps: at its end he holds the longer lesson for the better one in 72 of 100, lives by it 63 of 100; hunger 25.3 (always old 31.2, always cut 23.4)
+24 Bobs, food dice, a life of 16,000 steps: at its end he holds the longer lesson for the better one in 72 of 100, lives by it 63 of 100; hunger 24.8 (always old 31.2, always cut 23.4)
+24 Bobs, food dice, a life of 32,000 steps: at its end he holds the longer lesson for the better one in 72 of 100, lives by it 64 of 100; hunger 24.6 (always old 31.2, always cut 23.4)

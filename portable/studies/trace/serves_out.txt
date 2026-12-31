@@ -1,0 +1,28 @@
+food works 0 steps after the bite
+  old        hunger from step 2,000 on 21.1; bodies  15; last 2,000 steps: good 167, bad  37, lived by the longer lesson   0 of 100
+  cut        hunger from step 2,000 on 19.8; bodies  10; last 2,000 steps: good 172, bad  42, lived by the longer lesson 100 of 100
+  coin 400   hunger from step 2,000 on 22.0; bodies  16; last 2,000 steps: good 161, bad  37, lived by the longer lesson  51 of 100
+  feels 200  hunger from step 2,000 on 21.0; bodies  14; last 2,000 steps: good 167, bad  37, lived by the longer lesson  59 of 100; minus old  -0.1 [-1.9, +1.6]; minus cut  +1.2 [-0.7, +3.1]; minus coin 400  -1.0 [-2.8, +0.9]
+  feels 400  hunger from step 2,000 on 20.7; bodies  13; last 2,000 steps: good 165, bad  40, lived by the longer lesson  61 of 100; minus old  -0.4 [-1.8, +0.9]; minus cut  +0.9 [-0.6, +2.3]; minus coin 400  -1.3 [-3.9, +1.3]
+  feels 800  hunger from step 2,000 on 21.0; bodies  15; last 2,000 steps: good 160, bad  36, lived by the longer lesson  69 of 100; minus old  -0.1 [-1.7, +1.5]; minus cut  +1.2 [-0.5, +2.9]; minus coin 400  -1.0 [-3.0, +1.1]
+food works 4 steps after the bite
+  old        hunger from step 2,000 on 48.9; bodies  83; last 2,000 steps: good  65, bad  58, lived by the longer lesson   0 of 100
+  cut        hunger from step 2,000 on 39.3; bodies  60; last 2,000 steps: good 104, bad  67, lived by the longer lesson 100 of 100
+  coin 400   hunger from step 2,000 on 40.3; bodies  64; last 2,000 steps: good  95, bad  69, lived by the longer lesson  51 of 100
+  feels 200  hunger from step 2,000 on 38.5; bodies  59; last 2,000 steps: good 100, bad  64, lived by the longer lesson  73 of 100; minus old -10.4 [-17.2, -3.7]; minus cut  -0.9 [-6.3, +4.6]; minus coin 400  -1.8 [-8.1, +4.5]
+  feels 400  hunger from step 2,000 on 40.2; bodies  64; last 2,000 steps: good 101, bad  62, lived by the longer lesson  76 of 100; minus old  -8.6 [-13.7, -3.6]; minus cut  +0.9 [-4.3, +6.1]; minus coin 400  -0.0 [-4.2, +4.1]
+  feels 800  hunger from step 2,000 on 39.0; bodies  59; last 2,000 steps: good 105, bad  68, lived by the longer lesson  71 of 100; minus old  -9.9 [-15.6, -4.2]; minus cut  -0.4 [-6.5, +5.8]; minus coin 400  -1.3 [-6.8, +4.2]
+food works 8 steps after the bite
+  old        hunger from step 2,000 on 51.2; bodies  94; last 2,000 steps: good  49, bad  65, lived by the longer lesson   0 of 100
+  cut        hunger from step 2,000 on 49.3; bodies  79; last 2,000 steps: good  64, bad  62, lived by the longer lesson 100 of 100
+  coin 400   hunger from step 2,000 on 46.2; bodies  73; last 2,000 steps: good  72, bad  66, lived by the longer lesson  51 of 100
+  feels 200  hunger from step 2,000 on 49.2; bodies  82; last 2,000 steps: good  66, bad  60, lived by the longer lesson  46 of 100; minus old  -2.0 [-6.4, +2.4]; minus cut  -0.2 [-5.2, +4.9]; minus coin 400  +3.0 [-1.1, +7.1]
+  feels 400  hunger from step 2,000 on 47.3; bodies  81; last 2,000 steps: good  66, bad  70, lived by the longer lesson  67 of 100; minus old  -3.8 [-7.2, -0.5]; minus cut  -2.0 [-7.7, +3.7]; minus coin 400  +1.1 [-2.6, +4.9]
+  feels 800  hunger from step 2,000 on 47.6; bodies  75; last 2,000 steps: good  71, bad  55, lived by the longer lesson  62 of 100; minus old  -3.5 [-6.6, -0.4]; minus cut  -1.7 [-6.0, +2.6]; minus coin 400  +1.4 [-2.5, +5.3]
+food works 2 to 6 steps after, by dice
+  old        hunger from step 2,000 on 48.5; bodies  86; last 2,000 steps: good  63, bad  61, lived by the longer lesson   0 of 100
+  cut        hunger from step 2,000 on 33.3; bodies  39; last 2,000 steps: good 134, bad  71, lived by the longer lesson 100 of 100
+  coin 400   hunger from step 2,000 on 38.7; bodies  57; last 2,000 steps: good 104, bad  63, lived by the longer lesson  51 of 100
+  feels 200  hunger from step 2,000 on 39.2; bodies  57; last 2,000 steps: good 109, bad  74, lived by the longer lesson  80 of 100; minus old  -9.3 [-13.5, -5.1]; minus cut  +5.9 [+2.2, +9.6]; minus coin 400  +0.5 [-3.6, +4.7]
+  feels 400  hunger from step 2,000 on 36.3; bodies  52; last 2,000 steps: good 114, bad  62, lived by the longer lesson  75 of 100; minus old -12.3 [-16.2, -8.3]; minus cut  +3.0 [-0.9, +6.9]; minus coin 400  -2.4 [-5.5, +0.6]
+  feels 800  hunger from step 2,000 on 36.9; bodies  52; last 2,000 steps: good 116, bad  68, lived by the longer lesson  81 of 100; minus old -11.7 [-14.9, -8.4]; minus cut  +3.6 [-0.3, +7.5]; minus coin 400  -1.8 [-4.2, +0.5]
