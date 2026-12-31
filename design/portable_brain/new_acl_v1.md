@@ -102,3 +102,21 @@ Lands 77 and 78, closed shells; 9,985 late moments of 56 Bobs. Hunger in hundred
 | After 50 pushes in vain he expects less than half | 65% | no, it does not fall; he expected little from the start |
 | Curiosity decides less than 10 of 100 | 80% | yes |
 Two lands, no intervals: a hint.
+
+## 2. A stone he can carry: first a look with walkers of ours, no Bob (31 Dec, 12:08; `portable/studies/new_acl/stone.py`, `stone_out.txt`)
+**The two laws, both about weight.** Who carries a stone burns more hunger in every step. Who pushes while carrying pushes with that weight too: one crack more, as much as another body would add. So one alone with a stone opens a hard fruit at the second push. A stone is taken and put down with the fourth move he already has; who dies drops it where he falls. Nobody is told what it is for. No Bob lives with this before the creator's yes.
+**The look.** 8 check lands, 12,000 steps, 48 first walkers, half of them take stones and carry them to the hard fruits; a child does what its parent did. Do the carriers win? (50 would be no difference.)
+
+| more hunger while carrying | carriers of 100 bodies in the end | my guess before |
+|---|---|---|
+| 15 of 100 | 66 +- 11 | 70 |
+| 30 of 100 | 35 +- 8 | 55 |
+| 60 of 100 | 9 +- 4 | 25 |
+| 15, but the stone adds nothing to a push | 0 | 20 |
+| 0, and the stone adds nothing to a push | 0 | 50 |
+
+- **It pays only while it is light**, by a straight line between the first two up to about 23 of 100 more hunger (read off, not measured).
+- **It pays only through what it does.** Where it adds nothing, those who bother with stones die out, even when it weighs nothing: the time is lost.
+- **Carriers eat more at every weight** (22 to 27 meals in 1,000 steps against 19 to 20), and are still fewer when it is heavy: eating more is not yet living better. The others eat of the pieces too.
+- Our walkers know what to do with a stone. This says that there is something to be learned, not that Bob can learn it.
+**Next, only after the creator's yes:** one Bob in a small room with a stone and a hard fruit, weight 15 of 100, beside it the same room where the stone adds nothing. Read: does he take a stone up with empty hands more often late in life than early, and more than where it is of no use? (Council: `council_stone.txt`.)

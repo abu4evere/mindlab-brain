@@ -6,7 +6,8 @@ Who dies drops it where he falls.
 Everybody follows his nose and goes to a piece that lies within 3 cells. Half of the first ones also take a stone that lies within 3 cells, keep it for life, and push a ripe hard fruit within 3 cells until it bursts. A child is what its parent was; its hands are empty.
 Beside it `dead`: the same stones, the same walkers, but a stone adds nothing to a push. They too open a fruit when two of them stand at it; so dead at cost 0 shows what pushing alone is worth.
 GUESSES (11:50, before the first run), carriers of 100 bodies in the end: cost .15: 70 (more than 50: 75 of 100); .3: 55; .6: 25; dead at .15: 20. The bare ones gain too, they eat of the pieces.
-  Added 11:53, after one land of 600 steps for the time it takes (there dead ones opened 30 fruits in 1,000 steps, two at a time): dead at cost 0: 50.
+  Added 11:51 (written here first as 11:53, ahead of the clock), after one land of 600 steps for the time it takes (there dead ones opened 30 fruits in 1,000 steps, two at a time): dead at cost 0: 50.
+CAME OUT (12:06, stone_out.txt, 8 lands): cost .15: 66 +- 11; .3: 35 +- 8; .6: 9 +- 4; dead at .15 and at 0: all gone. So a stone pays only while it is light (up to about a quarter more hunger), and only because of what it does. My guesses for .3, .6 and both dead ones were too high.
   python stone.py workers lands steps force:cost,..."""
 import sys
 import time
