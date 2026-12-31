@@ -52,7 +52,7 @@ Taken over: everything turned so that more is better, and the word "kept" said f
 A cold water: not shown (A1 yes, A2 and A3 no). B calling: not shown (only C4 in both counts; he calls as often as the old one, less than dice). Both as guessed.
 
 **What it says**
-1. **The reach is no gift to everything, it is a trade.** Where the good comes at the end of several steps (late food, Snake, coming to a call) he does better with it, clearly and with new Bobs. Where the good comes at once (food at once, a little in Button World and in children) he does worse.
+1. **The reach is no gift to everything, it is a trade.** He does better with it in late food, Snake and coming to a call, clearly and with new Bobs. He does worse where food works at once, and a little in Button World and in children. For food the reason is plain (it is the same room, only the lateness is another). **Why Snake and coming gain is not known:** an apple works at once too.
 2. Snake: cut +4.7 apples over 96 Bobs. 15 of them eat more than 20 a life (the old one 1), 3 fewer than 4 (the old one 16).
 
 **Told only, counted afterwards (`after_cut_out.txt`), and it is the most telling part.** The same kept moments, both lessons, whoever lived them:
