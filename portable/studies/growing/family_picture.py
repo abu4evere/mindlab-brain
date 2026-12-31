@@ -63,7 +63,7 @@ a.tick_params(length=0, colors=SOFT, labelsize=12)
 a.set_xlabel("generation", color=SOFT)
 for q in a.spines.values():
     q.set_visible(False)
-a.annotate("this family", (len(me) - 1, big[LAND][-1]), xytext=(-6, -24), textcoords="offset points", color=BLUE, weight="semibold", va="center", ha="center", annotation_clip=False)
+a.annotate("this family", (28, big[LAND][28]), xytext=(0, 15), textcoords="offset points", color=BLUE, weight="semibold", va="center", ha="center", annotation_clip=False)
 fig.text(.815, .425, "What it shows", weight="semibold", fontsize=14)
 fig.text(.815, .41, "Nobody told the brains\nto grow. In this land a\nbigger brain cost nothing,\nand in all 14 lands that\nlived on they ended bigger\nthan the first parent's: more\nthan luck alone makes them.\n\nBut the big ones were not\nshown to live longer than\nthe first parent. Bigger is\nnot yet better.", va="top", color=INK, fontsize=12.5, linespacing=1.4)
 fig.savefig(sys.argv[1], facecolor="white")
