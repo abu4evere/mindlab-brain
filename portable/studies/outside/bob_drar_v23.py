@@ -590,7 +590,7 @@ class SalienceGatedLearner:
                 else:
                     ag._pending = None
                     ag.learning = False
-        if self.steady_scout is not None:
+        if self.steady_scout is not None and self.steady_scout._pending is not None:
             self.steady_scout.learn(obs_before, a, obs_after)
         if self.fast_active:
             if self.fast_scout._pending is not None:
