@@ -22,5 +22,23 @@ I: M1 70, M2 60, M3 50, all three 40. The council was not asked for numbers.
 ## Known already
 An agent that only learns from what another one lived does worse, though it learns from the very same moments (Ostrovski, Castro and Dabney 2021, [2110.14020](https://arxiv.org/abs/2110.14020), after the two kittens of Held and Hein 1963: one walks, one is carried; search summary only). Lessons from foreign moments believe too much of moves that were never tried (Fujimoto and others 2019; named by ChatGPT and Gemini). So nothing here is new; the question is only whether it is what happens in him.
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 06:50; 61 of the 120 Bobs had 7,500 moments or more; nothing stayed with any of them; `mend_out.txt`, `mend_second_out.txt`; both counts agree on every line)
+Apples a life in the same 20 lives:
+
+| lesson | before | 2,500 moments more, lived by the good one | 2,500 moments more, lived by the bad one |
+|---|---|---|---|
+| good | 11.5 | 12.4 | 12.3 |
+| **bad** | **5.4** | 6.3 | **9.8** |
+
+| line | | |
+|---|---|---|
+| M1 the bad one, after living by it minus before | +4.3 [+3.3, +5.4] | **holds** |
+| M2 the bad one, by its own moments minus by the good one's | +3.5 [+2.5, +4.5] | **holds** |
+| M3 own minus the other's, both lessons | +3.7 [+2.1, +5.2] | **holds** |
+
+**All three hold. In the words fixed before: in Snake a lesson is mended by living by it, and better than by watching what another lesson lived.**
+The good one's 2,500 steps were the better life (98 apples against 56), and yet they mended the bad lesson hardly (+0.8 [-0.1, +1.8]). It had to make its own mistakes.
+
+**What it does not say.** Nearly all of M3 comes from the bad lesson; the good one gained nothing we could see from either (+0.2 [-1.1, +1.4] between them): where nothing is wrong there is nothing to mend. The bad lesson was made by me, by mixing his first moments in; it is not a mistake he came to by himself. His eyes and the lesson were held still while he lived those steps. Only Snake, only this copy, practice Bobs. "Watching" here means getting the very moments another lesson lived in the same body, not seeing another one do it.
+
+**Guesses:** I 70, 60, 50, all three 40: they held. Known before us: Ostrovski and others 2021 (see above).
