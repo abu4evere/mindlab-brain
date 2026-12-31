@@ -1,0 +1,24 @@
+
+bob_easy_12000: hard fruits opened in every 12,000 steps, middle [37.0] | by 1,000 steps, first and last 3,000: 2.3 3.5 | hunger, last 3,000: 32
+   within a life like theirs  uses   late +2.3, more than at his birth +0.8 [-4.0, +5.6] no
+   within a life like theirs  takes  late +2.2, more than at his birth +1.3 [-4.4, +6.9] no
+                              only looked at: pushes again after one push, with a stone more than without +2.3 [-4.3, +8.9] no; how much more a push (against turning) is worth to him with a stone: +0.050, above 0 in 14 of 24; after one push +0.034, 12 of 24
+   what it really brings, at the end: a push (against turning) with a stone more than without, in relief +1.1 [+0.8, +1.5] YES, above 0 in 23 of 24; pieces eaten in 60 steps, stone and push 3.38, stone and turn 1.95, none and push 0.24, none and turn 0.44
+
+bob_helps_12000: hard fruits opened in every 12,000 steps, middle [9.5] | by 1,000 steps, first and last 3,000: 0.7 1.6 | hunger, last 3,000: 39
+   within a life like theirs  uses   late +0.5, more than at his birth -1.0 [-7.0, +5.1] no
+   within a life like theirs  takes  late -0.5, more than at his birth -1.4 [-12.4, +9.6] no
+                              only looked at: pushes again after one push, with a stone more than without -0.2 [-8.8, +8.3] no; how much more a push (against turning) is worth to him with a stone: +0.048, above 0 in 16 of 24; after one push +0.034, 14 of 24
+   what it really brings, at the end: a push (against turning) with a stone more than without, in relief +1.7 [+1.4, +2.1] YES, above 0 in 24 of 24; pieces eaten in 60 steps, stone and push 1.89, stone and turn 0.72, none and push 0.03, none and turn 0.26
+
+reach5_easy_12000: hard fruits opened in every 12,000 steps, middle [45.5] | by 1,000 steps, first and last 3,000: 2.9 4.3 | hunger, last 3,000: 29
+   within a life like theirs  uses   late +1.9, more than at his birth +0.5 [-11.1, +12.0] no
+   within a life like theirs  takes  late +9.7, more than at his birth +8.8 [+1.6, +16.0] YES
+                              only looked at: pushes again after one push, with a stone more than without -0.0 [-10.6, +10.6] no; how much more a push (against turning) is worth to him with a stone: -0.021, above 0 in 11 of 24; after one push -0.057, 7 of 24
+   what it really brings, at the end: a push (against turning) with a stone more than without, in relief +0.7 [+0.5, +0.8] YES, above 0 in 24 of 24; pieces eaten in 60 steps, stone and push 4.61, stone and turn 3.39, none and push 0.91, none and turn 1.05
+
+reach5_helps_12000: hard fruits opened in every 12,000 steps, middle [7.0] | by 1,000 steps, first and last 3,000: 0.8 1.0 | hunger, last 3,000: 38
+   within a life like theirs  uses   late -0.8, more than at his birth -2.3 [-12.5, +8.0] no
+   within a life like theirs  takes  late -1.5, more than at his birth -2.4 [-9.3, +4.4] no
+                              only looked at: pushes again after one push, with a stone more than without -2.2 [-10.5, +6.1] no; how much more a push (against turning) is worth to him with a stone: +0.046, above 0 in 14 of 24; after one push -0.013, 12 of 24
+   what it really brings, at the end: a push (against turning) with a stone more than without, in relief +1.0 [+0.8, +1.1] YES, above 0 in 23 of 24; pieces eaten in 60 steps, stone and push 2.23, stone and turn 0.70, none and push 0.10, none and turn 0.09
