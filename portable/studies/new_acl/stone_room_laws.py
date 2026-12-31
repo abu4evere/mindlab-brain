@@ -10,7 +10,7 @@ for room, pouch in (("helps",-1),("helps",R.STONE),("useless",R.STONE)):
     l.trees[at][0]=0; k=1; b.at=(at[0]-R.GO[k][0],at[1]-R.GO[k][1]); b.heading=k; b.pouch=pouch; h=b.hunger; n=0
     while not l.burst and n<60: l.step([1]); n+=1
     print(room,"stone" if pouch>0 else "empty","burst" if l.burst else "closed","after",n,"steps; hunger a step",round((b.hunger-h)/n,5))
-# 2 stones are never lost or doubled, over a random life with deaths; given = twin
+# 2 stones are never lost or doubled, over a random life with deaths; given = the moments told
 for i in range(3):
     d=np.random.default_rng(i); l=R.Room(990300+i,"helps"); n0=len(l.loose); new=np.random.default_rng([i,5]); ok=True; dead=0
     for t in range(6000):
@@ -20,10 +20,10 @@ for i in range(3):
     print("stones kept:",ok,"stones",n0,"trees",len(l.trees),"bodies",dead+1)
 # 3 given bursts exactly when told
 tw=R.live("random","helps",990300,1500,500,walker=lambda b,d:R.steer(b,d,True))
-l=R.Room(990300,"given",tw["burst"]); d=np.random.default_rng(1); new=np.random.default_rng(2)
+own=sorted(R.Room(990300,"given").trees); l=R.Room(990300,"given",[(t,own.index(tuple(at))) for t,*at in tw["burst"]]); d=np.random.default_rng(1); new=np.random.default_rng(2)
 for t in range(1500):
     if l.step([int(d.integers(4))])[0].done: l.new_body(new)
-print("given bursts as the twin:", l.burst==tw["burst"], len(tw["burst"]))
+print("given bursts at the moments told:", l.burst==tw["burst"], len(tw["burst"]))
 # 4 without stones the room is shell.py's own land, step by step
 class Old(R.Room):
     pass

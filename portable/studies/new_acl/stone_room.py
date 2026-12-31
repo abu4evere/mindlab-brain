@@ -2,8 +2,10 @@
 The laws are those of shell.py and stone.py, nothing else: a push is one crack more, one heals in every step, three open the hard fruit; a stone is taken from right ahead and put down where he stands with the fourth move, the one he already has for fruits; who carries it burns 15 of 100 more hunger; who pushes with it pushes one crack more. The one sense that his pouch is full is there already, the same for a fruit.
 The room: 5 x 5 cells, two hard-fruit trees, eight loose stones, two good and two bad plants (why so crowded: see the plan). No winter, no old age, no children, no fat, no wind. Who starves drops the stone where he falls and gets a new body in the same room, with the same brain.
   helps     the stone adds to the push
+  easy      (only for stone_kinds.py) the stone adds two: open at the first push
   useless   it weighs the same and adds nothing. Alone he can never open a hard fruit there
-  given     it adds nothing, but the hard fruits burst by themselves at the very moments at which they burst in his twin in `helps`: as much to eat, and not his doing
+  given     it adds nothing, but the hard fruits burst by themselves at the moments at which they burst in ANOTHER Bob's room in `helps` (the next one's): as much to eat, and not his doing
+            (until 31 December, 13:50 these were his own twin's moments. The same dice and the same moments made the same life to the last digit, so that room was no comparison: void, kept in output/stone_room_void)
 Who lives: bob (as he is), reach5 (the copy that learns from his relief, .5 of what really came after), newborn (bob, never learns), random (moves by dice)
 THE EXAM, when he is 2 steps old and every 1,000 steps: a copy of him that learns nothing and is not curious, his first move only. He stands in his own room as he left it, but both trees bear a ripe hard fruit, no other fruit is ripe and no pieces lie about; up to 12 places (all there are, or 12 by dice), hunger .2, .4, .6:
   A empty pouch, one of his stones right ahead      B the same place without that stone                    -> how often the fourth move
@@ -43,11 +45,11 @@ class Room(H.Shells):
 
     def __init__(self, seed, room, given=()):
         H.RIPEN, growing.Mortal = AGAIN, Body
-        self.loose, self.force, self.room = set(), int(room == "helps"), room
-        self.given = {}
-        for t, *at in given:
-            self.given.setdefault(t, []).append(tuple(at))
+        self.loose, self.force, self.room = set(), {"helps": 1, "easy": 2}.get(room, 0), room
         super().__init__(seed, 1, LAWS)
+        self.given, mine = {}, sorted(self.trees)
+        for t, which in given:
+            self.given.setdefault(t, []).append(mine[which])
         self.rule, d = "none", np.random.default_rng([seed, 23])
         bare = [(int(c) // SIZE, int(c) % SIZE) for c in d.permutation(SIZE * SIZE)]
         self.loose = set([p for p in bare if p not in self.trees and self.kind[p] < 0][:STONES])
@@ -55,7 +57,7 @@ class Room(H.Shells):
         self.stone_smell_, self.burst, self.me = e / np.linalg.norm(e), [], self.bodies[0]
 
     def step(self, moves):
-        for at in self.given.get(self.t, ()):                               # the moments of his twin
+        for at in self.given.get(self.t, ()):                               # the moments of another Bob
             self.trees[at][:2] = [0.0, H.CRACKS + 1]
         was = {at: q[0] for at, q in self.trees.items()}
         out = super().step(moves)
@@ -147,7 +149,7 @@ def places(land):
     return some(sides(p for p in land.loose if land.kind[p] < 0)), some(sides(land.trees))
 
 
-def asked(ag, land):
+def asked(ag, land, told=None):
     """[scene A..E, then F and G = A and B with no hard fruit ripe anywhere][hunger][which move], counts. Afterwards all is as it was (late_food.py)."""
     p, b = getattr(ag, "adds", None), land.me
     was, dice, his = {k: copy.copy(getattr(ag, k)) for k in AH.KEEP}, ag.rng.bit_generator.state, p and {q: copy.copy(getattr(p, q, None)) for q in AH.HIS}
@@ -167,6 +169,14 @@ def asked(ag, land):
                     for q, x in his.items():
                         setattr(p, q, copy.copy(x))
                 out[s, j, ag.act(b._obs())] += 1
+                if told is not None:                                        # what each move is worth to him there, and (C, D) what he does after one push that did not open it
+                    told["worth"][s, j] += told["read"]()
+                    if s in (2, 3):
+                        b.stopped, b.hunger, ag.prev_action = 1.0, h + LAWS.hunger_rate * (1 + COST * (s == 2)), 1
+                        if p:
+                            p.prev = 1
+                        told["again"][s - 2, j, ag.act(b._obs())] += 1
+                        told["worth again"][s - 2, j] += told["read"]()
     for k, v in was.items():
         setattr(ag, k, v)
     if p:
@@ -182,7 +192,11 @@ NAMES = ("steps", "hunger", "starved", "carries", "good", "bad", "pieces", "open
 
 def live(who, room, i, steps=LONG, each=EACH, look=True, walker=None):
     t0, ag = time.time(), None if walker else born(who, i)
-    given = json.loads(file(who, "helps", i).read_text())["burst"] if room == "given" else ()
+    given = ()
+    if room == "given":                                                     # another Bob's moments: the first of his two trees for the first of mine
+        other = BOBS[(BOBS.index(i) + 1) % len(BOBS)]
+        his = sorted(Room(other, "helps").trees)
+        given = [(t, his.index(tuple(at))) for t, *at in json.loads(file(who, "helps", other).read_text())["burst"]]
     land, dice, new = Room(i, room, given), np.random.default_rng([i, 9]), np.random.default_rng([i, 64])
     b, tab, exams = land.me, [], []
     if ag:
@@ -204,11 +218,11 @@ def live(who, room, i, steps=LONG, each=EACH, look=True, walker=None):
             q["pushes " + w] += a in near
         had, n, own = sum(land.ate_pieces.values()), len(land.burst), len([1 for x in land.log if x[1]])
         x = check_obs(land.step([a])[0], b)
-        if ag:
+        if ag and ag.learning:                                              # the newborn never does
             ag.learn(o, a, x)
         got = sum(land.ate_pieces.values()) - had
         for k, v in (("steps", 1), ("hunger", b.hunger), ("starved", b.ended), ("carries", b.pouch == STONE), ("good", b.ate == 1 and not got), ("bad", b.ate == 0), ("pieces", got), ("burst", len(land.burst) - n),
-                     ("opened", room == "helps" and len([1 for x in land.log if x[1]]) - own), ("lifts", b.did == "lift"), ("puts", b.did == "put"), ("fruit in", b.did == "take"), ("fruit out", b.did == "bury")):
+                     ("opened", land.force > 0 and len([1 for x in land.log if x[1]]) - own), ("lifts", b.did == "lift"), ("puts", b.did == "put"), ("fruit in", b.did == "take"), ("fruit out", b.did == "bury")):
             q[k] += float(v)
         if x.done:
             x = check_obs(land.new_body(new), b)
@@ -274,7 +288,7 @@ if __name__ == "__main__":
         n, t, total = 0, time.time(), len(jobs)
         print(total, "lives to go", flush=True)
         with ProcessPoolExecutor(int(a[1]), max_tasks_per_child=8) as ex:
-            for part in ([j for j in jobs if j[1] != "given"], [j for j in jobs if j[1] == "given"]):        # the twin must have lived first
+            for part in ([j for j in jobs if j[1] != "given"], [j for j in jobs if j[1] == "given"]):        # the other one must have lived first
                 for q in as_completed([ex.submit(job, j) for j in part]):
                     (j, sec), n = q.result(), n + 1
                     if n % 12 == 0:
