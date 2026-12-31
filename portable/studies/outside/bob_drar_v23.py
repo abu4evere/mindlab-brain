@@ -584,7 +584,7 @@ class SalienceGatedLearner:
         # THEN train bank expert ONLY if not a contradicting salient step (zero pre-switch contamination!)
         K_now = len(self.bank)
         for k, ag in enumerate(self.bank):
-            if ag.learning:
+            if ag.learning and ag._pending is not None:
                 if (not salient_event) or (k < K and self.pi_route[k] >= 0.50 and ll[k] > -2.5) or (K_now == 1 and self.steady_scout is None):
                     ag.learn(obs_before, a, obs_after)
                 else:
@@ -656,6 +656,7 @@ def run_eval_a(world_name, arm, seed, params, probe_prob=0.0):
     new_20 = float(np.mean([bl[bp == p][:20].mean() for p in fresh if (bp == p).any()]))
     return dict(
         whole=round(whole, 5), back_20=round(back_20, 5), new_20=round(new_20, 5),
+        probe_steps=0, total_steps=int(total_steps),
         triggers=learner.triggers, promotions=learner.promotions, ends=ends,
         sec=round(time.time() - t0, 2),
     )
@@ -785,7 +786,7 @@ def run_job(job):
     probe_prob = 0.0
     if arm == "random_probe":
         jd = json.loads(res_file(ev, world_name, "drar_probe", seed, tag).read_text())
-        probe_prob = float(jd["probe_steps"]) / max(int(jd["total_steps"]), 1)
+        probe_prob = float(jd.get("probe_steps", 0)) / max(int(jd.get("total_steps", 1)), 1)
     res = run_eval_a(world_name, arm, seed, params, probe_prob) if ev == "evalA" else run_eval_b(world_name, arm, seed, params, probe_prob)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(res))
