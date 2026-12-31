@@ -1,5 +1,6 @@
 """One family of the long look (long_look_v1.md), from the first parent to the newest child, one brain after the other; and beside it one family of each of the other lands. Nothing new is lived or counted: only drawn from the kept lands, price 0.
-The land is the one in the middle by size at the end (205); of its living Bobs the one with the longest line; of the others the same.  python family_picture.py out.png"""
+The land is the one in the middle by size at the end (205); of its living Bobs the one with the longest line; of the others the same.
+  python family_picture.py out.png | out.json (the same lines as numbers, for the moving one on the website)"""
 import json
 import sys
 
@@ -30,6 +31,11 @@ def line(s):
 
 F = {s: q for s in range(200, 216) if (q := line(s)) is not None}
 me, big = F[LAND], {s: L.sizes(q) for s, q in F.items()}
+if sys.argv[1].endswith(".json"):                                           # cells, moments and size of every brain of this family; of the others the size
+    with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict(cells=[int(q) for q in me[:, 0]], moments=[int(q) for q in me[:, 1]], size=[round(float(q), 3) for q in big[LAND]],
+                       others=[[round(float(q), 2) for q in y] for s, y in big.items() if s != LAND]), f, separators=(",", ":"))
+    sys.exit()
 plt.rcParams.update({"font.family": "Segoe UI", "font.size": 13, "text.color": INK})
 fig = plt.figure(figsize=(14, 9.4), dpi=110, facecolor="white")
 fig.text(.05, .945, "One family's brain, from the first parent to the newest child", fontsize=23, weight="semibold")
