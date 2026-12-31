@@ -1,6 +1,6 @@
 # He remembers his whole life here, and his lesson reaches half as far (practice Bobs only)
 
-Written 31 December 2026, 03:20, before the first life (one check life of each copy, number 31,000,002 and 003, was seen: only whether *now* is the very life of the copy; it is). Practice Bobs, never counted. The main Bob is not changed, nothing is adopted.
+Written 31 December 2026, 03:20, before the first life (one check life of each copy, number 31,000,002 and 003, was seen, to see whether *now* is the very life of the copy: it is. Their apples were printed too, one life each: 12.1, 7.8, 3.7, 13.8. The rules and guesses below were written before that). Practice Bobs, never counted. The main Bob is not changed, nothing is adopted.
 
 ## Why
 Drawn from the same moments, every lesson gets better with more of them, and half the reach from 20,000 moments was no worse where food works at once and much better where it works late than what the copy is now (`more_moments_v1.md`). But whoever lives by another lesson lives another life. Half the reach once lost Snake (`reach_snake_v1.md`). So: do they also LIVE better by it?
