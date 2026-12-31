@@ -72,3 +72,11 @@ All found by reading helpers; the details, links and what was really read stand 
 | **Who sets how far the lesson reaches?** (White and White 2016; Zhao and others, [1904.11439](https://arxiv.org/abs/1904.11439)) | a share of its own for every moment, set by the learner from how wrong its forecasts were | b need not be our number, nor one number. If b is ever to be in him, he could set it himself from what he foretold and what came. The creator's to decide | search summary |
 
 **Not found:** people or animals shown to change how far their lesson reaches when the world becomes slower. One search.
+
+## Who says which way of learning is right here? (31 December 2026, 02:06; search summaries only)
+| Who | What was found | The lesson for Bob |
+|---|---|---|
+| **Agent57** (2020, [2003.13350](https://arxiv.org/pdf/2003.13350)) | first agent above people in all 57 Atari games. It carries many ways of living at once (how far it counts, how much it tries out), and a small chooser takes one for each game life: the one under which it lately **got more**, sometimes another one by dice, forgetting what is long ago | not a better forecast but his own life says which way serves him. Theirs has many bodies and much time; Bob has one life |
+| **Choosing between learners** (Laroche and Feraud, [1701.08810](https://arxiv.org/pdf/1701.08810)) | several learners share the same memories; only one acts at a time; who acts is chosen by what came of it | just our case: both lessons can be drawn from the very same kept moments, so nothing has to be learned twice |
+| **Dopamine cells of mice** (Masset and others, Nature 2025, [summary](https://uchidalab.hsites.harvard.edu/publication/multi-timescale-reinforcement-learning-brain), [PMC10680596](https://pmc.ncbi.nlm.nih.gov/articles/PMC10680596)) | each cell counts the later with a number of its own, the same in two tasks; together they span near and far | no one number in a brain either. They carry many at once |
+| **How fast to learn** (Farashahi and others 2017; Iigaya 2016, [PMC5008908](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008908)) | monkeys and models learn faster where the world turns more often, and nobody tells them | how one learns can itself be learned from what comes |
