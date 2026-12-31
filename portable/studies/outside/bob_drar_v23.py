@@ -617,10 +617,18 @@ def make_learner(arm, w, seed, params, probe_prob=0.0):
     )
 
 
+def phase_schedule(world_name, seed):
+    dice = np.random.default_rng([seed, 55])
+    plan = SCHEDULES[world_name]
+    lengths = dice.integers(1500, 2501, len(plan))
+    ends = np.cumsum(lengths).tolist()
+    return plan, ends
+
+
 def run_eval_a(world_name, arm, seed, params, probe_prob=0.0):
     t0 = time.time()
     w = make_world(world_name)
-    plan, ends = v22.phase_schedule(world_name, seed)
+    plan, ends = phase_schedule(world_name, seed)
     total_steps = ends[-1]
     pol_rng = np.random.default_rng([seed, 901])
     learner = make_learner(arm, w, seed, params, probe_prob)
@@ -665,7 +673,7 @@ def run_eval_a(world_name, arm, seed, params, probe_prob=0.0):
 def run_eval_b(world_name, arm, seed, params, probe_prob=0.0):
     t0 = time.time()
     w = make_world(world_name)
-    plan, ends = v22.phase_schedule(world_name, seed)
+    plan, ends = phase_schedule(world_name, seed)
     total_steps = ends[-1]
     learner = make_learner(arm, w, seed, params, probe_prob)
 
