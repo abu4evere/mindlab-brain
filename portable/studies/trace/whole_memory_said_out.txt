@@ -1,0 +1,15 @@
+food at once, 48 Bobs, good first minus bad first of 100 (mean hunger from step 2,000): now +76 (13.8); half +81 (12.8); long +79 (13.3)
+food 4 steps late, 48 Bobs, good first minus bad first of 100 (mean hunger from step 2,000): now +34 (35.1); half +54 (23.6); long +38 (33.5)
+Snake, 96 Bobs, apples a life (hunger in Button World; Snake again): now 9.9 (5.0; 9.3); half 9.0 (5.1; 9.2); long 8.1 (5.2; 7.9)
+THE LINES, half minus now
+  W1 food at once: +4.9 [-1.4, +11.2]  above -10: YES
+  W2 food 4 steps late: +19.3 [+9.7, +28.9]  above 0: YES
+  W3 Snake, apples: -0.9 [-2.2, +0.4]  above -1.9: no
+  W4 Button World, less hunger: -0.1 [-0.8, +0.5]  above -3.1: YES
+told: half minus long: is it the reach, or only the memory?
+  food at once: +1.9 [-4.6, +8.4]
+  food 4 steps late: +15.5 [+4.5, +26.6]
+  Snake: +0.9 [-0.2, +2.1]
+told: hunger while living, now minus half
+  food at once: +1.0 [+0.2, +1.8]
+  food 4 steps late: +11.5 [+8.6, +14.5]

@@ -58,5 +58,18 @@ All three asked say: no, it is body, not meaning; every moment in it is his own.
 All three may be chosen; the best 4 steps late is **half**. So L = half, and *long* lives beside it. The differences here are small beside their spread (4 late: half minus now +12, half of the interval 18), so the choice is a weak one and says nothing yet.
 (The run on the Uzbekistan PC was cut off at 117 lives while its owner played; the rest was lived on this PC and there. Four lives were lived on both: the very same.)
 
-## What came out
-(not yet)
+## What came out (31 December 2026, 06:12; 576 lives on others; `whole_memory_said_out.txt`, `whole_memory_second_out.txt`; both counts agree on every line)
+| | now | **half** | long | half minus now | above | |
+|---|---|---|---|---|---|---|
+| W1 food at once | +76 | +81 | +79 | +4.9 [-1.4, +11.2] | -10 | yes |
+| W2 food 4 steps late | +34 | **+54** | +38 | **+19.3 [+9.7, +28.9]** | 0 | **yes** |
+| W3 Snake, apples | 9.9 | 9.0 | 8.1 | -0.9 [-2.2, +0.4] | -1.9 | **no** |
+| W4 Button World, less hunger | 5.0 | 5.1 | 5.2 | -0.1 [-0.8, +0.5] | -3.1 | yes |
+
+**Three of four lines hold, and one missing is enough: not "does both". In food the trade is gone: he learns late food better and loses nothing at once that we could see. That he keeps Snake is not shown; he may lose up to 2 of 10 apples there.** No counted test is asked for this copy.
+
+**Told.** The reach, not only the memory, does it for late food: half minus long +15.5 [+4.5, +26.6]; long minus now +3.7 [-5.0, +12.4]. Where food is late he is less hungry while living (23.6 against 35.1; +11.5 [+8.6, +14.5]), at once a little (12.8 against 13.8).
+
+**Not expected, seen after the lines (`whole_memory_more.py`): the longer memory ALONE makes him worse in Snake: -1.8 [-3.0, -0.7] apples, and again after Button World -1.4 [-2.6, -0.3].** So "four times the memory makes every lesson better" (`more_moments_v1.md`) is true for lessons drawn in the two food rooms from the old copy's moments, and must not be said of living, nor of other worlds. He kept only about 8,000 to 9,000 moments on the mean in Snake, against 5,000 now; it is no great difference in number. Why it harms there is not known.
+
+**Guesses:** all four lines 30 to 55 of all of us: did not hold. "Half" chosen: I 20, ChatGPT 15, Gemini 10 to 15, DeepSeek 35: DeepSeek was nearest.

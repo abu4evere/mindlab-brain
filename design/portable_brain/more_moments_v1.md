@@ -54,3 +54,5 @@ Told beside it, as planned:
 **Not said:** that he lives better so. These are lessons from the old copy's own moments; whoever lives by another lesson lives other moments, and in Snake the half reach was already worse once (8.3 apples against 12.4, `reach_snake_v1.md`).
 
 **Guesses:** the trade stays: I 35, ChatGPT 35, Gemini 35 to 45, DeepSeek 55. DeepSeek was nearest.
+
+**Added 06:12 on 31 December, after they LIVED by it (`whole_memory_v1.md`):** "a longer memory makes every lesson better" holds for these two food rooms and for lessons drawn from the old copy's moments only. In Snake the longer memory alone made him worse (-1.8 [-3.0, -0.7] apples a life).
