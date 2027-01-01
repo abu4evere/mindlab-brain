@@ -1,0 +1,106 @@
+TABLE 1. Means over 24 Bobs
+world       arm            survive      back       new      food  food_all   food500   parts<20 bites, parts with 0 bites, Bobs with no death
+hidden_two  today            9.841   -27.292   -72.917    32.237    61.542         -   0, 0, 0
+hidden_two  today_more      14.093   -32.500   -80.833    38.718    71.619         -   0, 0, 0
+hidden_two  forgets         18.809   -41.875   -62.917    30.210    49.689         -   0, 0, 0
+hidden_two  no_keep         41.007    14.062   -22.500    49.605    65.621         -   0, 0, 0
+hidden_two  copies          26.025    22.917   -28.750    33.986    46.233         -   0, 0, 0
+hidden_two  bank            60.604    53.333   -22.500    58.269    70.696         -   0, 0, 0
+hidden_two  shared          57.970    55.000   -30.000    54.810    66.455         -   0, 0, 0
+hidden_two  told            65.993    71.667     5.000    56.131    66.300         -   0, 0, 0
+hidden_four today            9.980    -7.431   -22.917    37.092    71.191         -   0, 0, 0
+hidden_four today_more      12.054   -15.972   -27.083    40.545    75.799         -   0, 0, 0
+hidden_four forgets         24.428    -8.264    -9.028    37.903    62.973         -   0, 0, 0
+hidden_four no_keep         27.985     8.681    -6.250    39.923    60.861         -   0, 0, 0
+hidden_four copies          11.621    14.826    -3.611    23.085    36.737         -   1, 0, 0
+hidden_four bank            30.968    25.903    -4.028    42.426    62.980         -   0, 0, 0
+hidden_four shared          31.841    28.819   -10.694    41.202    60.228         -   0, 0, 0
+hidden_four told            54.954    52.431    11.944    48.048    63.313         -   0, 0, 0
+visual_two  today           20.377     4.688   -37.500    34.287    56.775         -   0, 0, 0
+visual_two  today_more      21.272     4.062   -46.250    37.120    59.640         -   1, 0, 0
+visual_two  forgets         25.561   -10.833   -25.833    35.561    53.310         -   1, 0, 0
+visual_two  no_keep         32.520    13.333   -18.333    41.873    56.406         -   0, 0, 0
+visual_two  copies          26.220    24.583   -17.500    31.673    43.930         -   0, 0, 0
+visual_two  bank            53.009    49.792   -18.333    52.436    65.007         -   0, 0, 0
+visual_two  shared          50.573    44.062   -19.583    49.849    62.177         -   0, 0, 0
+visual_two  told            67.313    73.333     7.917    56.455    66.458         -   0, 0, 0
+snake       today            0.000    99.667     0.000    32.733    32.733         -   2, 0, 0
+snake       today_more       0.000   100.000     0.000    29.978    29.978         -   0, 0, 0
+snake       forgets          0.000    98.458     0.000    24.743    24.743         -   4, 0, 0
+snake       no_keep          0.000    99.667     0.000    31.232    31.232         -   2, 0, 0
+snake       copies           0.000    99.792     0.000    22.002    22.002         -   3, 0, 0
+snake       bank             0.000    99.667     0.000    30.928    30.928         -   2, 0, 0
+snake       shared           0.000    99.667     0.000    31.766    31.766         -   2, 0, 0
+buttons     today           96.250   100.000     0.000    71.422    71.422         -   0, 0, 0
+buttons     today_more      99.167   100.000     0.000    82.332    82.332         -   0, 0, 0
+buttons     forgets        100.000   100.000     0.000    61.167    61.167         -   0, 0, 0
+buttons     no_keep         81.860   100.000     0.000    71.580    71.580         -   0, 0, 0
+buttons     copies          97.292   100.000     0.000    71.718    71.718         -   0, 0, 0
+buttons     bank            78.249    99.375     0.000    70.425    70.425         -   1, 0, 0
+buttons     shared          83.839   100.000     0.000    73.678    73.678         -   0, 0, 0
+snake_hands today            0.000    97.083    95.000    21.135    21.135    22.562   10, 0, 0
+snake_hands today_more       0.000    98.542   100.000    23.342    23.342    21.708   6, 0, 0
+snake_hands forgets          0.000    98.385    97.083    19.883    19.883    18.021   7, 0, 0
+snake_hands no_keep          0.000    97.552    95.208    20.153    20.153    19.229   12, 0, 0
+snake_hands copies           0.000    95.208    89.583    15.884    15.884    16.417   19, 0, 0
+snake_hands bank             0.000    97.344    95.208    20.393    20.393    19.854   14, 0, 0
+snake_hands shared           0.000    97.656    95.417    23.043    23.043    22.562   10, 0, 0
+snake_hands told             0.000   100.000    98.333    27.711    27.711    27.312   3, 0, 0
+food = good bites per 1000 steps (in the meal worlds every entry is good); food_all = all entries per 1000 steps
+
+TABLE 2. Differences, 100000 draws over the 24 Bobs, seed 920417, percentile intervals
+A hidden_two  bank - today          survive    +50.764  99% [+41.989, +59.442]
+A hidden_four bank - today          survive    +20.988  99% [+14.677, +27.969]
+A visual_two  bank - today          survive    +32.633  99% [+23.589, +41.551]
+A hidden_two  bank - today          back       +80.625  99% [+66.250, +95.104]
+A hidden_four bank - today          back       +33.333  99% [+25.417, +41.806]
+A visual_two  bank - today          back       +45.104  99% [+35.104, +54.896]
+A hidden_two  bank - today_more     survive    +46.512  99% [+39.037, +54.148]
+A hidden_four bank - today_more     survive    +18.914  99% [+11.471, +26.850]
+A visual_two  bank - today_more     survive    +31.737  99% [+22.377, +39.890]
+A hidden_two  bank - today_more     back       +85.833  99% [+72.500, +97.083]
+A hidden_four bank - today_more     back       +41.875  99% [+34.306, +49.375]
+A visual_two  bank - today_more     back       +45.729  99% [+35.000, +55.625]
+A hidden_two  bank - forgets        survive    +41.796  99% [+33.454, +49.698]
+A hidden_four bank - forgets        survive     +6.540  99% [-0.434, +13.910]
+A visual_two  bank - forgets        survive    +27.449  99% [+17.960, +36.486]
+A hidden_two  bank - forgets        back       +95.208  99% [+80.417, +109.479]
+A hidden_four bank - forgets        back       +34.167  99% [+25.556, +42.708]
+A visual_two  bank - forgets        back       +60.625  99% [+49.479, +71.354]
+B hidden_two  bank - no_keep        back       +39.271  99% [+32.917, +45.521]
+B hidden_four bank - no_keep        back       +17.222  99% [+9.931, +25.764]
+B visual_two  bank - no_keep        back       +36.458  99% [+26.771, +45.521]
+C hidden_two  shared - today_more   survive    +43.877  99% [+35.992, +50.553]
+C hidden_four shared - today_more   survive    +19.787  99% [+13.799, +25.817]
+C visual_two  shared - today_more   survive    +29.301  99% [+19.598, +37.954]
+C hidden_two  shared - today_more   back       +87.500  99% [+74.479, +98.229]
+C hidden_four shared - today_more   back       +44.792  99% [+36.944, +52.222]
+C visual_two  shared - today_more   back       +40.000  99% [+23.438, +53.854]
+C hidden_two  shared - bank         survive     -2.635  90% [-5.652, +0.327]
+C hidden_four shared - bank         survive     +0.873  90% [-3.218, +5.169]
+C visual_two  shared - bank         survive     -2.436  90% [-8.289, +3.263]
+D snake       bank - today          food        -1.805  90% [-5.308, +1.197]  share of today: -5.52% [-16.21, +3.66]  (today redrawn too: [-15.00, +3.93])
+D buttons     bank - today          food        -0.997  90% [-4.871, +3.030]  share of today: -1.40% [-6.82, +4.24]  (today redrawn too: [-6.77, +4.29])
+D snake       shared - today        food        -0.967  90% [-4.351, +2.076]  share of today: -2.96% [-13.29, +6.34]  (today redrawn too: [-12.35, +6.77])
+D buttons     shared - today        food        +2.255  90% [-1.451, +6.287]  share of today: +3.16% [-2.03, +8.80]  (today redrawn too: [-2.01, +8.92])
+E snake_hands bank - today_more     food500     -1.854  99% [-6.917, +3.417]
+F hidden_two  bank - copies         back       +30.417  99% [+20.208, +39.896]
+F hidden_four bank - copies         back       +11.076  99% [+3.542, +19.097]
+F visual_two  bank - copies         back       +25.208  99% [+14.583, +35.729]
+
+RAW FILE CHECK
+files read: 1104; oddities: 2
+snake/told: folder absent
+buttons/told: folder absent
+hidden_two: plans {'HAHAHA': 24}; different ends lists 24; length of lives that did not starve [600]; longest starved life 600
+hidden_four: plans {'HABHCABCHA': 24}; different ends lists 24; length of lives that did not starve [600]; longest starved life 600
+visual_two: plans {'HAHAHA': 24}; different ends lists 24; length of lives that did not starve [600]; longest starved life 600
+snake: plans {'HHHHHH': 24}; different ends lists 24; length of lives that did not starve []; longest starved life 1106
+buttons: plans {'HHHHHH': 24}; different ends lists 24; length of lives that did not starve [3000]; longest starved life 2933
+snake_hands: plans {'HAHAHA': 24}; different ends lists 24; length of lives that did not starve []; longest starved life 853
+hidden_two: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,told | today_more | forgets | no_keep,bank,shared | copies (1); today,no_keep,copies,bank,shared,told | today_more | forgets (12); today,no_keep,bank,shared,told | today_more | forgets | copies (11)
+hidden_four: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,no_keep,copies,bank,shared,told | today_more | forgets (6); today,no_keep,bank,shared,told | today_more | forgets | copies (10); today,copies,told | today_more | forgets | no_keep,bank,shared (3); today,told | today_more | forgets | no_keep,bank | copies | shared (1); today,copies,told | today_more | forgets | no_keep,bank | shared (1); today,told | today_more | forgets | no_keep,bank,shared | copies (3)
+visual_two: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,told | today_more | forgets | no_keep,bank,shared | copies (1); today,no_keep,copies,bank,shared,told | today_more | forgets (12); today,no_keep,bank,shared,told | today_more | forgets | copies (11)
+snake: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,no_keep,bank,shared | today_more | forgets | copies (10); today,no_keep,copies,bank,shared | today_more | forgets (10); today,copies | today_more | forgets | no_keep,bank | shared (3); today,copies | today_more | forgets | no_keep,bank,shared (1)
+buttons: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,no_keep,copies,bank,shared | today_more | forgets (24)
+snake_hands: part 0 (bites and deaths) the same in every arm for 0 of 24 Bobs; groups: today,no_keep,bank,shared,told | today_more | forgets | copies (10); today,no_keep,copies,bank,shared,told | today_more | forgets (10); today,copies,told | today_more | forgets | no_keep,bank | shared (3); today,copies,told | today_more | forgets | no_keep,bank,shared (1)

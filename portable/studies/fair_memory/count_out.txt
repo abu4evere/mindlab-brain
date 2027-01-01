@@ -1,0 +1,103 @@
+24 Bobs
+
+hidden_two
+  today      survive    9.84 brains    1.00 sec   29.78 back  -27.29 new  -72.92 food   61.54 food500   67.33 deaths    5.22
+  today_more survive   14.09 brains    1.00 sec   68.48 back  -32.50 new  -80.83 food   71.62 food500   74.31 deaths    4.73
+  forgets    survive   18.81 brains    1.00 sec   30.33 back  -41.88 new  -62.92 food   49.69 food500   51.04 deaths    4.36
+  no_keep    survive   41.01 brains    1.00 sec   55.85 back   14.06 new  -22.50 food   65.62 food500   59.04 deaths    2.74
+  copies     survive   26.02 brains    8.00 sec   38.67 back   22.92 new  -28.75 food   46.23 food500   39.90 deaths    3.15
+  bank       survive   60.60 brains    2.04 sec   61.30 back   53.33 new  -22.50 food   70.70 food500   72.54 deaths    2.20
+  shared     survive   57.97 brains    2.08 sec   63.39 back   55.00 new  -30.00 food   66.46 food500   66.10 deaths    2.33
+  told       survive   65.99 brains    2.00 sec   31.67 back   71.67 new    5.00 food   66.30 food500   70.69 deaths    2.08
+
+hidden_four
+  today      survive    9.98 brains    1.00 sec   50.59 back   -7.43 new  -22.92 food   71.19 food500   66.71 deaths    4.74
+  today_more survive   12.05 brains    1.00 sec  110.53 back  -15.97 new  -27.08 food   75.80 food500   71.33 deaths    4.33
+  forgets    survive   24.43 brains    1.00 sec   48.77 back   -8.26 new   -9.03 food   62.97 food500   66.75 deaths    3.33
+  no_keep    survive   27.99 brains    1.00 sec   87.53 back    8.68 new   -6.25 food   60.86 food500   56.94 deaths    3.11
+  copies     survive   11.62 brains    8.00 sec   67.10 back   14.83 new   -3.61 food   36.74 food500   34.85 deaths    4.06
+  bank       survive   30.97 brains    3.33 sec  108.45 back   25.90 new   -4.03 food   62.98 food500   58.35 deaths    2.98
+  shared     survive   31.84 brains    3.33 sec  113.52 back   28.82 new  -10.69 food   60.23 food500   59.12 deaths    2.96
+  told       survive   54.95 brains    4.00 sec   58.56 back   52.43 new   11.94 food   63.31 food500   51.10 deaths    2.21
+
+visual_two
+  today      survive   20.38 brains    1.00 sec   30.73 back    4.69 new  -37.50 food   56.77 food500   59.81 deaths    3.72
+  today_more survive   21.27 brains    1.00 sec   65.95 back    4.06 new  -46.25 food   59.64 food500   61.42 deaths    3.71
+  forgets    survive   25.56 brains    1.00 sec   29.19 back  -10.83 new  -25.83 food   53.31 food500   45.81 deaths    3.45
+  no_keep    survive   32.52 brains    1.00 sec   53.81 back   13.33 new  -18.33 food   56.41 food500   44.52 deaths    3.21
+  copies     survive   26.22 brains    8.00 sec   37.23 back   24.58 new  -17.50 food   43.93 food500   34.94 deaths    3.25
+  bank       survive   53.01 brains    2.08 sec   61.70 back   49.79 new  -18.33 food   65.01 food500   56.94 deaths    2.44
+  shared     survive   50.57 brains    2.04 sec   61.82 back   44.06 new  -19.58 food   62.18 food500   60.04 deaths    2.56
+  told       survive   67.31 brains    2.00 sec   31.07 back   73.33 new    7.92 food   66.46 food500   66.50 deaths    2.08
+
+snake
+  today      survive    0.00 brains    1.00 sec   29.71 back   99.67 new    0.00 food   32.73 food500   34.54 deaths    7.66
+  today_more survive    0.00 brains    1.00 sec   66.04 back  100.00 new    0.00 food   29.98 food500   30.75 deaths    7.27
+  forgets    survive    0.00 brains    1.00 sec   29.09 back   98.46 new    0.00 food   24.74 food500   24.33 deaths    8.10
+  no_keep    survive    0.00 brains    1.00 sec   53.71 back   99.67 new    0.00 food   31.23 food500   32.12 deaths    8.41
+  copies     survive    0.00 brains    8.00 sec   37.79 back   99.79 new    0.00 food   22.00 food500   23.06 deaths   10.99
+  bank       survive    0.00 brains    1.46 sec   56.31 back   99.67 new    0.00 food   30.93 food500   32.00 deaths    8.56
+  shared     survive    0.00 brains    1.25 sec   57.66 back   99.67 new    0.00 food   31.77 food500   31.29 deaths    8.20
+
+buttons
+  today      survive   96.25 brains    1.00 sec   29.77 back  100.00 new    0.00 food   71.42 food500   69.21 deaths    0.37
+  today_more survive   99.17 brains    1.00 sec   66.33 back  100.00 new    0.00 food   82.33 food500   82.35 deaths    0.35
+  forgets    survive  100.00 brains    1.00 sec   28.67 back  100.00 new    0.00 food   61.17 food500   62.17 deaths    0.35
+  no_keep    survive   81.86 brains    1.00 sec   47.50 back  100.00 new    0.00 food   71.58 food500   68.00 deaths    0.45
+  copies     survive   97.29 brains    8.00 sec   39.74 back  100.00 new    0.00 food   71.72 food500   65.58 deaths    0.36
+  bank       survive   78.25 brains    1.33 sec   48.27 back   99.38 new    0.00 food   70.43 food500   67.79 deaths    0.50
+  shared     survive   83.84 brains    1.25 sec   49.06 back  100.00 new    0.00 food   73.68 food500   69.35 deaths    0.44
+
+snake_hands
+  today      survive    0.00 brains    1.00 sec   30.07 back   97.08 new   95.00 food   21.13 food500   22.56 deaths   10.28
+  today_more survive    0.00 brains    1.00 sec   64.82 back   98.54 new  100.00 food   23.34 food500   21.71 deaths   10.27
+  forgets    survive    0.00 brains    1.00 sec   28.47 back   98.39 new   97.08 food   19.88 food500   18.02 deaths    9.84
+  no_keep    survive    0.00 brains    1.00 sec   50.52 back   97.55 new   95.21 food   20.15 food500   19.23 deaths   10.96
+  copies     survive    0.00 brains    8.00 sec   37.20 back   95.21 new   89.58 food   15.88 food500   16.42 deaths   11.73
+  bank       survive    0.00 brains    1.58 sec   53.71 back   97.34 new   95.21 food   20.39 food500   19.85 deaths   10.63
+  shared     survive    0.00 brains    1.33 sec   56.10 back   97.66 new   95.42 food   23.04 food500   22.56 deaths   11.38
+  told       survive    0.00 brains    2.00 sec   31.28 back  100.00 new   98.33 food   27.71 food500   27.31 deaths    8.19
+
+   A hidden_two  survive bank - today: +50.76 [+41.95, +59.19] yes
+   A hidden_two  back    bank - today: +80.62 [+66.04, +95.10] yes
+   A hidden_two  survive bank - today_more: +46.51 [+39.11, +54.01] yes
+   A hidden_two  back    bank - today_more: +85.83 [+72.60, +97.08] yes
+   A hidden_two  survive bank - forgets: +41.80 [+33.60, +49.56] yes
+   A hidden_two  back    bank - forgets: +95.21 [+80.42, +109.48] yes
+   A hidden_four survive bank - today: +20.99 [+14.75, +27.91] yes
+   A hidden_four back    bank - today: +33.33 [+25.69, +41.81] yes
+   A hidden_four survive bank - today_more: +18.91 [+11.42, +26.66] yes
+   A hidden_four back    bank - today_more: +41.88 [+34.51, +49.38] yes
+   A hidden_four survive bank - forgets: +6.54 [-0.39, +13.92] no
+   A hidden_four back    bank - forgets: +34.17 [+25.49, +42.57] yes
+   A visual_two  survive bank - today: +32.63 [+23.37, +41.55] yes
+   A visual_two  back    bank - today: +45.10 [+35.10, +54.90] yes
+   A visual_two  survive bank - today_more: +31.74 [+22.54, +39.73] yes
+   A visual_two  back    bank - today_more: +45.73 [+34.79, +55.31] yes
+   A visual_two  survive bank - forgets: +27.45 [+17.94, +36.54] yes
+   A visual_two  back    bank - forgets: +60.62 [+49.58, +71.25] yes
+A: NO (17 of 18)
+   B hidden_two  back    bank - no_keep: +39.27 [+33.02, +45.52] yes
+   B hidden_four back    bank - no_keep: +17.22 [+9.93, +25.76] yes
+   B visual_two  back    bank - no_keep: +36.46 [+26.67, +45.73] yes
+B: YES (3 of 3)
+   C1 hidden_two  survive shared - today_more: +43.88 [+36.14, +50.53] yes
+   C1 hidden_two  back    shared - today_more: +87.50 [+74.37, +98.33] yes
+   C1 hidden_four survive shared - today_more: +19.79 [+13.79, +25.75] yes
+   C1 hidden_four back    shared - today_more: +44.79 [+36.94, +52.43] yes
+   C1 visual_two  survive shared - today_more: +29.30 [+19.59, +37.62] yes
+   C1 visual_two  back    shared - today_more: +40.00 [+23.54, +53.85] yes
+C1: YES (6 of 6)
+C2 shared - bank in survive, lower end above -5: ['-2.63 (-5.64)', '+0.87 (-3.20)', '-2.44 (-8.30)'] | C: NO
+   D bank snake: -5.5 of 100 (lower end -16.4)
+   D bank buttons: -1.4 of 100 (lower end -6.8)
+D bank: NO
+   D shared snake: -3.0 of 100 (lower end -13.5)
+   D shared buttons: +3.2 of 100 (lower end -2.0)
+D shared: NO
+   E snake_hands food500 bank - today_more: -1.85 [-6.96, +3.25] no
+E: NO (0 of 1)
+   F hidden_two  back    bank - copies: +30.42 [+20.21, +40.00] yes
+   F hidden_four back    bank - copies: +11.08 [+3.54, +19.24] yes
+   F visual_two  back    bank - copies: +25.21 [+14.69, +35.73] yes
+F: YES (3 of 3)

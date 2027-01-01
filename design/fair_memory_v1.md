@@ -38,3 +38,31 @@ today is today's Bob and nothing else, 2,500 steps the same; a life of bank writ
 
 ## What it cannot say
 Small worlds, 2D, one kind of brain. The food worlds are the ones the memory was tuned on, only the Bobs are new.
+
+## What came out (1 January 2027, counted 02:12; 1,104 lives, no life missing)
+Of 100 lives that end after the first part, how many do not end in hunger (survive), and the first 20 bites after a known rule comes back (back):
+
+| | today | today_more | forgets | no_keep | copies | **bank** | shared | told |
+|---|---|---|---|---|---|---|---|---|
+| two hidden rules, survive | 10 | 14 | 19 | 41 | 26 | **61** | 58 | 66 |
+| four hidden rules, survive | 10 | 12 | 24 | 28 | 12 | **31** | 32 | 55 |
+| two visible rules, survive | 20 | 21 | 26 | 33 | 26 | **53** | 51 | 67 |
+| two hidden rules, back | -27 | -33 | -42 | 14 | 23 | **53** | 55 | 72 |
+| four hidden rules, back | -7 | -16 | -8 | 9 | 15 | **26** | 29 | 52 |
+| two visible rules, back | 5 | 4 | -11 | 13 | 25 | **50** | 44 | 73 |
+
+- **A. NO by the letter, 17 of 18 hold.** Against today (+51, +21, +33 survive; +81, +33, +45 back) and today_more all hold. The one that fails: four hidden rules, survive, against the brain that simply forgets fast: +6.5 [-0.4, +13.9].
+- **B. YES**, 3 of 3: bank above no_keep in back, +39 [+33, +46], +17 [+10, +26], +36 [+27, +46].
+- **C. NO.** shared is above today_more 6 of 6, but "not more than 5 below bank in survive" is not shown (-2.6, lower end -5.6; +0.9, -3.2; -2.4, -8.3).
+- **D. NO, for both** (no harm is not shown; harm is not shown either): food in Snake bank -5.5 of 100 (lower end -16), shared -3.0 (-13); Button World bank -1.4 (-6.8), shared +3.2 (-2.0).
+- **E. NO.** Turned hands: -1.9 [-7.0, +3.3].
+- **F. YES**, 3 of 3: bank above copies in back, +30 [+20, +40], +11 [+4, +19], +25 [+15, +36].
+
+**The second count** (somebody who saw neither the count nor this page; `blind_recount.py`, `blind_table.txt`): every mean the same, every line the same answer. The raw files have no missing life and no impossible value.
+
+**Beside, without a line:** in Button World the new memory starves more: 41 of 122 lives after the first part (today 4 of 90; today_more 1 of 86; copies 3 of 89; no_keep 28 of 110; shared 23 of 106); per Bob +1.5 [+.4, +3.4]. 25 of the 41 never ate once in that life, and three Bobs starved 13, 8 and 5 lives in a row.
+
+**A mistake in this plan, found after the count:** it calls Button World a world "where nothing turns". That is wrong: the buttons get new jobs at every birth and never the same again. Only Snake stands still. Line D was about food there and stays as it was written; but what Button World asks is "a new rule each life, and none comes back", and there the new memory does worse at staying alive.
+
+**How we read it** (ours; the council, two rounds, 02:15 to 02:20, all four, opinions: mostly right): the new memory clearly beats today's Bob at the problem it was made for, in all three food worlds. Noticing and starting fresh already does part of that (no_keep), keeping comes on top (B). A far simpler way of keeping does not do as well (F). It is not a better brain for everything: not with turned hands, not shown harmless in Snake, and worse at staying alive where every life is new. So **it does not become the main Bob**, and a paper must say "better than today's Bob in three food worlds; the full line, with the fast forgetter in it, was missed by one of 18".
+What the council wants next: ChatGPT and Gemini (after the correction) new worlds it was never tuned on, the machine unchanged; DeepSeek and Grok first why it starves in Button World; all: look at who is in charge in the starved lives.
