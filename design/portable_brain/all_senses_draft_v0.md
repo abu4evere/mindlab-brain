@@ -1,5 +1,5 @@
 # DRAFT, nothing built, nothing runs: a land where a family line lives with all senses
-Written 1 January 2027, about 01:05, at the creator's word of 31 December ("make sure we're giving the oldest sensory cells ... voice ... hearing smelling something like that") and after their question of this night: all senses together were only ever tried in the Cradle town, for single lives, never over generations. **New senses and new laws are the creator's to decide. Until their yes this is only paper.**
+Written 1 January 2027, about 01:03, at the creator's word of 31 December ("make sure we're giving the oldest sensory cells ... voice ... hearing smelling something like that") and after their question of this night: all senses together were only ever tried in the Cradle town, for single lives, never over generations. **New senses and new laws are the creator's to decide. Until their yes this is only paper.**
 
 ## What we have
 In the land where Bobs are born, have children and die, a body smells (six receptors at each side), feels whether something stopped it and whether its pouch is full. Nothing else. Fruits can be smelled from everywhere, so a second sense may have nothing to add.
