@@ -1,0 +1,36 @@
+thrown   today      survive   22.13 starved   60.85 lives   72.90 back    8.70 food   52.12
+thrown   today_more survive   23.93 starved   56.46 lives   69.15 back    6.22 food   56.30
+thrown   wide       survive   32.42 starved   47.93 lives   62.65 back   14.42 food   58.03
+thrown   big        survive   32.85 starved   44.83 lives   60.07 back   13.39 food   60.19
+buttons  today      survive   95.62 starved    0.21 lives    3.83 back  100.00 food   69.33
+buttons  wide       survive   95.62 starved    0.21 lives    3.79 back  100.00 food   64.97
+buttons  big        survive   96.46 starved    0.17 lives    3.75 back  100.00 food   75.10
+snake    today      survive    0.00 starved   65.00 lives   65.00 back  100.00 food   32.97
+snake    wide       survive    0.00 starved   35.04 lives   35.04 back  100.00 food   31.09
+snake    big        survive    0.00 starved   41.21 lives   41.21 back  100.00 food   31.69
+   thrown survive wide - today: +10.29 [+5.81, +15.25] yes | better 52, worse 19, same 1
+W1: YES (1 of 1)
+   thrown survive big - today_more: +8.92 [+5.41, +12.82] yes | better 59, worse 12, same 1
+W2: YES (1 of 1)
+   buttons survive wide - today, not more than 5 below: +0.00 [-2.92, +2.92] yes | better 2, worse 2, same 20
+   snake food wide - today, not more than a tenth below: -1.88 [-5.45, +1.36] no | better 9, worse 15, same 0
+W3: NO (1 of 2)
+beside, no line
+   thrown survive wide - today_more: +8.49 [+4.03, +13.38] yes | better 50, worse 21, same 1
+   thrown survive big - today: +10.71 [+7.00, +14.61] yes | better 57, worse 13, same 2
+   thrown survive big - wide: +0.42 [-3.28, +3.68] no | better 41, worse 29, same 2
+   thrown survive today_more - today: +1.80 [-0.81, +4.42] no | better 41, worse 29, same 2
+   thrown back wide - today: +5.72 [+0.62, +10.83] yes | better 45, worse 24, same 3
+   thrown back big - today_more: +7.18 [+2.33, +11.97] yes | better 42, worse 22, same 8
+   thrown back big - today: +4.69 [-0.34, +9.86] no | better 42, worse 28, same 2
+   thrown back big - wide: -1.03 [-5.33, +3.44] no | better 30, worse 38, same 4
+   thrown back today_more - today: -2.49 [-6.50, +1.50] no | better 30, worse 41, same 1
+   width and practice together more than each alone (survive): -1.37 [-5.87, +2.70] no | better 33, worse 39, same 0
+   buttons survive big - today: +0.83 [+0.00, +3.33] no | better 1, worse 0, same 23
+   buttons survive wide - today: +0.00 [-5.00, +4.79] no | better 2, worse 2, same 20
+   buttons food big - today: +5.78 [-0.72, +12.19] no | better 16, worse 8, same 0
+   buttons food wide - today: -4.36 [-12.64, +3.43] no | better 10, worse 14, same 0
+   snake food big - today: -1.28 [-7.48, +5.07] no | better 10, worse 14, same 0
+   snake food wide - today: -1.88 [-7.79, +2.92] no | better 9, worse 15, same 0
+   snake starved big - today: -23.79 [-42.25, -6.75] no | better 5, worse 18, same 1
+   snake starved wide - today: -29.96 [-47.63, -14.96] no | better 4, worse 19, same 1

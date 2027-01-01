@@ -16,7 +16,21 @@ Beside, no line: coming back to old rules, whether width and practice help each 
 
 **My guesses:** W1 65, W2 85, W3 75.
 
-**The council before the run (12:21, opinions, not sign-off).** ChatGPT, Gemini, DeepSeek: no fatal flaw. Their repairs: a comparison at equal computing (ChatGPT, Gemini): wide costs about 2.7 times today's computing and today_more about 2.2 times, so **wide against today_more** is shown beside as the nearest thing to it; Button World and Snake told apart (Gemini, DeepSeek): W3 is yes only if both are, and each is printed; every arm lives the same number of steps (DeepSeek): so it is. Not repaired: one learning rate for both widths (ChatGPT, Gemini). So a NO on W1 means "wide with this learning rate", not "width never helps".
+**The council before the run (about 12:20, opinions, not sign-off).** ChatGPT, Gemini, DeepSeek: no fatal flaw. Their repairs: a comparison at equal computing (ChatGPT, Gemini): wide costs about 2.7 times today's computing and today_more about 2.2 times, so **wide against today_more** is shown beside as the nearest thing to it; Button World and Snake told apart (Gemini, DeepSeek): W3 is yes only if both are, and each is printed; every arm lives the same number of steps (DeepSeek): so it is. Not repaired: one learning rate for both widths (ChatGPT, Gemini). So a NO on W1 means "wide with this learning rate", not "width never helps".
 Guesses W1, W2, W3: ChatGPT 70, 80, 55; Gemini 65, 70, 50; DeepSeek 65, 70, 75; Grok no answer (free limit).
 All three: three times yes is **not** enough to make the main Bob wider. First: does it help in the growing land, where a brain costs food (ChatGPT); does he learn rare things in Cradle better (ChatGPT); where rules contradict each other one wide brain loses everything (Gemini, DeepSeek).
 The same three on the turning rules: the reading there is right for these worlds; the cause at half is not proven.
+
+## What came out (1 January 2027, 15:34; 432 lives, none missing; the blind second count gives the same means and the same answer on every line)
+Of 100 lives in the 72 new thrown worlds that end after the first rule, so many do not end in hunger: today 22.1, today_more 23.9, **wide 32.4, big 32.9**.
+- **W1 yes:** wide - today **+10.3 [5.8, 15.3]**, better in 52 worlds, worse in 19.
+- **W2 yes:** big - today_more **+8.9 [5.4, 12.8]**, better in 59, worse in 12. The hint of the 48 worlds held on new ones.
+- **W3 no, by the letter.** Button World: no difference (95.6 and 95.6; +0.0 [-2.9, +2.9]), yes. Snake: food in 1,000 steps 33.0 and 31.1, -1.9 [-5.5, +1.4]; the line allowed 3.3 less, and the interval goes beyond it. So less food in Snake is neither shown nor ruled out.
+
+Beside, no line (99): wide - today_more +8.5 [4.0, 13.4], though wide costs only a little more computing a step (4.0 against 3.4 ms); three times the practice alone +1.8 [-0.8, 4.4]; big - wide +0.4 [-3.3, 3.7]; coming back to an old rule, wide - today +5.7 [0.6, 10.8].
+**Seen afterwards, not planned:** in Snake wide dies about half as often, 35 against 65 times in the same number of steps. Replayed from the raw bites, these are **crashes** into walls or himself: 33 against 62 (-29 [-46, -14]); real starving is rare in both (1.8 and 2.6). The mark "starved" in the Snake files also stands at every crash, because the world sets hunger to full there. I had first read it as starving and asked the council so; ChatGPT and Gemini pointed to crashes as something to check.
+
+**What may be said (practice Bobs).** In these food worlds a brain twice as wide lives longer, and it is the width, not more practice. It is not free: 2.7 times the computing of today. Not said: that it is better everywhere, that still wider is still better, or that it helps when a rule turns into its opposite (there big lost almost everything, `turning_rules_v1.md`).
+**My guesses** were 65, 85, 75: right, right, wrong.
+**Council on the reading (3 of 3, Grok silent):** right; do not say more practice has "no" effect, and do not call Snake safe.
+**The main Bob is not changed.** Next: the rare room with the same wide brain (`D:/cradle/docs/C3_rare_wide_v1.md`), then, if the creator wants it, the growing land where a bigger brain costs food.
