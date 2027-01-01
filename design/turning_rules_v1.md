@@ -20,3 +20,25 @@ T1 yes means: how much of the old lesson is wrong decides whether keeping whole 
 **The council before the run (about 06:05, opinions, not sign-off).** ChatGPT: a half turn is also harder to notice, so T1 alone cannot tell the cause: the arm told was added for this. DeepSeek: a new life for every level, not one life through all three (so it is). Gemini: no flaw. For the paper until this is counted: remembering better in every set of worlds tried; living longer not in all of them.
 
 Signed off by the assistant under the creator's sleep mode: chance that it is valid and answers its question, 80 in 100.
+
+## What came out (1 January 2027, the run ended about 07:19; written 07:20)
+360 lives, none missing. Locked count: `count_turning_out.txt`. Blind second count: `turning_blind/`.
+
+| survive / coming back | today | big | bank | mended | told |
+|---|---|---|---|---|---|
+| none (nothing changes) | 85 / 58 | 94 / 77 | 76 / 56 | 80 / 56 | 74 / 55 |
+| half turned | 50 / 33 | 68 / 38 | 43 / 33 | 48 / 39 | 66 / 54 |
+| all turned | 8 / -18 | 10 / -20 | 44 / 38 | 46 / 37 | 55 / 52 |
+
+- **T1 YES**, clearly: bank minus big in survive is +33 at all and -25 at half; the difference +58.0 [42.7, 73.8].
+- **T2 YES:** at all, bank above today +35.7 [27.8, 43.8] and above big +33.4 [25.0, 42.3].
+- **T3 NO:** where nothing changes, bank lives shorter than today's Bob: -8.8 [-12.7, -5.1] (95, one side). A real harm, not only "not shown".
+
+**In plain words.** What decides is how much of the old lesson is wrong now. When everything turns over, one brain, small or big, loses nearly everything, and separate brains save him. When half stays as it was, or nothing changes at all, one wider brain is the best of all, and keeping separate brains costs him.
+
+**Beside, no line.** (1) When he is told which rule holds, separate brains do as well as the wide one at half (66 and 68; coming back +16.6 [7.6, 25.7]), and far better than the memory that has to notice for itself (bank minus told -22.5 [-31.0, -14.3]). So at half most of the price is noticing and starting anew, not keeping. (2) But when nothing changes, even told he lives shorter than today's Bob (-10.1 [-17.2, -3.4]): two brains for one rule get half the practice each. (3) The mend changes nothing here that could be called clear. (4) Here a wide brain is better than today's Bob at none and half, and not at all (+2.3 [-1.7, 5.8]).
+
+**My guesses:** 70, 75, 55: two right; T3 wrong, as with ChatGPT; DeepSeek had it below even.
+(5) Where nothing changes the memory hardly ever kept a second brain (1.08 on average), and still lost 8.8: so there the price is not the keeping but the looking out, the scouts that take a turn. This is a reading, not tested.
+
+The blind count: every mean and every yes and no the same.

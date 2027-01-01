@@ -1,0 +1,82 @@
+none
+  today   survive   84.51 starved    2.92 lives   18.04 back   57.50 food   60.09 brains    1.00
+  big     survive   93.92 starved    1.04 lives   16.83 back   76.67 food   63.43 brains    1.00
+  bank    survive   75.72 starved    4.71 lives   18.83 back   56.46 food   59.71 brains    1.08
+  mended  survive   80.11 starved    3.92 lives   18.25 back   56.35 food   59.61 brains    1.12
+  told    survive   74.43 starved    5.12 lives   18.92 back   54.79 food   56.10 brains    2.00
+half
+  today   survive   49.65 starved   12.38 lives   23.62 back   32.60 food   50.46 brains    1.00
+  big     survive   68.05 starved    6.71 lives   20.08 back   37.50 food   48.62 brains    1.00
+  bank    survive   43.48 starved   15.00 lives   25.12 back   33.33 food   44.82 brains    1.92
+  mended  survive   48.32 starved   12.96 lives   23.75 back   38.75 food   46.60 brains    1.96
+  told    survive   65.95 starved    7.71 lives   20.92 back   54.06 food   54.13 brains    2.00
+all
+  today   survive    8.13 starved   44.71 lives   48.50 back  -17.92 food   34.04 brains    1.00
+  big     survive   10.40 starved   42.25 lives   46.92 back  -19.79 food   34.08 brains    1.00
+  bank    survive   43.79 starved   15.00 lives   25.67 back   37.81 food   46.70 brains    2.08
+  mended  survive   46.23 starved   13.92 lives   24.88 back   37.29 food   46.63 brains    2.12
+  told    survive   54.70 starved   10.67 lives   22.75 back   52.40 food   47.62 brains    2.00
+   survive (bank - big) at all, minus the same at half: +57.97 [+42.67, +73.80] yes
+T1: YES (1 of 1)
+   survive at all: bank - today: +35.66 [+27.81, +43.81] yes
+   survive at all: bank - big: +33.40 [+24.98, +42.31] yes
+T2: YES (2 of 2)
+   survive at none: bank - today, not more than 5 below: -8.79 [-12.73, -5.09] no
+T3: NO (0 of 1)
+beside, no line
+   none survive bank - today: -8.79 [-15.09, -3.06] no
+   none back    bank - today: -1.04 [-6.77, +4.69] no
+   none survive bank - big: -18.21 [-23.63, -12.47] no
+   none back    bank - big: -20.21 [-27.19, -12.71] no
+   none survive mended - today: -4.40 [-13.64, +3.60] no
+   none back    mended - today: -1.15 [-7.08, +4.90] no
+   none survive mended - big: -13.82 [-21.82, -6.61] no
+   none back    mended - big: -20.31 [-27.50, -13.23] no
+   none survive mended - bank: +4.39 [-4.56, +12.75] no
+   none back    mended - bank: -0.10 [-4.90, +4.90] no
+   none survive big - today: +9.41 [+2.68, +16.13] yes
+   none back    big - today: +19.17 [+11.77, +26.67] yes
+   none survive told - today: -10.08 [-17.20, -3.39] no
+   none back    told - today: -2.71 [-8.75, +3.44] no
+   none survive told - big: -19.49 [-28.26, -11.06] no
+   none back    told - big: -21.88 [-27.71, -16.25] no
+   none survive bank - told: +1.29 [-6.44, +8.94] no
+   none back    bank - told: +1.67 [-3.02, +6.88] no
+   half survive bank - today: -6.17 [-13.73, +2.41] no
+   half back    bank - today: +0.73 [-10.21, +10.94] no
+   half survive bank - big: -24.57 [-37.60, -11.51] no
+   half back    bank - big: -4.17 [-16.35, +6.25] no
+   half survive mended - today: -1.32 [-10.77, +7.72] no
+   half back    mended - today: +6.15 [-6.04, +16.25] no
+   half survive mended - big: -19.73 [-33.55, -5.94] no
+   half back    mended - big: +1.25 [-11.35, +12.40] no
+   half survive mended - bank: +4.84 [-4.18, +13.31] no
+   half back    mended - bank: +5.42 [-5.83, +16.88] no
+   half survive big - today: +18.40 [+7.54, +29.48] yes
+   half back    big - today: +4.90 [-5.31, +15.00] no
+   half survive told - today: +16.30 [+5.50, +26.86] yes
+   half back    told - today: +21.46 [+12.60, +29.90] yes
+   half survive told - big: -2.10 [-15.25, +10.50] no
+   half back    told - big: +16.56 [+7.60, +25.73] yes
+   half survive bank - told: -22.47 [-30.97, -14.28] no
+   half back    bank - told: -20.73 [-30.21, -11.46] no
+   all  survive bank - today: +35.66 [+27.77, +43.81] yes
+   all  back    bank - today: +55.73 [+44.38, +66.46] yes
+   all  survive bank - big: +33.40 [+25.04, +42.00] yes
+   all  back    bank - big: +57.60 [+47.60, +68.75] yes
+   all  survive mended - today: +38.10 [+30.65, +46.19] yes
+   all  back    mended - today: +55.21 [+44.58, +64.79] yes
+   all  survive mended - big: +35.84 [+28.00, +43.89] yes
+   all  back    mended - big: +57.08 [+47.29, +66.77] yes
+   all  survive mended - bank: +2.44 [-5.33, +9.53] no
+   all  back    mended - bank: -0.52 [-6.15, +5.00] no
+   all  survive big - today: +2.26 [-1.66, +5.75] no
+   all  back    big - today: -1.88 [-10.52, +6.46] no
+   all  survive told - today: +46.57 [+39.17, +54.30] yes
+   all  back    told - today: +70.31 [+60.31, +79.17] yes
+   all  survive told - big: +44.31 [+36.73, +52.37] yes
+   all  back    told - big: +72.19 [+62.40, +81.77] yes
+   all  survive bank - told: -10.91 [-23.98, +1.13] no
+   all  back    bank - told: -14.58 [-23.33, -5.83] no
+   survive (mended - big) at all, minus the same at half: +55.57 [+40.47, +71.63] yes
+   survive (bank - today) at all, minus the same at half: +41.83 [+31.09, +52.06] yes
