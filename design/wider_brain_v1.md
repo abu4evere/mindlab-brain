@@ -12,7 +12,7 @@ The creator's yes, 1 January 2027, about 12:15: "yes test the wider brain on new
 - **W2, the hint again on new worlds:** big survives better than today_more (99).
 - **W3, no harm:** Button World, wide survives not more than 5 points below today; Snake, wide finds not more than a tenth less food (95, one side).
 
-Beside, no line: coming back to old rules, whether width and practice help each other, big against wide, and the price in computing (wide takes about 2.7 times as long a step as today, big about 6.7 times). One width only: this says nothing about three or ten times as wide. In the growing land brains that had become 2.6 times as big were not better; so a yes here would be about this body and these rooms. A second count, blind: `blind_brief_wide.md`.
+Beside, no line: coming back to old rules, whether width and practice help each other, big against wide, and the price in computing (wide takes about 2.7 times as long a step as today, big about 6.7 times). One width only: this says nothing about three or ten times as wide. In the growing land brains that had become 2.6 times as big (only where size cost nothing; at the high price they shrank to two thirds) were not clearly better; so a yes here would be about this body and these rooms. A second count, blind: `blind_brief_wide.md`.
 
 **My guesses:** W1 65, W2 85, W3 75.
 
