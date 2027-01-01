@@ -1,0 +1,61 @@
+
+=== SECOND COUNT v27: evalB | hidden_two ===
+  bank_v22          : wh  39.76 b20 -21.88 n20 -33.44 sv  27.4% K 4.1 ctx% 100.00 totP   86797 sec  29.3
+  v25_full          : wh  64.76 b20  46.25 n20 -23.44 sv  60.4% K 2.1 ctx% 100.00 totP   58163 sec  30.6
+  full_v27_gated    : wh  65.61 b20  55.00 n20 -24.38 sv  63.7% K 2.2 ctx% 100.00 totP   58610 sec  30.3
+  shared_fac_v27    : wh  60.32 b20  51.09 n20 -24.69 sv  51.8% K 2.1 ctx%  13.42 totP   20020 sec  31.5
+  shared_own_v27    : wh  66.05 b20  54.06 n20 -24.38 sv  59.4% K 2.1 ctx%  24.15 totP   24688 sec  31.1
+  oracle            : wh  69.82 b20  68.84 n20   2.46 sv  68.6% K 2.0 ctx% 100.00 totP   42951 sec  15.6
+    shared_fac_v27   - full_v27_gated: b20 -3.91 lb95=-8.12 NI_FAIL | sv -11.9 lb95=-17.3 NI_FAIL
+    shared_fac_v27   - bank_v22      : wh +20.55[+16.22,+24.84]CLEAR | b20 +72.97[+62.89,+82.73]CLEAR | sv +24.4[+17.9,+31.0]CLEAR
+    shared_own_v27   - full_v27_gated: b20 -0.94 lb95=-3.91 NI_PASS | sv -4.3 lb95=-8.5 NI_FAIL
+    shared_own_v27   - bank_v22      : wh +26.28[+22.81,+29.69]CLEAR | b20 +75.94[+65.62,+86.41]CLEAR | sv +32.0[+25.3,+38.7]CLEAR
+    full_v27_gated   - v25_full      : wh +0.85[-0.65,+2.46]open | b20 +8.75[+4.38,+13.52]CLEAR | sv +3.3[-1.1,+8.0]open
+    full_v27_gated   - bank_v22      : wh +25.85[+21.90,+29.94]CLEAR | b20 +76.88[+66.95,+87.34]CLEAR | sv +36.3[+29.4,+42.6]CLEAR
+
+=== SECOND COUNT v27: evalB | hidden_four ===
+  bank_v22          : wh  27.75 b20  -3.44 n20  -0.31 sv  24.4% K 4.2 ctx% 100.00 totP  104081 sec  52.9
+  v25_full          : wh  34.86 b20  27.71 n20 -13.85 sv  31.0% K 3.3 ctx% 100.00 totP   87949 sec  54.8
+  full_v27_gated    : wh  33.17 b20  21.46 n20  -8.44 sv  29.0% K 3.3 ctx% 100.00 totP   88469 sec  53.2
+  shared_fac_v27    : wh  30.89 b20  21.15 n20  -3.02 sv  24.5% K 2.8 ctx%  11.54 totP   23797 sec  70.4
+  shared_own_v27    : wh  35.37 b20  28.44 n20  -8.02 sv  29.1% K 3.3 ctx%  20.76 totP   31453 sec 149.2
+  oracle            : wh  53.15 b20  53.75 n20  18.23 sv  59.0% K 4.0 ctx% 100.00 totP   83265 sec  76.9
+    shared_fac_v27   - full_v27_gated: b20 -0.31 lb95=-3.81 NI_PASS | sv -4.6 lb95=-7.7 NI_FAIL
+    shared_fac_v27   - bank_v22      : wh +3.15[-0.88,+6.71]open | b20 +24.58[+18.75,+29.95]CLEAR | sv +0.1[-4.6,+4.4]open
+    shared_own_v27   - full_v27_gated: b20 +6.98 lb95=+2.86 NI_PASS | sv +0.1 lb95=-2.4 NI_PASS
+    shared_own_v27   - bank_v22      : wh +7.62[+4.39,+10.81]CLEAR | b20 +31.88[+24.95,+38.44]CLEAR | sv +4.7[+0.5,+9.0]CLEAR
+    full_v27_gated   - v25_full      : wh -1.69[-4.32,+0.71]open | b20 -6.25[-11.41,-1.09]WORSE | sv -2.0[-6.1,+2.0]open
+    full_v27_gated   - bank_v22      : wh +5.43[+2.24,+8.30]CLEAR | b20 +24.90[+19.01,+31.46]CLEAR | sv +4.7[+0.8,+8.7]CLEAR
+
+=== SECOND COUNT v27: evalB | distractor_four ===
+  bank_v22          : wh  21.58 b20  -4.38 n20  -2.92 sv  19.1% K 4.4 ctx% 100.00 totP  113609 sec 144.2
+  v25_full          : wh  27.00 b20  18.49 n20  -2.08 sv  22.3% K 3.0 ctx% 100.00 totP   88548 sec 140.6
+  full_v27_gated    : wh  26.64 b20  21.72 n20  -1.35 sv  21.2% K 3.0 ctx% 100.00 totP   88548 sec 140.5
+  shared_fac_v27    : wh  21.71 b20  16.15 n20  -1.46 sv  16.8% K 2.5 ctx%  10.78 totP   24484 sec 145.7
+  shared_own_v27    : wh  28.34 b20  19.95 n20  -6.56 sv  22.8% K 2.8 ctx%  19.40 totP   30893 sec 145.6
+  oracle            : wh  44.08 b20  46.30 n20  10.83 sv  45.5% K 4.0 ctx% 100.00 totP   89105 sec  78.6
+    shared_fac_v27   - full_v27_gated: b20 -5.57 lb95=-9.12 NI_FAIL | sv -4.4 lb95=-6.8 NI_FAIL
+    shared_fac_v27   - bank_v22      : wh +0.13[-3.38,+3.68]open | b20 +20.52[+13.70,+27.40]CLEAR | sv -2.3[-6.3,+1.8]open
+    shared_own_v27   - full_v27_gated: b20 -1.77 lb95=-6.25 NI_FAIL | sv +1.6 lb95=-0.8 NI_PASS
+    shared_own_v27   - bank_v22      : wh +6.77[+3.84,+9.55]CLEAR | b20 +24.32[+17.39,+31.30]CLEAR | sv +3.7[+0.4,+7.0]CLEAR
+    full_v27_gated   - v25_full      : wh -0.35[-2.94,+2.25]open | b20 +3.23[-2.14,+9.32]open | sv -1.1[-4.4,+2.5]open
+    full_v27_gated   - bank_v22      : wh +5.07[+2.35,+7.62]CLEAR | b20 +26.09[+20.26,+31.87]CLEAR | sv +2.1[-0.6,+4.7]open
+
+=== SECOND COUNT v27: evalB | visual_two ===
+  bank_v22          : wh  42.04 b20  -1.17 n20 -11.25 sv  31.4% K 5.0 ctx% 100.00 totP  100219 sec  81.5
+  v25_full          : wh  61.80 b20  46.80 n20  -9.06 sv  55.1% K 2.1 ctx% 100.00 totP   56373 sec  80.4
+  full_v27_gated    : wh  61.67 b20  48.12 n20 -10.31 sv  52.7% K 2.0 ctx% 100.00 totP   55926 sec  78.5
+  shared_fac_v27    : wh  50.89 b20  38.28 n20 -17.81 sv  40.9% K 2.1 ctx%  13.42 totP   20200 sec  82.9
+  shared_own_v27    : wh  62.35 b20  45.39 n20 -17.81 sv  51.1% K 2.1 ctx%  24.15 totP   24688 sec  81.4
+  oracle            : wh  70.83 b20  71.02 n20  12.81 sv  69.5% K 2.0 ctx% 100.00 totP   42951 sec  40.3
+    shared_fac_v27   - full_v27_gated: b20 -9.84 lb95=-15.08 NI_FAIL | sv -11.8 lb95=-17.1 NI_FAIL
+    shared_fac_v27   - bank_v22      : wh +8.85[+2.03,+14.95]CLEAR | b20 +39.45[+30.08,+48.75]CLEAR | sv +9.5[-0.6,+19.3]open
+    shared_own_v27   - full_v27_gated: b20 -2.73 lb95=-7.19 NI_FAIL | sv -1.6 lb95=-6.4 NI_FAIL
+    shared_own_v27   - bank_v22      : wh +20.30[+13.61,+26.19]CLEAR | b20 +46.56[+36.25,+56.33]CLEAR | sv +19.7[+11.7,+27.4]CLEAR
+    full_v27_gated   - v25_full      : wh -0.12[-1.92,+1.64]open | b20 +1.33[-3.20,+5.70]open | sv -2.4[-6.0,+0.8]open
+    full_v27_gated   - bank_v22      : wh +19.63[+13.47,+25.37]CLEAR | b20 +49.30[+38.67,+58.59]CLEAR | sv +21.3[+13.3,+29.6]CLEAR
+
+Hidden_two gap closed=84.7%
+Line 1 (Gated Handover Fixes 2-World & Preserves 4-World): True
+Line 2 (shared_own_v27 NI across hidden_two/hidden_four/visual_two): False
+Line 3 (shared_fac_v27 <15% NI across hidden_two/hidden_four): False
