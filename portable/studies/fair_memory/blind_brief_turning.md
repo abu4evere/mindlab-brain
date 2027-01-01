@@ -1,0 +1,7 @@
+# Blind second count: how much of the rule turns over
+Raw files: `D:/mindlab/portable/output/turning_rules/<level>/<arm>/<bob>.json`, levels none, half, all; arms today, big, bank, mended, told; Bobs 71000096 to 71000119. The same Bob is paired over arms and levels.
+Each file: `plan` (the rule of each part), `ends` (the step at which each part ends), `bites` (step, part, good 1 or bad 0), `deaths` (step, part, length of that life, starved 1 or 0), `brains`.
+Definitions, from the raw lists: only deaths in parts 1 and later count (part 0 is the first). survive = 100 * (1 - starved / number of such deaths), 100 if there are none. back = for every part whose rule number stands at any earlier place of `plan`: 100 * (good - bad) / 20 over its first 20 bites (fewer bites: still divide by 20); then the mean over those parts.
+Compute over the 24 paired Bobs the mean and a percentile bootstrap interval (at least 20,000 draws of Bobs):
+1) (bank - big in survive at all) minus (bank - big in survive at half), 99 percent. 2) survive at all: bank - today, bank - big, 99 percent. 3) survive at none: bank - today, 90 percent. 4) for every level, survive and back, 99 percent: bank - today, bank - big, mended - today, mended - big, mended - bank, big - today, told - today, told - big, bank - told. 5) as 1) with mended for bank, and with today for big. Also the means of survive, back and brains for every level and arm.
+Say what is missing or impossible in the files. Numbers only, no meaning.

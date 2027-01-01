@@ -1,0 +1,43 @@
+today      survive   21.80 starved   49.02 lives   59.42 back    7.32 food   52.94 brains    1.00
+today_more survive   24.57 starved   47.58 lives   58.71 back    6.03 food   59.62 brains    1.00
+big        survive   30.54 starved   39.56 lives   52.33 back    9.44 food   63.89 brains    1.00
+forgets    survive   21.15 starved   48.50 lives   58.69 back   -3.42 food   45.92 brains    1.00
+bank       survive   26.03 starved   43.94 lives   54.40 back   21.28 food   51.65 brains    2.25
+mended     survive   29.67 starved   39.29 lives   51.02 back   21.68 food   53.68 brains    2.33
+   survive bank - today: +4.23 [-2.79, +12.04] no | better in 24 worlds, worse in 23, same in 1
+   back    bank - today: +13.96 [+4.69, +24.11] yes | better in 33 worlds, worse in 12, same in 3
+N1: NO (1 of 2)
+   survive bank - today_more: +1.46 [-5.19, +8.28] no | better in 23 worlds, worse in 25, same in 0
+   back    bank - today_more: +15.25 [+5.55, +25.76] yes | better in 33 worlds, worse in 14, same in 1
+N2: NO (1 of 2)
+   survive bank - big: -4.51 [-12.98, +4.35] no | better in 16 worlds, worse in 31, same in 1
+   back    bank - big: +11.84 [+0.50, +24.30] yes | better in 27 worlds, worse in 19, same in 2
+N3: NO (1 of 2)
+   survive bank - forgets: +4.88 [-0.65, +11.59] no | better in 26 worlds, worse in 21, same in 1
+   back    bank - forgets: +24.70 [+14.70, +35.51] yes | better in 39 worlds, worse in 8, same in 1
+N4: NO (1 of 2)
+   survive mended - bank: +3.64 [+1.47, +5.89] yes | better in 31 worlds, worse in 13, same in 4
+   back    mended - bank: +0.40 [-3.17, +3.96] yes | better in 24 worlds, worse in 20, same in 4
+N5: YES (2 of 2)
+beside, no line
+   survive mended - today: +7.87 [+1.77, +14.78] yes | better in 30 worlds, worse in 17, same in 1
+   back    mended - today: +14.36 [+5.11, +24.73] yes | better in 35 worlds, worse in 12, same in 1
+   survive mended - today_more: +5.10 [-0.82, +11.74] no | better in 25 worlds, worse in 23, same in 0
+   back    mended - today_more: +15.65 [+5.56, +27.06] yes | better in 35 worlds, worse in 13, same in 0
+   survive mended - big: -0.87 [-8.41, +7.38] no | better in 20 worlds, worse in 26, same in 2
+   back    mended - big: +12.24 [+0.36, +25.27] yes | better in 28 worlds, worse in 18, same in 2
+   survive mended - forgets: +8.52 [+2.89, +14.73] yes | better in 32 worlds, worse in 15, same in 1
+   back    mended - forgets: +25.10 [+15.11, +35.86] yes | better in 39 worlds, worse in 8, same in 1
+   survive big - today: +8.73 [+4.15, +13.45] yes | better in 37 worlds, worse in 10, same in 1
+   back    big - today: +2.12 [-4.24, +8.77] no | better in 26 worlds, worse in 21, same in 1
+   survive big - today_more: +5.96 [+1.92, +10.16] yes | better in 35 worlds, worse in 13, same in 0
+   back    big - today_more: +3.41 [-2.97, +9.42] no | better in 28 worlds, worse in 18, same in 2
+   survive today_more - today: +2.77 [+0.01, +5.94] yes | better in 30 worlds, worse in 17, same in 1
+   back    today_more - today: -1.29 [-7.08, +4.51] no | better in 22 worlds, worse in 24, same in 2
+   parts under 2,000   26 worlds: today 15/2 today_more 16/1 big 23/1 forgets 15/-9 bank 16/13 mended 18/11 (survive/back)
+   parts of 2,000 on   22 worlds: today 30/14 today_more 35/12 big 39/20 forgets 29/4 bank 37/32 mended 43/34 (survive/back)
+   walls tell          21 worlds: today 16/9 today_more 19/8 big 25/14 forgets 19/-4 bank 22/20 mended 22/16 (survive/back)
+   walls tell nothing  27 worlds: today 27/6 today_more 29/4 big 35/6 forgets 23/-3 bank 29/22 mended 36/26 (survive/back)
+   2 rules             20 worlds: today 14/-5 today_more 17/-6 big 20/-6 forgets 14/-16 bank 25/20 mended 28/20 (survive/back)
+   3 rules             11 worlds: today 39/24 today_more 45/23 big 50/32 forgets 34/9 bank 36/28 mended 43/27 (survive/back)
+   4 or 5 rules        17 worlds: today 19/10 today_more 21/9 big 30/14 forgets 22/4 bank 21/19 mended 22/20 (survive/back)

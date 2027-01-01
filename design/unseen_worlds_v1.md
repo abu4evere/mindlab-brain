@@ -17,3 +17,26 @@ If N1, N2 and N3 are all yes, a paper may say: the gain is not only in the world
 Guesses N1 to N5: ChatGPT 80, 75, 60, 65, 50; Gemini 85, 80, 70, 65, 55; DeepSeek 95, 88, 55, 85, 70.
 
 Signed off by the assistant under the creator's sleep mode, 1 January 2027: chance that the test is valid and answers its question, 80 in 100.
+
+## What came out (1 January 2027, the run ended about 06:00; written 06:01)
+288 lives, none missing. Locked count (`count_unseen_out.txt`) and a blind second count (`unseen_blind/`): every mean is the same, every yes and no too.
+
+| mean of 48 worlds | today | today_more | big | forgets | bank | mended |
+|---|---|---|---|---|---|---|
+| survive | 21.8 | 24.6 | 30.5 | 21.2 | 26.0 | 29.7 |
+| coming back | 7.3 | 6.0 | 9.4 | -3.4 | 21.3 | 21.7 |
+
+| bank above | survive | coming back | line |
+|---|---|---|---|
+| today | +4.2 [-2.8, 12.0] | +14.0 [4.7, 24.1] | **N1 NO** |
+| today_more | +1.5 [-5.2, 8.3] | +15.3 [5.6, 25.8] | **N2 NO** |
+| big | -4.5 [-13.0, 4.4] | +11.8 [.5, 24.3] | **N3 NO** |
+| forgets | +4.9 [-.7, 11.6] | +24.7 [14.7, 35.5] | **N4 NO** |
+
+**N5 YES:** mended against bank: survive +3.6 [1.5, 5.9], coming back +.4 [-3.2, 4.0] (95, one side).
+
+**In plain words.** In worlds nobody chose, the new memory still remembers an old rule better than every single brain, each time clearly. But that does not make him live longer there: better in 24 worlds, worse in 23 than today's Bob. A single brain twice as wide lives at least as well (30.5 against 26.0, not clear) and clearly better than today's Bob (+8.7). So the big gain in living, seen on two sets of Bobs, belongs to the worlds it was made in. The paper has to say this in its summary.
+
+**A look, no line** (`look_unseen.py`): it helps where the rule turns over completely (every good food becomes bad and every bad one good: 12 worlds, survive 38 against 13 for today's Bob and 16 for big) and not where most foods stay as they were (16 worlds: 32 against 34 and 51). The three first worlds are of the turning kind. A cause that fits: a new whole brain has to learn again what has not changed; a single brain keeps it. But 11 of those 12 worlds had only two foods, so number of foods and turning cannot be told apart here. That needs its own test: `turning_rules_v1.md`.
+
+**My guesses:** 85, 80, 65, 55, 65: four of five wrong. All who guessed were wrong on N1 to N4.
