@@ -64,5 +64,17 @@ Of 100 lives that end after the first part, how many do not end in hunger (survi
 
 **A mistake in this plan, found after the count:** it calls Button World a world "where nothing turns". That is wrong: the buttons get new jobs at every birth and never the same again. Only Snake stands still. Line D was about food there and stays as it was written; but what Button World asks is "a new rule each life, and none comes back", and there the new memory does worse at staying alive.
 
-**How we read it** (ours; the council, two rounds, 02:15 to 02:20, all four, opinions: mostly right): the new memory clearly beats today's Bob at the problem it was made for, in all three food worlds. Noticing and starting fresh already does part of that (no_keep), keeping comes on top (B). A far simpler way of keeping does not do as well (F). It is not a better brain for everything: not with turned hands, not shown harmless in Snake, and worse at staying alive where every life is new. So **it does not become the main Bob**, and a paper must say "better than today's Bob in three food worlds; the full line, with the fast forgetter in it, was missed by one of 18".
+**How we read it** (ours; the council, two rounds, about 02:15 to 02:18, all four, opinions: mostly right): the new memory clearly beats today's Bob at the problem it was made for, in all three food worlds. Noticing and starting fresh already does part of that (no_keep), keeping comes on top (B). A far simpler way of keeping does not do as well (F). It is not a better brain for everything: not with turned hands, not shown harmless in Snake, and worse at staying alive where every life is new. So **it does not become the main Bob**, and a paper must say "better than today's Bob in three food worlds; the full line, with the fast forgetter in it, was missed by one of 18".
 What the council wants next: ChatGPT and Gemini (after the correction) new worlds it was never tuned on, the machine unchanged; DeepSeek and Grok first why it starves in Button World; all: look at who is in charge in the starved lives.
+
+## Why it starves in Button World: a look (1 January 2027, 02:30; written after the count, a hint, no Bob added)
+`look_starve.py` lives the 24 lives of bank in Button World again (24 of 24 the same deaths) and only watches which brain leads and whether that brain may learn.
+
+| lives after the first part | how many | starved | never ate once |
+|---|---|---|---|
+| the leading brain may not learn in the first 210 steps | 28 | **28** | 24 |
+| partly | 6 | 2 | 0 |
+| it may learn | 88 | 11 | 1 |
+
+The cause is in the code of v25 and v27: a kept brain may learn only while its weight is .50 or more, but it leads as soon as all kept brains together have .40. In between it **leads, may not learn and gets no curiosity**. The weights move only when he feels something; he repeats a few moves (2 to 4 of 5 buttons), feels nothing, and so nothing changes any more, not even at the next birth. Three Bobs starved 13, 8 and 5 lives in a row that way.
+So most of this harm is a fault in the machine, not the price of keeping. Nothing is repaired here: a repair changes the memory and needs the creator's yes, lines written before, and new Bobs, in the food worlds too.
