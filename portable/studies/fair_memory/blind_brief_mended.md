@@ -1,0 +1,7 @@
+Recount from raw files, without seeing any counting script or result (do not open count_mend.py, mend.py, design/mended_memory_v1.md, design/fair_memory_v1.md, nor any log).
+Files: D:/mindlab/portable/output/mended_memory/<world>/<arm>/<bob>.json, 24 Bobs (71000024 to 71000047), worlds buttons, hidden_two, hidden_four, visual_two, snake; arms today, today_more, forgets, bank, mended. The shape of a file and the words survive and back are those of D:/mindlab/portable/studies/fair_memory/blind_brief.md (read only its lines "Each file" and "Definitions"). Part 0 is never counted.
+- starved: number of deaths with starved = 1 in parts 1 on, per Bob. food: entries of bites with good = 1 in parts 1 on, per 1000 steps of parts 1 on.
+Give the mean of survive, starved, back, food for every world and arm; then over the 24 Bobs paired by number the mean difference and a bootstrap interval:
+ 1) buttons: mended - bank in starved, 99 %; 2) buttons: mended - today in survive, 90 %; 3) hidden_two, hidden_four, visual_two: mended - bank in back, 90 %;
+ 4) the same three worlds: mended - today, mended - today_more, mended - forgets, in survive and in back, 99 %; 5) snake: mended - today in food, 90 %, also as a share of today's mean; 6) the three food worlds: mended - bank in survive, 99 %.
+Check the raw files for missing or impossible values. Write script and table to D:/mindlab/portable/output/mended_memory_blind/. Numbers only, no meaning.
