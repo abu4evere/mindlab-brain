@@ -1,0 +1,70 @@
+buttons
+  today      survive   96.88 starved    0.12 lives    3.54 back  100.00 food   67.20 brains    1.00
+  today_more survive   99.17 starved    0.04 lives    3.46 back  100.00 food   82.95 brains    1.00
+  forgets    survive   97.29 starved    0.12 lives    3.50 back  100.00 food   60.90 brains    1.00
+  bank       survive   89.90 starved    0.54 lives    3.92 back  100.00 food   69.90 brains    1.21
+  mended     survive   96.04 starved    0.17 lives    3.58 back  100.00 food   65.57 brains    1.29
+hidden_two
+  today      survive    9.15 starved   47.54 lives   52.21 back  -21.25 food   30.33 brains    1.00
+  today_more survive   11.56 starved   44.12 lives   49.79 back  -29.90 food   35.02 brains    1.00
+  forgets    survive   17.80 starved   36.29 lives   44.00 back  -50.94 food   33.61 brains    1.00
+  bank       survive   62.63 starved    8.50 lives   21.25 back   57.50 food   56.49 brains    2.04
+  mended     survive   66.00 starved    7.46 lives   20.83 back   54.27 food   58.40 brains    2.04
+hidden_four
+  today      survive   10.67 starved   73.33 lives   82.04 back  -15.21 food   39.74 brains    1.00
+  today_more survive   12.17 starved   69.42 lives   78.83 back  -14.24 food   40.36 brains    1.00
+  forgets    survive   25.47 starved   44.33 lives   58.67 back   -8.89 food   36.67 brains    1.00
+  bank       survive   31.86 starved   35.58 lives   50.96 back   30.62 food   42.73 brains    3.12
+  mended     survive   36.36 starved   31.17 lives   48.21 back   24.24 food   44.48 brains    3.29
+visual_two
+  today      survive   19.41 starved   31.71 lives   38.79 back    6.98 food   33.14 brains    1.00
+  today_more survive   24.57 starved   26.96 lives   34.92 back    6.88 food   36.85 brains    1.00
+  forgets    survive   25.66 starved   25.83 lives   34.04 back   -8.75 food   34.39 brains    1.00
+  bank       survive   53.35 starved   11.88 lives   23.92 back   49.38 food   52.27 brains    2.00
+  mended     survive   56.73 starved   10.50 lives   22.79 back   48.65 food   54.78 brains    2.00
+snake
+  today      survive    0.00 starved   65.21 lives   65.21 back   99.62 food   28.95 brains    1.00
+  today_more survive    0.00 starved   69.04 lives   69.04 back   99.58 food   31.15 brains    1.00
+  forgets    survive    0.00 starved   80.92 lives   80.92 back   98.46 food   23.50 brains    1.00
+  bank       survive    0.00 starved   77.21 lives   77.21 back   99.62 food   29.75 brains    1.21
+  mended     survive    0.00 starved   75.50 lives   75.50 back   99.62 food   28.57 brains    1.17
+   buttons     starved mended - bank (turned round): +0.38 [-0.04, +0.96] no
+M1: NO (0 of 1)
+   buttons     survive mended - today: -0.83 [-2.50, +0.00] yes
+M2: YES (1 of 1)
+   hidden_two  back    mended - bank: -3.23 [-6.77, +0.52] no
+   hidden_four back    mended - bank: -6.39 [-11.25, -1.81] no
+   visual_two  back    mended - bank: -0.73 [-6.25, +4.48] no
+M3: NO (0 of 3)
+   hidden_two  survive mended - today: +56.85 [+49.62, +63.56] yes
+   hidden_two  back    mended - today: +75.52 [+64.79, +86.77] yes
+   hidden_two  survive mended - today_more: +54.44 [+46.46, +61.62] yes
+   hidden_two  back    mended - today_more: +84.17 [+76.46, +92.60] yes
+   hidden_two  survive mended - forgets: +48.20 [+40.49, +55.40] yes
+   hidden_two  back    mended - forgets: +105.21 [+94.79, +115.73] yes
+   hidden_four survive mended - today: +25.69 [+20.40, +30.76] yes
+   hidden_four back    mended - today: +39.44 [+28.40, +50.14] yes
+   hidden_four survive mended - today_more: +24.20 [+19.51, +28.84] yes
+   hidden_four back    mended - today_more: +38.47 [+31.25, +46.11] yes
+   hidden_four survive mended - forgets: +10.89 [+5.81, +16.30] yes
+   hidden_four back    mended - forgets: +33.12 [+26.88, +39.10] yes
+   visual_two  survive mended - today: +37.32 [+28.00, +45.94] yes
+   visual_two  back    mended - today: +41.67 [+26.25, +54.48] yes
+   visual_two  survive mended - today_more: +32.16 [+20.61, +42.96] yes
+   visual_two  back    mended - today_more: +41.77 [+29.27, +53.75] yes
+   visual_two  survive mended - forgets: +31.07 [+19.28, +42.07] yes
+   visual_two  back    mended - forgets: +57.40 [+41.77, +72.60] yes
+M4: YES (18 of 18)
+   snake       food    mended - today: -0.38 [-2.43, +1.72] yes
+M5: YES (1 of 1)
+beside, no line
+   hidden_two  survive mended - bank: +3.37 [-1.54, +8.41] no
+   hidden_four survive mended - bank: +4.51 [-1.67, +10.12] no
+   visual_two  survive mended - bank: +3.37 [-1.52, +8.63] no
+   buttons     food    mended - today: -1.63 [-3.86, +0.50] no
+   hidden_two  survive bank - today: +53.47 [+44.94, +61.50] yes
+   hidden_two  back    bank - today: +78.75 [+68.44, +89.06] yes
+   hidden_four survive bank - today: +21.19 [+14.48, +28.22] yes
+   hidden_four back    bank - today: +45.83 [+35.56, +55.76] yes
+   visual_two  survive bank - today: +33.94 [+25.49, +43.27] yes
+   visual_two  back    bank - today: +42.40 [+30.21, +54.38] yes

@@ -30,3 +30,24 @@ The same small worlds, 2D, one kind of brain. The fault was found in Button Worl
 
 ## Checks before the first counted Bob (`mend.py check`, never counted)
 The copied act() without the change lives the very lives of v27 in four worlds (bites and deaths the same); with the change no step is led without learning (before: 3,373 steps in one locked life of the first test); in Snake that trial Bob's life is the same with and without it.
+
+## What came out (1 January 2027, the run ended 04:31; counted 04:34)
+600 lives, none missing. Counted with the locked script (`count_mend_out.txt`) and a second time blind from the raw files (`portable/output/mended_memory_blind/`): every mean is the same and every yes and no too.
+
+| line | asked | came | answer |
+|---|---|---|---|
+| M1 | Button World: fewer starved lives than unmended | .17 against .54 a Bob; .38 fewer [-.04, .96] | **NO** |
+| M2 | Button World: survives, not more than 5 below today | 96.0 against 96.9; -.8 [-2.5, 0] | **YES** |
+| M3 | coming back: not more than 5 below unmended, three worlds | -3.2 [-6.8, .5]; -6.4 [-11.3, -1.8]; -.7 [-6.3, 4.5] | **NO** (0 of 3) |
+| M4 | above today, today with more learning, and the forgetting copy; survive and come back | 18 of 18 | **YES** |
+| M5 | Snake food, not more than a tenth below today | -1.3 in 100 [-8.5, 5.9] | **YES** |
+
+Survive, mended against today: 66 and 9, 36 and 11, 57 and 19. Coming back: 54 and -21, 24 and -15, 49 and 7.
+
+**In plain words.** He remembers far better than every single brain, in all three food worlds. In Button World no harm is seen any more, but that the mend is what took it away is not shown: only 8 of 24 unmended Bobs starved there at all this time (13 lives, mended 4). The mend has a price: in hidden_four he is slower to find an old rule again. `look_mend.py` (a look, no line): the loss is in bites 5 to 20 after coming back and is gone after bite 20. That fits what was changed: while no kept brain is sure, the scout eats.
+
+**Seen twice now:** the unmended memory beats today's Bob again on these 24 new Bobs, in all 6 comparisons. The line it missed the first time (hidden_four, survive, against the forgetting copy) is again just not reached: +6.4 [-.0, 13.3] at 99. The mended one reaches it: +10.9 [5.8, 16.3].
+
+**My guesses:** 80, 55, 65, 40, 55. M1 and M3 wrong, M4 more than guessed.
+
+**The council on this reading (about 04:40, opinions, not sign-off).** All four: the reading is right; say "no harm seen here", never "harmless". All four: in the paper the unmended memory is the method, its fault told openly, and the mend a second study in the order it happened. Strongest objections: ChatGPT: several brains have more numbers and more computing than one, equal learning alone does not settle that (true: a single brain as big as all kept ones together is not among the arms); DeepSeek: the reason for the mend, less starving, is not shown; Gemini: the price at a quick return; Grok: perhaps the lock itself helped the unmended one (checked: no, the mended one has no lock and wins 18 of 18). Next: ChatGPT, Gemini, DeepSeek new food worlds by a rule nobody tuned, everything else frozen before they are made; Grok a longer life with more rules than kept brains.
