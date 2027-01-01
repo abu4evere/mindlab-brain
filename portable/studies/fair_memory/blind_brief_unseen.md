@@ -1,0 +1,7 @@
+# Blind second count: food worlds nobody chose
+Raw files: `D:/mindlab/portable/output/unseen_worlds/<arm>/<world>.json`, arms today, today_more, big, forgets, bank, mended; worlds 0 to 47. One world with its one life history is one case; the same world is paired over the arms.
+Each file: `plan` (the rule of each part), `ends` (the step at which each part ends), `bites` (step, part, good 1 or bad 0), `deaths` (step, part, length of that life, starved 1 or 0), `brains`.
+Definitions, each from the raw lists: only deaths in parts 1 and later count (part 0 is the first). starved = number of them with starved 1. survive = 100 * (1 - starved / number of such deaths), 100 if there are none. back = for every part whose rule was the rule of any earlier part: 100 * (good - bad) / 20 over the first 20 bites of that part (fewer bites: still divide by 20); then the mean over those parts.
+Compute, paired over the 48 worlds, the mean difference and its percentile bootstrap interval (at least 20,000 draws of worlds), and in how many worlds it is above and below zero:
+1) bank - today, 2) bank - today_more, 3) bank - big, 4) bank - forgets: survive and back, 99 percent. 5) mended - bank: survive and back, 90 percent. 6) mended - today, - today_more, - big, - forgets: survive and back, 99 percent. Also the means of survive, starved, back, brains for each arm.
+Say what is missing or impossible in the files. Numbers only, no meaning.
