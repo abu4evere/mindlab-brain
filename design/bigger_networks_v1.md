@@ -38,3 +38,5 @@ Beside, without a line: 256 units, coming back, told of 64 against onetold of 1,
 Signed off by the assistant on the creator's word of 2 January ("yes run the bigger networks, ask council first"): chance that it is valid and answers its question, 80 in 100.
 
 **Speed, 04:20, before any counted life.** The lives of 1,024 units did not end within 27 minutes. The reason: the memories of silent units shrink below 1.2e-38, and a processor is many times slower with such numbers. Now they become zero (`quick()` in `big.py`). Six stored practice lives (one and bank of 64, bank of 256) were lived once more and are the same, every number in their files except the seconds; a life of 256 takes 14 seconds and not 74 to 88. Nothing else is changed.
+
+**Memory, 04:59, before any counted life.** At four at a time the PC ran out of memory and most practice lives of 1,024 units broke off (04:27 to 04:52); nothing of a broken life is stored. Now a life waits while less than .7 GB is left, and a life that breaks off is lived again from its start, which is the same life (checked on a stored one).

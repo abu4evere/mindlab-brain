@@ -103,7 +103,28 @@ _old = steps.unseen.mend.make_bob
 steps.unseen.mend.make_bob = lambda arm, w, bob: Large(arm, w, bob) if arm[-1].isdigit() else _old(arm, w, bob)
 
 
+def left():
+    """GB of memory that Windows can still promise to programs."""
+    if sys.platform != "win32":
+        return 99.0
+    m = (ctypes.c_uint64 * 8)()
+    ctypes.cast(m, ctypes.POINTER(ctypes.c_uint32))[0] = 64
+    assert ctypes.windll.kernel32.GlobalMemoryStatusEx(m)
+    return m[4] / 2 ** 30
+
+
 def job(x):
+    """One life.  If memory is short it waits, and if the life breaks off for want of memory it is lived again from the start: the same life."""
+    while True:
+        while left() < .7:
+            time.sleep(60)
+        try:
+            return lived(x)
+        except MemoryError:
+            time.sleep(60)
+
+
+def lived(x):
     where, level, arm, bob = x
     quick()
     f = Path(where) / level / arm / f"{bob}.json"
@@ -152,6 +173,8 @@ if __name__ == "__main__":
                 new = json.loads(json.dumps(steps.live((v, b, steps.SIDE), arm, b), default=int))
                 assert all(new[k] == old[k] for k in new if k != "sec"), (arm, v, b)
                 print(arm, v, b, "the same life;", old["sec"], "s before,", new["sec"], "s now", flush=True)
+    if sys.argv[1] == "left":
+        print(round(left(), 2), "GB")
     if sys.argv[1] == "check":  # practice life 71,900,045 (the first one's check), 3,000 steps with one change: at 64 units and the published rate every arm is the published one, bite for bite; then the sizes
         for new, old in (("one64@.001", "single"), ("bank64@.001", "bank"), ("told64@.001", "told")):
             a, b = (steps.live(("all", 71_900_045, steps.SIDE), x, 71_900_045, 3000) for x in (new, old))
