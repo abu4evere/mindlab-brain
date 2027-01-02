@@ -36,3 +36,5 @@ Beside, without a line: 256 units, coming back, told of 64 against onetold of 1,
 **Guesses** (B1 to B6, of 100): mine 85, 90, 50, 25, 85, 50; ChatGPT 85, 90, 55, 30, 85, 60; Gemini 75, 85, 65, 25, 80, 50; DeepSeek 85, 88, 60, 25, 80, 35; Grok 70, 55, 65, 80, and no answer for the last two.
 
 Signed off by the assistant on the creator's word of 2 January ("yes run the bigger networks, ask council first"): chance that it is valid and answers its question, 80 in 100.
+
+**Speed, 04:20, before any counted life.** The lives of 1,024 units did not end within 27 minutes. The reason: the memories of silent units shrink below 1.2e-38, and a processor is many times slower with such numbers. Now they become zero (`quick()` in `big.py`). Six stored practice lives (one and bank of 64, bank of 256) were lived once more and are the same, every number in their files except the seconds; a life of 256 takes 14 seconds and not 74 to 88. Nothing else is changed.

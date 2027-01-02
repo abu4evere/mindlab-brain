@@ -1,6 +1,7 @@
 """Much bigger networks for the plain learner (design/bigger_networks_v1.md): the same learner, the same rooms; only the width of both hidden layers changes, and for the big ones how fast they learn.
 An arm is a kind and a size: one (one network), bank (up to six, it notices by itself), told (one network for each rule, and it is told which rule holds), onetold (ONE network that is told the same through two more inputs, with a store of 10,000, as much as the two of told have together).
   python big.py same | check | rate WORKERS | choose | run WORKERS"""
+import ctypes
 import json
 import re
 import sys
@@ -18,6 +19,12 @@ CHOSEN, BOBS, PRACTICE = Path(__file__).with_name("big_rates.json"), range(71_00
 SIZES, ARMS = (64, 256, 1024), ("one64", "bank64", "told64", "onetold64", "one256", "bank256", "one1024", "bank1024", "told1024", "onetold1024")
 RATES = {64: [.003, .001, .0003], 256: [.001, .0003, .0001], 1024: [.001, .0003, .0001]}
 CUT = 16384
+
+
+def quick():
+    """Numbers below 1.2e-38 become zero in this process.  The memories of units that are silent for long shrink to such numbers, and a processor is many times slower with them.  `python big.py same` checks that stored lives stay the same to the last bite."""
+    if sys.platform == "win32":
+        assert ctypes.CDLL("ucrtbase")._controlfp_s(ctypes.byref(ctypes.c_uint()), 0x01000000, 0x03000000) == 0
 
 
 class Big(plain.Net):
@@ -98,6 +105,7 @@ steps.unseen.mend.make_bob = lambda arm, w, bob: Large(arm, w, bob) if arm[-1].i
 
 def job(x):
     where, level, arm, bob = x
+    quick()
     f = Path(where) / level / arm / f"{bob}.json"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -137,6 +145,13 @@ if __name__ == "__main__":
                 a.learn(); b.learn()
             assert all((x == y).all() for x, y in zip(a.p, b.p))
         print("the faster learning gives the same weights, to the last digit")
+        quick()
+        for arm in sys.argv[2:]:  # practice lives that were lived without quick(), once more with it
+            for v, b in (("half", 71_900_050), ("all", 71_900_051)):
+                old = json.loads((TRY / v / arm / f"{b}.json").read_text())
+                new = json.loads(json.dumps(steps.live((v, b, steps.SIDE), arm, b), default=int))
+                assert all(new[k] == old[k] for k in new if k != "sec"), (arm, v, b)
+                print(arm, v, b, "the same life;", old["sec"], "s before,", new["sec"], "s now", flush=True)
     if sys.argv[1] == "check":  # practice life 71,900,045 (the first one's check), 3,000 steps with one change: at 64 units and the published rate every arm is the published one, bite for bite; then the sizes
         for new, old in (("one64@.001", "single"), ("bank64@.001", "bank"), ("told64@.001", "told")):
             a, b = (steps.live(("all", 71_900_045, steps.SIDE), x, 71_900_045, 3000) for x in (new, old))
