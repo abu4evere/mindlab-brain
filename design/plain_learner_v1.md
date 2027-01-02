@@ -33,3 +33,29 @@ P1 yes: the trend is not a thing of the one agent. P1 no: the paper speaks of on
 **The council before the run (20:02, opinions, not sign-off; Grok did not answer, its free limit).** ChatGPT: a full turn is easier to notice than a part of one, so the slope may come from the noticing; test the same slope for told (done, P4); say how good and bad are predicted (done). Gemini: more networks have more store (done, wide_store); count the false switches (done). DeepSeek: more weights and more work in the bank (wide has more weights than two of the networks and does more arithmetic; with three or more networks the bank has more, so the number is shown); a bank that never keeps (not done: it was tested in the other agent); a straight slope can miss a bend (every level is shown, and where the gap crosses zero).
 
 Signed off by the assistant under the creator's word on the paper (1 January 2027: "we should continue like that"; "keep working yourself"): chance that it is valid and answers its question, 80 in 100.
+
+## What came out (1 January 2027, 23:15; 1,200 lives)
+**P1 yes, P2 yes, P3 yes, P4 yes.** Counted twice: `count_plain.py` (`count_plain_out.txt`) and a blind count from the raw files by a fresh session with a script of its own (`plain_blind/`). Every mean is the same, every interval within .3, every yes and no the same. (Where nothing changes the two print another number of switches "within 300 steps of a change", 0 and .04: the first calls every switch there a false one.)
+
+| survive | none | a quarter | half | three quarters | all |
+|---|---|---|---|---|---|
+| single | 95 | 85 | 63 | 30 | 5 |
+| wide | 95 | 87 | 66 | 33 | 6 |
+| wide_store | 95 | 86 | 63 | 33 | 5 |
+| bank | 95 | 74 | 67 | 60 | 52 |
+| told | 80 | 80 | 83 | 81 | 83 |
+| bank minus wide, 99 in 100 | 0 [−2, +3] | −13 [−19, −7] | +1 [−5, +7] | +27 [+18, +36] | +46 [+39, +54] |
+
+- P1: the slope of the gap is +53 [+46, +61]. P4: the slope of told minus wide is +96 [+91, +102], so the trend is not only a matter of noticing.
+- The two change places near half; in the other agent it was between half and three quarters.
+
+**Seen beside, without a line.**
+- **Width brought nothing here.** Wide and single are alike at every level, and the double store changes nothing. In the agent with a model of the world the same step in width was worth a lot. So "one wider brain is best" is a thing of that agent; "it depends on how much contradicts" held in both.
+- **Told is steady again (80 to 83), and where nothing changes it is 15 below the wide one.** Two networks for one rule get half the practice each.
+- **The bank costs nothing where nothing changes.** In 37 of 48 lives it never opened a second network and was the single network bite for bite.
+- **At a quarter, and at half, the bank is also worse at coming back to an old rule** (−13 [−19, −7] and −8 [−13, −2]). Separate networks do not always remember better. At a quarter about half of its switches come at the wrong time.
+- The second counter's odd finds: the longest stretch without a bite is 620 steps, all six over 500 are in the bank; 7 lives ended by hunger exactly at their last possible step and count as starved in both counts.
+
+**What it says.** The trend is not a thing of one agent. Two learners that share nothing but hunger and the rooms both do better with separate networks when the rule turns over and with one network when little of it does. It says nothing yet about other rooms or larger learners.
+
+**Guesses:** the council and the assistant were all on the right side; the surest about P1 was Gemini (85).

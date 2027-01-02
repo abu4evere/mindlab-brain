@@ -1,0 +1,111 @@
+per 1,000 steps after the first change: always good / good under one rule, in its time / in the wrong time / always bad
+none
+  single     survive   95.26 lives   17.06 back   85.36 food   84.90 brains    1.00 | bites  84.9   0.0   0.0   6.7
+  wide       survive   95.24 lives   17.19 back   84.22 food   88.09 brains    1.00 | bites  88.1   0.0   0.0   6.6
+  wide_store survive   94.52 lives   17.25 back   86.82 food   86.66 brains    1.00 | bites  86.7   0.0   0.0   6.2
+  bank       survive   95.28 lives   17.08 back   85.36 food   85.70 brains    1.23 | bites  85.7   0.0   0.0   6.6
+  told       survive   79.96 lives   18.81 back   80.05 food   69.24 brains    2.00 | bites  69.2   0.0   0.0   7.8
+quarter
+  single     survive   85.29 lives   18.06 back   68.91 food   65.67 brains    1.00 | bites  60.3   5.3   6.6   4.7
+  wide       survive   87.31 lives   18.04 back   71.09 food   69.18 brains    1.00 | bites  63.8   5.4   6.8   4.8
+  wide_store survive   86.02 lives   18.06 back   72.50 food   68.31 brains    1.00 | bites  63.2   5.1   6.8   4.7
+  bank       survive   74.39 lives   19.44 back   58.12 food   62.16 brains    2.27 | bites  53.3   8.9   5.0   5.6
+  told       survive   80.10 lives   18.69 back   81.09 food   68.74 brains    2.00 | bites  51.3  17.5   1.9   5.6
+half
+  single     survive   62.62 lives   21.23 back   51.61 food   50.81 brains    1.00 | bites  39.4  11.4  13.2   3.1
+  wide       survive   65.99 lives   20.75 back   50.00 food   54.28 brains    1.00 | bites  43.2  11.0  13.4   3.3
+  wide_store survive   63.20 lives   21.19 back   52.40 food   53.61 brains    1.00 | bites  42.5  11.1  13.8   3.2
+  bank       survive   67.18 lives   20.94 back   42.34 food   60.28 brains    2.69 | bites  32.4  27.8   6.3   3.9
+  told       survive   83.09 lives   18.50 back   79.95 food   68.96 brains    2.00 | bites  33.8  35.1   3.8   3.6
+three
+  single     survive   30.37 lives   31.38 back   22.76 food   38.07 brains    1.00 | bites  21.0  17.0  20.0   1.5
+  wide       survive   32.72 lives   29.10 back   24.01 food   40.18 brains    1.00 | bites  22.1  18.1  20.5   1.6
+  wide_store survive   33.07 lives   28.98 back   25.05 food   40.68 brains    1.00 | bites  22.4  18.3  21.3   1.5
+  bank       survive   60.05 lives   22.48 back   40.94 food   59.09 brains    2.92 | bites  16.2  42.9   8.4   2.0
+  told       survive   81.17 lives   18.50 back   80.89 food   69.09 brains    2.00 | bites  17.4  51.7   5.6   1.8
+all
+  single     survive    5.02 lives   61.40 back  -17.03 food   24.99 brains    1.00 | bites   0.0  25.0  29.1   0.0
+  wide       survive    5.66 lives   57.29 back  -17.55 food   26.86 brains    1.00 | bites   0.0  26.9  29.1   0.0
+  wide_store survive    4.62 lives   59.46 back  -17.45 food   27.16 brains    1.00 | bites   0.0  27.2  30.5   0.0
+  bank       survive   52.05 lives   25.79 back   30.73 food   55.89 brains    3.35 | bites   0.0  55.9  11.9   0.0
+  told       survive   83.01 lives   18.42 back   80.99 food   68.69 brains    2.00 | bites   0.0  68.7   7.7   0.0
+   slope of survive (bank - wide): +53.19 [+45.61, +60.71] yes
+P1 True
+   at all: bank - wide: +46.39 [+38.58, +54.00] yes
+P2 True
+   at a quarter: wide - bank: +12.92 [+6.91, +18.94] yes
+P3 True
+   slope of survive (told - wide): +96.37 [+90.66, +101.70] yes
+P4 True
+beside, no line
+   none    switches of the bank a life 0.27, of them within 300 steps of a change 0.00 (5 changes)
+   quarter switches of the bank a life 3.52, of them within 300 steps of a change 1.81 (5 changes)
+   half    switches of the bank a life 5.48, of them within 300 steps of a change 4.27 (5 changes)
+   three   switches of the bank a life 5.52, of them within 300 steps of a change 4.67 (5 changes)
+   all     switches of the bank a life 5.46, of them within 300 steps of a change 4.50 (5 changes)
+   slope of survive (bank - wide_store): +52.78 [+44.95, +60.36] yes
+   slope of survive (told - wide_store): +95.97 [+90.62, +101.08] yes
+   slope of survive (bank - single): +53.84 [+46.28, +60.70] yes
+   slope of survive (told - single): +97.03 [+91.57, +102.20] yes
+   slope of survive (wide - single): +0.66 [-4.39, +5.44] no
+   none    survive bank - wide: +0.03 [-2.43, +2.57] no
+   none    back    bank - wide: +1.15 [-1.98, +4.11] no
+   none    survive told - wide: -15.29 [-19.71, -10.96] no
+   none    back    told - wide: -4.17 [-7.08, -1.20] no
+   none    survive bank - wide_store: +0.76 [-1.96, +3.56] no
+   none    back    bank - wide_store: -1.46 [-5.31, +2.14] no
+   none    survive bank - single: +0.02 [-1.72, +1.97] no
+   none    back    bank - single: +0.00 [-1.67, +1.61] no
+   none    survive wide - single: -0.01 [-3.02, +2.88] no
+   none    back    wide - single: -1.15 [-3.91, +1.77] no
+   none    survive told - bank: -15.32 [-19.34, -11.22] no
+   none    back    told - bank: -5.31 [-8.85, -1.77] no
+   quarter survive bank - wide: -12.92 [-19.09, -6.74] no
+   quarter back    bank - wide: -12.97 [-18.85, -6.67] no
+   quarter survive told - wide: -7.20 [-12.14, -2.25] no
+   quarter back    told - wide: +10.00 [+5.73, +14.58] yes
+   quarter survive bank - wide_store: -11.63 [-17.80, -5.60] no
+   quarter back    bank - wide_store: -14.38 [-19.32, -9.48] no
+   quarter survive bank - single: -10.90 [-16.06, -5.93] no
+   quarter back    bank - single: -10.78 [-15.89, -5.52] no
+   quarter survive wide - single: +2.02 [-3.29, +7.05] no
+   quarter back    wide - single: +2.19 [-2.60, +7.03] no
+   quarter survive told - bank: +5.71 [+0.77, +10.88] yes
+   quarter back    told - bank: +22.97 [+17.76, +28.13] yes
+   half    survive bank - wide: +1.19 [-4.84, +6.86] no
+   half    back    bank - wide: -7.66 [-13.12, -1.98] no
+   half    survive told - wide: +17.10 [+11.08, +23.26] yes
+   half    back    told - wide: +29.95 [+25.05, +34.74] yes
+   half    survive bank - wide_store: +3.98 [-1.65, +9.86] no
+   half    back    bank - wide_store: -10.05 [-15.26, -4.90] no
+   half    survive bank - single: +4.56 [-2.47, +11.60] no
+   half    back    bank - single: -9.27 [-15.78, -2.92] no
+   half    survive wide - single: +3.37 [-1.49, +8.56] no
+   half    back    wide - single: -1.61 [-7.50, +4.17] no
+   half    survive told - bank: +15.91 [+9.70, +22.26] yes
+   half    back    told - bank: +37.60 [+32.76, +42.40] yes
+   three   survive bank - wide: +27.32 [+18.33, +35.88] yes
+   three   back    bank - wide: +16.93 [+10.68, +23.07] yes
+   three   survive told - wide: +48.45 [+42.46, +54.20] yes
+   three   back    told - wide: +56.88 [+51.56, +61.98] yes
+   three   survive bank - wide_store: +26.97 [+18.40, +35.19] yes
+   three   back    bank - wide_store: +15.89 [+9.06, +22.55] yes
+   three   survive bank - single: +29.68 [+21.62, +37.22] yes
+   three   back    bank - single: +18.18 [+10.52, +25.42] yes
+   three   survive wide - single: +2.35 [-3.31, +8.22] no
+   three   back    wide - single: +1.25 [-5.52, +7.45] no
+   three   survive told - bank: +21.13 [+13.81, +28.74] yes
+   three   back    told - bank: +39.95 [+35.36, +44.64] yes
+   all     survive bank - wide: +46.39 [+38.86, +54.03] yes
+   all     back    bank - wide: +48.28 [+36.51, +58.80] yes
+   all     survive told - wide: +77.35 [+73.76, +80.95] yes
+   all     back    told - wide: +98.54 [+92.92, +104.01] yes
+   all     survive bank - wide_store: +47.43 [+39.37, +55.38] yes
+   all     back    bank - wide_store: +48.18 [+37.24, +57.97] yes
+   all     survive bank - single: +47.03 [+39.14, +54.83] yes
+   all     back    bank - single: +47.76 [+37.66, +57.14] yes
+   all     survive wide - single: +0.64 [-1.00, +2.38] no
+   all     back    wide - single: -0.52 [-7.34, +6.25] no
+   all     survive told - bank: +30.96 [+22.48, +39.65] yes
+   all     back    told - bank: +50.26 [+40.36, +61.09] yes
+   the mean gap [np.float64(0.0), np.float64(-12.9), np.float64(1.2), np.float64(27.3), np.float64(46.4)] crosses 0 between [('none', 'quarter'), ('quarter', 'half')]
