@@ -29,3 +29,24 @@ S1 and S2 and S3 yes: the three points of the first test were not chance, and th
 **The council before the run (17:19, opinions, not sign-off).** All three: living from the foods that never change is not a flaw of the question but forbids to call it memory alone; write down the bites for each kind of food (done: the room notes which food was eaten). Gemini: look at the last step against the others (it was in the plan). ChatGPT: mix which food is which for each Bob; not done, because every food is one input of its own and the first numbers of every Bob's brain are thrown anew, so no food is special. DeepSeek: a level without change but with as little safe food; not done, it would be another question (fewer good foods). A yes to S1 speaks of a trend, not of a step by step growth.
 
 Signed off by the assistant under the creator's word on the paper (1 January 2027, about 16:55: "we should continue like that"): chance that it is valid and answers its question, 80 in 100.
+
+## What came out (1 January 2027, 20:15; 480 lives)
+**S1 yes, S2 yes, S3 yes.** Counted twice: `count_steps.py` (`count_steps_out.txt`) and a blind count from the raw files by a fresh session with a script of its own (`steps_blind/`). Every mean is the same, every interval within .3, every yes and no the same.
+
+| survive | none | a quarter | half | three quarters | all |
+|---|---|---|---|---|---|
+| today | 60 | 44 | 27 | 15 | 7 |
+| wide | 80 | 68 | 45 | 20 | 6 |
+| bank | 53 | 32 | 18 | 22 | 21 |
+| told | 46 | 41 | 46 | 40 | 41 |
+| bank minus wide, 99 in 100 | −28 [−39, −16] | −37 [−47, −25] | −27 [−34, −20] | +2 [−6, +10] | +15 [+9, +21] |
+
+- S1: the slope of the gap is +49 [+39, +59]; above 0 in all 24 Bobs.
+- The gap crosses zero between half and three quarters. The last step is not bigger than the others (+3 [−8, +13]): no sign of a jump, but this test could only have seen a large one.
+
+**Seen beside, without a line.**
+- **Told lives about the same at every level (40 to 46), while one network falls from 80 to 6.** So here the price of keeping apart looks constant, and the price of sharing grows with how much is contradicted. Told crosses wide at about half, the bank later. In the four-food room told did fall (74, 66, 55), so "constant" is said of this room only.
+- The bank is worst at half (18, told 46). It lives below told everywhere but where nothing changes. What it loses against told is the price of noticing for itself. At half it had a second brain in 17 of 24 Bobs, at three quarters in 23, at all in 24.
+- The second counter's odd find: the twelve longest stretches without a bite are all in the bank; the longest 1,530 steps, one Bob starving life after life. It is the old trouble of this memory (`mended_memory_v1.md`), and it is counted as it is.
+
+**What it says.** The crossing of the four-food room was not chance: it is there with other foods, another room, other Bobs and five steps. It stays one kind of agent; the next test (`plain_learner_v1.md`) asks another.

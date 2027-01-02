@@ -1,0 +1,108 @@
+none
+  today  survive   60.27 starved    8.54 lives   21.17 back   42.29 food   49.38 brains    1.00
+  wide   survive   80.33 starved    3.67 lives   18.21 back   59.06 food   55.20 brains    1.00
+  bank   survive   52.62 starved   11.42 lives   22.88 back   37.60 food   46.47 brains    1.17
+  told   survive   46.10 starved   13.12 lives   23.50 back   40.83 food   41.35 brains    2.00
+quarter
+  today  survive   44.12 starved   13.96 lives   24.33 back   29.48 food   44.45 brains    1.00
+  wide   survive   68.47 starved    6.58 lives   19.71 back   45.00 food   51.57 brains    1.00
+  bank   survive   31.77 starved   18.83 lives   27.29 back   30.00 food   39.86 brains    1.33
+  told   survive   41.28 starved   15.08 lives   24.88 back   38.02 food   39.98 brains    2.00
+half
+  today  survive   26.90 starved   22.00 lives   29.62 back   20.31 food   38.78 brains    1.00
+  wide   survive   44.83 starved   13.67 lives   24.17 back   35.31 food   44.38 brains    1.00
+  bank   survive   17.66 starved   28.33 lives   34.04 back   17.50 food   32.00 brains    1.71
+  told   survive   46.07 starved   13.96 lives   24.62 back   38.54 food   40.77 brains    2.00
+three
+  today  survive   15.18 starved   31.33 lives   36.54 back    5.83 food   35.53 brains    1.00
+  wide   survive   20.36 starved   26.25 lives   32.58 back   15.73 food   37.63 brains    1.00
+  bank   survive   22.22 starved   26.79 lives   33.29 back   15.42 food   33.27 brains    2.04
+  told   survive   39.54 starved   16.04 lives   25.58 back   39.58 food   39.97 brains    2.00
+all
+  today  survive    7.03 starved   45.92 lives   49.21 back  -11.04 food   30.11 brains    1.00
+  wide   survive    6.45 starved   47.96 lives   51.21 back  -15.42 food   29.51 brains    1.00
+  bank   survive   21.04 starved   27.21 lives   33.54 back   13.85 food   35.10 brains    2.08
+  told   survive   40.92 starved   15.33 lives   25.42 back   40.83 food   38.97 brains    2.00
+   slope of survive (bank - wide) over the five levels: +49.27 [+38.52, +59.46] yes
+S1: YES (1 of 1)
+   survive at all: bank - wide: +14.60 [+8.98, +20.69] yes
+S2: YES (1 of 1)
+   survive at a quarter: wide - bank: +36.70 [+24.67, +47.15] yes
+S3: YES (1 of 1)
+beside, no line
+bites after the first change, per 1,000 steps: always good / good under one rule, eaten in its time / the same, in the wrong time / always bad
+  none    today    49.4    0.0    0.0   20.5
+  none    wide     55.2    0.0    0.0   15.3
+  none    bank     46.5    0.0    0.0   19.4
+  none    told     41.3    0.0    0.0   18.1
+  quarter today    37.0    7.5    8.0   14.9
+  quarter wide     43.9    7.7    7.8   11.2
+  quarter bank     32.2    7.6    7.2   13.6
+  quarter told     30.4    9.6    5.0   13.3
+  half    today    23.7   15.1   15.2    8.7
+  half    wide     30.0   14.4   14.8    7.4
+  half    bank     17.7   14.3   11.6    8.6
+  half    told     20.3   20.5    8.8    9.4
+  three   today    12.6   22.9   23.0    4.8
+  three   wide     16.0   21.6   22.1    3.2
+  three   bank      8.9   24.4   14.9    4.2
+  three   told     10.4   29.6   13.7    4.9
+  all     today     0.0   30.1   29.5    0.0
+  all     wide      0.0   29.5   29.3    0.0
+  all     bank      0.0   35.1   20.6    0.0
+  all     told      0.0   39.0   17.1    0.0
+   none    survive bank - wide: -27.71 [-38.61, -16.00] no
+   none    back    bank - wide: -21.46 [-29.48, -13.65] no
+   none    survive bank - today: -7.65 [-16.92, +1.05] no
+   none    back    bank - today: -4.69 [-10.73, +1.46] no
+   none    survive wide - today: +20.06 [+10.77, +28.25] yes
+   none    back    wide - today: +16.77 [+9.38, +24.48] yes
+   none    survive told - wide: -34.23 [-44.98, -23.24] no
+   none    back    told - wide: -18.23 [-26.67, -9.90] no
+   none    survive bank - told: +6.52 [-2.96, +15.59] no
+   none    back    bank - told: -3.23 [-9.27, +3.23] no
+   quarter survive bank - wide: -36.70 [-47.45, -24.88] no
+   quarter back    bank - wide: -15.00 [-22.60, -7.60] no
+   quarter survive bank - today: -12.34 [-17.82, -6.50] no
+   quarter back    bank - today: +0.52 [-6.88, +9.48] no
+   quarter survive wide - today: +24.35 [+13.46, +34.52] yes
+   quarter back    wide - today: +15.52 [+7.60, +23.85] yes
+   quarter survive told - wide: -27.19 [-39.49, -15.18] no
+   quarter back    told - wide: -6.98 [-14.69, +1.04] no
+   quarter survive bank - told: -9.51 [-16.64, -1.97] no
+   quarter back    bank - told: -8.02 [-14.48, -1.15] no
+   half    survive bank - wide: -27.17 [-33.86, -19.99] no
+   half    back    bank - wide: -17.81 [-24.79, -11.35] no
+   half    survive bank - today: -9.24 [-14.53, -3.76] no
+   half    back    bank - today: -2.81 [-11.04, +5.10] no
+   half    survive wide - today: +17.93 [+10.79, +25.12] yes
+   half    back    wide - today: +15.00 [+6.67, +22.92] yes
+   half    survive told - wide: +1.25 [-10.58, +12.48] no
+   half    back    told - wide: +3.23 [-5.00, +10.52] no
+   half    survive bank - told: -28.41 [-36.35, -20.46] no
+   half    back    bank - told: -21.04 [-28.12, -13.85] no
+   three   survive bank - wide: +1.86 [-5.78, +9.60] no
+   three   back    bank - wide: -0.31 [-9.17, +8.23] no
+   three   survive bank - today: +7.04 [+0.66, +13.66] yes
+   three   back    bank - today: +9.58 [-1.15, +19.79] no
+   three   survive wide - today: +5.18 [+0.80, +9.42] yes
+   three   back    wide - today: +9.90 [-1.04, +19.79] no
+   three   survive told - wide: +19.18 [+11.71, +26.45] yes
+   three   back    told - wide: +23.85 [+15.73, +32.19] yes
+   three   survive bank - told: -17.32 [-24.19, -9.32] no
+   three   back    bank - told: -24.17 [-32.40, -16.15] no
+   all     survive bank - wide: +14.60 [+8.90, +20.77] yes
+   all     back    bank - wide: +29.27 [+20.83, +37.81] yes
+   all     survive bank - today: +14.01 [+7.40, +20.99] yes
+   all     back    bank - today: +24.90 [+15.42, +34.06] yes
+   all     survive wide - today: -0.58 [-2.63, +1.45] no
+   all     back    wide - today: -4.38 [-11.67, +3.33] no
+   all     survive told - wide: +34.47 [+28.98, +40.05] yes
+   all     back    told - wide: +56.25 [+47.81, +65.10] yes
+   all     survive bank - told: -19.87 [-27.72, -11.62] no
+   all     back    bank - told: -26.98 [-35.73, -19.38] no
+   the last step of (bank - wide) minus the mean of the three before: +2.88 [-7.92, +13.25] no
+   slope of survive (bank - today): +25.08 [+15.85, +34.93] yes
+   slope of survive (told - wide): +73.51 [+64.30, +83.53] yes
+   slope of survive (told - bank): +24.24 [+13.48, +35.36] yes
+   the mean gap [np.float64(-27.7), np.float64(-36.7), np.float64(-27.2), np.float64(1.9), np.float64(14.6)] crosses 0 between [('half', 'three')]
